@@ -277,7 +277,8 @@ def acquire_multi_provider_match_evidence(
                 "away": api_fields.get("away_coach_identity", "UNKNOWN")},
             "coach_tenure_and_tactical_regime": "UNKNOWN_NOT_PROVIDED_BY_MATCH_FEEDS",
             "opponent_quality_adjustment": "NOT_DERIVED_REQUIRES_HISTORICAL_OPPONENT_FEATURES",
-            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),\n            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),
+            "historical_event_and_shot_xg": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),
+            "historical_lineups": statsbomb.get("field_status", {}).get("lineups", "UNKNOWN"),\n            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),
             "exact_stadium_t10": "NOT_CAPTURED_BY_THIS_ON_DEMAND_TOOL",
         },
         "consumer_status": {
