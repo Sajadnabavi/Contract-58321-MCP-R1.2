@@ -2,6 +2,29 @@ name: Contract 58321 AMD257 Free OpenLigaDB Prediction
 
 on:
   workflow_dispatch:
+    inputs:
+      home_team_name:
+        description: Exact home team name as listed by OpenLigaDB
+        required: true
+        type: string
+      away_team_name:
+        description: Exact away team name as listed by OpenLigaDB
+        required: true
+        type: string
+      league_shortcut:
+        description: OpenLigaDB league shortcut, for example bl1
+        required: true
+        default: bl1
+        type: string
+      season:
+        description: League season starting year
+        required: true
+        default: '2026'
+        type: string
+      kickoff_utc:
+        description: Optional ISO-8601 UTC kickoff; blank resolves the next matching fixture
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -27,10 +50,11 @@ jobs:
         env:
           AMD257_PROVIDER: openligadb
           OPENLIGADB_LEAGUE: ${{ vars.OPENLIGADB_LEAGUE || 'bl1' }}
-          OPENLIGADB_SEASON: ${{ vars.OPENLIGADB_SEASON || '2026' }}
-          HOME_TEAM_ID: ${{ vars.HOME_TEAM_ID }}
-          AWAY_TEAM_ID: ${{ vars.AWAY_TEAM_ID }}
-          KICKOFF_UTC: ${{ vars.KICKOFF_UTC }}
+          OPENLIGADB_LEAGUE: ${{ inputs.league_shortcut }}
+          OPENLIGADB_SEASON: ${{ inputs.season }}
+          HOME_TEAM_NAME: ${{ inputs.home_team_name }}
+          AWAY_TEAM_NAME: ${{ inputs.away_team_name }}
+          KICKOFF_UTC: ${{ inputs.kickoff_utc }}
         run: |
           set +e
           python contract58321_build/contract58321_amd257_pipeline.py \
