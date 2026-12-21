@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: contract58321-mcp
+    name: Contract-58321-MCP-R1.2
     runtime: docker
     plan: free
     dockerfilePath: ./contract58321_build/Dockerfile
