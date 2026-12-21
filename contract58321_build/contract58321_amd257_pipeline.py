@@ -84,7 +84,8 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
 def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  token: str | None = None, mc_samples: int = 1_000_000,
                  provider: str = "football-data", league_shortcut: str | None = None,
-                 season: int | None = None) -> dict[str, Any]:
+                 season: int | None = None,
+                 snapshot_override: dict[str, Any] | None = None) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
@@ -93,7 +94,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     if provider == "openligadb":
         if not league_shortcut or season is None:
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
-        snapshot = fetch_league_matches(league_shortcut, season)
+        snapshot = snapshot_override if snapshot_override is not None else fetch_league_matches(league_shortcut, season)
         retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
         if retrieved.tzinfo is None:
             raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
@@ -172,6 +173,39 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
         "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
     }
+
+
+
+def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
+                          season: int, kickoff_utc: str | None = None,
+                          mc_samples: int = 1_000_000) -> dict[str, Any]:
+    """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
+    snapshot = fetch_league_matches(league_shortcut, season)
+    resolved = resolve_team_names(snapshot, home_name, away_name)
+    if kickoff_utc is None:
+        now = datetime.now(timezone.utc)
+        candidates = []
+        for match in snapshot.get("matches", []):
+            if (match.get("home_team", {}).get("id") == resolved["home_team"]["id"]
+                and match.get("away_team", {}).get("id") == resolved["away_team"]["id"]
+                and match.get("kickoff")):
+                dt = datetime.fromisoformat(match["kickoff"].replace("Z", "+00:00"))
+                if dt.tzinfo is not None and dt > now:
+                    candidates.append((dt, match))
+        if not candidates:
+            raise ProviderError("No future fixture found for the exact home/away pairing in this league-season snapshot")
+        kickoff_dt, fixture = min(candidates, key=lambda x: x[0])
+        kickoff_utc = kickoff_dt.astimezone(timezone.utc).isoformat()
+    else:
+        fixture = None
+    result = run_pipeline(
+        resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
+        mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
+        season=season, snapshot_override=snapshot)
+    result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
+    result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
+    result["team_name_resolution"] = resolved
+    return result
 
 
 def main() -> int:
