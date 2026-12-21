@@ -70,6 +70,7 @@ def test_fetch_normalizes_provider_utc_naive_value_and_form_consumes_it():
     row = snapshot["matches"][0]
     assert row["kickoff"] == "2026-11-01T15:00:00+00:00"
     assert row["kickoff_timezone_status"] == "UTC_FIELD"
+    assert snapshot["attribution"].startswith("Data from OpenLigaDB")
     home = team_form(snapshot, 10, "2026-12-01T00:00:00Z")
     assert len(home["all_recent"]) == 1
     assert home["all_recent"][0]["goals_for"] == 2
