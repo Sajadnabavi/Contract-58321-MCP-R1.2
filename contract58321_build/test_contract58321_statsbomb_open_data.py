@@ -63,7 +63,7 @@ class StatsBombAdapterTests(unittest.TestCase):
         away = got["team_features"]["20"]
         self.assertEqual(home["shots"], 1)
         self.assertAlmostEqual(home["xg"], 0.42)
-        self.assertEqual(home["goals"], 1)
+        self.assertEqual(home["shot_event_goals"], 1)
         self.assertEqual(home["crosses"], 1)
         self.assertEqual(away["pressures"], 1)
         self.assertEqual(away["interceptions"], 1)
