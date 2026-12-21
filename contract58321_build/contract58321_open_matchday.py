@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 
 BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data"
-FOLDER_RE = re.compile(r"^[A-Z0-9_]+-[a-z0-9-]+$")
+FOLDER_RE = re.compile(r"^[A-Za-z0-9_-]+$")
 
 
 def _norm(value: str) -> str:
