@@ -1,0 +1,30 @@
+name: Contract 58321 CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r contract58321_build/requirements.txt pytest
+      - run: python -m compileall -q contract58321_build
+      - run: python -m pytest -q contract58321_build
+  container-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: contract58321_build
+          push: false
+          tags: contract58321-mcp:ci
