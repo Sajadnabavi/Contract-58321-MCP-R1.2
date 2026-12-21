@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import hashlib
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -40,6 +41,7 @@ def _get_json(path: str, timeout: int = 30) -> dict | list:
         raise StatsBombOpenDataError(f"StatsBomb Open Data invalid JSON: {path}") from exc
     return {"payload": payload, "source": {
         "source_id": f"statsbomb:{path}", "url": url, "retrieved_at_utc": retrieved_at,
+        "payload_sha256": hashlib.sha256(raw).hexdigest(),
         "provider": "StatsBomb Open Data (Hudl)", "scope": "historical events/lineups/match metadata",
         "attribution": ATTRIBUTION}}
 
@@ -246,6 +248,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
     return {
         "provider": "StatsBomb Open Data (Hudl)",
         "attribution": ATTRIBUTION,
+        "terms_notice": "StatsBomb attribution and published terms apply; repository license metadata is not SPDX-standard; raw data redistribution is not assumed authorized.",
         "historical_only": True,
         "status": "EXECUTED_HISTORICAL_EVENT_AND_LINEUP_FEATURES",
         "fixture": {
