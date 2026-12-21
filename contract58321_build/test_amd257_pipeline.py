@@ -108,3 +108,26 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
+
+
+def test_openligadb_rejects_snapshot_outside_strict_t10_window():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+    from contract58321_football_data_adapter import ProviderError
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(minutes=10)).isoformat()
+    stale = {"retrieved_at_utc": (now - timedelta(seconds=10)).isoformat()}
+    with patch.object(pipeline, "datetime") as clock, \
+         patch.object(pipeline, "fetch_league_matches", return_value=stale):
+        clock.now.return_value = now
+        clock.fromisoformat = datetime.fromisoformat
+        clock.fromtimestamp = datetime.fromtimestamp
+        try:
+            pipeline.run_pipeline(10, 20, kickoff, mc_samples=100,
+                                  provider="openligadb", league_shortcut="bl1", season=2026)
+        except ProviderError as exc:
+            assert "strict capture window" in str(exc)
+        else:
+            raise AssertionError("stale non-T-10 snapshot must be rejected")
