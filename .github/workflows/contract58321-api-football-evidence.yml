@@ -50,7 +50,7 @@ jobs:
           SEASON: ${{ inputs.season }}
         run: |
           python - <<'PY'
-          import json, os, sys
+          import json, os
           from pathlib import Path
           from contract58321_multi_provider import acquire_multi_provider_match_evidence
 
