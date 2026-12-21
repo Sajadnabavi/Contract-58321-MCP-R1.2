@@ -1,27 +1,53 @@
-import unittest
+import unittest, os
 from fastapi.testclient import TestClient
 from contract58321_mcp_server import app, _health, execute_tool
 
 class MCPBridgeTests(unittest.TestCase):
-    def setUp(self): self.client=TestClient(app)
+    def setUp(self):
+        self.old_token=os.environ.get("CONTRACT58321_MCP_BEARER_TOKEN")
+        os.environ["CONTRACT58321_MCP_BEARER_TOKEN"]="test-secret-token-that-is-at-least-32-bytes-long"
+        self.client=TestClient(app)
+    def tearDown(self):
+        if self.old_token is None: os.environ.pop("CONTRACT58321_MCP_BEARER_TOKEN",None)
+        else: os.environ["CONTRACT58321_MCP_BEARER_TOKEN"]=self.old_token
+    def post(self, payload, token="test-secret-token-that-is-at-least-32-bytes-long"):
+        headers={"Authorization":f"Bearer {token}"} if token else {}
+        return self.client.post('/mcp',json=payload,headers=headers)
+    def test_mcp_rejects_missing_or_invalid_bearer(self):
+        payload={'jsonrpc':'2.0','id':1,'method':'tools/list','params':{}}
+        self.assertEqual(self.client.post('/mcp',json=payload).status_code,401)
+        self.assertEqual(self.post(payload,token="wrong-token").status_code,401)
+    def test_mcp_body_limit(self):
+        payload={'jsonrpc':'2.0','id':1,'method':'tools/list','params':{}}
+        r=self.client.post('/mcp',json=payload,headers={"Authorization":"Bearer test-secret-token-that-is-at-least-32-bytes-long","Content-Length":str(2*1024*1024+1)})
+        self.assertEqual(r.status_code,413)
+    def test_actual_oversized_body_is_rejected_even_without_content_length(self):
+        body = b"{" + (b" " * (2 * 1024 * 1024)) + b"}"
+        r = self.client.post('/mcp', content=body, headers={"Authorization":"Bearer test-secret-token-that-is-at-least-32-bytes-long", "Content-Type":"application/json", "Transfer-Encoding":"chunked"})
+        self.assertEqual(r.status_code, 413)
+    def test_mcp_fails_closed_when_server_secret_is_unconfigured(self):
+        os.environ.pop("CONTRACT58321_MCP_BEARER_TOKEN",None)
+        payload={'jsonrpc':'2.0','id':1,'method':'tools/list','params':{}}
+        r=self.client.post('/mcp',json=payload)
+        self.assertEqual(r.status_code,503)
     def test_health_is_explicit_about_missing_live_adapter(self):
         r=self.client.get('/health'); self.assertEqual(r.status_code,200)
         d=r.json(); self.assertEqual(len(d['engines']),4)
-        self.assertIn('REQUIRES_TOKEN',d['live_data_adapter'])
+        self.assertIn('RESULTS_ONLY',d['live_data_adapter'])
         self.assertTrue(d['fail_closed'])
     def test_initialize_and_tool_discovery(self):
-        r=self.client.post('/mcp',json={'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
+        r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
-        r=self.client.post('/mcp',json={'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
+        r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
         self.assertEqual(len(r.json()['result']['tools']),3)
     def test_health_tool_call(self):
-        r=self.client.post('/mcp',json={'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
+        r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
     def test_bad_execute_payload_is_blocked_before_engine_run(self):
-        r=self.client.post('/mcp',json={'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'contract58321_execute_match','arguments':{}}})
+        r=self.post({'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'contract58321_execute_match','arguments':{}}})
         self.assertIn('error',r.json())
     def test_unknown_method(self):
-        r=self.client.post('/mcp',json={'jsonrpc':'2.0','id':5,'method':'not-a-method','params':{}})
+        r=self.post({'jsonrpc':'2.0','id':5,'method':'not-a-method','params':{}})
         self.assertEqual(r.json()['error']['code'],-32601)
 
 if __name__=='__main__': unittest.main()
