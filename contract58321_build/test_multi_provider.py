@@ -41,6 +41,34 @@ class MultiProviderTests(unittest.TestCase):
         self.assertNotIn("fake-test-key", str(result))
         self.assertNotIn("fake-pitch-key", str(result))
 
+    def test_statsbomb_open_data_checks_competition_season_identity(self):
+        class FakeClient:
+            def __init__(self, *args, **kwargs): pass
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def get(self, url, headers=None, params=None):
+                if "/matches/43/106.json" in url:
+                    body = [{"match_id":123,"home_team":{"home_team_name":"Home"},"away_team":{"away_team_name":"Away"}}]
+                elif "/events/123.json" in url:
+                    body = [{"id":"event-1","type":{"name":"Shot"}}]
+                elif "/lineups/123.json" in url:
+                    body = [{"team_id":1,"lineup":[]} ]
+                else:
+                    body = [{"competition_id":43,"season_id":106}]
+                request = httpx.Request("GET", url)
+                return httpx.Response(200, json=body, request=request)
+        with patch.dict(os.environ, {"API_FOOTBALL_KEY":"fake-test-key"}, clear=True):
+            with patch("contract58321_multi_provider.httpx.Client", return_value=FakeClient()):
+                result = acquire_multi_provider_match_evidence(
+                    api_football_fixture_id=123, home_team_id=1, away_team_id=2,
+                    season=2026, statsbomb_competition_id=43,
+                    statsbomb_season_id=106, statsbomb_match_id=123)
+        sb = result["providers"]["statsbomb_open_data"]
+        self.assertEqual(sb["field_status"]["match_identity_check"], "VERIFIED_IN_SPECIFIED_COMPETITION_SEASON")
+        self.assertEqual(sb["field_status"]["events"], "RETRIEVED")
+        self.assertEqual(sb["temporal_scope"], "HISTORICAL_ONLY_SELECTED_COMPETITIONS_NOT_LIVE_OR_COMPLETE_LEAGUE_COVERAGE")
+        self.assertIn("StatsBomb", result["statsbomb_attribution_required"])
+
     def test_rejects_same_home_and_away_team(self):
         with self.assertRaises(ValueError):
             acquire_multi_provider_match_evidence(
