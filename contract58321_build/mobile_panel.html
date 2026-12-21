@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>پنل موبایل قرارداد ۵۸۳۲۱</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#e8eef8}*{box-sizing:border-box}body{margin:0;padding:16px;max-width:760px;margin-inline:auto}.head{padding:18px 4px 12px}h1{font-size:21px;margin:0 0 8px}.muted{color:#9eacc2;font-size:13px;line-height:1.8}.card{background:#121d2e;border:1px solid #29384f;border-radius:14px;padding:15px;margin:12px 0}label{display:block;font-size:14px;margin:12px 0 7px}input,select,textarea,button{width:100%;border-radius:10px;border:1px solid #40516b;background:#0b1525;color:#f4f7fc;padding:12px;font:inherit;font-size:14px}textarea{min-height:170px;direction:ltr;text-align:left;font-family:monospace;font-size:12px;line-height:1.5}button{background:#2563eb;border:0;font-weight:bold;margin-top:12px;min-height:46px}button.secondary{background:#334155}button:disabled{opacity:.5}.row{display:flex;gap:8px}.row button{flex:1}.status{padding:10px;border-radius:9px;background:#1e293b;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.good{border:1px solid #15803d}.bad{border:1px solid #b45309}pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font-size:12px;line-height:1.55;max-height:55vh;overflow:auto;background:#08111e;padding:12px;border-radius:9px}.small{font-size:11px;color:#91a1b8}.hidden{display:none}
+</style></head>
+<body>
+<header class="head"><h1>پنل موبایل قرارداد ۵۸۳۲۱</h1><div class="muted">اتصال مستقیم و هم‌مبدأ به سرویس Render. کلید فقط در حافظه همین صفحه می‌ماند و در مرورگر ذخیره نمی‌شود.</div></header>
+<section class="card">
+<div id="connection" class="status">برای اتصال، Bearer Token سرویس را وارد کنید. این صفحه امکان خواندن یا بازیابی Secret ذخیره‌شده در Render را ندارد.</div>
+<label for="token">توکن دسترسی MCP</label><input id="token" type="password" autocomplete="off" placeholder="Bearer token" autocapitalize="off" spellcheck="false">
+<div class="row"><button id="connect">اتصال امن</button><button id="logout" class="secondary" type="button">قطع اتصال</button></div>
+</section>
+<section id="workspace" class="card hidden">
+<div class="status good" id="serverinfo">متصل</div>
+<label for="tool">ابزار اجرایی</label><select id="tool"></select>
+<div id="description" class="muted"></div>
+<label for="args">ورودی ابزار (JSON)</label><textarea id="args" spellcheck="false">{}</textarea>
+<div class="row"><button id="run">اجرای ابزار</button><button id="health" class="secondary">بررسی سلامت</button></div>
+<label>خروجی واقعی سرویس</label><pre id="output">هنوز اجرایی انجام نشده است.</pre>
+<div class="small">اجرای ابزارها مستقیماً روی سرویس انجام می‌شود. داده‌های ناموجود به‌صورت UNKNOWN باقی می‌مانند؛ این پنل به‌تنهایی تضمین‌کننده صحت پیش‌بینی یا داده T−10 نیست.</div>
+</section>
+<script>
+(()=>{'use strict';
+let bearer='',tools=[],seq=0;
+const $=id=>document.getElementById(id);
+async function rpc(method,params={}){const id=++seq;const res=await fetch('/mcp',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+bearer,'Accept':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id,method,params})});const body=await res.json().catch(()=>({error:{message:'پاسخ JSON معتبر نیست'}}));if(!res.ok)throw new Error((body.error&&body.error.message)||('HTTP '+res.status));if(body.error)throw new Error(body.error.message||'RPC error');return body.result;}
+function showStatus(msg,ok){$('connection').textContent=msg;$('connection').className='status '+(ok?'good':'bad');}
+function pretty(v){return JSON.stringify(v,null,2);}
+async function connect(){const candidate=$('token').value.trim();if(candidate.length<32){showStatus('توکن معتبر نیست یا کوتاه است.',false);return;}bearer=candidate;$('connect').disabled=true;try{const init=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'58321-mobile-panel',version:'1.0.0'}});await rpc('notifications/initialized');const list=await rpc('tools/list');tools=list.tools||[];$('tool').innerHTML='';for(const t of tools){const o=document.createElement('option');o.value=t.name;o.textContent=t.name;$('tool').appendChild(o);}if(!tools.length)throw new Error('ابزاری از سرور دریافت نشد');$('workspace').classList.remove('hidden');$('serverinfo').textContent='اتصال برقرار شد · '+((init.serverInfo&&init.serverInfo.version)||'نسخه نامشخص')+' · '+tools.length+' ابزار';$('tool').dispatchEvent(new Event('change'));showStatus('اتصال موفق؛ کلید فقط در حافظه موقت صفحه نگهداری می‌شود.',true);$('token').value='';}catch(e){bearer='';showStatus('اتصال ناموفق: '+e.message,false);}finally{$('connect').disabled=false;}}
+function selected(){return tools.find(t=>t.name===$('tool').value);}
+$('tool').addEventListener('change',()=>{const t=selected();$('description').textContent=t?t.description:'';$('args').value=pretty({});});
+$('connect').addEventListener('click',connect);
+$('logout').addEventListener('click',()=>{bearer='';tools=[];$('workspace').classList.add('hidden');$('tool').innerHTML='';$('output').textContent='اتصال قطع شد.';showStatus('توکن از حافظه صفحه پاک شد.',true);});
+$('run').addEventListener('click',async()=>{const t=selected();if(!t||!bearer)return;let args;try{args=JSON.parse($('args').value||'{}');}catch(e){$('output').textContent='JSON نامعتبر: '+e.message;return;}if(!args||Array.isArray(args)||typeof args!=='object'){$('output').textContent='ورودی باید یک شیء JSON باشد.';return;}$('run').disabled=true;$('output').textContent='در حال اجرا…';try{const result=await rpc('tools/call',{name:t.name,arguments:args});$('output').textContent=pretty(result.structuredContent||result.content||result);}catch(e){$('output').textContent='خطا: '+e.message;}finally{$('run').disabled=false;}});
+$('health').addEventListener('click',async()=>{try{const r=await rpc('tools/call',{name:'contract58321_health',arguments:{}});$('output').textContent=pretty(r.structuredContent||r.content||r);}catch(e){$('output').textContent='خطا: '+e.message;}});
+})();
+</script></body></html>
