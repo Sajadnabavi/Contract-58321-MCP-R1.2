@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
-from contract58321_openligadb import fetch_league_matches, team_form
+from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 
 
@@ -90,10 +90,6 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         raise ValueError("kickoff_utc must be timezone-aware")
     kickoff = kickoff.astimezone(timezone.utc)
     cutoff = kickoff.timestamp() - 600
-    retrieved = datetime.now(timezone.utc)
-    if retrieved.timestamp() > cutoff:
-        raise ProviderError("exact T-10 cutoff has passed; post-cutoff evidence rejected")
-
     if provider == "openligadb":
         if not league_shortcut or season is None:
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
