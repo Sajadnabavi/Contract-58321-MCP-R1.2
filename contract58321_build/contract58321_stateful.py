@@ -220,10 +220,20 @@ def run_stateful_mc(cfg: MatchConfig) -> dict:
             "state_path_rates": {k:v/cfg.simulations for k,v in state_counts.items()},
             "consumed_effects": [{"key":e.key,"source_id":e.source_id,"status":e.evidence_status,
                                   "consumer":e.consumer,"log_rate_effect":e.log_rate_effect,
-                                  "uncertainty":e.uncertainty} for e in cfg.effects],
+                                  "uncertainty":e.uncertainty,"validation_model_id":e.validation_model_id,
+                                  "validation_id":e.validation_id,"validation_holdout_n":e.validation_holdout_n,
+                                  "validation_baseline_brier":e.validation_baseline_brier,
+                                  "validation_model_brier":e.validation_model_brier,
+                                  "validation_baseline_logloss":e.validation_baseline_logloss,
+                                  "validation_model_logloss":e.validation_model_logloss} for e in cfg.effects],
             "interventions": [{"minute":i.minute,"team":i.team,"label":i.label,"source_id":i.source_id,
                                "status":i.evidence_status,"home_delta":i.home_log_rate_delta,
-                               "away_delta":i.away_log_rate_delta} for i in cfg.interventions],
+                               "away_delta":i.away_log_rate_delta,"validation_model_id":i.validation_model_id,
+                               "validation_id":i.validation_id,"validation_holdout_n":i.validation_holdout_n,
+                               "validation_baseline_brier":i.validation_baseline_brier,
+                               "validation_model_brier":i.validation_model_brier,
+                               "validation_baseline_logloss":i.validation_baseline_logloss,
+                               "validation_model_logloss":i.validation_model_logloss} for i in cfg.interventions],
             "scope": "STATEFUL_HAZARD_SCENARIO_ENGINE_NOT_EMPIRICALLY_CALIBRATED"}
 
 
