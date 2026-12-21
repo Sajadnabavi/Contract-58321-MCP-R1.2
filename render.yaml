@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: contract58321-mcp
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./contract58321_build/Dockerfile
+    dockerContext: ./contract58321_build
+    healthCheckPath: /health
+    envVars:
+      - key: CONTRACT58321_MCP_BEARER_TOKEN
+        generateValue: true
+      - key: FOOTBALL_DATA_TOKEN
+        sync: false
