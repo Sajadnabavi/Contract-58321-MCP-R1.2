@@ -84,6 +84,14 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertTrue(got["historical_only"])
         self.assertIn("not a current or probable lineup", " ".join(got["limitations"]).lower())
 
+    def test_missing_xg_is_unknown_not_zero(self):
+        got = extract_match_features(MATCH, [], [
+            {"team_id": 10, "team_name": "Home FC", "lineup": []},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ])
+        self.assertIsNone(got["team_features"]["10"]["xg"])
+        self.assertEqual(got["team_features"]["10"]["xg_observed_shots"], 0)
+
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
         with self.assertRaises(StatsBombOpenDataError):
