@@ -124,11 +124,11 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         raise StatsBombOpenDataError("match lacks stable home/away team IDs")
     team_rows = {
         home_id: {"team_id": home_id, "team": home.get("home_team_name"), "shots": 0, "xg": 0.0,
-                  "goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
+                  "shot_event_goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
                   "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
                   "duels": 0, "cards": 0},
         away_id: {"team_id": away_id, "team": away.get("away_team_name"), "shots": 0, "xg": 0.0,
-                  "goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
+                  "shot_event_goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
                   "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
                   "duels": 0, "cards": 0},
     }
@@ -143,9 +143,9 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         if key not in player_rows:
             player_rows[key] = {"team_id": team_id, "player_id": player["id"],
                                 "player": player.get("name"), "shots": 0, "xg": 0.0,
-                                "goals": 0, "passes": 0, "completed_passes": 0,
+                                "shot_event_goals": 0, "passes": 0, "completed_passes": 0,
                                 "pressures": 0, "interceptions": 0, "duels": 0,
-                                "cards": 0, "event_count": 0}
+                                "card_events": 0, "event_count": 0}
         return player_rows[key]
 
     for event in events:
@@ -170,13 +170,13 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                 team["xg"] += float(xg)
             outcome = (shot.get("outcome") or {}).get("name")
             if outcome == "Goal":
-                team["goals"] += 1
+                team["shot_event_goals"] += 1
             if player is not None:
                 player["shots"] += 1
                 if isinstance(xg, (int, float)):
                     player["xg"] += float(xg)
                 if outcome == "Goal":
-                    player["goals"] += 1
+                    player["shot_event_goals"] += 1
         elif kind == "Pass":
             pas = event.get("pass") or {}
             team["passes"] += 1
@@ -205,7 +205,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             foul = event.get("foul_committed") or {}
             if foul.get("card"):
                 team["cards"] += 1
-                if player is not None: player["cards"] += 1
+                if player is not None: player["card_events"] += 1
 
     match_end_seconds = max_elapsed_seconds
     if match_end_seconds <= 0:
@@ -237,8 +237,8 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
             player.update({k: event_player.get(k, 0) for k in
-                           ("shots", "xg", "goals", "passes", "completed_passes",
-                            "pressures", "interceptions", "duels", "event_count")})
+                           ("shots", "xg", "shot_event_goals", "passes", "completed_passes",
+                            "pressures", "interceptions", "duels", "card_events", "event_count")})
             team_players.append(player)
             all_players.append(player)
         team_lineups[tid] = team_players
@@ -258,6 +258,9 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             "competition": (match.get("competition") or {}).get("competition_name"),
             "season": (match.get("season") or {}).get("season_name"),
             "match_week": match.get("match_week"),
+            "final_score_from_match_record": {"home": match.get("home_score"), "away": match.get("away_score")},
+            "match_data_last_updated_raw": match.get("last_updated"),
+            "match_360_last_updated_raw": match.get("last_updated_360"),
         },
         "team_features": {str(k): v for k, v in team_rows.items()},
         "player_features": all_players,
