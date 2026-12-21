@@ -215,10 +215,13 @@ def main() -> int:
     p.add_argument("--provider", choices=("openligadb", "football-data"), default=os.getenv("AMD257_PROVIDER", "openligadb"))
     p.add_argument("--league-shortcut", default=os.getenv("OPENLIGADB_LEAGUE", "bl1"))
     p.add_argument("--season", type=int, default=int(os.getenv("OPENLIGADB_SEASON", "2026")))
+    p.add_argument("--home-team-name", default=os.getenv("HOME_TEAM_NAME"))
+    p.add_argument("--away-team-name", default=os.getenv("AWAY_TEAM_NAME"))
     a = p.parse_args()
     token = os.getenv("FOOTBALL_DATA_TOKEN")
     required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), os.getenv("KICKOFF_UTC")]
-    if (a.provider == "football-data" and not token) or any(x is None for x in required):
+    names_mode = bool(a.home_team_name and a.away_team_name and a.provider == "openligadb")
+    if (a.provider == "football-data" and not token) or (not names_mode and any(x is None for x in required)):
         result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",
                   "missing": [name for name, value in [
                       ("FOOTBALL_DATA_TOKEN" if a.provider == "football-data" else "provider_credentials", token or "not_required"), ("HOME_TEAM_ID", required[0]),
@@ -228,9 +231,13 @@ def main() -> int:
         exit_code = 2
     else:
         try:
-            result = run_pipeline(int(required[0]), int(required[1]), required[2],
-                                  token=token, mc_samples=a.mc_samples, provider=a.provider,
-                                  league_shortcut=a.league_shortcut, season=a.season)
+            if names_mode:
+                result = run_pipeline_by_names(a.home_team_name, a.away_team_name,
+                    a.league_shortcut, a.season, kickoff_utc=required[2], mc_samples=a.mc_samples)
+            else:
+                result = run_pipeline(int(required[0]), int(required[1]), required[2],
+                                      token=token, mc_samples=a.mc_samples, provider=a.provider,
+                                      league_shortcut=a.league_shortcut, season=a.season)
             exit_code = 0
         except Exception as exc:
             result = {"contract": "58321", "status": "PARTIAL_DATA_OR_TIMING",
