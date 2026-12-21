@@ -173,56 +173,6 @@ def _statsbomb_open_data(client: httpx.Client, competition_id: int,
     }
 
 
-def _statsbomb_open_data(client: httpx.Client, competition_id: int,
-                         season_id: int, match_id: int) -> dict[str, Any]:
-    """Fetch a historical StatsBomb open-data match; only published matches are available."""
-    base = "https://raw.githubusercontent.com/statsbomb/open-data/master/data"
-    paths = {
-        "competitions_catalogue": "competitions.json",
-        "season_matches": f"matches/{competition_id}/{season_id}.json",
-        "events": f"events/{match_id}.json",
-        "lineups": f"lineups/{match_id}.json",
-    }
-    data, ledger, statuses = {}, [], {}
-    for field, path in paths.items():
-        try:
-            payload, retrieved = _get_json(client, base, path, headers={})
-            data[field] = payload
-            ledger.append({
-                "source_id": f"statsbomb-open-data:{field}:{match_id}",
-                "provider": "StatsBomb Open Data",
-                "url": base + "/" + path,
-                "retrieved_at_utc": retrieved,
-                "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA",
-                "http_status": 200,
-                "license_note": "Public research dataset; attribute StatsBomb and follow repository terms.",
-            })
-            statuses[field] = "RETRIEVED"
-        except (httpx.HTTPError, EvidenceProviderError) as exc:
-            statuses[field] = "UNAVAILABLE_OR_NOT_IN_OPEN_DATA"
-            data[field] = {"status": "UNAVAILABLE", "reason": str(exc)}
-    matches = data.get("season_matches", [])
-    if isinstance(matches, list):
-        match = next((x for x in matches if int(x.get("match_id", -1)) == match_id), None)
-    else:
-        match = None
-    if match is None and statuses.get("season_matches") == "RETRIEVED":
-        statuses["match_identity_check"] = "MATCH_ID_NOT_IN_SPECIFIED_COMPETITION_SEASON"
-        data["events"] = {"status": "REJECTED_IDENTITY_MISMATCH"}
-        data["lineups"] = {"status": "REJECTED_IDENTITY_MISMATCH"}
-        ledger = [x for x in ledger if not x["source_id"].endswith((":events:" + str(match_id), ":lineups:" + str(match_id)))]
-    else:
-        statuses["match_identity_check"] = "VERIFIED_IN_SPECIFIED_COMPETITION_SEASON" if match else "UNKNOWN"
-    return {
-        "status": "PARTIAL" if any(v != "RETRIEVED" and v != "VERIFIED_IN_SPECIFIED_COMPETITION_SEASON" for v in statuses.values()) else "RETRIEVED",
-        "provider": "StatsBomb Open Data",
-        "temporal_scope": "HISTORICAL_ONLY_SELECTED_COMPETITIONS_NOT_LIVE_OR_COMPLETE_LEAGUE_COVERAGE",
-        "field_status": statuses,
-        "matched_fixture": match,
-        "source_ledger": ledger,
-        "data": data,
-    }
-
 def acquire_multi_provider_match_evidence(
     *, api_football_fixture_id: int, home_team_id: int, away_team_id: int,
     season: int, pitchapi_match_id: str | None = None,
@@ -245,13 +195,13 @@ def acquire_multi_provider_match_evidence(
             "status": "NOT_REQUESTED_MATCH_ID_MISSING", "provider": "PitchAPI", "data": {}}
         statsbomb = _statsbomb_open_data(client, statsbomb_competition_id, statsbomb_season_id, statsbomb_match_id) if all(sb_ids) else {
             "status": "NOT_REQUESTED_IDS_MISSING", "provider": "StatsBomb Open Data", "data": {}}
-    ledger = api.get("source_ledger", []) + pitch.get("source_ledger", []) + statsbomb.get("source_ledger", []) + statsbomb.get("source_ledger", [])
+    ledger = api.get("source_ledger", []) + pitch.get("source_ledger", []) + statsbomb.get("source_ledger", [])
     api_fields = api.get("field_status", {})
     pitch_fields = pitch.get("field_status", {})
     return {
         "contract": "58321",
         "module": "MULTI_PROVIDER_MATCH_EVIDENCE_ACQUISITION",
-        "status": "EXECUTED_PARTIAL" if ledger else "NOT_CONNECTED_NO_PROVIDER_CREDENTIALS",
+        "status": "EXECUTED_PARTIAL" if ledger else ("NOT_CONNECTED_NO_PROVIDER_CREDENTIALS" if api.get("status") == "NOT_CONNECTED_KEY_REQUIRED" and pitch.get("status") == "NOT_CONNECTED_KEY_REQUIRED" and statsbomb.get("status") == "NOT_REQUESTED_IDS_MISSING" else "NO_EVIDENCE_RETURNED"),
         "started_at_utc": started,
         "completed_at_utc": _now(),
         "identity": {"api_football_fixture_id": api_football_fixture_id,
