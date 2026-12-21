@@ -82,7 +82,7 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(substitute["substitution_on_seconds"], [3600])
         self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
         self.assertTrue(got["historical_only"])
-        self.assertIn("not a current or probable lineup", " ".join(got["limitations"]).lower())
+        self.assertIn("never use as a current or probable lineup", " ".join(got["limitations"]).lower())
 
     def test_missing_xg_is_unknown_not_zero(self):
         got = extract_match_features(MATCH, [], [
