@@ -137,6 +137,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
     player_rows: dict[tuple[int, int], dict] = {}
     event_counts = {}
     max_elapsed_seconds = 0
+    observed_match_end_seconds = None
 
     def player_row(team_id: int, player: dict | None) -> dict | None:
         if not player or not isinstance(player.get("id"), int):
@@ -156,7 +157,10 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         minute = event.get("minute")
         second = event.get("second", 0)
         if isinstance(minute, int) and isinstance(second, (int, float)):
-            max_elapsed_seconds = max(max_elapsed_seconds, minute * 60 + int(second))
+            elapsed = minute * 60 + int(second)
+            max_elapsed_seconds = max(max_elapsed_seconds, elapsed)
+            if kind in {"Half End", "Match End", "Full Time"}:
+                observed_match_end_seconds = max(observed_match_end_seconds or 0, elapsed)
         tid = _team_id(event)
         if tid not in team_rows:
             continue
@@ -211,7 +215,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                 team["cards"] += 1
                 if player is not None: player["card_events"] += 1
 
-    match_end_seconds = max_elapsed_seconds if max_elapsed_seconds > 0 else None
+    match_end_seconds = observed_match_end_seconds
     team_lineups = {}
     all_players = []
     for lineup in lineups:
@@ -303,6 +307,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         "event_type_counts": event_counts,
         "event_coverage_status": "OBSERVED_EVENT_ROWS" if events else "UNKNOWN_NO_EVENT_ROWS",
         "match_end_seconds_observed": match_end_seconds,
+        "max_event_seconds_observed": max_elapsed_seconds if max_elapsed_seconds > 0 else None,
         "sources": [x for x in (event_source, lineup_source) if x],
         "limitations": [
             "Historical dataset only; never use as a current or probable lineup for a future fixture",
