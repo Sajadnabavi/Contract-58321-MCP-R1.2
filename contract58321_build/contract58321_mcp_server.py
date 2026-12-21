@@ -19,6 +19,7 @@ from contract58321_runtime import EvidenceValue, TeamPathway, TacticalInterventi
 from contract58321_stateful import Effect, Intervention, MatchConfig
 from contract58321_football_data_adapter import acquire_run2l_samples, ProviderError
 from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
+from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
 
 APP_VERSION = "58321-MCP-0.3.0"
@@ -157,7 +158,8 @@ TOOLS=[
  {"name":"contract58321_acquire_team_form","description":"Fetch up to five recent eligible home matches for the home team and five recent eligible away matches for the away team from football-data.org v4. Requires FOOTBALL_DATA_TOKEN and team IDs. Results-only evidence; never claims lineups, player data, tactical stats or an exact T-10 snapshot.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"}},"required":["home_team_id","away_team_id","kickoff_utc"],"additionalProperties":False}},
  {"name":"contract58321_execute_amd257_by_team_names","description":"Resolve exact home/away team names from a free OpenLigaDB league-season snapshot, identify the next matching fixture if kickoff is omitted, and execute the AMD257 results-only Run1/Run2-L pipeline only if the captured source timestamp is inside the strict T-10 ±2-second gate. Fails closed for ambiguous names, missing fixtures, insufficient samples, or non-T-10 timing. Not the four-engine tactical consensus.","inputSchema":{"type":"object","properties":{"home_team_name":{"type":"string","minLength":1},"away_team_name":{"type":"string","minLength":1},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"kickoff_utc":{"type":"string"},"mc_samples":{"type":"integer","minimum":1000,"maximum":1000000}},"required":["home_team_name","away_team_name","league_shortcut","season"],"additionalProperties":False}},
  {"name":"contract58321_execute_amd257_prediction","description":"Execute the real AMD257 results-only Run1 and independently constructed Run2-L pipeline using free OpenLigaDB data. Requires team IDs, timezone-aware kickoff UTC, league shortcut and season. Enforces pre-T-10 retrieval cutoff, five recent all-venue samples for Run1 and five home/away venue-specific samples for Run2-L. Does not claim exact T-10 capture, tactical/player data or calibration.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"mc_samples":{"type":"integer","minimum":1000,"maximum":1000000}},"required":["home_team_id","away_team_id","kickoff_utc","league_shortcut","season"],"additionalProperties":False}},
- {"name":"contract58321_acquire_openligadb_league","description":"Fetch fixtures and published match results from the free, unauthenticated OpenLigaDB API for a league season. Community-maintained data; results/fixtures only, not T-10 evidence, lineups, xG or tactical data.","inputSchema":{"type":"object","properties":{"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000}},"required":["league_shortcut","season"],"additionalProperties":False}}
+ {"name":"contract58321_acquire_openligadb_league","description":"Fetch fixtures and published match results from the free, unauthenticated OpenLigaDB API for a league season. Community-maintained data; results/fixtures only, not T-10 evidence, lineups, xG or tactical data.","inputSchema":{"type":"object","properties":{"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000}},"required":["league_shortcut","season"],"additionalProperties":False}},
+ {"name":"contract58321_build_free_match_features","description":"Acquire five recent home matches for the home team and five recent away matches for the away team from free OpenLigaDB data; also build recent all-venue Run1 samples and transparent results-only derived features. No token required. Not a four-engine tactical prediction and not exact T-10 evidence.","inputSchema":{"type":"object","properties":{"home_team_name":{"type":"string","minLength":1},"away_team_name":{"type":"string","minLength":1},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"kickoff_utc":{"type":"string"}},"required":["home_team_name","away_team_name","league_shortcut","season","kickoff_utc"],"additionalProperties":False}}
 ]
 
 
@@ -166,7 +168,7 @@ def _health():
     return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Football-Data.org_RESULTS_ONLY_REQUIRES_TOKEN",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/health")
 def health(): return _health()
@@ -199,6 +201,8 @@ async def mcp(request: Request):
             elif name=="contract58321_execute_match": payload=execute_tool(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
+            elif name=="contract58321_build_free_match_features":
+                payload=build_openligadb_features(args["home_team_name"],args["away_team_name"],args["league_shortcut"],int(args["season"]),args["kickoff_utc"])
             elif name=="contract58321_execute_amd257_by_team_names":
                 payload=run_amd257_prediction_by_names(
                     args["home_team_name"], args["away_team_name"], args["league_shortcut"],
