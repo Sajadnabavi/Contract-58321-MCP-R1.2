@@ -1,0 +1,212 @@
+"""Contract 58321 stateless MCP/HTTP bridge.
+
+This server exposes the existing four numerical engines through MCP Streamable
+HTTP JSON-RPC and a health endpoint. It is not a data provider: REAL_MATCH
+execution is fail-closed and requires complete provenance-bearing inputs.
+"""
+from __future__ import annotations
+import os, json, traceback, hashlib, hmac
+from dataclasses import fields, asdict, is_dataclass
+from typing import Any
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from contract58321_engine import execute_integrated_engines
+from contract58321_evidence import EvidenceGateError
+from contract58321_native import RunConfig
+from contract58321_pathways import PathwaySignal
+from contract58321_runtime import EvidenceValue, TeamPathway, TacticalIntervention, EventModel
+from contract58321_stateful import Effect, Intervention, MatchConfig
+from contract58321_football_data_adapter import acquire_run2l_samples, ProviderError
+
+APP_VERSION = "58321-MCP-0.3.0"
+MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
+app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
+
+
+def _authorize_mcp(request: Request):
+    """Require a deployment secret; never expose an unauthenticated execution API."""
+    expected = os.getenv("CONTRACT58321_MCP_BEARER_TOKEN", "")
+    if len(expected) < 32:
+        return JSONResponse({"error": "MCP authentication is not configured; service is fail-closed"}, status_code=503)
+    supplied = request.headers.get("authorization", "")
+    prefix = "Bearer "
+    if not supplied.startswith(prefix) or not hmac.compare_digest(supplied[len(prefix):], expected):
+        return JSONResponse({"error": "Unauthorized"}, status_code=401, headers={"WWW-Authenticate": "Bearer"})
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > MAX_MCP_BODY_BYTES:
+                return JSONResponse({"error": "Request body too large"}, status_code=413)
+        except ValueError:
+            return JSONResponse({"error": "Invalid Content-Length"}, status_code=400)
+    return None
+
+
+def _only_fields(cls, data):
+    if not isinstance(data, dict):
+        raise ValueError(f"{cls.__name__} must be a JSON object")
+    allowed = {f.name for f in fields(cls)}
+    extra = set(data) - allowed
+    if extra:
+        raise ValueError(f"{cls.__name__}: unknown fields {sorted(extra)}")
+    return cls(**data)
+
+
+def _evidence_value(x): return _only_fields(EvidenceValue, x)
+def _team_pathway(x):
+    d=dict(x); d["access_per90"]=_evidence_value(d["access_per90"]); d["chance_quality"]=_evidence_value(d["chance_quality"])
+    d["conversion_multiplier"]=_evidence_value(d["conversion_multiplier"]); d["prevention"]=_evidence_value(d["prevention"])
+    return _only_fields(TeamPathway,d)
+def _tactical_intervention(x): return _only_fields(TacticalIntervention,x)
+def _event_model(x):
+    d=dict(x); d["home"]=_team_pathway(d["home"]); d["away"]=_team_pathway(d["away"])
+    d["interventions"]=tuple(_tactical_intervention(v) for v in d.get("interventions",[]))
+    return _only_fields(EventModel,d)
+def _match_config(x):
+    d=dict(x); d["effects"]=tuple(_only_fields(Effect,v) for v in d.get("effects",[]))
+    d["interventions"]=tuple(_only_fields(Intervention,v) for v in d.get("interventions",[]))
+    return _only_fields(MatchConfig,d)
+def _run_config(x): return _only_fields(RunConfig,x)
+def _pathway_signal(x): return _only_fields(PathwaySignal,x)
+
+
+def _canonical_hash(obj):
+    if is_dataclass(obj): obj=asdict(obj)
+    raw=json.dumps(obj,sort_keys=True,separators=(",",":"),default=str,allow_nan=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _validate_input_bindings(manifest, payloads):
+    """Bind every numeric engine payload to evidence IDs and immutable hashes."""
+    bindings=manifest.get("engine_input_bindings")
+    consumers=manifest.get("engine_consumers") or {}
+    required=("native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc")
+    if not isinstance(bindings,dict) or set(bindings)!=set(required):
+        raise ValueError("engine_input_bindings must contain exactly the four engine namespaces")
+    for engine in required:
+        b=bindings[engine]
+        if set(b)!={"run1_sha256","run2l_sha256","run1_evidence_record_ids","run2l_evidence_record_ids"}:
+            raise ValueError(f"{engine}: invalid input-binding schema")
+        if b["run1_sha256"]!=_canonical_hash(payloads[engine]["run1"]) or b["run2l_sha256"]!=_canonical_hash(payloads[engine]["run2l"]):
+            raise ValueError(f"{engine}: engine payload hash does not match the evidence manifest")
+        allowed=set(consumers.get(engine,[]))
+        for k in ("run1_evidence_record_ids","run2l_evidence_record_ids"):
+            ids=b[k]
+            if not isinstance(ids,list) or not ids or not set(ids).issubset(allowed):
+                raise ValueError(f"{engine}: {k} must reference records assigned to this consumer")
+
+
+def _validate_model_source_links(manifest, pathway_signals, event_models, stateful_configs):
+    source_map={x.get("source_id"):x for x in manifest.get("sources",[]) if x.get("source_id")}
+    for sig in pathway_signals:
+        src=source_map.get(sig.source_id)
+        if not src or src.get("url")!=sig.source_url:
+            raise ValueError(f"pathway source {sig.source_id} is not bound to the evidence source ledger")
+    for model in event_models:
+        for profile in (model.home,model.away):
+            for ev in (profile.access_per90,profile.chance_quality,profile.conversion_multiplier,profile.prevention):
+                src=source_map.get(ev.source_id)
+                if not src or src.get("url")!=ev.source_url:
+                    raise ValueError(f"event-runtime source {ev.source_id} is not bound to the evidence source ledger")
+        for intervention in model.interventions:
+            src=source_map.get(intervention.source_id)
+            if not src or src.get("url")!=intervention.source_url:
+                raise ValueError(f"intervention source {intervention.source_id} is not bound to the evidence source ledger")
+    for cfg in stateful_configs:
+        for effect in cfg.effects:
+            if effect.source_id not in source_map:
+                raise ValueError(f"stateful effect source {effect.source_id} is not bound to the evidence source ledger")
+        for intervention in cfg.interventions:
+            if intervention.source_id not in source_map:
+                raise ValueError(f"stateful intervention source {intervention.source_id} is not bound to the evidence source ledger")
+
+
+def execute_tool(args: dict) -> dict:
+    required={"evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals",
+      "pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"}
+    if not isinstance(args,dict) or set(args)!=required:
+        raise ValueError(f"arguments must contain exactly: {sorted(required)}")
+    native1=_run_config(args["native_run1"]); native2=_run_config(args["native_run2l"])
+    path1=_run_config(args["pathway_run1"]); path2=_run_config(args["pathway_run2l"])
+    sig1=[_pathway_signal(x) for x in args["pathway_run1_signals"]]; sig2=[_pathway_signal(x) for x in args["pathway_run2l_signals"]]
+    event1=_event_model(args["event_run1"]); event2=_event_model(args["event_run2l"])
+    state1=_match_config(args["stateful_run1"]); state2=_match_config(args["stateful_run2l"])
+    payloads={
+      "native_score_core":{"run1":native1,"run2l":native2},
+      "scoring_conceding_pathways":{"run1":{"config":path1,"signals":sig1},"run2l":{"config":path2,"signals":sig2}},
+      "event_player_coach_bench_runtime":{"run1":event1,"run2l":event2},
+      "stateful_tactical_mc":{"run1":state1,"run2l":state2}}
+    manifest=args["evidence_manifest"]
+    _validate_input_bindings(manifest,payloads)
+    _validate_model_source_links(manifest,[*sig1,*sig2],[event1,event2],[state1,state2])
+    result=execute_integrated_engines(
+      evidence_manifest=manifest,
+      native_run1=native1,native_run2l=native2,
+      pathway_run1=path1,pathway_run1_signals=sig1,
+      pathway_run2l=path2,pathway_run2l_signals=sig2,
+      event_run1=event1,event_run2l=event2,
+      stateful_run1=state1,stateful_run2l=state2)
+    return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
+
+TOOLS=[
+ {"name":"contract58321_health","description":"Read-only readiness and version check for the Contract 58321 four-engine service. Does not imply live data availability.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
+ {"name":"contract58321_execute_match","description":"Execute the four real numerical engines with provenance-validated pre-match evidence. Fail-closed: requires REAL_MATCH manifest, exact T-10 snapshot, five recent home-team home matches, five recent away-team away matches, and fully typed engine inputs. Never fabricates missing values.","inputSchema":{"type":"object","properties":{"evidence_manifest":{"type":"object"},"native_run1":{"type":"object"},"native_run2l":{"type":"object"},"pathway_run1":{"type":"object"},"pathway_run1_signals":{"type":"array","items":{"type":"object"}},"pathway_run2l":{"type":"object"},"pathway_run2l_signals":{"type":"array","items":{"type":"object"}},"event_run1":{"type":"object"},"event_run2l":{"type":"object"},"stateful_run1":{"type":"object"},"stateful_run2l":{"type":"object"}},"required":["evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals","pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"],"additionalProperties":False}},
+ {"name":"contract58321_acquire_team_form","description":"Fetch up to five recent eligible home matches for the home team and five recent eligible away matches for the away team from football-data.org v4. Requires FOOTBALL_DATA_TOKEN and team IDs. Results-only evidence; never claims lineups, player data, tactical stats or an exact T-10 snapshot.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"}},"required":["home_team_id","away_team_id","kickoff_utc"],"additionalProperties":False}}
+]
+
+
+def _health():
+    auth_configured = len(os.getenv("CONTRACT58321_MCP_BEARER_TOKEN", "")) >= 32
+    return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"FOOTBALL_DATA_ORG_RESULTS_ONLY_REQUIRES_TOKEN",
+            "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
+            "t_minus_10_capture":"NOT_IMPLEMENTED",
+            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+
+@app.get("/health")
+def health(): return _health()
+
+@app.post("/mcp")
+async def mcp(request: Request):
+    auth_error = _authorize_mcp(request)
+    if auth_error is not None:
+        return auth_error
+    try:
+        raw_body = await request.body()
+        if len(raw_body) > MAX_MCP_BODY_BYTES:
+            return JSONResponse({"error": "Request body too large"}, status_code=413)
+        msg = json.loads(raw_body)
+    except Exception:
+        return JSONResponse({"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"Parse error"}},status_code=400)
+    if not isinstance(msg,dict) or msg.get("jsonrpc")!="2.0" or "method" not in msg:
+        return JSONResponse({"jsonrpc":"2.0","id":msg.get("id") if isinstance(msg,dict) else None,"error":{"code":-32600,"message":"Invalid Request"}},status_code=400)
+    mid=msg.get("id"); method=msg["method"]; params=msg.get("params") or {}
+    if method.startswith("notifications/"):
+        return JSONResponse({},status_code=202)
+    try:
+        if method=="initialize":
+            result={"protocolVersion":params.get("protocolVersion","2025-03-26"),"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"contract58321","version":APP_VERSION}}
+        elif method=="ping": result={}
+        elif method=="tools/list": result={"tools":TOOLS}
+        elif method=="tools/call":
+            name=params.get("name"); args=params.get("arguments") or {}
+            if name=="contract58321_health": payload=_health()
+            elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
+            else: return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32602,"message":"Unknown tool"}})
+            result={"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],"structuredContent":payload,"isError":False}
+        else:
+            return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32601,"message":f"Method not found: {method}"}})
+        return JSONResponse({"jsonrpc":"2.0","id":mid,"result":result}) if mid is not None else JSONResponse({},status_code=202)
+    except Exception as exc:
+        # Do not leak stack traces or credentials through MCP.
+        code=-32000
+        # Do not echo arbitrary exception text from providers or payloads.
+        safe_message = "Request rejected or execution failed; inspect server-side diagnostics."
+        if isinstance(exc, (ValueError, EvidenceGateError)):
+            safe_message = str(exc)[:500]
+        return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":code,"message":safe_message,"data":{"type":type(exc).__name__}}})
+
+if __name__=="__main__":
+    import uvicorn
+    uvicorn.run("contract58321_mcp_server:app",host="0.0.0.0",port=int(os.getenv("PORT","8000")))
