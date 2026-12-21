@@ -278,6 +278,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                     unresolved_interval_timing = True
                     invalid_position_interval = True
             dismissal_interval_conflict = False
+            dismissal_cap_applied = False
             if dismissal_time_seconds is not None:
                 for interval in intervals:
                     if interval["start_seconds"] is not None and interval["start_seconds"] > dismissal_time_seconds:
@@ -286,6 +287,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                         dismissal_interval_conflict = True
                     if interval["end_seconds"] is None and interval["start_seconds"] is not None and interval["start_seconds"] <= dismissal_time_seconds:
                         interval["end_seconds"] = dismissal_time_seconds
+                        dismissal_cap_applied = True
             unknown_position_start = any(x["start_seconds"] is None for x in intervals)
             unknown_match_end = any(x["end_seconds"] is None for x in intervals)
             invalid_position_interval = any(
@@ -316,6 +318,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "substitution_off_seconds": substitution_off,
                       "dismissed": bool(dismissal_cards),
                       "dismissal_time_seconds": dismissal_time_seconds,
+                      "minutes_capped_at_dismissal": dismissal_cap_applied,
                       "minutes_derived": round(minutes, 2) if minutes is not None else None,
                       "minutes_status": ("DISMISSAL_TIME_UNKNOWN" if dismissal_time_unresolved else
                                          "CONFLICTING_POST_DISMISSAL_POSITION_INTERVALS" if dismissal_interval_conflict else
@@ -323,6 +326,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                                          "UNKNOWN_POSITION_START" if unknown_position_start else
                                          "UNKNOWN_MATCH_END_TIME" if unknown_match_end else
                                          "INVALID_POSITION_INTERVAL_ORDER" if invalid_position_interval else
+                                         "DERIVED_WITH_DISMISSAL_CAP" if dismissal_cap_applied else
                                          "DERIVED_FROM_POSITION_INTERVALS"),
                       "positions": intervals, "cards": card_rows}
             event_player = player_rows.get((tid, p.get("player_id")), {})
