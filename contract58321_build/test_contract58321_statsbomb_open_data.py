@@ -30,6 +30,10 @@ class StatsBombAdapterTests(unittest.TestCase):
 
     def test_event_lineup_features_and_coach_identity_are_derived(self):
         events = [
+            {"type": {"name": "Starting XI"}, "team": {"id": 10}, "minute": 0, "second": 0,
+             "tactics": {"formation": 3511, "lineup": [{
+                 "player": {"id": 1, "name": "Striker"},
+                 "position": {"name": "Center Forward"}, "jersey_number": 9}]}},
             {"type": {"name": "Shot"}, "team": {"id": 10},
              "player": {"id": 1, "name": "Striker"}, "minute": 30, "second": 0,
              "shot": {"statsbomb_xg": 0.42, "outcome": {"name": "Goal"}}},
@@ -81,6 +85,8 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(substitute["minutes_derived"], 30.0)
         self.assertEqual(substitute["substitution_on_seconds"], [3600])
         self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
+        self.assertEqual(got["tactical_shape_events"][0]["formation"], 3511)
+        self.assertEqual(got["tactical_shape_events"][0]["lineup_roles"][0]["position"], "Center Forward")
         self.assertTrue(got["historical_only"])
         self.assertIn("never use as a current or probable lineup", " ".join(got["limitations"]).lower())
 
