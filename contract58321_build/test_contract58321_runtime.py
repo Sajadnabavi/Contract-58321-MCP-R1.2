@@ -28,9 +28,19 @@ class RuntimeTests(unittest.TestCase):
         self.assertAlmostEqual(sum(a['probabilities'].values()),1)
     def test_player_coach_sub_effect_requires_source_and_identity(self):
         i=TacticalIntervention('PLAYER','player-9','HOME','striker',60,90,.1,.05,0,
-            'src','https://example.org','2026-12-21T19:40:00Z','2026-12-21T19:30:00Z','role matchup','player9','VERIFIED',0.0,'opponent-fullback-3','winger-vs-fullback')
+            'src','https://example.org','2026-12-21T19:40:00Z','2026-12-21T19:30:00Z','role matchup','player9','VERIFIED',0.0,'opponent-fullback-3','winger-vs-fullback',
+            effect_model_id='role-matchup-v1',effect_validation_id='holdout-01',
+            validation_training_end_utc='2026-01-01T00:00:00Z',validation_holdout_start_utc='2026-02-01T00:00:00Z',
+            validation_holdout_n=500,validation_baseline_brier=.24,validation_model_brier=.22,
+            validation_baseline_logloss=.90,validation_model_logloss=.85)
         out=simulate_event_pathway(model(interventions=(i,)))
         self.assertEqual(out['status'],'EXECUTED_EVENT_PATHWAY_MC')
+    def test_nonzero_tactical_effect_requires_chronological_validation(self):
+        i=TacticalIntervention('COACH','coach-1','HOME','pressing',50,90,.1,0,0,
+            'src','https://example.org','2026-12-21T19:40:00Z','2026-12-21T19:30:00Z','measured effect','coach1')
+        with self.assertRaisesRegex(ValueError,'validated coefficient'):
+            i.validate(KO,90)
+
     def test_player_matchup_requires_opponent_identity(self):
         i=TacticalIntervention('PLAYER','player-9','HOME','striker',60,90,.1,.05,0,
             'src','https://example.org','2026-12-21T19:40:00Z','2026-12-21T19:30:00Z','role matchup','player9')
