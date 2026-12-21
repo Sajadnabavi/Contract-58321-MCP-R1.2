@@ -1,0 +1,60 @@
+# Contract 58321 — MCP Bridge R1.2 (2026-12-21)
+
+## Release identity
+
+- Build: `58321-MCP-0.3.0`
+- Scope: authenticated, stateless MCP/HTTP bridge for the four existing numerical engines.
+- Production status: **NOT RELEASED / NOT DEPLOYED**.
+- Canonical prediction reference remains **R5.43** until live acceptance gates pass.
+
+## What is implemented in this package
+
+- FastAPI MCP JSON-RPC endpoint (`POST /mcp`) and read-only `/health` endpoint.
+- Mandatory Bearer authentication on `/mcp`; startup fails closed for MCP calls if the secret is missing or shorter than 32 characters.
+- Constant-time secret comparison and request-body size enforcement against the actual bytes read (not only the `Content-Length` header).
+- Three tools: `contract58321_health`, `contract58321_acquire_team_form`, and `contract58321_execute_match`.
+- Football-Data.org v4 results adapter. It requires `FOOTBALL_DATA_TOKEN`, is results/form-only, and does not provide lineups, player minutes, injuries, xG, event chains, tactical observations, or a genuine T−10 snapshot.
+- SHA-256 bindings between each engine payload and its evidence-record IDs, plus source-ledger URL checks.
+- Four numerical engine branches, Run1/Run2-L paths, Hard-Zero, score distribution QC, and stateful/event simulations. Synthetic tests validate code paths only; they are not real-match evidence or predictive validation.
+- Production AMD256 tie selection now applies the <=3 percentage-point draw preference; the same frozen class is used for stateful Run2-L Hard-Zero.
+- Separate validation of Run1 and Run2-L pathway evidence against their own kickoff cutoffs.
+- GitHub Actions workflow for Python tests/compile and container-build verification.
+
+## Verification performed in this workspace
+
+- `python -m compileall -q .`: passed.
+- `python -m unittest discover`: **107 tests passed, 0 failed**.
+- Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP `tools/list` returned all three tools.
+- Live provider token check: `FOOTBALL_DATA_TOKEN` is not present in this workspace.
+- No Render or GitHub deployment credential is present in this workspace.
+
+Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite run exposed stale candidate/root-fix tests failing against the production AMD256 module. R1.2 corrects the production module and stateful selection; the complete suite now passes. This correction is deliberately disclosed rather than hiding the failed intermediate check.
+
+## Hard blockers — not completed
+
+1. No Render deployment has been created or verified.
+2. No GitHub repository has been connected/published from this workspace.
+3. No Football-Data.org token is configured; provider acquisition therefore remains blocked.
+4. No second independent provider adapter exists for lineup, availability, minutes, xG, event, coach, or tactical evidence.
+5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
+6. Exact T−10 evidence capture and immutable storage are not implemented.
+7. Four-engine live execution against a real fixture has not passed acceptance.
+8. Chronological out-of-sample calibration (Brier, Log Loss, reliability, draw coverage) is not established; cross-engine fusion remains disabled.
+9. Persistent production monitoring, rate limiting, backup/replay, and alerting are not implemented.
+10. A ChatGPT custom MCP connection is not active. The user's current Free plan and Android client do not provide the documented custom-MCP connection path; current OpenAI documentation restricts custom MCP connections to supported Business/Enterprise/Edu web experiences.
+
+## Deploy locally
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+export CONTRACT58321_MCP_BEARER_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+uvicorn contract58321_mcp_server:app --host 0.0.0.0 --port 8000
+```
+
+Set `FOOTBALL_DATA_TOKEN` only in the hosting provider's secret manager, never in source control or chat. `/health` is intentionally honest about missing credentials and incomplete capability.
+
+## Release policy
+
+Do not promote this bridge to production based on unit tests, synthetic smoke tests, local HTTP, or a healthy process. Promotion requires: public deployment verification; connected ChatGPT MCP client; live provider credentials; independent source adapters; exact T−10 capture; raw-data-to-feature lineage; full Run1 and independent Run2-L four-engine execution on a real fixture; same-response output and QC; chronological holdout calibration; and operational monitoring.
