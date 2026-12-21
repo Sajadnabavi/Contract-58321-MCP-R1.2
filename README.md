@@ -26,14 +26,14 @@
 - `python -m unittest discover`: **107 tests passed, 0 failed**.
 - Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP `tools/list` returned all three tools.
 - Live provider token check: `FOOTBALL_DATA_TOKEN` is not present in this workspace.
-- No Render or GitHub deployment credential is present in this workspace.
+- GitHub repository access is connected and the R1.2 source, tests, audit, CI workflow, Dockerfile, and deployment blueprint have been committed. No Render deployment connection or credential is configured.
 
 Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite run exposed stale candidate/root-fix tests failing against the production AMD256 module. R1.2 corrects the production module and stateful selection; the complete suite now passes. This correction is deliberately disclosed rather than hiding the failed intermediate check.
 
 ## Hard blockers — not completed
 
 1. No Render deployment has been created or verified.
-2. No GitHub repository has been connected/published from this workspace.
+2. GitHub source publication is complete; the remaining hosting gate is a real Render deployment and external HTTPS verification.
 3. No Football-Data.org token is configured; provider acquisition therefore remains blocked.
 4. No second independent provider adapter exists for lineup, availability, minutes, xG, event, coach, or tactical evidence.
 5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
@@ -45,7 +45,10 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 
 ## Deploy locally
 
+Run commands from the package directory:
+
 ```bash
+cd contract58321_build
 python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
