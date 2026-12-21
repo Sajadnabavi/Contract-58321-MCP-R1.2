@@ -117,7 +117,7 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["parameter_lineage_qc"] = parameter_lineage_qc
     out["prediction_release_status"] = (
         "EVIDENCE_AND_PARAMETER_LINEAGE_PASSED_BUT_RUN2L_INDEPENDENCE_OR_CALIBRATION_REMAINS_UNVERIFIED"
-        if parameter_lineage_qc["run1_run2l_independence"] != "NO_SHARED_RECORD_IDS_DETECTED"
+        if parameter_lineage_qc["run1_run2l_independence"] != "NO_SHARED_RECORD_OR_DEPENDENCY_OVERLAP_DETECTED"
         else "EVIDENCE_AND_PARAMETER_LINEAGE_PASSED_BUT_CHRONOLOGICAL_CALIBRATION_REMAINS_UNVERIFIED")
     return out
 
