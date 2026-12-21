@@ -18,6 +18,7 @@ from contract58321_pathways import PathwaySignal
 from contract58321_runtime import EvidenceValue, TeamPathway, TacticalIntervention, EventModel
 from contract58321_stateful import Effect, Intervention, MatchConfig
 from contract58321_football_data_adapter import acquire_run2l_samples, ProviderError
+from contract58321_amd257_historical import analyze_historical_matches, HistoricalEvidenceError
 
 APP_VERSION = "58321-MCP-0.3.0"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
@@ -152,6 +153,7 @@ def execute_tool(args: dict) -> dict:
 TOOLS=[
  {"name":"contract58321_health","description":"Read-only readiness and version check for the Contract 58321 four-engine service. Does not imply live data availability.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
  {"name":"contract58321_execute_match","description":"Execute the four real numerical engines with provenance-validated pre-match evidence. Fail-closed: requires REAL_MATCH manifest, exact T-10 snapshot, five recent home-team home matches, five recent away-team away matches, and fully typed engine inputs. Never fabricates missing values.","inputSchema":{"type":"object","properties":{"evidence_manifest":{"type":"object"},"native_run1":{"type":"object"},"native_run2l":{"type":"object"},"pathway_run1":{"type":"object"},"pathway_run1_signals":{"type":"array","items":{"type":"object"}},"pathway_run2l":{"type":"object"},"pathway_run2l_signals":{"type":"array","items":{"type":"object"}},"event_run1":{"type":"object"},"event_run2l":{"type":"object"},"stateful_run1":{"type":"object"},"stateful_run2l":{"type":"object"}},"required":["evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals","pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"],"additionalProperties":False}},
+ {"name":"contract58321_analyze_historical_matches","description":"AMD257: validate provenance-bearing historical match observations and derive auditable per-90 team, opponent-adjusted, player, coach-regime and match-state features. Input must contain source_ledger, team_id, venue, cutoff_utc, matches. Missing fields remain UNKNOWN; this tool does not produce calibrated 1X2 probabilities.","inputSchema":{"type":"object","properties":{"team_id":{"type":"string","minLength":1},"venue":{"type":"string","enum":["HOME","AWAY"]},"cutoff_utc":{"type":"string"},"minimum_matches":{"type":"integer","minimum":1},"source_ledger":{"type":"array","items":{"type":"object"}},"matches":{"type":"array","items":{"type":"object"}}},"required":["team_id","venue","cutoff_utc","source_ledger","matches"],"additionalProperties":false}},
  {"name":"contract58321_acquire_team_form","description":"Fetch up to five recent eligible home matches for the home team and five recent eligible away matches for the away team from football-data.org v4. Requires FOOTBALL_DATA_TOKEN and team IDs. Results-only evidence; never claims lineups, player data, tactical stats or an exact T-10 snapshot.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"}},"required":["home_team_id","away_team_id","kickoff_utc"],"additionalProperties":False}}
 ]
 
@@ -161,7 +163,8 @@ def _health():
     return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"FOOTBALL_DATA_ORG_RESULTS_ONLY_REQUIRES_TOKEN",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA",
+            "historical_intelligence_engine":"AMD257_IMPLEMENTED_INPUT_GATED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/health")
 def health(): return _health()
@@ -191,6 +194,7 @@ async def mcp(request: Request):
         elif method=="tools/call":
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
+            elif name=="contract58321_analyze_historical_matches": payload=analyze_historical_matches(**args)
             elif name=="contract58321_execute_match": payload=execute_tool(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             else: return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32602,"message":"Unknown tool"}})

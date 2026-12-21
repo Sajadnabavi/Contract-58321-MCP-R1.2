@@ -7,7 +7,7 @@
 - Production status: **NOT RELEASED / NOT DEPLOYED**.
 - Canonical prediction reference remains **R5.43** until live acceptance gates pass.
 
-## What is implemented in this package
+## What is implemented in this package\n\n- **AMD257 Historical Match Intelligence & Parameter Engineering Engine**: provenance-gated analysis of historical match observations; per-90 team features; transparent opponent-strength adjustment; player exposure/production aggregates; coach/tactical-regime counts; and separate comeback-to-draw / comeback-to-win pathway counters. Exposed as MCP tool `contract58321_analyze_historical_matches`. It is additive and does not replace or silently alter the four prediction engines. Missing fields remain `UNKNOWN`; insufficient samples are `PARTIAL`.\n- AMD257 accepts already acquired, provenance-bearing observations. It does not itself fetch lineups, event feeds, player minutes, xG, or tactical data. Football-Data.org adapter remains results-only. It does not infer unavailable fields or produce calibrated 1X2 probabilities.\n\n## What is implemented in this package
 
 - FastAPI MCP JSON-RPC endpoint (`POST /mcp`) and read-only `/health` endpoint.
 - Mandatory Bearer authentication on `/mcp`; startup fails closed for MCP calls if the secret is missing or shorter than 32 characters.
