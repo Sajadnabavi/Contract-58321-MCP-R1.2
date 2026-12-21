@@ -243,16 +243,17 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                                       "end_reason": position.get("end_reason")})
             known_minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals
                                 if x["end_seconds"] is not None) / 60.0
-            minutes = None if unresolved_interval_end else known_minutes
-            started = any(x["start_reason"] == "Starting XI" for x in intervals)
+            minutes = None if not intervals or unresolved_interval_end else known_minutes
+            started = None if not intervals else any(x["start_reason"] == "Starting XI" for x in intervals)
             substitute_used = any(str(x["start_reason"] or "").startswith("Substitution - On") for x in intervals)
             substitution_on = [x["start_seconds"] for x in intervals
                                if str(x["start_reason"] or "").startswith("Substitution - On")]
             substitution_off = [x["end_seconds"] for x in intervals
                                 if x["end_seconds"] is not None and
                                 str(x["end_reason"] or "").startswith("Substitution - Off")]
-            bench_status = ("STARTER" if started else "SUBSTITUTE_USED" if substitute_used
-                            else "UNUSED_SQUAD_MEMBER" if not intervals else "ROLE_DATA_UNRESOLVED")
+            bench_status = ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
+                            "STARTER" if started else "SUBSTITUTE_USED" if substitute_used else
+                            "ROLE_DATA_UNRESOLVED")
             player = {"team_id": tid, "team": lineup.get("team_name"),
                       "player_id": p.get("player_id"), "player": p.get("player_name"),
                       "nickname": p.get("player_nickname"), "jersey_number": p.get("jersey_number"),
@@ -260,7 +261,9 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "substitution_on_seconds": substitution_on,
                       "substitution_off_seconds": substitution_off,
                       "minutes_derived": round(minutes, 2) if minutes is not None else None,
-                      "minutes_status": "DERIVED_FROM_POSITION_INTERVALS" if minutes is not None else "UNKNOWN_MATCH_END_TIME",
+                      "minutes_status": ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
+                                         "UNKNOWN_MATCH_END_TIME" if unresolved_interval_end else
+                                         "DERIVED_FROM_POSITION_INTERVALS"),
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
             player.update({k: event_player.get(k, 0 if events else None) for k in
@@ -305,7 +308,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         "player_features": all_players,
         "lineups_by_team": {str(k): v for k, v in team_lineups.items()},
         "event_type_counts": event_counts,
-        "event_coverage_status": "OBSERVED_EVENT_ROWS" if events else "UNKNOWN_NO_EVENT_ROWS",
+        "event_coverage_status": "OBSERVED_EVENT_ROWS_COMPLETENESS_NOT_VERIFIED" if events else "UNKNOWN_NO_EVENT_ROWS",
         "match_end_seconds_observed": match_end_seconds,
         "max_event_seconds_observed": max_elapsed_seconds if max_elapsed_seconds > 0 else None,
         "sources": [x for x in (event_source, lineup_source) if x],
