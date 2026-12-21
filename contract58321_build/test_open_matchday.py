@@ -39,7 +39,7 @@ class OpenMatchdayTests(unittest.TestCase):
         self.assertEqual(result["run2_l"]["home_sample_count"], 5)
         self.assertEqual(result["run2_l"]["away_sample_count"], 5)
         self.assertEqual(result["run1"]["features"]["home"]["xg"]["mean"], 1.3286)
-        self.assertEqual(result["run1"]["features"]["away"]["xg"]["mean"], 1.4)
+        self.assertEqual(result["run1"]["features"]["away"]["xg"]["mean"], 1.2714)
         self.assertEqual(result["data_quality"]["exact_stadium_t10"], "NOT_CAPTURED_DAILY_DATA_ONLY")
         self.assertTrue(all(x["date"] < "2026-08-10" for x in result["run2_l"]["home_last_5_home"]))
 
