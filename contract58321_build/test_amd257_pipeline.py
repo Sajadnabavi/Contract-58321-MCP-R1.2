@@ -48,3 +48,57 @@ def test_run2l_monte_carlo_applies_frozen_run1_hard_zero():
     assert got["retained_attempts"] == 60
     assert got["conditional_counts"] == {"1": 0, "X": 30, "2": 30}
     assert got["conditional_probabilities"] == {"1": 0.0, "X": 0.5, "2": 0.5}
+
+
+def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+
+    now = datetime.now(timezone.utc)
+    kickoff = (now + timedelta(hours=2)).isoformat()
+    snapshot = {
+        "provider": "OpenLigaDB",
+        "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": now.isoformat(),
+        "match_count": 20,
+        "matches": [],
+    }
+
+    def form(team_id, venue):
+        rows = [
+            {"goals_for": 2 if venue == "home" else 1,
+             "goals_against": 1 if venue == "home" else 2,
+             "venue": venue, "match_id": i, "date": (now - timedelta(days=i)).isoformat(),
+             "opponent": f"Opponent {i}", "result": "W", "status": "REAL_PROVIDER_DATA"}
+            for i in range(1, 7)
+        ]
+        return {
+            "team_id": team_id,
+            "all_recent": rows,
+            "home_recent": rows if venue == "home" else [],
+            "away_recent": rows if venue == "away" else [],
+            "source": {"provider": "OpenLigaDB", "url": snapshot["source_url"],
+                       "retrieved_at_utc": snapshot["retrieved_at_utc"]},
+            "status": "PARTIAL_RESULTS_ONLY",
+        }
+
+    def fake_form(snap, team_id, kickoff_utc):
+        return form(team_id, "home" if team_id == 10 else "away")
+
+    fake_pair = {"run1": {"selected": "1"}, "run2l": {"hard_zero": {"selected": "X"}}}
+    fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
+               "accepted": 100, "rejected": 0, "seed": 58321,
+               "rng": "python.random.MT19937"}
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "team_form", side_effect=fake_form), \
+         patch.object(pipeline, "execute_pair", return_value=fake_pair), \
+         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+        got = pipeline.run_pipeline(10, 20, kickoff, mc_samples=100,
+                                    provider="openligadb", league_shortcut="bl1", season=2026)
+
+    assert got["status"] == "EXECUTED_ESTIMATED_RESULTS_ONLY"
+    assert got["sources"][0]["provider"] == "OpenLigaDB"
+    assert len(got["samples"]["run2l_home_home"]) == 5
+    assert len(got["samples"]["run2l_away_away"]) == 5
+    assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
