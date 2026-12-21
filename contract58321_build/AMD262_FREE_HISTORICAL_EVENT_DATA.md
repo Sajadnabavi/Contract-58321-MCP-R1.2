@@ -18,6 +18,7 @@ Added `contract58321_statsbomb_open_data.py` with:
 - event-derived team features: shots, xG, goals, passes, completed passes, crosses, pressures, interceptions, clearances, recoveries, duels and cards;
 - player-level event counts and xG;
 - historical formation events and player-role shape from StatsBomb tactics records;
+- red-card/dismissal-aware player-minute integrity checks, including post-dismissal position conflicts;
 - lineup-derived starter identity, position intervals, substitute timing and minutes when the source provides enough information;
 - manager identity and match metadata;
 - source URLs, response-completion retrieval timestamps, payload SHA-256 hashes and attribution.
