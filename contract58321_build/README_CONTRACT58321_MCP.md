@@ -12,7 +12,7 @@
 - FastAPI MCP JSON-RPC endpoint (`POST /mcp`) and read-only `/health` endpoint.
 - Mandatory Bearer authentication on `/mcp`; startup fails closed for MCP calls if the secret is missing or shorter than 32 characters.
 - Constant-time secret comparison and request-body size enforcement against the actual bytes read (not only the `Content-Length` header).
-- Three tools: `contract58321_health`, `contract58321_acquire_team_form`, and `contract58321_execute_match`.
+- MCP tool registry includes health, evidence acquisition, AMD257 execution, OpenLigaDB retrieval, and the additive free results-only feature builder (`contract58321_build_free_match_features`).
 - Football-Data.org v4 results adapter. It requires `FOOTBALL_DATA_TOKEN`, is results/form-only, and does not provide lineups, player minutes, injuries, xG, event chains, tactical observations, or a genuine T−10 snapshot.
 - SHA-256 bindings between each engine payload and its evidence-record IDs, plus source-ledger URL checks.
 - Four numerical engine branches, Run1/Run2-L paths, Hard-Zero, score distribution QC, and stateful/event simulations. Synthetic tests validate code paths only; they are not real-match evidence or predictive validation.
@@ -72,3 +72,15 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Prediction workflow requires `FOOTBALL_DATA_TOKEN` as a GitHub Actions secret and `HOME_TEAM_ID`, `AWAY_TEAM_ID`, `KICKOFF_UTC` as repository variables. Configure them in GitHub Settings; never place tokens in chat or source code.
 - The provider token and a specific fixture are not yet configured, so no real-fixture AMD257 prediction has been executed. The 1X2 pipeline is implemented and CI-checked; four-engine full tactical execution, exact T−10 raw-source capture, and out-of-sample calibration remain unaccepted gates.
 - All components remain subject to `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
+
+
+## Free OpenLigaDB feature-builder update (additive, 2026-12-21)
+
+- Added `contract58321_free_feature_builder.py` and an authenticated MCP tool `contract58321_build_free_match_features`.
+- The tool resolves the exact home/away club names from a selected OpenLigaDB league-season snapshot, then returns up to ten recent all-venue matches per team for Run1 and requires five home matches for the home club plus five away matches for the away club for Run2-L.
+- It computes transparent W/D/L, points, goals-for/against, goal difference, draw, clean-sheet and failed-to-score rates, plus explicitly `ESTIMATED` Gamma-Poisson scoring/conceding rates. Each match retains match ID, date, opponent, venue and source URL.
+- No Football-Data token is needed for this new acquisition path. OpenLigaDB is community-maintained and only covers supported competitions; absent or ambiguous clubs and insufficient samples fail closed.
+- The builder is a real results-only feature acquisition step. It does **not** claim that the four-engine tactical execution has been completed: player/coach/lineup/xG/tactical/event-chain features remain `UNKNOWN`, and the four engine consumer flags explicitly remain `NOT_EXECUTED` until a validated raw-evidence-to-engine adapter is implemented.
+- Retrieval time is not an exact stadium T-10 capture. This feature builder therefore labels T-10 as `NOT_T10_SNAPSHOT`; it does not bypass the strict T-10 gate.
+- Added unit tests for sample-size enforcement, timezone validation, and estimated-rate provenance. GitHub Actions CI and Render auto-deploy are triggered by the repository commits; final acceptance depends on the resulting CI and live deployment checks.
+- Billing remains `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
