@@ -12,8 +12,11 @@
 - FastAPI MCP JSON-RPC endpoint (`POST /mcp`) and read-only `/health` endpoint.
 - Mandatory Bearer authentication on `/mcp`; startup fails closed for MCP calls if the secret is missing or shorter than 32 characters.
 - Constant-time secret comparison and request-body size enforcement against the actual bytes read (not only the `Content-Length` header).
-- MCP tool registry includes health, evidence acquisition, AMD257 execution, OpenLigaDB retrieval, and the additive free results-only feature builder (`contract58321_build_free_match_features`).
-- Football-Data.org v4 results adapter. It requires `FOOTBALL_DATA_TOKEN`, is results/form-only, and does not provide lineups, player minutes, injuries, xG, event chains, tactical observations, or a genuine T−10 snapshot.
+- MCP tool registry includes health, evidence acquisition, AMD257 execution, OpenLigaDB retrieval, the additive free results-only feature builder (`contract58321_build_free_match_features`), and the optional multi-provider evidence collector (`contract58321_acquire_multi_provider_match_evidence`).
+- Football-Data.org v4 results adapter. It requires `FOOTBALL_DATA_TOKEN` and is results/form-only.
+- Optional API-Football free-tier adapter (`API_FOOTBALL_KEY`): fixture identity, lineups/bench, events/substitutions, match statistics, injuries/sidelined, player-season statistics, and coach identity. Official free tier advertises 100 requests/day; actual league/season endpoint coverage must be verified per response.
+- Optional PitchAPI free-tier adapter (`PITCHAPI_API_KEY`): match, lineups with confirmed/predicted flag, shot-level xG/xGOT, events, player minutes/statistics, and advanced metrics. Its provider claims must be checked against response coverage and independent evidence before model use.
+- Multi-provider acquisition stores per-field status, request URL/parameters, retrieval timestamp and provider source ledger. Missing keys or unsupported fields remain UNKNOWN; this is acquisition only and does not yet convert raw payloads into four-engine numeric inputs.
 - SHA-256 bindings between each engine payload and its evidence-record IDs, plus source-ledger URL checks.
 - Four numerical engine branches, Run1/Run2-L paths, Hard-Zero, score distribution QC, and stateful/event simulations. Synthetic tests validate code paths only; they are not real-match evidence or predictive validation.
 - Production AMD256 tie selection now applies the <=3 percentage-point draw preference; the same frozen class is used for stateful Run2-L Hard-Zero.
@@ -25,7 +28,7 @@
 - `python -m compileall -q .`: passed.
 - `python -m unittest discover`: **107 tests passed, 0 failed**.
 - Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP `tools/list` returned all three tools.
-- Live provider token check: `FOOTBALL_DATA_TOKEN` is not present in this workspace.
+- Current Render environment-variable names include only `CONTRACT58321_MCP_BEARER_TOKEN`; `API_FOOTBALL_KEY`, `PITCHAPI_API_KEY`, and `FOOTBALL_DATA_TOKEN` are not configured.
 - GitHub repository access is connected and the R1.2 source, tests, audit, CI workflow, Dockerfile, and deployment blueprint have been committed. No Render deployment connection or credential is configured.
 
 Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite run exposed stale candidate/root-fix tests failing against the production AMD256 module. R1.2 corrects the production module and stateful selection; the complete suite now passes. This correction is deliberately disclosed rather than hiding the failed intermediate check.
@@ -34,8 +37,8 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 
 1. No Render deployment has been created or verified.
 2. GitHub source publication is complete; the remaining hosting gate is a real Render deployment and external HTTPS verification.
-3. No Football-Data.org token is configured; provider acquisition therefore remains blocked.
-4. No second independent provider adapter exists for lineup, availability, minutes, xG, event, coach, or tactical evidence.
+3. No Football-Data.org token is configured; its adapter remains unavailable.
+4. API-Football and PitchAPI adapters are implemented but not connected to provider accounts: no `API_FOOTBALL_KEY` or `PITCHAPI_API_KEY` is configured. Provider coverage is therefore not yet live-verified. Coach tenure/tactical regime is not supplied as a validated feature.
 5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
 6. Exact T−10 evidence capture and immutable storage are not implemented.
 7. Four-engine live execution against a real fixture has not passed acceptance.
@@ -56,7 +59,7 @@ export CONTRACT58321_MCP_BEARER_TOKEN="$(python -c 'import secrets; print(secret
 uvicorn contract58321_mcp_server:app --host 0.0.0.0 --port 8000
 ```
 
-Set `FOOTBALL_DATA_TOKEN` only in the hosting provider's secret manager, never in source control or chat. `/health` is intentionally honest about missing credentials and incomplete capability.
+Set `API_FOOTBALL_KEY`, `PITCHAPI_API_KEY`, and/or `FOOTBALL_DATA_TOKEN` only in the hosting provider's secret manager, never in source control or chat. `/health` is intentionally honest about missing credentials and incomplete capability.
 
 ## Release policy
 
@@ -84,3 +87,16 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Retrieval time is not an exact stadium T-10 capture. This feature builder therefore labels T-10 as `NOT_T10_SNAPSHOT`; it does not bypass the strict T-10 gate.
 - Added unit tests for sample-size enforcement, timezone validation, and estimated-rate provenance. GitHub Actions CI and Render auto-deploy are triggered by the repository commits; final acceptance depends on the resulting CI and live deployment checks.
 - Billing remains `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
+
+
+## Multi-provider evidence acquisition (additive, 2026-12-22)
+
+- Added `contract58321_multi_provider.py`, an authenticated MCP tool `contract58321_acquire_multi_provider_match_evidence`, and mocked tests.
+- API-Football integration requests fixture, lineups/bench, events/substitutions, match statistics, injuries/sidelined, player-season statistics and coach identity. The provider's published Free tier is $0 with 100 requests/day and lists these endpoint families; each actual response still requires coverage/plan validation.
+- PitchAPI integration requests match data, lineups, shots/xG, events, player statistics/minutes and advanced metrics. Its public docs describe a free key, 15,000 requests/day and current plus previous season access; it is treated as a candidate provider until actual match payloads and coverage are independently checked.
+- The adapters use `API_FOOTBALL_KEY` and `PITCHAPI_API_KEY` secrets, never print credentials, never put them in source control, and return explicit per-field unavailable statuses. HTTP 401/403/404/429 and provider errors do not become zero-valued features.
+- The Render service currently has only `CONTRACT58321_MCP_BEARER_TOKEN` configured. Provider keys are not present, so the adapters are deployed code but **not yet live-connected**. Do not claim real player, injury, lineup, xG or coach data until a provider response has been fetched and validated.
+- Raw acquisition does not automatically imply a valid feature or coefficient. Numeric four-engine consumption remains `NOT_EXECUTED` until source fields, units, player/team identity, sample rules, timestamps, conflict resolution, missingness and transformations have been independently validated.
+- The API-Football free plan limit is 100 requests/day; implement caching and bounded polling before any production capture schedule. No paid upgrade or paid usage is permitted.
+- T-10 is not implemented by this on-demand collector. Exact event-specific T-10 capture and immutable storage remain a separate acceptance gate.
+- All work remains `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
