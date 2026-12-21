@@ -128,6 +128,16 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(got["player_features"][0]["minutes_derived"], 90.0)
         self.assertEqual(got["match_end_seconds_observed"], 5400)
 
+    def test_absent_player_positions_are_not_silently_zero_minutes_or_unused(self):
+        got = extract_match_features(MATCH, [{"type": {"name": "Pass"}, "team": {"id": 10}, "minute": 1}],
+            [{"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 77, "player_name": "Unresolved Squad Member", "positions": []}]},
+             {"team_id": 20, "team_name": "Away FC", "lineup": []}])
+        player = got["player_features"][0]
+        self.assertIsNone(player["minutes_derived"])
+        self.assertIsNone(player["started"])
+        self.assertEqual(player["bench_status"], "NO_POSITION_INTERVALS_REPORTED")
+
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
         with self.assertRaises(StatsBombOpenDataError):
