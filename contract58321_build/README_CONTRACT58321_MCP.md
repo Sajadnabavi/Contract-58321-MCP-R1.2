@@ -16,6 +16,7 @@
 - Football-Data.org v4 results adapter. It requires `FOOTBALL_DATA_TOKEN` and is results/form-only.
 - Optional API-Football free-tier adapter (`API_FOOTBALL_KEY`): fixture identity, lineups/bench, events/substitutions, match statistics, injuries/sidelined, player-season statistics, and coach identity. Official free tier advertises 100 requests/day; actual league/season endpoint coverage must be verified per response.
 - Optional PitchAPI free-tier adapter (`PITCHAPI_API_KEY`): match, lineups with confirmed/predicted flag, shot-level xG/xGOT, events, player minutes/statistics, and advanced metrics. Its provider claims must be checked against response coverage and independent evidence before model use.
+- No-key StatsBomb Open Data adapter: retrieves competition catalogue, season match list, match events and lineups from the public StatsBomb GitHub dataset. It validates that the match ID belongs to the supplied competition/season and labels the data historical-only, selected-competition coverage. StatsBomb attribution is required; this is not a live fixture feed.
 - Multi-provider acquisition stores per-field status, request URL/parameters, retrieval timestamp and provider source ledger. Missing keys or unsupported fields remain UNKNOWN; this is acquisition only and does not yet convert raw payloads into four-engine numeric inputs.
 - SHA-256 bindings between each engine payload and its evidence-record IDs, plus source-ledger URL checks.
 - Four numerical engine branches, Run1/Run2-L paths, Hard-Zero, score distribution QC, and stateful/event simulations. Synthetic tests validate code paths only; they are not real-match evidence or predictive validation.
@@ -38,7 +39,7 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 1. Base Render Free web service is deployed; each new commit must pass a fresh deployment and live health check.
 2. GitHub source publication is complete; the remaining hosting gate is fresh external HTTPS verification after the current multi-provider deploy.
 3. No Football-Data.org token is configured; its adapter remains unavailable.
-4. API-Football and PitchAPI adapters are implemented but not connected to provider accounts: no `API_FOOTBALL_KEY` or `PITCHAPI_API_KEY` is configured. Provider coverage is therefore not yet live-verified. Coach tenure/tactical regime is not supplied as a validated feature.
+4. API-Football and PitchAPI adapters are implemented but not connected to provider accounts: no `API_FOOTBALL_KEY` or `PITCHAPI_API_KEY` is configured. Provider coverage is therefore not yet live-verified. StatsBomb Open Data can supply historical event/lineup records only for published competitions and seasons; it cannot fill live availability or coach tenure.
 5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
 6. Exact T−10 evidence capture and immutable storage are not implemented.
 7. Four-engine live execution against a real fixture has not passed acceptance.
@@ -100,3 +101,11 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - The API-Football free plan limit is 100 requests/day; implement caching and bounded polling before any production capture schedule. No paid upgrade or paid usage is permitted.
 - T-10 is not implemented by this on-demand collector. Exact event-specific T-10 capture and immutable storage remain a separate acceptance gate.
 - All work remains `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
+
+
+### StatsBomb historical open-data adapter (additive, 2026-12-22)
+
+- Added a no-key connector for the public StatsBomb Open Data GitHub repository: competition catalogue, competition-season match list, event feed and lineups.
+- The adapter verifies the supplied match ID appears in the supplied competition/season before accepting event and lineup payloads. Identity mismatch rejects those payloads.
+- It is explicitly historical-only and selected-competition coverage. It can supply historical shot/event detail (including provider-supplied xG fields where present), set-piece/event patterns and historical lineups; it cannot supply current injuries, current squad availability, current coach status or live T-10 snapshots.
+- StatsBomb requires attribution when data or analysis is shared. See the upstream open-data repository and its terms.
