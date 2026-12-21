@@ -4,7 +4,7 @@
 
 - Build: `58321-MCP-0.3.0`
 - Scope: authenticated, stateless MCP/HTTP bridge for the four existing numerical engines.
-- Production status: **NOT RELEASED / NOT DEPLOYED**.
+- Release status: **NOT PRODUCTION-ACCEPTED**. The Render Free web service exists and its prior deployment was live; the AMD257-triggered deployment for the latest source commit is pending verification.
 - Canonical prediction reference remains **R5.43** until live acceptance gates pass.
 
 ## What is implemented in this package
@@ -18,7 +18,7 @@
 - Four numerical engine branches, Run1/Run2-L paths, Hard-Zero, score distribution QC, and stateful/event simulations. Synthetic tests validate code paths only; they are not real-match evidence or predictive validation.
 - Production AMD256 tie selection now applies the <=3 percentage-point draw preference; the same frozen class is used for stateful Run2-L Hard-Zero.
 - Separate validation of Run1 and Run2-L pathway evidence against their own kickoff cutoffs.
-- GitHub Actions workflow for Python tests/compile and container-build verification.
+- GitHub Actions workflow for Python tests/compile and container-build verification.\n- AMD257 free-only acquisition module: fetches five recent home-team home matches and five recent away-team away matches, computes transparent result-derived form metrics, and versions JSON snapshots in GitHub. It deliberately returns PARTIAL/BLOCKED and does not create four-engine payloads from results-only data.\n- Scheduled GitHub Actions acquisition every six hours plus manual dispatch; requires the free-tier Football-Data.org token as a repository secret and fixture IDs/kickoff as repository variables.
 
 ## Verification performed in this workspace
 
@@ -43,7 +43,7 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 9. Persistent production monitoring, rate limiting, backup/replay, and alerting are not implemented.
 10. A ChatGPT custom MCP connection is not active. The user's current Free plan and Android client do not provide the documented custom-MCP connection path; current OpenAI documentation restricts custom MCP connections to supported Business/Enterprise/Edu web experiences.
 
-## Deploy locally
+## AMD257 free acquisition setup\n\nIn the GitHub repository settings, configure only free-tier access:\n\n- Repository secret `FOOTBALL_DATA_TOKEN`: a token from a provider account whose free tier actually permits the required team-match endpoint. Do not put the token in source control or chat.\n- Repository variables `HOME_TEAM_ID`, `AWAY_TEAM_ID`, and `KICKOFF_UTC` (timezone-aware ISO-8601).\n- The workflow `.github/workflows/contract58321-amd257.yml` runs every six hours and can also be started manually. It commits the latest JSON snapshot under `contract58321_build/data/amd257/latest.json`.\n- If any required setting is absent, the workflow records `BLOCKED`; if results are acquired, it records `PARTIAL_RESULTS_FORM_ACQUIRED`. Neither state means the four engines executed.\n\nNo paid provider, Render plan, database, or credits are used or permitted.\n\n## Deploy locally
 
 Run commands from the package directory:
 
