@@ -39,7 +39,8 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),3)
+        self.assertEqual(len(r.json()['result']['tools']),4)
+        self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
