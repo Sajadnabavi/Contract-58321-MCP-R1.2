@@ -99,8 +99,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
         snapshot = fetch_league_matches(league_shortcut, season)
         retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
-        if retrieved.tzinfo is None or retrieved.timestamp() > cutoff:
-            raise ProviderError("OpenLigaDB snapshot was retrieved after exact T-10 cutoff; evidence rejected")
+        if retrieved.tzinfo is None:
+            raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
+        # Contract T-10 is a capture-time gate, not merely a pre-kickoff gate.
+        # A two-second clock/transport tolerance is disclosed; earlier snapshots
+        # and post-cutoff retrievals are rejected rather than relabelled as T-10.
+        t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
+        if t10_delta_seconds > 2.0:
+            raise ProviderError(
+                f"OpenLigaDB capture is {t10_delta_seconds:.3f}s from T-10; "
+                "strict capture window is ±2s and evidence is rejected"
+            )
         home = team_form(snapshot, home_team_id, kickoff.isoformat())
         away = team_form(snapshot, away_team_id, kickoff.isoformat())
         source_rows = [snapshot]
@@ -159,6 +168,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "set_pieces_and_event_chains": "UNKNOWN",
             "opponent_quality_adjustment": "UNKNOWN",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
+            "t10_capture_gate": "VALIDATED_WITHIN_2S" if provider == "openligadb" else "NOT_VALIDATED",
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": "NOT_ESTABLISHED",
