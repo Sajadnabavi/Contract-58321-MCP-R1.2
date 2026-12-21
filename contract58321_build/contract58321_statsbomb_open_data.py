@@ -130,7 +130,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                   "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
                   "duels": 0, "cards": 0},
         away_id: {"team_id": away_id, "team": away.get("away_team_name"), "shots": 0, "xg": 0.0,
-                  "shot_event_goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
+                  "xg_observed_shots": 0, "shot_event_goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
                   "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
                   "duels": 0, "cards": 0},
     }
