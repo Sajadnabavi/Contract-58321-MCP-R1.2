@@ -114,6 +114,20 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertIsNone(got["player_features"][0]["minutes_derived"])
         self.assertEqual(got["player_features"][0]["minutes_status"], "UNKNOWN_MATCH_END_TIME")
 
+    def test_open_interval_uses_explicit_half_end_event_not_last_event_time(self):
+        got = extract_match_features(MATCH, [
+            {"type": {"name": "Pass"}, "team": {"id": 10}, "minute": 30, "second": 0},
+            {"type": {"name": "Half End"}, "team": {"id": 10}, "minute": 90, "second": 0},
+        ], [
+            {"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 99, "player_name": "Full Match", "positions": [{
+                    "from": "00:00", "to": None, "position": "Forward",
+                    "start_reason": "Starting XI", "end_reason": "Final Whistle"}]}]},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ])
+        self.assertEqual(got["player_features"][0]["minutes_derived"], 90.0)
+        self.assertEqual(got["match_end_seconds_observed"], 5400)
+
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
         with self.assertRaises(StatsBombOpenDataError):
