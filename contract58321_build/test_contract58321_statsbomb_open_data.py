@@ -70,6 +70,7 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(away["cards"], 1)
         self.assertEqual(got["player_features"][0]["minutes_derived"], 90.0)
         self.assertTrue(got["player_features"][0]["started"])
+        self.assertEqual(got["player_features"][1]["card_events"], 1)
         self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
         self.assertTrue(got["historical_only"])
         self.assertIn("not a current or probable lineup", " ".join(got["limitations"]))
