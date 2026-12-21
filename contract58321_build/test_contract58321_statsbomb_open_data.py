@@ -49,6 +49,10 @@ class StatsBombAdapterTests(unittest.TestCase):
                 "player_id": 1, "player_name": "Striker", "jersey_number": 9,
                 "positions": [{"from": "00:00", "to": "90:00", "position": "Center Forward",
                               "start_reason": "Starting XI", "end_reason": "Final Whistle"}],
+                "cards": []}, {
+                "player_id": 3, "player_name": "Impact Substitute", "jersey_number": 19,
+                "positions": [{"from": "60:00", "to": "90:00", "position": "Forward",
+                              "start_reason": "Substitution - On (Tactical)", "end_reason": "Final Whistle"}],
                 "cards": []}]},
             {"team_id": 20, "team_name": "Away FC", "lineup": [{
                 "player_id": 2, "player_name": "Pressing Mid", "jersey_number": 8,
@@ -70,7 +74,12 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(away["cards"], 1)
         self.assertEqual(got["player_features"][0]["minutes_derived"], 90.0)
         self.assertTrue(got["player_features"][0]["started"])
-        self.assertEqual(got["player_features"][1]["card_events"], 1)
+        away_player = next(p for p in got["player_features"] if p["player_id"] == 2)
+        self.assertEqual(away_player["card_events"], 1)
+        substitute = next(p for p in got["player_features"] if p["player_id"] == 3)
+        self.assertEqual(substitute["bench_status"], "SUBSTITUTE_USED")
+        self.assertEqual(substitute["minutes_derived"], 30.0)
+        self.assertEqual(substitute["substitution_on_seconds"], [3600])
         self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
         self.assertTrue(got["historical_only"])
         self.assertIn("not a current or probable lineup", " ".join(got["limitations"]).lower())
