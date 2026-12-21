@@ -4,7 +4,7 @@
 
 - Build: `58321-MCP-0.3.0`
 - Scope: authenticated, stateless MCP/HTTP bridge for the four existing numerical engines.
-- Production status: **NOT RELEASED / NOT DEPLOYED**.
+- Hosting status: **BASE MCP SERVICE DEPLOYED ON RENDER FREE**; complete prediction-system production acceptance is still pending.
 - Canonical prediction reference remains **R5.43** until live acceptance gates pass.
 
 ## What is implemented in this package
@@ -61,3 +61,14 @@ Set `FOOTBALL_DATA_TOKEN` only in the hosting provider's secret manager, never i
 ## Release policy
 
 Do not promote this bridge to production based on unit tests, synthetic smoke tests, local HTTP, or a healthy process. Promotion requires: public deployment verification; connected ChatGPT MCP client; live provider credentials; independent source adapters; exact T−10 capture; raw-data-to-feature lineage; full Run1 and independent Run2-L four-engine execution on a real fixture; same-response output and QC; chronological holdout calibration; and operational monitoring.
+
+## AMD257 estimated prediction pipeline (additive, 2026-12-21)
+
+- Added `contract58321_amd257.py` for free-tier historical results acquisition and transparent form metrics.
+- Added `contract58321_amd257_pipeline.py` to derive explicitly labelled estimated goal rates with a Gamma-Poisson shrinkage estimator, build separate Run1 and venue-specific Run2-L parameters, execute the native 1X2 score-distribution engine, apply Run2-L Hard-Zero, and run independent 1,000,000-sample Monte Carlo diagnostics.
+- Run1 uses each team's recent all-venue results; Run2-L requires at least five eligible home matches for the home team and five eligible away matches for the away team.
+- These are results-only estimates. They do not establish xG/chance quality, player availability/minutes, lineups, coach/tactical effects, set pieces, event chains, or opponent-strength adjustment. Those fields remain explicitly UNKNOWN/NOT_CAPTURED.
+- Added `.github/workflows/contract58321-amd257.yml` for free scheduled/manual form acquisition and `.github/workflows/contract58321-amd257-prediction.yml` for manual exact-T−10 estimated prediction execution.
+- Prediction workflow requires `FOOTBALL_DATA_TOKEN` as a GitHub Actions secret and `HOME_TEAM_ID`, `AWAY_TEAM_ID`, `KICKOFF_UTC` as repository variables. Configure them in GitHub Settings; never place tokens in chat or source code.
+- The provider token and a specific fixture are not yet configured, so no real-fixture AMD257 prediction has been executed. The 1X2 pipeline is implemented and CI-checked; four-engine full tactical execution, exact T−10 raw-source capture, and out-of-sample calibration remain unaccepted gates.
+- All components remain subject to `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
