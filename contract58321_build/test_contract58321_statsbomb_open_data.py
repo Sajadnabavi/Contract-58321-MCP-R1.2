@@ -170,6 +170,8 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(player["minutes_derived"], 47.5)
         self.assertTrue(player["dismissed"])
         self.assertEqual(player["dismissal_time_seconds"], 2850)
+        self.assertTrue(player["minutes_capped_at_dismissal"])
+        self.assertEqual(player["minutes_status"], "DERIVED_WITH_DISMISSAL_CAP")
 
     def test_post_dismissal_position_records_are_flagged_not_counted(self):
         got = extract_match_features(MATCH, [], [
