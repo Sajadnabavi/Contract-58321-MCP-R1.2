@@ -1,4 +1,4 @@
-name: Contract 58321 AMD257 Estimated Prediction
+name: Contract 58321 AMD257 Free OpenLigaDB Prediction
 
 on:
   workflow_dispatch:
@@ -23,15 +23,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r contract58321_build/requirements.txt
-      - name: Execute estimated Run1 and independent Run2-L at exact T-10
+      - name: Acquire free OpenLigaDB results and execute estimated Run1 / Run2-L (strict pre-T-10 cutoff)
         env:
-          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          AMD257_PROVIDER: openligadb
+          OPENLIGADB_LEAGUE: ${{ vars.OPENLIGADB_LEAGUE || 'bl1' }}
+          OPENLIGADB_SEASON: ${{ vars.OPENLIGADB_SEASON || '2026' }}
           HOME_TEAM_ID: ${{ vars.HOME_TEAM_ID }}
           AWAY_TEAM_ID: ${{ vars.AWAY_TEAM_ID }}
           KICKOFF_UTC: ${{ vars.KICKOFF_UTC }}
         run: |
           set +e
           python contract58321_build/contract58321_amd257_pipeline.py \
+            --provider openligadb \
+            --league-shortcut "${OPENLIGADB_LEAGUE}" \
+            --season "${OPENLIGADB_SEASON}" \
             --mc-samples 1000000 \
             --output contract58321_build/data/amd257/prediction.json
           code=$?
