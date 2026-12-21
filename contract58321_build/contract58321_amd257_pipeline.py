@@ -114,6 +114,12 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
         away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
         source_rows = [home["source"], away["source"]]
+        # The adapter timestamps each completed response. Use the later completion
+        # and fail if either provider call completed after the T-10 cutoff.
+        retrieved_times = [datetime.fromisoformat(x["retrieved_at"].replace("Z", "+00:00")) for x in source_rows]
+        if any(x.tzinfo is None or x.utcoffset() is None for x in retrieved_times):
+            raise ProviderError("football-data source retrieval timestamps must be timezone-aware")
+        retrieved = max(retrieved_times).astimezone(timezone.utc)
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
@@ -141,6 +147,22 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_selected = pair["run1"]["selected"]
     mc2_hard_zero = _hard_zero_mc(mc2, run2l_selected)
 
+    # Audit evidence overlap explicitly: venue-specific Run2-L samples may also
+    # appear in Run1 all-venue form. Separate parameter construction is not
+    # equivalent to independent evidence.
+    r1_home_ids = {str(x.get("match_id")) for x in h1}
+    r1_away_ids = {str(x.get("match_id")) for x in a1}
+    r2_home_ids = {str(x.get("match_id")) for x in h2}
+    r2_away_ids = {str(x.get("match_id")) for x in a2}
+    overlap_home = sorted(r1_home_ids & r2_home_ids)
+    overlap_away = sorted(r1_away_ids & r2_away_ids)
+    evidence_independence = {
+        "status": "DEPENDENT_OVERLAPPING_EVIDENCE" if overlap_home or overlap_away else "NO_MATCH_ID_OVERLAP_DETECTED",
+        "run1_run2l_home_match_overlap": overlap_home,
+        "run1_run2l_away_match_overlap": overlap_away,
+        "warning": "Different estimators/seeds do not establish independent evidence; inspect source and match-record overlap.",
+    }
+
     return {
         "contract": "58321",
         "amendment": "AMD257",
@@ -150,6 +172,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
                     "kickoff_utc": kickoff.isoformat()},
         "sources": source_rows,
+        "evidence_independence_audit": evidence_independence,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "estimated_parameters": {
@@ -197,7 +220,21 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         kickoff_dt, fixture = min(candidates, key=lambda x: x[0])
         kickoff_utc = kickoff_dt.astimezone(timezone.utc).isoformat()
     else:
-        fixture = None
+        supplied_kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+        if supplied_kickoff.tzinfo is None or supplied_kickoff.utcoffset() is None:
+            raise ProviderError("caller-supplied kickoff must be timezone-aware")
+        supplied_kickoff = supplied_kickoff.astimezone(timezone.utc)
+        exact_fixtures = []
+        for match in snapshot.get("matches", []):
+            if (match.get("home_team", {}).get("id") == resolved["home_team"]["id"]
+                and match.get("away_team", {}).get("id") == resolved["away_team"]["id"]
+                and match.get("kickoff")):
+                match_kickoff = datetime.fromisoformat(match["kickoff"].replace("Z", "+00:00"))
+                if match_kickoff.tzinfo is not None and match_kickoff.astimezone(timezone.utc) == supplied_kickoff:
+                    exact_fixtures.append(match)
+        if len(exact_fixtures) != 1:
+            raise ProviderError("caller-supplied kickoff does not uniquely match the exact home/away fixture in the selected league-season snapshot")
+        fixture = exact_fixtures[0]
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
@@ -205,6 +242,9 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
     result["team_name_resolution"] = resolved
+    result["fixture"]["provider_match_id"] = fixture.get("match_id")
+    result["fixture"]["provider_league"] = fixture.get("league")
+    result["fixture"]["provider_timezone_id"] = fixture.get("timezone_id")
     return result
 
 
