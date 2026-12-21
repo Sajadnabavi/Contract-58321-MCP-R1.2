@@ -1,0 +1,69 @@
+"""Optional football-data.org v4 adapter for historical team match results.
+
+This adapter is deliberately narrow: it fetches match identity/date/venue/result
+for form samples. It does NOT supply lineups, player minutes, xG, tactical events,
+coach regimes, injuries or a valid exact T-10 snapshot. A token is required.
+"""
+from __future__ import annotations
+import os, json, urllib.request, urllib.error
+from datetime import datetime, timezone, timedelta
+
+BASE="https://api.football-data.org/v4"
+class ProviderError(RuntimeError): pass
+
+def _utc(s):
+    d=datetime.fromisoformat(s.replace('Z','+00:00'))
+    if d.tzinfo is None: raise ValueError('kickoff must be timezone-aware ISO-8601')
+    return d.astimezone(timezone.utc)
+
+def _get(url, token, timeout=20):
+    req=urllib.request.Request(url,headers={"X-Auth-Token":token,"User-Agent":"Contract58321/0.1"})
+    try:
+        with urllib.request.urlopen(req,timeout=timeout) as response:
+            if response.status != 200: raise ProviderError(f'provider HTTP {response.status}')
+            return json.loads(response.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        raise ProviderError(f'football-data.org HTTP {e.code}; check token, plan and rate limit') from e
+    except urllib.error.URLError as e:
+        raise ProviderError(f'football-data.org network error: {e.reason}') from e
+
+def fetch_team_matches(team_id: int, kickoff_utc: str, *, token: str|None=None, limit: int=50):
+    token=token or os.getenv('FOOTBALL_DATA_TOKEN')
+    if not token: raise ProviderError('FOOTBALL_DATA_TOKEN is not configured')
+    if not isinstance(team_id,int) or team_id<1: raise ValueError('team_id must be a positive integer')
+    if not 10<=limit<=100: raise ValueError('limit must be between 10 and 100')
+    kickoff=_utc(kickoff_utc); cutoff=kickoff-timedelta(minutes=10)
+    retrieved=datetime.now(timezone.utc)
+    if retrieved>cutoff:
+        raise ProviderError('acquisition is later than fixture T-10 cutoff; post-cutoff retrieval blocked')
+    url=f'{BASE}/teams/{team_id}/matches?status=FINISHED&limit={limit}'
+    payload=_get(url,token)
+    rows=[]
+    for m in payload.get('matches',[]):
+        dt=_utc(m['utcDate'])
+        if dt>=cutoff: continue
+        home=m.get('homeTeam',{}); away=m.get('awayTeam',{})
+        if home.get('id')!=team_id and away.get('id')!=team_id: continue
+        score=m.get('score',{}).get('fullTime',{})
+        hg,ag=score.get('home'),score.get('away')
+        if hg is None or ag is None: continue
+        is_home=home.get('id')==team_id
+        gf,ga=(hg,ag) if is_home else (ag,hg)
+        result='W' if gf>ga else 'D' if gf==ga else 'L'
+        rows.append({"match_id":str(m['id']),"date":dt.isoformat(),"venue":"home" if is_home else "away",
+          "opponent":(away if is_home else home).get('name'),"result":result,"goals_for":gf,"goals_against":ga,
+          "competition":m.get('competition',{}).get('name'),"source_id":f"football-data-team-{team_id}","status":"REAL"})
+    rows.sort(key=lambda x:x['date'],reverse=True)
+    return {"team_id":team_id,"source":{"source_id":f"football-data-team-{team_id}","url":url,
+      "retrieved_at":retrieved.isoformat(),"provider":"football-data.org v4","scope":"finished match results only"},
+      "all_recent":rows[:10],"home_recent":[x for x in rows if x['venue']=='home'][:5],
+      "away_recent":[x for x in rows if x['venue']=='away'][:5],
+      "limitations":["No player/lineup/injury/coach/tactical-event/xG data","Does not create an exact T-10 snapshot","Coverage depends on competition and provider plan"]}
+
+def acquire_run2l_samples(home_team_id:int, away_team_id:int, kickoff_utc:str, token:str|None=None):
+    h=fetch_team_matches(home_team_id,kickoff_utc,token=token)
+    a=fetch_team_matches(away_team_id,kickoff_utc,token=token)
+    if len(h['home_recent'])<5: raise ProviderError(f"home team has only {len(h['home_recent'])} eligible home matches; need 5")
+    if len(a['away_recent'])<5: raise ProviderError(f"away team has only {len(a['away_recent'])} eligible away matches; need 5")
+    return {"status":"PARTIAL_FORM_DATA_ACQUIRED","home_team_home":h['home_recent'],"away_team_away":a['away_recent'],
+      "sources":[h['source'],a['source']],"limitations":h['limitations']}
