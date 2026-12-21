@@ -36,3 +36,22 @@ def test_team_form_venue_split_and_cutoff():
     assert home["home_recent"][0]["goals_for"]==2
     assert away["away_recent"][0]["goals_for"]==1
     assert home["status"]=="PARTIAL_RESULTS_ONLY"
+
+
+def test_resolve_team_names_requires_unique_exact_match():
+    from contract58321_openligadb import resolve_team_names, OpenLigaDBError
+    snapshot = {"source_url":"https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc":"2026-12-21T10:00:00+00:00",
+        "matches":[
+            {"home_team":{"id":1,"name":"FC Example"},"away_team":{"id":2,"name":"United FC"}},
+            {"home_team":{"id":3,"name":"Other"},"away_team":{"id":1,"name":"FC Example"}}
+        ]}
+    got=resolve_team_names(snapshot," fc example ","UNITED FC")
+    assert got["home_team"]["id"] == 1
+    assert got["away_team"]["id"] == 2
+    try:
+        resolve_team_names(snapshot,"FC","United FC")
+    except OpenLigaDBError as exc:
+        assert "TEAM_NAME_NOT_UNIQUE_OR_NOT_FOUND" in str(exc)
+    else:
+        raise AssertionError("partial/ambiguous team names must not be guessed")
