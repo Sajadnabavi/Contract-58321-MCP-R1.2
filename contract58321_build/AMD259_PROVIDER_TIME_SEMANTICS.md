@@ -24,6 +24,9 @@ Added tests for:
 - end-to-end fetch → normalized timestamp → team-form consumption;
 - unresolved timestamp visibility.
 
+## Attribution and source quality
+OpenLigaDB's public data is licensed under ODbL 1.0. Preserve the attribution notice in snapshots and any public output. Coverage and data quality are community-maintained and selective; OpenLigaDB states that it has no immutable historical snapshots or public change history.
+
 ## Limits
 - This does not create an exact T−10 capture or a scheduled snapshot service.
 - It does not authenticate OpenLigaDB publisher truth or improve coverage.
