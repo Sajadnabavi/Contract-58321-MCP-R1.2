@@ -49,7 +49,6 @@ jobs:
       - name: Acquire free OpenLigaDB results and execute estimated Run1 / Run2-L (strict pre-T-10 cutoff)
         env:
           AMD257_PROVIDER: openligadb
-          OPENLIGADB_LEAGUE: ${{ vars.OPENLIGADB_LEAGUE || 'bl1' }}
           OPENLIGADB_LEAGUE: ${{ inputs.league_shortcut }}
           OPENLIGADB_SEASON: ${{ inputs.season }}
           HOME_TEAM_NAME: ${{ inputs.home_team_name }}
@@ -61,6 +60,8 @@ jobs:
             --provider openligadb \
             --league-shortcut "${OPENLIGADB_LEAGUE}" \
             --season "${OPENLIGADB_SEASON}" \
+            --home-team-name "${HOME_TEAM_NAME}" \
+            --away-team-name "${AWAY_TEAM_NAME}" \
             --mc-samples 1000000 \
             --output contract58321_build/data/amd257/prediction.json
           code=$?
