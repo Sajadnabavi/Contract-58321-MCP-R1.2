@@ -7,14 +7,6 @@ on:
         description: API-Football fixture ID
         required: true
         type: string
-      home_team_id:
-        description: API-Football home team ID
-        required: true
-        type: string
-      away_team_id:
-        description: API-Football away team ID
-        required: true
-        type: string
       season:
         description: API-Football season year
         required: true
@@ -45,25 +37,36 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FIXTURE_ID: ${{ inputs.fixture_id }}
-          HOME_TEAM_ID: ${{ inputs.home_team_id }}
-          AWAY_TEAM_ID: ${{ inputs.away_team_id }}
           SEASON: ${{ inputs.season }}
         run: |
           python - <<'PY'
           import json, os, sys
           from pathlib import Path
+          import httpx
           sys.path.insert(0, "contract58321_build")
           from contract58321_multi_provider import acquire_multi_provider_match_evidence
 
-          if not os.environ.get("API_FOOTBALL_KEY", "").strip():
+          key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+          if not key:
               raise SystemExit("API_FOOTBALL_KEY repository secret is unavailable to this workflow.")
           try:
               fixture_id = int(os.environ["FIXTURE_ID"])
-              home_id = int(os.environ["HOME_TEAM_ID"])
-              away_id = int(os.environ["AWAY_TEAM_ID"])
               season = int(os.environ["SEASON"])
           except (KeyError, ValueError):
-              raise SystemExit("Fixture, team and season inputs must be valid integers.")
+              raise SystemExit("Fixture ID and season must be valid integers.")
+          # Resolve both team IDs from the provider's actual fixture response.
+          response = httpx.get(
+              "https://v3.football.api-sports.io/fixtures",
+              headers={"x-apisports-key": key},
+              params={"id": fixture_id},
+              timeout=20.0,
+          )
+          response.raise_for_status()
+          fixtures = response.json().get("response", [])
+          if len(fixtures) != 1:
+              raise SystemExit("Fixture ID did not resolve to exactly one API-Football fixture.")
+          home_id = int(fixtures[0]["teams"]["home"]["id"])
+          away_id = int(fixtures[0]["teams"]["away"]["id"])
           result = acquire_multi_provider_match_evidence(
               api_football_fixture_id=fixture_id,
               home_team_id=home_id,
