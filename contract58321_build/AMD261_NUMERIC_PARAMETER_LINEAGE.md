@@ -35,6 +35,9 @@ Added tests for:
 - Chronological predictive calibration remains a separate requirement.
 - No paid infrastructure, provider or credits are introduced.
 
+## Latest CI verification
+The branch-head CI run on 2026-12-21 passed the full 152-test suite, Python compileall, live StatsBomb historical-source smoke, and Docker image build. This validates software and the one historical source adapter; it does not prove a future real fixture's full four-engine evidence completeness.
+
 ## Acceptance
 The complete repository CI must pass on the final branch head. Production deployment and a real fixture's end-to-end four-engine execution remain separate verification gates.
 
