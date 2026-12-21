@@ -114,6 +114,7 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         "provider":"OpenLigaDB",
         "source_url":url,
         "retrieved_at_utc":retrieved,
+        "attribution":"Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0.",
         "license":"ODbL",
         "auth":"NONE",
         "season":season,
