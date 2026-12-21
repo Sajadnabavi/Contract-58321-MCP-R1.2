@@ -1,0 +1,158 @@
+"""AMD257 -> native 1X2 pipeline using explicitly estimated goal rates.
+
+Only full-time scores are consumed. Estimates are empirical shrinkage estimates,
+not verified xG, chance-quality, player, coach, injury or tactical facts.
+Run1 and Run2-L use separate samples and separate parameter construction.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from contract58321_football_data_adapter import ProviderError, fetch_team_matches
+from contract58321_native import RunConfig, execute_pair, monte_carlo
+
+
+def _rate(goals: list[int]) -> dict[str, Any]:
+    if len(goals) < 5:
+        raise ValueError("at least five matches are required for an estimated rate")
+    # Gamma-Poisson shrinkage: Gamma(shape=0.5, rate=0.5), prior mean 1 goal/match.
+    # Posterior mean = (observed goals + 0.5) / (matches + 0.5).
+    n = len(goals)
+    total = sum(goals)
+    estimate = (total + 0.5) / (n + 0.5)
+    return {
+        "value": round(estimate, 8),
+        "status": "ESTIMATED",
+        "sample_size": n,
+        "observed_goals": total,
+        "raw_goals_per_match": round(total / n, 8),
+        "method": "Gamma-Poisson posterior mean; prior Gamma(shape=0.5, rate=0.5)",
+        "uncertainty": "sampling uncertainty retained; posterior variance=(total+0.5)/(n+0.5)^2",
+        "posterior_variance": round((total + 0.5) / ((n + 0.5) ** 2), 8),
+    }
+
+
+def _expected_goals(attacking: list[dict[str, Any]],
+                    defending: list[dict[str, Any]]) -> dict[str, Any]:
+    attack = _rate([int(x["goals_for"]) for x in attacking])
+    concession = _rate([int(x["goals_against"]) for x in defending])
+    # Geometric blend keeps attack and opponent concession as separate inputs.
+    value = (attack["value"] * concession["value"]) ** 0.5
+    return {
+        "lambda": round(value, 8),
+        "status": "ESTIMATED",
+        "method": "sqrt(Gamma-Poisson attack rate * Gamma-Poisson opponent concession rate)",
+        "attack_component": attack,
+        "opponent_concession_component": concession,
+        "limitations": ["no opponent-strength adjustment", "no xG/chance-quality data",
+                       "no home-advantage coefficient", "results-only estimator"],
+    }
+
+
+def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
+                 token: str | None = None, mc_samples: int = 1_000_000) -> dict[str, Any]:
+    kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+    if kickoff.tzinfo is None:
+        raise ValueError("kickoff_utc must be timezone-aware")
+    kickoff = kickoff.astimezone(timezone.utc)
+    cutoff = kickoff.timestamp() - 600
+    retrieved = datetime.now(timezone.utc)
+    if retrieved.timestamp() > cutoff:
+        raise ProviderError("exact T-10 cutoff has passed; post-cutoff evidence rejected")
+
+    home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
+    away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
+    # Run1: separate all-venue recent samples (up to 10 each).
+    h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
+    # Run2-L: mandatory venue-specific samples, five home and five away.
+    h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
+    if min(len(h1), len(a1), len(h2), len(a2)) < 5:
+        raise ProviderError(
+            f"insufficient eligible sample: R1 home={len(h1)} away={len(a1)}; "
+            f"R2-L home-home={len(h2)} away-away={len(a2)}"
+        )
+
+    r1_home = _expected_goals(h1, a1)
+    r1_away = _expected_goals(a1, h1)
+    r2_home = _expected_goals(h2, a2)
+    r2_away = _expected_goals(a2, h2)
+
+    cfg1 = RunConfig(r1_home["lambda"], r1_away["lambda"], seed=58321,
+                     samples=mc_samples, kickoff_utc=kickoff.isoformat())
+    cfg2 = RunConfig(r2_home["lambda"], r2_away["lambda"], seed=58322,
+                     samples=mc_samples, kickoff_utc=kickoff.isoformat())
+    pair = execute_pair(cfg1, cfg2)
+    # MC diagnostics are executed independently for both configurations.
+    mc1 = monte_carlo(cfg1)
+    mc2 = monte_carlo(cfg2)
+
+    return {
+        "contract": "58321",
+        "amendment": "AMD257",
+        "status": "EXECUTED_ESTIMATED_RESULTS_ONLY",
+        "retrieved_at_utc": retrieved.isoformat(),
+        "t10_cutoff_utc": datetime.fromtimestamp(cutoff, timezone.utc).isoformat(),
+        "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
+                    "kickoff_utc": kickoff.isoformat()},
+        "sources": [home["source"], away["source"]],
+        "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
+                    "run2l_home_home": h2, "run2l_away_away": a2},
+        "estimated_parameters": {
+            "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
+            "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
+        },
+        "native_execution": pair,
+        "monte_carlo": {"run1": mc1, "run2l": mc2},
+        "not_observed": {
+            "xg_and_chance_quality": "UNKNOWN",
+            "lineups_player_minutes_injuries": "UNKNOWN",
+            "coach_regime_tactics_and_substitutions": "UNKNOWN",
+            "set_pieces_and_event_chains": "UNKNOWN",
+            "opponent_quality_adjustment": "UNKNOWN",
+            "exact_stadium_t10_capture": "NOT_CAPTURED",
+            "four_engine_full_tactical_consensus": "NOT_EXECUTED",
+            "empirical_calibration": "NOT_ESTABLISHED",
+        },
+        "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
+        "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
+    }
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--output", default="data/amd257/prediction.json")
+    p.add_argument("--mc-samples", type=int, default=1_000_000)
+    a = p.parse_args()
+    token = os.getenv("FOOTBALL_DATA_TOKEN")
+    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), os.getenv("KICKOFF_UTC")]
+    if not token or any(x is None for x in required):
+        result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",
+                  "missing": [name for name, value in [
+                      ("FOOTBALL_DATA_TOKEN", token), ("HOME_TEAM_ID", required[0]),
+                      ("AWAY_TEAM_ID", required[1]), ("KICKOFF_UTC", required[2])]
+                      if not value],
+                  "note": "No prediction fabricated; configure free provider credentials and fixture variables."}
+        exit_code = 2
+    else:
+        try:
+            result = run_pipeline(int(required[0]), int(required[1]), required[2],
+                                  token=token, mc_samples=a.mc_samples)
+            exit_code = 0
+        except Exception as exc:
+            result = {"contract": "58321", "status": "PARTIAL_DATA_OR_TIMING",
+                      "error_type": type(exc).__name__, "reason": str(exc)}
+            exit_code = 2
+    out = Path(a.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps({"status": result["status"], "output": str(out)}))
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
