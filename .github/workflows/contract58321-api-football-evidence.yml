@@ -50,8 +50,9 @@ jobs:
           SEASON: ${{ inputs.season }}
         run: |
           python - <<'PY'
-          import json, os
+          import json, os, sys
           from pathlib import Path
+          sys.path.insert(0, "contract58321_build")
           from contract58321_multi_provider import acquire_multi_provider_match_evidence
 
           if not os.environ.get("API_FOOTBALL_KEY", "").strip():
