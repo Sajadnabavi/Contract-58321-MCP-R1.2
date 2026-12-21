@@ -54,6 +54,32 @@ def _expected_goals(attacking: list[dict[str, Any]],
     }
 
 
+def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
+    """Report Run2-L Monte Carlo both before and after the frozen Run1 Hard-Zero."""
+    if removed_class not in ("1", "X", "2"):
+        raise ValueError("removed class must be 1/X/2")
+    counts = mc["counts"]
+    retained = [key for key in ("1", "X", "2") if key != removed_class]
+    denominator = sum(int(counts[key]) for key in retained)
+    if denominator <= 0:
+        raise ArithmeticError("Run2-L Monte Carlo has no retained outcomes after Hard-Zero")
+    conditional_counts = {key: (int(counts[key]) if key in retained else 0)
+                          for key in ("1", "X", "2")}
+    conditional = {key: conditional_counts[key] / denominator for key in ("1", "X", "2")}
+    return {
+        "unconditional": mc,
+        "hard_zero_removed_class": removed_class,
+        "retained_attempts": denominator,
+        "conditional_counts": conditional_counts,
+        "conditional_probabilities": conditional,
+        "conditional_mcse": {
+            key: ((conditional[key] * (1.0 - conditional[key]) / denominator) ** 0.5)
+            if key in retained else 0.0 for key in ("1", "X", "2")
+        },
+        "status": "EXECUTED_CONDITIONAL_MONTE_CARLO",
+    }
+
+
 def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  token: str | None = None, mc_samples: int = 1_000_000) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
@@ -90,6 +116,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     # MC diagnostics are executed independently for both configurations.
     mc1 = monte_carlo(cfg1)
     mc2 = monte_carlo(cfg2)
+    run2l_selected = pair["run1"]["selected"]
+    mc2_hard_zero = _hard_zero_mc(mc2, run2l_selected)
 
     return {
         "contract": "58321",
@@ -107,7 +135,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
         "native_execution": pair,
-        "monte_carlo": {"run1": mc1, "run2l": mc2},
+        "monte_carlo": {"run1": mc1, "run2l": mc2_hard_zero},
         "not_observed": {
             "xg_and_chance_quality": "UNKNOWN",
             "lineups_player_minutes_injuries": "UNKNOWN",
