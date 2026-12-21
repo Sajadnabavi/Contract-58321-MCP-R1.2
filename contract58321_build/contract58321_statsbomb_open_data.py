@@ -241,6 +241,18 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         team_players = []
         for p in lineup.get("lineup", []):
             positions = p.get("positions") or []
+            card_rows = p.get("cards", []) or []
+            dismissal_cards = [card for card in card_rows
+                               if card.get("card_type") in {"Second Yellow", "Red Card"}]
+            dismissal_time_seconds = None
+            dismissal_time_unresolved = False
+            if dismissal_cards:
+                parsed_times = [_clock_seconds(card.get("time"), None) for card in dismissal_cards]
+                parsed_times = [value for value in parsed_times if value is not None]
+                if parsed_times:
+                    dismissal_time_seconds = min(parsed_times)
+                else:
+                    dismissal_time_unresolved = True
             intervals = []
             unresolved_interval_timing = False
             unknown_position_start = False
@@ -265,9 +277,19 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                 else:
                     unresolved_interval_timing = True
                     invalid_position_interval = True
+            dismissal_interval_conflict = False
+            if dismissal_time_seconds is not None:
+                for interval in intervals:
+                    if interval["start_seconds"] is not None and interval["start_seconds"] > dismissal_time_seconds:
+                        dismissal_interval_conflict = True
+                    if interval["end_seconds"] is not None and interval["end_seconds"] > dismissal_time_seconds:
+                        dismissal_interval_conflict = True
+                    if interval["end_seconds"] is None and interval["start_seconds"] is not None and interval["start_seconds"] <= dismissal_time_seconds:
+                        interval["end_seconds"] = dismissal_time_seconds
             known_minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals
                                 if x["start_seconds"] is not None and x["end_seconds"] is not None) / 60.0
-            minutes = None if not intervals or unresolved_interval_timing else known_minutes
+            minutes = None if (not intervals or unresolved_interval_timing or
+                               dismissal_interval_conflict or dismissal_time_unresolved) else known_minutes
             started = None if not intervals else any(x["start_reason"] == "Starting XI" for x in intervals)
             substitute_used = any(str(x["start_reason"] or "").startswith("Substitution - On") for x in intervals)
             substitution_on = [x["start_seconds"] for x in intervals
@@ -276,7 +298,8 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             substitution_off = [x["end_seconds"] for x in intervals
                                 if x["end_seconds"] is not None and
                                 str(x["end_reason"] or "").startswith("Substitution - Off")]
-            bench_status = ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
+            bench_status = ("DISMISSED" if dismissal_cards else
+                            "NO_POSITION_INTERVALS_REPORTED" if not intervals else
                             "STARTER" if started else "SUBSTITUTE_USED" if substitute_used else
                             "ROLE_DATA_UNRESOLVED")
             player = {"team_id": tid, "team": lineup.get("team_name"),
@@ -285,13 +308,17 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "started": started, "bench_status": bench_status,
                       "substitution_on_seconds": substitution_on,
                       "substitution_off_seconds": substitution_off,
+                      "dismissed": bool(dismissal_cards),
+                      "dismissal_time_seconds": dismissal_time_seconds,
                       "minutes_derived": round(minutes, 2) if minutes is not None else None,
-                      "minutes_status": ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
+                      "minutes_status": ("DISMISSAL_TIME_UNKNOWN" if dismissal_time_unresolved else
+                                         "CONFLICTING_POST_DISMISSAL_POSITION_INTERVALS" if dismissal_interval_conflict else
+                                         "NO_POSITION_INTERVALS_REPORTED" if not intervals else
                                          "UNKNOWN_POSITION_START" if unknown_position_start else
                                          "UNKNOWN_MATCH_END_TIME" if unknown_match_end else
                                          "INVALID_POSITION_INTERVAL_ORDER" if invalid_position_interval else
                                          "DERIVED_FROM_POSITION_INTERVALS"),
-                      "positions": intervals, "cards": p.get("cards", [])}
+                      "positions": intervals, "cards": card_rows}
             event_player = player_rows.get((tid, p.get("player_id")), {})
             player.update({k: event_player.get(k, 0 if events else None) for k in
                            ("shots", "xg", "xg_observed_shots", "shot_event_goals", "passes", "completed_passes",
