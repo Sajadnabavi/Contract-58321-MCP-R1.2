@@ -2,7 +2,7 @@ services:
   - type: web
     name: contract58321-mcp
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
