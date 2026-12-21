@@ -90,7 +90,29 @@ class StatsBombAdapterTests(unittest.TestCase):
             {"team_id": 20, "team_name": "Away FC", "lineup": []},
         ])
         self.assertIsNone(got["team_features"]["10"]["xg"])
+        self.assertIsNone(got["team_features"]["10"]["shots"])
+        self.assertIsNone(got["team_features"]["10"]["xg_observed_shots"])
+        self.assertEqual(got["event_coverage_status"], "UNKNOWN_NO_EVENT_ROWS")
+
+    def test_shot_without_xg_does_not_become_zero_xg(self):
+        got = extract_match_features(MATCH, [
+            {"type": {"name": "Shot"}, "team": {"id": 10}, "minute": 30,
+             "shot": {"outcome": {"name": "Saved"}}}
+        ], [])
+        self.assertEqual(got["team_features"]["10"]["shots"], 1)
+        self.assertIsNone(got["team_features"]["10"]["xg"])
         self.assertEqual(got["team_features"]["10"]["xg_observed_shots"], 0)
+
+    def test_open_position_interval_without_observed_match_end_has_unknown_minutes(self):
+        got = extract_match_features(MATCH, [], [
+            {"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 99, "player_name": "Unknown End", "positions": [{
+                    "from": "00:00", "to": None, "position": "Forward",
+                    "start_reason": "Starting XI", "end_reason": "Final Whistle"}]}]},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ])
+        self.assertIsNone(got["player_features"][0]["minutes_derived"])
+        self.assertEqual(got["player_features"][0]["minutes_status"], "UNKNOWN_MATCH_END_TIME")
 
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
