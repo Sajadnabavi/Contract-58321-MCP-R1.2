@@ -96,6 +96,7 @@ def validate_engine_parameter_lineage(manifest: Mapping[str, Any], engine_parame
     records = {str(r.get("record_id")): r for r in manifest.get("evidence_records", [])}
     seen = {}
     referenced = {}
+    dependency_groups = {}
     for i, binding in enumerate(bindings):
         path = str(binding.get("parameter_path", "")).strip()
         if not path or path in seen:
@@ -135,6 +136,7 @@ def validate_engine_parameter_lineage(manifest: Mapping[str, Any], engine_parame
         if not matching:
             raise ParameterLineageError(f"{path}: no referenced evidence record exactly binds field, consumer and numeric value")
         seen[path] = binding
+        dependency_groups[path] = str(binding["dependency_group"])
         for rid in ids:
             referenced.setdefault(str(rid), []).append(path)
     missing = sorted(set(engine_parameters) - set(seen))
@@ -143,15 +145,19 @@ def validate_engine_parameter_lineage(manifest: Mapping[str, Any], engine_parame
         raise ParameterLineageError(f"parameter coverage mismatch; missing={missing}; extra={extra}")
     # Reuse of one evidence record is visible; it is not misrepresented as independent.
     shared = {rid: paths for rid, paths in referenced.items() if len(paths) > 1}
-    run1 = {rid for rid, paths in referenced.items() if any("run1" in p for p in paths)}
+    run1 = {rid for rid, paths in referenced.items() if any("run1" in p.lower() for p in paths)}
     run2l = {rid for rid, paths in referenced.items() if any("run2l" in p.lower() for p in paths)}
     cross_run_overlap = sorted(run1 & run2l)
+    run1_groups = {group for path, group in dependency_groups.items() if "run1" in path.lower()}
+    run2l_groups = {group for path, group in dependency_groups.items() if "run2l" in path.lower()}
+    cross_dependency_overlap = sorted(run1_groups & run2l_groups)
     return {
         "status": "PARAMETER_LINEAGE_BOUND" if not cross_run_overlap else "PARAMETER_LINEAGE_BOUND_RUN2L_DEPENDENT",
         "parameter_count": len(seen),
         "evidence_record_count": len(referenced),
         "shared_record_reuse": shared,
         "run1_run2l_record_overlap": cross_run_overlap,
-        "run1_run2l_independence": "NO_SHARED_RECORD_IDS_DETECTED" if not cross_run_overlap else "NOT_INDEPENDENT",
+        "run1_run2l_dependency_group_overlap": cross_dependency_overlap,
+        "run1_run2l_independence": "NO_SHARED_RECORD_OR_DEPENDENCY_OVERLAP_DETECTED" if not cross_run_overlap and not cross_dependency_overlap else "NOT_INDEPENDENT",
         "publisher_authenticity": "NOT_CRYPTOGRAPHICALLY_AUTHENTICATED",
     }
