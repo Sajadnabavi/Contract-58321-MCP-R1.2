@@ -46,6 +46,14 @@ Added tests for:
 - match-specific retrieval without downloading the full repository.
 - GitHub Actions live smoke test fetches one public Bundesliga historical match (match 3895292) from the real StatsBomb raw source and validates events, lineups, player features and all three source hashes.
 
+## Latest CI verification
+On branch head `0796a22296442a06d66e2705d74e2a83f90ab794` (2026-12-21):
+- 152 tests passed;
+- Python compileall passed;
+- live StatsBomb historical-source smoke passed for match 3895292, including event/lineup extraction, tactical shape events and three payload SHA-256 values;
+- Docker image build passed;
+- push and pull-request workflow runs both completed successfully.
+
 ## Non-claims
 - No real-time or T−10 activation is claimed.
 - No current injury or availability ingestion is claimed.
