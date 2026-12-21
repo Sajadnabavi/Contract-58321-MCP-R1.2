@@ -23,12 +23,14 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
     url = f"{BASE}/getmatchdata/{league.strip()}/{season}"
     request = urllib.request.Request(url, headers={"Accept":"application/json",
         "User-Agent":"Contract58321-Free-Results-Adapter/1.0"})
-    retrieved = datetime.now(timezone.utc).isoformat()
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             if response.status != 200:
                 raise OpenLigaDBError(f"OpenLigaDB HTTP {response.status}")
-            payload = json.loads(response.read().decode("utf-8"))
+            raw = response.read()
+            # Timestamp the completed response capture, not the pre-request moment.
+            retrieved = datetime.now(timezone.utc).isoformat()
+            payload = json.loads(raw.decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise OpenLigaDBError(f"OpenLigaDB HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
@@ -108,3 +110,38 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
         "source":{"provider":"OpenLigaDB","url":snapshot["source_url"],
                   "retrieved_at_utc":snapshot["retrieved_at_utc"]},
         "status":"PARTIAL_RESULTS_ONLY"}
+
+
+def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str) -> dict[str, Any]:
+    """Resolve user-supplied team names against the exact league-season snapshot.
+
+    Matching is case-insensitive after whitespace normalization. Ambiguous or
+    absent names fail closed; no guessed team IDs are emitted.
+    """
+    def norm(value: str) -> str:
+        return " ".join(value.casefold().split())
+    if not isinstance(home_name, str) or not home_name.strip() or not isinstance(away_name, str) or not away_name.strip():
+        raise ValueError("both home_name and away_name are required")
+    teams = {}
+    for match in snapshot.get("matches", []):
+        for side in ("home_team", "away_team"):
+            team = match.get(side) or {}
+            if team.get("id") is not None and team.get("name"):
+                teams.setdefault(norm(team["name"]), {})[str(team["id"])] = {
+                    "id": int(team["id"]), "name": team["name"]}
+    def resolve(name: str) -> dict[str, Any]:
+        hits = teams.get(norm(name), {})
+        if len(hits) != 1:
+            candidates = [v for group in teams.values() for v in group.values()
+                          if norm(name) in norm(v["name"]) or norm(v["name"]) in norm(name)]
+            raise OpenLigaDBError(json.dumps({"reason": "TEAM_NAME_NOT_UNIQUE_OR_NOT_FOUND",
+                "input": name, "exact_matches": list(hits.values()),
+                "possible_candidates": candidates[:10]}, ensure_ascii=False))
+        return next(iter(hits.values()))
+    home, away = resolve(home_name), resolve(away_name)
+    if home["id"] == away["id"]:
+        raise OpenLigaDBError("home and away names resolve to the same team")
+    return {"home_team": home, "away_team": away,
+            "source_url": snapshot.get("source_url"),
+            "retrieved_at_utc": snapshot.get("retrieved_at_utc"),
+            "status": "RESOLVED_FROM_MATCH_SNAPSHOT"}
