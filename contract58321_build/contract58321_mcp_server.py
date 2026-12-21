@@ -8,8 +8,9 @@ from __future__ import annotations
 import os, json, traceback, hashlib, hmac
 from dataclasses import fields, asdict, is_dataclass
 from typing import Any
+from pathlib import Path
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 
 from contract58321_engine import execute_integrated_engines
 from contract58321_evidence import EvidenceGateError
@@ -175,6 +176,15 @@ def _health():
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
             "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+
+@app.get("/panel", response_class=HTMLResponse)
+def mobile_panel():
+    """Serve the same-origin, mobile-friendly MCP console; credentials are entered client-side only."""
+    panel = Path(__file__).with_name("mobile_panel.html")
+    if not panel.is_file():
+        return HTMLResponse("<h1>Mobile panel asset is missing</h1>", status_code=503)
+    return HTMLResponse(panel.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"})
+
 
 @app.get("/health")
 def health(): return _health()
