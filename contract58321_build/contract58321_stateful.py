@@ -234,6 +234,11 @@ def run_stateful_mc(cfg: MatchConfig) -> dict:
                                "validation_model_brier":i.validation_model_brier,
                                "validation_baseline_logloss":i.validation_baseline_logloss,
                                "validation_model_logloss":i.validation_model_logloss} for i in cfg.interventions],
+            "state_effects": {k: {"home_delta": cfg.state_effects[k][0],
+                                  "away_delta": cfg.state_effects[k][1],
+                                  "validation": dict(cfg.state_effect_validation.get(k, {})),
+                                  "status": "VALIDATED_NONZERO_EFFECT" if any(v != 0.0 for v in cfg.state_effects[k]) else "ZERO_BASELINE_EFFECT"}
+                              for k in ("home_leading", "home_trailing", "level")},
             "scope": "STATEFUL_HAZARD_SCENARIO_ENGINE_NOT_EMPIRICALLY_CALIBRATED"}
 
 
