@@ -227,11 +227,16 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             positions = p.get("positions") or []
             intervals = []
             unresolved_interval_timing = False
+            unknown_position_start = False
+            unknown_match_end = False
+            invalid_position_interval = False
             for position in positions:
                 start = _clock_seconds(position.get("from"), None)
                 end = _clock_seconds(position.get("to"), match_end_seconds)
                 if start is None or end is None:
                     unresolved_interval_timing = True
+                    unknown_position_start = unknown_position_start or start is None
+                    unknown_match_end = unknown_match_end or end is None
                     intervals.append({"start_seconds": start, "end_seconds": end,
                                       "position": position.get("position"),
                                       "start_reason": position.get("start_reason"),
@@ -243,6 +248,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                                       "end_reason": position.get("end_reason")})
                 else:
                     unresolved_interval_timing = True
+                    invalid_position_interval = True
             known_minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals
                                 if x["start_seconds"] is not None and x["end_seconds"] is not None) / 60.0
             minutes = None if not intervals or unresolved_interval_timing else known_minutes
@@ -265,7 +271,9 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "substitution_off_seconds": substitution_off,
                       "minutes_derived": round(minutes, 2) if minutes is not None else None,
                       "minutes_status": ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
-                                         "UNKNOWN_POSITION_INTERVAL_TIME" if unresolved_interval_timing else
+                                         "UNKNOWN_POSITION_START" if unknown_position_start else
+                                         "UNKNOWN_MATCH_END_TIME" if unknown_match_end else
+                                         "INVALID_POSITION_INTERVAL_ORDER" if invalid_position_interval else
                                          "DERIVED_FROM_POSITION_INTERVALS"),
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
