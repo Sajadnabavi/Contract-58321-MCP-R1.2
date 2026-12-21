@@ -57,6 +57,26 @@ def _stats(rows: list[dict[str, str]], side: str) -> dict[str, Any]:
     return out
 
 
+
+def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
+    totals: dict[str, list[float]] = {}
+    mapping = {
+        "shots": "shots", "shots_on_target": "target", "corners": "corners",
+        "fouls": "fouls", "possession_pct": "possession", "xg": "xg",
+        "xgot": "xgot", "big_chances": "big_chances", "box_shots": "box_shots",
+        "box_touches": "box_touches", "passes": "passes", "crosses": "crosses",
+        "yellow_cards": "yellow", "red_cards": "red",
+    }
+    for row in rows:
+        side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
+        for label, suffix in mapping.items():
+            value = _num(row, f"{side}_{suffix}")
+            if value is not None:
+                totals.setdefault(label, []).append(value)
+    return {k: {"mean": round(sum(v)/len(v), 4), "n": len(v), "status": "DERIVED_FROM_SOURCE_ROWS"}
+            if v else {"mean": None, "n": 0, "status": "UNKNOWN_MISSING_IN_SOURCE"}
+            for k, v in totals.items()}
+
 def _summarize_team(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
     played = []
     for row in rows:
@@ -145,11 +165,11 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
         "identity": {"competition_folder": competition_folder, "season_code": season_code,
                      "home_team": home_team, "away_team": away_team, "kickoff_utc": kickoff.isoformat()},
         "cutoff": {"rule": "STRICTLY_BEFORE_KICKOFF_CALENDAR_DATE_UTC",
-                   "same_day_matches_excluded_to_prevent_time_zone_leakage",
+                   "same_day_policy": "SAME_DAY_MATCHES_EXCLUDED_TO_PREVENT_TIME_ZONE_LEAKAGE",
                    "precision": "DATE_ONLY_NOT_EXACT_KICKOFF_TIME"},
         "run1": {"home": home_form, "away": away_form,
-                 "features": {"home": _stats(h10, "home") if h10 else {},
-                              "away": _stats(a10, "away") if a10 else {}},
+                 "features": {"home": _team_stats(h10, home_team) if h10 else {},
+                              "away": _team_stats(a10, away_team) if a10 else {}},
                  "status": "EXECUTED" if len(h10) >= 5 and len(a10) >= 5 else "PARTIAL"},
         "run2_l": {"home_last_5_home": [pack(r, home_team) for r in h5],
                    "away_last_5_away": [pack(r, away_team) for r in a5],
