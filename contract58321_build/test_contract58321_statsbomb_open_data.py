@@ -157,6 +157,36 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertIsNone(got["player_features"][0]["minutes_derived"])
         self.assertEqual(got["player_features"][0]["minutes_status"], "UNKNOWN_POSITION_START")
 
+    def test_red_card_caps_open_player_interval_at_observed_dismissal_time(self):
+        got = extract_match_features(MATCH, [], [
+            {"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 55, "player_name": "Dismissed Player",
+                "cards": [{"time": "47:30", "card_type": "Second Yellow"}],
+                "positions": [{"from": "00:00", "to": None, "position": "Wing Back",
+                               "start_reason": "Starting XI", "end_reason": "Final Whistle"}]}]},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ])
+        player = got["player_features"][0]
+        self.assertEqual(player["minutes_derived"], 47.5)
+        self.assertTrue(player["dismissed"])
+        self.assertEqual(player["dismissal_time_seconds"], 2850)
+
+    def test_post_dismissal_position_records_are_flagged_not_counted(self):
+        got = extract_match_features(MATCH, [], [
+            {"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 56, "player_name": "Conflicting Dismissed Player",
+                "cards": [{"time": "47:30", "card_type": "Second Yellow"}],
+                "positions": [
+                    {"from": "00:00", "to": "47:30", "position": "Wing Back",
+                     "start_reason": "Starting XI", "end_reason": "Second Yellow"},
+                    {"from": "65:26", "to": "90:00", "position": "Forward",
+                     "start_reason": "Tactical Shift", "end_reason": "Final Whistle"}]}]},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ])
+        player = got["player_features"][0]
+        self.assertIsNone(player["minutes_derived"])
+        self.assertEqual(player["minutes_status"], "CONFLICTING_POST_DISMISSAL_POSITION_INTERVALS")
+
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
         with self.assertRaises(StatsBombOpenDataError):
