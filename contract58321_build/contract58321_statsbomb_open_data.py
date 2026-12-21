@@ -136,6 +136,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
     }
     player_rows: dict[tuple[int, int], dict] = {}
     event_counts = {}
+    tactical_shape_events = []
     max_elapsed_seconds = 0
     observed_match_end_seconds = None
 
@@ -162,6 +163,21 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             if kind in {"Half End", "Match End", "Full Time"}:
                 observed_match_end_seconds = max(observed_match_end_seconds or 0, elapsed)
         tid = _team_id(event)
+        tactics = event.get("tactics") or {}
+        formation = tactics.get("formation")
+        if tid in team_rows and formation is not None:
+            tactical_shape_events.append({
+                "team_id": tid, "team": team_rows[tid]["team"],
+                "minute": minute, "second": second, "formation": formation,
+                "lineup_roles": [
+                    {"player_id": (row.get("player") or {}).get("id"),
+                     "player": (row.get("player") or {}).get("name"),
+                     "position": (row.get("position") or {}).get("name"),
+                     "jersey_number": row.get("jersey_number")}
+                    for row in tactics.get("lineup", [])
+                ],
+                "event_type": kind,
+            })
         if tid not in team_rows:
             continue
         team = team_rows[tid]
@@ -319,6 +335,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         "player_features": all_players,
         "lineups_by_team": {str(k): v for k, v in team_lineups.items()},
         "event_type_counts": event_counts,
+        "tactical_shape_events": tactical_shape_events,
         "event_coverage_status": "OBSERVED_EVENT_ROWS_COMPLETENESS_NOT_VERIFIED" if events else "UNKNOWN_NO_EVENT_ROWS",
         "match_end_seconds_observed": match_end_seconds,
         "max_event_seconds_observed": max_elapsed_seconds if max_elapsed_seconds > 0 else None,
