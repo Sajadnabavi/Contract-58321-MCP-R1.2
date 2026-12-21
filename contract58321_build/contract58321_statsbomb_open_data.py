@@ -286,6 +286,12 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                         dismissal_interval_conflict = True
                     if interval["end_seconds"] is None and interval["start_seconds"] is not None and interval["start_seconds"] <= dismissal_time_seconds:
                         interval["end_seconds"] = dismissal_time_seconds
+            unknown_position_start = any(x["start_seconds"] is None for x in intervals)
+            unknown_match_end = any(x["end_seconds"] is None for x in intervals)
+            invalid_position_interval = any(
+                x["start_seconds"] is not None and x["end_seconds"] is not None and
+                x["end_seconds"] < x["start_seconds"] for x in intervals)
+            unresolved_interval_timing = unknown_position_start or unknown_match_end or invalid_position_interval
             known_minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals
                                 if x["start_seconds"] is not None and x["end_seconds"] is not None) / 60.0
             minutes = None if (not intervals or unresolved_interval_timing or
