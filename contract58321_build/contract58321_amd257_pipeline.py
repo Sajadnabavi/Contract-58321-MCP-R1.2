@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
+from contract58321_openligadb import fetch_league_matches, team_form
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 
 
@@ -81,7 +82,9 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
 
 
 def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
-                 token: str | None = None, mc_samples: int = 1_000_000) -> dict[str, Any]:
+                 token: str | None = None, mc_samples: int = 1_000_000,
+                 provider: str = "football-data", league_shortcut: str | None = None,
+                 season: int | None = None) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
@@ -91,11 +94,24 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     if retrieved.timestamp() > cutoff:
         raise ProviderError("exact T-10 cutoff has passed; post-cutoff evidence rejected")
 
-    home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
-    away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
-    # Run1: separate all-venue recent samples (up to 10 each).
+    if provider == "openligadb":
+        if not league_shortcut or season is None:
+            raise ValueError("OpenLigaDB requires --league-shortcut and --season")
+        snapshot = fetch_league_matches(league_shortcut, season)
+        retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
+        if retrieved.tzinfo is None or retrieved.timestamp() > cutoff:
+            raise ProviderError("OpenLigaDB snapshot was retrieved after exact T-10 cutoff; evidence rejected")
+        home = team_form(snapshot, home_team_id, kickoff.isoformat())
+        away = team_form(snapshot, away_team_id, kickoff.isoformat())
+        source_rows = [snapshot]
+    elif provider == "football-data":
+        home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
+        away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
+        source_rows = [home["source"], away["source"]]
+    else:
+        raise ValueError("provider must be 'openligadb' or 'football-data'")
+    # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
     h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
-    # Run2-L: mandatory venue-specific samples, five home and five away.
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
     if min(len(h1), len(a1), len(h2), len(a2)) < 5:
         raise ProviderError(
@@ -127,7 +143,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "t10_cutoff_utc": datetime.fromtimestamp(cutoff, timezone.utc).isoformat(),
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
                     "kickoff_utc": kickoff.isoformat()},
-        "sources": [home["source"], away["source"]],
+        "sources": source_rows,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "estimated_parameters": {
@@ -143,6 +159,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "set_pieces_and_event_chains": "UNKNOWN",
             "opponent_quality_adjustment": "UNKNOWN",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
+            "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": "NOT_ESTABLISHED",
         },
@@ -155,13 +172,16 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="data/amd257/prediction.json")
     p.add_argument("--mc-samples", type=int, default=1_000_000)
+    p.add_argument("--provider", choices=("openligadb", "football-data"), default=os.getenv("AMD257_PROVIDER", "openligadb"))
+    p.add_argument("--league-shortcut", default=os.getenv("OPENLIGADB_LEAGUE", "bl1"))
+    p.add_argument("--season", type=int, default=int(os.getenv("OPENLIGADB_SEASON", "2026")))
     a = p.parse_args()
     token = os.getenv("FOOTBALL_DATA_TOKEN")
     required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), os.getenv("KICKOFF_UTC")]
-    if not token or any(x is None for x in required):
+    if (a.provider == "football-data" and not token) or any(x is None for x in required):
         result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",
                   "missing": [name for name, value in [
-                      ("FOOTBALL_DATA_TOKEN", token), ("HOME_TEAM_ID", required[0]),
+                      ("FOOTBALL_DATA_TOKEN" if a.provider == "football-data" else "provider_credentials", token or "not_required"), ("HOME_TEAM_ID", required[0]),
                       ("AWAY_TEAM_ID", required[1]), ("KICKOFF_UTC", required[2])]
                       if not value],
                   "note": "No prediction fabricated; configure free provider credentials and fixture variables."}
@@ -169,7 +189,8 @@ def main() -> int:
     else:
         try:
             result = run_pipeline(int(required[0]), int(required[1]), required[2],
-                                  token=token, mc_samples=a.mc_samples)
+                                  token=token, mc_samples=a.mc_samples, provider=a.provider,
+                                  league_shortcut=a.league_shortcut, season=a.season)
             exit_code = 0
         except Exception as exc:
             result = {"contract": "58321", "status": "PARTIAL_DATA_OR_TIMING",
