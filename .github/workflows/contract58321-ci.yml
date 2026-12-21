@@ -36,6 +36,8 @@ jobs:
           assert result["historical_only"] is True
           assert result["fixture"]["match_id"] == 3895292
           assert result["event_type_counts"]
+          assert result["tactical_shape_events"]
+          assert any(row["event_type"] == "Tactical Shift" for row in result["tactical_shape_events"])
           assert len(result["player_features"]) > 0
           assert len(result["sources"]) == 3
           assert all(len(source["payload_sha256"]) == 64 for source in result["sources"])
