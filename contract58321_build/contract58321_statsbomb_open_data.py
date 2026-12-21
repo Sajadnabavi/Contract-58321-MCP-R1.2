@@ -226,13 +226,13 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         for p in lineup.get("lineup", []):
             positions = p.get("positions") or []
             intervals = []
-            unresolved_interval_end = False
+            unresolved_interval_timing = False
             for position in positions:
-                start = _clock_seconds(position.get("from"), 0)
+                start = _clock_seconds(position.get("from"), None)
                 end = _clock_seconds(position.get("to"), match_end_seconds)
-                if end is None:
-                    unresolved_interval_end = True
-                    intervals.append({"start_seconds": start, "end_seconds": None,
+                if start is None or end is None:
+                    unresolved_interval_timing = True
+                    intervals.append({"start_seconds": start, "end_seconds": end,
                                       "position": position.get("position"),
                                       "start_reason": position.get("start_reason"),
                                       "end_reason": position.get("end_reason")})
@@ -241,13 +241,16 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                                       "position": position.get("position"),
                                       "start_reason": position.get("start_reason"),
                                       "end_reason": position.get("end_reason")})
+                else:
+                    unresolved_interval_timing = True
             known_minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals
-                                if x["end_seconds"] is not None) / 60.0
-            minutes = None if not intervals or unresolved_interval_end else known_minutes
+                                if x["start_seconds"] is not None and x["end_seconds"] is not None) / 60.0
+            minutes = None if not intervals or unresolved_interval_timing else known_minutes
             started = None if not intervals else any(x["start_reason"] == "Starting XI" for x in intervals)
             substitute_used = any(str(x["start_reason"] or "").startswith("Substitution - On") for x in intervals)
             substitution_on = [x["start_seconds"] for x in intervals
-                               if str(x["start_reason"] or "").startswith("Substitution - On")]
+                               if x["start_seconds"] is not None and
+                               str(x["start_reason"] or "").startswith("Substitution - On")]
             substitution_off = [x["end_seconds"] for x in intervals
                                 if x["end_seconds"] is not None and
                                 str(x["end_reason"] or "").startswith("Substitution - Off")]
@@ -262,7 +265,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "substitution_off_seconds": substitution_off,
                       "minutes_derived": round(minutes, 2) if minutes is not None else None,
                       "minutes_status": ("NO_POSITION_INTERVALS_REPORTED" if not intervals else
-                                         "UNKNOWN_MATCH_END_TIME" if unresolved_interval_end else
+                                         "UNKNOWN_POSITION_INTERVAL_TIME" if unresolved_interval_timing else
                                          "DERIVED_FROM_POSITION_INTERVALS"),
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
