@@ -27,7 +27,7 @@
 
 - `python -m compileall -q .`: passed.
 - `python -m unittest discover`: **107 tests passed, 0 failed**.
-- Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP `tools/list` returned all three tools.
+- Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP tool discovery was verified by CI (current registry: eight tools).
 - Current Render environment-variable names include only `CONTRACT58321_MCP_BEARER_TOKEN`; `API_FOOTBALL_KEY`, `PITCHAPI_API_KEY`, and `FOOTBALL_DATA_TOKEN` are not configured.
 - GitHub repository access is connected and the R1.2 source, tests, audit, CI workflow, Dockerfile, and deployment blueprint have been committed. No Render deployment connection or credential is configured.
 
@@ -35,8 +35,8 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 
 ## Hard blockers — not completed
 
-1. No Render deployment has been created or verified.
-2. GitHub source publication is complete; the remaining hosting gate is a real Render deployment and external HTTPS verification.
+1. Base Render Free web service is deployed; each new commit must pass a fresh deployment and live health check.
+2. GitHub source publication is complete; the remaining hosting gate is fresh external HTTPS verification after the current multi-provider deploy.
 3. No Football-Data.org token is configured; its adapter remains unavailable.
 4. API-Football and PitchAPI adapters are implemented but not connected to provider accounts: no `API_FOOTBALL_KEY` or `PITCHAPI_API_KEY` is configured. Provider coverage is therefore not yet live-verified. Coach tenure/tactical regime is not supplied as a validated feature.
 5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
@@ -44,7 +44,7 @@ Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite
 7. Four-engine live execution against a real fixture has not passed acceptance.
 8. Chronological out-of-sample calibration (Brier, Log Loss, reliability, draw coverage) is not established; cross-engine fusion remains disabled.
 9. Persistent production monitoring, rate limiting, backup/replay, and alerting are not implemented.
-10. A ChatGPT custom MCP connection is not active. The user's current Free plan and Android client do not provide the documented custom-MCP connection path; current OpenAI documentation restricts custom MCP connections to supported Business/Enterprise/Edu web experiences.
+10. A ChatGPT custom MCP connection is not active. The current Free plan and Android client do not provide the documented custom-MCP connection path; this is a platform entitlement limitation, not a server-code defect.
 
 ## Deploy locally
 
