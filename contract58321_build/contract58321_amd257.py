@@ -135,7 +135,7 @@ def main() -> int:
             result = blocked_snapshot(f"{type(exc).__name__}: {exc}")
             result["missing_inputs"] = []
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": result["status"], "execution_gate": result["execution_gate"], "output": args.output}))
     return 0 if result["status"] in {"PARTIAL_RESULTS_FORM_ACQUIRED", "BLOCKED"} else 1
 
