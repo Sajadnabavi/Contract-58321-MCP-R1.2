@@ -172,6 +172,57 @@ def _statsbomb_open_data(client: httpx.Client, competition_id: int,
         "data": data,
     }
 
+
+def _statsbomb_open_data(client: httpx.Client, competition_id: int,
+                         season_id: int, match_id: int) -> dict[str, Any]:
+    """Fetch a historical StatsBomb open-data match; only published matches are available."""
+    base = "https://raw.githubusercontent.com/statsbomb/open-data/master/data"
+    paths = {
+        "competitions_catalogue": "competitions.json",
+        "season_matches": f"matches/{competition_id}/{season_id}.json",
+        "events": f"events/{match_id}.json",
+        "lineups": f"lineups/{match_id}.json",
+    }
+    data, ledger, statuses = {}, [], {}
+    for field, path in paths.items():
+        try:
+            payload, retrieved = _get_json(client, base, path, headers={})
+            data[field] = payload
+            ledger.append({
+                "source_id": f"statsbomb-open-data:{field}:{match_id}",
+                "provider": "StatsBomb Open Data",
+                "url": base + "/" + path,
+                "retrieved_at_utc": retrieved,
+                "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA",
+                "http_status": 200,
+                "license_note": "Public research dataset; attribute StatsBomb and follow repository terms.",
+            })
+            statuses[field] = "RETRIEVED"
+        except (httpx.HTTPError, EvidenceProviderError) as exc:
+            statuses[field] = "UNAVAILABLE_OR_NOT_IN_OPEN_DATA"
+            data[field] = {"status": "UNAVAILABLE", "reason": str(exc)}
+    matches = data.get("season_matches", [])
+    if isinstance(matches, list):
+        match = next((x for x in matches if int(x.get("match_id", -1)) == match_id), None)
+    else:
+        match = None
+    if match is None and statuses.get("season_matches") == "RETRIEVED":
+        statuses["match_identity_check"] = "MATCH_ID_NOT_IN_SPECIFIED_COMPETITION_SEASON"
+        data["events"] = {"status": "REJECTED_IDENTITY_MISMATCH"}
+        data["lineups"] = {"status": "REJECTED_IDENTITY_MISMATCH"}
+        ledger = [x for x in ledger if not x["source_id"].endswith((":events:" + str(match_id), ":lineups:" + str(match_id)))]
+    else:
+        statuses["match_identity_check"] = "VERIFIED_IN_SPECIFIED_COMPETITION_SEASON" if match else "UNKNOWN"
+    return {
+        "status": "PARTIAL" if any(v != "RETRIEVED" and v != "VERIFIED_IN_SPECIFIED_COMPETITION_SEASON" for v in statuses.values()) else "RETRIEVED",
+        "provider": "StatsBomb Open Data",
+        "temporal_scope": "HISTORICAL_ONLY_SELECTED_COMPETITIONS_NOT_LIVE_OR_COMPLETE_LEAGUE_COVERAGE",
+        "field_status": statuses,
+        "matched_fixture": match,
+        "source_ledger": ledger,
+        "data": data,
+    }
+
 def acquire_multi_provider_match_evidence(
     *, api_football_fixture_id: int, home_team_id: int, away_team_id: int,
     season: int, pitchapi_match_id: str | None = None,
@@ -180,6 +231,9 @@ def acquire_multi_provider_match_evidence(
 ) -> dict[str, Any]:
     if min(api_football_fixture_id, home_team_id, away_team_id, season) <= 0:
         raise ValueError("fixture, team and season IDs must be positive integers")
+    sb_ids = (statsbomb_competition_id, statsbomb_season_id, statsbomb_match_id)
+    if any(x is not None for x in sb_ids) and not all(isinstance(x, int) and x > 0 for x in sb_ids):
+        raise ValueError("StatsBomb competition, season and match IDs must be supplied together as positive integers")
     if home_team_id == away_team_id:
         raise ValueError("home and away team IDs must differ")
     if not 1 <= timeout_seconds <= 60:
@@ -189,7 +243,9 @@ def acquire_multi_provider_match_evidence(
         api = _api_football(client, api_football_fixture_id, home_team_id, away_team_id, season)
         pitch = _pitchapi(client, pitchapi_match_id) if pitchapi_match_id else {
             "status": "NOT_REQUESTED_MATCH_ID_MISSING", "provider": "PitchAPI", "data": {}}
-    ledger = api.get("source_ledger", []) + pitch.get("source_ledger", []) + statsbomb.get("source_ledger", [])
+        statsbomb = _statsbomb_open_data(client, statsbomb_competition_id, statsbomb_season_id, statsbomb_match_id) if all(sb_ids) else {
+            "status": "NOT_REQUESTED_IDS_MISSING", "provider": "StatsBomb Open Data", "data": {}}
+    ledger = api.get("source_ledger", []) + pitch.get("source_ledger", []) + statsbomb.get("source_ledger", []) + statsbomb.get("source_ledger", [])
     api_fields = api.get("field_status", {})
     pitch_fields = pitch.get("field_status", {})
     return {
@@ -221,7 +277,8 @@ def acquire_multi_provider_match_evidence(
                 "away": api_fields.get("away_coach_identity", "UNKNOWN")},
             "coach_tenure_and_tactical_regime": "UNKNOWN_NOT_PROVIDED_BY_MATCH_FEEDS",
             "opponent_quality_adjustment": "NOT_DERIVED_REQUIRES_HISTORICAL_OPPONENT_FEATURES",
-            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),\n            "exact_stadium_t10": "NOT_CAPTURED_BY_THIS_ON_DEMAND_TOOL",
+            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),\n            "historical_event_and_lineup_data": statsbomb.get("field_status", {}).get("events", "UNKNOWN"),
+            "exact_stadium_t10": "NOT_CAPTURED_BY_THIS_ON_DEMAND_TOOL",
         },
         "consumer_status": {
             "raw_evidence_acquired": "EXECUTED" if ledger else "NOT_EXECUTED",
@@ -229,5 +286,6 @@ def acquire_multi_provider_match_evidence(
             "four_engine_numeric_consumption": "NOT_EXECUTED",
             "prediction_or_simulation": "NOT_RUN",
         },
-        "policy": "FREE_ONLY; NO_PAID_PLAN_OR_OVERAGE; MISSING_FIELDS_REMAIN_UNKNOWN",\n        "statsbomb_attribution_required": "Credit StatsBomb and follow its open-data terms whenever its data is used or shared."
+        "policy": "FREE_ONLY; NO_PAID_PLAN_OR_OVERAGE; MISSING_FIELDS_REMAIN_UNKNOWN",
+        "statsbomb_attribution_required": "Credit StatsBomb and follow its open-data terms whenever its data is used or shared."\n        "statsbomb_attribution_required": "Credit StatsBomb and follow its open-data terms whenever its data is used or shared."
     }
