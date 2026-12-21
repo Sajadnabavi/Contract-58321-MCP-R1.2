@@ -104,7 +104,7 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
     rows.sort(key=lambda x:x["date"],reverse=True)
     return {"team_id":team_id,"all_recent":rows[:10],
         "home_recent":[x for x in rows if x["venue"]=="home"][:5],
-        "away_recent":[x for x in rows if x["venue"]=="away"],
+        "away_recent":[x for x in rows if x["venue"]=="away"][:5],
         "source":{"provider":"OpenLigaDB","url":snapshot["source_url"],
                   "retrieved_at_utc":snapshot["retrieved_at_utc"]},
         "status":"PARTIAL_RESULTS_ONLY"}
