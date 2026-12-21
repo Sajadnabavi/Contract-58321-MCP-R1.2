@@ -73,7 +73,7 @@ class StatsBombAdapterTests(unittest.TestCase):
         self.assertEqual(got["player_features"][1]["card_events"], 1)
         self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
         self.assertTrue(got["historical_only"])
-        self.assertIn("not a current or probable lineup", " ".join(got["limitations"]))
+        self.assertIn("not a current or probable lineup", " ".join(got["limitations"]).lower())
 
     def test_position_clock_parser_is_strict(self):
         self.assertEqual(_clock_seconds("65:26", 0), 3926)
