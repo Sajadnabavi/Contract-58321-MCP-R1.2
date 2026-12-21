@@ -1,0 +1,107 @@
+import unittest
+from unittest.mock import patch
+
+from contract58321_statsbomb_open_data import (
+    StatsBombOpenDataError, _clock_seconds, extract_match_features,
+    fetch_historical_match_bundle, resolve_historical_fixture,
+)
+
+
+MATCH = {
+    "match_id": 7001, "match_date": "2024-04-06", "kick_off": "15:30:00.000",
+    "competition": {"competition_id": 9, "competition_name": "1. Bundesliga"},
+    "season": {"season_id": 281, "season_name": "2023/2024"},
+    "home_team": {"home_team_id": 10, "home_team_name": "Home FC",
+                  "managers": [{"id": 101, "name": "Coach Home"}]},
+    "away_team": {"away_team_id": 20, "away_team_name": "Away FC",
+                  "managers": [{"id": 202, "name": "Coach Away"}]},
+    "stadium": {"name": "Example Stadium"}, "match_week": 28,
+}
+
+
+class StatsBombAdapterTests(unittest.TestCase):
+    def test_exact_historical_fixture_resolution(self):
+        got = resolve_historical_fixture([MATCH], "Home FC", "Away FC", "2024-04-06")
+        self.assertEqual(got["match_id"], 7001)
+
+    def test_ambiguous_historical_fixture_fails_closed(self):
+        with self.assertRaises(StatsBombOpenDataError):
+            resolve_historical_fixture([MATCH, dict(MATCH)], "Home FC", "Away FC")
+
+    def test_event_lineup_features_and_coach_identity_are_derived(self):
+        events = [
+            {"type": {"name": "Shot"}, "team": {"id": 10},
+             "player": {"id": 1, "name": "Striker"}, "minute": 30, "second": 0,
+             "shot": {"statsbomb_xg": 0.42, "outcome": {"name": "Goal"}}},
+            {"type": {"name": "Pass"}, "team": {"id": 10},
+             "player": {"id": 1, "name": "Striker"}, "minute": 31, "second": 0,
+             "pass": {"cross": True}},
+            {"type": {"name": "Pressure"}, "team": {"id": 20},
+             "player": {"id": 2, "name": "Pressing Mid"}, "minute": 32, "second": 0},
+            {"type": {"name": "Interception"}, "team": {"id": 20},
+             "player": {"id": 2, "name": "Pressing Mid"}, "minute": 33, "second": 0},
+            {"type": {"name": "Foul Committed"}, "team": {"id": 20},
+             "player": {"id": 2, "name": "Pressing Mid"}, "minute": 34, "second": 0,
+             "foul_committed": {"card": {"name": "Yellow Card"}}},
+        ]
+        lineups = [
+            {"team_id": 10, "team_name": "Home FC", "lineup": [{
+                "player_id": 1, "player_name": "Striker", "jersey_number": 9,
+                "positions": [{"from": "00:00", "to": "90:00", "position": "Center Forward",
+                              "start_reason": "Starting XI", "end_reason": "Final Whistle"}],
+                "cards": []}]},
+            {"team_id": 20, "team_name": "Away FC", "lineup": [{
+                "player_id": 2, "player_name": "Pressing Mid", "jersey_number": 8,
+                "positions": [{"from": "00:00", "to": "90:00", "position": "Midfielder",
+                              "start_reason": "Starting XI", "end_reason": "Final Whistle"}],
+                "cards": []}]},
+        ]
+        got = extract_match_features(MATCH, events, lineups,
+                                     event_source={"source_id": "events-7001"},
+                                     lineup_source={"source_id": "lineups-7001"})
+        home = got["team_features"]["10"]
+        away = got["team_features"]["20"]
+        self.assertEqual(home["shots"], 1)
+        self.assertAlmostEqual(home["xg"], 0.42)
+        self.assertEqual(home["goals"], 1)
+        self.assertEqual(home["crosses"], 1)
+        self.assertEqual(away["pressures"], 1)
+        self.assertEqual(away["interceptions"], 1)
+        self.assertEqual(away["cards"], 1)
+        self.assertEqual(got["player_features"][0]["minutes_derived"], 90.0)
+        self.assertTrue(got["player_features"][0]["started"])
+        self.assertEqual(got["fixture"]["home_manager"][0]["name"], "Coach Home")
+        self.assertTrue(got["historical_only"])
+        self.assertIn("not a current or probable lineup", " ".join(got["limitations"]))
+
+    def test_position_clock_parser_is_strict(self):
+        self.assertEqual(_clock_seconds("65:26", 0), 3926)
+        with self.assertRaises(StatsBombOpenDataError):
+            _clock_seconds("65m26s", 0)
+
+    def test_bundle_fetches_only_one_match_events_and_lineups(self):
+        season = {"matches": [MATCH], "source": {"source_id": "season-9-281"},
+                  "status": "REAL_PROVIDER_DATA_HISTORICAL_ONLY"}
+        events = [{"type": {"name": "Shot"}, "team": {"id": 10}, "minute": 1,
+                   "shot": {"statsbomb_xg": 0.1, "outcome": {"name": "Saved"}}}]
+        lineups = [
+            {"team_id": 10, "team_name": "Home FC", "lineup": []},
+            {"team_id": 20, "team_name": "Away FC", "lineup": []},
+        ]
+        def fake(path):
+            if path == "matches/9/281.json":
+                return {"payload": season["matches"], "source": season["source"]}
+            if path == "events/7001.json":
+                return {"payload": events, "source": {"source_id": "events-7001"}}
+            if path == "lineups/7001.json":
+                return {"payload": lineups, "source": {"source_id": "lineups-7001"}}
+            raise AssertionError(path)
+        with patch("contract58321_statsbomb_open_data._get_json", side_effect=fake):
+            got = fetch_historical_match_bundle(9, 281, "Home FC", "Away FC", "2024-04-06")
+        self.assertEqual(got["fixture"]["match_id"], 7001)
+        self.assertEqual(len(got["sources"]), 3)
+        self.assertEqual(got["status"], "EXECUTED_HISTORICAL_EVENT_AND_LINEUP_FEATURES")
+
+
+if __name__ == "__main__":
+    unittest.main()
