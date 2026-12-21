@@ -109,3 +109,14 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - The adapter verifies the supplied match ID appears in the supplied competition/season before accepting event and lineup payloads. Identity mismatch rejects those payloads.
 - It is explicitly historical-only and selected-competition coverage. It can supply historical shot/event detail (including provider-supplied xG fields where present), set-piece/event patterns and historical lineups; it cannot supply current injuries, current squad availability, current coach status or live T-10 snapshots.
 - StatsBomb requires attribution when data or analysis is shared. See the upstream open-data repository and its terms.
+
+
+## Keyless Open-Matchday multi-league source (additive, 2026-12-22)
+
+- Added `contract58321_open_matchday.py` and authenticated MCP tool `contract58321_acquire_open_matchday_features`.
+- Source: `https://github.com/oladeeayo/open-matchday`; daily CSV snapshots with fixtures/results and available match-level statistics for a large set of competitions. The upstream README describes 147 competitions, 2026/27 season files, daily refresh, no API key and no signup.
+- The adapter retrieves a league-season CSV directly, filters strictly before the kickoff calendar date (conservative date-only cutoff to avoid same-day leakage), resolves team rows, derives per-team form and available shot/possession/xG/etc. averages, and separately enforces the Run2-L five-home/five-away sample requirement.
+- Missing CSV columns remain null/UNKNOWN; missing competitions and insufficient samples are explicit. Source retrieval time is recorded, but CSV publication time is not embedded and the daily refresh is not a T-10 snapshot.
+- Important: upstream describes the data as free for informational/research non-commercial use. Use only within those terms; do not treat it as a commercial redistribution licence. Credit the source and verify its current terms before public distribution.
+- This is a keyless acquisition path and can supplement/replace results-only OpenLigaDB where its coverage exists. It does not provide verified current lineups, injury status, coach tenure/tactics or minute-by-minute live evidence.
+- Raw data and derived summary are not automatically four-engine numeric inputs. Full feature validation, opponent-quality adjustment, tactical feature derivation and Run1/Run2-L four-engine consumption remain separate acceptance gates.
