@@ -71,7 +71,7 @@ jobs:
           )
           out = Path("contract58321_build/data/api_football/latest_evidence.json")
           out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           api = result.get("providers", {}).get("api_football", {})
           retrieved = sum(1 for x in api.get("field_status", {}).values() if x == "RETRIEVED")
           print(json.dumps({
