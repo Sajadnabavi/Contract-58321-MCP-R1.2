@@ -232,10 +232,20 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                                       "end_reason": position.get("end_reason")})
             minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals) / 60.0
             started = any(x["start_reason"] == "Starting XI" for x in intervals)
+            substitute_used = any(str(x["start_reason"] or "").startswith("Substitution - On") for x in intervals)
+            substitution_on = [x["start_seconds"] for x in intervals
+                               if str(x["start_reason"] or "").startswith("Substitution - On")]
+            substitution_off = [x["end_seconds"] for x in intervals
+                                if str(x["end_reason"] or "").startswith("Substitution - Off")]
+            bench_status = ("STARTER" if started else "SUBSTITUTE_USED" if substitute_used
+                            else "UNUSED_SQUAD_MEMBER" if not intervals else "ROLE_DATA_UNRESOLVED")
             player = {"team_id": tid, "team": lineup.get("team_name"),
                       "player_id": p.get("player_id"), "player": p.get("player_name"),
                       "nickname": p.get("player_nickname"), "jersey_number": p.get("jersey_number"),
-                      "started": started, "minutes_derived": round(minutes, 2),
+                      "started": started, "bench_status": bench_status,
+                      "substitution_on_seconds": substitution_on,
+                      "substitution_off_seconds": substitution_off,
+                      "minutes_derived": round(minutes, 2),
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
             player.update({k: event_player.get(k, 0) for k in
