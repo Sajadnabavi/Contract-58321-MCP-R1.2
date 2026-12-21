@@ -78,6 +78,7 @@ def test_fetch_normalizes_provider_utc_naive_value_and_form_consumes_it():
 def test_team_form_reports_unresolved_kickoff_instead_of_silent_date_guess():
     snapshot = {
         "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": "2026-11-30T00:00:00+00:00",
         "datetime_normalization_status": "PARTIAL_UNRESOLVED_PROVIDER_TIMES",
         "matches": [{
             "match_id": 92, "kickoff": None, "finished": True,
