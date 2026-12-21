@@ -5,7 +5,7 @@ on:
       - "contract58321_build/**"
       - ".github/workflows/amd257.yml"
   push:
-    branches: [main]
+    branches: [main, amd257-historical-intelligence]
     paths:
       - "contract58321_build/**"
       - ".github/workflows/amd257.yml"
