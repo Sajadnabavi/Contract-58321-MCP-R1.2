@@ -163,7 +163,7 @@ def _health():
     return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"FOOTBALL_DATA_ORG_RESULTS_ONLY_REQUIRES_TOKEN",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "four_engine_feature_builder":"NOT_IMPLEMENTED_FOR_RAW_PROVIDER_DATA",\n            "historical_intelligence_engine":"AMD257_IMPLEMENTED_INPUT_GATED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/health")
 def health(): return _health()
