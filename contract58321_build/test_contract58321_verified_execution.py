@@ -1,0 +1,51 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+from dataclasses import replace
+from contract58321_native import RunConfig
+from contract58321_stateful import MatchConfig
+from contract58321_engine import execute_verified_match, execute_integrated_engines, _execute_integrated_engines_unchecked
+from test_contract58321_pathways import full_signals
+from test_contract58321_runtime import model
+
+class VerifiedExecutionTests(unittest.TestCase):
+    def manifest(self):
+        kickoff=datetime(2026,12,22,20,0,tzinfo=timezone.utc); cutoff=kickoff-timedelta(minutes=10)
+        source={"source_id":"test-source","url":"https://www.uefa.com/match-centre/test-fixture","retrieved_at":(cutoff-timedelta(minutes=1)).isoformat(),"published_at":(cutoff-timedelta(minutes=2)).isoformat(),"identity":"synthetic test source descriptor","definition":"fixture and match performance records","unit":"match"}
+        fields=["fixture_identity","team_form","lineups_availability","player_roles_minutes","coach_tactics","match_state_pathways"]
+        records=[{"record_id":f"rec-{i}","source_id":"test-source","field":f,"status":"REAL","value":{"fixture":"A-B","verified":True},"consumer":"execution"} for i,f in enumerate(fields)]
+        return {"mode":"SYNTHETIC_TEST_ONLY","fixture":{"home":"A","away":"B","competition":"League","venue":"Stadium","kickoff_utc":kickoff.isoformat()},"sources":[source],"evidence_records":records,"recent_matches":{"home_team_home":[{"match_id":f"H{i}","source_id":"test-source","opponent":f"OH{i}","result":"W"} for i in range(5)],"away_team_away":[{"match_id":f"A{i}","source_id":"test-source","opponent":f"OA{i}","result":"D"} for i in range(5)]},"t10_snapshot":{"captured_at":cutoff.isoformat(),"timezone":"UTC","snapshot_id":"snap-A-B","source_ids":["test-source"]},"engine_consumers":{"native_score_core":["rec-0","rec-1"],"scoring_conceding_pathways":["rec-1","rec-2"],"event_player_coach_bench_runtime":["rec-3","rec-4"],"stateful_tactical_mc":["rec-4","rec-5"]}}
+    def inputs(self):
+        return dict(native_run1=RunConfig(1.4,1.1,max_goals=3,samples=1000),native_run2l=RunConfig(1.3,1.2,max_goals=3,samples=1000,seed=2),pathway_run1=RunConfig(1.4,1.1,max_goals=3,kickoff_utc='2026-12-22T20:00:00Z'),pathway_run1_signals=full_signals('TEST-R1'),pathway_run2l=RunConfig(1.3,1.2,max_goals=3,kickoff_utc='2026-12-22T20:00:00Z'),pathway_run2l_signals=full_signals('TEST-R2L',0.001),event_run1=model(seed=10),event_run2l=model(seed=11,home_access=13,away_access=12),stateful_run1=MatchConfig(1.4,1.1,seed=12,simulations=1000),stateful_run2l=MatchConfig(1.3,1.2,seed=13,simulations=1000))
+
+    def test_synthetic_smoke_executes_four_engines_without_real_evidence_claim(self):
+        out=_execute_integrated_engines_unchecked(**self.inputs())
+        self.assertTrue(out['qc']['pass'])
+        self.assertEqual(len(out['engines']),4)
+        self.assertTrue(all(x['status']=='EXECUTED' for x in out['engines'].values()))
+        self.assertIn('Synthetic smoke-test',out['note'])
+
+    def test_public_wrapper_rejects_synthetic_fixture(self):
+        with self.assertRaises(ValueError): execute_verified_match(evidence_manifest=self.manifest(),**self.inputs())
+
+    def test_reserved_example_host_rejected_even_when_mode_claims_real(self):
+        from contract58321_evidence import validate_match_evidence, EvidenceGateError
+        m=self.manifest(); m['mode']='REAL_MATCH'; m['sources'][0]['url']='https://league.example/match-centre'
+        with self.assertRaises(EvidenceGateError): validate_match_evidence(m)
+
+    def test_invalid_numeric_payload_blocked_before_engine_call(self):
+        inputs=self.inputs(); inputs['native_run1']=replace(inputs['native_run1'],home_lambda=float('nan'))
+        with patch('contract58321_engine.validate_match_evidence', return_value={'status':'TEST_ONLY'}):
+            with self.assertRaises(ValueError): execute_integrated_engines(evidence_manifest=self.manifest(),**inputs)
+
+    def test_estimate_metadata_schema_requires_traceable_base_and_uncertainty(self):
+        from contract58321_evidence import validate_match_evidence, EvidenceGateError
+        # Schema-only test fixture. It is not a real match or a source-authenticity claim.
+        m=self.manifest(); m['mode']='REAL_MATCH'
+        m['evidence_records'][0]['status']='ESTIMATED_VALID'
+        m['evidence_records'][0]['estimate']={'method':'opponent-adjusted rolling estimator','sample_size':10,'evidence_record_ids':['rec-1','rec-2'],'uncertainty':{'ci':[0.8,1.2]},'validation':{'passed':True}}
+        self.assertEqual(validate_match_evidence(m)['status'],'EVIDENCE_METADATA_GATE_PASSED')
+        m['evidence_records'][0]['estimate']['evidence_record_ids']=[]
+        with self.assertRaises(EvidenceGateError): validate_match_evidence(m)
+
+if __name__ == '__main__': unittest.main()
