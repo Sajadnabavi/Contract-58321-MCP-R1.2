@@ -19,7 +19,7 @@ Added `contract58321_statsbomb_open_data.py` with:
 - player-level event counts and xG;
 - lineup-derived starter identity, position intervals and minutes;
 - manager identity and match metadata;
-- source URLs, response-completion retrieval timestamps and attribution.
+- source URLs, response-completion retrieval timestamps, payload SHA-256 hashes and attribution.
 
 ## Critical eligibility boundary
 This is historical research data, not a live feed:
@@ -33,7 +33,7 @@ This is historical research data, not a live feed:
 ## Terms and attribution
 The StatsBomb Open Data README asks users to cite StatsBomb and use its logo when publishing research based on the data. The repository's license metadata is not a standard SPDX identifier. Do not describe the data as unrestricted or relicense raw files. Retain the required attribution and review current StatsBomb terms before external redistribution or publication.
 
-## Regression tests
+## Regression and live smoke tests
 Added tests for:
 - exact historical fixture resolution and ambiguity rejection;
 - team/player event feature extraction;
@@ -42,6 +42,7 @@ Added tests for:
 - manager identity retention;
 - strict position interval clock parsing;
 - match-specific retrieval without downloading the full repository.
+- GitHub Actions live smoke test fetches one public Bundesliga historical match (match 3895292) from the real StatsBomb raw source and validates events, lineups, player features and all three source hashes.
 
 ## Non-claims
 - No real-time or T−10 activation is claimed.
