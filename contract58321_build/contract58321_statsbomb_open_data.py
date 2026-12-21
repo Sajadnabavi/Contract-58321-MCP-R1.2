@@ -1,0 +1,296 @@
+"""Free historical event/lineup adapter for StatsBomb Open Data.
+
+This source is a selective historical dataset, not a live fixture feed. It must
+never be used to claim current lineups, T-10 eligibility or universal competition
+coverage. Attribution and StatsBomb terms are retained in every output.
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from typing import Any
+
+BASE = "https://raw.githubusercontent.com/hudl/open-data/master/data"
+ATTRIBUTION = "StatsBomb Open Data (Hudl); cite StatsBomb and follow its published terms when sharing analysis."
+
+
+class StatsBombOpenDataError(RuntimeError):
+    pass
+
+
+def _get_json(path: str, timeout: int = 30) -> dict | list:
+    url = f"{BASE}/{path.lstrip('/')}"
+    request = urllib.request.Request(
+        url, headers={"Accept": "application/json", "User-Agent": "Contract58321-OpenData-Adapter/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            if response.status != 200:
+                raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {response.status}: {path}")
+            raw = response.read()
+            retrieved_at = datetime.now(timezone.utc).isoformat()
+            payload = json.loads(raw.decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {exc.code}: {path}") from exc
+    except urllib.error.URLError as exc:
+        raise StatsBombOpenDataError(f"StatsBomb Open Data network error for {path}: {exc.reason}") from exc
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise StatsBombOpenDataError(f"StatsBomb Open Data invalid JSON: {path}") from exc
+    return {"payload": payload, "source": {
+        "source_id": f"statsbomb:{path}", "url": url, "retrieved_at_utc": retrieved_at,
+        "provider": "StatsBomb Open Data (Hudl)", "scope": "historical events/lineups/match metadata",
+        "attribution": ATTRIBUTION}}
+
+
+def _norm(value: str) -> str:
+    return " ".join(str(value).casefold().split())
+
+
+def fetch_competitions() -> dict:
+    result = _get_json("competitions.json")
+    rows = result["payload"]
+    if not isinstance(rows, list):
+        raise StatsBombOpenDataError("competitions.json must contain a list")
+    return {"competitions": rows, "source": result["source"],
+            "status": "REAL_PROVIDER_DATA_HISTORICAL_ONLY", "attribution": ATTRIBUTION}
+
+
+def fetch_season_matches(competition_id: int, season_id: int) -> dict:
+    if not isinstance(competition_id, int) or competition_id < 1:
+        raise ValueError("competition_id must be positive")
+    if not isinstance(season_id, int) or season_id < 1:
+        raise ValueError("season_id must be positive")
+    path = f"matches/{competition_id}/{season_id}.json"
+    result = _get_json(path)
+    rows = result["payload"]
+    if not isinstance(rows, list):
+        raise StatsBombOpenDataError(f"{path} must contain a list")
+    return {"matches": rows, "source": result["source"],
+            "status": "REAL_PROVIDER_DATA_HISTORICAL_ONLY", "attribution": ATTRIBUTION}
+
+
+def resolve_historical_fixture(matches: list[dict[str, Any]], home_name: str,
+                               away_name: str, match_date: str | None = None) -> dict:
+    """Resolve one exact historical home/away pairing; ambiguous matches fail closed."""
+    if not home_name or not away_name:
+        raise ValueError("home_name and away_name are required")
+    candidates = []
+    for row in matches:
+        home = row.get("home_team") or {}
+        away = row.get("away_team") or {}
+        if _norm(home.get("home_team_name", "")) != _norm(home_name):
+            continue
+        if _norm(away.get("away_team_name", "")) != _norm(away_name):
+            continue
+        if match_date and row.get("match_date") != match_date:
+            continue
+        candidates.append(row)
+    if len(candidates) != 1:
+        raise StatsBombOpenDataError(
+            f"historical fixture does not uniquely match exact home/away/date; matches={len(candidates)}")
+    return candidates[0]
+
+
+def _clock_seconds(value: str | None, fallback: int) -> int:
+    if not value:
+        return fallback
+    match = re.fullmatch(r"(\d+):(\d{2})(?:\.\d+)?", str(value))
+    if not match:
+        raise StatsBombOpenDataError(f"invalid StatsBomb position clock: {value}")
+    return int(match.group(1)) * 60 + int(match.group(2))
+
+
+def _event_name(event: dict) -> str:
+    return str((event.get("type") or {}).get("name") or "UNKNOWN")
+
+
+def _team_id(event: dict) -> int | None:
+    value = (event.get("team") or {}).get("id")
+    return value if isinstance(value, int) else None
+
+
+def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
+                           *, event_source: dict | None = None,
+                           lineup_source: dict | None = None) -> dict:
+    """Derive auditable team/player event and lineup features from a historical match."""
+    if not isinstance(events, list) or not isinstance(lineups, list):
+        raise ValueError("events and lineups must be lists")
+    home = match.get("home_team") or {}
+    away = match.get("away_team") or {}
+    home_id, away_id = home.get("home_team_id"), away.get("away_team_id")
+    if not isinstance(home_id, int) or not isinstance(away_id, int):
+        raise StatsBombOpenDataError("match lacks stable home/away team IDs")
+    team_rows = {
+        home_id: {"team_id": home_id, "team": home.get("home_team_name"), "shots": 0, "xg": 0.0,
+                  "goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
+                  "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
+                  "duels": 0, "cards": 0},
+        away_id: {"team_id": away_id, "team": away.get("away_team_name"), "shots": 0, "xg": 0.0,
+                  "goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
+                  "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
+                  "duels": 0, "cards": 0},
+    }
+    player_rows: dict[tuple[int, int], dict] = {}
+    event_counts = {}
+    max_elapsed_seconds = 0
+
+    def player_row(team_id: int, player: dict | None) -> dict | None:
+        if not player or not isinstance(player.get("id"), int):
+            return None
+        key = (team_id, player["id"])
+        if key not in player_rows:
+            player_rows[key] = {"team_id": team_id, "player_id": player["id"],
+                                "player": player.get("name"), "shots": 0, "xg": 0.0,
+                                "goals": 0, "passes": 0, "completed_passes": 0,
+                                "pressures": 0, "interceptions": 0, "duels": 0,
+                                "cards": 0, "event_count": 0}
+        return player_rows[key]
+
+    for event in events:
+        kind = _event_name(event)
+        event_counts[kind] = event_counts.get(kind, 0) + 1
+        minute = event.get("minute")
+        second = event.get("second", 0)
+        if isinstance(minute, int) and isinstance(second, (int, float)):
+            max_elapsed_seconds = max(max_elapsed_seconds, minute * 60 + int(second))
+        tid = _team_id(event)
+        if tid not in team_rows:
+            continue
+        team = team_rows[tid]
+        player = player_row(tid, event.get("player"))
+        if player is not None:
+            player["event_count"] += 1
+        if kind == "Shot":
+            shot = event.get("shot") or {}
+            xg = shot.get("statsbomb_xg")
+            team["shots"] += 1
+            if isinstance(xg, (int, float)):
+                team["xg"] += float(xg)
+            outcome = (shot.get("outcome") or {}).get("name")
+            if outcome == "Goal":
+                team["goals"] += 1
+            if player is not None:
+                player["shots"] += 1
+                if isinstance(xg, (int, float)):
+                    player["xg"] += float(xg)
+                if outcome == "Goal":
+                    player["goals"] += 1
+        elif kind == "Pass":
+            pas = event.get("pass") or {}
+            team["passes"] += 1
+            if not pas.get("outcome"):
+                team["completed_passes"] += 1
+            if pas.get("cross") is True:
+                team["crosses"] += 1
+            if player is not None:
+                player["passes"] += 1
+                if not pas.get("outcome"):
+                    player["completed_passes"] += 1
+        elif kind == "Pressure":
+            team["pressures"] += 1
+            if player is not None: player["pressures"] += 1
+        elif kind == "Interception":
+            team["interceptions"] += 1
+            if player is not None: player["interceptions"] += 1
+        elif kind == "Clearance":
+            team["clearances"] += 1
+        elif kind == "Ball Recovery":
+            team["recoveries"] += 1
+        elif kind == "Duel":
+            team["duels"] += 1
+            if player is not None: player["duels"] += 1
+        elif kind == "Foul Committed":
+            foul = event.get("foul_committed") or {}
+            if foul.get("card"):
+                team["cards"] += 1
+                if player is not None: player["cards"] += 1
+
+    match_end_seconds = max_elapsed_seconds
+    if match_end_seconds <= 0:
+        match_end_seconds = 90 * 60
+    team_lineups = {}
+    all_players = []
+    for lineup in lineups:
+        tid = lineup.get("team_id")
+        if tid not in team_rows:
+            continue
+        team_players = []
+        for p in lineup.get("lineup", []):
+            positions = p.get("positions") or []
+            intervals = []
+            for position in positions:
+                start = _clock_seconds(position.get("from"), 0)
+                end = _clock_seconds(position.get("to"), match_end_seconds)
+                if end >= start:
+                    intervals.append({"start_seconds": start, "end_seconds": end,
+                                      "position": position.get("position"),
+                                      "start_reason": position.get("start_reason"),
+                                      "end_reason": position.get("end_reason")})
+            minutes = sum(x["end_seconds"] - x["start_seconds"] for x in intervals) / 60.0
+            started = any(x["start_reason"] == "Starting XI" for x in intervals)
+            player = {"team_id": tid, "team": lineup.get("team_name"),
+                      "player_id": p.get("player_id"), "player": p.get("player_name"),
+                      "nickname": p.get("player_nickname"), "jersey_number": p.get("jersey_number"),
+                      "started": started, "minutes_derived": round(minutes, 2),
+                      "positions": intervals, "cards": p.get("cards", [])}
+            event_player = player_rows.get((tid, p.get("player_id")), {})
+            player.update({k: event_player.get(k, 0) for k in
+                           ("shots", "xg", "goals", "passes", "completed_passes",
+                            "pressures", "interceptions", "duels", "event_count")})
+            team_players.append(player)
+            all_players.append(player)
+        team_lineups[tid] = team_players
+
+    return {
+        "provider": "StatsBomb Open Data (Hudl)",
+        "attribution": ATTRIBUTION,
+        "historical_only": True,
+        "status": "EXECUTED_HISTORICAL_EVENT_AND_LINEUP_FEATURES",
+        "fixture": {
+            "match_id": match.get("match_id"), "match_date": match.get("match_date"),
+            "kick_off_local_unzoned": match.get("kick_off"),
+            "home_team": home.get("home_team_name"), "away_team": away.get("away_team_name"),
+            "home_team_id": home_id, "away_team_id": away_id,
+            "home_manager": home.get("managers", []), "away_manager": away.get("managers", []),
+            "stadium": (match.get("stadium") or {}).get("name"),
+            "competition": (match.get("competition") or {}).get("competition_name"),
+            "season": (match.get("season") or {}).get("season_name"),
+            "match_week": match.get("match_week"),
+        },
+        "team_features": {str(k): v for k, v in team_rows.items()},
+        "player_features": all_players,
+        "lineups_by_team": {str(k): v for k, v in team_lineups.items()},
+        "event_type_counts": event_counts,
+        "match_end_seconds_observed": match_end_seconds,
+        "sources": [x for x in (event_source, lineup_source) if x],
+        "limitations": [
+            "Historical dataset only; never use as a current or probable lineup for a future fixture",
+            "Kick-off field has no timezone in the match record and is not T-10 evidence",
+            "Selective competition/season coverage; absence means UNKNOWN, not zero",
+            "Player minutes are derived by summing published position intervals",
+            "No direct coach tactical regime, current availability or injury status",
+            "xG and event metrics are provider-defined; preserve their original definitions",
+        ],
+        "billing_policy": "FREE_PUBLIC_DATA_NO_PAID_API",
+    }
+
+
+def fetch_historical_match_bundle(competition_id: int, season_id: int,
+                                  home_name: str, away_name: str,
+                                  match_date: str | None = None) -> dict:
+    """Fetch one exact historical match and its event/lineup JSON without downloading the repository."""
+    season = fetch_season_matches(competition_id, season_id)
+    match = resolve_historical_fixture(season["matches"], home_name, away_name, match_date)
+    match_id = match.get("match_id")
+    if not isinstance(match_id, int):
+        raise StatsBombOpenDataError("resolved historical fixture lacks match_id")
+    event_result = _get_json(f"events/{match_id}.json")
+    lineup_result = _get_json(f"lineups/{match_id}.json")
+    features = extract_match_features(match, event_result["payload"], lineup_result["payload"],
+                                      event_source=event_result["source"],
+                                      lineup_source=lineup_result["source"])
+    features["sources"].insert(0, season["source"])
+    features["season_catalogue_status"] = season["status"]
+    return features
