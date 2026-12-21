@@ -125,7 +125,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
     if not isinstance(home_id, int) or not isinstance(away_id, int):
         raise StatsBombOpenDataError("match lacks stable home/away team IDs")
     team_rows = {
-        home_id: {"team_id": home_id, "team": home.get("home_team_name"), "shots": 0, "xg": 0.0,
+        home_id: {"team_id": home_id, "team": home.get("home_team_name"), "shots": 0, "xg": 0.0, "xg_observed_shots": 0,
                   "shot_event_goals": 0, "passes": 0, "completed_passes": 0, "crosses": 0,
                   "pressures": 0, "interceptions": 0, "clearances": 0, "recoveries": 0,
                   "duels": 0, "cards": 0},
@@ -144,7 +144,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
         key = (team_id, player["id"])
         if key not in player_rows:
             player_rows[key] = {"team_id": team_id, "player_id": player["id"],
-                                "player": player.get("name"), "shots": 0, "xg": 0.0,
+                                "player": player.get("name"), "shots": 0, "xg": 0.0, "xg_observed_shots": 0,
                                 "shot_event_goals": 0, "passes": 0, "completed_passes": 0,
                                 "pressures": 0, "interceptions": 0, "duels": 0,
                                 "card_events": 0, "event_count": 0}
@@ -170,6 +170,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
             team["shots"] += 1
             if isinstance(xg, (int, float)):
                 team["xg"] += float(xg)
+                team["xg_observed_shots"] += 1
             outcome = (shot.get("outcome") or {}).get("name")
             if outcome == "Goal":
                 team["shot_event_goals"] += 1
@@ -177,6 +178,7 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                 player["shots"] += 1
                 if isinstance(xg, (int, float)):
                     player["xg"] += float(xg)
+                    player["xg_observed_shots"] += 1
                 if outcome == "Goal":
                     player["shot_event_goals"] += 1
         elif kind == "Pass":
@@ -249,11 +251,17 @@ def extract_match_features(match: dict, events: list[dict], lineups: list[dict],
                       "positions": intervals, "cards": p.get("cards", [])}
             event_player = player_rows.get((tid, p.get("player_id")), {})
             player.update({k: event_player.get(k, 0) for k in
-                           ("shots", "xg", "shot_event_goals", "passes", "completed_passes",
+                           ("shots", "xg", "xg_observed_shots", "shot_event_goals", "passes", "completed_passes",
                             "pressures", "interceptions", "duels", "card_events", "event_count")})
+            if player.get("xg_observed_shots", 0) == 0:
+                player["xg"] = None
             team_players.append(player)
             all_players.append(player)
         team_lineups[tid] = team_players
+
+    for team in team_rows.values():
+        if team["xg_observed_shots"] == 0:
+            team["xg"] = None
 
     return {
         "provider": "StatsBomb Open Data (Hudl)",
