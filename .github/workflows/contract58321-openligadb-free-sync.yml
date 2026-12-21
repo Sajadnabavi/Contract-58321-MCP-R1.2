@@ -1,6 +1,10 @@
 name: Contract 58321 OpenLigaDB Free Sync
 
 on:
+  push:
+    paths:
+      - 'contract58321_build/contract58321_openligadb.py'
+      - '.github/workflows/contract58321-openligadb-free-sync.yml'
   schedule:
     - cron: "31 */6 * * *"
   workflow_dispatch:
