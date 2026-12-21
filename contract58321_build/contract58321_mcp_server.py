@@ -193,7 +193,7 @@ async def mcp(request: Request):
         elif method=="tools/call":
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
-            elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_analyze_historical_matches": payload=analyze_historical_matches(**args)\n            elif name=="contract58321_execute_match": payload=execute_tool(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             else: return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32602,"message":"Unknown tool"}})
             result={"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],"structuredContent":payload,"isError":False}
