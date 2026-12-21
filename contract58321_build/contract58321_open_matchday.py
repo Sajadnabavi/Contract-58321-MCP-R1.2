@@ -1,0 +1,169 @@
+"""Keyless daily CSV football evidence adapter for Contract 58321.
+
+Source: oladeeayo/open-matchday. Free for informational/research non-commercial
+use per upstream README. Daily snapshot only; no live feed, no exact T-10,
+and no guarantee every competition has every enrichment column.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import re
+import unicodedata
+from datetime import datetime, timezone
+from typing import Any
+
+import httpx
+
+BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data"
+FOLDER_RE = re.compile(r"^[A-Z0-9_]+-[a-z0-9-]+$")
+
+
+def _norm(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "")
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", value.lower())
+
+
+def _num(row: dict[str, str], key: str) -> float | None:
+    raw = (row.get(key) or "").strip()
+    if not raw:
+        return None
+    try:
+        value = float(raw)
+        return value if value == value else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _stats(rows: list[dict[str, str]], side: str) -> dict[str, Any]:
+    fields = {
+        "goals_for": f"ft_{side}", "goals_against": "ft_away" if side == "home" else "ft_home",
+        "shots": f"{side}_shots", "shots_on_target": f"{side}_target",
+        "corners": f"{side}_corners", "fouls": f"{side}_fouls",
+        "possession_pct": f"{side}_possession", "xg": f"{side}_xg",
+        "xgot": f"{side}_xgot", "big_chances": f"{side}_big_chances",
+        "box_shots": f"{side}_box_shots", "box_touches": f"{side}_box_touches",
+        "passes": f"{side}_passes", "crosses": f"{side}_crosses",
+        "yellow_cards": f"{side}_yellow", "red_cards": f"{side}_red",
+    }
+    out = {}
+    for name, column in fields.items():
+        vals = [v for row in rows if (v := _num(row, column)) is not None]
+        out[name] = {
+            "mean": round(sum(vals) / len(vals), 4) if vals else None,
+            "n": len(vals), "status": "DERIVED_FROM_SOURCE_ROWS" if vals else "UNKNOWN_MISSING_IN_SOURCE",
+        }
+    return out
+
+
+def _summarize_team(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
+    played = []
+    for row in rows:
+        is_home = _norm(row.get("home", "")) == _norm(team)
+        side = "home" if is_home else "away"
+        gf, ga = _num(row, f"ft_{side}"), _num(row, "ft_away" if is_home else "ft_home")
+        if gf is None or ga is None:
+            continue
+        result = "W" if gf > ga else "D" if gf == ga else "L"
+        played.append({**row, "team_venue": side, "goals_for": int(gf), "goals_against": int(ga), "result": result})
+    n = len(played)
+    points = sum(3 if x["result"] == "W" else 1 if x["result"] == "D" else 0 for x in played)
+    return {
+        "team": team, "matches": played,
+        "record": {"played": n, "wins": sum(x["result"] == "W" for x in played),
+                   "draws": sum(x["result"] == "D" for x in played),
+                   "losses": sum(x["result"] == "L" for x in played),
+                   "points_per_match": round(points / n, 4) if n else None,
+                   "goals_for_per_match": round(sum(x["goals_for"] for x in played) / n, 4) if n else None,
+                   "goals_against_per_match": round(sum(x["goals_against"] for x in played) / n, 4) if n else None},
+    }
+
+
+def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
+                                   home_team: str, away_team: str, kickoff_utc: str,
+                                   timeout_seconds: float = 20.0) -> dict[str, Any]:
+    if not FOLDER_RE.fullmatch(competition_folder):
+        raise ValueError("competition_folder must be a validated Open-Matchday folder slug")
+    if not re.fullmatch(r"\d{4}", season_code):
+        raise ValueError("season_code must be four digits, e.g. 2627")
+    if not home_team.strip() or not away_team.strip() or _norm(home_team) == _norm(away_team):
+        raise ValueError("distinct non-empty home and away team names are required")
+    kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+    if kickoff.tzinfo is None:
+        raise ValueError("kickoff_utc must include an explicit timezone")
+    if not 1 <= timeout_seconds <= 60:
+        raise ValueError("timeout_seconds must be between 1 and 60")
+
+    path = f"{competition_folder}/results_{season_code}.csv"
+    url = f"{BASE}/{path}"
+    with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+        response = client.get(url)
+        retrieved = datetime.now(timezone.utc).isoformat()
+        if response.status_code == 404:
+            return {"status": "NOT_AVAILABLE_FOR_COMPETITION_SEASON", "source_url": url,
+                    "retrieved_at_utc": retrieved, "field_coverage": "UNKNOWN_NO_CSV"}
+        response.raise_for_status()
+        rows = list(csv.DictReader(io.StringIO(response.text)))
+
+    # Date-only conservative cutoff prevents same-day post-kickoff leakage because
+    # upstream documents a fixed CET-1 convention and summer-time ambiguity.
+    cutoff_date = kickoff.date().isoformat()
+    eligible = [r for r in rows if (r.get("date") or "") < cutoff_date
+                and _num(r, "ft_home") is not None and _num(r, "ft_away") is not None]
+    eligible.sort(key=lambda r: (r.get("date", ""), r.get("time", "")), reverse=True)
+    home_rows = [r for r in eligible if _norm(r.get("home", "")) == _norm(home_team)]
+    away_rows = [r for r in eligible if _norm(r.get("away", "")) == _norm(away_team)]
+    home_all = [r for r in eligible if _norm(r.get("home", "")) == _norm(home_team)
+                or _norm(r.get("away", "")) == _norm(home_team)]
+    away_all = [r for r in eligible if _norm(r.get("home", "")) == _norm(away_team)
+                or _norm(r.get("away", "")) == _norm(away_team)]
+    h5, a5 = home_rows[:5], away_rows[:5]
+    h10, a10 = home_all[:10], away_all[:10]
+    home_form = _summarize_team(h10, home_team)
+    away_form = _summarize_team(a10, away_team)
+
+    def pack(row: dict[str, str], team: str) -> dict[str, Any]:
+        side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
+        return {"date": row.get("date"), "time_source_raw": row.get("time"),
+                "home": row.get("home"), "away": row.get("away"),
+                "score": f'{row.get("ft_home")}-{row.get("ft_away")}',
+                "venue_for_team": side, "result_for_team":
+                    "W" if (_num(row, f"ft_{side}") or 0) > (_num(row, "ft_away" if side == "home" else "ft_home") or 0)
+                    else "D" if _num(row, f"ft_{side}") == _num(row, "ft_away" if side == "home" else "ft_home")
+                    else "L",
+                "stats": _stats([row], side), "source": row.get("source")}
+
+    return {
+        "contract": "58321", "module": "OPEN_MATCHDAY_KEYLESS_EVIDENCE_AND_FEATURES",
+        "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5 else "EXECUTED_PARTIAL",
+        "source": "Open-Matchday public daily CSV",
+        "source_url": url, "retrieved_at_utc": retrieved,
+        "source_refresh_claim": "DAILY_00_00_UTC_UPSTREAM_README",
+        "publication_timestamp_for_this_file": "UNKNOWN_NOT_EMBEDDED_IN_CSV",
+        "license_scope": "FREE_INFORMATIONAL_RESEARCH_NON_COMMERCIAL; VERIFY_UPSTREAM_TERMS",
+        "identity": {"competition_folder": competition_folder, "season_code": season_code,
+                     "home_team": home_team, "away_team": away_team, "kickoff_utc": kickoff.isoformat()},
+        "cutoff": {"rule": "STRICTLY_BEFORE_KICKOFF_CALENDAR_DATE_UTC",
+                   "same_day_matches_excluded_to_prevent_time_zone_leakage",
+                   "precision": "DATE_ONLY_NOT_EXACT_KICKOFF_TIME"},
+        "run1": {"home": home_form, "away": away_form,
+                 "features": {"home": _stats(h10, "home") if h10 else {},
+                              "away": _stats(a10, "away") if a10 else {}},
+                 "status": "EXECUTED" if len(h10) >= 5 and len(a10) >= 5 else "PARTIAL"},
+        "run2_l": {"home_last_5_home": [pack(r, home_team) for r in h5],
+                   "away_last_5_away": [pack(r, away_team) for r in a5],
+                   "home_sample_count": len(h5), "away_sample_count": len(a5),
+                   "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5 else "INSUFFICIENT_SAMPLE"},
+        "data_quality": {
+            "missing_stats_are_null_not_zero": True,
+            "opponent_quality_adjustment": "NOT_COMPUTED",
+            "player_coach_availability_and_tactics": "NOT_PROVIDED_BY_THIS_DATASET",
+            "exact_stadium_t10": "NOT_CAPTURED_DAILY_DATA_ONLY",
+            "four_engine_numeric_consumption": "NOT_EXECUTED",
+        },
+        "source_ledger": [{"provider": "Open-Matchday", "url": url,
+                           "retrieved_at_utc": retrieved, "http_status": response.status_code,
+                           "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
+                           "source_row_count": len(rows), "eligible_pre_kickoff_row_count": len(eligible)}],
+    }
