@@ -2,6 +2,8 @@ name: Contract 58321 OpenLigaDB Free Sync
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'contract58321_build/contract58321_openligadb.py'
       - '.github/workflows/contract58321-openligadb-free-sync.yml'
@@ -62,6 +64,7 @@ jobs:
               raise SystemExit("No OpenLigaDB league snapshot was acquired")
           PY
       - name: Commit versioned source snapshots
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

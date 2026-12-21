@@ -9,11 +9,51 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 BASE = "https://api.openligadb.de"
 
 class OpenLigaDBError(RuntimeError):
     pass
+
+def _parse_provider_kickoff(item: dict[str, Any]) -> tuple[str | None, str, str]:
+    """Normalize provider kickoff without guessing the timezone of a naive local time."""
+    utc_value = item.get("matchDateTimeUTC")
+    if utc_value:
+        dt = datetime.fromisoformat(str(utc_value).replace("Z", "+00:00"))
+        if dt.tzinfo is None or dt.utcoffset() is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat(), "matchDateTimeUTC", "UTC_FIELD"
+    local_value = item.get("matchDateTime")
+    if not local_value:
+        return None, "MISSING", "UNKNOWN"
+    dt = datetime.fromisoformat(str(local_value).replace("Z", "+00:00"))
+    if dt.tzinfo is not None and dt.utcoffset() is not None:
+        return dt.astimezone(timezone.utc).isoformat(), "matchDateTime", "EXPLICIT_OFFSET"
+    tz_name = item.get("timeZoneID")
+    if not tz_name:
+        return None, "matchDateTime", "UNRESOLVED_TIMEZONE"
+    try:
+        zone = ZoneInfo(str(tz_name))
+    except ZoneInfoNotFoundError:
+        return None, "matchDateTime", "UNRESOLVED_TIMEZONE"
+    first = dt.replace(tzinfo=zone, fold=0)
+    second = dt.replace(tzinfo=zone, fold=1)
+    if first.utcoffset() != second.utcoffset():
+        return None, "matchDateTime", "AMBIGUOUS_LOCAL_TIME"
+    roundtrip = first.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
+    if roundtrip != dt:
+        return None, "matchDateTime", "NONEXISTENT_LOCAL_TIME"
+    return first.astimezone(timezone.utc).isoformat(), "matchDateTime", "IANA_TIMEZONE_RESOLVED"
+
+
+def parse_normalized_kickoff(value: str) -> datetime:
+    """Parse only normalized timezone-aware UTC kickoff values."""
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise OpenLigaDBError("normalized kickoff must be timezone-aware")
+    return dt.astimezone(timezone.utc)
+
 
 def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[str, Any]:
     if not isinstance(league, str) or not league.strip():
@@ -38,15 +78,24 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
     if not isinstance(payload, list):
         raise OpenLigaDBError("unexpected response: expected a match list")
     matches=[]
+    datetime_issues=[]
     for item in payload:
         t1=item.get("team1") or {}
         t2=item.get("team2") or {}
+        kickoff, kickoff_source_field, kickoff_timezone_status = _parse_provider_kickoff(item)
+        if kickoff is None:
+            datetime_issues.append({"match_id": item.get("matchID"),
+                                    "status": kickoff_timezone_status,
+                                    "source_field": kickoff_source_field,
+                                    "timezone_id": item.get("timeZoneID")})
         results=item.get("matchResults") or []
         final=[r for r in results if r.get("resultTypeID")==2]
         score=max(final,key=lambda r:r.get("resultOrderID",0)) if final else None
         matches.append({
             "match_id":item.get("matchID"),
-            "kickoff":item.get("matchDateTimeUTC") or item.get("matchDateTime"),
+            "kickoff":kickoff,
+            "kickoff_source_field":kickoff_source_field,
+            "kickoff_timezone_status":kickoff_timezone_status,
             "timezone_id":item.get("timeZoneID"),
             "league":item.get("leagueName"),
             "league_shortcut":item.get("leagueShortcut") or league,
@@ -65,12 +114,15 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         "provider":"OpenLigaDB",
         "source_url":url,
         "retrieved_at_utc":retrieved,
+        "attribution":"Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0.",
         "license":"ODbL",
         "auth":"NONE",
         "season":season,
         "league_shortcut":league,
         "match_count":len(matches),
         "matches":matches,
+        "datetime_issues":datetime_issues,
+        "datetime_normalization_status":"COMPLETE" if not datetime_issues else "PARTIAL_UNRESOLVED_PROVIDER_TIMES",
         "limitations":[
             "Community-maintained coverage; verify competition completeness and result quality",
             "No guarantee of lineups, player minutes, injuries, xG, coach or tactical-event data",
@@ -85,11 +137,15 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
     rows=[]
+    unresolved_kickoff_count = 0
     for m in snapshot["matches"]:
-        if not m.get("finished") or not m.get("full_time_score") or not m.get("kickoff"):
+        if not m.get("finished") or not m.get("full_time_score"):
             continue
-        dt=datetime.fromisoformat(m["kickoff"].replace("Z","+00:00"))
-        if dt.tzinfo is None or dt >= kickoff:
+        if not m.get("kickoff"):
+            unresolved_kickoff_count += 1
+            continue
+        dt=parse_normalized_kickoff(m["kickoff"])
+        if dt >= kickoff:
             continue
         h=m["home_team"]; a=m["away_team"]; s=m["full_time_score"]
         if h["id"]==team_id:
@@ -109,7 +165,9 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
         "away_recent":[x for x in rows if x["venue"]=="away"][:5],
         "source":{"provider":"OpenLigaDB","url":snapshot["source_url"],
                   "retrieved_at_utc":snapshot["retrieved_at_utc"]},
-        "status":"PARTIAL_RESULTS_ONLY"}
+        "status":"PARTIAL_RESULTS_ONLY",
+        "unresolved_kickoff_count":unresolved_kickoff_count,
+        "datetime_normalization_status":snapshot.get("datetime_normalization_status","UNKNOWN")}
 
 
 def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str) -> dict[str, Any]:

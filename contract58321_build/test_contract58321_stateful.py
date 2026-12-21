@@ -13,13 +13,27 @@ class StatefulTests(unittest.TestCase):
     def test_effect_is_consumed_by_correct_team(self):
         base=MatchConfig(1.2,1.2,seed=2,simulations=5000)
         boosted=MatchConfig(1.2,1.2,seed=2,simulations=5000,
-            effects=(Effect('verified_home_creation',.7,'source-A','VERIFIED','HOME_ATTACK'),))
+            effects=(Effect('verified_home_creation',.7,'source-A','VERIFIED','HOME_ATTACK',
+                validation_model_id='stateful-v1',validation_id='holdout-01',
+                validation_training_end_utc='2026-01-01T00:00:00Z',
+                validation_holdout_start_utc='2026-02-01T00:00:00Z',validation_holdout_n=500,
+                validation_baseline_brier=.24,validation_model_brier=.22,
+                validation_baseline_logloss=.90,validation_model_logloss=.85),))
         a,b=run_stateful_mc(base),run_stateful_mc(boosted)
         self.assertGreater(b['probabilities']['1'],a['probabilities']['1'])
         self.assertEqual(b['consumed_effects'][0]['consumer'],'HOME_ATTACK')
+    def test_nonzero_state_effect_requires_validation(self):
+        with self.assertRaisesRegex(ValueError,'state effect home_leading'):
+            MatchConfig(1.0,1.0,state_effects={'home_leading':(.1,0),'home_trailing':(0,0),'level':(0,0)}).validate()
+
     def test_substitution_intervention_is_applied(self):
         c=MatchConfig(1.0,1.0,seed=3,simulations=1000,
-            interventions=(Intervention(60,'HOME','documented attacking sub',.4,0,'VERIFIED','match-report-1'),))
+            interventions=(Intervention(60,'HOME','documented attacking sub',.4,0,'VERIFIED','match-report-1',
+                validation_model_id='sub-impact-v1',validation_id='holdout-02',
+                validation_training_end_utc='2026-01-01T00:00:00Z',
+                validation_holdout_start_utc='2026-02-01T00:00:00Z',validation_holdout_n=500,
+                validation_baseline_brier=.24,validation_model_brier=.22,
+                validation_baseline_logloss=.90,validation_model_logloss=.85),))
         r=run_stateful_mc(c)
         self.assertEqual(r['interventions'][0]['minute'],60)
     def test_run2l_full_three_class_before_removal(self):

@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: contract58321-ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -19,6 +22,28 @@ jobs:
       - run: pip install -r contract58321_build/requirements.txt pytest
       - run: python -m compileall -q contract58321_build
       - run: python -m pytest -q contract58321_build
+      - name: Live smoke test — free historical StatsBomb source
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "contract58321_build")
+          from contract58321_statsbomb_open_data import fetch_historical_match_bundle
+
+          result = fetch_historical_match_bundle(
+              9, 281, "Union Berlin", "Bayer Leverkusen", "2024-04-06"
+          )
+          assert result["status"] == "EXECUTED_HISTORICAL_EVENT_AND_LINEUP_FEATURES"
+          assert result["historical_only"] is True
+          assert result["fixture"]["match_id"] == 3895292
+          assert result["event_type_counts"]
+          assert result["tactical_shape_events"]
+          assert any(row["event_type"] == "Tactical Shift" for row in result["tactical_shape_events"])
+          assert len(result["player_features"]) > 0
+          assert len(result["sources"]) == 3
+          assert all(len(source["payload_sha256"]) == 64 for source in result["sources"])
+          print("LIVE_STATSBOMB_HISTORICAL_SOURCE_SMOKE=PASS")
+          print("match_id=3895292; events=parsed; lineups=parsed; source_hashes=3")
+          PY
   container-build:
     runs-on: ubuntu-latest
     steps:

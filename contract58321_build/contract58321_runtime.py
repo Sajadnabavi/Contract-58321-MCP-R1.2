@@ -102,6 +102,15 @@ class TacticalIntervention:
     uncertainty: float = 0.0
     opponent_actor_id: str = ""
     matchup_id: str = ""
+    effect_model_id: str = ""
+    effect_validation_id: str = ""
+    validation_training_end_utc: str = ""
+    validation_holdout_start_utc: str = ""
+    validation_holdout_n: int = 0
+    validation_baseline_brier: float = float("nan")
+    validation_model_brier: float = float("nan")
+    validation_baseline_logloss: float = float("nan")
+    validation_model_logloss: float = float("nan")
 
     def validate(self, kickoff_utc: str, max_minute: int):
         if self.actor_type not in ("PLAYER", "COACH", "BENCH_SUBSTITUTION"):
@@ -119,6 +128,22 @@ class TacticalIntervention:
         if not all(isfinite(x) for x in (self.access_log_multiplier, self.conversion_log_multiplier,
                                          self.prevention_delta, self.uncertainty)) or self.uncertainty < 0:
             raise ValueError("invalid intervention effect")
+        if any(x != 0.0 for x in (self.access_log_multiplier, self.conversion_log_multiplier,
+                                  self.prevention_delta)):
+            if not self.effect_model_id.strip() or not self.effect_validation_id.strip():
+                raise ValueError("non-zero tactical intervention requires validated coefficient model and validation IDs")
+            if not self.validation_training_end_utc or not self.validation_holdout_start_utc or self.validation_holdout_n < 1:
+                raise ValueError("tactical coefficient requires chronological holdout dates and positive holdout sample")
+            training_end, holdout_start = _dt(self.validation_training_end_utc), _dt(self.validation_holdout_start_utc)
+            if holdout_start <= training_end:
+                raise ValueError("tactical coefficient holdout must begin after training cutoff")
+            metrics = (self.validation_baseline_brier, self.validation_model_brier,
+                       self.validation_baseline_logloss, self.validation_model_logloss)
+            if not all(isfinite(x) and x >= 0 for x in metrics):
+                raise ValueError("tactical coefficient validation metrics must be finite and nonnegative")
+            if not (self.validation_model_brier < self.validation_baseline_brier and
+                    self.validation_model_logloss < self.validation_baseline_logloss):
+                raise ValueError("tactical coefficient blocked: holdout did not beat baseline Brier and Log Loss")
 
 
 @dataclass(frozen=True)

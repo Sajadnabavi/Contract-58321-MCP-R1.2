@@ -33,11 +33,13 @@ def fetch_team_matches(team_id: int, kickoff_utc: str, *, token: str|None=None, 
     if not isinstance(team_id,int) or team_id<1: raise ValueError('team_id must be a positive integer')
     if not 10<=limit<=100: raise ValueError('limit must be between 10 and 100')
     kickoff=_utc(kickoff_utc); cutoff=kickoff-timedelta(minutes=10)
-    retrieved=datetime.now(timezone.utc)
-    if retrieved>cutoff:
-        raise ProviderError('acquisition is later than fixture T-10 cutoff; post-cutoff retrieval blocked')
     url=f'{BASE}/teams/{team_id}/matches?status=FINISHED&limit={limit}'
     payload=_get(url,token)
+    # Record completion time only after the provider response has arrived.
+    # A pre-request timestamp can incorrectly admit a response returned after T-10.
+    retrieved=datetime.now(timezone.utc)
+    if retrieved>cutoff:
+        raise ProviderError('completed acquisition is later than fixture T-10 cutoff; post-cutoff response blocked')
     rows=[]
     for m in payload.get('matches',[]):
         dt=_utc(m['utcDate'])

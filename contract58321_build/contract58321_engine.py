@@ -8,6 +8,7 @@ from dataclasses import asdict
 from typing import Sequence
 import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
+from contract58321_lineage import collect_engine_parameters, validate_engine_parameter_lineage
 
 from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
@@ -93,6 +94,14 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     for label, cfg in (("stateful_run1", stateful_run1), ("stateful_run2l", stateful_run2l)):
         try: cfg.validate()
         except Exception as exc: raise EvidenceGateError(f"{label}: preflight validation failed: {exc}") from exc
+    # Bind every match-driving numeric value to a typed evidence record before execution.
+    engine_parameters = collect_engine_parameters(
+        native_run1=native_run1, native_run2l=native_run2l,
+        pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
+        pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
+        event_run1=event_run1, event_run2l=event_run2l,
+        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
+    parameter_lineage_qc = validate_engine_parameter_lineage(evidence_manifest, engine_parameters)
     # Fingerprint binds the exact evidence manifest accepted at the engine boundary.
     canonical = json.dumps(evidence_manifest, sort_keys=True, separators=(",", ":"), default=str)
     fingerprint = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -105,7 +114,11 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["execution_profile"] = "REAL_MATCH_EVIDENCE_GATED"
     out["evidence_qc"] = evidence_qc
     out["evidence_manifest_sha256"] = fingerprint
-    out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
+    out["parameter_lineage_qc"] = parameter_lineage_qc
+    out["prediction_release_status"] = (
+        "EVIDENCE_AND_PARAMETER_LINEAGE_PASSED_BUT_RUN2L_INDEPENDENCE_OR_CALIBRATION_REMAINS_UNVERIFIED"
+        if parameter_lineage_qc["run1_run2l_independence"] != "NO_SHARED_RECORD_OR_DEPENDENCY_OVERLAP_DETECTED"
+        else "EVIDENCE_AND_PARAMETER_LINEAGE_PASSED_BUT_CHRONOLOGICAL_CALIBRATION_REMAINS_UNVERIFIED")
     return out
 
 def execute_verified_match(*, evidence_manifest: dict, **engine_inputs) -> dict:

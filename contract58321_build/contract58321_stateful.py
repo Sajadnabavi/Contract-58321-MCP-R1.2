@@ -6,11 +6,37 @@ no default tactical coefficients are invented.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from math import exp, isfinite, sqrt
 from typing import Dict, List, Mapping, Optional, Tuple
 import random
 
 CLASSES = ("1", "X", "2")
+def _validate_coefficient_metadata(label: str, effects: tuple[float, ...], metadata: Mapping) -> None:
+    if not any(value != 0.0 for value in effects):
+        return
+    required = ("model_id", "validation_id", "training_end_utc", "holdout_start_utc",
+                "holdout_n", "baseline_brier", "model_brier", "baseline_logloss", "model_logloss")
+    if any(key not in metadata or metadata[key] in (None, "") for key in required):
+        raise ValueError(f"{label}: non-zero coefficient requires model/validation IDs, chronological holdout and metrics")
+    if not isinstance(metadata["holdout_n"], int) or metadata["holdout_n"] < 1:
+        raise ValueError(f"{label}: holdout_n must be a positive integer")
+    def parse(value):
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None or dt.utcoffset() is None:
+            raise ValueError(f"{label}: validation timestamps must be timezone-aware")
+        return dt.astimezone(timezone.utc)
+    if parse(metadata["holdout_start_utc"]) <= parse(metadata["training_end_utc"]):
+        raise ValueError(f"{label}: holdout must begin after training cutoff")
+    metrics = (metadata["baseline_brier"], metadata["model_brier"],
+               metadata["baseline_logloss"], metadata["model_logloss"])
+    if not all(isinstance(x, (int, float)) and isfinite(x) and x >= 0 for x in metrics):
+        raise ValueError(f"{label}: validation metrics must be finite and nonnegative")
+    if not (metadata["model_brier"] < metadata["baseline_brier"] and
+            metadata["model_logloss"] < metadata["baseline_logloss"]):
+        raise ValueError(f"{label}: coefficient blocked; holdout must beat baseline Brier and Log Loss")
+
+
 
 @dataclass(frozen=True)
 class Effect:
@@ -20,6 +46,15 @@ class Effect:
     evidence_status: str  # VERIFIED, ESTIMATED, UNKNOWN
     consumer: str         # HOME_ATTACK or AWAY_ATTACK
     uncertainty: float = 0.0
+    validation_model_id: str = ""
+    validation_id: str = ""
+    validation_training_end_utc: str = ""
+    validation_holdout_start_utc: str = ""
+    validation_holdout_n: int = 0
+    validation_baseline_brier: float = float("nan")
+    validation_model_brier: float = float("nan")
+    validation_baseline_logloss: float = float("nan")
+    validation_model_logloss: float = float("nan")
 
     def validate(self):
         if not self.key or not self.source_id or self.consumer not in ("HOME_ATTACK", "AWAY_ATTACK"):
@@ -28,6 +63,12 @@ class Effect:
             raise ValueError("UNKNOWN effects cannot be numerically consumed")
         if not isfinite(self.log_rate_effect) or not isfinite(self.uncertainty) or self.uncertainty < 0:
             raise ValueError("effect and uncertainty must be finite; uncertainty >= 0")
+        _validate_coefficient_metadata("stateful Effect", (self.log_rate_effect,), {
+            "model_id": self.validation_model_id, "validation_id": self.validation_id,
+            "training_end_utc": self.validation_training_end_utc,
+            "holdout_start_utc": self.validation_holdout_start_utc, "holdout_n": self.validation_holdout_n,
+            "baseline_brier": self.validation_baseline_brier, "model_brier": self.validation_model_brier,
+            "baseline_logloss": self.validation_baseline_logloss, "model_logloss": self.validation_model_logloss})
 
 @dataclass(frozen=True)
 class Intervention:
@@ -38,6 +79,15 @@ class Intervention:
     away_log_rate_delta: float = 0.0
     evidence_status: str = "VERIFIED"
     source_id: str = ""
+    validation_model_id: str = ""
+    validation_id: str = ""
+    validation_training_end_utc: str = ""
+    validation_holdout_start_utc: str = ""
+    validation_holdout_n: int = 0
+    validation_baseline_brier: float = float("nan")
+    validation_model_brier: float = float("nan")
+    validation_baseline_logloss: float = float("nan")
+    validation_model_logloss: float = float("nan")
 
 @dataclass(frozen=True)
 class MatchConfig:
@@ -52,6 +102,7 @@ class MatchConfig:
     # Keys: home_leading, home_trailing, level; values (home_delta, away_delta).
     state_effects: Mapping[str, Tuple[float, float]] = field(default_factory=lambda: {
         "home_leading": (0.0, 0.0), "home_trailing": (0.0, 0.0), "level": (0.0, 0.0)})
+    state_effect_validation: Mapping[str, Mapping] = field(default_factory=dict)
 
     def validate(self):
         if not (isfinite(self.home_lambda90) and self.home_lambda90 > 0 and isfinite(self.away_lambda90) and self.away_lambda90 > 0):
@@ -66,9 +117,17 @@ class MatchConfig:
                 raise ValueError("intervention requires evidence status and source_id")
             if not all(isfinite(x) for x in (i.home_log_rate_delta, i.away_log_rate_delta)):
                 raise ValueError("invalid intervention effect")
+            _validate_coefficient_metadata("stateful Intervention", (i.home_log_rate_delta, i.away_log_rate_delta), {
+                "model_id": i.validation_model_id, "validation_id": i.validation_id,
+                "training_end_utc": i.validation_training_end_utc,
+                "holdout_start_utc": i.validation_holdout_start_utc, "holdout_n": i.validation_holdout_n,
+                "baseline_brier": i.validation_baseline_brier, "model_brier": i.validation_model_brier,
+                "baseline_logloss": i.validation_baseline_logloss, "model_logloss": i.validation_model_logloss})
         for k in ("home_leading", "home_trailing", "level"):
             if k not in self.state_effects or len(self.state_effects[k]) != 2 or not all(isfinite(x) for x in self.state_effects[k]):
                 raise ValueError("all state effects must be explicit finite pairs")
+            _validate_coefficient_metadata(f"stateful state effect {k}", tuple(self.state_effects[k]),
+                                           self.state_effect_validation.get(k, {}))
 
 
 def _base_effects(cfg: MatchConfig):
@@ -161,10 +220,25 @@ def run_stateful_mc(cfg: MatchConfig) -> dict:
             "state_path_rates": {k:v/cfg.simulations for k,v in state_counts.items()},
             "consumed_effects": [{"key":e.key,"source_id":e.source_id,"status":e.evidence_status,
                                   "consumer":e.consumer,"log_rate_effect":e.log_rate_effect,
-                                  "uncertainty":e.uncertainty} for e in cfg.effects],
+                                  "uncertainty":e.uncertainty,"validation_model_id":e.validation_model_id,
+                                  "validation_id":e.validation_id,"validation_holdout_n":e.validation_holdout_n,
+                                  "validation_baseline_brier":e.validation_baseline_brier,
+                                  "validation_model_brier":e.validation_model_brier,
+                                  "validation_baseline_logloss":e.validation_baseline_logloss,
+                                  "validation_model_logloss":e.validation_model_logloss} for e in cfg.effects],
             "interventions": [{"minute":i.minute,"team":i.team,"label":i.label,"source_id":i.source_id,
                                "status":i.evidence_status,"home_delta":i.home_log_rate_delta,
-                               "away_delta":i.away_log_rate_delta} for i in cfg.interventions],
+                               "away_delta":i.away_log_rate_delta,"validation_model_id":i.validation_model_id,
+                               "validation_id":i.validation_id,"validation_holdout_n":i.validation_holdout_n,
+                               "validation_baseline_brier":i.validation_baseline_brier,
+                               "validation_model_brier":i.validation_model_brier,
+                               "validation_baseline_logloss":i.validation_baseline_logloss,
+                               "validation_model_logloss":i.validation_model_logloss} for i in cfg.interventions],
+            "state_effects": {k: {"home_delta": cfg.state_effects[k][0],
+                                  "away_delta": cfg.state_effects[k][1],
+                                  "validation": dict(cfg.state_effect_validation.get(k, {})),
+                                  "status": "VALIDATED_NONZERO_EFFECT" if any(v != 0.0 for v in cfg.state_effects[k]) else "ZERO_BASELINE_EFFECT"}
+                              for k in ("home_leading", "home_trailing", "level")},
             "scope": "STATEFUL_HAZARD_SCENARIO_ENGINE_NOT_EMPIRICALLY_CALIBRATED"}
 
 
