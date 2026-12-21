@@ -1,0 +1,70 @@
+name: Contract 58321 OpenLigaDB Free Sync
+
+on:
+  schedule:
+    - cron: "31 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Season start year (e.g. 2026)"
+        required: false
+        default: "2026"
+      leagues:
+        description: "Comma-separated OpenLigaDB shortcuts"
+        required: false
+        default: "bl1,bl2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contract58321-openligadb-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch free public league results and fixtures
+        env:
+          SEASON_INPUT: ${{ inputs.season }}
+          LEAGUES_INPUT: ${{ inputs.leagues }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          from datetime import datetime, timezone
+          sys.path.insert(0, "contract58321_build")
+          from contract58321_openligadb import fetch_league_matches
+          season=int(os.getenv("SEASON_INPUT") or datetime.now(timezone.utc).year)
+          leagues=[x.strip() for x in (os.getenv("LEAGUES_INPUT") or "bl1,bl2").split(",") if x.strip()]
+          out=Path("contract58321_build/data/openligadb")
+          out.mkdir(parents=True,exist_ok=True)
+          status={"provider":"OpenLigaDB","season":season,"leagues":{},"billing":"FREE_ONLY"}
+          for league in leagues:
+              try:
+                  data=fetch_league_matches(league,season)
+                  (out/f"{league}-{season}.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+                  status["leagues"][league]={"status":"ACQUIRED","match_count":data["match_count"]}
+              except Exception as exc:
+                  status["leagues"][league]={"status":"FAILED","error_type":type(exc).__name__,"reason":str(exc)}
+          (out/"latest-status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          if not any(x.get("status")=="ACQUIRED" for x in status["leagues"].values()):
+              raise SystemExit("No OpenLigaDB league snapshot was acquired")
+          PY
+      - name: Commit versioned source snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contract58321_build/data/openligadb/
+          if git diff --cached --quiet; then
+            echo "No source changes."
+          else
+            git commit -m "58321: sync free OpenLigaDB league evidence [skip ci]"
+            git push
+          fi
