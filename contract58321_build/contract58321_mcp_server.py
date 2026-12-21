@@ -167,7 +167,9 @@ TOOLS=[
 
 def _health():
     auth_configured = len(os.getenv("CONTRACT58321_MCP_BEARER_TOKEN", "")) >= 32
-    return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Football-Data.org_RESULTS_ONLY_REQUIRES_TOKEN; API_FOOTBALL_AND_PITCHAPI_OPTIONAL_FREE_TIER_ADAPTERS",\n            "api_football_key":"CONFIGURED" if os.getenv("API_FOOTBALL_KEY") else "MISSING",\n            "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
+    return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Football-Data.org_RESULTS_ONLY_REQUIRES_TOKEN; API_FOOTBALL_AND_PITCHAPI_OPTIONAL_FREE_TIER_ADAPTERS",
+            "api_football_key":"CONFIGURED" if os.getenv("API_FOOTBALL_KEY") else "MISSING",
+            "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
             "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
