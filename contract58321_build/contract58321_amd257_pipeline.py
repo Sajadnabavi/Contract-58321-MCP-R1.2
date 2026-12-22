@@ -16,7 +16,7 @@ from typing import Any
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
-from contract58321_historical_engine import build_historical_features
+from contract58321_historical_engine import (build_historical_features, open_append_only_store, append_matches, load_archived_matches)
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -152,17 +152,47 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
-    # AMD258 reconstructs opponent strength chronologically from the league
-    # snapshot. H2H is not required; the two-year window is a maximum, and
-    # actual coverage is reported rather than silently assumed.
-    historical = (build_historical_features(
-        snapshot.get("matches", []), home_team_id, away_team_id, kickoff.isoformat())
-        if provider == "openligadb" else {
+    # AMD258: use the immutable local archive first, then add current and
+    # adjacent seasons. Two years is a maximum lookback, not a H2H requirement.
+    history_storage = {"status": "NOT_PERSISTED_ARCHIVE_PATH_UNCONFIGURED"}
+    historical_sources = []
+    if provider == "openligadb":
+        history_rows = list(snapshot.get("matches", []))
+        historical_sources.append({"season": season, "url": snapshot.get("source_url"),
+                                   "retrieved_at_utc": snapshot.get("retrieved_at_utc")})
+        for prior_season in (season - 1, season - 2):
+            try:
+                prior = fetch_league_matches(league_shortcut, prior_season)
+                history_rows.extend(prior.get("matches", []))
+                historical_sources.append({"season": prior_season, "url": prior.get("source_url"),
+                                           "retrieved_at_utc": prior.get("retrieved_at_utc")})
+            except Exception as exc:
+                historical_sources.append({"season": prior_season, "status": "UNAVAILABLE",
+                                           "error_type": type(exc).__name__})
+        archive_path = os.getenv("CONTRACT58321_HISTORY_DB")
+        if archive_path:
+            db = open_append_only_store(archive_path)
+            try:
+                archive_write = append_matches(db, history_rows)
+                archived_rows = load_archived_matches(db)
+                history_storage = {"status": "ARCHIVE_PATH_CONFIGURED_DURABILITY_UNVERIFIED",
+                                   "path_configured": True, **archive_write,
+                                   "archived_record_versions": len(archived_rows)}
+                history_rows = archived_rows
+            finally:
+                db.close()
+        historical = build_historical_features(
+            history_rows, home_team_id, away_team_id, kickoff.isoformat())
+        historical["storage"] = history_storage
+        historical["source_seasons"] = historical_sources
+    else:
+        historical = {
             "engine": "AMD258_HISTORICAL_DYNAMIC_OPPONENT_AND_PLAYER_CONTEXT",
             "status": "UNKNOWN_NO_LEAGUE_WIDE_OPPONENT_HISTORY",
             "match_count": 0, "teams": {}, "coverage": {"head_to_head_required": False},
+            "storage": history_storage,
             "limitations": ["team-only results feed cannot reconstruct league-wide opponent ratings"]
-        })
+        }
     hist_home = historical.get("teams", {}).get("home", {})
     hist_away = historical.get("teams", {}).get("away", {})
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
