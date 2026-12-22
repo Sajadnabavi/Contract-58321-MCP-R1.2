@@ -152,47 +152,65 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
-    # AMD258: use the immutable local archive first, then add current and
-    # adjacent seasons. Two years is a maximum lookback, not a H2H requirement.
+    # AMD258: consult the append-only archive first. Fetch only league-seasons
+    # missing from that archive; H2H is never a prerequisite.
     history_storage = {"status": "NOT_PERSISTED_ARCHIVE_PATH_UNCONFIGURED"}
     historical_sources = []
-    if provider == "openligadb":
-        history_rows = list(snapshot.get("matches", []))
-        historical_sources.append({"season": season, "url": snapshot.get("source_url"),
-                                   "retrieved_at_utc": snapshot.get("retrieved_at_utc")})
-        for prior_season in (season - 1, season - 2):
-            try:
-                prior = fetch_league_matches(league_shortcut, prior_season)
-                history_rows.extend(prior.get("matches", []))
-                historical_sources.append({"season": prior_season, "url": prior.get("source_url"),
-                                           "retrieved_at_utc": prior.get("retrieved_at_utc")})
-            except Exception as exc:
-                historical_sources.append({"season": prior_season, "status": "UNAVAILABLE",
-                                           "error_type": type(exc).__name__})
-        archive_path = os.getenv("CONTRACT58321_HISTORY_DB")
+    history_rows = []
+    archive_db = None
+    archive_path = os.getenv("CONTRACT58321_HISTORY_DB")
+    try:
         if archive_path:
-            db = open_append_only_store(archive_path)
-            try:
-                archive_write = append_matches(db, history_rows)
-                archived_rows = load_archived_matches(db)
-                history_storage = {"status": "ARCHIVE_PATH_CONFIGURED_DURABILITY_UNVERIFIED",
-                                   "path_configured": True, **archive_write,
-                                   "archived_record_versions": len(archived_rows)}
-                history_rows = archived_rows
-            finally:
-                db.close()
-        historical = build_historical_features(
-            history_rows, home_team_id, away_team_id, kickoff.isoformat())
-        historical["storage"] = history_storage
-        historical["source_seasons"] = historical_sources
-    else:
-        historical = {
-            "engine": "AMD258_HISTORICAL_DYNAMIC_OPPONENT_AND_PLAYER_CONTEXT",
-            "status": "UNKNOWN_NO_LEAGUE_WIDE_OPPONENT_HISTORY",
-            "match_count": 0, "teams": {}, "coverage": {"head_to_head_required": False},
-            "storage": history_storage,
-            "limitations": ["team-only results feed cannot reconstruct league-wide opponent ratings"]
-        }
+            archive_db = open_append_only_store(archive_path)
+            history_rows = load_archived_matches(archive_db)
+            history_storage = {"status": "ARCHIVE_PATH_CONFIGURED_DURABILITY_UNVERIFIED",
+                               "path_configured": True,
+                               "archived_record_versions": len(history_rows)}
+        if provider == "openligadb":
+            current_rows = list(snapshot.get("matches", []))
+            if archive_db:
+                current_write = append_matches(archive_db, current_rows)
+                history_rows = load_archived_matches(archive_db)
+                history_storage.update(current_write)
+            else:
+                history_rows.extend(current_rows)
+            historical_sources.append({"season": season, "url": snapshot.get("source_url"),
+                                       "retrieved_at_utc": snapshot.get("retrieved_at_utc")})
+            existing_seasons = {int(r["season"]) for r in history_rows
+                                if r.get("season") is not None
+                                and (r.get("league_shortcut") in (None, league_shortcut))}
+            for prior_season in (season - 1, season - 2):
+                if prior_season in existing_seasons:
+                    historical_sources.append({"season": prior_season, "status": "LOADED_FROM_ARCHIVE"})
+                    continue
+                try:
+                    prior = fetch_league_matches(league_shortcut, prior_season)
+                    prior_rows = list(prior.get("matches", []))
+                    history_rows.extend(prior_rows)
+                    if archive_db:
+                        append_matches(archive_db, prior_rows)
+                    historical_sources.append({"season": prior_season, "url": prior.get("source_url"),
+                                               "retrieved_at_utc": prior.get("retrieved_at_utc")})
+                except Exception as exc:
+                    historical_sources.append({"season": prior_season, "status": "UNAVAILABLE",
+                                               "error_type": type(exc).__name__})
+            if archive_db:
+                history_rows = load_archived_matches(archive_db)
+            historical = build_historical_features(
+                history_rows, home_team_id, away_team_id, kickoff.isoformat())
+            historical["storage"] = history_storage
+            historical["source_seasons"] = historical_sources
+        else:
+            historical = {
+                "engine": "AMD258_HISTORICAL_DYNAMIC_OPPONENT_AND_PLAYER_CONTEXT",
+                "status": "UNKNOWN_NO_LEAGUE_WIDE_OPPONENT_HISTORY",
+                "match_count": 0, "teams": {}, "coverage": {"head_to_head_required": False},
+                "storage": history_storage,
+                "limitations": ["team-only results feed cannot reconstruct league-wide opponent ratings"]
+            }
+    finally:
+        if archive_db:
+            archive_db.close()
     hist_home = historical.get("teams", {}).get("home", {})
     hist_away = historical.get("teams", {}).get("away", {})
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
