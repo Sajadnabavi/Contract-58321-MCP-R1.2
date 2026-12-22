@@ -232,7 +232,7 @@ def main() -> int:
     p.add_argument("--away-team-name", default=os.getenv("AWAY_TEAM_NAME"))
     a = p.parse_args()
     token = os.getenv("FOOTBALL_DATA_TOKEN")
-    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), a.kickoff_utc]
+    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), (a.kickoff_utc or None)]
     names_mode = bool(a.home_team_name and a.away_team_name and a.provider == "openligadb")
     if (a.provider == "football-data" and not token) or (not names_mode and any(x is None for x in required)):
         result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",
