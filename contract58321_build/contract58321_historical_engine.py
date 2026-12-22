@@ -129,8 +129,9 @@ def append_matches(db: sqlite3.Connection, rows: Iterable[dict[str, Any]]) -> di
                 version_id = item["source_id"] + ":revision:" + digest[:16]
                 item["source_id"] = version_id
                 revised = json.dumps(item, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                revised_digest = hashlib.sha256(revised.encode()).hexdigest()
                 db.execute("INSERT OR IGNORE INTO match_archive VALUES(?,?,?,?)",
-                           (version_id, revised, digest, now))
+                           (version_id, revised, revised_digest, now))
                 inserted += 1
             else:
                 duplicates += 1
@@ -243,15 +244,15 @@ def build_historical_features(matches: Iterable[dict[str, Any]], home_team_id: i
             strength = 10.0 ** ((opp_elo - INITIAL_ELO) / 400.0)
             strength = min(2.5, max(0.4, strength))
             w = math.exp(-math.log(2) * (_dt(kickoff.isoformat()) - _dt(m["kickoff_utc"])).total_seconds() / (HALF_LIFE_DAYS * 86400))
-            weighted["adjusted_goals_for"] += (gf / strength) * w
-            weighted["adjusted_goals_against"] += (ga * strength) * w
+            weighted["adjusted_goals_for"] += (gf * strength) * w
+            weighted["adjusted_goals_against"] += (ga / strength) * w
             weighted["weight"] += w
             raw_for += gf; raw_against += ga
             opponent_rows.append({"match_id": m["match_id"], "opponent_team_id": opponent_id,
                 "opponent_elo_before_match": round(opp_elo, 3), "opponent_strength_multiplier": round(strength, 5),
                 "weight": round(w, 6), "goals_for": gf, "goals_against": ga,
-                "adjusted_goals_for": round(gf / strength, 5),
-                "adjusted_goals_against": round(ga * strength, 5)})
+                "adjusted_goals_for": round(gf * strength, 5),
+                "adjusted_goals_against": round(ga / strength, 5)})
         n = len(team_rows)
         weight = weighted["weight"]
         # Prior contributes neutral 1 goal per match; avoids overreacting to tiny samples.
