@@ -16,6 +16,7 @@ from typing import Any
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
+from contract58321_historical_engine import (build_historical_features, open_append_only_store, append_matches, load_archived_matches)
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -39,13 +40,29 @@ def _rate(goals: list[int]) -> dict[str, Any]:
 
 
 def _expected_goals(attacking: list[dict[str, Any]],
-                    defending: list[dict[str, Any]]) -> dict[str, Any]:
+                    defending: list[dict[str, Any]],
+                    historical_attack: dict[str, Any] | None = None,
+                    historical_defence: dict[str, Any] | None = None) -> dict[str, Any]:
     attack = _rate([int(x["goals_for"]) for x in attacking])
     concession = _rate([int(x["goals_against"]) for x in defending])
     # Geometric blend keeps attack and opponent concession as separate inputs.
     value = (attack["value"] * concession["value"]) ** 0.5
+    hist = {"status": "UNKNOWN", "weight": 0.0, "attack_index": None,
+            "opponent_defence_concession_index": None}
+    if historical_attack and historical_defence:
+        na = int(historical_attack.get("matches") or 0)
+        nd = int(historical_defence.get("matches") or 0)
+        if na > 0 and nd > 0:
+            w = min(0.35, 0.35 * min(na / (na + 10.0), nd / (nd + 10.0)))
+            ai = float(historical_attack["opponent_adjusted_attack_index"])
+            di = float(historical_defence["opponent_adjusted_defence_concession_index"])
+            value *= (max(0.4, min(2.5, ai)) ** w) * (max(0.4, min(2.5, di)) ** w)
+            hist = {"status": "ESTIMATED_FROM_REAL_MATCH_RESULTS", "weight": round(w, 6),
+                    "attack_index": ai, "opponent_defence_concession_index": di,
+                    "matches_attack_team": na, "matches_defending_team": nd}
     return {
         "lambda": round(value, 8),
+        "historical_opponent_adjustment": hist,
         "status": "ESTIMATED",
         "method": "sqrt(Gamma-Poisson attack rate * Gamma-Poisson opponent concession rate)",
         "attack_component": attack,
@@ -135,6 +152,67 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
+    # AMD258: consult the append-only archive first. Fetch only league-seasons
+    # missing from that archive; H2H is never a prerequisite.
+    history_storage = {"status": "NOT_PERSISTED_ARCHIVE_PATH_UNCONFIGURED"}
+    historical_sources = []
+    history_rows = []
+    archive_db = None
+    archive_path = os.getenv("CONTRACT58321_HISTORY_DB")
+    try:
+        if archive_path:
+            archive_db = open_append_only_store(archive_path)
+            history_rows = load_archived_matches(archive_db)
+            history_storage = {"status": "ARCHIVE_PATH_CONFIGURED_DURABILITY_UNVERIFIED",
+                               "path_configured": True,
+                               "archived_record_versions": len(history_rows)}
+        if provider == "openligadb":
+            current_rows = list(snapshot.get("matches", []))
+            if archive_db:
+                current_write = append_matches(archive_db, current_rows)
+                history_rows = load_archived_matches(archive_db)
+                history_storage.update(current_write)
+            else:
+                history_rows.extend(current_rows)
+            historical_sources.append({"season": season, "url": snapshot.get("source_url"),
+                                       "retrieved_at_utc": snapshot.get("retrieved_at_utc")})
+            existing_seasons = {int(r["season"]) for r in history_rows
+                                if r.get("season") is not None
+                                and (r.get("league_shortcut") in (None, league_shortcut))}
+            for prior_season in (season - 1, season - 2):
+                if prior_season in existing_seasons:
+                    historical_sources.append({"season": prior_season, "status": "LOADED_FROM_ARCHIVE"})
+                    continue
+                try:
+                    prior = fetch_league_matches(league_shortcut, prior_season)
+                    prior_rows = list(prior.get("matches", []))
+                    history_rows.extend(prior_rows)
+                    if archive_db:
+                        append_matches(archive_db, prior_rows)
+                    historical_sources.append({"season": prior_season, "url": prior.get("source_url"),
+                                               "retrieved_at_utc": prior.get("retrieved_at_utc")})
+                except Exception as exc:
+                    historical_sources.append({"season": prior_season, "status": "UNAVAILABLE",
+                                               "error_type": type(exc).__name__})
+            if archive_db:
+                history_rows = load_archived_matches(archive_db)
+            historical = build_historical_features(
+                history_rows, home_team_id, away_team_id, kickoff.isoformat())
+            historical["storage"] = history_storage
+            historical["source_seasons"] = historical_sources
+        else:
+            historical = {
+                "engine": "AMD258_HISTORICAL_DYNAMIC_OPPONENT_AND_PLAYER_CONTEXT",
+                "status": "UNKNOWN_NO_LEAGUE_WIDE_OPPONENT_HISTORY",
+                "match_count": 0, "teams": {}, "coverage": {"head_to_head_required": False},
+                "storage": history_storage,
+                "limitations": ["team-only results feed cannot reconstruct league-wide opponent ratings"]
+            }
+    finally:
+        if archive_db:
+            archive_db.close()
+    hist_home = historical.get("teams", {}).get("home", {})
+    hist_away = historical.get("teams", {}).get("away", {})
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
     h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
@@ -144,10 +222,10 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             f"R2-L home-home={len(h2)} away-away={len(a2)}"
         )
 
-    r1_home = _expected_goals(h1, a1)
-    r1_away = _expected_goals(a1, h1)
-    r2_home = _expected_goals(h2, a2)
-    r2_away = _expected_goals(a2, h2)
+    r1_home = _expected_goals(h1, a1, hist_home, hist_away)
+    r1_away = _expected_goals(a1, h1, hist_away, hist_home)
+    r2_home = _expected_goals(h2, a2, hist_home, hist_away)
+    r2_away = _expected_goals(a2, h2, hist_away, hist_home)
 
     cfg1 = RunConfig(r1_home["lambda"], r1_away["lambda"], seed=58321,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
@@ -171,6 +249,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "sources": source_rows,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
+        "historical_dynamic_engine": historical,
         "estimated_parameters": {
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
@@ -182,7 +261,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "lineups_player_minutes_injuries": "UNKNOWN",
             "coach_regime_tactics_and_substitutions": "UNKNOWN",
             "set_pieces_and_event_chains": "UNKNOWN",
-            "opponent_quality_adjustment": "UNKNOWN",
+            "opponent_quality_adjustment": ("EXECUTED_ESTIMATED" if historical.get("match_count", 0) else "UNKNOWN"),
             "exact_stadium_t10_capture": "NOT_CAPTURED",
             "t10_capture_gate": t10_capture_status,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
