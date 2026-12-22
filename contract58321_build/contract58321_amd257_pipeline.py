@@ -177,7 +177,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r1_home = _expected_goals(h1, a1, hist_home, hist_away)
     r1_away = _expected_goals(a1, h1, hist_away, hist_home)
     r2_home = _expected_goals(h2, a2, hist_home, hist_away)
-    r2_away = _expected_goals(h2, a2, hist_away, hist_home)
+    r2_away = _expected_goals(a2, h2, hist_away, hist_home)
 
     cfg1 = RunConfig(r1_home["lambda"], r1_away["lambda"], seed=58321,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
