@@ -131,3 +131,116 @@ def test_openligadb_rejects_snapshot_outside_strict_t10_window():
             assert "strict capture window" in str(exc)
         else:
             raise AssertionError("stale non-T-10 snapshot must be rejected")
+
+
+def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(hours=2)).isoformat()
+    snapshot = {
+        "provider": "OpenLigaDB",
+        "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": (now - timedelta(hours=1)).isoformat(),
+        "matches": [{
+            "match_id": 901, "kickoff": kickoff, "finished": False,
+            "home_team": {"id": 10, "name": "Home FC"},
+            "away_team": {"id": 20, "name": "Away FC"},
+            "league": "Bundesliga", "timezone_id": "Europe/Berlin",
+        }],
+    }
+    form_home = [{"goals_for": 2, "goals_against": 1, "match_id": i,
+                  "venue": "home", "date": (now-timedelta(days=i)).isoformat(),
+                  "opponent": f"Opponent {i}"} for i in range(1, 7)]
+    form_away = [{"goals_for": 1, "goals_against": 2, "match_id": i+10,
+                  "venue": "away", "date": (now-timedelta(days=i)).isoformat(),
+                  "opponent": f"Opponent {i}"} for i in range(1, 7)]
+    def fake_form(snap, team_id, ko):
+        rows = form_home if team_id == 10 else form_away
+        return {"team_id": team_id, "all_recent": rows,
+                "home_recent": rows if team_id == 10 else [],
+                "away_recent": rows if team_id == 20 else [],
+                "source": {"provider": "OpenLigaDB", "url": snap["source_url"],
+                           "retrieved_at_utc": snap["retrieved_at_utc"]}}
+    fake_pair = {"run1": {"selected": "1"}, "run2l": {"hard_zero": {"selected": "X"}}}
+    fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
+               "accepted": 100, "rejected": 0, "seed": 58321,
+               "rng": "python.random.MT19937"}
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "resolve_team_names", return_value={
+             "home_team": {"id": 10, "name": "Home FC"},
+             "away_team": {"id": 20, "name": "Away FC"}}), \
+         patch.object(pipeline, "team_form", side_effect=fake_form), \
+         patch.object(pipeline, "execute_pair", return_value=fake_pair), \
+         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+        got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
+                                             kickoff_utc="", mc_samples=100,
+                                             allow_partial_non_t10=True)
+    assert got["fixture"]["match_id"] == 901
+    assert got["fixture"]["competition"] == "Bundesliga"
+
+
+def test_supplied_kickoff_must_match_exact_fixture_identity():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+    from contract58321_football_data_adapter import ProviderError
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(hours=2)).isoformat()
+    snapshot = {
+        "provider": "OpenLigaDB",
+        "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": (now - timedelta(hours=1)).isoformat(),
+        "matches": [{
+            "match_id": 902, "kickoff": kickoff, "finished": False,
+            "home_team": {"id": 10, "name": "Home FC"},
+            "away_team": {"id": 99, "name": "Different Away"},
+        }],
+    }
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "resolve_team_names", return_value={
+             "home_team": {"id": 10, "name": "Home FC"},
+             "away_team": {"id": 20, "name": "Away FC"}}):
+        try:
+            pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
+                                           kickoff_utc=kickoff, mc_samples=100)
+        except ProviderError as exc:
+            assert "does not uniquely match" in str(exc)
+        else:
+            raise AssertionError("a kickoff for a different away team must be rejected")
+
+
+def test_football_data_provider_returns_explicit_partial_status_without_unbound_t10():
+    from datetime import datetime, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+
+    kickoff = "2027-01-10T20:00:00+00:00"
+    retrieved = "2027-01-10T18:00:00+00:00"
+    rows = [{"goals_for": 2, "goals_against": 1, "match_id": i,
+             "venue": "home", "date": f"2027-01-0{i}T12:00:00+00:00",
+             "opponent": f"Opponent {i}"} for i in range(1, 7)]
+    away_rows = [{"goals_for": 1, "goals_against": 2, "match_id": i+10,
+                  "venue": "away", "date": f"2027-01-0{i}T12:00:00+00:00",
+                  "opponent": f"Opponent {i}"} for i in range(1, 7)]
+    def team_payload(team_id, selected):
+        return {"all_recent": selected, "home_recent": selected if team_id == 10 else [],
+                "away_recent": selected if team_id == 20 else [],
+                "source": {"source_id": f"fd-{team_id}", "url": f"https://api.football-data.org/v4/teams/{team_id}/matches",
+                           "retrieved_at": retrieved}}
+    fake_pair = {"run1": {"selected": "1"}, "run2l": {"hard_zero": {"selected": "X"}}}
+    fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
+               "accepted": 100, "rejected": 0, "seed": 58321,
+               "rng": "python.random.MT19937"}
+    with patch.object(pipeline, "fetch_team_matches", side_effect=lambda tid, *a, **k:
+                      team_payload(tid, rows if tid == 10 else away_rows)), \
+         patch.object(pipeline, "execute_pair", return_value=fake_pair), \
+         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+        got = pipeline.run_pipeline(10, 20, kickoff, token="test-token",
+                                    provider="football-data", mc_samples=100)
+    assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
+    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PRE_T10"
+    assert got["retrieved_at_utc"] == retrieved

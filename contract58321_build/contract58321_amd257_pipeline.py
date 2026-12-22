@@ -122,6 +122,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
         away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
         source_rows = [home["source"], away["source"]]
+        # football-data.org enforces the T-10 cutoff in its adapter, but it does
+        # not provide an exact stadium-local T-10 snapshot. Keep that distinction
+        # explicit and avoid the former unbound-variable crash in result assembly.
+        source_times = [datetime.fromisoformat(x["retrieved_at"].replace("Z", "+00:00"))
+                        for x in source_rows]
+        if any(x.tzinfo is None for x in source_times):
+            raise ProviderError("football-data source retrieval timestamp is not timezone-aware")
+        retrieved = max(source_times).astimezone(timezone.utc)
+        if retrieved.timestamp() > cutoff:
+            raise ProviderError("football-data evidence was retrieved after T-10 cutoff")
+        t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
@@ -191,7 +202,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
     snapshot = fetch_league_matches(league_shortcut, season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
-    if kickoff_utc is None:
+    if kickoff_utc is None or not str(kickoff_utc).strip():
         now = datetime.now(timezone.utc)
         candidates = []
         for match in snapshot.get("matches", []):
@@ -199,14 +210,28 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                 and match.get("away_team", {}).get("id") == resolved["away_team"]["id"]
                 and match.get("kickoff")):
                 dt = datetime.fromisoformat(match["kickoff"].replace("Z", "+00:00"))
-                if dt.tzinfo is not None and dt > now:
+                if dt.tzinfo is not None and dt > now and not match.get("finished"):
                     candidates.append((dt, match))
         if not candidates:
             raise ProviderError("No future fixture found for the exact home/away pairing in this league-season snapshot")
         kickoff_dt, fixture = min(candidates, key=lambda x: x[0])
         kickoff_utc = kickoff_dt.astimezone(timezone.utc).isoformat()
     else:
-        fixture = None
+        kickoff_dt = datetime.fromisoformat(str(kickoff_utc).replace("Z", "+00:00"))
+        if kickoff_dt.tzinfo is None:
+            raise ValueError("kickoff_utc must be timezone-aware")
+        kickoff_dt = kickoff_dt.astimezone(timezone.utc)
+        matching = []
+        for match in snapshot.get("matches", []):
+            if (match.get("home_team", {}).get("id") == resolved["home_team"]["id"]
+                and match.get("away_team", {}).get("id") == resolved["away_team"]["id"]
+                and match.get("kickoff")):
+                dt = datetime.fromisoformat(match["kickoff"].replace("Z", "+00:00"))
+                if dt.tzinfo is not None and abs((dt.astimezone(timezone.utc) - kickoff_dt).total_seconds()) <= 60:
+                    matching.append(match)
+        if len(matching) != 1:
+            raise ProviderError("Supplied kickoff does not uniquely match the exact home/away fixture in the selected league-season snapshot")
+        fixture = matching[0]
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
@@ -214,6 +239,10 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
+    if fixture is not None:
+        result["fixture"]["match_id"] = fixture.get("match_id")
+        result["fixture"]["competition"] = fixture.get("league")
+        result["fixture"]["stadium_timezone_id"] = fixture.get("timezone_id")
     result["team_name_resolution"] = resolved
     return result
 
@@ -232,7 +261,9 @@ def main() -> int:
     p.add_argument("--away-team-name", default=os.getenv("AWAY_TEAM_NAME"))
     a = p.parse_args()
     token = os.getenv("FOOTBALL_DATA_TOKEN")
-    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), (a.kickoff_utc or None)]
+    kickoff_arg = a.kickoff_utc.strip() if isinstance(a.kickoff_utc, str) else a.kickoff_utc
+    kickoff_arg = kickoff_arg or None
+    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), kickoff_arg]
     names_mode = bool(a.home_team_name and a.away_team_name and a.provider == "openligadb")
     if (a.provider == "football-data" and not token) or (not names_mode and any(x is None for x in required)):
         result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",

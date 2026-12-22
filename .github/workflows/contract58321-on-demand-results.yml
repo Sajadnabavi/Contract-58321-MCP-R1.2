@@ -97,23 +97,28 @@ jobs:
           set -e
           echo "$code" > contract58321_build/data/amd257/latest_prediction.exitcode
           test -f contract58321_build/data/amd257/latest_prediction.json
-      - name: Publish latest run result on the results branch
+      - name: Publish immutable run result without deleting prior history
         if: always()
         run: |
           if [ ! -f contract58321_build/data/amd257/latest_prediction.json ]; then
             exit 0
           fi
+          cp contract58321_build/data/amd257/latest_prediction.json /tmp/contract58321-result.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git checkout -B contract58321-results origin/main
-          git add contract58321_build/data/amd257/latest_prediction.json
-          if git diff --cached --quiet; then
-            echo "No result file change."
+          if git ls-remote --exit-code origin refs/heads/contract58321-results >/dev/null 2>&1; then
+            git fetch origin contract58321-results
+            git checkout -B contract58321-results FETCH_HEAD
           else
-            git commit -m "AMD257: publish on-demand prediction result [skip ci]"
-            git push --force origin contract58321-results
+            git checkout -B contract58321-results origin/main
           fi
+          mkdir -p contract58321_build/data/amd257/runs
+          cp /tmp/contract58321-result.json "contract58321_build/data/amd257/runs/${GITHUB_RUN_ID}.json"
+          cp /tmp/contract58321-result.json contract58321_build/data/amd257/latest_prediction.json
+          git add contract58321_build/data/amd257/runs/${GITHUB_RUN_ID}.json contract58321_build/data/amd257/latest_prediction.json
+          git commit -m "AMD257: append immutable prediction run ${GITHUB_RUN_ID} [skip ci]"
+          git push origin contract58321-results
       - name: Preserve execution artifact
         if: always()
         uses: actions/upload-artifact@v4
