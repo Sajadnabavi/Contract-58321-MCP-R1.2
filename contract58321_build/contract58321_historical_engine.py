@@ -138,7 +138,7 @@ def append_matches(db: sqlite3.Connection, rows: Iterable[dict[str, Any]]) -> di
     return {"inserted": inserted, "unchanged_duplicates": duplicates}
 
 
-def _elo_history(rows: list[dict[str, Any]]) -> tuple[dict[str, float], dict[str, float]]:
+def _elo_history(rows: list[dict[str, Any]]) -> tuple[dict[str, float], dict[str, float], dict[str, tuple[float, float]]]:
     ratings: dict[int, float] = {}
     attack: dict[int, float] = {}
     opponent_rating_at_match: dict[str, tuple[float, float]] = {}
