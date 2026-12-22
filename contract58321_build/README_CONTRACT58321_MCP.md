@@ -29,17 +29,18 @@
 - `python -m compileall -q .`: passed.
 - `python -m unittest discover`: **107 tests passed, 0 failed**.
 - Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP tool discovery was verified by CI (current registry: eight tools).
-- Current Render environment-variable names include only `CONTRACT58321_MCP_BEARER_TOKEN`; `API_FOOTBALL_KEY`, `PITCHAPI_API_KEY`, and `FOOTBALL_DATA_TOKEN` are not configured.
-- GitHub repository access is connected and the R1.2 source, tests, audit, CI workflow, Dockerfile, and deployment blueprint have been committed. No Render deployment connection or credential is configured.
+- Current Render environment-variable names include `CONTRACT58321_MCP_BEARER_TOKEN` and `API_FOOTBALL_KEY`; `PITCHAPI_API_KEY` and `FOOTBALL_DATA_TOKEN` are absent. Secret values were not read or exposed.
+- Render auto-deploy is connected to GitHub `main`. The latest code commit `c9bae148e4fec43109aa36c961dbf2681970ce64` reached status `live`; Render health-check logs recorded repeated `GET /health` 200 responses.
+- Latest GitHub CI on that commit completed successfully: **133 tests passed**, compileall passed, and the container image build passed.
 
 Earlier R1.1 reporting of 106 passing tests was not reliable: a fresh full-suite run exposed stale candidate/root-fix tests failing against the production AMD256 module. R1.2 corrects the production module and stateful selection; the complete suite now passes. This correction is deliberately disclosed rather than hiding the failed intermediate check.
 
 ## Hard blockers — not completed
 
-1. Base Render Free web service is deployed; each new commit must pass a fresh deployment and live health check.
-2. GitHub source publication is complete; the remaining hosting gate is fresh external HTTPS verification after the current multi-provider deploy.
-3. No Football-Data.org token is configured; its adapter remains unavailable.
-4. API-Football and PitchAPI adapters are implemented but not connected to provider accounts: no `API_FOOTBALL_KEY` or `PITCHAPI_API_KEY` is configured. Provider coverage is therefore not yet live-verified. StatsBomb Open Data can supply historical event/lineup records only for published competitions and seasons; it cannot fill live availability or coach tenure.
+1. Base Render Free service is deployed and the latest commit is live; health-check requests returned HTTP 200.
+2. The public HTTPS health URL could not be independently read by the web retrieval client in this audit, although Render's own health-check logs confirm 200 responses.
+3. `FOOTBALL_DATA_TOKEN` is absent; the Football-Data.org adapter remains unavailable. The free OpenLigaDB path does not require this token.
+4. `API_FOOTBALL_KEY` is configured in Render and was injected into GitHub Actions. The prior live acquisition attempt failed because the hard-coded test fixture ID `1643514` did not resolve to exactly one fixture; this was not a missing-secret error. No successful live evidence payload has yet been verified. `PITCHAPI_API_KEY` is absent. StatsBomb Open Data remains historical-only.
 5. No automated raw-data-to-feature/coefficient builder is qualified for the full four-engine inputs. The bridge currently accepts typed inputs and verifies provenance bindings; it does not prove that supplied coefficients were correctly derived from raw observations.
 6. Exact T−10 evidence capture and immutable storage are not implemented.
 7. Four-engine live execution against a real fixture has not passed acceptance.
@@ -74,7 +75,9 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - These are results-only estimates. They do not establish xG/chance quality, player availability/minutes, lineups, coach/tactical effects, set pieces, event chains, or opponent-strength adjustment. Those fields remain explicitly UNKNOWN/NOT_CAPTURED.
 - Added `.github/workflows/contract58321-amd257.yml` for free scheduled/manual form acquisition and `.github/workflows/contract58321-amd257-prediction.yml` for manual exact-T−10 estimated prediction execution.
 - Prediction workflow requires `FOOTBALL_DATA_TOKEN` as a GitHub Actions secret and `HOME_TEAM_ID`, `AWAY_TEAM_ID`, `KICKOFF_UTC` as repository variables. Configure them in GitHub Settings; never place tokens in chat or source code.
-- The provider token and a specific fixture are not yet configured, so no real-fixture AMD257 prediction has been executed. The 1X2 pipeline is implemented and CI-checked; four-engine full tactical execution, exact T−10 raw-source capture, and out-of-sample calibration remain unaccepted gates.
+- The OpenLigaDB path requires no provider token. A new on-demand GitHub Actions runner accepts team names and an optional UTC kickoff, executes independent Run1 and Run2-L score-baseline calculations with 1,000,000 Monte Carlo samples, and publishes the result on a separate `contract58321-results` branch. It has not yet been run against a user-requested fixture.
+- If the fresh capture is not inside the exact T−10 ±2-second window but is still before kickoff, the new additive fallback may execute a results-only estimate labelled `EXECUTED_PARTIAL_RESULTS_ONLY`; it never relabels that data as T−10. Strict mode remains fail-closed.
+- Four-engine full tactical execution, exact T−10 raw-source capture, and out-of-sample calibration remain unaccepted gates.
 - All components remain subject to `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
 
 
@@ -96,7 +99,7 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - API-Football integration requests fixture, lineups/bench, events/substitutions, match statistics, injuries/sidelined, player-season statistics and coach identity. The provider's published Free tier is $0 with 100 requests/day and lists these endpoint families; each actual response still requires coverage/plan validation.
 - PitchAPI integration requests match data, lineups, shots/xG, events, player statistics/minutes and advanced metrics. Its public docs describe a free key, 15,000 requests/day and current plus previous season access; it is treated as a candidate provider until actual match payloads and coverage are independently checked.
 - The adapters use `API_FOOTBALL_KEY` and `PITCHAPI_API_KEY` secrets, never print credentials, never put them in source control, and return explicit per-field unavailable statuses. HTTP 401/403/404/429 and provider errors do not become zero-valued features.
-- The Render service currently has only `CONTRACT58321_MCP_BEARER_TOKEN` configured. Provider keys are not present, so the adapters are deployed code but **not yet live-connected**. Do not claim real player, injury, lineup, xG or coach data until a provider response has been fetched and validated.
+- The Render service has `API_FOOTBALL_KEY` configured. The GitHub Actions secret was also present in the prior workflow run (credential value remained masked). The first acquisition attempt used a fixture ID that returned no unique fixture, so the adapter is connected but **successful live field retrieval is not yet verified**. Do not claim real player, injury, lineup, statistics or coach data until a successful provider response has been fetched and validated.
 - Raw acquisition does not automatically imply a valid feature or coefficient. Numeric four-engine consumption remains `NOT_EXECUTED` until source fields, units, player/team identity, sample rules, timestamps, conflict resolution, missingness and transformations have been independently validated.
 - The API-Football free plan limit is 100 requests/day; implement caching and bounded polling before any production capture schedule. No paid upgrade or paid usage is permitted.
 - T-10 is not implemented by this on-demand collector. Exact event-specific T-10 capture and immutable storage remain a separate acceptance gate.
@@ -120,3 +123,12 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Important: upstream describes the data as free for informational/research non-commercial use. Use only within those terms; do not treat it as a commercial redistribution licence. Credit the source and verify its current terms before public distribution.
 - This is a keyless acquisition path and can supplement/replace results-only OpenLigaDB where its coverage exists. It does not provide verified current lineups, injury status, coach tenure/tactics or minute-by-minute live evidence.
 - Raw data and derived summary are not automatically four-engine numeric inputs. Full feature validation, opponent-quality adjustment, tactical feature derivation and Run1/Run2-L four-engine consumption remain separate acceptance gates.
+
+
+## On-demand results runner (additive, 2026-12-22)
+
+- Added `.github/workflows/contract58321-on-demand-results.yml` and the `contract58321-requests` branch as an assistant-operated request queue. A request file at `requests/current.json` on that branch triggers the run; no manual Actions button is required.
+- The workflow resolves exact team names from the selected OpenLigaDB league-season snapshot, executes independent Run1 and venue-specific Run2-L calculations, applies Run2-L Hard-Zero after the Run1 freeze, and records the full probability vectors, score distributions and Monte Carlo diagnostics.
+- Output is published on the separate `contract58321-results` branch, so prediction requests do not redeploy the Render MCP service.
+- This runner is a results-only baseline. It does not claim that raw API-Football player/coach evidence has been converted into validated four-engine numeric inputs. The complete four-engine tactical execution remains a separate acceptance gate.
+- No paid services, credits, or plan upgrades are used.
