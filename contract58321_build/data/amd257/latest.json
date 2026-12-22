@@ -1,0 +1,15 @@
+{
+  "contract": "58321",
+  "amendment": "AMD257",
+  "status": "BLOCKED",
+  "execution_gate": "NOT_EXECUTED",
+  "retrieved_at": "2026-12-22T00:29:01.896328+00:00",
+  "reason": "Required provider token or fixture variables are absent; no data was fabricated.",
+  "missing_inputs": [
+    "FOOTBALL_DATA_TOKEN GitHub Actions secret",
+    "HOME_TEAM_ID repository variable",
+    "AWAY_TEAM_ID repository variable",
+    "KICKOFF_UTC repository variable (timezone-aware ISO-8601)"
+  ],
+  "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS"
+}
