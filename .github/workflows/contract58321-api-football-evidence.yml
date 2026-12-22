@@ -1,19 +1,31 @@
-name: Contract 58321 API-Football Evidence Acquisition
+name: Contract 58321 Evidence Acquisition and AMD257 Execution
 
 on:
-  push:
-    paths:
-      - '.github/workflows/contract58321-api-football-evidence.yml'
   workflow_dispatch:
     inputs:
       fixture_id:
-        description: API-Football fixture ID
+        description: Exact API-Football fixture ID
         required: true
         type: string
       season:
         description: API-Football season year
         required: true
-        default: '2026'
+        type: string
+      home_team_name:
+        description: Exact home team name as listed by OpenLigaDB
+        required: true
+        type: string
+      away_team_name:
+        description: Exact away team name as listed by OpenLigaDB
+        required: true
+        type: string
+      league_shortcut:
+        description: OpenLigaDB league shortcut
+        required: true
+        type: string
+      kickoff_utc:
+        description: Exact fixture kickoff in ISO-8601 UTC (for example 2026-12-23T18:00:00Z)
+        required: true
         type: string
 
 permissions:
@@ -24,9 +36,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  acquire:
+  acquire-and-execute:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,11 +48,37 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r contract58321_build/requirements.txt
-      - name: Acquire real API-Football evidence without exposing credentials
+      - name: Validate explicit fixture inputs
+        env:
+          FIXTURE_ID: ${{ inputs.fixture_id }}
+          SEASON: ${{ inputs.season }}
+          HOME_TEAM: ${{ inputs.home_team_name }}
+          AWAY_TEAM: ${{ inputs.away_team_name }}
+          LEAGUE: ${{ inputs.league_shortcut }}
+          KICKOFF_UTC: ${{ inputs.kickoff_utc }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from datetime import datetime
+          fixture_id = int(os.environ["FIXTURE_ID"])
+          season = int(os.environ["SEASON"])
+          if fixture_id <= 0 or season < 2000:
+              raise SystemExit("fixture_id must be positive and season >= 2000")
+          if not os.environ["HOME_TEAM"].strip() or not os.environ["AWAY_TEAM"].strip():
+              raise SystemExit("Both exact team names are required")
+          if os.environ["HOME_TEAM"].strip().casefold() == os.environ["AWAY_TEAM"].strip().casefold():
+              raise SystemExit("Home and away team names must differ")
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", os.environ["LEAGUE"]):
+              raise SystemExit("league_shortcut contains unsupported characters")
+          kickoff = datetime.fromisoformat(os.environ["KICKOFF_UTC"].replace("Z", "+00:00"))
+          if kickoff.tzinfo is None or kickoff.utcoffset() is None:
+              raise SystemExit("kickoff_utc must include an explicit timezone")
+          PY
+      - name: Acquire multi-provider match evidence
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          FIXTURE_ID: ${{ inputs.fixture_id || '1643514' }}
-          SEASON: ${{ inputs.season || '2026' }}
+          FIXTURE_ID: ${{ inputs.fixture_id }}
+          SEASON: ${{ inputs.season }}
         run: |
           python - <<'PY'
           import json, os, sys
@@ -48,55 +86,71 @@ jobs:
           import httpx
           sys.path.insert(0, "contract58321_build")
           from contract58321_multi_provider import acquire_multi_provider_match_evidence
-
           key = os.environ.get("API_FOOTBALL_KEY", "").strip()
           if not key:
               raise SystemExit("API_FOOTBALL_KEY repository secret is unavailable to this workflow.")
-          try:
-              fixture_id = int(os.environ["FIXTURE_ID"])
-              season = int(os.environ["SEASON"])
-          except (KeyError, ValueError):
-              raise SystemExit("Fixture ID and season must be valid integers.")
-          # Resolve both team IDs from the provider's actual fixture response.
+          fixture_id, season = int(os.environ["FIXTURE_ID"]), int(os.environ["SEASON"])
           response = httpx.get(
               "https://v3.football.api-sports.io/fixtures",
-              headers={"x-apisports-key": key},
-              params={"id": fixture_id},
-              timeout=20.0,
-          )
+              headers={"x-apisports-key": key}, params={"id": fixture_id}, timeout=20.0)
           response.raise_for_status()
           fixtures = response.json().get("response", [])
           if len(fixtures) != 1:
               raise SystemExit("Fixture ID did not resolve to exactly one API-Football fixture.")
-          home_id = int(fixtures[0]["teams"]["home"]["id"])
-          away_id = int(fixtures[0]["teams"]["away"]["id"])
+          fixture = fixtures[0]
+          home_id, away_id = int(fixture["teams"]["home"]["id"]), int(fixture["teams"]["away"]["id"])
+          kickoff = fixture.get("fixture", {}).get("date")
+          supplied = os.environ.get("KICKOFF_UTC", "")
+          if not kickoff or abs((__import__("datetime").datetime.fromisoformat(kickoff.replace("Z","+00:00")) -
+                                 __import__("datetime").datetime.fromisoformat(supplied.replace("Z","+00:00"))).total_seconds()) > 60:
+              raise SystemExit("API-Football fixture kickoff does not match the explicitly supplied kickoff_utc.")
           result = acquire_multi_provider_match_evidence(
-              api_football_fixture_id=fixture_id,
-              home_team_id=home_id,
-              away_team_id=away_id,
-              season=season,
-          )
+              api_football_fixture_id=fixture_id, home_team_id=home_id,
+              away_team_id=away_id, season=season)
           out = Path("contract58321_build/data/api_football/latest_evidence.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           api = result.get("providers", {}).get("api_football", {})
           retrieved = sum(1 for x in api.get("field_status", {}).values() if x == "RETRIEVED")
-          print(json.dumps({
-              "overall_status": result.get("status"),
-              "api_football_status": api.get("status"),
-              "retrieved_fields": retrieved,
-              "source_records": len(api.get("source_ledger", [])),
-              "output": str(out),
-              "credential_value_logged": False
-          }))
+          print(json.dumps({"status": result.get("status"), "retrieved_fields": retrieved,
+                            "source_records": len(api.get("source_ledger", [])),
+                            "fixture_id": fixture_id, "credentials_logged": False}))
           if not api.get("source_ledger"):
-              raise SystemExit("API-Football returned no verified evidence records; inspect provider status in the artifact.")
+              raise SystemExit("API-Football returned no verified evidence records.")
           PY
-      - name: Preserve evidence report
+      - name: Execute independent AMD257 Run1 and Run2-L from free results source
+        env:
+          HOME_TEAM: ${{ inputs.home_team_name }}
+          AWAY_TEAM: ${{ inputs.away_team_name }}
+          LEAGUE: ${{ inputs.league_shortcut }}
+          SEASON: ${{ inputs.season }}
+          KICKOFF_UTC: ${{ inputs.kickoff_utc }}
+        run: |
+          mkdir -p contract58321_build/data/amd257
+          PYTHONPATH=contract58321_build python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from contract58321_amd257_pipeline import run_pipeline_by_names
+          result = run_pipeline_by_names(
+              os.environ["HOME_TEAM"], os.environ["AWAY_TEAM"],
+              os.environ["LEAGUE"], int(os.environ["SEASON"]),
+              kickoff_utc=os.environ["KICKOFF_UTC"],
+              mc_samples=200000, allow_partial_non_t10=True)
+          out = Path("contract58321_build/data/amd257/prediction.json")
+          out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({"status": result.get("status"),
+                            "run1": result.get("native_execution", {}).get("run1", {}).get("selected"),
+                            "run2l": result.get("native_execution", {}).get("run2l", {}).get("hard_zero", {}).get("selected"),
+                            "t10": result.get("not_observed", {}).get("t10_capture_gate"),
+                            "scope": "RESULTS_ONLY_NOT_FOUR_ENGINE"}))
+          PY
+      - name: Preserve evidence and prediction artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: contract58321-api-football-evidence
-          path: contract58321_build/data/api_football/latest_evidence.json
+          name: contract58321-evidence-and-amd257
+          path: |
+            contract58321_build/data/api_football/latest_evidence.json
+            contract58321_build/data/amd257/prediction.json
           if-no-files-found: warn
           retention-days: 7
