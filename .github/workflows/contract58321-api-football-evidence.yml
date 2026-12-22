@@ -79,6 +79,7 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FIXTURE_ID: ${{ inputs.fixture_id }}
           SEASON: ${{ inputs.season }}
+          KICKOFF_UTC: ${{ inputs.kickoff_utc }}
         run: |
           python - <<'PY'
           import json, os, sys
