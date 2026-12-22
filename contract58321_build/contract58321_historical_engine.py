@@ -75,6 +75,8 @@ def normalize_match(row: dict[str, Any]) -> dict[str, Any]:
         "away_team_name": away.get("name") or row.get("away_team_name"),
         "home_goals": hg, "away_goals": ag,
         "provider": row.get("provider") or row.get("source_provider") or "UNSPECIFIED",
+        "season": row.get("season") or row.get("leagueSeason"),
+        "league_shortcut": row.get("league_shortcut") or row.get("leagueShortcut"),
         "source_url": row.get("source_url") or row.get("url"),
         "evidence_class": row.get("evidence_class") or row.get("status") or "REAL_PROVIDER_DATA",
         "players": row.get("players") or row.get("lineups") or {},
