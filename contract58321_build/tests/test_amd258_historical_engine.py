@@ -21,7 +21,8 @@ def test_h2h_is_not_required_and_opponents_are_adjusted():
         match("a", 1, 3, 4, 3, 0),
         match("b", 2, 1, 3, 1, 1),
         match("c", 3, 4, 2, 0, 2),
-        match("d", 4, 2, 1, 0, 1),
+        match("d", 4, 2, 5, 0, 1),
+        match("e", 5, 6, 1, 0, 2),
     ]
     out = build_historical_features(rows, 1, 2, "2026-02-01T00:00:00Z")
     assert out["coverage"]["head_to_head_required"] is False
