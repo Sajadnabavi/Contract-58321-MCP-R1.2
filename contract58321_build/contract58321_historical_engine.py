@@ -110,6 +110,12 @@ def open_append_only_store(path: str | os.PathLike[str]) -> sqlite3.Connection:
     return db
 
 
+def load_archived_matches(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Read immutable archived match versions for local historical reconstruction."""
+    rows = db.execute("SELECT payload_json FROM match_archive ORDER BY inserted_at_utc, source_id").fetchall()
+    return [json.loads(row[0]) for row in rows]
+
+
 def append_matches(db: sqlite3.Connection, rows: Iterable[dict[str, Any]]) -> dict[str, int]:
     inserted = duplicates = 0
     now = datetime.now(timezone.utc).isoformat()
