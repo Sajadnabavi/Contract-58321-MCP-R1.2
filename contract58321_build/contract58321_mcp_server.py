@@ -10,7 +10,7 @@ from dataclasses import fields, asdict, is_dataclass
 from typing import Any
 from pathlib import Path
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, Response
 
 from contract58321_engine import execute_integrated_engines
 from contract58321_evidence import EvidenceGateError
@@ -205,7 +205,8 @@ async def mcp(request: Request):
         return JSONResponse({"jsonrpc":"2.0","id":msg.get("id") if isinstance(msg,dict) else None,"error":{"code":-32600,"message":"Invalid Request"}},status_code=400)
     mid=msg.get("id"); method=msg["method"]; params=msg.get("params") or {}
     if method.startswith("notifications/"):
-        return JSONResponse({},status_code=202)
+        # MCP Streamable HTTP requires an empty 202 response for notifications.
+        return Response(status_code=202)
     try:
         if method=="initialize":
             result={"protocolVersion":params.get("protocolVersion","2025-03-26"),"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"contract58321","version":APP_VERSION}}
@@ -250,7 +251,7 @@ async def mcp(request: Request):
             result={"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],"structuredContent":payload,"isError":False}
         else:
             return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32601,"message":f"Method not found: {method}"}})
-        return JSONResponse({"jsonrpc":"2.0","id":mid,"result":result}) if mid is not None else JSONResponse({},status_code=202)
+        return JSONResponse({"jsonrpc":"2.0","id":mid,"result":result}) if mid is not None else Response(status_code=202)
     except Exception as exc:
         # Do not leak stack traces or credentials through MCP.
         code=-32000
