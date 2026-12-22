@@ -1,0 +1,126 @@
+name: Contract 58321 On-Demand Results Baseline
+
+on:
+  push:
+    branches:
+      - contract58321-requests
+    paths:
+      - requests/current.json
+  workflow_dispatch:
+    inputs:
+      home_team_name:
+        description: Exact home team name in the selected OpenLigaDB snapshot
+        required: true
+        type: string
+      away_team_name:
+        description: Exact away team name in the selected OpenLigaDB snapshot
+        required: true
+        type: string
+      league_shortcut:
+        description: OpenLigaDB league shortcut
+        required: true
+        default: bl1
+        type: string
+      season:
+        description: Season starting year
+        required: true
+        default: '2026'
+        type: string
+      kickoff_utc:
+        description: Optional ISO-8601 UTC kickoff; blank resolves the next matching fixture
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contract58321-on-demand-results
+  cancel-in-progress: false
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r contract58321_build/requirements.txt
+      - name: Load and validate queued request
+        id: request
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          request=json.loads(Path("requests/current.json").read_text(encoding="utf-8"))
+          required=("home_team_name","away_team_name","league_shortcut","season")
+          for key in required:
+              if key not in request or str(request[key]).strip()=="":
+                  raise SystemExit(f"request field missing: {key}")
+          for key in ("home_team_name","away_team_name","league_shortcut"):
+              value=str(request[key])
+              if "\n" in value or "\r" in value:
+                  raise SystemExit(f"invalid newline in {key}")
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as out:
+              for key in (*required,"kickoff_utc"):
+                  value=str(request.get(key,""))
+                  if "\n" in value or "\r" in value:
+                      raise SystemExit(f"invalid newline in {key}")
+                  out.write(f"{key}={value}\n")
+          PY
+      - name: Execute independent Run1 and Run2-L score baseline
+        env:
+          HOME_TEAM_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.home_team_name || steps.request.outputs.home_team_name }}
+          AWAY_TEAM_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.away_team_name || steps.request.outputs.away_team_name }}
+          LEAGUE_SHORTCUT: ${{ github.event_name == 'workflow_dispatch' && inputs.league_shortcut || steps.request.outputs.league_shortcut }}
+          SEASON: ${{ github.event_name == 'workflow_dispatch' && inputs.season || steps.request.outputs.season }}
+          KICKOFF_UTC: ${{ github.event_name == 'workflow_dispatch' && inputs.kickoff_utc || steps.request.outputs.kickoff_utc }}
+        run: |
+          set +e
+          python contract58321_build/contract58321_amd257_pipeline.py \
+            --provider openligadb \
+            --league-shortcut "$LEAGUE_SHORTCUT" \
+            --season "$SEASON" \
+            --home-team-name "$HOME_TEAM_NAME" \
+            --away-team-name "$AWAY_TEAM_NAME" \
+            --kickoff-utc "$KICKOFF_UTC" \
+            --allow-partial-non-t10 \
+            --mc-samples 1000000 \
+            --output contract58321_build/data/amd257/latest_prediction.json
+          code=$?
+          set -e
+          echo "$code" > contract58321_build/data/amd257/latest_prediction.exitcode
+          test -f contract58321_build/data/amd257/latest_prediction.json
+      - name: Publish latest run result on the results branch
+        if: always()
+        run: |
+          if [ ! -f contract58321_build/data/amd257/latest_prediction.json ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B contract58321-results origin/main
+          git add contract58321_build/data/amd257/latest_prediction.json
+          if git diff --cached --quiet; then
+            echo "No result file change."
+          else
+            git commit -m "AMD257: publish on-demand prediction result [skip ci]"
+            git push --force origin contract58321-results
+          fi
+      - name: Preserve execution artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-on-demand-result
+          path: |
+            contract58321_build/data/amd257/latest_prediction.json
+            contract58321_build/data/amd257/latest_prediction.exitcode
+          if-no-files-found: warn
+          retention-days: 14

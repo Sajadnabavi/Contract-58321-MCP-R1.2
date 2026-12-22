@@ -85,7 +85,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  token: str | None = None, mc_samples: int = 1_000_000,
                  provider: str = "football-data", league_shortcut: str | None = None,
                  season: int | None = None,
-                 snapshot_override: dict[str, Any] | None = None) -> dict[str, Any]:
+                 snapshot_override: dict[str, Any] | None = None,
+                 allow_partial_non_t10: bool = False) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
@@ -98,14 +99,21 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
         if retrieved.tzinfo is None:
             raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
-        # Contract T-10 is a capture-time gate, not merely a pre-kickoff gate.
-        # A two-second clock/transport tolerance is disclosed; earlier snapshots
-        # and post-cutoff retrievals are rejected rather than relabelled as T-10.
+        # T-10 remains a strict eligibility gate. The additive fallback may
+        # execute a clearly PARTIAL results-only baseline when a fresh snapshot
+        # was captured before kickoff but outside the exact T-10 ±2s window.
+        # Such evidence is never relabelled as T-10 and never enters a REAL_MATCH
+        # four-engine acceptance claim.
         t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
-        if t10_delta_seconds > 2.0:
+        if t10_delta_seconds <= 2.0:
+            t10_capture_status = "VALIDATED_WITHIN_2S"
+        elif allow_partial_non_t10 and retrieved.timestamp() < kickoff.timestamp():
+            t10_capture_status = "NOT_CAPTURED_PARTIAL_PREKICKOFF"
+        else:
             raise ProviderError(
                 f"OpenLigaDB capture is {t10_delta_seconds:.3f}s from T-10; "
-                "strict capture window is ±2s and evidence is rejected"
+                "strict capture window is ±2s; partial fallback is "
+                "disabled or capture is not pre-kickoff"
             )
         home = team_form(snapshot, home_team_id, kickoff.isoformat())
         away = team_form(snapshot, away_team_id, kickoff.isoformat())
@@ -144,7 +152,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     return {
         "contract": "58321",
         "amendment": "AMD257",
-        "status": "EXECUTED_ESTIMATED_RESULTS_ONLY",
+        "status": ("EXECUTED_ESTIMATED_RESULTS_ONLY" if t10_capture_status == "VALIDATED_WITHIN_2S" else "EXECUTED_PARTIAL_RESULTS_ONLY"),
         "retrieved_at_utc": retrieved.isoformat(),
         "t10_cutoff_utc": datetime.fromtimestamp(cutoff, timezone.utc).isoformat(),
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
@@ -165,7 +173,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "set_pieces_and_event_chains": "UNKNOWN",
             "opponent_quality_adjustment": "UNKNOWN",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
-            "t10_capture_gate": "VALIDATED_WITHIN_2S" if provider == "openligadb" else "NOT_VALIDATED",
+            "t10_capture_gate": t10_capture_status if provider == "openligadb" else "NOT_VALIDATED",
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": "NOT_ESTABLISHED",
@@ -178,7 +186,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
-                          mc_samples: int = 1_000_000) -> dict[str, Any]:
+                          mc_samples: int = 1_000_000,
+                          allow_partial_non_t10: bool = False) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
     snapshot = fetch_league_matches(league_shortcut, season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
@@ -201,7 +210,8 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
-        season=season, snapshot_override=snapshot)
+        season=season, snapshot_override=snapshot,
+        allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
     result["team_name_resolution"] = resolved
@@ -212,6 +222,9 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--output", default="data/amd257/prediction.json")
     p.add_argument("--mc-samples", type=int, default=1_000_000)
+    p.add_argument("--kickoff-utc", default=os.getenv("KICKOFF_UTC"))
+    p.add_argument("--allow-partial-non-t10", action="store_true",
+                   help="execute a labelled PARTIAL results-only estimate when the source capture is pre-kickoff but not exact T-10")
     p.add_argument("--provider", choices=("openligadb", "football-data"), default=os.getenv("AMD257_PROVIDER", "openligadb"))
     p.add_argument("--league-shortcut", default=os.getenv("OPENLIGADB_LEAGUE", "bl1"))
     p.add_argument("--season", type=int, default=int(os.getenv("OPENLIGADB_SEASON", "2026")))
@@ -219,7 +232,7 @@ def main() -> int:
     p.add_argument("--away-team-name", default=os.getenv("AWAY_TEAM_NAME"))
     a = p.parse_args()
     token = os.getenv("FOOTBALL_DATA_TOKEN")
-    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), os.getenv("KICKOFF_UTC")]
+    required = [os.getenv("HOME_TEAM_ID"), os.getenv("AWAY_TEAM_ID"), a.kickoff_utc]
     names_mode = bool(a.home_team_name and a.away_team_name and a.provider == "openligadb")
     if (a.provider == "football-data" and not token) or (not names_mode and any(x is None for x in required)):
         result = {"contract": "58321", "status": "PARTIAL_CONFIGURATION_REQUIRED",
@@ -233,11 +246,13 @@ def main() -> int:
         try:
             if names_mode:
                 result = run_pipeline_by_names(a.home_team_name, a.away_team_name,
-                    a.league_shortcut, a.season, kickoff_utc=required[2], mc_samples=a.mc_samples)
+                    a.league_shortcut, a.season, kickoff_utc=required[2], mc_samples=a.mc_samples,
+                    allow_partial_non_t10=a.allow_partial_non_t10)
             else:
                 result = run_pipeline(int(required[0]), int(required[1]), required[2],
                                       token=token, mc_samples=a.mc_samples, provider=a.provider,
-                                      league_shortcut=a.league_shortcut, season=a.season)
+                                      league_shortcut=a.league_shortcut, season=a.season,
+                                      allow_partial_non_t10=a.allow_partial_non_t10)
             exit_code = 0
         except Exception as exc:
             result = {"contract": "58321", "status": "PARTIAL_DATA_OR_TIMING",
