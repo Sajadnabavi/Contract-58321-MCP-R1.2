@@ -49,7 +49,7 @@ def _identity(row: dict[str, Any]) -> str:
 
 def normalize_match(row: dict[str, Any]) -> dict[str, Any]:
     """Normalize supported OpenLigaDB/football-data-like canonical records."""
-    kickoff = _dt(row.get("kickoff") or row.get("date") or row.get("utcDate"))
+    kickoff = _dt(row.get("kickoff") or row.get("kickoff_utc") or row.get("date") or row.get("utcDate"))
     home = row.get("home_team") or row.get("homeTeam") or {}
     away = row.get("away_team") or row.get("awayTeam") or {}
     score = row.get("full_time_score") or {}
