@@ -24,14 +24,19 @@ def bundle(label, run2=False):
         home_venue, away_venue = "home", "away"
     def rows(prefix, venue):
         return [{"match_id": f"{label}-{prefix}-{i}", "source_id": f"src-{label}",
-                 "opponent": f"Opponent {i}", "result": "W", "venue": venue}
-                for i in range(5)]
+                 "evidence_record_id": f"record-{label}", "opponent": f"Opponent {i}",
+                 "result": "W", "finished": True, "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
+                 "venue": venue} for i in range(5)]
     return {
         "acquisition_id": f"acq-{label}",
-        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches"}],
+        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
+                           "provider": "Example historical provider", "scope": "finished match results",
+                           "retrieved_at_utc": "2026-12-26T17:19:00Z",
+                           "payload_sha256": h(f"raw-{label}")}],
         "raw_payload_sha256": [h(f"raw-{label}")],
         "evidence_record_ids": [f"record-{label}"],
         "t10_snapshot": {"snapshot_id": "t10-1", "captured_at": T10,
+                         "captured_at_local": "2026-12-26T17:20:00+00:00",
                          "stadium_timezone": "Europe/London", "payload_sha256": [h("t10")]},
         "samples": {home_key: rows("h", home_venue), away_key: rows("a", away_venue)},
     }
