@@ -94,7 +94,7 @@ def test_full_order_and_independent_server_consumption():
     assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
     assert result["run2l"]["pre_hard_zero_probabilities"] == {"1": .6, "X": .25, "2": .15}
     assert result["run1"]["selected_class"] == "1"
-    assert result["run2l"]["conditional_probabilities"] == {"1": .0, "X": .625, "2": .375}
+    assert result["run2l"]["conditional_probabilities"] == pytest.approx({"1": .0, "X": .625, "2": .375})
     assert result["run2l"]["removed_class"] == "1"
     assert result["double_chance_union"] == ["1", "X"]
 
