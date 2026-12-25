@@ -211,8 +211,12 @@ def build_five_match_features(snapshot: dict[str, Any], home_team: str, away_tea
     home_key, away_key = _normalise_team(home_team), _normalise_team(away_team)
     if not home_key or not away_key or home_key == away_key:
         raise ValueError("distinct home and away team names are required")
+    # This source publishes date-only records. A same-calendar-day row has no
+    # kickoff time, so it cannot be proven to precede the fixture. Exclude the
+    # entire fixture date rather than admitting a future match on that day.
+    kickoff_date = kickoff.date()
     eligible = [r for r in snapshot.get("matches", [])
-                if datetime.strptime(r["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc) < kickoff]
+                if datetime.strptime(r["date"], "%Y-%m-%d").date() < kickoff_date]
     home_rows = sorted(
         [r for r in eligible if _normalise_team(r["home"]) == home_key],
         key=lambda r: (r["date"], r["_match_key"]), reverse=True
@@ -244,6 +248,7 @@ def build_five_match_features(snapshot: dict[str, Any], home_team: str, away_tea
             "t10_status": "NOT_VERIFIED",
         },
         "field_semantics": "NULL means UNKNOWN; per-metric observed/missing counts are retained",
+        "same_day_policy": "EXCLUDED_DATE_ONLY_SOURCE_CANNOT_PROVE_PRE_KICKOFF_ORDER",
         "unsupported_from_this_source": [
             "exact T-10 snapshot", "confirmed pre-match starting lineups",
             "injury and suspension verification", "coach identity and tactical instructions",
