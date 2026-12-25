@@ -2,7 +2,7 @@ import hashlib
 import pytest
 
 from contract58321_dual_run_orchestrator import (
-    DualRunGateError, execute_dual_run_pipeline,
+    DualRunGateError, execute_dual_run_pipeline, _sample_gate, _validate_t10, _validate_bundle,
 )
 
 KICKOFF = "2026-12-26T17:30:00Z"
@@ -172,3 +172,31 @@ def test_exact_t10_required_before_any_simulation():
             build_payload=lambda *a: {}, simulate_on_server=lambda *a: calls.append("simulate"),
             postmortem=lambda *a: {})
     assert calls == []
+
+
+def test_sample_gate_rejects_duplicate_ids_inside_first_five():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"][4]["match_id"] = b["samples"]["home_recent"][3]["match_id"]
+    with pytest.raises(DualRunGateError, match="first five records"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_sample_gate_rejects_match_at_or_after_fixture_kickoff():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"][0]["match_utc"] = KICKOFF
+    with pytest.raises(DualRunGateError, match="before fixture kickoff"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_t10_requires_correct_stadium_local_offset():
+    b = bundle("RUN1")
+    b["t10_snapshot"]["captured_at_local"] = "2026-12-26T17:20:00+01:00"
+    with pytest.raises(DualRunGateError, match="local timestamp"):
+        _validate_t10(b, KICKOFF)
+
+
+def test_source_ledger_hash_must_match_raw_payload_manifest():
+    b = bundle("RUN1")
+    b["source_ledger"][0]["payload_sha256"] = h("different-bytes")
+    with pytest.raises(DualRunGateError, match="do not exactly match"):
+        _validate_bundle(b, "RUN1", KICKOFF)
