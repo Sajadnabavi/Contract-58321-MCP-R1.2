@@ -158,6 +158,8 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
         if not isinstance(rows, list) or len(rows) < 5:
             raise DualRunGateError(f"{label}: {key} requires at least five distinct identified matches")
         first_five = rows[:5]
+        if any(not isinstance(x, Mapping) for x in first_five):
+            raise DualRunGateError(f"{label}: {key} contains a malformed match record")
         ids = [str(x.get("match_id", "")).strip() for x in first_five]
         if any(not x for x in ids) or len(set(ids)) != 5:
             raise DualRunGateError(f"{label}: {key} first five records must be five distinct identified matches")
@@ -218,6 +220,11 @@ def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_i
             raise DualRunGateError(f"{label}: parameter INPUT/METHOD/CONSUMER lineage incomplete")
         if row.get("evidence_status") not in {"REAL", "VERIFIED_DERIVED", "ESTIMATED_VALID"}:
             raise DualRunGateError(f"{label}: UNKNOWN/unvalidated parameter cannot enter simulation")
+        if row.get("evidence_status") == "ESTIMATED_VALID":
+            sample_size = row.get("sample_size")
+            uncertainty = str(row.get("uncertainty", "")).strip()
+            if not isinstance(sample_size, int) or sample_size < 1 or not uncertainty:
+                raise DualRunGateError(f"{label}: estimated parameters require positive sample_size and explicit uncertainty")
         value = row.get("value")
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
             raise DualRunGateError(f"{label}: parameter value must be finite numeric")
