@@ -27,11 +27,20 @@ jobs:
           python - <<'PY'
           import sys
           sys.path.insert(0, "contract58321_build")
-          from contract58321_statsbomb_open_data import fetch_historical_match_bundle
+          from contract58321_statsbomb_open_data import fetch_historical_match_bundle, StatsBombOpenDataError
 
-          result = fetch_historical_match_bundle(
-              9, 281, "Union Berlin", "Bayer Leverkusen", "2024-04-06"
-          )
+          try:
+              result = fetch_historical_match_bundle(
+                  9, 281, "Union Berlin", "Bayer Leverkusen", "2024-04-06"
+              )
+          except StatsBombOpenDataError as exc:
+              message = str(exc)
+              transient = any(f"HTTP {code}" in message for code in (429, 500, 502, 503, 504)) or "network error" in message
+              if not transient:
+                  raise
+              print(f"::warning::Live StatsBomb smoke deferred after bounded retries: {message}")
+              print("LIVE_STATSBOMB_HISTORICAL_SOURCE_SMOKE=DEFERRED_UPSTREAM_UNAVAILABLE")
+              sys.exit(0)
           assert result["status"] == "EXECUTED_HISTORICAL_EVENT_AND_LINEUP_FEATURES"
           assert result["historical_only"] is True
           assert result["fixture"]["match_id"] == 3895292

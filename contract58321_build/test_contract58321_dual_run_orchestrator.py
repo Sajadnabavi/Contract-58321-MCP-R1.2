@@ -1,0 +1,169 @@
+import hashlib
+import pytest
+
+from contract58321_dual_run_orchestrator import (
+    DualRunGateError, execute_dual_run_pipeline,
+)
+
+KICKOFF = "2026-12-26T17:30:00Z"
+T10 = "2026-12-26T17:20:00Z"
+ENGINES = (
+    "native_score_core", "scoring_conceding_pathways",
+    "event_player_coach_bench_runtime", "stateful_tactical_mc",
+)
+
+def h(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+def bundle(label, run2=False):
+    if run2:
+        home_key, away_key = "home_team_home", "away_team_away"
+        home_venue, away_venue = "home", "away"
+    else:
+        home_key, away_key = "home_recent", "away_recent"
+        home_venue, away_venue = "home", "away"
+    def rows(prefix, venue):
+        return [{"match_id": f"{label}-{prefix}-{i}", "source_id": f"src-{label}",
+                 "opponent": f"Opponent {i}", "result": "W", "venue": venue}
+                for i in range(5)]
+    return {
+        "acquisition_id": f"acq-{label}",
+        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches"}],
+        "raw_payload_sha256": [h(f"raw-{label}")],
+        "evidence_record_ids": [f"record-{label}"],
+        "t10_snapshot": {"snapshot_id": "t10-1", "captured_at": T10,
+                         "stadium_timezone": "Europe/London", "payload_sha256": [h("t10")]},
+        "samples": {home_key: rows("h", home_venue), away_key: rows("a", away_venue)},
+    }
+
+def analysis(label, samples):
+    ids = [match_id for group in samples.values() for match_id in group]
+    return {"analysis_id": f"analysis-{label}", "used_match_ids": ids,
+            "derived_feature_ids": [f"feature-{label}-attack", f"feature-{label}-defence"]}
+
+def payload(label, seed):
+    return {
+        "model_version": "test-model-1",
+        "match_scope": "90_MINUTES_PLUS_STOPPAGE",
+        "engines": {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES},
+        "monte_carlo": {"samples": 1000, "seed": seed},
+        "parameter_lineage": [{"parameter_id": f"param-{label}", "method": "test transform",
+                               "consumer": "native_score_core", "evidence_status": "VERIFIED_DERIVED",
+                               "value": 1.25, "evidence_record_ids": [f"record-{label}"]}],
+    }
+
+def run_pipeline(run2_probs=None, bad_ack=False):
+    calls = []
+    def acquire(label, fixture):
+        calls.append(f"acquire:{label}")
+        return bundle(label, run2=(label == "RUN2L"))
+    def analyze(label, b, samples):
+        calls.append(f"analyze:{label}")
+        return analysis(label, samples)
+    def build(label, b, a):
+        calls.append(f"build:{label}")
+        return payload(label, 1 if label == "RUN1" else 2)
+    def simulate(label, p, manifest):
+        calls.append(f"simulate:{label}")
+        digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
+        probs = ({"1": .5, "X": .3, "2": .2} if label == "RUN1" else
+                 (run2_probs or {"1": .6, "X": .25, "2": .15}))
+        return {"server_run_id": f"server-{label}", "status": "COMPLETED",
+                "consumed": not bad_ack, "payload_sha256": digest, "consumed_payload_sha256": digest,
+                "model_version": p["model_version"], "input_manifest_sha256": hashlib.sha256(__import__("json").dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest(),
+                "output_artifact_id": f"artifact-{label}", "probabilities": probs}
+    def postmortem(frozen, ack, b):
+        calls.append("postmortem")
+        domains = ["scoring_pathways", "conceding_pathways", "opponent_response",
+                   "lineups_availability", "player_roles_minutes", "home_away_context",
+                   "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+                   "source_conflicts", "model_uncertainty"]
+        return {"postmortem_id": "pm-1", "hypotheses": [{"domain": d, "status": "UNKNOWN"} for d in domains]}
+    result = execute_dual_run_pipeline(
+        fixture={"home": "Home FC", "away": "Away FC", "kickoff_utc": KICKOFF},
+        acquire=acquire, analyze=analyze, build_payload=build,
+        simulate_on_server=simulate, postmortem=postmortem)
+    return result, calls
+
+def test_full_order_and_independent_server_consumption():
+    result, calls = run_pipeline()
+    assert calls == [
+        "acquire:RUN1", "analyze:RUN1", "build:RUN1", "simulate:RUN1",
+        "postmortem", "acquire:RUN2L", "analyze:RUN2L", "build:RUN2L", "simulate:RUN2L",
+    ]
+    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
+    assert result["run2l"]["pre_hard_zero_probabilities"] == {"1": .6, "X": .25, "2": .15}
+    assert result["run1"]["selected_class"] == "1"
+    assert result["run2l"]["conditional_probabilities"] == pytest.approx({"1": .0, "X": .625, "2": .375})
+    assert result["run2l"]["removed_class"] == "1"
+    assert result["double_chance_union"] == ["1", "X"]
+
+def test_server_must_prove_payload_consumption():
+    with pytest.raises(DualRunGateError, match="consumption"):
+        run_pipeline(bad_ack=True)
+
+def test_run2_postmortem_must_precede_second_acquisition():
+    calls = []
+    def acquire(label, fixture):
+        calls.append(f"acquire:{label}")
+        return bundle(label, run2=(label == "RUN2L"))
+    def analyze(label, b, samples):
+        return analysis(label, samples)
+    def build(label, b, a):
+        return payload(label, 11 if label == "RUN1" else 12)
+    def simulate(label, p, manifest):
+        digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
+        return {"server_run_id": label, "status": "COMPLETED", "consumed": True,
+                "payload_sha256": digest, "consumed_payload_sha256": digest,
+                "model_version": p["model_version"],
+                "input_manifest_sha256": hashlib.sha256(__import__("json").dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest(),
+                "output_artifact_id": label, "probabilities": {"1": .4, "X": .3, "2": .3}}
+    def postmortem(*args):
+        calls.append("postmortem")
+        domains = ["scoring_pathways", "conceding_pathways", "opponent_response",
+                   "lineups_availability", "player_roles_minutes", "home_away_context",
+                   "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+                   "source_conflicts", "model_uncertainty"]
+        return {"postmortem_id": "pm", "hypotheses": [{"domain": d, "status": "UNKNOWN"} for d in domains]}
+    execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
+        acquire=acquire, analyze=analyze, build_payload=build,
+        simulate_on_server=simulate, postmortem=postmortem)
+    assert calls == ["acquire:RUN1", "postmortem", "acquire:RUN2L"]
+
+def test_run2_cannot_reuse_run1_derived_features():
+    def acquire(label, fixture): return bundle(label, run2=(label == "RUN2L"))
+    def analyze(label, b, samples):
+        a = analysis(label, samples)
+        if label == "RUN2L":
+            a["derived_feature_ids"] = ["feature-RUN1-attack", "feature-RUN2L-defence"]
+        return a
+    def build(label, b, a): return payload(label, 21 if label == "RUN1" else 22)
+    def simulate(label, p, manifest):
+        digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
+        return {"server_run_id": label, "status": "COMPLETED", "consumed": True,
+                "payload_sha256": digest, "consumed_payload_sha256": digest,
+                "model_version": p["model_version"],
+                "input_manifest_sha256": hashlib.sha256(__import__("json").dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest(),
+                "output_artifact_id": label, "probabilities": {"1": .4, "X": .3, "2": .3}}
+    domains = ["scoring_pathways", "conceding_pathways", "opponent_response",
+               "lineups_availability", "player_roles_minutes", "home_away_context",
+               "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+               "source_conflicts", "model_uncertainty"]
+    with pytest.raises(DualRunGateError, match="derived feature"):
+        execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
+            acquire=acquire, analyze=analyze, build_payload=build, simulate_on_server=simulate,
+            postmortem=lambda *args: {"postmortem_id":"pm",
+                "hypotheses":[{"domain":d,"status":"UNKNOWN"} for d in domains]})
+
+def test_exact_t10_required_before_any_simulation():
+    calls = []
+    def acquire(label, fixture):
+        b = bundle(label, run2=(label == "RUN2L"))
+        b["t10_snapshot"]["captured_at"] = "2026-12-26T17:19:59Z"
+        return b
+    with pytest.raises(DualRunGateError, match="T-10"):
+        execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
+            acquire=acquire, analyze=lambda *a: calls.append("analyze"),
+            build_payload=lambda *a: {}, simulate_on_server=lambda *a: calls.append("simulate"),
+            postmortem=lambda *a: {})
+    assert calls == []

@@ -1,0 +1,339 @@
+"""AMD263: strict two-run evidence -> feature -> server-simulation state machine.
+
+This module is the orchestration contract. Provider acquisition, feature engineering,
+and remote simulation are injected adapters; no provider data or engine parameters
+are fabricated here. Production callers must supply real adapters and a server
+acknowledgement proving payload consumption.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+import math
+import re
+from typing import Any, Callable, Mapping
+
+ENGINES = (
+    "native_score_core",
+    "scoring_conceding_pathways",
+    "event_player_coach_bench_runtime",
+    "stateful_tactical_mc",
+)
+CLASSES = ("1", "X", "2")
+HASH_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+class DualRunGateError(ValueError):
+    """Raised when an evidence, ordering, independence or server-consumption gate fails."""
+
+
+@dataclass(frozen=True)
+class RunArtifact:
+    label: str
+    acquisition_id: str
+    analysis_id: str
+    parameter_ids: tuple[str, ...]
+    payload_sha256: str
+    server_run_id: str
+    model_version: str
+    probabilities: Mapping[str, float]
+
+
+def canonical_sha256(value: Any) -> str:
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                     allow_nan=False, default=str).encode("utf-8")
+    return sha256(raw).hexdigest()
+
+
+def _aware_utc(value: str, field: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise DualRunGateError(f"{field}: timezone-aware ISO-8601 timestamp required")
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise DualRunGateError(f"{field}: invalid ISO-8601 timestamp") from exc
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise DualRunGateError(f"{field}: timezone offset required")
+    return dt.astimezone(timezone.utc)
+
+
+def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
+    kickoff = _aware_utc(kickoff_utc, "kickoff_utc")
+    expected = kickoff - timedelta(minutes=10)
+    snapshot = bundle.get("t10_snapshot") or {}
+    captured = _aware_utc(snapshot.get("captured_at"), "t10_snapshot.captured_at")
+    if captured != expected:
+        raise DualRunGateError("exact stadium-local T-10 capture is missing or mistimed")
+    if not snapshot.get("snapshot_id") or not snapshot.get("stadium_timezone"):
+        raise DualRunGateError("T-10 snapshot requires snapshot_id and stadium_timezone")
+    hashes = snapshot.get("payload_sha256")
+    if not isinstance(hashes, list) or not hashes or any(not HASH_RE.fullmatch(str(x)) for x in hashes):
+        raise DualRunGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    return {"snapshot_id": snapshot["snapshot_id"], "captured_at": captured.isoformat(),
+            "stadium_timezone": snapshot["stadium_timezone"], "payload_sha256": sorted(set(hashes))}
+
+
+def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
+    if not isinstance(bundle, Mapping):
+        raise DualRunGateError(f"{label}: acquisition adapter returned no evidence bundle")
+    acquisition_id = str(bundle.get("acquisition_id", "")).strip()
+    if not acquisition_id:
+        raise DualRunGateError(f"{label}: acquisition_id missing")
+    sources = bundle.get("source_ledger")
+    if not isinstance(sources, list) or not sources:
+        raise DualRunGateError(f"{label}: source ledger missing")
+    source_ids = {str(x.get("source_id", "")).strip() for x in sources}
+    if "" in source_ids:
+        raise DualRunGateError(f"{label}: source ledger contains an empty source_id")
+    raw_hashes = bundle.get("raw_payload_sha256")
+    if not isinstance(raw_hashes, list) or not raw_hashes or any(not HASH_RE.fullmatch(str(x)) for x in raw_hashes):
+        raise DualRunGateError(f"{label}: raw provider payload hashes missing or malformed")
+    record_ids = bundle.get("evidence_record_ids")
+    if not isinstance(record_ids, list) or not record_ids or any(not str(x).strip() for x in record_ids):
+        raise DualRunGateError(f"{label}: independently reconstructed evidence_record_ids are required")
+    if len(record_ids) != len(set(record_ids)):
+        raise DualRunGateError(f"{label}: duplicate evidence record IDs")
+    t10 = _validate_t10(bundle, kickoff_utc)
+    return {"acquisition_id": acquisition_id, "source_ids": sorted(source_ids),
+            "raw_payload_sha256": sorted(set(raw_hashes)), "evidence_record_ids": sorted(set(record_ids)),
+            "t10": t10}
+
+
+def _sample_gate(bundle: Mapping[str, Any], label: str) -> dict:
+    samples = bundle.get("samples") or {}
+    required = (("home_recent", "home"), ("away_recent", "away")) if label == "RUN1" else (
+        ("home_team_home", "home"), ("away_team_away", "away"))
+    out = {}
+    for key, expected_side in required:
+        rows = samples.get(key)
+        if not isinstance(rows, list):
+            raise DualRunGateError(f"{label}: required sample {key} missing")
+        ids = [str(x.get("match_id", "")).strip() for x in rows]
+        if len(rows) < 5 or any(not x for x in ids) or len(set(ids)) < 5:
+            raise DualRunGateError(f"{label}: {key} requires at least five distinct identified matches")
+        for row in rows[:5]:
+            if not row.get("source_id") or not row.get("opponent") or row.get("result") is None:
+                raise DualRunGateError(f"{label}: {key} match lacks source/opponent/result lineage")
+            venue = str(row.get("venue", "")).lower()
+            if label == "RUN2L" and venue != expected_side:
+                raise DualRunGateError(f"RUN2L: {key} contains a match at the wrong venue")
+        out[key] = sorted(set(ids[:5]))
+    return out
+
+
+def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapping[str, list[str]]) -> dict:
+    if not isinstance(analysis, Mapping) or not analysis.get("analysis_id"):
+        raise DualRunGateError(f"{label}: five-match analysis artifact missing")
+    used = set(str(x) for x in analysis.get("used_match_ids", []))
+    required_ids = {x for group in sample_ids.values() for x in group}
+    if not required_ids.issubset(used):
+        raise DualRunGateError(f"{label}: analysis did not consume every required five-match record")
+    feature_ids = [str(x) for x in analysis.get("derived_feature_ids", [])]
+    if not feature_ids or len(feature_ids) != len(set(feature_ids)):
+        raise DualRunGateError(f"{label}: unique derived_feature_ids required")
+    return {"analysis_id": str(analysis["analysis_id"]), "derived_feature_ids": feature_ids,
+            "used_match_ids": sorted(used)}
+
+
+def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_ids: set[str]) -> tuple[str, list[str], str]:
+    if not isinstance(payload, Mapping):
+        raise DualRunGateError(f"{label}: simulation payload missing")
+    if payload.get("match_scope") != "90_MINUTES_PLUS_STOPPAGE":
+        raise DualRunGateError(f"{label}: forecast scope must be 90 minutes plus stoppage time only")
+    if set((payload.get("engines") or {}).keys()) != set(ENGINES):
+        raise DualRunGateError(f"{label}: all four required engine payloads must be present")
+    for engine in ENGINES:
+        item = payload["engines"][engine]
+        if not isinstance(item, Mapping) or not item.get("input") or not item.get("consumer"):
+            raise DualRunGateError(f"{label}: {engine} requires input and named consumer")
+    mc = payload.get("monte_carlo") or {}
+    if not isinstance(mc.get("samples"), int) or mc["samples"] < 1:
+        raise DualRunGateError(f"{label}: Monte Carlo sample count missing")
+    if not isinstance(mc.get("seed"), int):
+        raise DualRunGateError(f"{label}: independent Monte Carlo seed missing")
+    params = payload.get("parameter_lineage")
+    if not isinstance(params, list) or not params:
+        raise DualRunGateError(f"{label}: numeric parameter lineage missing")
+    parameter_ids = []
+    for row in params:
+        if not isinstance(row, Mapping) or not row.get("parameter_id") or not row.get("method") or not row.get("consumer"):
+            raise DualRunGateError(f"{label}: parameter INPUT/METHOD/CONSUMER lineage incomplete")
+        if row.get("evidence_status") not in {"REAL", "VERIFIED_DERIVED", "ESTIMATED_VALID"}:
+            raise DualRunGateError(f"{label}: UNKNOWN/unvalidated parameter cannot enter simulation")
+        value = row.get("value")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            raise DualRunGateError(f"{label}: parameter value must be finite numeric")
+        evidence_ids = row.get("evidence_record_ids")
+        if not isinstance(evidence_ids, list) or not evidence_ids or not set(evidence_ids).issubset(allowed_evidence_ids):
+            raise DualRunGateError(f"{label}: parameter evidence IDs must resolve to this run's own evidence records")
+        parameter_ids.append(str(row["parameter_id"]))
+    if len(parameter_ids) != len(set(parameter_ids)):
+        raise DualRunGateError(f"{label}: duplicate parameter IDs")
+    model_version = str(payload.get("model_version", "")).strip()
+    if not model_version:
+        raise DualRunGateError(f"{label}: model_version missing")
+    return canonical_sha256(payload), parameter_ids, model_version
+
+
+def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, model_version: str, input_manifest_hash: str) -> tuple[str, dict]:
+    if not isinstance(ack, Mapping):
+        raise DualRunGateError(f"{label}: simulation server returned no acknowledgement")
+    run_id = str(ack.get("server_run_id", "")).strip()
+    if not run_id or ack.get("status") != "COMPLETED" or ack.get("consumed") is not True:
+        raise DualRunGateError(f"{label}: server did not prove completed payload consumption")
+    if ack.get("payload_sha256") != payload_hash or ack.get("consumed_payload_sha256") != payload_hash:
+        raise DualRunGateError(f"{label}: server-consumed payload hash mismatch")
+    if ack.get("model_version") != model_version or not ack.get("output_artifact_id"):
+        raise DualRunGateError(f"{label}: server model version/output artifact missing or mismatched")
+    if ack.get("input_manifest_sha256") != input_manifest_hash:
+        raise DualRunGateError(f"{label}: server did not acknowledge the exact accepted input manifest")
+    probs = ack.get("probabilities")
+    if not isinstance(probs, Mapping) or set(probs) != set(CLASSES):
+        raise DualRunGateError(f"{label}: server output must contain full 1/X/2 vector")
+    vals = [float(probs[k]) for k in CLASSES]
+    if any(not math.isfinite(x) or x < 0 or x > 1 for x in vals) or abs(sum(vals) - 1.0) > 1e-8:
+        raise DualRunGateError(f"{label}: server 1/X/2 vector is invalid or not normalized")
+    return run_id, {k: float(probs[k]) for k in CLASSES}
+
+
+def _select(vector: Mapping[str, float]) -> str:
+    return max(CLASSES, key=lambda k: (vector[k], k == "X"))
+
+
+def execute_dual_run_pipeline(
+    *,
+    fixture: Mapping[str, Any],
+    acquire: Callable[[str, Mapping[str, Any]], Mapping[str, Any]],
+    analyze: Callable[[str, Mapping[str, Any], Mapping[str, list[str]]], Mapping[str, Any]],
+    build_payload: Callable[[str, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
+    simulate_on_server: Callable[[str, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
+    postmortem: Callable[[RunArtifact, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
+) -> dict:
+    """Enforce Run1 then frozen post-mortem then independently rebuilt Run2-L.
+
+    The adapters are intentionally explicit dependencies. If real acquisition,
+    feature building or server-side consumption is unavailable, execution fails
+    closed instead of silently falling back to caller-precomputed probabilities.
+    """
+    home = str(fixture.get("home", "")).strip()
+    away = str(fixture.get("away", "")).strip()
+    kickoff = str(fixture.get("kickoff_utc", "")).strip()
+    if not home or not away or home.casefold() == away.casefold():
+        raise DualRunGateError("fixture requires distinct home and away teams")
+    _aware_utc(kickoff, "fixture.kickoff_utc")
+    events = []
+
+    # Run1: acquisition -> five-match analysis -> engineering -> server simulation.
+    r1_bundle = acquire("RUN1", fixture)
+    r1_meta = _validate_bundle(r1_bundle, "RUN1", kickoff)
+    r1_samples = _sample_gate(r1_bundle, "RUN1")
+    events.append("RUN1_ACQUIRED")
+    r1_analysis = analyze("RUN1", r1_bundle, r1_samples)
+    r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
+    events.append("RUN1_FIVE_MATCH_ANALYSIS")
+    r1_payload = build_payload("RUN1", r1_bundle, r1_analysis)
+    r1_hash, r1_params, r1_model = _validate_payload(r1_payload, "RUN1", set(r1_meta["evidence_record_ids"]))
+    r1_input_manifest = {"run_label": "RUN1", "fixture": dict(fixture), "acquisition": r1_meta,
+                         "analysis": r1_analysis_meta, "payload_sha256": r1_hash}
+    r1_manifest_hash = canonical_sha256(r1_input_manifest)
+    events.append("RUN1_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
+    r1_ack = simulate_on_server("RUN1", r1_payload, r1_input_manifest)
+    r1_server_id, r1_probs = _verify_server_ack(r1_ack, "RUN1", r1_hash, r1_model, r1_manifest_hash)
+    r1_class = _select(r1_probs)
+    r1_artifact = RunArtifact("RUN1", r1_meta["acquisition_id"], r1_analysis_meta["analysis_id"],
+                              tuple(r1_params), r1_hash, r1_server_id, r1_model, r1_probs)
+    freeze = {"selected_class": r1_class, "payload_sha256": r1_hash,
+              "server_run_id": r1_server_id, "model_version": r1_model,
+              "acquisition_id": r1_meta["acquisition_id"],
+              "analysis_id": r1_analysis_meta["analysis_id"],
+              "source_ids": r1_meta["source_ids"], "raw_payload_sha256": r1_meta["raw_payload_sha256"]}
+    events.append("RUN1_FROZEN")
+
+    # The failure analysis must be completed before the second acquisition starts.
+    pm = postmortem(r1_artifact, r1_ack, r1_bundle)
+    if not isinstance(pm, Mapping) or not pm.get("postmortem_id") or not isinstance(pm.get("hypotheses"), list):
+        raise DualRunGateError("Run1 failure/post-mortem artifact must precede Run2-L acquisition")
+    required_hypotheses = {"scoring_pathways", "conceding_pathways", "opponent_response",
+                           "lineups_availability", "player_roles_minutes", "home_away_context",
+                           "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+                           "source_conflicts", "model_uncertainty"}
+    observed_hypotheses = {str(x.get("domain")) for x in pm["hypotheses"] if isinstance(x, Mapping)}
+    if not required_hypotheses.issubset(observed_hypotheses):
+        raise DualRunGateError("Run1 post-mortem must review every required failure domain; use UNKNOWN where evidence is absent")
+    if any(x.get("status") not in {"EVIDENCED", "ESTIMATED", "REJECTED", "UNKNOWN"}
+           for x in pm["hypotheses"] if isinstance(x, Mapping)):
+        raise DualRunGateError("post-mortem hypothesis status invalid")
+    events.append("RUN1_POSTMORTEM_COMPLETED")
+
+    # Run2-L: fresh acquisition and reconstruction after Run1 freeze/post-mortem.
+    r2_bundle = acquire("RUN2L", fixture)
+    r2_meta = _validate_bundle(r2_bundle, "RUN2L", kickoff)
+    if r2_meta["acquisition_id"] == r1_meta["acquisition_id"]:
+        raise DualRunGateError("Run2-L must have a fresh acquisition ID")
+    r2_samples = _sample_gate(r2_bundle, "RUN2L")
+    events.append("RUN2L_ACQUIRED_AFTER_POSTMORTEM")
+    r2_analysis = analyze("RUN2L", r2_bundle, r2_samples)
+    r2_analysis_meta = _validate_analysis(r2_analysis, "RUN2L", r2_samples)
+    if r2_analysis_meta["analysis_id"] == r1_analysis_meta["analysis_id"]:
+        raise DualRunGateError("Run2-L must have a new independent analysis ID")
+    if set(r2_analysis_meta["derived_feature_ids"]) & set(r1_analysis_meta["derived_feature_ids"]):
+        raise DualRunGateError("Run2-L cannot reuse Run1 derived feature IDs")
+    events.append("RUN2L_INDEPENDENT_FIVE_MATCH_ANALYSIS")
+    if set(r2_meta["evidence_record_ids"]) & set(r1_meta["evidence_record_ids"]):
+        raise DualRunGateError("Run2-L must independently reconstruct its evidence record IDs")
+    r2_payload = build_payload("RUN2L", r2_bundle, r2_analysis)
+    r2_hash, r2_params, r2_model = _validate_payload(r2_payload, "RUN2L", set(r2_meta["evidence_record_ids"]))
+    if set(r2_params) & set(r1_params):
+        raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")
+    if r2_hash == r1_hash:
+        raise DualRunGateError("Run2-L must have a separately rebuilt simulation payload")
+    if r2_payload["monte_carlo"]["seed"] == r1_payload["monte_carlo"]["seed"]:
+        raise DualRunGateError("Run2-L requires an independent Monte Carlo random stream")
+    r2_input_manifest = {"run_label": "RUN2L", "fixture": dict(fixture), "acquisition": r2_meta,
+                         "analysis": r2_analysis_meta, "postmortem_id": pm["postmortem_id"],
+                         "run1_frozen_class": r1_class, "run1_payload_sha256": r1_hash,
+                         "payload_sha256": r2_hash}
+    r2_manifest_hash = canonical_sha256(r2_input_manifest)
+    events.append("RUN2L_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
+    r2_ack = simulate_on_server("RUN2L", r2_payload, r2_input_manifest)
+    r2_server_id, r2_probs = _verify_server_ack(r2_ack, "RUN2L", r2_hash, r2_model, r2_manifest_hash)
+    if r2_server_id == r1_server_id:
+        raise DualRunGateError("Run2-L requires a separate server execution ID")
+    events.append("RUN2L_SERVER_CONSUMPTION_VERIFIED")
+
+    # Hard-Zero occurs only after the independent full Run2-L vector is captured.
+    retained = [k for k in CLASSES if k != r1_class]
+    denominator = sum(r2_probs[k] for k in retained)
+    if denominator <= 0:
+        raise DualRunGateError("Run2-L has no retained probability mass after Hard-Zero")
+    conditional = {k: (0.0 if k == r1_class else r2_probs[k] / denominator) for k in CLASSES}
+    r2_class = _select(conditional)
+    events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
+    events.append("RUN2L_HARD_ZERO_APPLIED")
+    return {
+        "status": "DUAL_RUN_SERVER_EXECUTION_VERIFIED",
+        "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
+                    "match_scope": "90_MINUTES_PLUS_STOPPAGE"},
+        "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
+                 "selected_class": r1_class, "payload_sha256": r1_hash,
+                 "server_run_id": r1_server_id, "model_version": r1_model,
+                 "input_manifest_sha256": r1_manifest_hash,
+                 "acquisition_id": r1_meta["acquisition_id"], "analysis_id": r1_analysis_meta["analysis_id"]},
+        "run1_freeze": freeze,
+        "run1_postmortem": dict(pm),
+        "run2l": {"status": "SERVER_CONSUMPTION_VERIFIED", "pre_hard_zero_probabilities": r2_probs,
+                  "conditional_probabilities": conditional, "selected_class": r2_class,
+                  "removed_class": r1_class, "payload_sha256": r2_hash,
+                  "server_run_id": r2_server_id, "model_version": r2_model,
+                  "input_manifest_sha256": r2_manifest_hash,
+                  "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"]},
+        "double_chance_union": sorted({r1_class, r2_class}),
+        "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
+                  "run2l_source_ids": r2_meta["source_ids"],
+                  "run1_raw_payload_sha256": r1_meta["raw_payload_sha256"],
+                  "run2l_raw_payload_sha256": r2_meta["raw_payload_sha256"],
+                  "shared_raw_payloads_permitted_only_with_independent_rebuild": True,
+                  "server_acknowledgement_and_consumption_verified": True},
+    }

@@ -1,8 +1,9 @@
 import unittest
+import urllib.error
 from unittest.mock import patch
 
 from contract58321_statsbomb_open_data import (
-    StatsBombOpenDataError, _clock_seconds, extract_match_features,
+    StatsBombOpenDataError, _clock_seconds, _get_json, extract_match_features,
     fetch_historical_match_bundle, resolve_historical_fixture,
 )
 
@@ -19,7 +20,36 @@ MATCH = {
 }
 
 
+class _FakeResponse:
+    status = 200
+    def __init__(self, body=b'{"ok": true}'):
+        self.body = body
+    def read(self):
+        return self.body
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        return False
+
+
 class StatsBombAdapterTests(unittest.TestCase):
+    def test_transient_503_retries_and_records_attempt_count(self):
+        error = urllib.error.HTTPError("https://example.test/data.json", 503, "busy", {}, None)
+        with patch("urllib.request.urlopen", side_effect=[error, _FakeResponse()]) as mocked, \
+             patch("time.sleep"):
+            result = _get_json("competitions.json", timeout=1, max_attempts=3)
+        self.assertEqual(result["payload"], {"ok": True})
+        self.assertEqual(result["source"]["attempt_count"], 2)
+        self.assertEqual(mocked.call_count, 2)
+
+    def test_persistent_503_stops_after_bounded_attempts(self):
+        errors = [urllib.error.HTTPError("https://example.test/data.json", 503, "busy", {}, None)
+                  for _ in range(3)]
+        with patch("urllib.request.urlopen", side_effect=errors) as mocked, patch("time.sleep"):
+            with self.assertRaisesRegex(StatsBombOpenDataError, "attempts=3"):
+                _get_json("competitions.json", timeout=1, max_attempts=3)
+        self.assertEqual(mocked.call_count, 3)
+
     def test_exact_historical_fixture_resolution(self):
         got = resolve_historical_fixture([MATCH], "Home FC", "Away FC", "2024-04-06")
         self.assertEqual(got["match_id"], 7001)

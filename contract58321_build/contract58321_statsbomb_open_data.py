@@ -11,6 +11,7 @@ import re
 import hashlib
 import urllib.error
 import urllib.request
+import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -22,29 +23,40 @@ class StatsBombOpenDataError(RuntimeError):
     pass
 
 
-def _get_json(path: str, timeout: int = 30) -> dict | list:
+def _get_json(path: str, timeout: int = 30, max_attempts: int = 3) -> dict | list:
+    """Fetch exact source bytes with bounded retry for transient upstream failures."""
+    if not isinstance(max_attempts, int) or not 1 <= max_attempts <= 5:
+        raise ValueError("max_attempts must be between 1 and 5")
     url = f"{BASE}/{path.lstrip('/')}"
     request = urllib.request.Request(
         url, headers={"Accept": "application/json", "User-Agent": "Contract58321-OpenData-Adapter/1.0"})
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            if response.status != 200:
-                raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {response.status}: {path}")
-            raw = response.read()
-            retrieved_at = datetime.now(timezone.utc).isoformat()
-            payload = json.loads(raw.decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {exc.code}: {path}") from exc
-    except urllib.error.URLError as exc:
-        raise StatsBombOpenDataError(f"StatsBomb Open Data network error for {path}: {exc.reason}") from exc
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise StatsBombOpenDataError(f"StatsBomb Open Data invalid JSON: {path}") from exc
-    return {"payload": payload, "source": {
-        "source_id": f"statsbomb:{path}", "url": url, "retrieved_at_utc": retrieved_at,
-        "payload_sha256": hashlib.sha256(raw).hexdigest(),
-        "provider": "StatsBomb Open Data (Hudl)", "scope": "historical events/lineups/match metadata",
-        "attribution": ATTRIBUTION}}
-
+    retryable = {429, 500, 502, 503, 504}
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                if response.status != 200:
+                    raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {response.status}: {path}")
+                raw = response.read()
+                retrieved_at = datetime.now(timezone.utc).isoformat()
+                payload = json.loads(raw.decode("utf-8"))
+            return {"payload": payload, "source": {
+                "source_id": f"statsbomb:{path}", "url": url, "retrieved_at_utc": retrieved_at,
+                "payload_sha256": hashlib.sha256(raw).hexdigest(),
+                "provider": "StatsBomb Open Data (Hudl)", "scope": "historical events/lineups/match metadata",
+                "attempt_count": attempt, "attribution": ATTRIBUTION}}
+        except urllib.error.HTTPError as exc:
+            if exc.code in retryable and attempt < max_attempts:
+                time.sleep(0.25 * (2 ** (attempt - 1)))
+                continue
+            raise StatsBombOpenDataError(f"StatsBomb Open Data HTTP {exc.code}: {path} (attempts={attempt})") from exc
+        except urllib.error.URLError as exc:
+            if attempt < max_attempts:
+                time.sleep(0.25 * (2 ** (attempt - 1)))
+                continue
+            raise StatsBombOpenDataError(f"StatsBomb Open Data network error for {path}: {exc.reason} (attempts={attempt})") from exc
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise StatsBombOpenDataError(f"StatsBomb Open Data invalid JSON: {path}") from exc
+    raise StatsBombOpenDataError(f"StatsBomb Open Data retries exhausted: {path}")
 
 def _norm(value: str) -> str:
     return " ".join(str(value).casefold().split())
