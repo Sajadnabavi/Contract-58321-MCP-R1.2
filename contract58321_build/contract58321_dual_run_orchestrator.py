@@ -90,9 +90,15 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
     raw_hashes = bundle.get("raw_payload_sha256")
     if not isinstance(raw_hashes, list) or not raw_hashes or any(not HASH_RE.fullmatch(str(x)) for x in raw_hashes):
         raise DualRunGateError(f"{label}: raw provider payload hashes missing or malformed")
+    record_ids = bundle.get("evidence_record_ids")
+    if not isinstance(record_ids, list) or not record_ids or any(not str(x).strip() for x in record_ids):
+        raise DualRunGateError(f"{label}: independently reconstructed evidence_record_ids are required")
+    if len(record_ids) != len(set(record_ids)):
+        raise DualRunGateError(f"{label}: duplicate evidence record IDs")
     t10 = _validate_t10(bundle, kickoff_utc)
     return {"acquisition_id": acquisition_id, "source_ids": sorted(source_ids),
-            "raw_payload_sha256": sorted(set(raw_hashes)), "t10": t10}
+            "raw_payload_sha256": sorted(set(raw_hashes)), "evidence_record_ids": sorted(set(record_ids)),
+            "t10": t10}
 
 
 def _sample_gate(bundle: Mapping[str, Any], label: str) -> dict:
@@ -131,7 +137,7 @@ def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapp
             "used_match_ids": sorted(used)}
 
 
-def _validate_payload(payload: Mapping[str, Any], label: str) -> tuple[str, list[str], str]:
+def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_ids: set[str]) -> tuple[str, list[str], str]:
     if not isinstance(payload, Mapping):
         raise DualRunGateError(f"{label}: simulation payload missing")
     if payload.get("match_scope") != "90_MINUTES_PLUS_STOPPAGE":
@@ -156,8 +162,12 @@ def _validate_payload(payload: Mapping[str, Any], label: str) -> tuple[str, list
             raise DualRunGateError(f"{label}: parameter INPUT/METHOD/CONSUMER lineage incomplete")
         if row.get("evidence_status") not in {"REAL", "VERIFIED_DERIVED", "ESTIMATED_VALID"}:
             raise DualRunGateError(f"{label}: UNKNOWN/unvalidated parameter cannot enter simulation")
-        if row.get("value") is None or not row.get("evidence_record_ids"):
-            raise DualRunGateError(f"{label}: parameter lacks value or evidence record IDs")
+        value = row.get("value")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            raise DualRunGateError(f"{label}: parameter value must be finite numeric")
+        evidence_ids = row.get("evidence_record_ids")
+        if not isinstance(evidence_ids, list) or not evidence_ids or not set(evidence_ids).issubset(allowed_evidence_ids):
+            raise DualRunGateError(f"{label}: parameter evidence IDs must resolve to this run's own evidence records")
         parameter_ids.append(str(row["parameter_id"]))
     if len(parameter_ids) != len(set(parameter_ids)):
         raise DualRunGateError(f"{label}: duplicate parameter IDs")
@@ -167,7 +177,7 @@ def _validate_payload(payload: Mapping[str, Any], label: str) -> tuple[str, list
     return canonical_sha256(payload), parameter_ids, model_version
 
 
-def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, model_version: str) -> tuple[str, dict]:
+def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, model_version: str, input_manifest_hash: str) -> tuple[str, dict]:
     if not isinstance(ack, Mapping):
         raise DualRunGateError(f"{label}: simulation server returned no acknowledgement")
     run_id = str(ack.get("server_run_id", "")).strip()
@@ -177,6 +187,8 @@ def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, mo
         raise DualRunGateError(f"{label}: server-consumed payload hash mismatch")
     if ack.get("model_version") != model_version or not ack.get("output_artifact_id"):
         raise DualRunGateError(f"{label}: server model version/output artifact missing or mismatched")
+    if ack.get("input_manifest_sha256") != input_manifest_hash:
+        raise DualRunGateError(f"{label}: server did not acknowledge the exact accepted input manifest")
     probs = ack.get("probabilities")
     if not isinstance(probs, Mapping) or set(probs) != set(CLASSES):
         raise DualRunGateError(f"{label}: server output must contain full 1/X/2 vector")
@@ -196,7 +208,7 @@ def execute_dual_run_pipeline(
     acquire: Callable[[str, Mapping[str, Any]], Mapping[str, Any]],
     analyze: Callable[[str, Mapping[str, Any], Mapping[str, list[str]]], Mapping[str, Any]],
     build_payload: Callable[[str, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
-    simulate_on_server: Callable[[str, Mapping[str, Any]], Mapping[str, Any]],
+    simulate_on_server: Callable[[str, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
     postmortem: Callable[[RunArtifact, Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any]],
 ) -> dict:
     """Enforce Run1 then frozen post-mortem then independently rebuilt Run2-L.
@@ -222,10 +234,13 @@ def execute_dual_run_pipeline(
     r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
     events.append("RUN1_FIVE_MATCH_ANALYSIS")
     r1_payload = build_payload("RUN1", r1_bundle, r1_analysis)
-    r1_hash, r1_params, r1_model = _validate_payload(r1_payload, "RUN1")
+    r1_hash, r1_params, r1_model = _validate_payload(r1_payload, "RUN1", set(r1_meta["evidence_record_ids"]))
+    r1_input_manifest = {"run_label": "RUN1", "fixture": dict(fixture), "acquisition": r1_meta,
+                         "analysis": r1_analysis_meta, "payload_sha256": r1_hash}
+    r1_manifest_hash = canonical_sha256(r1_input_manifest)
     events.append("RUN1_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
-    r1_ack = simulate_on_server("RUN1", r1_payload)
-    r1_server_id, r1_probs = _verify_server_ack(r1_ack, "RUN1", r1_hash, r1_model)
+    r1_ack = simulate_on_server("RUN1", r1_payload, r1_input_manifest)
+    r1_server_id, r1_probs = _verify_server_ack(r1_ack, "RUN1", r1_hash, r1_model, r1_manifest_hash)
     r1_class = _select(r1_probs)
     r1_artifact = RunArtifact("RUN1", r1_meta["acquisition_id"], r1_analysis_meta["analysis_id"],
                               tuple(r1_params), r1_hash, r1_server_id, r1_model, r1_probs)
@@ -240,6 +255,13 @@ def execute_dual_run_pipeline(
     pm = postmortem(r1_artifact, r1_ack, r1_bundle)
     if not isinstance(pm, Mapping) or not pm.get("postmortem_id") or not isinstance(pm.get("hypotheses"), list):
         raise DualRunGateError("Run1 failure/post-mortem artifact must precede Run2-L acquisition")
+    required_hypotheses = {"scoring_pathways", "conceding_pathways", "opponent_response",
+                           "lineups_availability", "player_roles_minutes", "home_away_context",
+                           "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+                           "source_conflicts", "model_uncertainty"}
+    observed_hypotheses = {str(x.get("domain")) for x in pm["hypotheses"] if isinstance(x, Mapping)}
+    if not required_hypotheses.issubset(observed_hypotheses):
+        raise DualRunGateError("Run1 post-mortem must review every required failure domain; use UNKNOWN where evidence is absent")
     if any(x.get("status") not in {"EVIDENCED", "ESTIMATED", "REJECTED", "UNKNOWN"}
            for x in pm["hypotheses"] if isinstance(x, Mapping)):
         raise DualRunGateError("post-mortem hypothesis status invalid")
@@ -259,17 +281,24 @@ def execute_dual_run_pipeline(
     if set(r2_analysis_meta["derived_feature_ids"]) & set(r1_analysis_meta["derived_feature_ids"]):
         raise DualRunGateError("Run2-L cannot reuse Run1 derived feature IDs")
     events.append("RUN2L_INDEPENDENT_FIVE_MATCH_ANALYSIS")
+    if set(r2_meta["evidence_record_ids"]) & set(r1_meta["evidence_record_ids"]):
+        raise DualRunGateError("Run2-L must independently reconstruct its evidence record IDs")
     r2_payload = build_payload("RUN2L", r2_bundle, r2_analysis)
-    r2_hash, r2_params, r2_model = _validate_payload(r2_payload, "RUN2L")
+    r2_hash, r2_params, r2_model = _validate_payload(r2_payload, "RUN2L", set(r2_meta["evidence_record_ids"]))
     if set(r2_params) & set(r1_params):
         raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")
     if r2_hash == r1_hash:
         raise DualRunGateError("Run2-L must have a separately rebuilt simulation payload")
     if r2_payload["monte_carlo"]["seed"] == r1_payload["monte_carlo"]["seed"]:
         raise DualRunGateError("Run2-L requires an independent Monte Carlo random stream")
+    r2_input_manifest = {"run_label": "RUN2L", "fixture": dict(fixture), "acquisition": r2_meta,
+                         "analysis": r2_analysis_meta, "postmortem_id": pm["postmortem_id"],
+                         "run1_frozen_class": r1_class, "run1_payload_sha256": r1_hash,
+                         "payload_sha256": r2_hash}
+    r2_manifest_hash = canonical_sha256(r2_input_manifest)
     events.append("RUN2L_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
-    r2_ack = simulate_on_server("RUN2L", r2_payload)
-    r2_server_id, r2_probs = _verify_server_ack(r2_ack, "RUN2L", r2_hash, r2_model)
+    r2_ack = simulate_on_server("RUN2L", r2_payload, r2_input_manifest)
+    r2_server_id, r2_probs = _verify_server_ack(r2_ack, "RUN2L", r2_hash, r2_model, r2_manifest_hash)
     if r2_server_id == r1_server_id:
         raise DualRunGateError("Run2-L requires a separate server execution ID")
     events.append("RUN2L_SERVER_CONSUMPTION_VERIFIED")
@@ -290,6 +319,7 @@ def execute_dual_run_pipeline(
         "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
                  "selected_class": r1_class, "payload_sha256": r1_hash,
                  "server_run_id": r1_server_id, "model_version": r1_model,
+                 "input_manifest_sha256": r1_manifest_hash,
                  "acquisition_id": r1_meta["acquisition_id"], "analysis_id": r1_analysis_meta["analysis_id"]},
         "run1_freeze": freeze,
         "run1_postmortem": dict(pm),
@@ -297,6 +327,7 @@ def execute_dual_run_pipeline(
                   "conditional_probabilities": conditional, "selected_class": r2_class,
                   "removed_class": r1_class, "payload_sha256": r2_hash,
                   "server_run_id": r2_server_id, "model_version": r2_model,
+                  "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"]},
         "double_chance_union": sorted({r1_class, r2_class}),
         "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
