@@ -2,7 +2,7 @@ import hashlib
 import pytest
 
 from contract58321_dual_run_orchestrator import (
-    DualRunGateError, execute_dual_run_pipeline,
+    DualRunGateError, execute_dual_run_pipeline, _sample_gate, _validate_t10, _validate_bundle, _validate_payload,
 )
 
 KICKOFF = "2026-12-26T17:30:00Z"
@@ -24,14 +24,19 @@ def bundle(label, run2=False):
         home_venue, away_venue = "home", "away"
     def rows(prefix, venue):
         return [{"match_id": f"{label}-{prefix}-{i}", "source_id": f"src-{label}",
-                 "opponent": f"Opponent {i}", "result": "W", "venue": venue}
-                for i in range(5)]
+                 "evidence_record_id": f"record-{label}", "opponent": f"Opponent {i}",
+                 "result": "W", "finished": True, "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
+                 "venue": venue} for i in range(5)]
     return {
         "acquisition_id": f"acq-{label}",
-        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches"}],
+        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
+                           "provider": "Example historical provider", "scope": "finished match results",
+                           "retrieved_at_utc": "2026-12-26T17:19:00Z",
+                           "payload_sha256": h(f"raw-{label}")}],
         "raw_payload_sha256": [h(f"raw-{label}")],
         "evidence_record_ids": [f"record-{label}"],
         "t10_snapshot": {"snapshot_id": "t10-1", "captured_at": T10,
+                         "captured_at_local": "2026-12-26T17:20:00+00:00",
                          "stadium_timezone": "Europe/London", "payload_sha256": [h("t10")]},
         "samples": {home_key: rows("h", home_venue), away_key: rows("a", away_venue)},
     }
@@ -167,3 +172,38 @@ def test_exact_t10_required_before_any_simulation():
             build_payload=lambda *a: {}, simulate_on_server=lambda *a: calls.append("simulate"),
             postmortem=lambda *a: {})
     assert calls == []
+
+
+def test_sample_gate_rejects_duplicate_ids_inside_first_five():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"][4]["match_id"] = b["samples"]["home_recent"][3]["match_id"]
+    with pytest.raises(DualRunGateError, match="first five records"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_sample_gate_rejects_match_at_or_after_fixture_kickoff():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"][0]["match_utc"] = KICKOFF
+    with pytest.raises(DualRunGateError, match="before fixture kickoff"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_t10_requires_correct_stadium_local_offset():
+    b = bundle("RUN1")
+    b["t10_snapshot"]["captured_at_local"] = "2026-12-26T17:20:00+01:00"
+    with pytest.raises(DualRunGateError, match="local timestamp"):
+        _validate_t10(b, KICKOFF)
+
+
+def test_source_ledger_hash_must_match_raw_payload_manifest():
+    b = bundle("RUN1")
+    b["source_ledger"][0]["payload_sha256"] = h("different-bytes")
+    with pytest.raises(DualRunGateError, match="do not exactly match"):
+        _validate_bundle(b, "RUN1", KICKOFF)
+
+
+def test_estimated_parameters_require_sample_size_and_uncertainty():
+    p = payload("RUN1", 31)
+    p["parameter_lineage"][0]["evidence_status"] = "ESTIMATED_VALID"
+    with pytest.raises(DualRunGateError, match="sample_size and explicit uncertainty"):
+        _validate_payload(p, "RUN1", {"record-RUN1"})

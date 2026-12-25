@@ -14,6 +14,8 @@ import json
 import math
 import re
 from typing import Any, Callable, Mapping
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ENGINES = (
     "native_score_core",
@@ -66,13 +68,31 @@ def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
     captured = _aware_utc(snapshot.get("captured_at"), "t10_snapshot.captured_at")
     if captured != expected:
         raise DualRunGateError("exact stadium-local T-10 capture is missing or mistimed")
-    if not snapshot.get("snapshot_id") or not snapshot.get("stadium_timezone"):
+    snapshot_id = str(snapshot.get("snapshot_id", "")).strip()
+    timezone_name = str(snapshot.get("stadium_timezone", "")).strip()
+    if not snapshot_id or not timezone_name:
         raise DualRunGateError("T-10 snapshot requires snapshot_id and stadium_timezone")
+    try:
+        stadium_zone = ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise DualRunGateError("T-10 stadium_timezone must be a valid IANA timezone") from exc
+    local_text = snapshot.get("captured_at_local")
+    local_captured = _aware_utc(local_text, "t10_snapshot.captured_at_local")
+    expected_local = expected.astimezone(stadium_zone)
+    if local_captured != expected or local_captured.astimezone(stadium_zone).replace(tzinfo=None) != expected_local.replace(tzinfo=None):
+        raise DualRunGateError("T-10 local timestamp does not match kickoff minus exactly ten minutes in stadium timezone")
+    try:
+        parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise DualRunGateError("T-10 local timestamp is invalid") from exc
+    if parsed_local.utcoffset() != expected_local.utcoffset():
+        raise DualRunGateError("T-10 local timestamp offset does not match the stadium timezone at kickoff")
     hashes = snapshot.get("payload_sha256")
     if not isinstance(hashes, list) or not hashes or any(not HASH_RE.fullmatch(str(x)) for x in hashes):
         raise DualRunGateError("T-10 snapshot must retain raw payload SHA-256 values")
-    return {"snapshot_id": snapshot["snapshot_id"], "captured_at": captured.isoformat(),
-            "stadium_timezone": snapshot["stadium_timezone"], "payload_sha256": sorted(set(hashes))}
+    return {"snapshot_id": snapshot_id, "captured_at": captured.isoformat(),
+            "captured_at_local": str(local_text), "stadium_timezone": timezone_name,
+            "payload_sha256": sorted(set(hashes))}
 
 
 def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
@@ -84,12 +104,36 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
     sources = bundle.get("source_ledger")
     if not isinstance(sources, list) or not sources:
         raise DualRunGateError(f"{label}: source ledger missing")
-    source_ids = {str(x.get("source_id", "")).strip() for x in sources}
-    if "" in source_ids:
-        raise DualRunGateError(f"{label}: source ledger contains an empty source_id")
+    source_ids = set()
+    source_hashes = set()
+    kickoff = _aware_utc(kickoff_utc, "kickoff_utc")
+    for source in sources:
+        if not isinstance(source, Mapping):
+            raise DualRunGateError(f"{label}: malformed source ledger entry")
+        source_id = str(source.get("source_id", "")).strip()
+        url = str(source.get("url", "")).strip()
+        provider = str(source.get("provider", "")).strip()
+        scope = str(source.get("scope", "")).strip()
+        if not source_id or not provider or not scope:
+            raise DualRunGateError(f"{label}: source ledger requires source_id, provider and scope")
+        parsed_url = urlsplit(url)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+            raise DualRunGateError(f"{label}: source ledger URL must be an absolute HTTP(S) URL")
+        retrieved = _aware_utc(source.get("retrieved_at_utc"), f"{label}.source.retrieved_at_utc")
+        if retrieved > kickoff:
+            raise DualRunGateError(f"{label}: source retrieval occurred after fixture kickoff")
+        digest = str(source.get("payload_sha256", ""))
+        if not HASH_RE.fullmatch(digest):
+            raise DualRunGateError(f"{label}: each source must retain its raw payload SHA-256")
+        source_ids.add(source_id)
+        source_hashes.add(digest)
+    if not source_ids:
+        raise DualRunGateError(f"{label}: source ledger contains no source IDs")
     raw_hashes = bundle.get("raw_payload_sha256")
     if not isinstance(raw_hashes, list) or not raw_hashes or any(not HASH_RE.fullmatch(str(x)) for x in raw_hashes):
         raise DualRunGateError(f"{label}: raw provider payload hashes missing or malformed")
+    if set(raw_hashes) != source_hashes:
+        raise DualRunGateError(f"{label}: raw payload hashes do not exactly match the source ledger")
     record_ids = bundle.get("evidence_record_ids")
     if not isinstance(record_ids, list) or not record_ids or any(not str(x).strip() for x in record_ids):
         raise DualRunGateError(f"{label}: independently reconstructed evidence_record_ids are required")
@@ -100,28 +144,42 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
             "raw_payload_sha256": sorted(set(raw_hashes)), "evidence_record_ids": sorted(set(record_ids)),
             "t10": t10}
 
-
-def _sample_gate(bundle: Mapping[str, Any], label: str) -> dict:
+def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
     samples = bundle.get("samples") or {}
     required = (("home_recent", "home"), ("away_recent", "away")) if label == "RUN1" else (
         ("home_team_home", "home"), ("away_team_away", "away"))
+    source_ids = {str(x.get("source_id", "")).strip() for x in bundle.get("source_ledger", [])
+                  if isinstance(x, Mapping)}
+    evidence_ids = {str(x).strip() for x in bundle.get("evidence_record_ids", [])}
+    kickoff = _aware_utc(kickoff_utc, f"{label}.kickoff_utc")
     out = {}
     for key, expected_side in required:
         rows = samples.get(key)
-        if not isinstance(rows, list):
-            raise DualRunGateError(f"{label}: required sample {key} missing")
-        ids = [str(x.get("match_id", "")).strip() for x in rows]
-        if len(rows) < 5 or any(not x for x in ids) or len(set(ids)) < 5:
+        if not isinstance(rows, list) or len(rows) < 5:
             raise DualRunGateError(f"{label}: {key} requires at least five distinct identified matches")
-        for row in rows[:5]:
-            if not row.get("source_id") or not row.get("opponent") or row.get("result") is None:
-                raise DualRunGateError(f"{label}: {key} match lacks source/opponent/result lineage")
+        first_five = rows[:5]
+        if any(not isinstance(x, Mapping) for x in first_five):
+            raise DualRunGateError(f"{label}: {key} contains a malformed match record")
+        ids = [str(x.get("match_id", "")).strip() for x in first_five]
+        if any(not x for x in ids) or len(set(ids)) != 5:
+            raise DualRunGateError(f"{label}: {key} first five records must be five distinct identified matches")
+        for row in first_five:
+            if not isinstance(row, Mapping):
+                raise DualRunGateError(f"{label}: {key} contains a malformed match record")
+            source_id = str(row.get("source_id", "")).strip()
+            record_id = str(row.get("evidence_record_id", "")).strip()
+            if not source_id or source_id not in source_ids or not record_id or record_id not in evidence_ids:
+                raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")
+            if not row.get("opponent") or row.get("result") is None or row.get("finished") is not True:
+                raise DualRunGateError(f"{label}: {key} match requires opponent, final result and finished=true")
+            match_time = _aware_utc(row.get("match_utc"), f"{label}.{key}.match_utc")
+            if kickoff is not None and match_time >= kickoff:
+                raise DualRunGateError(f"{label}: {key} contains a match that did not finish before fixture kickoff")
             venue = str(row.get("venue", "")).lower()
             if label == "RUN2L" and venue != expected_side:
                 raise DualRunGateError(f"RUN2L: {key} contains a match at the wrong venue")
-        out[key] = sorted(set(ids[:5]))
+        out[key] = sorted(ids)
     return out
-
 
 def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapping[str, list[str]]) -> dict:
     if not isinstance(analysis, Mapping) or not analysis.get("analysis_id"):
@@ -162,6 +220,11 @@ def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_i
             raise DualRunGateError(f"{label}: parameter INPUT/METHOD/CONSUMER lineage incomplete")
         if row.get("evidence_status") not in {"REAL", "VERIFIED_DERIVED", "ESTIMATED_VALID"}:
             raise DualRunGateError(f"{label}: UNKNOWN/unvalidated parameter cannot enter simulation")
+        if row.get("evidence_status") == "ESTIMATED_VALID":
+            sample_size = row.get("sample_size")
+            uncertainty = str(row.get("uncertainty", "")).strip()
+            if not isinstance(sample_size, int) or sample_size < 1 or not uncertainty:
+                raise DualRunGateError(f"{label}: estimated parameters require positive sample_size and explicit uncertainty")
         value = row.get("value")
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
             raise DualRunGateError(f"{label}: parameter value must be finite numeric")
@@ -228,7 +291,7 @@ def execute_dual_run_pipeline(
     # Run1: acquisition -> five-match analysis -> engineering -> server simulation.
     r1_bundle = acquire("RUN1", fixture)
     r1_meta = _validate_bundle(r1_bundle, "RUN1", kickoff)
-    r1_samples = _sample_gate(r1_bundle, "RUN1")
+    r1_samples = _sample_gate(r1_bundle, "RUN1", kickoff)
     events.append("RUN1_ACQUIRED")
     r1_analysis = analyze("RUN1", r1_bundle, r1_samples)
     r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
@@ -272,7 +335,7 @@ def execute_dual_run_pipeline(
     r2_meta = _validate_bundle(r2_bundle, "RUN2L", kickoff)
     if r2_meta["acquisition_id"] == r1_meta["acquisition_id"]:
         raise DualRunGateError("Run2-L must have a fresh acquisition ID")
-    r2_samples = _sample_gate(r2_bundle, "RUN2L")
+    r2_samples = _sample_gate(r2_bundle, "RUN2L", kickoff)
     events.append("RUN2L_ACQUIRED_AFTER_POSTMORTEM")
     r2_analysis = analyze("RUN2L", r2_bundle, r2_samples)
     r2_analysis_meta = _validate_analysis(r2_analysis, "RUN2L", r2_samples)

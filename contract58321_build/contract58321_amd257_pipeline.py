@@ -67,9 +67,11 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
     conditional_counts = {key: (int(counts[key]) if key in retained else 0)
                           for key in ("1", "X", "2")}
     conditional = {key: conditional_counts[key] / denominator for key in ("1", "X", "2")}
+    retained_selected = max(retained, key=lambda key: (conditional[key], key == "X"))
     return {
         "unconditional": mc,
         "hard_zero_removed_class": removed_class,
+        "conditional_selected_class": retained_selected,
         "retained_attempts": denominator,
         "conditional_counts": conditional_counts,
         "conditional_probabilities": conditional,
@@ -144,8 +146,15 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     # MC diagnostics are executed independently for both configurations.
     mc1 = monte_carlo(cfg1)
     mc2 = monte_carlo(cfg2)
-    run2l_selected = pair["run1"]["selected"]
-    mc2_hard_zero = _hard_zero_mc(mc2, run2l_selected)
+    # The frozen Run1 class is the only class removed from the independent
+    # Run2-L distribution. Run2-L's own selected class comes from its exact
+    # full-space distribution AFTER Hard-Zero, never from Run1 or MC mode.
+    frozen_run1_class = pair["run1"]["selected"]
+    mc2_hard_zero = _hard_zero_mc(mc2, frozen_run1_class)
+    run2l_pre_hard_zero = pair["run2l"]["distribution"]
+    run2l_conditional = pair["run2l"]["hard_zero"]["conditional"]
+    run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
+    double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
     # Audit evidence overlap explicitly: venue-specific Run2-L samples may also
     # appear in Run1 all-venue form. Separate parameter construction is not
@@ -180,6 +189,14 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
         "native_execution": pair,
+        "forecast_classes": {
+            "run1_selected_class": frozen_run1_class,
+            "run2l_pre_hard_zero_vector": run2l_pre_hard_zero,
+            "run2l_conditional_vector": run2l_conditional,
+            "run2l_selected_class": run2l_selected_class,
+            "double_chance_union": double_chance_union,
+            "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+        },
         "monte_carlo": {"run1": mc1, "run2l": mc2_hard_zero},
         "not_observed": {
             "xg_and_chance_quality": "UNKNOWN",
