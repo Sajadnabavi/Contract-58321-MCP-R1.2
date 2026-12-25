@@ -144,14 +144,14 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
             "raw_payload_sha256": sorted(set(raw_hashes)), "evidence_record_ids": sorted(set(record_ids)),
             "t10": t10}
 
-def _sample_gate(bundle: Mapping[str, Any], label: str) -> dict:
+def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
     samples = bundle.get("samples") or {}
     required = (("home_recent", "home"), ("away_recent", "away")) if label == "RUN1" else (
         ("home_team_home", "home"), ("away_team_away", "away"))
     source_ids = {str(x.get("source_id", "")).strip() for x in bundle.get("source_ledger", [])
                   if isinstance(x, Mapping)}
     evidence_ids = {str(x).strip() for x in bundle.get("evidence_record_ids", [])}
-    kickoff = _aware_utc(bundle.get("fixture_kickoff_utc") or bundle.get("kickoff_utc"), f"{label}.kickoff_utc") if (bundle.get("fixture_kickoff_utc") or bundle.get("kickoff_utc")) else None
+    kickoff = _aware_utc(kickoff_utc, f"{label}.kickoff_utc")
     out = {}
     for key, expected_side in required:
         rows = samples.get(key)
@@ -284,7 +284,7 @@ def execute_dual_run_pipeline(
     # Run1: acquisition -> five-match analysis -> engineering -> server simulation.
     r1_bundle = acquire("RUN1", fixture)
     r1_meta = _validate_bundle(r1_bundle, "RUN1", kickoff)
-    r1_samples = _sample_gate(r1_bundle, "RUN1")
+    r1_samples = _sample_gate(r1_bundle, "RUN1", kickoff)
     events.append("RUN1_ACQUIRED")
     r1_analysis = analyze("RUN1", r1_bundle, r1_samples)
     r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
@@ -328,7 +328,7 @@ def execute_dual_run_pipeline(
     r2_meta = _validate_bundle(r2_bundle, "RUN2L", kickoff)
     if r2_meta["acquisition_id"] == r1_meta["acquisition_id"]:
         raise DualRunGateError("Run2-L must have a fresh acquisition ID")
-    r2_samples = _sample_gate(r2_bundle, "RUN2L")
+    r2_samples = _sample_gate(r2_bundle, "RUN2L", kickoff)
     events.append("RUN2L_ACQUIRED_AFTER_POSTMORTEM")
     r2_analysis = analyze("RUN2L", r2_bundle, r2_samples)
     r2_analysis_meta = _validate_analysis(r2_analysis, "RUN2L", r2_samples)
