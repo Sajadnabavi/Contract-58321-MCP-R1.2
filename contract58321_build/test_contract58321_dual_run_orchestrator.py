@@ -2,7 +2,7 @@ import hashlib
 import pytest
 
 from contract58321_dual_run_orchestrator import (
-    DualRunGateError, execute_dual_run_pipeline, _sample_gate, _validate_t10, _validate_bundle,
+    DualRunGateError, execute_dual_run_pipeline, _sample_gate, _validate_t10, _validate_bundle, _validate_payload,
 )
 
 KICKOFF = "2026-12-26T17:30:00Z"
@@ -200,3 +200,10 @@ def test_source_ledger_hash_must_match_raw_payload_manifest():
     b["source_ledger"][0]["payload_sha256"] = h("different-bytes")
     with pytest.raises(DualRunGateError, match="do not exactly match"):
         _validate_bundle(b, "RUN1", KICKOFF)
+
+
+def test_estimated_parameters_require_sample_size_and_uncertainty():
+    p = payload("RUN1", 31)
+    p["parameter_lineage"][0]["evidence_status"] = "ESTIMATED_VALID"
+    with pytest.raises(DualRunGateError, match="sample_size and explicit uncertainty"):
+        _validate_payload(p, "RUN1", {"record-RUN1"})
