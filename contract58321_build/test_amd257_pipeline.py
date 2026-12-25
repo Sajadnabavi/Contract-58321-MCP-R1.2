@@ -48,6 +48,7 @@ def test_run2l_monte_carlo_applies_frozen_run1_hard_zero():
     assert got["retained_attempts"] == 60
     assert got["conditional_counts"] == {"1": 0, "X": 30, "2": 30}
     assert got["conditional_probabilities"] == {"1": 0.0, "X": 0.5, "2": 0.5}
+    assert got["conditional_selected_class"] == "X"
 
 
 def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
@@ -86,7 +87,11 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     def fake_form(snap, team_id, kickoff_utc):
         return form(team_id, "home" if team_id == 10 else "away")
 
-    fake_pair = {"run1": {"selected": "1"}, "run2l": {"hard_zero": {"selected": "X"}}}
+    fake_pair = {
+        "run1": {"selected": "1"},
+        "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20},
+                  "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}
+    }
     fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
@@ -108,6 +113,12 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
+    assert got["forecast_classes"]["run1_selected_class"] == "1"
+    assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
+    assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
+    assert got["forecast_classes"]["run2l_selected_class"] == "X"
+    assert got["forecast_classes"]["double_chance_union"] == ["1", "X"]
+    assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
 
 
 def test_openligadb_rejects_snapshot_outside_strict_t10_window():
