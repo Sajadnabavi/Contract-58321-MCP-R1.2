@@ -37,7 +37,7 @@ def bundle(label, run2=False):
     }
 
 def analysis(label, samples):
-    ids = [r["match_id"] for group in samples.values() for r in group]
+    ids = [match_id for group in samples.values() for match_id in group]
     return {"analysis_id": f"analysis-{label}", "used_match_ids": ids,
             "derived_feature_ids": [f"feature-{label}-attack", f"feature-{label}-defence"]}
 
