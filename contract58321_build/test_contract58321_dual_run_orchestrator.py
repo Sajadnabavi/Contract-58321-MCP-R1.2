@@ -66,7 +66,7 @@ def run_pipeline(run2_probs=None, bad_ack=False):
     def simulate(label, p, manifest):
         calls.append(f"simulate:{label}")
         digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
-        probs = ({"1": .2, "X": .3, "2": .5} if label == "RUN1" else
+        probs = ({"1": .5, "X": .3, "2": .2} if label == "RUN1" else
                  (run2_probs or {"1": .6, "X": .25, "2": .15}))
         return {"server_run_id": f"server-{label}", "status": "COMPLETED",
                 "consumed": not bad_ack, "payload_sha256": digest, "consumed_payload_sha256": digest,
@@ -145,10 +145,15 @@ def test_run2_cannot_reuse_run1_derived_features():
                 "model_version": p["model_version"],
                 "input_manifest_sha256": hashlib.sha256(__import__("json").dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest(),
                 "output_artifact_id": label, "probabilities": {"1": .4, "X": .3, "2": .3}}
+    domains = ["scoring_pathways", "conceding_pathways", "opponent_response",
+               "lineups_availability", "player_roles_minutes", "home_away_context",
+               "score_state_transitions", "set_pieces", "keeper_finishing_variance",
+               "source_conflicts", "model_uncertainty"]
     with pytest.raises(DualRunGateError, match="derived feature"):
         execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
             acquire=acquire, analyze=analyze, build_payload=build, simulate_on_server=simulate,
-            postmortem=lambda *args: {"postmortem_id":"pm","hypotheses":[]})
+            postmortem=lambda *args: {"postmortem_id":"pm",
+                "hypotheses":[{"domain":d,"status":"UNKNOWN"} for d in domains]})
 
 def test_exact_t10_required_before_any_simulation():
     calls = []
