@@ -261,8 +261,32 @@ def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, mo
     return run_id, {k: float(probs[k]) for k in CLASSES}
 
 
-def _select(vector: Mapping[str, float]) -> str:
-    return max(CLASSES, key=lambda k: (vector[k], k == "X"))
+def _select_run1(vector: Mapping[str, float], draw_tie_band: float = 0.03) -> str:
+    """Apply the inherited Run1 <=3pp max-minus-min draw preference."""
+    if set(vector) != set(CLASSES):
+        raise DualRunGateError("Run1 requires a complete 1/X/2 probability vector")
+    values = {key: float(vector[key]) for key in CLASSES}
+    if any(not math.isfinite(value) or value < 0 or value > 1 for value in values.values()):
+        raise DualRunGateError("Run1 probabilities must be finite and within [0,1]")
+    if abs(sum(values.values()) - 1.0) > 1e-8:
+        raise DualRunGateError("Run1 probabilities must sum to one")
+    if not math.isfinite(draw_tie_band) or draw_tie_band < 0 or draw_tie_band > 1:
+        raise DualRunGateError("Run1 draw tie band must be finite and within [0,1]")
+    if max(values.values()) - min(values.values()) <= draw_tie_band:
+        return "X"
+    return max(CLASSES, key=lambda key: values[key])
+
+
+def _select_run2l_conditional(vector: Mapping[str, float]) -> str:
+    """Select the largest retained conditional class; X wins exact class ties."""
+    if set(vector) != set(CLASSES):
+        raise DualRunGateError("Run2-L requires a complete conditional 1/X/2 vector")
+    values = {key: float(vector[key]) for key in CLASSES}
+    if any(not math.isfinite(value) or value < 0 or value > 1 for value in values.values()):
+        raise DualRunGateError("Run2-L conditional probabilities must be finite and within [0,1]")
+    if abs(sum(values.values()) - 1.0) > 1e-8:
+        raise DualRunGateError("Run2-L conditional probabilities must sum to one")
+    return max(CLASSES, key=lambda key: (values[key], key == "X"))
 
 
 def execute_dual_run_pipeline(
@@ -304,7 +328,7 @@ def execute_dual_run_pipeline(
     events.append("RUN1_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
     r1_ack = simulate_on_server("RUN1", r1_payload, r1_input_manifest)
     r1_server_id, r1_probs = _verify_server_ack(r1_ack, "RUN1", r1_hash, r1_model, r1_manifest_hash)
-    r1_class = _select(r1_probs)
+    r1_class = _select_run1(r1_probs)
     r1_artifact = RunArtifact("RUN1", r1_meta["acquisition_id"], r1_analysis_meta["analysis_id"],
                               tuple(r1_params), r1_hash, r1_server_id, r1_model, r1_probs)
     freeze = {"selected_class": r1_class, "payload_sha256": r1_hash,
@@ -372,7 +396,7 @@ def execute_dual_run_pipeline(
     if denominator <= 0:
         raise DualRunGateError("Run2-L has no retained probability mass after Hard-Zero")
     conditional = {k: (0.0 if k == r1_class else r2_probs[k] / denominator) for k in CLASSES}
-    r2_class = _select(conditional)
+    r2_class = _select_run2l_conditional(conditional)
     events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
     events.append("RUN2L_HARD_ZERO_APPLIED")
     return {
