@@ -207,7 +207,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
             "feature_id": f"r2l-behavior-{side}-goals_from_shots-{_digest(match_ids)[:12]}",
             "name": "goals_from_shots_ratio", "value": round(total_goals / total_shots, 8),
             "units": "goals/shot", "status": "VERIFIED_DERIVED", "sample_size": len(rows),
-            "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+            "match_ids": match_ids, "source_ids": source_ids, "evidence_record_ids": evidence_ids,
             "method": "Observed goals divided by observed team shots across five complete event timelines.",
             "uncertainty": "Small descriptive sample; shot attribution and event-feed completeness must be retained.",
         })
@@ -216,7 +216,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
             "feature_id": f"r2l-behavior-{side}-xg_per_shot-{_digest(match_ids)[:12]}",
             "name": "xg_per_shot", "value": round(xg_sum / xg_shots, 8),
             "units": "xG/shot", "status": "VERIFIED_DERIVED", "sample_size": len(rows),
-            "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+            "match_ids": match_ids, "source_ids": source_ids, "evidence_record_ids": evidence_ids,
             "method": "Mean explicit provider xG over shots with non-null xG; no imputation.",
             "uncertainty": "Only xG-labelled shots are included; coverage must be reported.",
         })
