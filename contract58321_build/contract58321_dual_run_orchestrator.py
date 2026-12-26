@@ -210,13 +210,69 @@ def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapp
             "used_match_ids": sorted(used)}
 
 
-def _contains_behavior_binding(node: Any, feature_id: str, value: float) -> bool:
+def _validate_behavioral_transform(feature: Mapping[str, Any], parameter: Mapping[str, Any]) -> dict:
+    """Require a validated chronological coefficient before behavior can alter a forecast."""
+    transform = parameter.get("behavior_transform")
+    if not isinstance(transform, Mapping):
+        raise DualRunGateError("RUN2L: descriptive behavior metrics cannot be used as forecast effects without a validated coefficient")
+    required = ("coefficient_id", "coefficient_value", "training_cutoff_utc",
+                "holdout_start_utc", "holdout_end_utc", "n_train", "n_holdout",
+                "baseline_brier", "candidate_brier", "baseline_log_loss",
+                "candidate_log_loss", "minimum_improvement", "target_definition",
+                "validation_model_version")
+    if any(k not in transform or transform[k] in (None, "") for k in required):
+        raise DualRunGateError("RUN2L: behavioral coefficient validation record is incomplete")
+    coefficient = transform["coefficient_value"]
+    if isinstance(coefficient, bool) or not isinstance(coefficient, (int, float)) or not math.isfinite(float(coefficient)):
+        raise DualRunGateError("RUN2L: behavioral coefficient must be finite numeric")
+    if not isinstance(transform["n_train"], int) or transform["n_train"] < 1 or not isinstance(transform["n_holdout"], int) or transform["n_holdout"] < 1:
+        raise DualRunGateError("RUN2L: coefficient training and chronological holdout sample sizes must be positive")
+    cutoff = _aware_utc(transform["training_cutoff_utc"], "behavior_transform.training_cutoff_utc")
+    holdout_start = _aware_utc(transform["holdout_start_utc"], "behavior_transform.holdout_start_utc")
+    holdout_end = _aware_utc(transform["holdout_end_utc"], "behavior_transform.holdout_end_utc")
+    if holdout_start <= cutoff or holdout_end < holdout_start:
+        raise DualRunGateError("RUN2L: coefficient holdout must be strictly chronological after training cutoff")
+    metrics = {}
+    for key in ("baseline_brier", "candidate_brier", "baseline_log_loss", "candidate_log_loss", "minimum_improvement"):
+        value = transform[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or float(value) < 0:
+            raise DualRunGateError(f"RUN2L: invalid calibration metric {key}")
+        metrics[key] = float(value)
+    if metrics["baseline_brier"] - metrics["candidate_brier"] < metrics["minimum_improvement"]:
+        raise DualRunGateError("RUN2L: behavioral coefficient did not meet the declared Brier improvement threshold")
+    if metrics["baseline_log_loss"] - metrics["candidate_log_loss"] < metrics["minimum_improvement"]:
+        raise DualRunGateError("RUN2L: behavioral coefficient did not meet the declared Log Loss improvement threshold")
+    if not str(transform["target_definition"]).strip() or not str(transform["validation_model_version"]).strip():
+        raise DualRunGateError("RUN2L: calibration target and model version must be explicit")
+    expected = float(feature["value"]) * float(coefficient)
+    actual = parameter.get("value")
+    if isinstance(actual, bool) or not isinstance(actual, (int, float)) or not math.isfinite(float(actual)):
+        raise DualRunGateError("RUN2L: transformed behavioral parameter must be finite numeric")
+    if not math.isclose(float(actual), expected, rel_tol=1e-10, abs_tol=1e-12):
+        raise DualRunGateError("RUN2L: transformed parameter does not equal feature value times validated coefficient")
+    if parameter.get("coefficient_id") != transform["coefficient_id"]:
+        raise DualRunGateError("RUN2L: parameter coefficient ID differs from its validation record")
+    return {"coefficient_id": str(transform["coefficient_id"]), "coefficient_value": float(coefficient),
+            "transformed_value": float(actual), "training_cutoff_utc": cutoff.isoformat(),
+            "holdout_start_utc": holdout_start.isoformat(), "holdout_end_utc": holdout_end.isoformat(),
+            "n_train": transform["n_train"], "n_holdout": transform["n_holdout"],
+            "baseline_brier": metrics["baseline_brier"], "candidate_brier": metrics["candidate_brier"],
+            "baseline_log_loss": metrics["baseline_log_loss"], "candidate_log_loss": metrics["candidate_log_loss"],
+            "minimum_improvement": metrics["minimum_improvement"]}
+
+
+def _contains_behavior_binding(node: Any, feature_id: str, parameter_id: str,
+                               value: float, coefficient_id: str) -> bool:
     if isinstance(node, Mapping):
-        if node.get("feature_id") == feature_id and isinstance(node.get("value"), (int, float)) and not isinstance(node.get("value"), bool):
-            return float(node["value"]) == float(value)
-        return any(_contains_behavior_binding(v, feature_id, value) for v in node.values())
+        if (node.get("feature_id") == feature_id and node.get("parameter_id") == parameter_id
+                and node.get("coefficient_id") == coefficient_id
+                and isinstance(node.get("value"), (int, float)) and not isinstance(node.get("value"), bool)
+                and math.isclose(float(node["value"]), float(value), rel_tol=1e-10, abs_tol=1e-12)):
+            return True
+        return any(_contains_behavior_binding(v, feature_id, parameter_id, value, coefficient_id)
+                   for v in node.values())
     if isinstance(node, (list, tuple)):
-        return any(_contains_behavior_binding(v, feature_id, value) for v in node)
+        return any(_contains_behavior_binding(v, feature_id, parameter_id, value, coefficient_id) for v in node)
     return False
 
 
@@ -444,13 +500,13 @@ def execute_dual_run_pipeline(
                 f"RUN2L: behavioral feature {feature['feature_id']} must map to exactly one numeric parameter"
             )
         parameter = matches[0]
-        if float(parameter.get("value")) != float(feature["value"]):
-            raise DualRunGateError("RUN2L: behavioral feature value differs from consumed parameter value")
         if parameter.get("consumer") != "stateful_tactical_mc":
             raise DualRunGateError("RUN2L: behavioral features must target the stateful_tactical_mc consumer")
+        transform_audit = _validate_behavioral_transform(feature, parameter)
         stateful_input = r2_payload["engines"]["stateful_tactical_mc"]["input"]
-        if not _contains_behavior_binding(stateful_input, feature["feature_id"], feature["value"]):
-            raise DualRunGateError("RUN2L: behavioral feature is in lineage but absent from the actual stateful engine input")
+        if not _contains_behavior_binding(stateful_input, feature["feature_id"], parameter["parameter_id"],
+                                          transform_audit["transformed_value"], transform_audit["coefficient_id"]):
+            raise DualRunGateError("RUN2L: validated behavioral effect is absent from the actual stateful engine input")
         if not set(feature["evidence_record_ids"]).issubset(set(parameter.get("evidence_record_ids", []))):
             raise DualRunGateError("RUN2L: behavioral parameter lost its five-match evidence lineage")
         if not set(feature["source_ids"]).issubset(set(parameter.get("source_ids", []))):
