@@ -38,14 +38,25 @@ def bundle(label, run2=False):
                           "team_id": 100 if venue == "home" else 200, "type": "substitution",
                           "change_direction": "attacking", "score_home": 0, "score_away": 0},
                      ]} if run2 else {})} for i in range(5)]
+    sources = [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
+                "provider": "Example historical provider", "scope": "finished match results",
+                "retrieved_at_utc": "2026-12-26T17:19:00Z",
+                "payload_sha256": h(f"raw-{label}")}]
+    raw_hashes = [h(f"raw-{label}")]
+    record_ids = [f"record-{label}"]
+    if run2:
+        sources.append({"source_id": f"calibration-{label}", "url": "https://calibration.example.org/artifacts/run2l.json",
+                        "provider": "Contract 58321 calibration registry",
+                        "scope": "chronological calibration coefficient validation",
+                        "retrieved_at_utc": "2026-12-26T17:18:00Z",
+                        "payload_sha256": h(f"calibration-artifact-{label}")})
+        raw_hashes.append(h(f"calibration-artifact-{label}"))
+        record_ids.append(f"calibration-record-{label}")
     return {
         "acquisition_id": f"acq-{label}",
-        "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
-                           "provider": "Example historical provider", "scope": "finished match results",
-                           "retrieved_at_utc": "2026-12-26T17:19:00Z",
-                           "payload_sha256": h(f"raw-{label}")}],
-        "raw_payload_sha256": [h(f"raw-{label}")],
-        "evidence_record_ids": [f"record-{label}"],
+        "source_ledger": sources,
+        "raw_payload_sha256": raw_hashes,
+        "evidence_record_ids": record_ids,
         "t10_snapshot": {"snapshot_id": "t10-1", "captured_at": T10,
                          "captured_at_local": "2026-12-26T17:20:00+00:00",
                          "stadium_timezone": "Europe/London", "payload_sha256": [h("t10")]},
@@ -81,9 +92,11 @@ def payload(label, seed, analysis_artifact=None):
                     "minimum_improvement": 0.005,
                     "target_definition": "synthetic test target",
                     "validation_model_version": "synthetic-test-v1",
+                    "calibration_source_id": "calibration-RUN2L",
+                    "calibration_artifact_sha256": h("calibration-artifact-RUN2L"),
                 },
-                "evidence_record_ids": feature["evidence_record_ids"],
-                "source_ids": feature["source_ids"],
+                "evidence_record_ids": feature["evidence_record_ids"] + ["calibration-record-RUN2L"],
+                "source_ids": feature["source_ids"] + ["calibration-RUN2L"],
             })
     engines = {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES}
     if label == "RUN2L" and analysis_artifact:
@@ -160,7 +173,7 @@ def test_behavior_feature_cannot_be_passed_through_as_an_uncalibrated_effect():
     feature = {"feature_id": "f1", "value": 2.0}
     parameter = {"parameter_id": "p1", "value": 2.0, "coefficient_id": "raw"}
     with pytest.raises(DualRunGateError, match="without a validated coefficient"):
-        _validate_behavioral_transform(feature, parameter)
+        _validate_behavioral_transform(feature, parameter, [])
 
 
 def test_behavior_coefficient_must_improve_brier_and_log_loss_on_chronological_holdout():
