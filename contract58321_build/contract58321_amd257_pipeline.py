@@ -88,7 +88,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  provider: str = "football-data", league_shortcut: str | None = None,
                  season: int | None = None,
                  snapshot_override: dict[str, Any] | None = None,
-                 allow_partial_non_t10: bool = False) -> dict[str, Any]:
+                 allow_partial_non_t10: bool = True) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
@@ -278,8 +278,10 @@ def main() -> int:
     p.add_argument("--output", default="data/amd257/prediction.json")
     p.add_argument("--mc-samples", type=int, default=1_000_000)
     p.add_argument("--kickoff-utc", default=os.getenv("KICKOFF_UTC"))
-    p.add_argument("--allow-partial-non-t10", action="store_true",
-                   help="execute a labelled PARTIAL results-only estimate when the source capture is pre-kickoff but not exact T-10")
+    p.add_argument("--allow-partial-non-t10", dest="allow_partial_non_t10", action="store_true", default=True,
+                   help="(default) execute a labelled PARTIAL results-only estimate when the source capture is pre-kickoff but not exact T-10")
+    p.add_argument("--strict-t10", dest="allow_partial_non_t10", action="store_false",
+                   help="require the strict T-10 capture window; use only for strict acceptance checks")
     p.add_argument("--provider", choices=("openligadb", "football-data"), default=os.getenv("AMD257_PROVIDER", "openligadb"))
     p.add_argument("--league-shortcut", default=os.getenv("OPENLIGADB_LEAGUE", "bl1"))
     p.add_argument("--season", type=int, default=int(os.getenv("OPENLIGADB_SEASON", "2026")))
