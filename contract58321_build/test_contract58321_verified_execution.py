@@ -57,6 +57,15 @@ class VerifiedExecutionTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceGateError, "newest-first"):
             validate_match_evidence(m)
 
+    def test_real_engine_evidence_gate_allows_partial_when_exact_t10_is_absent(self):
+        from contract58321_evidence import validate_match_evidence
+        m = self.manifest()
+        m["mode"] = "REAL_MATCH"
+        m.pop("t10_snapshot")
+        result = validate_match_evidence(m)
+        self.assertEqual(result["t10_status"], "PARTIAL_T10_UNAVAILABLE")
+        self.assertIn("No exact", result["t10_reason"])
+
     def test_real_engine_evidence_gate_rejects_t10_local_offset_mismatch(self):
         from contract58321_evidence import validate_match_evidence, EvidenceGateError
         m = self.manifest()
