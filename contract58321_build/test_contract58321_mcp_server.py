@@ -35,7 +35,7 @@ class MCPBridgeTests(unittest.TestCase):
         d=r.json(); self.assertEqual(len(d['engines']),4)
         self.assertIn('RESULTS_ONLY',d['live_data_adapter'])
         self.assertTrue(d['fail_closed'])
-        self.assertIn('MCP_CALLABLE', d['run2l_behavior_engine'])
+        self.assertIn('ISOLATED_ANALYZER_ONLY', d['run2l_behavior_engine'])
         self.assertEqual(d['amd263_dual_run_orchestrator'],'MODULE_PRESENT_NOT_REGISTERED_AS_MCP_TOOL; NOT_CALLABLE_IN_DEPLOYED_BRIDGE')
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
     def test_initialize_and_tool_discovery(self):
