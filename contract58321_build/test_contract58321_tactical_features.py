@@ -121,3 +121,34 @@ def test_substitution_and_formation_change_are_counted_in_observed_score_state()
                     and x["feature_id"].startswith("tactical-home-"))
     assert sub["value"] == 0.2
     assert tactical["value"] == 0.2
+
+
+def test_head_to_head_is_analyzed_as_separate_provenance_bearing_evidence():
+    h2h = []
+    for i in range(2):
+        h2h.append({
+            "match_id":f"h2h-{i}", "match_utc":f"2026-11-{20-i:02d}T18:00:00Z",
+            "home_team_id":1 if i == 0 else 2, "away_team_id":2 if i == 0 else 1,
+            "source_id":f"h2h-src-{i}", "evidence_record_id":f"h2h-rec-{i}",
+            "events_complete":True, "events":[
+                {"event_id":f"h2h-{i}-1", "minute":35, "team_id":1,
+                 "type":"shot", "mechanism":"set_piece", "score_home":0, "score_away":0},
+                {"event_id":f"h2h-{i}-2", "minute":70, "team_id":2,
+                 "type":"shot", "mechanism":"counterattack", "score_home":0, "score_away":1},
+            ],
+        })
+    result = build_tactical_features("RUN1", {
+        "home_recent":_rows("h","home",1,2), "away_recent":_rows("a","away",2,1),
+        "head_to_head":h2h,
+    })
+    assert result["status"] == "VERIFIED_DERIVED"
+    assert result["head_to_head_status"] == "VERIFIED_DERIVED"
+    assert any(x["feature_id"].startswith("tactical-h2h-home-") for x in result["features"])
+
+
+def test_missing_head_to_head_is_explicit_unknown_not_a_zero_feature():
+    result = build_tactical_features("RUN1", {
+        "home_recent":_rows("h","home",1,2), "away_recent":_rows("a","away",2,1),
+    })
+    assert result["head_to_head_status"] == "NOT_PROVIDED"
+    assert not any("h2h" in x["feature_id"] for x in result["features"])
