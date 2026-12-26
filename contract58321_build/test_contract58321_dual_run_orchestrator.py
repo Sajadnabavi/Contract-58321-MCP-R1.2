@@ -155,6 +155,34 @@ def test_full_order_and_independent_server_consumption():
     assert result["run2l"]["removed_class"] == "1"
     assert result["double_chance_union"] == ["1", "X"]
 
+def test_behavior_feature_cannot_be_passed_through_as_an_uncalibrated_effect():
+    from contract58321_dual_run_orchestrator import _validate_behavioral_transform
+    feature = {"feature_id": "f1", "value": 2.0}
+    parameter = {"parameter_id": "p1", "value": 2.0, "coefficient_id": "raw"}
+    with pytest.raises(DualRunGateError, match="without a validated coefficient"):
+        _validate_behavioral_transform(feature, parameter)
+
+
+def test_behavior_coefficient_must_improve_brier_and_log_loss_on_chronological_holdout():
+    from contract58321_dual_run_orchestrator import _validate_behavioral_transform
+    feature = {"feature_id": "f1", "value": 2.0}
+    transform = {
+        "coefficient_id": "c1", "coefficient_value": 0.1,
+        "training_cutoff_utc": "2025-12-31T23:59:59Z",
+        "holdout_start_utc": "2026-01-01T00:00:00Z",
+        "holdout_end_utc": "2026-06-30T23:59:59Z",
+        "n_train": 1000, "n_holdout": 200,
+        "baseline_brier": 0.25, "candidate_brier": 0.249,
+        "baseline_log_loss": 0.70, "candidate_log_loss": 0.68,
+        "minimum_improvement": 0.005,
+        "target_definition": "90-minute 1X2", "validation_model_version": "v1",
+    }
+    parameter = {"parameter_id": "p1", "value": 0.2, "coefficient_id": "c1",
+                 "behavior_transform": transform}
+    with pytest.raises(DualRunGateError, match="Brier improvement threshold"):
+        _validate_behavioral_transform(feature, parameter)
+
+
 def test_server_must_prove_payload_consumption():
     with pytest.raises(DualRunGateError, match="consumption"):
         run_pipeline(bad_ack=True)
