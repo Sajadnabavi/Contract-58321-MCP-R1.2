@@ -503,5 +503,6 @@ def execute_dual_run_pipeline(
                   "shared_raw_payloads_permitted_only_with_independent_rebuild": True,
                   "server_acknowledgement_and_consumption_verified": True,
                   "run2l_behavioral_features_consumed": consumed_behavior_ids,
-                  "run2l_behavioral_coverage_status": r2_behavior.get("status")},
+                  "run2l_behavioral_coverage_status": r2_behavior.get("status"),
+                  "t10_qualification": "VERIFIED_EXACT_T10" if t10_verified else "PARTIAL_T10_UNAVAILABLE"},
     }
