@@ -21,8 +21,10 @@ def make_rows(side, base):
             {"event_id": f"{base}-{i}-4", "minute": 88, "team_id": 1 if home_side else 2,
              "type": "big_chance", "score_home": 1, "score_away": 1},
         ]
-        rows.append({"match_id": f"{base}-{i}", "venue": side, "team_id": 1 if home_side else 2,
-                     "opponent_team_id": 2 if home_side else 1, "evidence_record_id": f"ev-{base}-{i}",
+        rows.append({"match_id": f"{base}-{i}", "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
+                     "venue": side, "team_id": 1 if home_side else 2,
+                     "opponent_team_id": 2 if home_side else 1, "source_id": f"src-{base}-{i}",
+                     "evidence_record_id": f"ev-{base}-{i}",
                      "events_complete": True, "events": events})
     return rows
 
