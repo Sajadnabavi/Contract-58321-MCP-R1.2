@@ -114,7 +114,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             )
         if not allow_partial_non_t10:
             raise ProviderError(
-                f"OpenLigaDB cannot prove an exact stadium-local T-10 snapshot "
+                f"OpenLigaDB strict capture window cannot prove an exact stadium-local T-10 snapshot "
                 f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
