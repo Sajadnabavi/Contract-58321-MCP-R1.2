@@ -21,7 +21,11 @@ def _get(url, token, timeout=20):
     try:
         with urllib.request.urlopen(req,timeout=timeout) as response:
             if response.status != 200: raise ProviderError(f'provider HTTP {response.status}')
-            return json.loads(response.read().decode('utf-8'))
+            raw = response.read()
+            # Record completed acquisition, not request-start time. The cutoff
+            # must be checked after the full response has arrived.
+            retrieved_at = datetime.now(timezone.utc)
+            return json.loads(raw.decode('utf-8')), retrieved_at
     except urllib.error.HTTPError as e:
         raise ProviderError(f'football-data.org HTTP {e.code}; check token, plan and rate limit') from e
     except urllib.error.URLError as e:
@@ -33,11 +37,13 @@ def fetch_team_matches(team_id: int, kickoff_utc: str, *, token: str|None=None, 
     if not isinstance(team_id,int) or team_id<1: raise ValueError('team_id must be a positive integer')
     if not 10<=limit<=100: raise ValueError('limit must be between 10 and 100')
     kickoff=_utc(kickoff_utc); cutoff=kickoff-timedelta(minutes=10)
-    retrieved=datetime.now(timezone.utc)
-    if retrieved>cutoff:
-        raise ProviderError('acquisition is later than fixture T-10 cutoff; post-cutoff retrieval blocked')
     url=f'{BASE}/teams/{team_id}/matches?status=FINISHED&limit={limit}'
-    payload=_get(url,token)
+    payload,retrieved=_get(url,token)
+    if retrieved.tzinfo is None or retrieved.utcoffset() is None:
+        raise ProviderError("provider response completion timestamp must be timezone-aware")
+    retrieved=retrieved.astimezone(timezone.utc)
+    if retrieved>cutoff:
+        raise ProviderError('completed acquisition is later than fixture T-10 cutoff; post-cutoff response blocked')
     rows=[]
     for m in payload.get('matches',[]):
         dt=_utc(m['utcDate'])
