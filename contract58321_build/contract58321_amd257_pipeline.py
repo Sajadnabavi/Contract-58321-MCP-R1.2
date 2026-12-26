@@ -101,22 +101,20 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
         if retrieved.tzinfo is None:
             raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
-        # T-10 remains a strict eligibility gate. The additive fallback may
-        # execute a clearly PARTIAL results-only baseline when a fresh snapshot
-        # was captured before kickoff but outside the exact T-10 ±2s window.
-        # Such evidence is never relabelled as T-10 and never enters a REAL_MATCH
-        # four-engine acceptance claim.
+        # OpenLigaDB's own adapter contract says retrieved_at_utc is the
+        # completed HTTP-response time, NOT a stadium-local immutable T-10
+        # snapshot. Even a coincidental timestamp exactly at kickoff-10m is
+        # insufficient: it does not attest the stadium timezone, raw snapshot
+        # identity, or immutable payload. Never promote it to T-10.
         t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
-        if t10_delta_seconds <= 2.0:
-            t10_capture_status = "VALIDATED_WITHIN_2S"
-        elif allow_partial_non_t10 and retrieved.timestamp() < kickoff.timestamp():
-            t10_capture_status = "NOT_CAPTURED_PARTIAL_PREKICKOFF"
-        else:
+        if retrieved.timestamp() >= kickoff.timestamp():
+            raise ProviderError("OpenLigaDB evidence was retrieved at/after kickoff; post-kickoff retrieval is blocked")
+        if not allow_partial_non_t10:
             raise ProviderError(
-                f"OpenLigaDB capture is {t10_delta_seconds:.3f}s from T-10; "
-                "strict capture window is ±2s; partial fallback is "
-                "disabled or capture is not pre-kickoff"
+                f"OpenLigaDB cannot prove an exact stadium-local T-10 snapshot "
+                f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
+        t10_capture_status = "NOT_CAPTURED_PARTIAL_PREKICKOFF"
         home = team_form(snapshot, home_team_id, kickoff.isoformat())
         away = team_form(snapshot, away_team_id, kickoff.isoformat())
         source_rows = [snapshot]
@@ -171,7 +169,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     return {
         "contract": "58321",
         "amendment": "AMD257",
-        "status": ("EXECUTED_ESTIMATED_RESULTS_ONLY" if t10_capture_status == "VALIDATED_WITHIN_2S" else "EXECUTED_PARTIAL_RESULTS_ONLY"),
+        "status": "EXECUTED_PARTIAL_RESULTS_ONLY",
         "retrieved_at_utc": retrieved.isoformat(),
         "t10_cutoff_utc": datetime.fromtimestamp(cutoff, timezone.utc).isoformat(),
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,

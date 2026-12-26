@@ -104,3 +104,17 @@ The current implementation still does not satisfy this end-to-end policy for all
 - Added regression coverage for missing and mistimed T-10 snapshots continuing through both simulations.
 
 **Acceptance status:** these changes are committed, but the latest CI run and Render deployment are still queued/in progress at the time of this update. The AMD263 orchestrator is still not wired into the deployed MCP tool registry; raw-match-to-four-engine feature construction, real-fixture four-engine acceptance, exact T-10 capture, and chronological calibration remain unresolved. Do not treat this amendment as full production acceptance.
+
+
+## Critical T-10 false-positive correction — 2026-12-27
+
+A source-level audit found a false-positive path in AMD257: OpenLigaDB's completed HTTP response timestamp was accepted as an exact T-10 capture when it happened to fall within ±2 seconds of kickoff minus ten minutes. The OpenLigaDB adapter explicitly states that this timestamp is not an immutable stadium-local T-10 snapshot. This could incorrectly upgrade a results-only output's T-10 label.
+
+Correction committed:
+- OpenLigaDB response timestamps can no longer qualify as T-10, even if they coincide with the cutoff.
+- Only an eligible pre-kickoff response can feed the partial results-only path.
+- Strict T-10 mode correctly rejects this provider path because it cannot prove the required snapshot.
+- AMD257 output is always labelled PARTIAL_RESULTS_ONLY for OpenLigaDB; the broader four-engine release gate remains blocked.
+- Regression tests cover the exact-coincidence false-positive and explicit partial status.
+
+This correction removes a false claim; it does not implement T-10 capture or complete the AMD263 production path.

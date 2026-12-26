@@ -108,7 +108,9 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
         got = pipeline.run_pipeline(10, 20, kickoff, mc_samples=100,
                                     provider="openligadb", league_shortcut="bl1", season=2026)
 
-    assert got["status"] == "EXECUTED_ESTIMATED_RESULTS_ONLY"
+    assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
+    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PREKICKOFF"
+    assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
     assert got["sources"][0]["provider"] == "OpenLigaDB"
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
@@ -255,3 +257,44 @@ def test_football_data_provider_returns_explicit_partial_status_without_unbound_
     assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
     assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PRE_T10"
     assert got["retrieved_at_utc"] == retrieved
+
+
+def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(minutes=10)).isoformat()
+    snapshot = {
+        "provider": "OpenLigaDB",
+        "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": now.isoformat(),
+        "match_count": 20,
+        "matches": [],
+    }
+    def form(team_id, venue):
+        rows = [{"goals_for": 1, "goals_against": 1, "venue": venue,
+                 "match_id": f"{team_id}-{i}", "date": (now-timedelta(days=i)).isoformat(),
+                 "opponent": f"Opponent {i}", "result": "D", "status": "REAL_PROVIDER_DATA"}
+                for i in range(5)]
+        return {"team_id": team_id, "all_recent": rows, "home_recent": rows if venue=="home" else [],
+                "away_recent": rows if venue=="away" else [], "source": {"provider":"OpenLigaDB",
+                "url":snapshot["source_url"], "retrieved_at_utc":snapshot["retrieved_at_utc"]}}
+    fake_pair = {"run1":{"selected":"X"},"run2l":{"distribution":{"p1":.3,"px":.4,"p2":.3},
+                 "hard_zero":{"selected":"1","conditional":{"1":.5,"X":0.0,"2":.5}}}
+    fake_mc = {"counts":{"1":50,"X":0,"2":50},"attempted":100,"accepted":100,
+               "rejected":0,"seed":58321,"rng":"python.random.MT19937"}
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now if tz is None else now.astimezone(tz)
+    with patch.object(pipeline, "datetime", FrozenDateTime), \\
+         patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \\
+         patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid==10 else "away")), \\
+         patch.object(pipeline, "execute_pair", return_value=fake_pair), \\
+         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+        got = pipeline.run_pipeline(10,20,kickoff,mc_samples=100,provider="openligadb",
+                                    league_shortcut="bl1",season=2026)
+    assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
+    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PREKICKOFF"
