@@ -97,7 +97,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
         "opponent_shots_while_team_leading_per_match": [],
         "late_attacking_changes_per_match": [],
         "defensive_actions_while_level_per_match": [],
-        "opponent_shots_while_level_per_match": [],
+        "opponent_shots_while_team_level_per_match": [],
         "goals_from_shots_ratio": [],
         "xg_per_shot": [],
     }
