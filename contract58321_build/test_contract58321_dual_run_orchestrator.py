@@ -260,7 +260,7 @@ def test_run2_cannot_reuse_run1_derived_features():
 @pytest.mark.parametrize("kwargs", [{"missing_t10": True}, {"mistimed_t10": True}])
 def test_missing_or_mistimed_t10_downgrades_but_does_not_stop_dual_run(kwargs):
     result, calls = run_pipeline(**kwargs)
-    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE"
+    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
     assert "simulate:RUN1" in calls and "simulate:RUN2L" in calls
     assert result["run1"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
     assert result["run2l"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
