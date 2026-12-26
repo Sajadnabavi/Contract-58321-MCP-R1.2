@@ -29,7 +29,7 @@ class Run2LBehaviorTests(unittest.TestCase):
         out = build_run2l_behavior_features(make_rows("home", "H"), make_rows("away", "A"))
         self.assertEqual(out["status"], "VERIFIED_DERIVED")
         self.assertEqual(out["match_count"], {"home_team_home": 5, "away_team_away": 5})
-        self.assertEqual(len(out["features"]), 10)
+        self.assertEqual(len(out["features"]), 14)
         self.assertTrue(all(x["sample_size"] == 5 for x in out["features"]))
         self.assertEqual(len({x["feature_id"] for x in out["features"]}), len(out["features"]))
 
