@@ -69,10 +69,18 @@ def payload(label, seed, analysis_artifact=None):
                 "consumer": "stateful_tactical_mc", "evidence_status": "VERIFIED_DERIVED",
                 "value": feature["value"], "evidence_record_ids": feature["evidence_record_ids"],
             })
+    engines = {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES}
+    if label == "RUN2L" and analysis_artifact:
+        engines["stateful_tactical_mc"]["input"]["behavioral_features"] = [
+            {"feature_id": feature["feature_id"],
+             "parameter_id": f"param-{feature['feature_id']}",
+             "value": feature["value"]}
+            for feature in analysis_artifact.get("behavioral_analysis", {}).get("features", [])
+        ]
     return {
         "model_version": "test-model-1",
         "match_scope": "90_MINUTES_PLUS_STOPPAGE",
-        "engines": {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES},
+        "engines": engines,
         "monte_carlo": {"samples": 1000, "seed": seed},
         "parameter_lineage": parameter_lineage,
     }
