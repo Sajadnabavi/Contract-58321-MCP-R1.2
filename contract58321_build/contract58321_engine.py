@@ -15,6 +15,96 @@ from contract58321_runtime import EventModel, execute_event_run2l, select_run1_c
 from contract58321_stateful import MatchConfig, run_stateful_mc, run2l_three_class_then_hard_zero
 
 
+ENGINE_NAMES = (
+    "native_score_core", "scoring_conceding_pathways",
+    "event_player_coach_bench_runtime", "stateful_tactical_mc",
+)
+
+
+def _canonical_payload_hash(value) -> str:
+    """Use the exact canonicalization contract shared by the MCP bridge."""
+    if hasattr(value, "__dataclass_fields__"):
+        value = asdict(value)
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _engine_payloads(*, native_run1, native_run2l, pathway_run1,
+                     pathway_run1_signals, pathway_run2l, pathway_run2l_signals,
+                     event_run1, event_run2l, stateful_run1, stateful_run2l) -> dict:
+    return {
+        "native_score_core": {"run1": native_run1, "run2l": native_run2l},
+        "scoring_conceding_pathways": {
+            "run1": {"config": pathway_run1, "signals": list(pathway_run1_signals)},
+            "run2l": {"config": pathway_run2l, "signals": list(pathway_run2l_signals)},
+        },
+        "event_player_coach_bench_runtime": {"run1": event_run1, "run2l": event_run2l},
+        "stateful_tactical_mc": {"run1": stateful_run1, "run2l": stateful_run2l},
+    }
+
+
+def _validate_engine_input_bindings(manifest: dict, payloads: dict) -> dict:
+    """Enforce input/evidence binding at the public engine boundary, not only MCP."""
+    bindings = manifest.get("engine_input_bindings")
+    consumers = manifest.get("engine_consumers")
+    if not isinstance(bindings, dict) or set(bindings) != set(ENGINE_NAMES):
+        raise EvidenceGateError("engine_input_bindings must bind all four numerical engines")
+    if not isinstance(consumers, dict) or set(consumers) != set(ENGINE_NAMES):
+        raise EvidenceGateError("engine_consumers must name all four numerical engine evidence sets")
+    checked = {}
+    for name in ENGINE_NAMES:
+        binding = bindings[name]
+        expected_keys = {"run1_sha256", "run2l_sha256",
+                         "run1_evidence_record_ids", "run2l_evidence_record_ids"}
+        if not isinstance(binding, dict) or set(binding) != expected_keys:
+            raise EvidenceGateError(f"{name}: malformed engine input binding")
+        allowed = consumers[name]
+        if not isinstance(allowed, list) or not allowed or len(set(allowed)) != len(allowed):
+            raise EvidenceGateError(f"{name}: evidence consumer IDs must be a non-empty unique list")
+        for run in ("run1", "run2l"):
+            digest_key = f"{run}_sha256"
+            ids_key = f"{run}_evidence_record_ids"
+            actual_digest = _canonical_payload_hash(payloads[name][run])
+            if binding[digest_key] != actual_digest:
+                raise EvidenceGateError(f"{name}:{run}: payload hash does not match the evidence manifest")
+            ids = binding[ids_key]
+            if not isinstance(ids, list) or not ids or not set(ids).issubset(set(allowed)):
+                raise EvidenceGateError(f"{name}:{run}: evidence IDs are missing or not assigned to this consumer")
+        checked[name] = {"run1_sha256": binding["run1_sha256"],
+                         "run2l_sha256": binding["run2l_sha256"],
+                         "run1_evidence_record_ids": list(binding["run1_evidence_record_ids"]),
+                         "run2l_evidence_record_ids": list(binding["run2l_evidence_record_ids"])}
+    return {"status": "ALL_FOUR_ENGINE_INPUTS_BOUND", "engines": checked}
+
+
+def _validate_engine_source_links(manifest: dict, pathway_run1_signals,
+                                  pathway_run2l_signals, event_run1, event_run2l,
+                                  stateful_run1, stateful_run2l) -> None:
+    """Verify every model-side source reference resolves to the accepted source ledger."""
+    ledger = manifest.get("sources") or []
+    source_map = {row.get("source_id"): row for row in ledger
+                  if isinstance(row, dict) and row.get("source_id")}
+    for signal in (*pathway_run1_signals, *pathway_run2l_signals):
+        source = source_map.get(signal.source_id)
+        if not source or source.get("url") != signal.source_url:
+            raise EvidenceGateError(f"pathway signal source {signal.source_id} is not in the evidence ledger")
+    for model in (event_run1, event_run2l):
+        for profile in (model.home, model.away):
+            for value in (profile.access_per90, profile.chance_quality,
+                          profile.conversion_multiplier, profile.prevention):
+                source = source_map.get(value.source_id)
+                if not source or source.get("url") != value.source_url:
+                    raise EvidenceGateError(f"event runtime source {value.source_id} is not in the evidence ledger")
+        for intervention in model.interventions:
+            source = source_map.get(intervention.source_id)
+            if not source or source.get("url") != intervention.source_url:
+                raise EvidenceGateError(f"event intervention source {intervention.source_id} is not in the evidence ledger")
+    for config in (stateful_run1, stateful_run2l):
+        for item in (*config.effects, *config.interventions):
+            if item.source_id not in source_map:
+                raise EvidenceGateError(f"stateful source {item.source_id} is not in the evidence ledger")
+
+
 def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2l: RunConfig,
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
@@ -71,6 +161,15 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
+    payloads = _engine_payloads(
+        native_run1=native_run1, native_run2l=native_run2l,
+        pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
+        pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
+        event_run1=event_run1, event_run2l=event_run2l,
+        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
+    binding_qc = _validate_engine_input_bindings(evidence_manifest, payloads)
+    _validate_engine_source_links(evidence_manifest, pathway_run1_signals,
+        pathway_run2l_signals, event_run1, event_run2l, stateful_run1, stateful_run2l)
     # Validate every engine-specific payload before invoking any numerical engine.
     for label, cfg in (("native_run1", native_run1), ("native_run2l", native_run2l),
                        ("pathway_run1", pathway_run1), ("pathway_run2l", pathway_run2l)):
@@ -104,6 +203,7 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
     out["execution_profile"] = "REAL_MATCH_EVIDENCE_GATED"
     out["evidence_qc"] = evidence_qc
+    out["engine_input_binding_qc"] = binding_qc
     out["evidence_manifest_sha256"] = fingerprint
     out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
     return out
