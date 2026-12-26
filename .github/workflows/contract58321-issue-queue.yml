@@ -42,6 +42,8 @@ jobs:
               raise SystemExit("Missing required fixture fields")
           home, away = str(data["home_team_name"]).strip(), str(data["away_team_name"]).strip()
           league, season = str(data["league_shortcut"]).strip(), str(data["season"]).strip()
+          if any(ch in value for value in (home, away, league, season) for ch in "\\r\\n"):
+              raise SystemExit("Fixture fields must be single-line values")
           kickoff = data.get("kickoff_utc")
           if home.casefold() == away.casefold():
               raise SystemExit("Home and away teams must differ")
