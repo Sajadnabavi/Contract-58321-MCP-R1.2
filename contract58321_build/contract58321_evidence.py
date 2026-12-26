@@ -109,16 +109,39 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         raise EvidenceGateError(f"missing required evidence fields: {sorted(missing)}")
 
     samples = manifest.get("recent_matches") or {}
-    home_samples = samples.get("home_team_home", [])
-    away_samples = samples.get("away_team_away", [])
-    if len({x.get("match_id") for x in home_samples if x.get("match_id")}) < 5:
-        raise EvidenceGateError("fewer than five distinct recent home-team home matches")
-    if len({x.get("match_id") for x in away_samples if x.get("match_id")}) < 5:
-        raise EvidenceGateError("fewer than five distinct recent away-team away matches")
-    for side, entries in (("home_team_home", home_samples), ("away_team_away", away_samples)):
-        for entry in entries:
-            if entry.get("source_id") not in source_by_id or not entry.get("opponent") or entry.get("result") is None:
-                raise EvidenceGateError(f"{side}: match entry lacks source/opponent/result")
+
+    def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
+        if not isinstance(entries, list) or len(entries) < 5:
+            raise EvidenceGateError(f"{name}: at least five recent match records are required")
+        ids, dates = [], []
+        for index, entry in enumerate(entries):
+            if not isinstance(entry, dict):
+                raise EvidenceGateError(f"{name}[{index}]: match record must be an object")
+            match_id = str(entry.get("match_id", "")).strip()
+            if not match_id or match_id in ids:
+                raise EvidenceGateError(f"{name}: match IDs must be present and distinct")
+            ids.append(match_id)
+            source_id = entry.get("source_id")
+            if source_id not in source_by_id or not str(entry.get("opponent", "")).strip():
+                raise EvidenceGateError(f"{name}:{match_id}: source/opponent identity is missing")
+            if entry.get("result") not in {"W", "D", "L"}:
+                raise EvidenceGateError(f"{name}:{match_id}: result must be W/D/L")
+            venue = entry.get("venue")
+            if venue not in {"home", "away"} or (expected_venue and venue != expected_venue):
+                raise EvidenceGateError(f"{name}:{match_id}: venue does not match the sample definition")
+            match_date = _dt(entry.get("date") or entry.get("kickoff_utc"), f"{name}:{match_id}.date")
+            if match_date >= kickoff:
+                raise EvidenceGateError(f"{name}:{match_id}: match must precede the target fixture")
+            dates.append(match_date)
+        if dates != sorted(dates, reverse=True):
+            raise EvidenceGateError(f"{name}: records must be ordered newest-first")
+
+    # Run1 uses at least five immediately preceding matches for each side,
+    # regardless of venue. Run2-L independently uses venue-specific samples.
+    validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
+    validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
+    validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
+    validate_recent_sample("away_team_away", samples.get("away_team_away"), "away")
 
     t10 = manifest.get("t10_snapshot") or {}
     captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
