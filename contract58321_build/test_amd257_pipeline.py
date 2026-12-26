@@ -285,11 +285,7 @@ def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot
         @classmethod
         def now(cls, tz=None):
             return now if tz is None else now.astimezone(tz)
-    with patch.object(pipeline, "datetime", FrozenDateTime), \\
-         patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \\
-         patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid==10 else "away")), \\
-         patch.object(pipeline, "execute_pair", return_value=fake_pair), \\
-         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+    with patch.object(pipeline, "datetime", FrozenDateTime), patch.object(pipeline, "fetch_league_matches", return_value=snapshot), patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid==10 else "away")), patch.object(pipeline, "execute_pair", return_value=fake_pair), patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline(10,20,kickoff,mc_samples=100,provider="openligadb",
                                     league_shortcut="bl1",season=2026)
     assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
