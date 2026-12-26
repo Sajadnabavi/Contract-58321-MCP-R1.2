@@ -57,7 +57,8 @@ class MCPBridgeTests(unittest.TestCase):
         def rows(side, prefix):
             team_id, opponent_id = (1, 2) if side == "home" else (2, 1)
             return [{
-                "match_id": f"{prefix}-{i}", "venue": side, "team_id": team_id,
+                "match_id": f"{prefix}-{i}", "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
+                "venue": side, "team_id": team_id, "source_id": f"src-{prefix}-{i}",
                 "opponent_team_id": opponent_id, "evidence_record_id": f"ev-{prefix}-{i}",
                 "events_complete": True,
                 "events": [{"event_id": f"{prefix}-{i}-shot", "minute": 30,
