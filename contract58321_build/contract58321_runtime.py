@@ -267,6 +267,8 @@ def execute_event_run2l(run1_model: EventModel, run2_model: EventModel) -> dict:
     removed = select_run1_class(p1)
     raw=r2["probabilities"]; retained=[c for c in CLASSES if c!=removed]
     denom=sum(raw[c] for c in retained)
+    if denom <= 0:
+        raise ValueError("Run2-L has zero surviving probability mass after Hard-Zero")
     cond={c:(raw[c]/denom if c in retained else 0.0) for c in CLASSES}
     def model_evidence(m):
         rows=[]
@@ -279,7 +281,8 @@ def execute_event_run2l(run1_model: EventModel, run2_model: EventModel) -> dict:
     source_overlap=sorted(r1_sources & r2_sources); dependency_overlap=sorted(r1_deps & r2_deps)
     return {"run1":{**r1,"selected":removed},"run2l":{**r2,"pre_hard_zero":raw,
         "removed_run1_class":removed,"conditional_after_hard_zero":cond,
-        "selected_survivor":max(retained,key=lambda c:cond[c]),
+        "selected_survivor":max(retained,key=lambda c:(cond[c], c == "X")),
+        "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
         "survivor_reviews":{c:{"unconditional_probability":raw[c],"conditional_probability":cond[c],
             "pathway_profile":r2["input_profile"],"state_path_rates":r2["state_path_rates"]} for c in retained}},
         "independence_audit":{"fingerprint_differs":independent,"overlapping_source_ids":source_overlap,
