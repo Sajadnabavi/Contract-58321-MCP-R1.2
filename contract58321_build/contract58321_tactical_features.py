@@ -210,8 +210,8 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
 def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
     """Mandatory both-team tactical analysis: Run1 all venue; Run2-L venue-specific."""
     if run_label == "RUN1":
-        specs = (("home_recent", "home", "home", True),
-                 ("away_recent", "away", "away", False))
+        specs = (("home_recent", "", "home", True),
+                 ("away_recent", "", "away", False))
     elif run_label == "RUN2L":
         specs = (("home_team_home", "home", "home", True),
                  ("away_team_away", "away", "away", False))
