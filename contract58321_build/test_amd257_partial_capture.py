@@ -31,7 +31,7 @@ class AMD257PartialCaptureTests(unittest.TestCase):
             season=2026, snapshot_override=self._snapshot("2026-12-22T19:00:00+00:00"),
         )
         self.assertEqual(result["status"], "EXECUTED_PARTIAL_RESULTS_ONLY")
-        self.assertEqual(result["not_observed"]["t10_capture_gate"], "NOT_CAPTURED_PARTIAL_PREKICKOFF")
+        self.assertEqual(result["not_observed"]["t10_capture_gate"], "NOT_CAPTURED_PARTIAL_PRE_T10")
         self.assertEqual(len(result["samples"]["run1_home_recent"]), 6)
         self.assertEqual(len(result["samples"]["run2l_home_home"]), 5)
         self.assertIn("run1", result["native_execution"])
