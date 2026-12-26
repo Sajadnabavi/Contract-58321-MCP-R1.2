@@ -189,7 +189,7 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100,
-                                             allow_partial_non_t10=True)
+                                             )
     assert got["fixture"]["match_id"] == 901
     assert got["fixture"]["competition"] == "Bundesliga"
 
