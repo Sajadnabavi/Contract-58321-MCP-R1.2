@@ -11,7 +11,8 @@ import math
 from typing import Any, Mapping, Sequence
 
 ATTACK_EVENTS = {"shot", "shot_on_target", "big_chance", "box_entry"}
-KNOWN_EVENTS = ATTACK_EVENTS | {"goal", "substitution", "formation_change"}
+DEFENSIVE_EVENTS = {"clearance", "tackle", "interception", "block", "recovery"}
+KNOWN_EVENTS = ATTACK_EVENTS | DEFENSIVE_EVENTS | {"goal", "substitution", "formation_change"}
 
 
 class BehavioralEvidenceError(ValueError):
@@ -95,6 +96,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
         "leading_attacking_actions_per_match": [],
         "opponent_shots_while_team_leading_per_match": [],
         "late_attacking_changes_per_match": [],
+        "defensive_actions_while_level_per_match": [],
+        "opponent_shots_while_level_per_match": [],
         "goals_from_shots_ratio": [],
         "xg_per_shot": [],
     }
@@ -109,6 +112,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
     for row, events, team_id, opponent_id in events_by_match:
         state_actions = {"level": 0, "trailing": 0, "leading": 0}
         opp_shots_leading = 0
+        opp_shots_level = 0
+        defensive_actions_level = 0
         late_attacking_changes = 0
         equalizer_positions = []
         for idx, event in enumerate(events):
@@ -119,6 +124,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 observed_state_matches[state].add(str(row["match_id"]))
             if etype in ATTACK_EVENTS and actor == "team":
                 state_actions[state] += 1
+            if etype in DEFENSIVE_EVENTS and actor == "team" and state == "level":
+                defensive_actions_level += 1
                 if etype in {"shot", "shot_on_target"}:
                     total_shots += 1
                     if event.get("xg") is not None:
@@ -138,6 +145,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                     equalizer_positions.append(idx)
             if etype in {"shot", "shot_on_target"} and actor == "opponent" and state == "leading":
                 opp_shots_leading += 1
+            if etype in {"shot", "shot_on_target"} and actor == "opponent" and state == "level":
+                opp_shots_level += 1
             if float(event["minute"]) >= 75 and actor == "team" and etype in {"substitution", "formation_change"}:
                 direction = str(event.get("change_direction", "")).lower()
                 if direction == "attacking":
@@ -152,6 +161,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
         for state in ("level", "trailing", "leading"):
             metrics[f"{state}_attacking_actions_per_match"].append(state_actions[state])
         metrics["opponent_shots_while_team_leading_per_match"].append(opp_shots_leading)
+        metrics["opponent_shots_while_team_level_per_match"].append(opp_shots_level)
+        metrics["defensive_actions_while_level_per_match"].append(defensive_actions_level)
         metrics["late_attacking_changes_per_match"].append(late_attacking_changes)
 
     feature_specs = [
@@ -160,6 +171,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
         ("leading_attacking_actions_per_match", "actions/match", "Explicit team shots, big chances and box entries while leading."),
         ("opponent_shots_while_team_leading_per_match", "shots/match", "Opponent shots recorded while this team was leading."),
         ("late_attacking_changes_per_match", "changes/match", "Explicit attacking substitutions or formation changes from minute 75."),
+        ("defensive_actions_while_level_per_match", "actions/match", "Explicit team clearances, tackles, interceptions, blocks and recoveries while level; this is a defensive-activity proxy, not proof of intent."),
+        ("opponent_shots_while_team_level_per_match", "shots/match", "Opponent shots recorded while the score was level; a pressure-against proxy, not proof of intent."),
     ]
     features = []
     for key, units, method in feature_specs:
@@ -236,8 +249,11 @@ def build_run2l_behavior_features(home_team_home: Sequence[Mapping[str, Any]],
     hf, ha = _side_features(home, "home", "home")
     af, aa = _side_features(away, "away", "away")
     features = hf + af
+    status = ("PARTIAL_SCORE_STATE_TRANSITIONS" if any(
+        not x[1].get("goal_transition_state_complete", True) for x in (ha, aa)
+    ) else ("VERIFIED_DERIVED" if features else "PARTIAL_NO_DERIVABLE_FEATURES"))
     return {
-        "status": "VERIFIED_DERIVED" if features else "PARTIAL_NO_DERIVABLE_FEATURES",
+        "status": status,
         "features": features,
         "coverage": {"home_team_home": ha, "away_team_away": aa},
         "match_count": {"home_team_home": 5, "away_team_away": 5},
