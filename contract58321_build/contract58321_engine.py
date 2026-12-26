@@ -161,15 +161,6 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
-    payloads = _engine_payloads(
-        native_run1=native_run1, native_run2l=native_run2l,
-        pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
-        pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
-        event_run1=event_run1, event_run2l=event_run2l,
-        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
-    binding_qc = _validate_engine_input_bindings(evidence_manifest, payloads)
-    _validate_engine_source_links(evidence_manifest, pathway_run1_signals,
-        pathway_run2l_signals, event_run1, event_run2l, stateful_run1, stateful_run2l)
     # Validate every engine-specific payload before invoking any numerical engine.
     for label, cfg in (("native_run1", native_run1), ("native_run2l", native_run2l),
                        ("pathway_run1", pathway_run1), ("pathway_run2l", pathway_run2l)):
@@ -192,6 +183,15 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     for label, cfg in (("stateful_run1", stateful_run1), ("stateful_run2l", stateful_run2l)):
         try: cfg.validate()
         except Exception as exc: raise EvidenceGateError(f"{label}: preflight validation failed: {exc}") from exc
+    payloads = _engine_payloads(
+        native_run1=native_run1, native_run2l=native_run2l,
+        pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
+        pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
+        event_run1=event_run1, event_run2l=event_run2l,
+        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
+    binding_qc = _validate_engine_input_bindings(evidence_manifest, payloads)
+    _validate_engine_source_links(evidence_manifest, pathway_run1_signals,
+        pathway_run2l_signals, event_run1, event_run2l, stateful_run1, stateful_run2l)
     # Fingerprint binds the exact evidence manifest accepted at the engine boundary.
     canonical = json.dumps(evidence_manifest, sort_keys=True, separators=(",", ":"), default=str)
     fingerprint = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
