@@ -100,3 +100,24 @@ def test_direct_transition_from_lead_to_trailing_counts_as_lost_lead():
                 if x["name"] == "lead_lost_per_match"
                 and x["feature_id"].startswith("tactical-home-"))
     assert lost["value"] == 0.2
+
+
+def test_substitution_and_formation_change_are_counted_in_observed_score_state():
+    home = _rows("h", "home", 1, 2)
+    home[0]["events"].extend([
+        {"event_id":"h-0-sub", "minute":75, "team_id":1, "type":"substitution",
+         "score_home":0, "score_away":1, "player_in_id":"p-in", "player_out_id":"p-out"},
+        {"event_id":"h-0-shape", "minute":78, "team_id":1, "type":"formation_change",
+         "score_home":0, "score_away":1, "formation_from":"4-3-3", "formation_to":"3-4-3"},
+    ])
+    result = build_tactical_features("RUN1", {
+        "home_recent":home, "away_recent":_rows("a","away",2,1),
+    })
+    sub = next(x for x in result["features"]
+               if x["name"]=="substitutions_while_trailing_per_match"
+               and x["feature_id"].startswith("tactical-home-"))
+    tactical = next(x for x in result["features"]
+                    if x["name"]=="tactical_changes_while_trailing_per_match"
+                    and x["feature_id"].startswith("tactical-home-"))
+    assert sub["value"] == 0.2
+    assert tactical["value"] == 0.2
