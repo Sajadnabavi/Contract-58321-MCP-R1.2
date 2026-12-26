@@ -68,6 +68,7 @@ def payload(label, seed, analysis_artifact=None):
                 "feature_id": feature["feature_id"], "method": feature["method"],
                 "consumer": "stateful_tactical_mc", "evidence_status": "VERIFIED_DERIVED",
                 "value": feature["value"], "evidence_record_ids": feature["evidence_record_ids"],
+                "source_ids": feature["source_ids"],
             })
     engines = {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES}
     if label == "RUN2L" and analysis_artifact:
