@@ -75,6 +75,10 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
         parsed = urlsplit(url)
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise AnalystPackageError(f"{sid}: absolute HTTP(S) source URL required")
+        host = (parsed.hostname or "").lower()
+        if (host.endswith((".example", ".invalid", ".test")) or
+                host in {"example.com", "example.org", "example.net", "localhost"}):
+            raise AnalystPackageError(f"{sid}: reserved/example host cannot authenticate match evidence")
         retrieved = _aware(source.get("retrieved_at_utc"), f"{sid}.retrieved_at_utc")
         published = _aware(source.get("published_at_utc"), f"{sid}.published_at_utc")
         if retrieved.timestamp() > cutoff or published.timestamp() > cutoff:
