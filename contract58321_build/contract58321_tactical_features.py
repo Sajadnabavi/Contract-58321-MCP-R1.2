@@ -238,7 +238,7 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
     for name, values in per_match.items():
         features.append({
             "feature_id": f"tactical-{side}-{name}-{_digest(match_ids)[:12]}",
-            "name": name, "value": round(mean(values), 8), "units": "events/match",
+            "name": name, "side": side, "value": round(mean(values), 8), "units": "events/match",
             "sample_size": len(values), "sample_sd": round(stdev(values), 8) if len(values) > 1 else None,
             "match_ids": match_ids, "source_ids": sorted(set(source_ids)),
             "evidence_record_ids": sorted(set(evidence_ids)),
@@ -249,7 +249,7 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
     if xg_values:
         features.append({
             "feature_id": f"tactical-{side}-xg_per_shot-{_digest(match_ids)[:12]}",
-            "name": "xg_per_shot", "value": round(mean(xg_values), 8), "units": "xG/shot",
+            "name": "xg_per_shot", "side": side, "value": round(mean(xg_values), 8), "units": "xG/shot",
             "sample_size": len(xg_values), "sample_sd": round(stdev(xg_values), 8) if len(xg_values) > 1 else None,
             "match_ids": match_ids, "source_ids": sorted(set(source_ids)),
             "evidence_record_ids": sorted(set(evidence_ids)),
@@ -294,7 +294,7 @@ def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
     # These are numeric matchup features, not probability effects; a validated
     # chronological coefficient is still required before changing a forecast.
     if status == "VERIFIED_DERIVED":
-        by_name = {f["name"]: f for f in all_features}
+        by_name = {f"{f.get('side')}_{f['name']}": f for f in all_features if f.get("side")}
         interactions = (
             ("home_set_piece_vs_away_vulnerability", "home", "set_piece_attacks_per_match", "away", "opponent_set_piece_attacks_per_match"),
             ("away_set_piece_vs_home_vulnerability", "away", "set_piece_attacks_per_match", "home", "opponent_set_piece_attacks_per_match"),
