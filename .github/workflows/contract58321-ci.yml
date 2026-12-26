@@ -19,6 +19,17 @@ jobs:
       - run: pip install -r contract58321_build/requirements.txt pytest
       - run: python -m compileall -q contract58321_build
       - run: python -m pytest -q contract58321_build
+      - name: Package tested source for in-environment execution
+        if: success()
+        run: |
+          cd contract58321_build
+          zip -qr "$RUNNER_TEMP/contract58321_build.zip" .
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: contract58321-build-source
+          path: ${{ runner.temp }}/contract58321_build.zip
+          retention-days: 1
   container-build:
     runs-on: ubuntu-latest
     steps:
