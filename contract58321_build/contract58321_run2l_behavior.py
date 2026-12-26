@@ -103,6 +103,9 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
     total_shots = total_goals = 0
     xg_sum = 0.0
     xg_shots = 0
+    goal_transition_complete = True
+    equalizers_after_trailing = 0
+    attacks_after_equalizer = 0
     for row, events, team_id, opponent_id in events_by_match:
         state_actions = {"level": 0, "trailing": 0, "leading": 0}
         opp_shots_leading = 0
@@ -128,8 +131,10 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 total_goals += 1
                 before = event.get("score_state_before")
                 after = event.get("score_state_after")
-                if before == "trailing" and after == "level":
-                    transition_counts["equalizers_after_trailing"] += 1
+                if before not in {"level", "trailing", "leading"} or after not in {"level", "trailing", "leading"}:
+                    goal_transition_complete = False
+                elif before == "trailing" and after == "level":
+                    equalizers_after_trailing += 1
                     equalizer_positions.append(idx)
             if etype in {"shot", "shot_on_target"} and actor == "opponent" and state == "leading":
                 opp_shots_leading += 1
@@ -138,7 +143,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 if direction == "attacking":
                     late_attacking_changes += 1
         for pos in equalizer_positions:
-            transition_counts["attacks_after_equalizer"] += sum(
+            attacks_after_equalizer += sum(
                 1 for event in events[pos + 1:]
                 if _event_team(event, team_id, opponent_id) == "team"
                 and str(event.get("type", "")).lower() in ATTACK_EVENTS
@@ -185,11 +190,34 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
             "method": "Mean explicit provider xG over shots with non-null xG; no imputation.",
             "uncertainty": "Only xG-labelled shots are included; coverage must be reported.",
         })
+    if goal_transition_complete:
+        features.extend([
+            {
+                "feature_id": f"r2l-behavior-{side}-equalizers-after-trailing-{_digest(match_ids)[:12]}",
+                "name": "equalizers_after_trailing_per_match",
+                "value": round(equalizers_after_trailing / len(rows), 8),
+                "units": "equalizers/match", "status": "VERIFIED_DERIVED",
+                "sample_size": len(rows), "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+                "method": "Count of explicit team goals whose score_state_before=trailing and score_state_after=level, divided by five matches.",
+                "uncertainty": "Descriptive five-match count; score-state transition tags must be source-complete.",
+            },
+            {
+                "feature_id": f"r2l-behavior-{side}-attacks-after-equalizer-{_digest(match_ids)[:12]}",
+                "name": "attacks_after_equalizer_per_match",
+                "value": round(attacks_after_equalizer / len(rows), 8),
+                "units": "attacking actions/match", "status": "VERIFIED_DERIVED",
+                "sample_size": len(rows), "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+                "method": "Team shots, big chances and box entries after an explicit trailing-to-level goal while the score remains level, divided by five matches.",
+                "uncertainty": "Descriptive five-match count; no inference when goal transition tags are missing.",
+            },
+        ])
     return features, {
         "match_ids": match_ids, "event_counts": [len(x[1]) for x in events_by_match],
         "observed_state_matches": {k: len(v) for k, v in observed_state_matches.items()},
-        "transition_counts": transition_counts, "shots": total_shots, "goals": total_goals,
-        "xg_coverage_shots": xg_shots,
+        "transition_counts": {"equalizers_after_trailing": equalizers_after_trailing,
+                              "attacks_after_equalizer": attacks_after_equalizer},
+        "shots": total_shots, "goals": total_goals, "xg_coverage_shots": xg_shots,
+        "goal_transition_state_complete": goal_transition_complete,
     }
 
 
