@@ -453,6 +453,8 @@ def execute_dual_run_pipeline(
             raise DualRunGateError("RUN2L: behavioral feature is in lineage but absent from the actual stateful engine input")
         if not set(feature["evidence_record_ids"]).issubset(set(parameter.get("evidence_record_ids", []))):
             raise DualRunGateError("RUN2L: behavioral parameter lost its five-match evidence lineage")
+        if not set(feature["source_ids"]).issubset(set(parameter.get("source_ids", []))):
+            raise DualRunGateError("RUN2L: behavioral parameter lost its source-ledger lineage")
         consumed_behavior_ids.append(feature["feature_id"])
     if consumed_behavior_ids and set(consumed_behavior_ids) != set(behavioral_feature_ids):
         raise DualRunGateError("RUN2L: not all derived behavioral features were consumed")
