@@ -6,6 +6,7 @@ execution is fail-closed and requires complete provenance-bearing inputs.
 """
 from __future__ import annotations
 import os, json, traceback, hashlib, hmac
+from datetime import datetime, timezone
 from dataclasses import fields, asdict, is_dataclass
 from typing import Any
 from pathlib import Path
@@ -200,7 +201,16 @@ def execute_analyst_packages(args: dict) -> dict:
                 }
                 for field, expected in comparisons.items():
                     actual = target.get(field) if field != "date" else target.get("date") or target.get("kickoff_utc")
-                    if actual != expected:
+                    if field == "date":
+                        try:
+                            actual_dt = datetime.fromisoformat(str(actual).replace("Z", "+00:00")).astimezone(timezone.utc)
+                            expected_dt = datetime.fromisoformat(str(expected).replace("Z", "+00:00")).astimezone(timezone.utc)
+                            equal = actual_dt == expected_dt
+                        except Exception:
+                            equal = False
+                    else:
+                        equal = actual == expected
+                    if not equal:
                         raise ValueError(f"{label}:{match_id}: {field} differs between analyst package and engine manifest")
         consumers = manifest.get("engine_consumers") or {}
         bindings = manifest.get("engine_input_bindings") or {}
