@@ -210,6 +210,16 @@ def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapp
             "used_match_ids": sorted(used)}
 
 
+def _contains_behavior_binding(node: Any, feature_id: str, value: float) -> bool:
+    if isinstance(node, Mapping):
+        if node.get("feature_id") == feature_id and isinstance(node.get("value"), (int, float)) and not isinstance(node.get("value"), bool):
+            return float(node["value"]) == float(value)
+        return any(_contains_behavior_binding(v, feature_id, value) for v in node.values())
+    if isinstance(node, (list, tuple)):
+        return any(_contains_behavior_binding(v, feature_id, value) for v in node)
+    return False
+
+
 def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_ids: set[str]) -> tuple[str, list[str], str]:
     if not isinstance(payload, Mapping):
         raise DualRunGateError(f"{label}: simulation payload missing")
@@ -436,6 +446,11 @@ def execute_dual_run_pipeline(
         parameter = matches[0]
         if float(parameter.get("value")) != float(feature["value"]):
             raise DualRunGateError("RUN2L: behavioral feature value differs from consumed parameter value")
+        if parameter.get("consumer") != "stateful_tactical_mc":
+            raise DualRunGateError("RUN2L: behavioral features must target the stateful_tactical_mc consumer")
+        stateful_input = r2_payload["engines"]["stateful_tactical_mc"]["input"]
+        if not _contains_behavior_binding(stateful_input, feature["feature_id"], feature["value"]):
+            raise DualRunGateError("RUN2L: behavioral feature is in lineage but absent from the actual stateful engine input")
         if not set(feature["evidence_record_ids"]).issubset(set(parameter.get("evidence_record_ids", []))):
             raise DualRunGateError("RUN2L: behavioral parameter lost its five-match evidence lineage")
         consumed_behavior_ids.append(feature["feature_id"])
