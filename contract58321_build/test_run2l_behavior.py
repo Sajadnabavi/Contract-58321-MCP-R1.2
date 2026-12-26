@@ -12,10 +12,13 @@ def make_rows(side, base):
             {"event_id": f"{base}-{i}-1", "minute": 10, "team_id": 1 if home_side else 2,
              "type": "shot", "score_home": own_before if home_side else opp_before,
              "score_away": opp_before if home_side else own_before, "xg": 0.12},
-            {"event_id": f"{base}-{i}-2", "minute": 80, "team_id": 1 if home_side else 2,
+            {"event_id": f"{base}-{i}-2", "minute": 50, "team_id": 1 if home_side else 2,
+             "type": "goal", "score_home": 1, "score_away": 1,
+             "score_state_before": "trailing", "score_state_after": "level"},
+            {"event_id": f"{base}-{i}-3", "minute": 80, "team_id": 1 if home_side else 2,
              "type": "substitution", "change_direction": "attacking",
              "score_home": 1, "score_away": 1},
-            {"event_id": f"{base}-{i}-3", "minute": 88, "team_id": 1 if home_side else 2,
+            {"event_id": f"{base}-{i}-4", "minute": 88, "team_id": 1 if home_side else 2,
              "type": "big_chance", "score_home": 1, "score_away": 1},
         ]
         rows.append({"match_id": f"{base}-{i}", "venue": side, "team_id": 1 if home_side else 2,
@@ -29,8 +32,10 @@ class Run2LBehaviorTests(unittest.TestCase):
         out = build_run2l_behavior_features(make_rows("home", "H"), make_rows("away", "A"))
         self.assertEqual(out["status"], "VERIFIED_DERIVED")
         self.assertEqual(out["match_count"], {"home_team_home": 5, "away_team_away": 5})
-        self.assertEqual(len(out["features"]), 14)
+        self.assertEqual(len(out["features"]), 18)
         self.assertTrue(all(x["sample_size"] == 5 for x in out["features"]))
+        self.assertIn("equalizers_after_trailing_per_match", {x["name"] for x in out["features"]})
+        self.assertIn("attacks_after_equalizer_per_match", {x["name"] for x in out["features"]})
         self.assertEqual(len({x["feature_id"] for x in out["features"]}), len(out["features"]))
 
     def test_missing_event_timeline_does_not_become_zero(self):
