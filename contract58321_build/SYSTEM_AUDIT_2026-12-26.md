@@ -76,3 +76,21 @@ The native score core is an independent-Poisson baseline. The stateful/event bra
 Current release classification: BASE MCP SERVICE LIVE; RESULTS-ONLY ESTIMATES AVAILABLE; FULL FOUR-ENGINE REAL-MATCH FORECAST NOT ACCEPTED.
 
 No code test, successful health check, or deployment status alone is evidence of improved match-prediction accuracy.
+
+## Follow-up correction — CI failure diagnosis (2026-12-27)
+
+The failed CI run 52004148520 was inspected at job-log level. The container-build job passed and 160 tests passed; one native Run2-L tie test failed because its second fixture did not actually encode a tie: it supplied P(1)=0.20, P(X)=0.40, P(2)=0.40, then removed X, leaving P(2)>P(1). The expected value "1" was therefore inconsistent with the test input. The test was corrected to use a separate vector P(1)=0.40, P(X)=0.20, P(2)=0.40 for the Run1=X case. The production selector was not changed because its stable class order correctly selects "1" when the two non-draw survivors are tied.
+
+This test correction is committed separately. It is not evidence that the broader production blockers above have been resolved. CI and Render acceptance for the correction must be checked independently.
+
+## Non-negotiable execution policy clarification
+
+A missing provider field, missing optional source, or absent exact T-10 snapshot must not automatically prevent the system from executing every other defensible computation. The system must:
+- retrieve and analyze the mandatory five-match samples itself for Run1 and independently for Run2-L;
+- derive numeric results-only features from actual match records where available;
+- build only evidence-backed estimates for unavailable fields, with source match IDs, transformation, sample size and uncertainty;
+- execute every engine branch whose required inputs can be validly constructed, while recording unsupported sub-branches as PARTIAL/UNKNOWN;
+- preserve a results-only/partial forecast route when exact T-10 or advanced player/tactical fields are absent, without relabelling that output as a complete four-engine/T-10 execution;
+- report a hard stop only when the minimum inputs for the specific calculation itself cannot be recovered or defensibly estimated.
+
+The current implementation still does not satisfy this end-to-end policy for all four engines. In particular, AMD263 is not registered in the MCP bridge and raw-match-to-four-engine feature construction is not qualified. Those are implementation tasks, not acceptable reasons to abandon the five-match results-only analysis.
