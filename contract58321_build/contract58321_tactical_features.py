@@ -92,6 +92,11 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
         "attacks_while_leading_per_match": [], "defensive_actions_per_match": [],
         "goals_after_trailing_per_match": [], "goals_conceded_after_leading_per_match": [],
         "lead_lost_per_match": [],
+        "opponent_attacks_per_match": [], "opponent_box_entries_per_match": [],
+        "opponent_big_chances_per_match": [], "opponent_set_piece_attacks_per_match": [],
+        "opponent_counterattack_attacks_per_match": [], "opponent_cross_attacks_per_match": [],
+        "opponent_goals_per_match": [], "opponent_set_piece_goals_per_match": [],
+        "own_goals_per_match": [], "own_set_piece_goals_per_match": [],
     }
     source_ids, evidence_ids, match_ids = [], [], []
     xg_values = []
@@ -154,6 +159,21 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
                     counts["attacks_while_trailing_per_match"] += 1
                 else:
                     counts["attacks_while_leading_per_match"] += 1
+            if actor == "opponent" and etype in ATTACK_TYPES:
+                counts["opponent_attacks_per_match"] += 1
+                if etype == "box_entry":
+                    counts["opponent_box_entries_per_match"] += 1
+                elif etype == "big_chance":
+                    counts["opponent_big_chances_per_match"] += 1
+                mechanism = str(event.get("mechanism", "unknown")).lower()
+                if mechanism not in MECHANISMS:
+                    raise TacticalEvidenceError(f"unknown opponent attack mechanism: {mechanism}")
+                if mechanism == "set_piece":
+                    counts["opponent_set_piece_attacks_per_match"] += 1
+                elif mechanism == "counterattack":
+                    counts["opponent_counterattack_attacks_per_match"] += 1
+                elif mechanism == "cross":
+                    counts["opponent_cross_attacks_per_match"] += 1
             if actor == "opponent" and etype in {"shot", "shot_on_target"}:
                 key = {"leading": "opponent_shots_while_leading_per_match",
                        "level": "opponent_shots_while_level_per_match",
@@ -164,11 +184,24 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
             if etype == "goal":
                 before = event.get("score_state_before")
                 after = event.get("score_state_after")
+                mechanism = str(event.get("mechanism", "unknown")).lower()
+                if mechanism not in MECHANISMS:
+                    raise TacticalEvidenceError(f"unknown goal mechanism: {mechanism}")
+                if actor == "team":
+                    counts["own_goals_per_match"] += 1
+                    if mechanism == "set_piece":
+                        counts["own_set_piece_goals_per_match"] += 1
+                elif actor == "opponent":
+                    counts["opponent_goals_per_match"] += 1
+                    if mechanism == "set_piece":
+                        counts["opponent_set_piece_goals_per_match"] += 1
                 if before in STATES and after in STATES:
                     transition_coverage += 1
                     if actor == "team" and before == "trailing" and after == "level":
                         trailing_goals += 1
-                    if actor == "opponent" and before == "leading" and after == "level":
+                    # A lost lead includes conceding the equalizer OR going directly
+                    # from a lead to trailing; do not miss the latter transition.
+                    if actor == "opponent" and before == "leading" and after in {"level", "trailing"}:
                         conceded_after_lead += 1
                         lead_lost = True
         counts["goals_after_trailing_per_match"] = float(trailing_goals)
@@ -232,6 +265,37 @@ def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
         sides[key] = {"status": "VERIFIED_DERIVED", "coverage": coverage}
         all_features.extend(features)
     status = "VERIFIED_DERIVED" if len(sides) == 2 and all(x.get("status") == "VERIFIED_DERIVED" for x in sides.values()) else "PARTIAL_EVENT_COVERAGE"
+    # Explicit attack-vulnerability interactions: the attacking team's observed
+    # mechanism rate is paired with the opponent's observed concession rate.
+    # These are numeric matchup features, not probability effects; a validated
+    # chronological coefficient is still required before changing a forecast.
+    if status == "VERIFIED_DERIVED":
+        by_name = {f["name"]: f for f in all_features}
+        interactions = (
+            ("home_set_piece_vs_away_vulnerability", "home", "set_piece_attacks_per_match", "away", "opponent_set_piece_attacks_per_match"),
+            ("away_set_piece_vs_home_vulnerability", "away", "set_piece_attacks_per_match", "home", "opponent_set_piece_attacks_per_match"),
+            ("home_cross_vs_away_vulnerability", "home", "cross_attacks_per_match", "away", "opponent_cross_attacks_per_match"),
+            ("away_cross_vs_home_vulnerability", "away", "cross_attacks_per_match", "home", "opponent_cross_attacks_per_match"),
+            ("home_counter_vs_away_vulnerability", "home", "counterattack_attacks_per_match", "away", "opponent_counterattack_attacks_per_match"),
+            ("away_counter_vs_home_vulnerability", "away", "counterattack_attacks_per_match", "home", "opponent_counterattack_attacks_per_match"),
+        )
+        for name, attack_side, attack_key, defense_side, defense_key in interactions:
+            attack = by_name.get(f"{attack_side}_{attack_key}")
+            defense = by_name.get(f"{defense_side}_{defense_key}")
+            if attack and defense:
+                ids = sorted(set(attack["match_ids"] + defense["match_ids"]))
+                all_features.append({
+                    "feature_id": f"tactical-matchup-{name}-{_digest(ids)[:12]}",
+                    "name": name, "value": round(float(attack["value"]) * float(defense["value"]), 8),
+                    "units": "(attacks/match)*(concessions/match)",
+                    "sample_size": min(int(attack["sample_size"]), int(defense["sample_size"])),
+                    "sample_sd": None, "match_ids": ids,
+                    "source_ids": sorted(set(attack["source_ids"] + defense["source_ids"])),
+                    "evidence_record_ids": sorted(set(attack["evidence_record_ids"] + defense["evidence_record_ids"])),
+                    "method": "Product of independently derived five-match attacking mechanism frequency and opposing defensive concession frequency.",
+                    "uncertainty": "Interaction of two five-match descriptive samples; not a calibrated goal or 1X2 effect.",
+                    "status": "VERIFIED_DERIVED",
+                })
     # Do not let a one-sided tactical sample influence a two-team matchup forecast.
     if status != "VERIFIED_DERIVED":
         all_features = []
