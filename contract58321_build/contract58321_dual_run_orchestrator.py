@@ -261,8 +261,57 @@ def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, mo
     return run_id, {k: float(probs[k]) for k in CLASSES}
 
 
-def _select(vector: Mapping[str, float]) -> str:
-    return max(CLASSES, key=lambda k: (vector[k], k == "X"))
+def _validate_probability_vector(vector: Mapping[str, float], label: str) -> dict[str, float]:
+    if not isinstance(vector, Mapping) or set(vector) != set(CLASSES):
+        raise DualRunGateError(f"{label}: complete 1/X/2 probability vector required")
+    values = {k: float(vector[k]) for k in CLASSES}
+    if any(not math.isfinite(v) or v < 0 or v > 1 for v in values.values()):
+        raise DualRunGateError(f"{label}: probabilities must be finite and in [0,1]")
+    if abs(sum(values.values()) - 1.0) > 1e-8:
+        raise DualRunGateError(f"{label}: probability vector must sum to one")
+    return values
+
+
+def _select_run1_class(vector: Mapping[str, float], draw_preference_band: float = 0.03) -> str:
+    """Run1: largest class probability, with the contract's <=3pp draw preference."""
+    values = _validate_probability_vector(vector, "RUN1")
+    if max(values.values()) - min(values.values()) <= draw_preference_band:
+        return "X"
+    return max(CLASSES, key=lambda k: values[k])
+
+
+def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> tuple[str, dict]:
+    """Run2-L: select only the most probable of the two retained classes.
+
+    The full independent vector is validated and retained before Hard-Zero. The
+    removed Run1 class is excluded only from this final choice; no automatic
+    opposite-class rule or Run1 probability is used to choose the survivor.
+    """
+    if removed_class not in CLASSES:
+        raise DualRunGateError("RUN2L: invalid frozen Run1 class")
+    values = _validate_probability_vector(vector, "RUN2L pre-Hard-Zero")
+    retained = [k for k in CLASSES if k != removed_class]
+    surviving_mass = sum(values[k] for k in retained)
+    if surviving_mass <= 0:
+        raise DualRunGateError("RUN2L: no surviving probability mass after Hard-Zero")
+    conditional = {k: (values[k] / surviving_mass if k in retained else 0.0) for k in CLASSES}
+    # Strictly choose the larger conditional probability. Exact ties are
+    # resolved deterministically in favor of X, never by blindly opposing Run1.
+    selected = max(retained, key=lambda k: (conditional[k], k == "X"))
+    runner_up = next(k for k in retained if k != selected)
+    audit = {
+        "removed_run1_class": removed_class,
+        "retained_classes": retained,
+        "pre_hard_zero_probabilities": values,
+        "surviving_mass_before_normalization": surviving_mass,
+        "conditional_probabilities": conditional,
+        "selected_class": selected,
+        "runner_up_class": runner_up,
+        "selection_margin_percentage_points": round((conditional[selected] - conditional[runner_up]) * 100.0, 10),
+        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_CLASS_PROBABILITY",
+        "automatic_opposite_selection": False,
+    }
+    return selected, {"conditional": conditional, "audit": audit}
 
 
 def execute_dual_run_pipeline(
@@ -304,7 +353,7 @@ def execute_dual_run_pipeline(
     events.append("RUN1_ENGINEERING_AND_MONTE_CARLO_PAYLOAD_BUILT")
     r1_ack = simulate_on_server("RUN1", r1_payload, r1_input_manifest)
     r1_server_id, r1_probs = _verify_server_ack(r1_ack, "RUN1", r1_hash, r1_model, r1_manifest_hash)
-    r1_class = _select(r1_probs)
+    r1_class = _select_run1_class(r1_probs)
     r1_artifact = RunArtifact("RUN1", r1_meta["acquisition_id"], r1_analysis_meta["analysis_id"],
                               tuple(r1_params), r1_hash, r1_server_id, r1_model, r1_probs)
     freeze = {"selected_class": r1_class, "payload_sha256": r1_hash,
@@ -367,12 +416,8 @@ def execute_dual_run_pipeline(
     events.append("RUN2L_SERVER_CONSUMPTION_VERIFIED")
 
     # Hard-Zero occurs only after the independent full Run2-L vector is captured.
-    retained = [k for k in CLASSES if k != r1_class]
-    denominator = sum(r2_probs[k] for k in retained)
-    if denominator <= 0:
-        raise DualRunGateError("Run2-L has no retained probability mass after Hard-Zero")
-    conditional = {k: (0.0 if k == r1_class else r2_probs[k] / denominator) for k in CLASSES}
-    r2_class = _select(conditional)
+    r2_class, run2l_selection = _select_run2l_survivor(r2_probs, r1_class)
+    conditional = run2l_selection["conditional"]
     events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
     events.append("RUN2L_HARD_ZERO_APPLIED")
     return {
@@ -387,12 +432,12 @@ def execute_dual_run_pipeline(
         "run1_freeze": freeze,
         "run1_postmortem": dict(pm),
         "run2l": {"status": "SERVER_CONSUMPTION_VERIFIED", "pre_hard_zero_probabilities": r2_probs,
-                  "conditional_probabilities": conditional, "selected_class": r2_class,
+                  "conditional_probabilities": conditional, "selection_audit": run2l_selection["audit"], "selected_class": r2_class,
                   "removed_class": r1_class, "payload_sha256": r2_hash,
                   "server_run_id": r2_server_id, "model_version": r2_model,
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"]},
-        "double_chance_union": sorted({r1_class, r2_class}),
+        "double_chance_union": [k for k in CLASSES if k in {r1_class, r2_class}],
         "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
                   "run2l_source_ids": r2_meta["source_ids"],
                   "run1_raw_payload_sha256": r1_meta["raw_payload_sha256"],
