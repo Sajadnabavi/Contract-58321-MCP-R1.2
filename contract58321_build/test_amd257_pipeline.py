@@ -137,7 +137,8 @@ def test_openligadb_rejects_snapshot_outside_strict_t10_window():
         clock.fromtimestamp = datetime.fromtimestamp
         try:
             pipeline.run_pipeline(10, 20, kickoff, mc_samples=100,
-                                  provider="openligadb", league_shortcut="bl1", season=2026)
+                                  provider="openligadb", league_shortcut="bl1", season=2026,
+                                  allow_partial_non_t10=False)
         except ProviderError as exc:
             assert "strict capture window" in str(exc)
         else:
