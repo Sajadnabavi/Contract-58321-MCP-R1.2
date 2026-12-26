@@ -207,3 +207,22 @@ def test_estimated_parameters_require_sample_size_and_uncertainty():
     p["parameter_lineage"][0]["evidence_status"] = "ESTIMATED_VALID"
     with pytest.raises(DualRunGateError, match="sample_size and explicit uncertainty"):
         _validate_payload(p, "RUN1", {"record-RUN1"})
+
+
+def test_run1_freeze_applies_contract_draw_preference():
+    from contract58321_dual_run_orchestrator import _select_run1
+    assert _select_run1({"1": 0.34, "X": 0.33, "2": 0.33}) == "X"
+    assert _select_run1({"1": 0.42, "X": 0.40, "2": 0.18}) == "1"
+    assert _select_run1({"1": 0.36, "X": 0.34, "2": 0.30}) == "X"
+
+
+def test_run1_draw_preference_is_inclusive_at_three_percentage_points():
+    from contract58321_dual_run_orchestrator import _select_run1
+    assert _select_run1({"1": 0.36, "X": 0.34, "2": 0.30}) == "X"
+
+
+def test_run1_selector_rejects_invalid_probability_vector():
+    from contract58321_dual_run_orchestrator import _select_run1, DualRunGateError
+    import pytest
+    with pytest.raises(DualRunGateError):
+        _select_run1({"1": 0.5, "X": 0.4, "2": 0.2})
