@@ -63,11 +63,26 @@ def payload(label, seed, analysis_artifact=None):
                           "value": 1.25, "evidence_record_ids": [f"record-{label}"]}]
     if label == "RUN2L" and analysis_artifact:
         for feature in analysis_artifact.get("behavioral_analysis", {}).get("features", []):
+            coefficient_id = f"calibrated-{feature['name']}"
+            coefficient_value = 0.01
             parameter_lineage.append({
                 "parameter_id": f"param-{feature['feature_id']}",
-                "feature_id": feature["feature_id"], "method": feature["method"],
+                "feature_id": feature["feature_id"], "method": "feature multiplied by chronologically validated coefficient",
                 "consumer": "stateful_tactical_mc", "evidence_status": "VERIFIED_DERIVED",
-                "value": feature["value"], "evidence_record_ids": feature["evidence_record_ids"],
+                "value": feature["value"] * coefficient_value, "coefficient_id": coefficient_id,
+                "behavior_transform": {
+                    "coefficient_id": coefficient_id, "coefficient_value": coefficient_value,
+                    "training_cutoff_utc": "2025-12-31T23:59:59Z",
+                    "holdout_start_utc": "2026-01-01T00:00:00Z",
+                    "holdout_end_utc": "2026-06-30T23:59:59Z",
+                    "n_train": 5000, "n_holdout": 1000,
+                    "baseline_brier": 0.25, "candidate_brier": 0.24,
+                    "baseline_log_loss": 0.70, "candidate_log_loss": 0.68,
+                    "minimum_improvement": 0.005,
+                    "target_definition": "synthetic test target",
+                    "validation_model_version": "synthetic-test-v1",
+                },
+                "evidence_record_ids": feature["evidence_record_ids"],
                 "source_ids": feature["source_ids"],
             })
     engines = {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES}
@@ -75,7 +90,8 @@ def payload(label, seed, analysis_artifact=None):
         engines["stateful_tactical_mc"]["input"]["behavioral_features"] = [
             {"feature_id": feature["feature_id"],
              "parameter_id": f"param-{feature['feature_id']}",
-             "value": feature["value"]}
+             "coefficient_id": f"calibrated-{feature['name']}",
+             "value": feature["value"] * 0.01}
             for feature in analysis_artifact.get("behavioral_analysis", {}).get("features", [])
         ]
     return {
