@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from contract58321_run2l_behavior import build_run2l_behavior_features
+from contract58321_tactical_features import build_tactical_features
 
 ENGINES = (
     "native_score_core",
@@ -436,7 +437,12 @@ def execute_dual_run_pipeline(
     r1_meta = _validate_bundle(r1_bundle, "RUN1", kickoff)
     r1_samples = _sample_gate(r1_bundle, "RUN1", kickoff)
     events.append("RUN1_ACQUIRED")
-    r1_analysis = analyze("RUN1", r1_bundle, r1_samples)
+    r1_analysis = dict(analyze("RUN1", r1_bundle, r1_samples))
+    r1_tactical = build_tactical_features("RUN1", r1_bundle.get("samples") or {})
+    r1_analysis["tactical_analysis"] = r1_tactical
+    r1_analysis["derived_feature_ids"] = list(r1_analysis.get("derived_feature_ids", [])) + [
+        str(x["feature_id"]) for x in r1_tactical.get("features", [])
+    ]
     r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
     events.append("RUN1_FIVE_MATCH_ANALYSIS")
     r1_payload = build_payload("RUN1", r1_bundle, r1_analysis)
@@ -489,9 +495,12 @@ def execute_dual_run_pipeline(
     )
     r2_analysis = dict(r2_analysis)
     r2_analysis["behavioral_analysis"] = r2_behavior
+    r2_tactical = build_tactical_features("RUN2L", r2_bundle.get("samples") or {})
+    r2_analysis["tactical_analysis"] = r2_tactical
     existing_feature_ids = list(r2_analysis.get("derived_feature_ids", []))
     behavioral_feature_ids = [str(x["feature_id"]) for x in r2_behavior.get("features", [])]
-    r2_analysis["derived_feature_ids"] = existing_feature_ids + behavioral_feature_ids
+    tactical_feature_ids = [str(x["feature_id"]) for x in r2_tactical.get("features", [])]
+    r2_analysis["derived_feature_ids"] = existing_feature_ids + behavioral_feature_ids + tactical_feature_ids
     r2_analysis_meta = _validate_analysis(r2_analysis, "RUN2L", r2_samples)
     if r2_analysis_meta["analysis_id"] == r1_analysis_meta["analysis_id"]:
         raise DualRunGateError("Run2-L must have a new independent analysis ID")
@@ -566,6 +575,9 @@ def execute_dual_run_pipeline(
         "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
                     "match_scope": "90_MINUTES_PLUS_STOPPAGE"},
         "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
+                 "tactical_analysis": r1_tactical,
+                 "tactical_feature_ids_derived": [str(x["feature_id"]) for x in r1_tactical.get("features", [])],
+                 "tactical_forecast_effect_status": r1_tactical.get("forecast_effect_status"),
                  "selected_class": r1_class, "payload_sha256": r1_hash,
                  "server_run_id": r1_server_id, "model_version": r1_model,
                  "input_manifest_sha256": r1_manifest_hash,
@@ -580,7 +592,10 @@ def execute_dual_run_pipeline(
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"],
                   "t10_status": r2_meta["t10"], "behavioral_analysis": r2_behavior,
-                  "behavioral_feature_ids_consumed": consumed_behavior_ids},
+                  "behavioral_feature_ids_consumed": consumed_behavior_ids,
+                  "tactical_analysis": r2_tactical,
+                  "tactical_feature_ids_derived": tactical_feature_ids,
+                  "tactical_forecast_effect_status": r2_tactical.get("forecast_effect_status")},
         "double_chance_union": [k for k in CLASSES if k in {r1_class, r2_class}],
         "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
                   "run2l_source_ids": r2_meta["source_ids"],
@@ -590,5 +605,8 @@ def execute_dual_run_pipeline(
                   "server_acknowledgement_and_consumption_verified": True,
                   "run2l_behavioral_features_consumed": consumed_behavior_ids,
                   "run2l_behavioral_coverage_status": r2_behavior.get("status"),
+                  "run1_tactical_coverage_status": r1_tactical.get("status"),
+                  "run2l_tactical_coverage_status": r2_tactical.get("status"),
+                  "tactical_features_are_descriptive_until_validated_coefficients": True,
                   "t10_qualification": "VERIFIED_EXACT_T10" if t10_verified else "PARTIAL_T10_UNAVAILABLE"},
     }

@@ -1,0 +1,242 @@
+"""Contract 58321 mandatory tactical/competitive feature extraction.
+
+Extracts descriptive, provenance-bearing numeric features from complete event timelines.
+It never infers coach intent, fills missing events with zero, or invents goal-rate coefficients.
+Only a separately validated coefficient registry may turn these features into forecast effects.
+"""
+from __future__ import annotations
+
+from hashlib import sha256
+import json
+import math
+from statistics import mean, stdev
+from typing import Any, Mapping, Sequence
+
+ATTACK_TYPES = {"shot", "shot_on_target", "big_chance", "box_entry"}
+DEFENCE_TYPES = {"tackle", "interception", "block", "clearance", "recovery"}
+MECHANISMS = {"set_piece", "counterattack", "cross", "positional", "direct", "unknown"}
+STATES = {"level", "leading", "trailing"}
+
+
+class TacticalEvidenceError(ValueError):
+    """Malformed or insufficient source-backed tactical evidence."""
+
+
+def _digest(value: Any) -> str:
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
+
+
+def _utc(value: Any) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise TacticalEvidenceError("match_utc must be timezone-aware ISO-8601")
+    from datetime import datetime, timezone
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise TacticalEvidenceError("invalid match_utc") from exc
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise TacticalEvidenceError("match_utc must include timezone")
+    return dt.astimezone(timezone.utc).isoformat()
+
+
+def _validate_rows(rows: Sequence[Mapping[str, Any]], venue: str, side: str) -> tuple[list[Mapping[str, Any]], list[str]]:
+    if not isinstance(rows, (list, tuple)) or len(rows) < 5:
+        return [], ["FIVE_MATCH_SAMPLE_MISSING"]
+    chosen = list(rows[:5])
+    ids, missing = [], []
+    times = []
+    for row in chosen:
+        if not isinstance(row, Mapping):
+            raise TacticalEvidenceError(f"{side}: malformed match record")
+        mid = str(row.get("match_id", "")).strip()
+        if not mid or mid in ids:
+            raise TacticalEvidenceError(f"{side}: five distinct match IDs required")
+        ids.append(mid)
+        if venue and str(row.get("venue", "")).lower() != venue:
+            raise TacticalEvidenceError(f"{side}: expected {venue} venue sample")
+        times.append(_utc(row.get("match_utc")))
+        if not row.get("source_id") or not row.get("evidence_record_id"):
+            raise TacticalEvidenceError(f"{side}:{mid}: source and evidence record IDs required")
+        if row.get("events_complete") is not True or not isinstance(row.get("events"), list) or not row.get("events"):
+            missing.append(mid)
+    if times != sorted(times, reverse=True) or len(set(times)) != 5:
+        raise TacticalEvidenceError(f"{side}: five matches must be newest-first with distinct timestamps")
+    return chosen, missing
+
+
+def _state(event: Mapping[str, Any], is_home: bool) -> str:
+    h, a = event.get("score_home"), event.get("score_away")
+    if isinstance(h, bool) or isinstance(a, bool) or not isinstance(h, int) or not isinstance(a, int) or min(h, a) < 0:
+        raise TacticalEvidenceError("every recognized tactical event needs explicit integer score_home/score_away")
+    own, opp = (h, a) if is_home else (a, h)
+    return "level" if own == opp else ("leading" if own > opp else "trailing")
+
+
+def _event_team(event: Mapping[str, Any], team_id: Any, opponent_id: Any) -> str | None:
+    if event.get("team_id") == team_id:
+        return "team"
+    if opponent_id is not None and event.get("team_id") == opponent_id:
+        return "opponent"
+    return None
+
+
+def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> tuple[list[dict], dict]:
+    per_match: dict[str, list[float]] = {
+        "attacks_per_match": [], "shots_per_match": [], "box_entries_per_match": [],
+        "big_chances_per_match": [], "set_piece_attacks_per_match": [],
+        "counterattack_attacks_per_match": [], "cross_attacks_per_match": [],
+        "opponent_shots_while_leading_per_match": [],
+        "opponent_shots_while_level_per_match": [],
+        "opponent_shots_while_trailing_per_match": [],
+        "attacks_while_level_per_match": [], "attacks_while_trailing_per_match": [],
+        "attacks_while_leading_per_match": [], "defensive_actions_per_match": [],
+        "goals_after_trailing_per_match": [], "goals_conceded_after_leading_per_match": [],
+        "lead_lost_per_match": [],
+    }
+    source_ids, evidence_ids, match_ids = [], [], []
+    xg_values = []
+    transition_coverage = 0
+    event_coverage = []
+    for row in rows:
+        mid = str(row["match_id"])
+        match_ids.append(mid)
+        source_ids.append(str(row["source_id"]))
+        evidence_ids.append(str(row["evidence_record_id"]))
+        team_id, opponent_id = row.get("team_id"), row.get("opponent_team_id")
+        if team_id is None:
+            raise TacticalEvidenceError(f"{side}:{mid}: team_id missing")
+        events = row["events"]
+        if any(not isinstance(e, Mapping) for e in events):
+            raise TacticalEvidenceError(f"{side}:{mid}: malformed event")
+        events = sorted(events, key=lambda e: (float(e.get("minute", -1)), str(e.get("event_id", ""))))
+        counts = {k: 0.0 for k in per_match}
+        previous_state = "level"
+        had_lead = False
+        lead_lost = False
+        trailing_goals = 0
+        conceded_after_lead = 0
+        for event in events:
+            etype = str(event.get("type", "")).lower()
+            if etype not in ATTACK_TYPES | DEFENCE_TYPES | {"goal"}:
+                continue
+            minute = event.get("minute")
+            if isinstance(minute, bool) or not isinstance(minute, (int, float)) or not 0 <= minute <= 130:
+                raise TacticalEvidenceError(f"{side}:{mid}: invalid event minute")
+            state = _state(event, is_home)
+            actor = _event_team(event, team_id, opponent_id)
+            if actor == "team" and state == "leading":
+                had_lead = True
+            if actor == "team" and etype in ATTACK_TYPES:
+                counts["attacks_per_match"] += 1
+                if etype in {"shot", "shot_on_target"}:
+                    counts["shots_per_match"] += 1
+                    if event.get("xg") is not None:
+                        xg = float(event["xg"])
+                        if not math.isfinite(xg) or not 0 <= xg <= 1:
+                            raise TacticalEvidenceError("xG must be finite and in [0,1]")
+                        xg_values.append(xg)
+                if etype == "box_entry":
+                    counts["box_entries_per_match"] += 1
+                if etype == "big_chance":
+                    counts["big_chances_per_match"] += 1
+                mechanism = str(event.get("mechanism", "unknown")).lower()
+                if mechanism not in MECHANISMS:
+                    raise TacticalEvidenceError(f"unknown attack mechanism: {mechanism}")
+                if mechanism == "set_piece":
+                    counts["set_piece_attacks_per_match"] += 1
+                elif mechanism == "counterattack":
+                    counts["counterattack_attacks_per_match"] += 1
+                elif mechanism == "cross":
+                    counts["cross_attacks_per_match"] += 1
+                if state == "level":
+                    counts["attacks_while_level_per_match"] += 1
+                elif state == "trailing":
+                    counts["attacks_while_trailing_per_match"] += 1
+                else:
+                    counts["attacks_while_leading_per_match"] += 1
+            if actor == "opponent" and etype in {"shot", "shot_on_target"}:
+                key = {"leading": "opponent_shots_while_leading_per_match",
+                       "level": "opponent_shots_while_level_per_match",
+                       "trailing": "opponent_shots_while_trailing_per_match"}[state]
+                counts[key] += 1
+            if actor == "team" and etype in DEFENCE_TYPES:
+                counts["defensive_actions_per_match"] += 1
+            if etype == "goal":
+                before = event.get("score_state_before")
+                after = event.get("score_state_after")
+                if before in STATES and after in STATES:
+                    transition_coverage += 1
+                    if actor == "team" and before == "trailing" and after == "level":
+                        trailing_goals += 1
+                    if actor == "opponent" and before == "leading" and after == "level":
+                        conceded_after_lead += 1
+                        lead_lost = True
+        counts["goals_after_trailing_per_match"] = float(trailing_goals)
+        counts["goals_conceded_after_leading_per_match"] = float(conceded_after_lead)
+        counts["lead_lost_per_match"] = float(lead_lost)
+        for key in per_match:
+            per_match[key].append(counts[key])
+        event_coverage.append(len(events))
+    features = []
+    for name, values in per_match.items():
+        features.append({
+            "feature_id": f"tactical-{side}-{name}-{_digest(match_ids)[:12]}",
+            "name": name, "value": round(mean(values), 8), "units": "events/match",
+            "sample_size": len(values), "sample_sd": round(stdev(values), 8) if len(values) > 1 else None,
+            "match_ids": match_ids, "source_ids": sorted(set(source_ids)),
+            "evidence_record_ids": sorted(set(evidence_ids)),
+            "method": "Arithmetic mean of explicit event counts across the five most recent eligible match timelines; no missing-event imputation.",
+            "uncertainty": "Five-match descriptive sample; sample SD is not a calibrated forecast interval.",
+            "status": "VERIFIED_DERIVED",
+        })
+    if xg_values:
+        features.append({
+            "feature_id": f"tactical-{side}-xg_per_shot-{_digest(match_ids)[:12]}",
+            "name": "xg_per_shot", "value": round(mean(xg_values), 8), "units": "xG/shot",
+            "sample_size": len(xg_values), "sample_sd": round(stdev(xg_values), 8) if len(xg_values) > 1 else None,
+            "match_ids": match_ids, "source_ids": sorted(set(source_ids)),
+            "evidence_record_ids": sorted(set(evidence_ids)),
+            "method": "Mean provider-labelled xG for shots with explicit xG; unlabelled shots excluded, not imputed.",
+            "uncertainty": "Shot-level sample variability; xG provider/model identity must be retained.",
+            "status": "VERIFIED_DERIVED",
+        })
+    return features, {
+        "match_ids": match_ids, "source_ids": sorted(set(source_ids)),
+        "event_counts": event_coverage, "goal_transition_events": transition_coverage,
+        "xg_shots": len(xg_values), "sample_matches": len(rows),
+    }
+
+
+def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
+    """Mandatory both-team tactical analysis: Run1 all venue; Run2-L venue-specific."""
+    if run_label == "RUN1":
+        specs = (("home_recent", "home", "home", True),
+                 ("away_recent", "away", "away", False))
+    elif run_label == "RUN2L":
+        specs = (("home_team_home", "home", "home", True),
+                 ("away_team_away", "away", "away", False))
+    else:
+        raise ValueError("run_label must be RUN1 or RUN2L")
+    sides, missing = {}, {}
+    all_features = []
+    for key, venue, side, is_home in specs:
+        rows, missing_ids = _validate_rows(samples.get(key, []), venue, side)
+        if not rows:
+            missing[key] = missing_ids
+            continue
+        if missing_ids:
+            missing[key] = missing_ids
+            sides[key] = {"status": "PARTIAL_EVENT_COVERAGE", "missing_match_ids": missing_ids}
+            continue
+        features, coverage = _summarize(rows, side, is_home)
+        sides[key] = {"status": "VERIFIED_DERIVED", "coverage": coverage}
+        all_features.extend(features)
+    status = "VERIFIED_DERIVED" if len(sides) == 2 and all(x.get("status") == "VERIFIED_DERIVED" for x in sides.values()) else "PARTIAL_EVENT_COVERAGE"
+    return {
+        "status": status, "run": run_label, "features": all_features,
+        "sides": sides, "missing": missing,
+        "feature_policy": "Descriptive features are always retained; they alter forecast parameters only through a registered chronological coefficient mapping. No coefficient is invented.",
+        "numeric_feature_count": len(all_features),
+        "forecast_effect_status": "NO_VALIDATED_COEFFICIENTS_APPLIED",
+        "coach_intent": "NOT_INFERRED; only observed tactical changes and actions are described",
+    }
