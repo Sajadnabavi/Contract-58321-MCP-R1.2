@@ -1,0 +1,149 @@
+name: Contract 58321 Render Handoff (Free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      home_team_name:
+        description: Exact home team name in the free OpenLigaDB snapshot
+        required: true
+        type: string
+      away_team_name:
+        description: Exact away team name in the free OpenLigaDB snapshot
+        required: true
+        type: string
+      league_shortcut:
+        description: OpenLigaDB league shortcut
+        required: true
+        type: string
+      season:
+        description: Season year
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract58321-render-handoff
+  cancel-in-progress: false
+
+jobs:
+  render-execution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate required secret and inputs
+        env:
+          RENDER_TOKEN: ${{ secrets.CONTRACT58321_MCP_BEARER_TOKEN }}
+          HOME_TEAM: ${{ inputs.home_team_name }}
+          AWAY_TEAM: ${{ inputs.away_team_name }}
+          LEAGUE: ${{ inputs.league_shortcut }}
+          SEASON: ${{ inputs.season }}
+        run: |
+          test -n "$RENDER_TOKEN" || { echo "::error::Missing GitHub Actions secret CONTRACT58321_MCP_BEARER_TOKEN"; exit 1; }
+          test "${#RENDER_TOKEN}" -ge 32 || { echo "::error::Render bearer token is too short"; exit 1; }
+          test -n "$HOME_TEAM" && test -n "$AWAY_TEAM" || { echo "::error::Both team names are required"; exit 1; }
+          test "$HOME_TEAM" != "$AWAY_TEAM" || { echo "::error::Home and away teams must differ"; exit 1; }
+          [[ "$LEAGUE" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Invalid league shortcut"; exit 1; }
+          [[ "$SEASON" =~ ^[0-9]{4}$ ]] || { echo "::error::Season must be a four-digit year"; exit 1; }
+
+      - name: Call Render health and execute independent AMD257 results-only Run1 and Run2-L
+        env:
+          RENDER_TOKEN: ${{ secrets.CONTRACT58321_MCP_BEARER_TOKEN }}
+          HOME_TEAM: ${{ inputs.home_team_name }}
+          AWAY_TEAM: ${{ inputs.away_team_name }}
+          LEAGUE: ${{ inputs.league_shortcut }}
+          SEASON: ${{ inputs.season }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          from pathlib import Path
+
+          base = "https://contract-58321-mcp-r1-2.onrender.com/mcp"
+          token = os.environ["RENDER_TOKEN"]
+
+          def call(method, params=None, request_id=1):
+              body = json.dumps({
+                  "jsonrpc": "2.0", "id": request_id,
+                  "method": method, "params": params or {}
+              }).encode()
+              req = urllib.request.Request(
+                  base, data=body, method="POST",
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Content-Type": "application/json",
+                      "Accept": "application/json",
+                  })
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as response:
+                      raw = response.read()
+                      status = response.status
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode("utf-8", "replace")[:500]
+                  raise SystemExit(f"Render HTTP {exc.code}: {detail}")
+              if status != 200:
+                  raise SystemExit(f"Unexpected Render HTTP status {status}")
+              try:
+                  obj = json.loads(raw)
+              except Exception:
+                  raise SystemExit("Render returned non-JSON response")
+              if "error" in obj:
+                  raise SystemExit("Render JSON-RPC error: " + json.dumps(obj["error"])[:500])
+              return obj.get("result", {})
+
+          health = call("tools/call", {"name":"contract58321_health","arguments":{}}, 1)
+          health_payload = health.get("structuredContent")
+          if not isinstance(health_payload, dict):
+              raise SystemExit("Render health did not return structured content")
+          if health_payload.get("mcp_authentication") != "CONFIGURED":
+              raise SystemExit("Render reports MCP authentication is not configured")
+          args = {
+              "home_team_name": os.environ["HOME_TEAM"],
+              "away_team_name": os.environ["AWAY_TEAM"],
+              "league_shortcut": os.environ["LEAGUE"],
+              "season": int(os.environ["SEASON"]),
+              "mc_samples": 200000,
+          }
+          result = call("tools/call", {
+              "name":"contract58321_execute_amd257_by_team_names",
+              "arguments":args
+          }, 2)
+          payload = result.get("structuredContent")
+          if not isinstance(payload, dict):
+              raise SystemExit("Render did not return structured prediction data")
+          output = {
+              "transport": "GitHub Actions -> authenticated Render /mcp",
+              "render_health": {
+                  "version": health_payload.get("version"),
+                  "mcp_authentication": health_payload.get("mcp_authentication"),
+                  "execution": health_payload.get("execution"),
+                  "t_minus_10_capture": health_payload.get("t_minus_10_capture"),
+                  "four_engine_feature_builder": health_payload.get("four_engine_feature_builder"),
+              },
+              "request": args,
+              "render_result": payload,
+              "execution_classification": "RESULTS_ONLY_NOT_FOUR_ENGINE",
+          }
+          Path("contract58321-render-result.json").write_text(
+              json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({
+              "render_version": health_payload.get("version"),
+              "status": payload.get("status"),
+              "execution_gate": payload.get("execution_gate"),
+              "execution_classification": output["execution_classification"],
+              "result_received_from_render": True,
+          }))
+          if payload.get("status") != "PARTIAL_RESULTS_FORM_ACQUIRED":
+              raise SystemExit("Render received the request but AMD257 did not acquire its required results evidence; see artifact.")
+          if payload.get("execution_gate") == "EXECUTED":
+              raise SystemExit("Unexpected execution status: this workflow must not label AMD257 as four-engine execution.")
+          PY
+
+      - name: Upload Render response and evidence receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-render-handoff
+          path: contract58321-render-result.json
+          if-no-files-found: warn
+          retention-days: 7
