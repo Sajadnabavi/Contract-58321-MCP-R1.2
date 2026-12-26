@@ -292,14 +292,14 @@ def test_sample_gate_rejects_non_newest_first_sample_order():
 def test_sample_gate_rejects_duplicate_ids_inside_first_five():
     b = bundle("RUN1")
     b["samples"]["home_recent"][4]["match_id"] = b["samples"]["home_recent"][3]["match_id"]
-    with pytest.raises(DualRunGateError, match="first five records"):
+    with pytest.raises(DualRunGateError, match="present and distinct"):
         _sample_gate(b, "RUN1", KICKOFF)
 
 
 def test_sample_gate_rejects_match_at_or_after_fixture_kickoff():
     b = bundle("RUN1")
     b["samples"]["home_recent"][0]["match_utc"] = KICKOFF
-    with pytest.raises(DualRunGateError, match="before fixture kickoff"):
+    with pytest.raises(DualRunGateError, match="T-10 eligibility cutoff"):
         _sample_gate(b, "RUN1", KICKOFF)
 
 
