@@ -1,0 +1,70 @@
+"""Tests for the AMD263 ChatGPT analyst package contract."""
+import unittest
+from contract58321_chatgpt_evidence import (
+    AnalystPackageError, validate_analyst_package, validate_independent_pair,
+)
+
+FIXTURE = {"home": "Home FC", "away": "Away FC", "kickoff_utc": "2027-01-01T20:00:00Z"}
+HASH = "a" * 64
+
+
+def package(run, prefix):
+    keys = ("home_recent", "away_recent") if run == "RUN1" else ("home_team_home", "away_team_away")
+    records = [f"{prefix}-e{i}" for i in range(10)]
+    samples = {}
+    idx = 0
+    for key in keys:
+        venue = "home" if key in ("home_recent", "home_team_home") else "away"
+        rows = []
+        for n in range(5):
+            rows.append({
+                "match_id": f"{prefix}-{key}-{n}",
+                "match_utc": f"2026-12-{20-n:02d}T12:00:00Z",
+                "finished": True, "venue": venue, "source_id": f"{prefix}-src",
+                "evidence_record_id": records[idx],
+            })
+            idx += 1
+        samples[key] = rows
+    return {
+        "contract": "58321", "producer": "CHATGPT_ANALYST", "run_label": run,
+        "package_id": f"{prefix}-package", "acquisition_id": f"{prefix}-acq",
+        "analysis_id": f"{prefix}-analysis", "fixture": FIXTURE,
+        "source_ledger": [{"source_id": f"{prefix}-src", "url": "https://example.org/data",
+                           "retrieved_at_utc": "2026-12-27T00:00:00Z", "payload_sha256": HASH}],
+        "raw_payload_sha256": [HASH], "evidence_record_ids": records,
+        "samples": samples,
+        "analysis": {"used_match_ids": [x["match_id"] for rows in samples.values() for x in rows],
+                     "derived_feature_ids": [f"{prefix}-feature"]},
+        "parameters": [{"parameter_id": f"{prefix}-param", "feature_id": f"{prefix}-feature",
+                        "status": "ESTIMATED", "value": 1.25, "method": "documented test estimate",
+                        "sample_size": 5, "uncertainty": "illustrative fixture only",
+                        "evidence_record_ids": records[:5]}],
+    }
+
+
+class AnalystPackageTests(unittest.TestCase):
+    def test_run1_and_run2l_validate_independently(self):
+        result = validate_independent_pair(package("RUN1", "r1"), package("RUN2L", "r2"), FIXTURE)
+        self.assertEqual(result["status"], "BOTH_ANALYST_PACKAGES_VALIDATED")
+        self.assertEqual(result["server_consumption"], "NOT_YET_PROVEN")
+
+    def test_unknown_must_not_be_zero(self):
+        p = package("RUN1", "r1")
+        p["parameters"][0].update(status="UNKNOWN", value=0)
+        with self.assertRaises(AnalystPackageError):
+            validate_analyst_package(p, "RUN1", FIXTURE)
+
+    def test_run2l_wrong_venue_rejected(self):
+        p = package("RUN2L", "r2")
+        p["samples"]["home_team_home"][0]["venue"] = "away"
+        with self.assertRaises(AnalystPackageError):
+            validate_analyst_package(p, "RUN2L", FIXTURE)
+
+    def test_duplicate_run_ids_rejected(self):
+        r1, r2 = package("RUN1", "same"), package("RUN2L", "same")
+        with self.assertRaises(AnalystPackageError):
+            validate_independent_pair(r1, r2, FIXTURE)
+
+
+if __name__ == "__main__":
+    unittest.main()
