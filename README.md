@@ -61,3 +61,11 @@ Set `FOOTBALL_DATA_TOKEN` only in the hosting provider's secret manager, never i
 ## Release policy
 
 Do not promote this bridge to production based on unit tests, synthetic smoke tests, local HTTP, or a healthy process. Promotion requires: public deployment verification; connected ChatGPT MCP client; live provider credentials; independent source adapters; exact T−10 capture; raw-data-to-feature lineage; full Run1 and independent Run2-L four-engine execution on a real fixture; same-response output and QC; chronological holdout calibration; and operational monitoring.
+
+## AMD263 — ChatGPT primary analyst evidence packages (additive update)
+
+The new `contract58321_build/AMD263_CHATGPT_PRIMARY_EVIDENCE_CONTRACT.md` records the user's required data-source architecture: ChatGPT's evidence-based analysis of at least five previous matches per team is the primary analytical producer; free external APIs are supplementary sources for retrieval, cross-checking and enrichment. Run1 and Run2-L require separate packages and independent acquisition/analysis identifiers. Run1 uses at least five all-venue matches per team; Run2-L uses at least five home matches for the home team and five away matches for the away team.
+
+A strict validator has been added at `contract58321_build/contract58321_chatgpt_evidence.py`, with tests in `test_contract58321_chatgpt_evidence.py`. It validates source URLs/timestamps/hashes, match ordering and eligibility, evidence lineage, analysis consumption, parameter methods/sample sizes/uncertainty, explicit UNKNOWN values (null only), and Run1/Run2-L independence. Package validation does not itself execute or prove server-side engine consumption.
+
+**Integration status remains PARTIAL / NOT VERIFIED:** the new validator is additive and committed, but the live ChatGPT-to-AMD263 adapter, package-to-four-engine parameter mapping, remote server acknowledgement, Render consumption, and a real-fixture end-to-end run have not yet been implemented or verified. The existing AMD257 results-only path remains a limited diagnostic path and must not be described as the primary complete prediction route. Existing T-10, real-match evidence, four-engine and calibration release gates remain in force.
