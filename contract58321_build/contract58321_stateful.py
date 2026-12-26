@@ -227,4 +227,5 @@ def run2l_three_class_then_hard_zero(unconditional: Mapping[str,float], run1_cla
     conditional = {k:(pre[k]/denom if k in survivors else 0.0) for k in CLASSES}
     return {"unconditional_three_class":pre,"removed_class":run1_class,
             "surviving_mass_before_normalization":denom,"conditional_after_hard_zero":conditional,
-            "selected":max(survivors,key=lambda k:conditional[k])}
+            "selected":max(survivors,key=lambda k:(conditional[k], k == "X")),
+            "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED"}
