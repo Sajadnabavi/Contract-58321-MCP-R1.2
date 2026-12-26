@@ -226,6 +226,52 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
     }
 
 
+def validate_package_engine_bindings(package: Mapping[str, Any],
+                                    engine_payloads: Mapping[str, Any]) -> dict[str, Any]:
+    """Prove each forecast-usable parameter is present in a concrete engine input.
+
+    engine_payloads shape: {engine_name: {"run1": ..., "run2l": ...}}.
+    JSON paths are arrays of object keys/list indexes encoded as strings.
+    """
+    required_engines = {
+        "native_score_core", "scoring_conceding_pathways",
+        "event_player_coach_bench_runtime", "stateful_tactical_mc",
+    }
+    if not isinstance(engine_payloads, Mapping) or set(engine_payloads) != required_engines:
+        raise AnalystPackageError("engine_payloads must contain exactly the four engine namespaces")
+    checked = []
+    for parameter in package.get("parameters", []):
+        if parameter.get("consumption") != "ENGINE_INPUT" or parameter.get("status") == "UNKNOWN":
+            continue
+        for binding in parameter.get("engine_bindings", []):
+            engine = binding["engine"]
+            run_key = "run1" if binding["run_label"] == "RUN1" else "run2l"
+            node = engine_payloads[engine][run_key]
+            for part in binding["payload_path"]:
+                if isinstance(node, Mapping) and part in node:
+                    node = node[part]
+                elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
+                    node = node[int(part)]
+                else:
+                    raise AnalystPackageError(
+                        f"{parameter['parameter_id']}: engine binding path does not resolve in {engine}/{run_key}"
+                    )
+            expected = binding["bound_value"]
+            if isinstance(node, bool) or not isinstance(node, (int, float)) or not math.isfinite(float(node)):
+                raise AnalystPackageError(f"{parameter['parameter_id']}: bound engine input must be finite numeric")
+            if not math.isclose(float(node), float(expected), rel_tol=0.0, abs_tol=1e-12):
+                raise AnalystPackageError(f"{parameter['parameter_id']}: engine input value differs from declared bound_value")
+            if not str(binding["transformation"]).strip():
+                raise AnalystPackageError(f"{parameter['parameter_id']}: transformation description is empty")
+            checked.append({
+                "parameter_id": parameter["parameter_id"], "engine": engine,
+                "run_label": binding["run_label"], "payload_path": list(binding["payload_path"]),
+                "bound_value": float(node),
+            })
+    return {"status": "ENGINE_PARAMETER_BINDINGS_VERIFIED",
+            "binding_count": len(checked), "bindings": checked}
+
+
 def validate_independent_pair(run1: Mapping[str, Any], run2l: Mapping[str, Any],
                               fixture: Mapping[str, Any]) -> dict[str, Any]:
     """Validate both packages and reject cross-run IDs that falsely imply independence."""
