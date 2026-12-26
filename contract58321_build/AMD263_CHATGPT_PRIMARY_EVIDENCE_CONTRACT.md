@@ -28,9 +28,18 @@ Each forecast-usable parameter must map to a derived feature and evidence_record
 
 ## Engine handoff and execution truth
 
-The validated packages are input to AMD263's existing acquisition → five-match analysis → payload engineering → remote simulation sequence. Four engines remain separately identifiable; no uncalibrated cross-engine blending is permitted. Hashing proves identity/integrity only, not analytical correctness or server consumption. Server consumption requires a matching server acknowledgement/run ID, payload hash, model version, and returned probability vector.
+The MCP server now exposes `contract58321_execute_analyst_packages`. It accepts separate RUN1 and RUN2L packages plus the typed four-engine execution payloads and evidence manifest. Before invoking the existing four-engine boundary, it:
+- validates independent acquisition/analysis IDs and disjoint evidence-record IDs;
+- checks source URLs, raw hashes, retrieval/publication timestamps, and match samples against the engine manifest;
+- verifies each forecast-usable parameter's declared engine/run/payload path and exact bound numeric value;
+- verifies that parameter evidence IDs are assigned to the corresponding engine consumer and payload binding;
+- delegates to the existing strict four-engine executor, which validates the manifest, payload hashes, source links, and typed inputs.
 
-Package validation alone is NOT prediction execution. A successful GitHub Action, package commit, HTTP health check, or Render process health is not proof that four engines consumed the packages.
+The tool returns the numerical engine result in the same MCP response. That is evidence of execution by the server request; it is not evidence that the underlying estimates are well-calibrated. No uncalibrated cross-engine blending is permitted.
+
+The engine evidence gate now records `PARTIAL_T10_UNAVAILABLE` when no exact T−10 snapshot is supplied, instead of blocking every otherwise eligible run. A supplied but mistimed T−10 snapshot is rejected. All source retrieval/publication and match eligibility checks remain in force.
+
+Package validation alone is NOT prediction execution. A successful GitHub Action, package commit, HTTP health check, or Render process health is not proof that four engines consumed the packages. No live real-fixture execution is claimed until this new tool is called with genuine packages and the returned engine result is captured.
 
 ## Scope and safety
 
@@ -41,6 +50,7 @@ Package validation alone is NOT prediction execution. A successful GitHub Action
 
 ## Implementation files
 
-- `contract58321_chatgpt_evidence.py`: strict package and independent-pair validator.
-- `test_contract58321_chatgpt_evidence.py`: schema, independence, venue, and UNKNOWN/zero tests.
-- `contract58321_dual_run_orchestrator.py`: existing AMD263 state machine; adapters must supply the validated ChatGPT-authored package data and still pass all server-consumption gates.
+- `contract58321_chatgpt_evidence.py`: strict package, independence, and exact parameter-to-engine-input binding validator.
+- `test_contract58321_chatgpt_evidence.py`: schema, independence, venue, UNKNOWN/zero, and payload-binding tests.
+- `contract58321_mcp_server.py`: `contract58321_execute_analyst_packages` validates both packages against the engine manifest and invokes the four-engine executor.
+- `contract58321_evidence.py`: exact T−10 is a qualified status; absent capture yields PARTIAL rather than a global stop.
