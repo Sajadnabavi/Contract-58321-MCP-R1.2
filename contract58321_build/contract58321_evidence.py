@@ -6,7 +6,10 @@ It does not fetch sources and cannot independently authenticate their truth.
 from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+import re
 
+HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 REQUIRED_CONSUMERS = {
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
@@ -62,6 +65,8 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
             raise EvidenceGateError(f"source {sid}: post-T-10 information is ineligible")
         if not source.get("identity") or not source.get("definition") or not source.get("unit"):
             raise EvidenceGateError(f"source {sid}: identity, definition and unit required")
+        if not HASH_RE.fullmatch(str(source.get("payload_sha256", ""))):
+            raise EvidenceGateError(f"source {sid}: raw payload SHA-256 is required")
         source_by_id[sid] = source
 
     records = manifest.get("evidence_records")
@@ -147,11 +152,30 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
     if captured != cutoff:
         raise EvidenceGateError("T-10 snapshot must be timestamped at exactly kickoff minus ten minutes")
-    if not t10.get("timezone") or not t10.get("snapshot_id"):
+    timezone_name = str(t10.get("timezone", "")).strip()
+    if not timezone_name or not t10.get("snapshot_id"):
         raise EvidenceGateError("T-10 snapshot requires stadium timezone and snapshot_id")
+    try:
+        stadium_zone = ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise EvidenceGateError("T-10 stadium timezone must be a valid IANA timezone") from exc
+    local_text = t10.get("captured_at_local")
+    local_captured = _dt(local_text, "t10_snapshot.captured_at_local")
+    expected_local = cutoff.astimezone(stadium_zone)
+    parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
+    if (local_captured != cutoff
+            or parsed_local.replace(tzinfo=None) != expected_local.replace(tzinfo=None)
+            or parsed_local.utcoffset() != expected_local.utcoffset()):
+        raise EvidenceGateError("T-10 local timestamp/offset does not match kickoff minus ten minutes in the stadium timezone")
     snapshot_sources = set(t10.get("source_ids", []))
     if not snapshot_sources or not snapshot_sources.issubset(source_by_id):
         raise EvidenceGateError("T-10 snapshot source references invalid")
+    snapshot_hashes = t10.get("payload_sha256")
+    expected_hashes = {source_by_id[sid]["payload_sha256"] for sid in snapshot_sources}
+    if not isinstance(snapshot_hashes, list) or not snapshot_hashes or not all(HASH_RE.fullmatch(str(x)) for x in snapshot_hashes):
+        raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    if set(snapshot_hashes) != expected_hashes:
+        raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
 
     consumers = manifest.get("engine_consumers") or {}
     missing_consumers = REQUIRED_CONSUMERS - set(consumers)
