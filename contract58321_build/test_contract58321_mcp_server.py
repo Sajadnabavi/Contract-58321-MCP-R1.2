@@ -53,6 +53,25 @@ class MCPBridgeTests(unittest.TestCase):
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
+    def test_run2l_behavior_tool_executes_from_five_plus_five_event_rows(self):
+        def rows(side, prefix):
+            team_id, opponent_id = (1, 2) if side == "home" else (2, 1)
+            return [{
+                "match_id": f"{prefix}-{i}", "venue": side, "team_id": team_id,
+                "opponent_team_id": opponent_id, "evidence_record_id": f"ev-{prefix}-{i}",
+                "events_complete": True,
+                "events": [{"event_id": f"{prefix}-{i}-shot", "minute": 30,
+                            "team_id": team_id, "type": "shot",
+                            "score_home": 0, "score_away": 0, "xg": 0.1}],
+            } for i in range(5)]
+        r = self.post({"jsonrpc":"2.0","id":9,"method":"tools/call","params":{
+            "name":"contract58321_analyze_run2l_behavior",
+            "arguments":{"home_team_home":rows("home","H"),"away_team_away":rows("away","A")}
+        }})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"], "VERIFIED_DERIVED")
+        self.assertEqual(result["match_count"], {"home_team_home":5,"away_team_away":5})
     def test_bad_execute_payload_is_blocked_before_engine_run(self):
         r=self.post({'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'contract58321_execute_match','arguments':{}}})
         self.assertIn('error',r.json())
