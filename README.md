@@ -78,3 +78,12 @@ The evidence gate now reports `PARTIAL_T10_UNAVAILABLE` when an exact immutable 
 The normative contract is registered at `contract58321_build/AMD266_RENDER_FAILURE_ISOLATION.md`. Render is auxiliary and must not block independently executable native evidence, analysis, Run1, independent Run2-L, or downstream calculations whose own prerequisites pass. Render retries must be bounded and non-blocking. Render status and native execution status must be reported separately.
 
 **Status: REGISTERED / NOT IMPLEMENTATION-ACCEPTED.** The current local `contract58321_engine.py` runs the numerical branches directly and has no Render request in that function. This demonstrates that the local function itself is not directly coupled to Render; it does not prove a deployed fallback controller, outage test, or real-match prediction. AMD266 acceptance requires integration into the actual execution entry point(s), CI outage simulations, and a trace proving native continuation during Render failure.
+
+
+## AMD266 — Native-first execution and Render outage isolation
+
+The fixture execution route is now native-first. The GitHub issue queue `.github/workflows/contract58321-issue-queue.yml` accepts a fixture request through a newly opened issue whose title begins `[58321]` and whose body is a JSON object with `home_team_name`, `away_team_name`, `league_shortcut`, `season`, and optional timezone-aware `kickoff_utc`. It runs the free OpenLigaDB AMD257 results-only Run1 / independent Run2-L baseline without a Render token, MCP secret, Football-Data token, or manual workflow dispatch. It posts an execution receipt and uploads the machine-readable result.
+
+The existing Render handoff workflow has also been changed so the native OpenLigaDB execution runs first. Render is attempted only afterward as an optional comparison; missing credentials, DNS/connect errors, timeouts, authentication failures, and server errors cannot cancel the already attempted native execution.
+
+**Forecast boundary:** the no-secret queue executes the real-results AMD257 score baseline when OpenLigaDB provides enough eligible history. It is not the full AMD263 four-engine tactical execution. It must not invent a fixture, fabricate missing player/tactical inputs, or label partial evidence as full-contract acceptance. If no fixture is supplied/resolvable or source history is insufficient, it returns an explicit unresolved/partial result instead of false probabilities.
