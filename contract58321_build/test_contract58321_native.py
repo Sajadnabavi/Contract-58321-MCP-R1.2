@@ -18,9 +18,13 @@ class TestContract58321Native(unittest.TestCase):
         self.assertAlmostEqual(d.px,px,places=12)
         self.assertAlmostEqual(d.p2,p2,places=12)
     def test_run2l_exact_survivor_tie_prefers_draw_when_available(self):
-        d = Distribution({}, 0.0, 0.2, 0.4, 0.4, 1.0, 1.0)
-        self.assertEqual(run2_hard_zero(d, "1")["selected"], "X")
-        self.assertEqual(run2_hard_zero(d, "X")["selected"], "1")
+        # Run1=1 leaves X/2 tied; X wins the exact tie.
+        draw_survivor_tie = Distribution({}, 0.0, 0.2, 0.4, 0.4, 1.0, 1.0)
+        self.assertEqual(run2_hard_zero(draw_survivor_tie, "1")["selected"], "X")
+
+        # Run1=X leaves 1/2 tied; with no draw available, stable class order picks 1.
+        non_draw_survivor_tie = Distribution({}, 0.0, 0.4, 0.2, 0.4, 1.0, 1.0)
+        self.assertEqual(run2_hard_zero(non_draw_survivor_tie, "X")["selected"], "1")
 
     def test_hard_zero_each_possible_class(self):
         d = score_distribution(1.4, 1.0, 15)
