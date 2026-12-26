@@ -177,7 +177,7 @@ def _health():
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","amd263_dual_run_orchestrator":"MODULE_PRESENT_NOT_REGISTERED_AS_MCP_TOOL; NOT_CALLABLE_IN_DEPLOYED_BRIDGE","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"HASH_AND_RECORD_BINDINGS_ONLY; FEATURE_DERIVATION_NOT_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","run2l_behavior_engine":"IMPLEMENTED_AND_MCP_CALLABLE; REQUIRES_VERIFIED_FIVE_PLUS_FIVE_EVENT_TIMELINES","amd263_dual_run_orchestrator":"MODULE_PRESENT_NOT_REGISTERED_AS_MCP_TOOL; NOT_CALLABLE_IN_DEPLOYED_BRIDGE","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"HASH_AND_RECORD_BINDINGS_ONLY; FEATURE_DERIVATION_NOT_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
