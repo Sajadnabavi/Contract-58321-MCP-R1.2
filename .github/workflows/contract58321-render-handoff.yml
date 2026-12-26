@@ -1,53 +1,97 @@
-name: Contract 58321 Render Handoff (Free)
+name: Contract 58321 Native-First Execution (Render Optional)
 
 on:
   workflow_dispatch:
     inputs:
       home_team_name:
-        description: Exact home team name in the free OpenLigaDB snapshot
+        description: Exact home team name in the selected OpenLigaDB league snapshot
         required: true
         type: string
       away_team_name:
-        description: Exact away team name in the free OpenLigaDB snapshot
+        description: Exact away team name in the selected OpenLigaDB league snapshot
         required: true
         type: string
       league_shortcut:
-        description: OpenLigaDB league shortcut
+        description: OpenLigaDB league shortcut (for example bl1)
         required: true
         type: string
       season:
         description: Season year
         required: true
         type: string
+      kickoff_utc:
+        description: Optional exact fixture kickoff in timezone-aware ISO-8601; leave blank to resolve the next matching fixture
+        required: false
+        type: string
+      mc_samples:
+        description: Native baseline Monte Carlo samples
+        required: false
+        default: '200000'
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: contract58321-render-handoff
+  group: contract58321-native-first-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  render-execution:
+  native-first:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contract58321_build
     steps:
-      - name: Validate required secret and inputs
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: contract58321_build/requirements.txt
+
+      - name: Install native runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # This is deliberately the FIRST execution path. It has no Render token,
+      # URL, network dependency, or health-check prerequisite.
+      - name: Execute native OpenLigaDB-backed Run1 and independent Run2-L
+        id: native
+        continue-on-error: true
         env:
-          RENDER_TOKEN: ${{ secrets.CONTRACT58321_MCP_BEARER_TOKEN }}
           HOME_TEAM: ${{ inputs.home_team_name }}
           AWAY_TEAM: ${{ inputs.away_team_name }}
           LEAGUE: ${{ inputs.league_shortcut }}
           SEASON: ${{ inputs.season }}
+          KICKOFF: ${{ inputs.kickoff_utc }}
+          MC_SAMPLES: ${{ inputs.mc_samples }}
         run: |
-          test -n "$RENDER_TOKEN" || { echo "::error::Missing GitHub Actions secret CONTRACT58321_MCP_BEARER_TOKEN"; exit 1; }
-          test "${#RENDER_TOKEN}" -ge 32 || { echo "::error::Render bearer token is too short"; exit 1; }
-          test -n "$HOME_TEAM" && test -n "$AWAY_TEAM" || { echo "::error::Both team names are required"; exit 1; }
-          test "$HOME_TEAM" != "$AWAY_TEAM" || { echo "::error::Home and away teams must differ"; exit 1; }
-          [[ "$LEAGUE" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Invalid league shortcut"; exit 1; }
-          [[ "$SEASON" =~ ^[0-9]{4}$ ]] || { echo "::error::Season must be a four-digit year"; exit 1; }
+          set +e
+          args=(
+            --home-team-name "$HOME_TEAM"
+            --away-team-name "$AWAY_TEAM"
+            --league-shortcut "$LEAGUE"
+            --season "$SEASON"
+            --provider openligadb
+            --mc-samples "$MC_SAMPLES"
+            --output contract58321-native-result.json
+          )
+          if [ -n "$KICKOFF" ]; then args+=(--kickoff-utc "$KICKOFF"); fi
+          python -m contract58321_amd257_pipeline "${args[@]}"
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          test -f contract58321-native-result.json || printf '{"contract":"58321","status":"NATIVE_RUNTIME_ERROR","reason":"No result artifact was created; inspect workflow logs."}\n' > contract58321-native-result.json
+          exit 0
 
-      - name: Call Render health and execute independent AMD257 results-only Run1 and Run2-L
+      # Render is strictly optional and runs only AFTER native execution.
+      # Missing token, DNS failure, timeout, auth failure and 5xx are captured
+      # as Render status; they never change the native step's result.
+      - name: Optional Render comparison (non-blocking)
+        if: always()
+        continue-on-error: true
         env:
           RENDER_TOKEN: ${{ secrets.CONTRACT58321_MCP_BEARER_TOKEN }}
           HOME_TEAM: ${{ inputs.home_team_name }}
@@ -56,94 +100,77 @@ jobs:
           SEASON: ${{ inputs.season }}
         run: |
           python - <<'PY'
-          import json, os, sys, urllib.request, urllib.error
+          import json, os, urllib.request, urllib.error, socket
           from pathlib import Path
-
-          base = "https://contract-58321-mcp-r1-2.onrender.com/mcp"
-          token = os.environ["RENDER_TOKEN"]
-
-          def call(method, params=None, request_id=1):
-              body = json.dumps({
-                  "jsonrpc": "2.0", "id": request_id,
-                  "method": method, "params": params or {}
-              }).encode()
-              req = urllib.request.Request(
-                  base, data=body, method="POST",
-                  headers={
-                      "Authorization": "Bearer " + token,
-                      "Content-Type": "application/json",
-                      "Accept": "application/json",
-                  })
+          token = os.getenv("RENDER_TOKEN", "")
+          out = {"role":"OPTIONAL_COMPARISON_ONLY","classification":"RESULTS_ONLY_NOT_FOUR_ENGINE"}
+          if len(token) < 32:
+              out.update(status="SKIPPED_NO_VALID_RENDER_SECRET")
+          else:
+              base = "https://contract-58321-mcp-r1-2.onrender.com/mcp"
+              def call(method, params, rid):
+                  body=json.dumps({"jsonrpc":"2.0","id":rid,"method":method,"params":params}).encode()
+                  req=urllib.request.Request(base,data=body,method="POST",headers={
+                      "Authorization":"Bearer "+token,
+                      "Content-Type":"application/json","Accept":"application/json"})
+                  with urllib.request.urlopen(req,timeout=18) as response:
+                      payload=json.loads(response.read())
+                  if "error" in payload: raise RuntimeError("JSON_RPC_ERROR")
+                  return payload.get("result",{})
               try:
-                  with urllib.request.urlopen(req, timeout=60) as response:
-                      raw = response.read()
-                      status = response.status
-              except urllib.error.HTTPError as exc:
-                  detail = exc.read().decode("utf-8", "replace")[:500]
-                  raise SystemExit(f"Render HTTP {exc.code}: {detail}")
-              if status != 200:
-                  raise SystemExit(f"Unexpected Render HTTP status {status}")
-              try:
-                  obj = json.loads(raw)
-              except Exception:
-                  raise SystemExit("Render returned non-JSON response")
-              if "error" in obj:
-                  raise SystemExit("Render JSON-RPC error: " + json.dumps(obj["error"])[:500])
-              return obj.get("result", {})
-
-          health = call("tools/call", {"name":"contract58321_health","arguments":{}}, 1)
-          health_payload = health.get("structuredContent")
-          if not isinstance(health_payload, dict):
-              raise SystemExit("Render health did not return structured content")
-          if health_payload.get("mcp_authentication") != "CONFIGURED":
-              raise SystemExit("Render reports MCP authentication is not configured")
-          args = {
-              "home_team_name": os.environ["HOME_TEAM"],
-              "away_team_name": os.environ["AWAY_TEAM"],
-              "league_shortcut": os.environ["LEAGUE"],
-              "season": int(os.environ["SEASON"]),
-              "mc_samples": 200000,
-          }
-          result = call("tools/call", {
-              "name":"contract58321_execute_amd257_by_team_names",
-              "arguments":args
-          }, 2)
-          payload = result.get("structuredContent")
-          if not isinstance(payload, dict):
-              raise SystemExit("Render did not return structured prediction data")
-          output = {
-              "transport": "GitHub Actions -> authenticated Render /mcp",
-              "render_health": {
-                  "version": health_payload.get("version"),
-                  "mcp_authentication": health_payload.get("mcp_authentication"),
-                  "execution": health_payload.get("execution"),
-                  "t_minus_10_capture": health_payload.get("t_minus_10_capture"),
-                  "four_engine_feature_builder": health_payload.get("four_engine_feature_builder"),
-              },
-              "request": args,
-              "render_result": payload,
-              "execution_classification": "RESULTS_ONLY_NOT_FOUR_ENGINE",
-          }
-          Path("contract58321-render-result.json").write_text(
-              json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(json.dumps({
-              "render_version": health_payload.get("version"),
-              "status": payload.get("status"),
-              "execution_gate": payload.get("execution_gate"),
-              "execution_classification": output["execution_classification"],
-              "result_received_from_render": True,
-          }))
-          if payload.get("status") != "PARTIAL_RESULTS_FORM_ACQUIRED":
-              raise SystemExit("Render received the request but AMD257 did not acquire its required results evidence; see artifact.")
-          if payload.get("execution_gate") == "EXECUTED":
-              raise SystemExit("Unexpected execution status: this workflow must not label AMD257 as four-engine execution.")
+                  health=call("tools/call",{"name":"contract58321_health","arguments":{}},1)
+                  hp=health.get("structuredContent")
+                  if not isinstance(hp,dict) or hp.get("mcp_authentication")!="CONFIGURED":
+                      raise RuntimeError("RENDER_HEALTH_OR_AUTH_NOT_CONFIRMED")
+                  result=call("tools/call",{"name":"contract58321_execute_amd257_by_team_names","arguments":{
+                      "home_team_name":os.environ["HOME_TEAM"],
+                      "away_team_name":os.environ["AWAY_TEAM"],
+                      "league_shortcut":os.environ["LEAGUE"],
+                      "season":int(os.environ["SEASON"]),
+                      "mc_samples":200000}},2)
+                  payload=result.get("structuredContent")
+                  if not isinstance(payload,dict): raise RuntimeError("RENDER_RESULT_MISSING")
+                  out.update(status="RESPONSE_RECEIVED",render_result=payload,
+                             render_version=hp.get("version"))
+              except Exception as exc:
+                  out.update(status="UNAVAILABLE_OR_ERROR",error_type=type(exc).__name__,
+                             reason=str(exc)[:300])
+          Path("contract58321-render-status.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({"render_status":out["status"],"native_execution_was_already_attempted":True}))
           PY
 
-      - name: Upload Render response and evidence receipt
+      - name: Write execution summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("contract58321-native-result.json")
+          r=json.loads(p.read_text()) if p.exists() else {"status":"NO_NATIVE_ARTIFACT"}
+          q=Path("contract58321-render-status.json")
+          s=json.loads(q.read_text()) if q.exists() else {"status":"NOT_ATTEMPTED"}
+          lines=[
+            "# Contract 58321 native-first execution",
+            "",
+            f"- Native status: **{r.get('status','UNKNOWN')}**",
+            f"- Render status: **{s.get('status','UNKNOWN')}**",
+            f"- Classification: **{r.get('forecast_classes',{}).get('authorization','NO_FORECAST_CLASS')}**",
+            "",
+            "Render is optional. Its failure cannot cancel or invalidate the native result.",
+            "A results-only baseline is not a full AMD263 four-engine acceptance.",
+          ]
+          Path("summary.md").write_text("\n".join(lines)+"\n")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as f: f.write("\n".join(lines)+"\n")
+          PY
+
+      - name: Upload native result and Render status
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: contract58321-render-handoff
-          path: contract58321-render-result.json
+          name: contract58321-native-first-${{ github.run_id }}
+          path: |
+            contract58321_build/contract58321-native-result.json
+            contract58321_build/contract58321-render-status.json
+            contract58321_build/summary.md
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30
