@@ -282,7 +282,7 @@ def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot
                 "away_recent": rows if venue=="away" else [], "source": {"provider":"OpenLigaDB",
                 "url":snapshot["source_url"], "retrieved_at_utc":snapshot["retrieved_at_utc"]}}
     fake_pair = {"run1":{"selected":"X"},"run2l":{"distribution":{"p1":.3,"px":.4,"p2":.3},
-                 "hard_zero":{"selected":"1","conditional":{"1":.5,"X":0.0,"2":.5}}}
+                 "hard_zero":{"selected":"1","conditional":{"1":.5,"X":0.0,"2":.5}}}}
     fake_mc = {"counts":{"1":50,"X":0,"2":50},"attempted":100,"accepted":100,
                "rejected":0,"seed":58321,"rng":"python.random.MT19937"}
     class FrozenDateTime(datetime):
