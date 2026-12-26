@@ -191,6 +191,8 @@ def test_behavior_coefficient_must_improve_brier_and_log_loss_on_chronological_h
         "baseline_log_loss": 0.70, "candidate_log_loss": 0.68,
         "minimum_improvement": 0.005,
         "target_definition": "90-minute 1X2", "validation_model_version": "v1",
+        "calibration_source_id": "calibration-source",
+        "calibration_artifact_sha256": h("calibration-artifact"),
     }
     parameter = {"parameter_id": "p1", "value": 0.2, "coefficient_id": "c1",
                  "behavior_transform": transform}
