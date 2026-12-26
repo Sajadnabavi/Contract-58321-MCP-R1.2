@@ -258,4 +258,5 @@ def run2_hard_zero_from_vector(vector: Mapping[str, float], removed_class: str) 
     conditional = {c: (normalized[c] / denominator if c in retained else 0.0) for c in CLASSES}
     return {"pre_hard_zero": normalized, "removed_class": removed_class,
             "denominator": denominator, "conditional": conditional,
-            "selected": max(retained, key=lambda c: conditional[c])}
+            "selected": max(retained, key=lambda c: (conditional[c], c == "X")),
+            "selection_tie_break": "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED"}
