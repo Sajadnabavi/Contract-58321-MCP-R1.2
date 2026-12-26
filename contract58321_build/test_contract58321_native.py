@@ -17,6 +17,11 @@ class TestContract58321Native(unittest.TestCase):
         self.assertAlmostEqual(d.p1,p1,places=12)
         self.assertAlmostEqual(d.px,px,places=12)
         self.assertAlmostEqual(d.p2,p2,places=12)
+    def test_run2l_exact_survivor_tie_prefers_draw_when_available(self):
+        d = Distribution({}, 0.0, 0.2, 0.4, 0.4, 1.0, 1.0)
+        self.assertEqual(run2_hard_zero(d, "1")["selected"], "X")
+        self.assertEqual(run2_hard_zero(d, "X")["selected"], "1")
+
     def test_hard_zero_each_possible_class(self):
         d = score_distribution(1.4, 1.0, 15)
         for removed in CLASSES:
