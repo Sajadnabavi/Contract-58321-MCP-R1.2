@@ -224,7 +224,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
                           mc_samples: int = 1_000_000,
-                          allow_partial_non_t10: bool = False) -> dict[str, Any]:
+                          allow_partial_non_t10: bool = True) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
     snapshot = fetch_league_matches(league_shortcut, season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
