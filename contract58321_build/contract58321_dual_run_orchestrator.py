@@ -17,6 +17,8 @@ from typing import Any, Callable, Mapping
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from contract58321_run2l_behavior import build_run2l_behavior_features
+
 ENGINES = (
     "native_score_core",
     "scoring_conceding_pathways",
@@ -400,6 +402,17 @@ def execute_dual_run_pipeline(
     r2_samples = _sample_gate(r2_bundle, "RUN2L", kickoff)
     events.append("RUN2L_ACQUIRED_AFTER_POSTMORTEM")
     r2_analysis = analyze("RUN2L", r2_bundle, r2_samples)
+    # Mandatory venue-specific behavioral extraction is performed inside the
+    # orchestrator, not left as an optional caller description.
+    r2_behavior = build_run2l_behavior_features(
+        (r2_bundle.get("samples") or {}).get("home_team_home", []),
+        (r2_bundle.get("samples") or {}).get("away_team_away", []),
+    )
+    r2_analysis = dict(r2_analysis)
+    r2_analysis["behavioral_analysis"] = r2_behavior
+    existing_feature_ids = list(r2_analysis.get("derived_feature_ids", []))
+    behavioral_feature_ids = [str(x["feature_id"]) for x in r2_behavior.get("features", [])]
+    r2_analysis["derived_feature_ids"] = existing_feature_ids + behavioral_feature_ids
     r2_analysis_meta = _validate_analysis(r2_analysis, "RUN2L", r2_samples)
     if r2_analysis_meta["analysis_id"] == r1_analysis_meta["analysis_id"]:
         raise DualRunGateError("Run2-L must have a new independent analysis ID")
@@ -410,6 +423,24 @@ def execute_dual_run_pipeline(
         raise DualRunGateError("Run2-L must independently reconstruct its evidence record IDs")
     r2_payload = build_payload("RUN2L", r2_bundle, r2_analysis)
     r2_hash, r2_params, r2_model = _validate_payload(r2_payload, "RUN2L", set(r2_meta["evidence_record_ids"]))
+    # Every numeric behavioral feature must be demonstrably bound to a parameter
+    # actually consumed by the server payload. Hashing alone is not consumption.
+    consumed_behavior_ids = []
+    parameter_rows = r2_payload.get("parameter_lineage", [])
+    for feature in r2_behavior.get("features", []):
+        matches = [p for p in parameter_rows if p.get("feature_id") == feature["feature_id"]]
+        if len(matches) != 1:
+            raise DualRunGateError(
+                f"RUN2L: behavioral feature {feature['feature_id']} must map to exactly one numeric parameter"
+            )
+        parameter = matches[0]
+        if float(parameter.get("value")) != float(feature["value"]):
+            raise DualRunGateError("RUN2L: behavioral feature value differs from consumed parameter value")
+        if not set(feature["evidence_record_ids"]).issubset(set(parameter.get("evidence_record_ids", []))):
+            raise DualRunGateError("RUN2L: behavioral parameter lost its five-match evidence lineage")
+        consumed_behavior_ids.append(feature["feature_id"])
+    if consumed_behavior_ids and set(consumed_behavior_ids) != set(behavioral_feature_ids):
+        raise DualRunGateError("RUN2L: not all derived behavioral features were consumed")
     if set(r2_params) & set(r1_params):
         raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")
     if r2_hash == r1_hash:
@@ -435,8 +466,17 @@ def execute_dual_run_pipeline(
     events.append("RUN2L_HARD_ZERO_APPLIED")
     t10_verified = (r1_meta["t10"].get("status") == "VERIFIED_EXACT_T10" and
                     r2_meta["t10"].get("status") == "VERIFIED_EXACT_T10")
+    behavior_verified = r2_behavior.get("status") == "VERIFIED_DERIVED" and len(consumed_behavior_ids) == len(behavioral_feature_ids) and bool(behavioral_feature_ids)
+    if t10_verified and behavior_verified:
+        release_status = "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
+    elif not behavior_verified and not t10_verified:
+        release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_AND_BEHAVIORAL_EVIDENCE"
+    elif not behavior_verified:
+        release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_BEHAVIORAL_EVIDENCE"
+    else:
+        release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE"
     return {
-        "status": "DUAL_RUN_SERVER_EXECUTION_VERIFIED" if t10_verified else "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE",
+        "status": release_status,
         "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
                     "match_scope": "90_MINUTES_PLUS_STOPPAGE"},
         "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
@@ -453,12 +493,15 @@ def execute_dual_run_pipeline(
                   "server_run_id": r2_server_id, "model_version": r2_model,
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"],
-                  "t10_status": r2_meta["t10"]},
+                  "t10_status": r2_meta["t10"], "behavioral_analysis": r2_behavior,
+                  "behavioral_feature_ids_consumed": consumed_behavior_ids},
         "double_chance_union": [k for k in CLASSES if k in {r1_class, r2_class}],
         "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
                   "run2l_source_ids": r2_meta["source_ids"],
                   "run1_raw_payload_sha256": r1_meta["raw_payload_sha256"],
                   "run2l_raw_payload_sha256": r2_meta["raw_payload_sha256"],
                   "shared_raw_payloads_permitted_only_with_independent_rebuild": True,
-                  "server_acknowledgement_and_consumption_verified": True},
+                  "server_acknowledgement_and_consumption_verified": True,
+                  "run2l_behavioral_features_consumed": consumed_behavior_ids,
+                  "run2l_behavioral_coverage_status": r2_behavior.get("status")},
     }
