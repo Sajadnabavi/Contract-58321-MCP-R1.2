@@ -210,7 +210,8 @@ def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapp
             "used_match_ids": sorted(used)}
 
 
-def _validate_behavioral_transform(feature: Mapping[str, Any], parameter: Mapping[str, Any]) -> dict:
+def _validate_behavioral_transform(feature: Mapping[str, Any], parameter: Mapping[str, Any],
+                                   source_ledger: list[Mapping[str, Any]]) -> dict:
     """Require a validated chronological coefficient before behavior can alter a forecast."""
     transform = parameter.get("behavior_transform")
     if not isinstance(transform, Mapping):
@@ -219,7 +220,8 @@ def _validate_behavioral_transform(feature: Mapping[str, Any], parameter: Mappin
                 "holdout_start_utc", "holdout_end_utc", "n_train", "n_holdout",
                 "baseline_brier", "candidate_brier", "baseline_log_loss",
                 "candidate_log_loss", "minimum_improvement", "target_definition",
-                "validation_model_version")
+                "validation_model_version", "calibration_source_id",
+                "calibration_artifact_sha256")
     if any(k not in transform or transform[k] in (None, "") for k in required):
         raise DualRunGateError("RUN2L: behavioral coefficient validation record is incomplete")
     coefficient = transform["coefficient_value"]
@@ -252,7 +254,18 @@ def _validate_behavioral_transform(feature: Mapping[str, Any], parameter: Mappin
         raise DualRunGateError("RUN2L: transformed parameter does not equal feature value times validated coefficient")
     if parameter.get("coefficient_id") != transform["coefficient_id"]:
         raise DualRunGateError("RUN2L: parameter coefficient ID differs from its validation record")
-    return {"coefficient_id": str(transform["coefficient_id"]), "coefficient_value": float(coefficient),
+    calibration_source_id = str(transform["calibration_source_id"])
+    calibration_digest = str(transform["calibration_artifact_sha256"])
+    calibration_sources = [x for x in source_ledger if x.get("source_id") == calibration_source_id]
+    if len(calibration_sources) != 1 or calibration_sources[0].get("payload_sha256") != calibration_digest:
+        raise DualRunGateError("RUN2L: calibration artifact is not traceable to the Run2-L source ledger")
+    if "calibration" not in str(calibration_sources[0].get("scope", "")).lower():
+        raise DualRunGateError("RUN2L: calibration source ledger scope is not explicitly identified")
+    if calibration_source_id not in set(parameter.get("source_ids", [])):
+        raise DualRunGateError("RUN2L: transformed behavioral parameter lost calibration source lineage")
+    return {"coefficient_id": str(transform["coefficient_id"]),
+            "calibration_source_id": calibration_source_id,
+            "calibration_artifact_sha256": calibration_digest, "coefficient_value": float(coefficient),
             "transformed_value": float(actual), "training_cutoff_utc": cutoff.isoformat(),
             "holdout_start_utc": holdout_start.isoformat(), "holdout_end_utc": holdout_end.isoformat(),
             "n_train": transform["n_train"], "n_holdout": transform["n_holdout"],
@@ -502,7 +515,7 @@ def execute_dual_run_pipeline(
         parameter = matches[0]
         if parameter.get("consumer") != "stateful_tactical_mc":
             raise DualRunGateError("RUN2L: behavioral features must target the stateful_tactical_mc consumer")
-        transform_audit = _validate_behavioral_transform(feature, parameter)
+        transform_audit = _validate_behavioral_transform(feature, parameter, r2_bundle.get("source_ledger", []))
         stateful_input = r2_payload["engines"]["stateful_tactical_mc"]["input"]
         if not _contains_behavior_binding(stateful_input, feature["feature_id"], parameter["parameter_id"],
                                           transform_audit["transformed_value"], transform_audit["coefficient_id"]):
