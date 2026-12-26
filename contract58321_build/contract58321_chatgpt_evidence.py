@@ -76,8 +76,12 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise AnalystPackageError(f"{sid}: absolute HTTP(S) source URL required")
         retrieved = _aware(source.get("retrieved_at_utc"), f"{sid}.retrieved_at_utc")
-        if retrieved.timestamp() > cutoff:
-            raise AnalystPackageError(f"{sid}: source was retrieved after T-10 eligibility cutoff")
+        published = _aware(source.get("published_at_utc"), f"{sid}.published_at_utc")
+        if retrieved.timestamp() > cutoff or published.timestamp() > cutoff:
+            raise AnalystPackageError(f"{sid}: source retrieval/publication is after T-10 eligibility cutoff")
+        for field in ("provider", "identity", "definition", "unit"):
+            if not str(source.get(field, "")).strip():
+                raise AnalystPackageError(f"{sid}: {field} is required for source identity and definition")
         digest = str(source.get("payload_sha256", ""))
         if not HASH_RE.fullmatch(digest):
             raise AnalystPackageError(f"{sid}: raw payload SHA-256 required")
@@ -125,6 +129,10 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
             previous = match_time
             if row.get("finished") is not True:
                 raise AnalystPackageError(f"{key}:{match_id}: finished=true required")
+            if not str(row.get("opponent", "")).strip() or row.get("result") not in {"W", "D", "L"}:
+                raise AnalystPackageError(f"{key}:{match_id}: opponent and W/D/L result are required")
+            if row.get("venue") not in {"home", "away"}:
+                raise AnalystPackageError(f"{key}:{match_id}: venue must be home or away")
             if expected_run == "RUN2L":
                 required_venue = "home" if key == "home_team_home" else "away"
                 if row.get("venue") != required_venue:
@@ -155,15 +163,23 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
         if not pid or pid in parameter_ids or status not in ALLOWED:
             raise AnalystPackageError("each parameter requires a unique ID and valid evidence status")
         parameter_ids.add(pid)
+        consumption = parameter.get("consumption")
+        if consumption not in {"ENGINE_INPUT", "DESCRIPTIVE_ONLY", "UNKNOWN"}:
+            raise AnalystPackageError(f"{pid}: explicit consumption classification is required")
         if status == "UNKNOWN":
-            if parameter.get("value") is not None:
-                raise AnalystPackageError(f"{pid}: UNKNOWN values must be null, never zero-filled")
+            if parameter.get("value") is not None or consumption != "UNKNOWN" or parameter.get("engine_bindings"):
+                raise AnalystPackageError(f"{pid}: UNKNOWN must be null, unconsumed and never zero-filled")
             continue
         value = parameter.get("value")
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise AnalystPackageError(f"{pid}: evidence-backed parameter must have a finite numeric value")
-        if not parameter.get("method") or not parameter.get("uncertainty"):
+        if not parameter.get("method") or parameter.get("uncertainty") in (None, "", [], {}):
             raise AnalystPackageError(f"{pid}: method and uncertainty are mandatory")
+        uncertainty = parameter.get("uncertainty")
+        if not (isinstance(uncertainty, (int, float, dict, list, str)) and
+                (not isinstance(uncertainty, (int, float)) or
+                 (not isinstance(uncertainty, bool) and math.isfinite(float(uncertainty)) and float(uncertainty) >= 0))):
+            raise AnalystPackageError(f"{pid}: uncertainty must be finite non-negative numeric or structured")
         if not isinstance(parameter.get("sample_size"), int) or parameter["sample_size"] < 1:
             raise AnalystPackageError(f"{pid}: positive sample_size required")
         refs = parameter.get("evidence_record_ids")
@@ -171,6 +187,26 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
             raise AnalystPackageError(f"{pid}: parameter evidence_record_ids must resolve to package records")
         if parameter.get("feature_id") not in feature_ids:
             raise AnalystPackageError(f"{pid}: feature_id must resolve to a derived feature")
+        bindings = parameter.get("engine_bindings", [])
+        if consumption == "ENGINE_INPUT":
+            if not isinstance(bindings, list) or not bindings:
+                raise AnalystPackageError(f"{pid}: ENGINE_INPUT requires explicit engine_bindings")
+            for binding in bindings:
+                if not isinstance(binding, Mapping) or binding.get("engine") not in {
+                    "native_score_core", "scoring_conceding_pathways",
+                    "event_player_coach_bench_runtime", "stateful_tactical_mc"
+                } or binding.get("run_label") != expected_run:
+                    raise AnalystPackageError(f"{pid}: invalid engine binding identity")
+                path = binding.get("payload_path")
+                if not isinstance(path, list) or not path or any(not isinstance(x, str) or not x for x in path):
+                    raise AnalystPackageError(f"{pid}: engine binding payload_path must be a non-empty string list")
+                if binding.get("transformation") is None or binding.get("bound_value") is None:
+                    raise AnalystPackageError(f"{pid}: engine binding requires transformation and bound_value")
+                bound = binding["bound_value"]
+                if isinstance(bound, bool) or not isinstance(bound, (int, float)) or not math.isfinite(float(bound)):
+                    raise AnalystPackageError(f"{pid}: engine bound_value must be finite numeric")
+        elif bindings:
+            raise AnalystPackageError(f"{pid}: non-engine-consumed parameters cannot carry engine_bindings")
     return {
         "status": "ANALYST_PACKAGE_VALIDATED",
         "package_id": package["package_id"],
@@ -184,7 +220,8 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
         "analysis": dict(analysis),
         "parameters": [dict(x) for x in parameters],
         "unknown_parameter_ids": sorted(p["parameter_id"] for p in parameters if p["status"] == "UNKNOWN"),
-        "forecast_usable_parameter_ids": sorted(p["parameter_id"] for p in parameters if p["status"] in USABLE),
+        "forecast_usable_parameter_ids": sorted(p["parameter_id"] for p in parameters if p["status"] in USABLE and p.get("consumption") == "ENGINE_INPUT"),
+        "descriptive_only_parameter_ids": sorted(p["parameter_id"] for p in parameters if p.get("consumption") == "DESCRIPTIVE_ONLY"),
         "execution_claim": "NOT_EXECUTED_BY_PACKAGE_VALIDATION",
     }
 
