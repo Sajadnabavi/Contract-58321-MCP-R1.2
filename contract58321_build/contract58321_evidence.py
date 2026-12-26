@@ -169,8 +169,10 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         "t10_cutoff_utc": cutoff.isoformat(),
         "source_count": len(source_by_id),
         "evidence_record_count": len(record_ids),
-        "home_home_sample_count": len(home_samples),
-        "away_away_sample_count": len(away_samples),
+        "run1_home_all_venue_sample_count": len(samples.get("home_team_all_venue", [])),
+        "run1_away_all_venue_sample_count": len(samples.get("away_team_all_venue", [])),
+        "run2l_home_home_sample_count": len(samples.get("home_team_home", [])),
+        "run2l_away_away_sample_count": len(samples.get("away_team_away", [])),
         "engine_consumers": sorted(REQUIRED_CONSUMERS),
         "authentication_limit": "Metadata/provenance consistency checked; source truth and fetched payloads require external verification.",
     }
