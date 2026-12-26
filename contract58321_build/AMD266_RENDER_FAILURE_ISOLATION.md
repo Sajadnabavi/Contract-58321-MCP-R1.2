@@ -57,3 +57,10 @@ At registration time, `contract58321_build/contract58321_engine.py` exposes a lo
 AMD266 remains **REGISTERED / NOT IMPLEMENTATION-ACCEPTED** until the failover controller is integrated into the actual execution entry point(s), the tests above pass in CI, and a trace demonstrates native continuation during a real or controlled Render outage. Preserve all prior Contract 58321 requirements, including independent Run1/Run2-L, evidence provenance, no fabricated defaults, and 90 minutes plus stoppage time only (no extra time or penalties).
 
 **Final rule: Render may assist; Render failure must not stop independently executable Contract 58321 work.**
+
+
+## 8. Additive implementation update — native-first issue queue
+
+The repository now includes `.github/workflows/contract58321-issue-queue.yml`. It accepts a fixture JSON request through an issue opened with title prefix `[58321]`, then executes the native AMD257 OpenLigaDB results-only Run1 / independent Run2-L baseline without Render, an MCP bearer secret, or Football-Data credentials. The existing `.github/workflows/contract58321-render-handoff.yml` has been rewritten so native execution is attempted before Render and the Render call is optional/non-blocking. Static regression checks are in `test_amd266_native_first.py`.
+
+This implements a **Render-independent native baseline route** in GitHub Actions. It does not yet implement the full AMD263 four-engine analyst-package pipeline locally, and it does not prove a controlled outage trace for a live Render request. The no-secret queue remains results-only and must preserve UNKNOWN for absent player/tactical/event evidence. A genuine full-contract result cannot be guaranteed when the fixture cannot be resolved or required evidence is absent.
