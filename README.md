@@ -71,3 +71,10 @@ A strict validator is implemented at `contract58321_build/contract58321_chatgpt_
 The evidence gate now reports `PARTIAL_T10_UNAVAILABLE` when an exact immutable stadium-local T−10 snapshot is absent, rather than blocking all otherwise eligible analysis. A mistimed snapshot is still rejected, and source/match cutoff rules remain active.
 
 **Live fixture acceptance remains PARTIAL / NOT VERIFIED:** no genuine fixture packages and complete typed engine payloads have yet been submitted through the new tool in a real server request. Therefore no real-match four-engine output or calibrated prediction is claimed. The user's ChatGPT client is not currently connected to this Render MCP endpoint in this chat; the protected endpoint also requires its configured bearer token. Existing AMD257 results-only output remains diagnostic, not a substitute for the complete four-engine route. Chronological calibration and release gates remain in force.
+
+
+## AMD266 — Render failure isolation (additive requirement)
+
+The normative contract is registered at `contract58321_build/AMD266_RENDER_FAILURE_ISOLATION.md`. Render is auxiliary and must not block independently executable native evidence, analysis, Run1, independent Run2-L, or downstream calculations whose own prerequisites pass. Render retries must be bounded and non-blocking. Render status and native execution status must be reported separately.
+
+**Status: REGISTERED / NOT IMPLEMENTATION-ACCEPTED.** The current local `contract58321_engine.py` runs the numerical branches directly and has no Render request in that function. This demonstrates that the local function itself is not directly coupled to Render; it does not prove a deployed fallback controller, outage test, or real-match prediction. AMD266 acceptance requires integration into the actual execution entry point(s), CI outage simulations, and a trace proving native continuation during Render failure.
