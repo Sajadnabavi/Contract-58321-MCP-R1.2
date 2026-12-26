@@ -2,7 +2,7 @@
 
 ## Release identity
 
-- Build: `58321-MCP-0.3.0`
+- Build: `58321-MCP-0.3.1`
 - Scope: authenticated, stateless MCP/HTTP bridge for the four existing numerical engines.
 - Hosting status: **BASE MCP SERVICE DEPLOYED ON RENDER FREE**; complete prediction-system production acceptance is still pending.
 - Canonical prediction reference remains **R5.43** until live acceptance gates pass.
@@ -28,7 +28,7 @@
 
 - `python -m compileall -q .`: passed.
 - `python -m unittest discover`: **107 tests passed, 0 failed**.
-- Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.0`; authenticated MCP tool discovery was verified by CI (current registry: eight tools).
+- Local Uvicorn HTTP smoke test: `/health` returned build `58321-MCP-0.3.1`; authenticated MCP tool discovery was verified by CI (current registry: eight tools).
 - Current Render environment-variable names include `CONTRACT58321_MCP_BEARER_TOKEN` and `API_FOOTBALL_KEY`; `PITCHAPI_API_KEY` and `FOOTBALL_DATA_TOKEN` are absent. Secret values were not read or exposed.
 - Render auto-deploy is connected to GitHub `main`. The latest code commit `c9bae148e4fec43109aa36c961dbf2681970ce64` reached status `live`; Render health-check logs recorded repeated `GET /health` 200 responses.
 - Latest GitHub CI on that commit completed successfully: **133 tests passed**, compileall passed, and the container image build passed.
@@ -132,3 +132,13 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Output is published on the separate `contract58321-results` branch, so prediction requests do not redeploy the Render MCP service.
 - This runner is a results-only baseline. It does not claim that raw API-Football player/coach evidence has been converted into validated four-engine numeric inputs. The complete four-engine tactical execution remains a separate acceptance gate.
 - No paid services, credits, or plan upgrades are used.
+
+
+## Full-system engineering audit (additive, 2026-12-26)
+
+- Added SYSTEM_AUDIT_2026-12-26.md with verified P0/P1/P2 defects, release classification and remediation order.
+- Run2-L exact-survivor ties are now deterministic and consistent across native, stateful, pathway and event-runtime branches: prefer X only when X is one of the two retained classes and the conditional probabilities are exactly equal. This tie-break does not override a larger probability.
+- Added regression coverage for native, stateful and pathway tie behavior, plus a zero-surviving-mass guard in event runtime.
+- Health now explicitly reports that AMD263's dual-run orchestrator module is present but is not registered as a callable MCP tool; the deployed bridge's automated forecast route remains AMD257 results-only. It also distinguishes payload hash/evidence-ID binding from a qualified raw-data-to-parameter derivation pipeline.
+- The latest code commits trigger GitHub CI and Render auto-deploy. Do not treat this release as accepted until the resulting CI passes and the new deployment is live.
+- Full four-engine real-fixture execution, exact stadium T-10 capture, qualified raw-to-feature lineage, chronological calibration, and durable operational monitoring remain unaccepted gates.
