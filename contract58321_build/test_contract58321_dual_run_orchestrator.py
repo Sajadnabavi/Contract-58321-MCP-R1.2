@@ -207,3 +207,40 @@ def test_estimated_parameters_require_sample_size_and_uncertainty():
     p["parameter_lineage"][0]["evidence_status"] = "ESTIMATED_VALID"
     with pytest.raises(DualRunGateError, match="sample_size and explicit uncertainty"):
         _validate_payload(p, "RUN1", {"record-RUN1"})
+
+@pytest.mark.parametrize("run1_class,run2_probs,expected,cover", [
+    ("1", {"1": .10, "X": .34, "2": .56}, "2", ["1", "2"]),
+    ("1", {"1": .10, "X": .61, "2": .29}, "X", ["1", "X"]),
+    ("X", {"1": .70, "X": .05, "2": .25}, "1", ["1", "X"]),
+    ("X", {"1": .20, "X": .05, "2": .75}, "2", ["X", "2"]),
+    ("2", {"1": .65, "X": .25, "2": .10}, "1", ["1", "2"]),
+    ("2", {"1": .30, "X": .60, "2": .10}, "X", ["X", "2"]),
+])
+def test_run2l_selects_best_probability_of_two_survivors_symmetrically(run1_class, run2_probs, expected, cover):
+    from contract58321_dual_run_orchestrator import _select_run2l_survivor
+    selected, result = _select_run2l_survivor(run2_probs, run1_class)
+    assert selected == expected
+    assert result["conditional"][run1_class] == 0.0
+    assert sum(result["conditional"].values()) == pytest.approx(1.0)
+    assert result["audit"]["automatic_opposite_selection"] is False
+    assert set(cover) == {run1_class, selected}
+
+
+def test_run2l_exact_tie_prefers_draw_not_automatic_opposite():
+    from contract58321_dual_run_orchestrator import _select_run2l_survivor
+    selected, result = _select_run2l_survivor({"1": .2, "X": .4, "2": .4}, "1")
+    assert selected == "X"
+    assert result["conditional"]["X"] == pytest.approx(.5)
+    assert result["conditional"]["2"] == pytest.approx(.5)
+
+
+def test_run1_draw_preference_band_is_inclusive_at_three_percentage_points():
+    from contract58321_dual_run_orchestrator import _select_run1_class
+    assert _select_run1_class({"1": .34, "X": .32, "2": .34}) == "X"
+    assert _select_run1_class({"1": .35, "X": .32, "2": .33}) == "X"
+
+
+def test_run2l_rejects_zero_surviving_mass():
+    from contract58321_dual_run_orchestrator import _select_run2l_survivor
+    with pytest.raises(DualRunGateError, match="surviving probability mass"):
+        _select_run2l_survivor({"1": 1.0, "X": 0.0, "2": 0.0}, "1")
