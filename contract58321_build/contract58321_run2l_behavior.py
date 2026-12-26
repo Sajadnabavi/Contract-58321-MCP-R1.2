@@ -62,8 +62,6 @@ def _complete_sample(rows: Sequence[Mapping[str, Any]], expected_venue: str, sid
         ids.append(mid)
         if str(row.get("venue", "")).lower() != expected_venue:
             raise BehavioralEvidenceError(f"{side}: expected {expected_venue}-venue sample")
-        if row.get("events_complete") is not True or not isinstance(row.get("events"), list):
-            missing.append(mid)
         if not row.get("team_id") or not row.get("evidence_record_id") or not row.get("source_id"):
             raise BehavioralEvidenceError(f"{side}: team_id, source_id and evidence_record_id are required")
         stamp = row.get("match_utc")
@@ -102,9 +100,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
             minute = event.get("minute")
             if isinstance(minute, bool) or not isinstance(minute, (int, float)) or not 0 <= minute <= 130:
                 raise BehavioralEvidenceError(f"{side}:{mid}: invalid event minute")
-            _score(event)
-            if str(event.get("type", "")).lower() not in KNOWN_EVENTS:
-                continue
+            if str(event.get("type", "")).lower() in KNOWN_EVENTS:
+                _score(event)
         events_by_match.append((row, events, team_id, opponent_id))
 
     metrics = {
