@@ -25,7 +25,7 @@ from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
 
-APP_VERSION = "58321-MCP-0.3.0"
+APP_VERSION = "58321-MCP-0.3.1"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -175,7 +175,7 @@ def _health():
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "four_engine_feature_builder":"PARTIAL_RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; FULL_TACTICAL_FEATURE_BUILDER_NOT_IMPLEMENTED","amd263_dual_run_orchestrator":"MODULE_PRESENT_NOT_REGISTERED_AS_MCP_TOOL; NOT_CALLABLE_IN_DEPLOYED_BRIDGE","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"HASH_AND_RECORD_BINDINGS_ONLY; FEATURE_DERIVATION_NOT_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
