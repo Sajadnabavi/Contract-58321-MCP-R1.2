@@ -75,6 +75,39 @@ class MCPBridgeTests(unittest.TestCase):
         result = r.json()["result"]["structuredContent"]
         self.assertEqual(result["status"], "VERIFIED_DERIVED")
         self.assertEqual(result["match_count"], {"home_team_home":5,"away_team_away":5})
+    def test_dual_run_tactical_tool_executes_both_independent_samples(self):
+        def rows(side, prefix, team_id, opponent_id, venue):
+            return [{
+                "match_id":f"{prefix}-{i}", "match_utc":f"2026-12-{20-i:02d}T12:00:00Z",
+                "venue":venue, "source_id":f"src-{prefix}-{i}",
+                "evidence_record_id":f"rec-{prefix}-{i}",
+                "team_id":team_id, "opponent_team_id":opponent_id,
+                "events_complete":True, "events":[{
+                    "event_id":f"{prefix}-{i}-shot", "minute":30,
+                    "team_id":team_id, "type":"shot", "mechanism":"set_piece",
+                    "score_home":0, "score_away":0,
+                }],
+            } for i in range(5)]
+        args = {
+            "run1_samples":{
+                "home_recent":rows("home","H",1,2,"away"),
+                "away_recent":rows("away","A",2,1,"home"),
+            },
+            "run2l_samples":{
+                "home_team_home":rows("home","HH",1,2,"home"),
+                "away_team_away":rows("away","AA",2,1,"away"),
+            },
+        }
+        r = self.post({"jsonrpc":"2.0","id":11,"method":"tools/call","params":{
+            "name":"contract58321_build_dual_run_tactical_features","arguments":args
+        }})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"],"BOTH_RUNS_TACTICAL_ANALYSIS_EXECUTED")
+        self.assertEqual(result["run1"]["status"],"VERIFIED_DERIVED")
+        self.assertEqual(result["run2l"]["status"],"VERIFIED_DERIVED")
+        self.assertIn("DESCRIPTIVE_ONLY",result["forecast_effect_status"])
+
     def test_bad_execute_payload_is_blocked_before_engine_run(self):
         r=self.post({'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'contract58321_execute_match','arguments':{}}})
         self.assertIn('error',r.json())
