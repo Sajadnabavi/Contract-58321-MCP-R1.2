@@ -14,9 +14,7 @@ class ProviderAdapterTests(unittest.TestCase):
         kickoff = "2027-01-01T20:10:00Z"
         cutoff = datetime(2027,1,1,20,0,tzinfo=timezone.utc)
         payload = {"matches":[]}
-        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \\
-             patch("contract58321_football_data_adapter._get",
-                   return_value=(payload, cutoff + timedelta(seconds=1))):
+        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), patch("contract58321_football_data_adapter._get", return_value=(payload, cutoff + timedelta(seconds=1))):
             with self.assertRaisesRegex(ProviderError, "completed acquisition"):
                 fetch_team_matches(57, kickoff)
 
@@ -24,9 +22,7 @@ class ProviderAdapterTests(unittest.TestCase):
         kickoff = "2027-01-01T20:10:00Z"
         completed = datetime(2027,1,1,19,59,59,tzinfo=timezone.utc)
         payload = {"matches":[]}
-        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \\
-             patch("contract58321_football_data_adapter._get",
-                   return_value=(payload, completed)):
+        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), patch("contract58321_football_data_adapter._get", return_value=(payload, completed)):
             result = fetch_team_matches(57, kickoff)
         self.assertEqual(result["source"]["retrieved_at"], completed.isoformat())
 

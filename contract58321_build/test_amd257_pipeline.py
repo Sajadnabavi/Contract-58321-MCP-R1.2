@@ -100,11 +100,7 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
         def now(cls, tz=None):
             return now if tz is None else now.astimezone(tz)
 
-    with patch.object(pipeline, "datetime", FrozenDateTime), \
-         patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
-         patch.object(pipeline, "team_form", side_effect=fake_form), \
-         patch.object(pipeline, "execute_pair", return_value=fake_pair), \
-         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+    with patch.object(pipeline, "datetime", FrozenDateTime), patch.object(pipeline, "fetch_league_matches", return_value=snapshot), patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid==10 else "away")), patch.object(pipeline, "execute_pair", return_value=fake_pair), patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline(10, 20, kickoff, mc_samples=100,
                                     provider="openligadb", league_shortcut="bl1", season=2026)
 
