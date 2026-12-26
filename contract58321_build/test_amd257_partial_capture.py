@@ -29,7 +29,6 @@ class AMD257PartialCaptureTests(unittest.TestCase):
             1, 2, "2026-12-22T20:00:00Z",
             mc_samples=1000, provider="openligadb", league_shortcut="test",
             season=2026, snapshot_override=self._snapshot("2026-12-22T19:00:00+00:00"),
-            allow_partial_non_t10=True,
         )
         self.assertEqual(result["status"], "EXECUTED_PARTIAL_RESULTS_ONLY")
         self.assertEqual(result["not_observed"]["t10_capture_gate"], "NOT_CAPTURED_PARTIAL_PREKICKOFF")
