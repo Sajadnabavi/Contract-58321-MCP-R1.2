@@ -6,6 +6,7 @@ rates/counts from complete event timelines carrying explicit score snapshots.
 from __future__ import annotations
 
 from hashlib import sha256
+from datetime import datetime, timezone
 import json
 import math
 from typing import Any, Mapping, Sequence
@@ -53,7 +54,7 @@ def _complete_sample(rows: Sequence[Mapping[str, Any]], expected_venue: str, sid
     if not isinstance(rows, (list, tuple)) or len(rows) < 5:
         raise BehavioralEvidenceError(f"{side}: five venue-specific match records are required")
     selected = list(rows[:5])
-    ids, missing = [], []
+    ids, missing, match_times = [], [], []
     for row in selected:
         mid = str(row.get("match_id", "")).strip()
         if not mid or mid in ids:
@@ -63,20 +64,36 @@ def _complete_sample(rows: Sequence[Mapping[str, Any]], expected_venue: str, sid
             raise BehavioralEvidenceError(f"{side}: expected {expected_venue}-venue sample")
         if row.get("events_complete") is not True or not isinstance(row.get("events"), list):
             missing.append(mid)
-        if not row.get("team_id") or not row.get("evidence_record_id"):
-            raise BehavioralEvidenceError(f"{side}: team_id and evidence_record_id are required")
+        if not row.get("team_id") or not row.get("evidence_record_id") or not row.get("source_id"):
+            raise BehavioralEvidenceError(f"{side}: team_id, source_id and evidence_record_id are required")
+        stamp = row.get("match_utc")
+        if not isinstance(stamp, str):
+            raise BehavioralEvidenceError(f"{side}: timezone-aware match_utc is required")
+        try:
+            parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise BehavioralEvidenceError(f"{side}: invalid match_utc") from exc
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise BehavioralEvidenceError(f"{side}: match_utc must include timezone")
+        match_times.append(parsed.astimezone(timezone.utc))
+        if row.get("events_complete") is not True or not isinstance(row.get("events"), list) or not row.get("events"):
+            missing.append(mid)
+    if match_times != sorted(match_times, reverse=True) or len(set(match_times)) != len(match_times):
+        raise BehavioralEvidenceError(f"{side}: five matches must be newest-first with distinct timestamps")
     return selected, missing
 
 
 def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> tuple[list[dict], dict]:
     team_is_home = venue == "home"
     evidence_ids = []
+    source_ids = []
     match_ids = []
     events_by_match = []
     for row in rows:
         mid = str(row["match_id"])
         match_ids.append(mid)
         evidence_ids.append(str(row["evidence_record_id"]))
+        source_ids.append(str(row["source_id"]))
         team_id, opponent_id = row["team_id"], row.get("opponent_team_id")
         events = sorted(row["events"], key=lambda e: (int(e.get("minute", -1)), str(e.get("event_id", ""))))
         if any(not isinstance(e, Mapping) for e in events):
@@ -181,7 +198,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
             "feature_id": f"r2l-behavior-{side}-{key}-{_digest(match_ids)[:12]}",
             "name": key, "value": round(sum(values) / len(values), 8), "units": units,
             "status": "VERIFIED_DERIVED", "sample_size": len(rows),
-            "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+            "match_ids": match_ids, "source_ids": source_ids, "evidence_record_ids": evidence_ids,
             "method": f"Arithmetic mean over five complete {venue}-venue event timelines. {method}",
             "uncertainty": "Descriptive five-match sample; no population-level confidence claim; sampling variability remains.",
         })
@@ -210,7 +227,7 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 "name": "equalizers_after_trailing_per_match",
                 "value": round(equalizers_after_trailing / len(rows), 8),
                 "units": "equalizers/match", "status": "VERIFIED_DERIVED",
-                "sample_size": len(rows), "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+                "sample_size": len(rows), "match_ids": match_ids, "source_ids": source_ids, "evidence_record_ids": evidence_ids,
                 "method": "Count of explicit team goals whose score_state_before=trailing and score_state_after=level, divided by five matches.",
                 "uncertainty": "Descriptive five-match count; score-state transition tags must be source-complete.",
             },
@@ -219,13 +236,13 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 "name": "attacks_after_equalizer_per_match",
                 "value": round(attacks_after_equalizer / len(rows), 8),
                 "units": "attacking actions/match", "status": "VERIFIED_DERIVED",
-                "sample_size": len(rows), "match_ids": match_ids, "evidence_record_ids": evidence_ids,
+                "sample_size": len(rows), "match_ids": match_ids, "source_ids": source_ids, "evidence_record_ids": evidence_ids,
                 "method": "Team shots, big chances and box entries after an explicit trailing-to-level goal while the score remains level, divided by five matches.",
                 "uncertainty": "Descriptive five-match count; no inference when goal transition tags are missing.",
             },
         ])
     return features, {
-        "match_ids": match_ids, "event_counts": [len(x[1]) for x in events_by_match],
+        "match_ids": match_ids, "source_ids": source_ids, "event_counts": [len(x[1]) for x in events_by_match],
         "observed_state_matches": {k: len(v) for k, v in observed_state_matches.items()},
         "transition_counts": {"equalizers_after_trailing": equalizers_after_trailing,
                               "attacks_after_equalizer": attacks_after_equalizer},
