@@ -250,7 +250,7 @@ def build_run2l_behavior_features(home_team_home: Sequence[Mapping[str, Any]],
     af, aa = _side_features(away, "away", "away")
     features = hf + af
     status = ("PARTIAL_SCORE_STATE_TRANSITIONS" if any(
-        not x[1].get("goal_transition_state_complete", True) for x in (ha, aa)
+        not x.get("goal_transition_state_complete", True) for x in (ha, aa)
     ) else ("VERIFIED_DERIVED" if features else "PARTIAL_NO_DERIVABLE_FEATURES"))
     return {
         "status": status,
