@@ -26,7 +26,18 @@ def bundle(label, run2=False):
         return [{"match_id": f"{label}-{prefix}-{i}", "source_id": f"src-{label}",
                  "evidence_record_id": f"record-{label}", "opponent": f"Opponent {i}",
                  "result": "W", "finished": True, "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
-                 "venue": venue} for i in range(5)]
+                 "venue": venue,
+                 **({"team_id": 100 if venue == "home" else 200,
+                     "opponent_team_id": 200 if venue == "home" else 100,
+                     "events_complete": True,
+                     "events": [
+                         {"event_id": f"{label}-{prefix}-{i}-shot", "minute": 30,
+                          "team_id": 100 if venue == "home" else 200, "type": "shot",
+                          "score_home": 0, "score_away": 0, "xg": 0.1},
+                         {"event_id": f"{label}-{prefix}-{i}-late-sub", "minute": 80,
+                          "team_id": 100 if venue == "home" else 200, "type": "substitution",
+                          "change_direction": "attacking", "score_home": 0, "score_away": 0},
+                     ]} if run2 else {})} for i in range(5)]
     return {
         "acquisition_id": f"acq-{label}",
         "source_ledger": [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
@@ -46,15 +57,24 @@ def analysis(label, samples):
     return {"analysis_id": f"analysis-{label}", "used_match_ids": ids,
             "derived_feature_ids": [f"feature-{label}-attack", f"feature-{label}-defence"]}
 
-def payload(label, seed):
+def payload(label, seed, analysis_artifact=None):
+    parameter_lineage = [{"parameter_id": f"param-{label}", "method": "test transform",
+                          "consumer": "native_score_core", "evidence_status": "VERIFIED_DERIVED",
+                          "value": 1.25, "evidence_record_ids": [f"record-{label}"]}]
+    if label == "RUN2L" and analysis_artifact:
+        for feature in analysis_artifact.get("behavioral_analysis", {}).get("features", []):
+            parameter_lineage.append({
+                "parameter_id": f"param-{feature['feature_id']}",
+                "feature_id": feature["feature_id"], "method": feature["method"],
+                "consumer": "stateful_tactical_mc", "evidence_status": "VERIFIED_DERIVED",
+                "value": feature["value"], "evidence_record_ids": feature["evidence_record_ids"],
+            })
     return {
         "model_version": "test-model-1",
         "match_scope": "90_MINUTES_PLUS_STOPPAGE",
         "engines": {e: {"input": {"fixture": label}, "consumer": e} for e in ENGINES},
         "monte_carlo": {"samples": 1000, "seed": seed},
-        "parameter_lineage": [{"parameter_id": f"param-{label}", "method": "test transform",
-                               "consumer": "native_score_core", "evidence_status": "VERIFIED_DERIVED",
-                               "value": 1.25, "evidence_record_ids": [f"record-{label}"]}],
+        "parameter_lineage": parameter_lineage,
     }
 
 def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10=False):
@@ -72,7 +92,7 @@ def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10
         return analysis(label, samples)
     def build(label, b, a):
         calls.append(f"build:{label}")
-        return payload(label, 1 if label == "RUN1" else 2)
+        return payload(label, 1 if label == "RUN1" else 2, a)
     def simulate(label, p, manifest):
         calls.append(f"simulate:{label}")
         digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
@@ -102,6 +122,8 @@ def test_full_order_and_independent_server_consumption():
         "postmortem", "acquire:RUN2L", "analyze:RUN2L", "build:RUN2L", "simulate:RUN2L",
     ]
     assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
+    assert result["run2l"]["behavioral_analysis"]["status"] == "VERIFIED_DERIVED"
+    assert len(result["run2l"]["behavioral_feature_ids_consumed"]) >= 10
     assert result["run2l"]["pre_hard_zero_probabilities"] == {"1": .6, "X": .25, "2": .15}
     assert result["run1"]["selected_class"] == "1"
     assert result["run2l"]["conditional_probabilities"] == pytest.approx({"1": .0, "X": .625, "2": .375})
@@ -120,7 +142,7 @@ def test_run2_postmortem_must_precede_second_acquisition():
     def analyze(label, b, samples):
         return analysis(label, samples)
     def build(label, b, a):
-        return payload(label, 11 if label == "RUN1" else 12)
+        return payload(label, 11 if label == "RUN1" else 12, a)
     def simulate(label, p, manifest):
         digest = hashlib.sha256(__import__("json").dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False, default=str).encode()).hexdigest()
         return {"server_run_id": label, "status": "COMPLETED", "consumed": True,
