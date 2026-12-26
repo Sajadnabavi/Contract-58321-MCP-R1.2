@@ -76,7 +76,7 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Added `.github/workflows/contract58321-amd257.yml` for free scheduled/manual form acquisition and `.github/workflows/contract58321-amd257-prediction.yml` for manual exact-T−10 estimated prediction execution.
 - Prediction workflow requires `FOOTBALL_DATA_TOKEN` as a GitHub Actions secret and `HOME_TEAM_ID`, `AWAY_TEAM_ID`, `KICKOFF_UTC` as repository variables. Configure them in GitHub Settings; never place tokens in chat or source code.
 - The OpenLigaDB path requires no provider token. A new on-demand GitHub Actions runner accepts team names and an optional UTC kickoff, executes independent Run1 and Run2-L score-baseline calculations with 1,000,000 Monte Carlo samples, and publishes the result on a separate `contract58321-results` branch. It has not yet been run against a user-requested fixture.
-- If the fresh capture is not inside the exact T−10 ±2-second window but is still before kickoff, the new additive fallback may execute a results-only estimate labelled `EXECUTED_PARTIAL_RESULTS_ONLY`; it never relabels that data as T−10. Strict mode remains fail-closed.
+- A pre-kickoff snapshot outside the exact T−10 ±2-second window executes the results-only estimate by default and is labelled `EXECUTED_PARTIAL_RESULTS_ONLY`; it is never relabelled as T−10. Strict T−10-only behavior is available only through the explicit `--strict-t10` option.
 - Four-engine full tactical execution, exact T−10 raw-source capture, and out-of-sample calibration remain unaccepted gates.
 - All components remain subject to `FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS`.
 
