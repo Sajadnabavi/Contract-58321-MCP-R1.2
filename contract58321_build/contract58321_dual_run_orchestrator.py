@@ -123,6 +123,7 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
     source_ids = set()
     source_hashes = set()
     kickoff = _aware_utc(kickoff_utc, "kickoff_utc")
+    cutoff = kickoff - timedelta(minutes=10)
     for source in sources:
         if not isinstance(source, Mapping):
             raise DualRunGateError(f"{label}: malformed source ledger entry")
@@ -136,8 +137,8 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
         if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
             raise DualRunGateError(f"{label}: source ledger URL must be an absolute HTTP(S) URL")
         retrieved = _aware_utc(source.get("retrieved_at_utc"), f"{label}.source.retrieved_at_utc")
-        if retrieved > kickoff:
-            raise DualRunGateError(f"{label}: source retrieval occurred after fixture kickoff")
+        if retrieved > cutoff:
+            raise DualRunGateError(f"{label}: source retrieval occurred after the T-10 eligibility cutoff")
         digest = str(source.get("payload_sha256", ""))
         if not HASH_RE.fullmatch(digest):
             raise DualRunGateError(f"{label}: each source must retain its raw payload SHA-256")
@@ -169,31 +170,33 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
     evidence_ids = {str(x).strip() for x in bundle.get("evidence_record_ids", [])}
     kickoff = _aware_utc(kickoff_utc, f"{label}.kickoff_utc")
     out = {}
+    cutoff = kickoff - timedelta(minutes=10)
     for key, expected_side in required:
         rows = samples.get(key)
         if not isinstance(rows, list) or len(rows) < 5:
             raise DualRunGateError(f"{label}: {key} requires at least five distinct identified matches")
-        first_five = rows[:5]
-        if any(not isinstance(x, Mapping) for x in first_five):
+        if any(not isinstance(x, Mapping) for x in rows):
             raise DualRunGateError(f"{label}: {key} contains a malformed match record")
-        ids = [str(x.get("match_id", "")).strip() for x in first_five]
-        if any(not x for x in ids) or len(set(ids)) != 5:
-            raise DualRunGateError(f"{label}: {key} first five records must be five distinct identified matches")
-        for row in first_five:
-            if not isinstance(row, Mapping):
-                raise DualRunGateError(f"{label}: {key} contains a malformed match record")
+        ids = [str(x.get("match_id", "")).strip() for x in rows]
+        if any(not x for x in ids) or len(set(ids)) != len(ids):
+            raise DualRunGateError(f"{label}: {key} match IDs must all be present and distinct")
+        match_times = []
+        for row in rows:
             source_id = str(row.get("source_id", "")).strip()
             record_id = str(row.get("evidence_record_id", "")).strip()
             if not source_id or source_id not in source_ids or not record_id or record_id not in evidence_ids:
                 raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")
-            if not row.get("opponent") or row.get("result") is None or row.get("finished") is not True:
-                raise DualRunGateError(f"{label}: {key} match requires opponent, final result and finished=true")
+            if not row.get("opponent") or row.get("result") not in {"W", "D", "L"} or row.get("finished") is not True:
+                raise DualRunGateError(f"{label}: {key} match requires opponent, W/D/L result and finished=true")
             match_time = _aware_utc(row.get("match_utc"), f"{label}.{key}.match_utc")
-            if kickoff is not None and match_time >= kickoff:
-                raise DualRunGateError(f"{label}: {key} contains a match that did not finish before fixture kickoff")
+            if match_time >= cutoff:
+                raise DualRunGateError(f"{label}: {key} contains a match at/after the T-10 eligibility cutoff")
+            match_times.append(match_time)
             venue = str(row.get("venue", "")).lower()
             if label == "RUN2L" and venue != expected_side:
                 raise DualRunGateError(f"RUN2L: {key} contains a match at the wrong venue")
+        if match_times != sorted(match_times, reverse=True):
+            raise DualRunGateError(f"{label}: {key} must be ordered newest-first to prove the five most recent matches")
         out[key] = sorted(ids)
     return out
 

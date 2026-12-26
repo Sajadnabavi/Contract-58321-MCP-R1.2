@@ -267,6 +267,28 @@ def test_missing_or_mistimed_t10_downgrades_but_does_not_stop_dual_run(kwargs):
     assert result["audit"]["t10_qualification"] == "PARTIAL_T10_UNAVAILABLE"
 
 
+def test_bundle_rejects_source_retrieved_after_t10_even_before_kickoff():
+    b = bundle("RUN1")
+    b["source_ledger"][0]["retrieved_at_utc"] = "2026-12-26T17:25:00Z"
+    with pytest.raises(DualRunGateError, match="T-10 eligibility cutoff"):
+        _validate_bundle(b, "RUN1", KICKOFF)
+
+
+def test_sample_gate_rejects_match_after_t10_even_if_before_kickoff():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"][0]["match_utc"] = "2026-12-26T17:25:00Z"
+    with pytest.raises(DualRunGateError, match="T-10 eligibility cutoff"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_sample_gate_rejects_non_newest_first_sample_order():
+    b = bundle("RUN1")
+    rows = b["samples"]["home_recent"]
+    rows[0], rows[1] = rows[1], rows[0]
+    with pytest.raises(DualRunGateError, match="newest-first"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
 def test_sample_gate_rejects_duplicate_ids_inside_first_five():
     b = bundle("RUN1")
     b["samples"]["home_recent"][4]["match_id"] = b["samples"]["home_recent"][3]["match_id"]
