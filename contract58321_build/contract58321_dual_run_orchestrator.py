@@ -95,6 +95,19 @@ def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
             "payload_sha256": sorted(set(hashes))}
 
 
+def _t10_status(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
+    """T-10 is a qualification signal, not a global execution kill-switch.
+
+    A missing or invalid exact snapshot downgrades the run to PARTIAL. All other
+    evidence still has to be pre-kickoff and independently validated; this does
+    not permit post-kickoff leakage or allow a partial run to claim T-10.
+    """
+    try:
+        return {"status": "VERIFIED_EXACT_T10", **_validate_t10(bundle, kickoff_utc)}
+    except DualRunGateError as exc:
+        return {"status": "PARTIAL_T10_UNAVAILABLE", "reason": str(exc)}
+
+
 def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
     if not isinstance(bundle, Mapping):
         raise DualRunGateError(f"{label}: acquisition adapter returned no evidence bundle")
@@ -139,7 +152,7 @@ def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) ->
         raise DualRunGateError(f"{label}: independently reconstructed evidence_record_ids are required")
     if len(record_ids) != len(set(record_ids)):
         raise DualRunGateError(f"{label}: duplicate evidence record IDs")
-    t10 = _validate_t10(bundle, kickoff_utc)
+    t10 = _t10_status(bundle, kickoff_utc)
     return {"acquisition_id": acquisition_id, "source_ids": sorted(source_ids),
             "raw_payload_sha256": sorted(set(raw_hashes)), "evidence_record_ids": sorted(set(record_ids)),
             "t10": t10}
@@ -420,8 +433,10 @@ def execute_dual_run_pipeline(
     conditional = run2l_selection["conditional"]
     events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
     events.append("RUN2L_HARD_ZERO_APPLIED")
+    t10_verified = (r1_meta["t10"].get("status") == "VERIFIED_EXACT_T10" and
+                    r2_meta["t10"].get("status") == "VERIFIED_EXACT_T10")
     return {
-        "status": "DUAL_RUN_SERVER_EXECUTION_VERIFIED",
+        "status": "DUAL_RUN_SERVER_EXECUTION_VERIFIED" if t10_verified else "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE",
         "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
                     "match_scope": "90_MINUTES_PLUS_STOPPAGE"},
         "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
