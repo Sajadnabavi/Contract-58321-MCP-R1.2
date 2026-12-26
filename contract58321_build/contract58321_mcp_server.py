@@ -187,10 +187,21 @@ def execute_analyst_packages(args: dict) -> dict:
             if actual.get("retrieved_at") != source["retrieved_at_utc"] or actual.get("published_at") != source["published_at_utc"]:
                 raise ValueError(f"{label}: source timestamps differ between analyst package and engine manifest")
         for package_key, manifest_key in sample_map[label].items():
-            expected_ids = {x["match_id"] for x in package["samples"][package_key]}
-            actual_ids = {x["match_id"] for x in recent.get(manifest_key, [])}
-            if not expected_ids.issubset(actual_ids):
+            package_rows = {x["match_id"]: x for x in package["samples"][package_key]}
+            manifest_rows = {x["match_id"]: x for x in recent.get(manifest_key, [])}
+            if not set(package_rows).issubset(set(manifest_rows)):
                 raise ValueError(f"{label}: sample {package_key} is not fully represented in engine manifest {manifest_key}")
+            for match_id, row in package_rows.items():
+                target = manifest_rows[match_id]
+                comparisons = {
+                    "source_id": row["source_id"], "opponent": row["opponent"],
+                    "result": row["result"], "venue": row["venue"],
+                    "date": row["match_utc"],
+                }
+                for field, expected in comparisons.items():
+                    actual = target.get(field) if field != "date" else target.get("date") or target.get("kickoff_utc")
+                    if actual != expected:
+                        raise ValueError(f"{label}:{match_id}: {field} differs between analyst package and engine manifest")
         consumers = manifest.get("engine_consumers") or {}
         bindings = manifest.get("engine_input_bindings") or {}
         run_key = "run1" if label == "RUN1" else "run2l"
