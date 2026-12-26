@@ -26,6 +26,9 @@ from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
 from contract58321_run2l_behavior import build_run2l_behavior_features
 from contract58321_tactical_features import build_tactical_features
+from contract58321_chatgpt_evidence import (
+    validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
+)
 
 APP_VERSION = "58321-MCP-0.3.3"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
@@ -130,6 +133,90 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
                 raise ValueError(f"stateful intervention source {intervention.source_id} is not bound to the evidence source ledger")
 
 
+def execute_analyst_packages(args: dict) -> dict:
+    """Validate ChatGPT-authored independent evidence packages, bind their features
+    to exact engine payload fields, then execute the existing four-engine boundary.
+    """
+    required = {"fixture", "run1_package", "run2l_package", "engine_execution"}
+    if not isinstance(args, dict) or set(args) != required:
+        raise ValueError(f"arguments must contain exactly: {sorted(required)}")
+    fixture = args["fixture"]
+    run1, run2l = args["run1_package"], args["run2l_package"]
+    execution = args["engine_execution"]
+    if not isinstance(execution, dict):
+        raise ValueError("engine_execution must be an object")
+    manifest = execution.get("evidence_manifest")
+    if not isinstance(manifest, dict):
+        raise ValueError("engine_execution.evidence_manifest is required")
+    manifest_fixture = manifest.get("fixture") or {}
+    for key in ("home", "away", "kickoff_utc"):
+        if fixture.get(key) != manifest_fixture.get(key):
+            raise ValueError(f"fixture mismatch between analyst packages and engine manifest: {key}")
+    pair = validate_independent_pair(run1, run2l, fixture)
+
+    engine_payloads = {
+        "native_score_core": {"run1": execution.get("native_run1"), "run2l": execution.get("native_run2l")},
+        "scoring_conceding_pathways": {
+            "run1": {"config": execution.get("pathway_run1"), "signals": execution.get("pathway_run1_signals")},
+            "run2l": {"config": execution.get("pathway_run2l"), "signals": execution.get("pathway_run2l_signals")},
+        },
+        "event_player_coach_bench_runtime": {"run1": execution.get("event_run1"), "run2l": execution.get("event_run2l")},
+        "stateful_tactical_mc": {"run1": execution.get("stateful_run1"), "run2l": execution.get("stateful_run2l")},
+    }
+    run_binding_qc = {
+        "RUN1": validate_package_engine_bindings(run1, engine_payloads),
+        "RUN2L": validate_package_engine_bindings(run2l, engine_payloads),
+    }
+
+    source_map = {x.get("source_id"): x for x in manifest.get("sources", []) if isinstance(x, dict)}
+    manifest_record_ids = {x.get("record_id") for x in manifest.get("evidence_records", []) if isinstance(x, dict)}
+    recent = manifest.get("recent_matches") or {}
+    sample_map = {
+        "RUN1": {"home_recent": "home_team_all_venue", "away_recent": "away_team_all_venue"},
+        "RUN2L": {"home_team_home": "home_team_home", "away_team_away": "away_team_away"},
+    }
+    for label, package in (("RUN1", run1), ("RUN2L", run2l)):
+        if not set(package["evidence_record_ids"]).issubset(manifest_record_ids):
+            raise ValueError(f"{label}: analyst evidence IDs are not all present in the engine evidence manifest")
+        for source in package["source_ledger"]:
+            actual = source_map.get(source["source_id"])
+            if not actual:
+                raise ValueError(f"{label}: source {source['source_id']} is absent from engine manifest")
+            if actual.get("url") != source["url"] or actual.get("payload_sha256") != source["payload_sha256"]:
+                raise ValueError(f"{label}: source URL/hash differs between analyst package and engine manifest")
+            if actual.get("retrieved_at") != source["retrieved_at_utc"] or actual.get("published_at") != source["published_at_utc"]:
+                raise ValueError(f"{label}: source timestamps differ between analyst package and engine manifest")
+        for package_key, manifest_key in sample_map[label].items():
+            expected_ids = {x["match_id"] for x in package["samples"][package_key]}
+            actual_ids = {x["match_id"] for x in recent.get(manifest_key, [])}
+            if not expected_ids.issubset(actual_ids):
+                raise ValueError(f"{label}: sample {package_key} is not fully represented in engine manifest {manifest_key}")
+        consumers = manifest.get("engine_consumers") or {}
+        bindings = manifest.get("engine_input_bindings") or {}
+        run_key = "run1" if label == "RUN1" else "run2l"
+        for parameter in package["parameters"]:
+            if parameter.get("consumption") != "ENGINE_INPUT" or parameter.get("status") == "UNKNOWN":
+                continue
+            for binding in parameter.get("engine_bindings", []):
+                engine = binding["engine"]
+                if not set(parameter["evidence_record_ids"]).issubset(set(consumers.get(engine, []))):
+                    raise ValueError(f"{label}:{parameter['parameter_id']}: evidence records are not assigned to {engine}")
+                bound_ids = bindings.get(engine, {}).get(f"{run_key}_evidence_record_ids", [])
+                if not set(parameter["evidence_record_ids"]).issubset(set(bound_ids)):
+                    raise ValueError(f"{label}:{parameter['parameter_id']}: engine input binding omits parameter evidence IDs")
+
+    result = execute_tool(execution)
+    return {
+        "status": "CHATGPT_ANALYST_PACKAGES_VALIDATED_AND_FOUR_ENGINE_EXECUTION_RETURNED",
+        "run1_package_id": pair["run1"]["package_id"],
+        "run2l_package_id": pair["run2l"]["package_id"],
+        "run1_engine_binding_qc": run_binding_qc["RUN1"],
+        "run2l_engine_binding_qc": run_binding_qc["RUN2L"],
+        "execution_result": result,
+        "execution_claim": "FOUR_ENGINE_EXECUTION_RETURNED_BY_THIS_SERVER_REQUEST",
+    }
+
+
 def execute_tool(args: dict) -> dict:
     required={"evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals",
       "pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"}
@@ -158,6 +245,12 @@ def execute_tool(args: dict) -> dict:
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
 TOOLS=[
+ { "name":"contract58321_execute_analyst_packages",
+   "description":"Validate two independently ChatGPT-authored Contract 58321 evidence packages, verify each forecast-usable parameter is bound to an exact numerical input path in the four engine payloads, cross-check package sources/samples/evidence IDs against the REAL_MATCH manifest, then execute all four engines. Requires complete engine_execution inputs and never fills UNKNOWN or invents transformations.",
+   "inputSchema":{"type":"object","properties":{
+     "fixture":{"type":"object","properties":{"home":{"type":"string"},"away":{"type":"string"},"kickoff_utc":{"type":"string"}},"required":["home","away","kickoff_utc"]},
+     "run1_package":{"type":"object"},"run2l_package":{"type":"object"},"engine_execution":{"type":"object"}
+   },"required":["fixture","run1_package","run2l_package","engine_execution"],"additionalProperties":False}},
  {"name":"contract58321_health","description":"Read-only readiness and version check for the Contract 58321 four-engine service. Does not imply live data availability.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
  {"name":"contract58321_execute_match","description":"Execute the four real numerical engines with provenance-validated pre-match evidence. Fail-closed: requires REAL_MATCH manifest, exact stadium-local T-10 snapshot, at least five immediately preceding all-venue matches for each team in Run1, five home-team home matches and five away-team away matches for independent Run2-L, newest-first timezone-aware match dates, four engine payload hashes bound to evidence-record IDs, and fully typed engine inputs. Never fabricates missing values.","inputSchema":{"type":"object","properties":{"evidence_manifest":{"type":"object"},"native_run1":{"type":"object"},"native_run2l":{"type":"object"},"pathway_run1":{"type":"object"},"pathway_run1_signals":{"type":"array","items":{"type":"object"}},"pathway_run2l":{"type":"object"},"pathway_run2l_signals":{"type":"array","items":{"type":"object"}},"event_run1":{"type":"object"},"event_run2l":{"type":"object"},"stateful_run1":{"type":"object"},"stateful_run2l":{"type":"object"}},"required":["evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals","pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"],"additionalProperties":False}},
  {"name":"contract58321_acquire_team_form","description":"Fetch up to five recent eligible home matches for the home team and five recent eligible away matches for the away team from football-data.org v4. Requires FOOTBALL_DATA_TOKEN and team IDs. Results-only evidence; never claims lineups, player data, tactical stats or an exact T-10 snapshot.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"}},"required":["home_team_id","away_team_id","kickoff_utc"],"additionalProperties":False}},
@@ -220,6 +313,7 @@ async def mcp(request: Request):
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
             elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
             elif name=="contract58321_build_free_match_features":
