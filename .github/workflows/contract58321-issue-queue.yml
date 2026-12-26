@@ -1,0 +1,135 @@
+name: Contract 58321 ChatGPT GitHub Queue (No MCP Secret)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: contract58321-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  execute:
+    if: startsWith(github.event.issue.title, '[58321]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate the queued fixture request
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from datetime import datetime
+          raw = os.environ.get("ISSUE_BODY", "")
+          try:
+              data = json.loads(raw)
+          except Exception as exc:
+              raise SystemExit("Issue body must be a JSON object: " + str(exc))
+          allowed = {"home_team_name", "away_team_name", "league_shortcut", "season", "kickoff_utc"}
+          if not isinstance(data, dict) or set(data) - allowed:
+              raise SystemExit("Invalid request fields")
+          required = ("home_team_name", "away_team_name", "league_shortcut", "season")
+          if any(not str(data.get(k, "")).strip() for k in required):
+              raise SystemExit("Missing required fixture fields")
+          home, away = str(data["home_team_name"]).strip(), str(data["away_team_name"]).strip()
+          league, season = str(data["league_shortcut"]).strip(), str(data["season"]).strip()
+          if any(ch in value for value in (home, away, league, season) for ch in "\\r\\n"):
+              raise SystemExit("Fixture fields must be single-line values")
+          kickoff = data.get("kickoff_utc")
+          if home.casefold() == away.casefold():
+              raise SystemExit("Home and away teams must differ")
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", league) or not re.fullmatch(r"20[0-9]{2}", season):
+              raise SystemExit("Invalid league shortcut or season")
+          if kickoff is not None:
+              if not isinstance(kickoff, str) or not kickoff.strip():
+                  kickoff = None
+              else:
+                  dt = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+                  if dt.tzinfo is None:
+                      raise SystemExit("kickoff_utc must include a timezone")
+          env = {"HOME_TEAM_NAME":home,"AWAY_TEAM_NAME":away,"OPENLIGADB_LEAGUE":league,
+                 "OPENLIGADB_SEASON":season,"KICKOFF_UTC":kickoff or ""}
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              for key, value in env.items(): f.write(f"{key}={value}\n")
+          print("Fixture request validated.")
+          PY
+      - name: Install free dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r contract58321_build/requirements.txt
+      - name: Execute AMD257 results-only Run1 and independent Run2-L
+        run: |
+          set +e
+          python contract58321_build/contract58321_amd257_pipeline.py \
+            --provider openligadb --league-shortcut "$OPENLIGADB_LEAGUE" \
+            --season "$OPENLIGADB_SEASON" --home-team-name "$HOME_TEAM_NAME" \
+            --away-team-name "$AWAY_TEAM_NAME" --kickoff-utc "$KICKOFF_UTC" \
+            --mc-samples 200000 --output contract58321-result.json
+          code=$?
+          set -e
+          if [ ! -s contract58321-result.json ]; then
+            printf '{"contract":"58321","status":"EXECUTION_FAILED_NO_RESULT","exit_code":%s}\n' "$code" > contract58321-result.json
+          fi
+          echo "Pipeline exit code: $code"
+      - name: Build an honest result summary
+        if: always()
+        id: summary
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("contract58321-result.json")
+          data=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"status":"NO_RESULT"}
+          fc=data.get("forecast_classes") or {}
+          samples=data.get("samples") or {}
+          fixture=data.get("fixture") or {}
+          lines=[
+            "## Contract 58321 — automated result","",
+            f"- Fixture: **{fixture.get('home_team_name',os.getenv('HOME_TEAM_NAME','?'))} vs {fixture.get('away_team_name',os.getenv('AWAY_TEAM_NAME','?'))}**",
+            f"- Status: **{data.get('status','UNKNOWN')}**",
+            f"- Run1 selected class: **{fc.get('run1_selected_class','UNKNOWN')}**",
+            f"- Run2-L pre-Hard-Zero: `{json.dumps(fc.get('run2l_pre_hard_zero_vector',{}),ensure_ascii=False)}`",
+            f"- Run2-L conditional: `{json.dumps(fc.get('run2l_conditional_vector',{}),ensure_ascii=False)}`",
+            f"- Double Chance union: **{fc.get('double_chance_union','UNKNOWN')}**",
+            f"- Sample counts: Run1 home={len(samples.get('run1_home_recent',[]))}, Run1 away={len(samples.get('run1_away_recent',[]))}, Run2-L home={len(samples.get('run2l_home_home',[]))}, Run2-L away={len(samples.get('run2l_away_away',[]))}",
+            "",
+            "**Execution boundary:** AMD257 results-only diagnostic, not full four-engine execution or a calibrated forecast. It does not establish exact stadium-local T−10 capture. Missing player/tactical/event evidence remains UNKNOWN.",
+            "",
+            f"- Workflow run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+            "- Full JSON is attached as a workflow artifact (14-day retention)."
+          ]
+          report="\n".join(lines)
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+            f.write("report<<58321_EOF\n"+report+"\n58321_EOF\n")
+          PY
+      - name: Attach machine-readable result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-result-issue-${{ github.event.issue.number }}
+          path: contract58321-result.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Post the execution receipt to the request
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          REPORT: ${{ steps.summary.outputs.report }}
+        with:
+          script: |
+            const report = process.env.REPORT || "Execution ended without a machine-readable summary. Check the workflow logs.";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: report
+            });
