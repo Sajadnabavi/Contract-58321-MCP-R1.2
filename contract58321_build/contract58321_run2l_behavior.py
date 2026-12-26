@@ -138,8 +138,6 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                 observed_state_matches[state].add(str(row["match_id"]))
             if etype in ATTACK_EVENTS and actor == "team":
                 state_actions[state] += 1
-            if etype in DEFENSIVE_EVENTS and actor == "team" and state == "level":
-                defensive_actions_level += 1
                 if etype in {"shot", "shot_on_target"}:
                     total_shots += 1
                     if event.get("xg") is not None:
@@ -148,6 +146,8 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
                             raise BehavioralEvidenceError("xG must be finite and between 0 and 1")
                         xg_sum += xg
                         xg_shots += 1
+            if etype in DEFENSIVE_EVENTS and actor == "team" and state == "level":
+                defensive_actions_level += 1
             if etype == "goal" and actor == "team":
                 total_goals += 1
                 before = event.get("score_state_before")
