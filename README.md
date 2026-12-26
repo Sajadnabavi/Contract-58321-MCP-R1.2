@@ -71,3 +71,10 @@ A strict validator is implemented at `contract58321_build/contract58321_chatgpt_
 The evidence gate now reports `PARTIAL_T10_UNAVAILABLE` when an exact immutable stadium-local T−10 snapshot is absent, rather than blocking all otherwise eligible analysis. A mistimed snapshot is still rejected, and source/match cutoff rules remain active.
 
 **Live fixture acceptance remains PARTIAL / NOT VERIFIED:** no genuine fixture packages and complete typed engine payloads have yet been submitted through the new tool in a real server request. Therefore no real-match four-engine output or calibrated prediction is claimed. The user's ChatGPT client is not currently connected to this Render MCP endpoint in this chat; the protected endpoint also requires its configured bearer token. Existing AMD257 results-only output remains diagnostic, not a substitute for the complete four-engine route. Chronological calibration and release gates remain in force.
+
+
+## No-manual-access GitHub execution queue (additive)
+
+A new issue-triggered route is being added at `.github/workflows/contract58321-issue-queue.yml`. A connected GitHub client can create an issue titled with the `[58321]` prefix and a JSON fixture body; GitHub Actions then runs the free AMD257 results-only pipeline, posts an execution receipt, and attaches the JSON result. This route requires no custom ChatGPT MCP connection, Render bearer-token copy, Football-Data.org token, or manual Actions dispatch.
+
+See `contract58321_build/NO_MANUAL_ACCESS_EXECUTION.md` for the request schema and security boundaries. This is deliberately labelled **AMD257 results-only**: it does not pass the full four-engine AMD263 acceptance gate, does not invent player/tactical evidence, and does not claim exact stadium-local T−10 or calibration. The protected Render MCP endpoint remains protected; no authentication weakening is introduced.
