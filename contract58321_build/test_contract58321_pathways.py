@@ -58,6 +58,12 @@ class PathwayTests(unittest.TestCase):
         self.assertEqual(out['independence_audit']['status'],'SEPARATE_INPUTS_NO_OVERLAP_DETECTED')
         self.assertEqual(len(out['run2l']['two_survivor_pathways']),2)
 
+    def test_exact_run2l_survivor_tie_prefers_draw_when_retained(self):
+        from contract58321_pathways import run2_hard_zero_from_vector
+        result = run2_hard_zero_from_vector({"1": .2, "X": .4, "2": .4}, "1")
+        self.assertEqual(result["selected"], "X")
+        self.assertEqual(result["selection_tie_break"], "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED")
+
     def test_dependency_reuse_across_different_stages_is_rejected(self):
         rows=full_signals('A')
         first=rows[0]
