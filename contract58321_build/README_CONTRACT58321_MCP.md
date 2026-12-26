@@ -2,7 +2,7 @@
 
 ## Release identity
 
-- Build: `58321-MCP-0.3.1`
+- Build: `58321-MCP-0.3.3`
 - Scope: authenticated, stateless MCP/HTTP bridge for the four existing numerical engines.
 - Hosting status: **BASE MCP SERVICE DEPLOYED ON RENDER FREE**; complete prediction-system production acceptance is still pending.
 - Canonical prediction reference remains **R5.43** until live acceptance gates pass.

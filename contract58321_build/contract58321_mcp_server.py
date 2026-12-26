@@ -27,7 +27,7 @@ from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction,
 from contract58321_run2l_behavior import build_run2l_behavior_features
 from contract58321_tactical_features import build_tactical_features
 
-APP_VERSION = "58321-MCP-0.3.2"
+APP_VERSION = "58321-MCP-0.3.3"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 

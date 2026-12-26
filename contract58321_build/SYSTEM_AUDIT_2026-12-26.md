@@ -118,3 +118,15 @@ Correction committed:
 - Regression tests cover the exact-coincidence false-positive and explicit partial status.
 
 This correction removes a false claim; it does not implement T-10 capture or complete the AMD263 production path.
+
+## Additional root-integrity fixes — 2026-12-27
+
+The follow-up source audit identified and corrected three more acceptance defects:
+
+1. **Provider cutoff race:** football-data.org retrieval time was recorded before the HTTP request. A request begun before T-10 could complete after T-10 and still pass. The adapter now records completion time after reading the full response and rejects any response completed after the T-10 cutoff. Regression tests cover both rejection and correct completion-time provenance.
+2. **AMD263 sample eligibility:** source retrieval was checked only against kickoff, and match samples were not required to be newest-first or pre-T-10. AMD263 now rejects source retrieval after T-10, rejects samples at/after the cutoff, requires W/D/L final results, validates all sample IDs, and requires newest-first order for the five-match evidence windows.
+3. **Public engine bypass:** payload hashes and source links were enforced in the MCP wrapper but not at the public execute_integrated_engines function boundary. The engine entry point now independently checks all four engine payload hashes against the manifest, verifies per-run evidence-record IDs are assigned to the named consumer, and resolves pathway/event/stateful source references against the source ledger. The direct engine evidence gate now also requires both Run1 all-venue five-match samples in addition to Run2-L's venue-specific samples.
+
+These changes harden evidence eligibility and input integrity. They do not create missing provider data, implement an exact T-10 capture service, connect AMD263 to the deployed MCP execution route, or establish chronological predictive calibration.
+
+The latest CI and Render deployment for the combined changes must pass before this revision is accepted. A passing build is software-integrity evidence only, not forecast-quality evidence.
