@@ -297,8 +297,8 @@ def _head_to_head_features(samples: Mapping[str, Any], home_team_id: Any, away_t
                           "team_is_home": row["home_team_id"] == home_team_id})
         away_rows.append({**row, "team_id": away_team_id, "opponent_team_id": home_team_id,
                           "team_is_home": row["home_team_id"] == away_team_id})
-    home_features, home_coverage = _summarize(home_rows, "h2h_home", True)
-    away_features, away_coverage = _summarize(away_rows, "h2h_away", True)
+    home_features, home_coverage = _summarize(home_rows, "h2h-home", True)
+    away_features, away_coverage = _summarize(away_rows, "h2h-away", True)
     return "VERIFIED_DERIVED", home_features + away_features, {
         "match_ids": ids, "missing_match_ids": [], "home": home_coverage, "away": away_coverage,
     }
