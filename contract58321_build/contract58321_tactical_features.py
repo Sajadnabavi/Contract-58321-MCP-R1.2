@@ -16,6 +16,7 @@ ATTACK_TYPES = {"shot", "shot_on_target", "big_chance", "box_entry"}
 DEFENCE_TYPES = {"tackle", "interception", "block", "clearance", "recovery"}
 MECHANISMS = {"set_piece", "counterattack", "cross", "positional", "direct", "unknown"}
 STATES = {"level", "leading", "trailing"}
+TACTICAL_CHANGE_TYPES = {"substitution", "formation_change", "tactical_change"}
 
 
 class TacticalEvidenceError(ValueError):
@@ -97,6 +98,10 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
         "opponent_counterattack_attacks_per_match": [], "opponent_cross_attacks_per_match": [],
         "opponent_goals_per_match": [], "opponent_set_piece_goals_per_match": [],
         "own_goals_per_match": [], "own_set_piece_goals_per_match": [],
+        "substitutions_per_match": [], "formation_changes_per_match": [],
+        "tactical_changes_per_match": [], "substitutions_while_trailing_per_match": [],
+        "substitutions_while_leading_per_match": [], "tactical_changes_while_trailing_per_match": [],
+        "tactical_changes_while_leading_per_match": [],
     }
     source_ids, evidence_ids, match_ids = [], [], []
     xg_values = []
@@ -122,13 +127,32 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
         conceded_after_lead = 0
         for event in events:
             etype = str(event.get("type", "")).lower()
-            if etype not in ATTACK_TYPES | DEFENCE_TYPES | {"goal"}:
+            if etype not in ATTACK_TYPES | DEFENCE_TYPES | {"goal"} | TACTICAL_CHANGE_TYPES:
                 continue
             minute = event.get("minute")
             if isinstance(minute, bool) or not isinstance(minute, (int, float)) or not 0 <= minute <= 130:
                 raise TacticalEvidenceError(f"{side}:{mid}: invalid event minute")
-            state = _state(event, is_home)
             actor = _event_team(event, team_id, opponent_id)
+            if etype in TACTICAL_CHANGE_TYPES:
+                if actor == "team":
+                    if etype == "substitution":
+                        counts["substitutions_per_match"] += 1
+                    elif etype == "formation_change":
+                        counts["formation_changes_per_match"] += 1
+                    elif etype == "tactical_change":
+                        counts["tactical_changes_per_match"] += 1
+                    if isinstance(event.get("score_home"), int) and isinstance(event.get("score_away"), int):
+                        change_state = _state(event, is_home)
+                        if etype == "substitution" and change_state == "trailing":
+                            counts["substitutions_while_trailing_per_match"] += 1
+                        elif etype == "substitution" and change_state == "leading":
+                            counts["substitutions_while_leading_per_match"] += 1
+                        if etype in {"formation_change", "tactical_change"} and change_state == "trailing":
+                            counts["tactical_changes_while_trailing_per_match"] += 1
+                        elif etype in {"formation_change", "tactical_change"} and change_state == "leading":
+                            counts["tactical_changes_while_leading_per_match"] += 1
+                continue
+            state = _state(event, is_home)
             if actor == "team" and state == "leading":
                 had_lead = True
             if actor == "team" and etype in ATTACK_TYPES:
