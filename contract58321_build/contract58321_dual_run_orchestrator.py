@@ -290,6 +290,49 @@ def _contains_behavior_binding(node: Any, feature_id: str, parameter_id: str,
     return False
 
 
+def _validate_tactical_consumption(payload: Mapping[str, Any], tactical: Mapping[str, Any],
+                                  bundle: Mapping[str, Any], label: str) -> dict:
+    """Prove each calibrated tactical feature reaches a named numerical engine input.
+
+    Descriptive features without a validated coefficient remain visible but are not
+    forecast effects. Their presence downgrades release qualification rather than
+    silently changing probabilities with invented weights.
+    """
+    features = tactical.get("features", []) if isinstance(tactical, Mapping) else []
+    if not isinstance(features, list):
+        raise DualRunGateError(f"{label}: malformed tactical feature list")
+    params = payload.get("parameter_lineage", []) if isinstance(payload, Mapping) else []
+    consumed, missing = [], []
+    for feature in features:
+        fid = str(feature.get("feature_id", "")).strip()
+        if not fid:
+            raise DualRunGateError(f"{label}: tactical feature ID missing")
+        matches = [p for p in params if isinstance(p, Mapping) and p.get("feature_id") == fid]
+        if not matches:
+            missing.append(fid)
+            continue
+        if len(matches) != 1:
+            raise DualRunGateError(f"{label}: tactical feature must map to exactly one parameter")
+        parameter = matches[0]
+        consumer = str(parameter.get("consumer", ""))
+        if consumer not in ENGINES:
+            raise DualRunGateError(f"{label}: tactical parameter has an unknown numerical consumer")
+        audit = _validate_behavioral_transform(feature, parameter, bundle.get("source_ledger", []))
+        engine_input = payload["engines"][consumer]["input"]
+        if not _contains_behavior_binding(engine_input, fid, parameter["parameter_id"],
+                                          audit["transformed_value"], audit["coefficient_id"]):
+            raise DualRunGateError(f"{label}: tactical effect is not present in the actual {consumer} input")
+        if not set(feature.get("evidence_record_ids", [])).issubset(set(parameter.get("evidence_record_ids", []))):
+            raise DualRunGateError(f"{label}: tactical parameter lost match evidence lineage")
+        if not set(feature.get("source_ids", [])).issubset(set(parameter.get("source_ids", []))):
+            raise DualRunGateError(f"{label}: tactical parameter lost source lineage")
+        consumed.append(fid)
+    return {"derived_feature_ids": [str(x.get("feature_id")) for x in features],
+            "consumed_feature_ids": consumed, "unconsumed_feature_ids": missing,
+            "status": "ALL_TACTICAL_FEATURES_NUMERICALLY_CONSUMED" if features and not missing else
+                      ("NO_TACTICAL_FEATURES_AVAILABLE" if not features else "PARTIAL_TACTICAL_FEATURE_CONSUMPTION")}
+
+
 def _validate_payload(payload: Mapping[str, Any], label: str, allowed_evidence_ids: set[str]) -> tuple[str, list[str], str]:
     if not isinstance(payload, Mapping):
         raise DualRunGateError(f"{label}: simulation payload missing")
@@ -447,6 +490,7 @@ def execute_dual_run_pipeline(
     events.append("RUN1_FIVE_MATCH_ANALYSIS")
     r1_payload = build_payload("RUN1", r1_bundle, r1_analysis)
     r1_hash, r1_params, r1_model = _validate_payload(r1_payload, "RUN1", set(r1_meta["evidence_record_ids"]))
+    r1_tactical_consumption = _validate_tactical_consumption(r1_payload, r1_tactical, r1_bundle, "RUN1")
     r1_input_manifest = {"run_label": "RUN1", "fixture": dict(fixture), "acquisition": r1_meta,
                          "analysis": r1_analysis_meta, "payload_sha256": r1_hash}
     r1_manifest_hash = canonical_sha256(r1_input_manifest)
@@ -511,6 +555,7 @@ def execute_dual_run_pipeline(
         raise DualRunGateError("Run2-L must independently reconstruct its evidence record IDs")
     r2_payload = build_payload("RUN2L", r2_bundle, r2_analysis)
     r2_hash, r2_params, r2_model = _validate_payload(r2_payload, "RUN2L", set(r2_meta["evidence_record_ids"]))
+    r2_tactical_consumption = _validate_tactical_consumption(r2_payload, r2_tactical, r2_bundle, "RUN2L")
     # Every numeric behavioral feature must be demonstrably bound to a parameter
     # actually consumed by the server payload. Hashing alone is not consumption.
     consumed_behavior_ids = []
@@ -562,8 +607,16 @@ def execute_dual_run_pipeline(
     t10_verified = (r1_meta["t10"].get("status") == "VERIFIED_EXACT_T10" and
                     r2_meta["t10"].get("status") == "VERIFIED_EXACT_T10")
     behavior_verified = r2_behavior.get("status") == "VERIFIED_DERIVED" and len(consumed_behavior_ids) == len(behavioral_feature_ids) and bool(behavioral_feature_ids)
-    if t10_verified and behavior_verified:
+    tactical_verified = (
+        r1_tactical.get("status") == "VERIFIED_DERIVED"
+        and r2_tactical.get("status") == "VERIFIED_DERIVED"
+        and r1_tactical_consumption.get("status") == "ALL_TACTICAL_FEATURES_NUMERICALLY_CONSUMED"
+        and r2_tactical_consumption.get("status") == "ALL_TACTICAL_FEATURES_NUMERICALLY_CONSUMED"
+    )
+    if t10_verified and behavior_verified and tactical_verified:
         release_status = "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
+    elif not tactical_verified:
+        release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
     elif not behavior_verified and not t10_verified:
         release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_AND_BEHAVIORAL_EVIDENCE"
     elif not behavior_verified:
@@ -578,6 +631,7 @@ def execute_dual_run_pipeline(
                  "tactical_analysis": r1_tactical,
                  "tactical_feature_ids_derived": [str(x["feature_id"]) for x in r1_tactical.get("features", [])],
                  "tactical_forecast_effect_status": r1_tactical.get("forecast_effect_status"),
+                 "tactical_consumption": r1_tactical_consumption,
                  "selected_class": r1_class, "payload_sha256": r1_hash,
                  "server_run_id": r1_server_id, "model_version": r1_model,
                  "input_manifest_sha256": r1_manifest_hash,
@@ -595,7 +649,8 @@ def execute_dual_run_pipeline(
                   "behavioral_feature_ids_consumed": consumed_behavior_ids,
                   "tactical_analysis": r2_tactical,
                   "tactical_feature_ids_derived": tactical_feature_ids,
-                  "tactical_forecast_effect_status": r2_tactical.get("forecast_effect_status")},
+                  "tactical_forecast_effect_status": r2_tactical.get("forecast_effect_status"),
+                  "tactical_consumption": r2_tactical_consumption},
         "double_chance_union": [k for k in CLASSES if k in {r1_class, r2_class}],
         "audit": {"events": events, "run1_source_ids": r1_meta["source_ids"],
                   "run2l_source_ids": r2_meta["source_ids"],
@@ -607,6 +662,8 @@ def execute_dual_run_pipeline(
                   "run2l_behavioral_coverage_status": r2_behavior.get("status"),
                   "run1_tactical_coverage_status": r1_tactical.get("status"),
                   "run2l_tactical_coverage_status": r2_tactical.get("status"),
+                  "run1_tactical_consumption_status": r1_tactical_consumption.get("status"),
+                  "run2l_tactical_consumption_status": r2_tactical_consumption.get("status"),
                   "tactical_features_are_descriptive_until_validated_coefficients": True,
                   "t10_qualification": "VERIFIED_EXACT_T10" if t10_verified else "PARTIAL_T10_UNAVAILABLE"},
     }

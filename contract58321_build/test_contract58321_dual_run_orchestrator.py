@@ -159,7 +159,9 @@ def test_full_order_and_independent_server_consumption():
         "acquire:RUN1", "analyze:RUN1", "build:RUN1", "simulate:RUN1",
         "postmortem", "acquire:RUN2L", "analyze:RUN2L", "build:RUN2L", "simulate:RUN2L",
     ]
-    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_VERIFIED"
+    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
+    assert result["run1"]["tactical_consumption"]["status"] == "NO_TACTICAL_FEATURES_AVAILABLE"
+    assert result["run2l"]["tactical_consumption"]["status"] == "PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
     assert result["run2l"]["behavioral_analysis"]["status"] == "VERIFIED_DERIVED"
     assert len(result["run2l"]["behavioral_feature_ids_consumed"]) >= 10
     assert result["run2l"]["pre_hard_zero_probabilities"] == {"1": .6, "X": .25, "2": .15}
