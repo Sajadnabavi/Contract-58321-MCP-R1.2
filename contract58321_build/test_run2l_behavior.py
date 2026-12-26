@@ -32,10 +32,11 @@ class Run2LBehaviorTests(unittest.TestCase):
         out = build_run2l_behavior_features(make_rows("home", "H"), make_rows("away", "A"))
         self.assertEqual(out["status"], "VERIFIED_DERIVED")
         self.assertEqual(out["match_count"], {"home_team_home": 5, "away_team_away": 5})
-        self.assertEqual(len(out["features"]), 18)
+        self.assertEqual(len(out["features"]), 22)
         self.assertTrue(all(x["sample_size"] == 5 for x in out["features"]))
         self.assertIn("equalizers_after_trailing_per_match", {x["name"] for x in out["features"]})
         self.assertIn("attacks_after_equalizer_per_match", {x["name"] for x in out["features"]})
+        self.assertIn("defensive_actions_while_level_per_match", {x["name"] for x in out["features"]})
         self.assertEqual(len({x["feature_id"] for x in out["features"]}), len(out["features"]))
 
     def test_missing_event_timeline_does_not_become_zero(self):
