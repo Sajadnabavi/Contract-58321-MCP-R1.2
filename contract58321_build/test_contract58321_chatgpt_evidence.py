@@ -30,7 +30,7 @@ def package(run, prefix):
         "contract": "58321", "producer": "CHATGPT_ANALYST", "run_label": run,
         "package_id": f"{prefix}-package", "acquisition_id": f"{prefix}-acq",
         "analysis_id": f"{prefix}-analysis", "fixture": FIXTURE,
-        "source_ledger": [{"source_id": f"{prefix}-src", "url": "https://example.org/data",
+        "source_ledger": [{"source_id": f"{prefix}-src", "url": "https://www.uefa.com/match-centre/test-fixture",
                            "retrieved_at_utc": "2026-12-27T00:00:00Z", "published_at_utc": "2026-12-26T00:00:00Z", "provider": "test-provider", "identity": "test source", "definition": "test records", "unit": "match", "payload_sha256": HASH}],
         "raw_payload_sha256": [HASH], "evidence_record_ids": records,
         "samples": samples,
