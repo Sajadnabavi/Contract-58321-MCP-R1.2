@@ -213,12 +213,12 @@ def test_run1_freeze_applies_contract_draw_preference():
     from contract58321_dual_run_orchestrator import _select_run1
     assert _select_run1({"1": 0.34, "X": 0.33, "2": 0.33}) == "X"
     assert _select_run1({"1": 0.42, "X": 0.40, "2": 0.18}) == "1"
-    assert _select_run1({"1": 0.36, "X": 0.34, "2": 0.30}) == "X"
+    assert _select_run1({"1": 0.35, "X": 0.33, "2": 0.32}) == "X"
 
 
 def test_run1_draw_preference_is_inclusive_at_three_percentage_points():
     from contract58321_dual_run_orchestrator import _select_run1
-    assert _select_run1({"1": 0.36, "X": 0.34, "2": 0.30}) == "X"
+    assert _select_run1({"1": 0.35, "X": 0.33, "2": 0.32}) == "X"
 
 
 def test_run1_selector_rejects_invalid_probability_vector():
