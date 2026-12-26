@@ -262,7 +262,7 @@ def test_openligadb_response_after_t10_is_rejected_even_when_before_kickoff():
     from contract58321_football_data_adapter import ProviderError
 
     now = datetime.now(timezone.utc).replace(microsecond=0)
-    kickoff = (now + timedelta(minutes=11)).isoformat()
+    kickoff = (now + timedelta(minutes=10)).isoformat()
     after_cutoff = now + timedelta(seconds=2)
     snapshot = {"provider":"OpenLigaDB","source_url":"https://api.openligadb.de/getmatchdata/bl1/2026",
                 "retrieved_at_utc":after_cutoff.isoformat(),"match_count":0,"matches":[]}
