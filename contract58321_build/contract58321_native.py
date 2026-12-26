@@ -135,7 +135,8 @@ def run2_hard_zero(independent: Distribution, removed_class: str) -> dict:
     denom = sum(raw[c] for c in retained)
     if denom <= 0: raise ValueError("zero retained mass; cannot normalize")
     cond = {c: (raw[c] / denom if c in retained else 0.0) for c in CLASSES}
-    chosen = max(retained, key=lambda c: cond[c])
+    # Resolve exact survivor ties consistently in favour of draw when X remains.
+    chosen = max(retained, key=lambda c: (cond[c], c == "X"))
     return {"pre_hard_zero": raw, "removed_class": removed_class,
             "denominator": denom, "conditional": cond, "selected": chosen}
 
