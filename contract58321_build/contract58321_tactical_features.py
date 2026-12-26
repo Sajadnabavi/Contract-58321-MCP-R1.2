@@ -152,7 +152,8 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
                         elif etype in {"formation_change", "tactical_change"} and change_state == "leading":
                             counts["tactical_changes_while_leading_per_match"] += 1
                 continue
-            state = _state(event, is_home)
+            row_is_home = bool(row.get("team_is_home", is_home))
+            state = _state(event, row_is_home)
             if actor == "team" and state == "leading":
                 had_lead = True
             if actor == "team" and etype in ATTACK_TYPES:
@@ -264,6 +265,45 @@ def _summarize(rows: Sequence[Mapping[str, Any]], side: str, is_home: bool) -> t
     }
 
 
+def _head_to_head_features(samples: Mapping[str, Any], home_team_id: Any, away_team_id: Any) -> tuple[str, list[dict], dict]:
+    """Analyze direct H2H mechanisms when genuine event-level records are available."""
+    rows = samples.get("head_to_head")
+    if rows is None:
+        return "NOT_PROVIDED", [], {"match_ids": [], "missing_match_ids": []}
+    if not isinstance(rows, list) or not rows:
+        return "PARTIAL_H2H_COVERAGE", [], {"match_ids": [], "missing_match_ids": []}
+    ids, times, missing = [], [], []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise TacticalEvidenceError("head_to_head: malformed match record")
+        mid = str(row.get("match_id", "")).strip()
+        if not mid or mid in ids:
+            raise TacticalEvidenceError("head_to_head: distinct match IDs required")
+        ids.append(mid)
+        times.append(_utc(row.get("match_utc")))
+        if {row.get("home_team_id"), row.get("away_team_id")} != {home_team_id, away_team_id}:
+            raise TacticalEvidenceError(f"head_to_head:{mid}: teams do not match the current fixture")
+        if not row.get("source_id") or not row.get("evidence_record_id"):
+            raise TacticalEvidenceError(f"head_to_head:{mid}: source and evidence record IDs required")
+        if row.get("events_complete") is not True or not isinstance(row.get("events"), list) or not row.get("events"):
+            missing.append(mid)
+    if times != sorted(times, reverse=True) or len(set(times)) != len(times):
+        raise TacticalEvidenceError("head_to_head: matches must be newest-first with distinct timestamps")
+    if missing:
+        return "PARTIAL_H2H_EVENT_COVERAGE", [], {"match_ids": ids, "missing_match_ids": missing}
+    home_rows, away_rows = [], []
+    for row in rows:
+        home_rows.append({**row, "team_id": home_team_id, "opponent_team_id": away_team_id,
+                          "team_is_home": row["home_team_id"] == home_team_id})
+        away_rows.append({**row, "team_id": away_team_id, "opponent_team_id": home_team_id,
+                          "team_is_home": row["home_team_id"] == away_team_id})
+    home_features, home_coverage = _summarize(home_rows, "h2h_home", True)
+    away_features, away_coverage = _summarize(away_rows, "h2h_away", True)
+    return "VERIFIED_DERIVED", home_features + away_features, {
+        "match_ids": ids, "missing_match_ids": [], "home": home_coverage, "away": away_coverage,
+    }
+
+
 def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
     """Mandatory both-team tactical analysis: Run1 all venue; Run2-L venue-specific."""
     if run_label == "RUN1":
@@ -320,11 +360,19 @@ def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
                     "uncertainty": "Interaction of two five-match descriptive samples; not a calibrated goal or 1X2 effect.",
                     "status": "VERIFIED_DERIVED",
                 })
+    # H2H is an additional evidence stream, never a substitute for either team's
+    # mandatory five-match sample. Its absence is explicit UNKNOWN, not zero.
+    home_team_id = (samples.get(specs[0][0]) or [{}])[0].get("team_id") if samples.get(specs[0][0]) else None
+    away_team_id = (samples.get(specs[1][0]) or [{}])[0].get("team_id") if samples.get(specs[1][0]) else None
+    h2h_status, h2h_features, h2h_coverage = _head_to_head_features(samples, home_team_id, away_team_id) if home_team_id is not None and away_team_id is not None else ("NOT_EVALUABLE_FIXTURE_TEAM_IDS_MISSING", [], {"match_ids": [], "missing_match_ids": []})
+    if h2h_status == "VERIFIED_DERIVED":
+        all_features.extend(h2h_features)
     # Do not let a one-sided tactical sample influence a two-team matchup forecast.
     if status != "VERIFIED_DERIVED":
         all_features = []
     return {
         "status": status, "run": run_label, "features": all_features,
+        "head_to_head_status": h2h_status, "head_to_head_coverage": h2h_coverage,
         "sides": sides, "missing": missing,
         "feature_policy": "Descriptive features are always retained; they alter forecast parameters only through a registered chronological coefficient mapping. No coefficient is invented.",
         "numeric_feature_count": len(all_features),
