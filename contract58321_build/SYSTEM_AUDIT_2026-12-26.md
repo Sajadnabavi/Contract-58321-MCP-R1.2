@@ -94,3 +94,13 @@ A missing provider field, missing optional source, or absent exact T-10 snapshot
 - report a hard stop only when the minimum inputs for the specific calculation itself cannot be recovered or defensibly estimated.
 
 The current implementation still does not satisfy this end-to-end policy for all four engines. In particular, AMD263 is not registered in the MCP bridge and raw-match-to-four-engine feature construction is not qualified. Those are implementation tasks, not acceptable reasons to abandon the five-match results-only analysis.
+
+## Follow-up code changes committed — 2026-12-27
+
+- Corrected the native exact-tie regression test: its former second probability vector was not a tie after Run1= X was removed. Production tie selection was retained; the test now supplies an actual 1/2 tie.
+- Changed AMD257's normal execution path to use a labelled pre-kickoff PARTIAL results-only forecast by default when exact T-10 is unavailable. Strict T-10-only behavior is now an explicit opt-in via `--strict-t10` / `allow_partial_non_t10=False`. Post-kickoff captures remain rejected; five-match sample gates remain mandatory.
+- Updated the MCP tool descriptions to accurately state that eligible pre-kickoff AMD257 execution is partial by default.
+- Changed the AMD263 orchestrator's T-10 handling so missing or mistimed T-10 snapshots downgrade the result to `DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE` instead of aborting otherwise valid Run1 and Run2-L execution. Per-run T-10 qualification is included in the output. Source records after kickoff, insufficient samples, invalid provenance, and failed server-consumption acknowledgements remain hard failures.
+- Added regression coverage for missing and mistimed T-10 snapshots continuing through both simulations.
+
+**Acceptance status:** these changes are committed, but the latest CI run and Render deployment are still queued/in progress at the time of this update. The AMD263 orchestrator is still not wired into the deployed MCP tool registry; raw-match-to-four-engine feature construction, real-fixture four-engine acceptance, exact T-10 capture, and chronological calibration remain unresolved. Do not treat this amendment as full production acceptance.
