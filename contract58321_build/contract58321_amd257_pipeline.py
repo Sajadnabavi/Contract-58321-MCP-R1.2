@@ -107,14 +107,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         # insufficient: it does not attest the stadium timezone, raw snapshot
         # identity, or immutable payload. Never promote it to T-10.
         t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
-        if retrieved.timestamp() >= kickoff.timestamp():
-            raise ProviderError("OpenLigaDB evidence was retrieved at/after kickoff; post-kickoff retrieval is blocked")
+        if retrieved.timestamp() > cutoff:
+            raise ProviderError(
+                "OpenLigaDB response completed after the T-10 eligibility cutoff; "
+                "post-cutoff evidence is ineligible even for a partial forecast"
+            )
         if not allow_partial_non_t10:
             raise ProviderError(
                 f"OpenLigaDB cannot prove an exact stadium-local T-10 snapshot "
                 f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
-        t10_capture_status = "NOT_CAPTURED_PARTIAL_PREKICKOFF"
+        t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
         home = team_form(snapshot, home_team_id, kickoff.isoformat())
         away = team_form(snapshot, away_team_id, kickoff.isoformat())
         source_rows = [snapshot]

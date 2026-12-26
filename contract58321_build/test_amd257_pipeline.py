@@ -105,7 +105,7 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
                                     provider="openligadb", league_shortcut="bl1", season=2026)
 
     assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
-    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PREKICKOFF"
+    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PRE_T10"
     assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
     assert got["sources"][0]["provider"] == "OpenLigaDB"
     assert len(got["samples"]["run2l_home_home"]) == 5
@@ -255,6 +255,31 @@ def test_football_data_provider_returns_explicit_partial_status_without_unbound_
     assert got["retrieved_at_utc"] == retrieved
 
 
+def test_openligadb_response_after_t10_is_rejected_even_when_before_kickoff():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+    from contract58321_football_data_adapter import ProviderError
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(minutes=11)).isoformat()
+    after_cutoff = now + timedelta(seconds=1)
+    snapshot = {"provider":"OpenLigaDB","source_url":"https://api.openligadb.de/getmatchdata/bl1/2026",
+                "retrieved_at_utc":after_cutoff.isoformat(),"match_count":0,"matches":[]}
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now if tz is None else now.astimezone(tz)
+    with patch.object(pipeline, "datetime", FrozenDateTime), patch.object(pipeline, "fetch_league_matches", return_value=snapshot):
+        try:
+            pipeline.run_pipeline(10,20,kickoff,mc_samples=100,provider="openligadb",
+                                  league_shortcut="bl1",season=2026)
+        except ProviderError as exc:
+            assert "after the T-10 eligibility cutoff" in str(exc)
+        else:
+            raise AssertionError("post-T10 data must not enter even a partial forecast")
+
+
 def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot():
     from datetime import datetime, timedelta, timezone
     from unittest.mock import patch
@@ -289,4 +314,4 @@ def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot
         got = pipeline.run_pipeline(10,20,kickoff,mc_samples=100,provider="openligadb",
                                     league_shortcut="bl1",season=2026)
     assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
-    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PREKICKOFF"
+    assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PRE_T10"
