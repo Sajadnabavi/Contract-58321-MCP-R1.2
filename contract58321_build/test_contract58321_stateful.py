@@ -26,6 +26,11 @@ class StatefulTests(unittest.TestCase):
         r=run2l_three_class_then_hard_zero({'1':.4,'X':.3,'2':.3},'1')
         self.assertEqual(r['unconditional_three_class'],{'1':.4,'X':.3,'2':.3})
         self.assertEqual(r['conditional_after_hard_zero'],{'1':0.0,'X':.5,'2':.5})
+    def test_run2l_exact_survivor_tie_prefers_draw_when_available(self):
+        r = run2l_three_class_then_hard_zero({"1": .2, "X": .4, "2": .4}, "1")
+        self.assertEqual(r["selected"], "X")
+        self.assertEqual(r["selection_tie_break"], "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED")
+
     def test_all_three_hard_zero_removals(self):
         for x in CLASSES:
             r=run2l_three_class_then_hard_zero({'1':.2,'X':.5,'2':.3},x)
