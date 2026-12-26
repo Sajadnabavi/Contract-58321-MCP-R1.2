@@ -232,6 +232,9 @@ def build_tactical_features(run_label: str, samples: Mapping[str, Any]) -> dict:
         sides[key] = {"status": "VERIFIED_DERIVED", "coverage": coverage}
         all_features.extend(features)
     status = "VERIFIED_DERIVED" if len(sides) == 2 and all(x.get("status") == "VERIFIED_DERIVED" for x in sides.values()) else "PARTIAL_EVENT_COVERAGE"
+    # Do not let a one-sided tactical sample influence a two-team matchup forecast.
+    if status != "VERIFIED_DERIVED":
+        all_features = []
     return {
         "status": status, "run": run_label, "features": all_features,
         "sides": sides, "missing": missing,

@@ -193,7 +193,7 @@ def test_behavior_coefficient_must_improve_brier_and_log_loss_on_chronological_h
     parameter = {"parameter_id": "p1", "value": 0.2, "coefficient_id": "c1",
                  "behavior_transform": transform}
     with pytest.raises(DualRunGateError, match="Brier improvement threshold"):
-        _validate_behavioral_transform(feature, parameter)
+        _validate_behavioral_transform(feature, parameter, [])
 
 
 def test_server_must_prove_payload_consumption():
