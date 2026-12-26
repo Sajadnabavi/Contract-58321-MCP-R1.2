@@ -61,3 +61,42 @@ def test_duplicate_or_out_of_order_matches_are_rejected():
     import pytest
     with pytest.raises(ValueError):
         build_tactical_features("RUN1", {"home_recent": rows, "away_recent": _rows("a", "away", 2, 1)})
+
+
+def test_matchup_interactions_pair_attacking_strength_with_opponent_vulnerability():
+    home = _rows("h", "home", 1, 2)
+    away = _rows("a", "away", 2, 1)
+    for row in away:
+        row["events"].append({
+            "event_id": row["match_id"] + "-opp-set-piece",
+            "minute": 45, "team_id": 1, "type": "shot",
+            "mechanism": "set_piece", "score_home": 0, "score_away": 0,
+        })
+    result = build_tactical_features("RUN1", {
+        "home_recent": home, "away_recent": away,
+    })
+    interaction = next(x for x in result["features"]
+                       if x["name"] == "home_set_piece_vs_away_vulnerability")
+    assert interaction["value"] > 0
+    assert interaction["sample_size"] == 5
+    assert len(interaction["evidence_record_ids"]) == 2
+
+
+def test_direct_transition_from_lead_to_trailing_counts_as_lost_lead():
+    home = _rows("h", "home", 1, 2)
+    home[0]["events"].append({
+        "event_id": "h-0-opponent-goal", "minute": 80, "team_id": 2,
+        "type": "goal", "mechanism": "cross", "score_home": 0, "score_away": 2,
+        "score_state_before": "leading", "score_state_after": "trailing",
+    })
+    result = build_tactical_features("RUN1", {
+        "home_recent": home, "away_recent": _rows("a", "away", 2, 1),
+    })
+    feature = next(x for x in result["features"]
+                   if x["name"] == "goals_conceded_after_leading_per_match"
+                   and x["feature_id"].startswith("tactical-home-"))
+    assert feature["value"] == 0.2
+    lost = next(x for x in result["features"]
+                if x["name"] == "lead_lost_per_match"
+                and x["feature_id"].startswith("tactical-home-"))
+    assert lost["value"] == 0.2
