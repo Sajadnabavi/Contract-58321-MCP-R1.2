@@ -57,11 +57,16 @@ def payload(label, seed):
                                "value": 1.25, "evidence_record_ids": [f"record-{label}"]}],
     }
 
-def run_pipeline(run2_probs=None, bad_ack=False):
+def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10=False):
     calls = []
     def acquire(label, fixture):
         calls.append(f"acquire:{label}")
-        return bundle(label, run2=(label == "RUN2L"))
+        b = bundle(label, run2=(label == "RUN2L"))
+        if missing_t10:
+            b.pop("t10_snapshot", None)
+        if mistimed_t10:
+            b["t10_snapshot"]["captured_at"] = "2026-12-26T17:19:59Z"
+        return b
     def analyze(label, b, samples):
         calls.append(f"analyze:{label}")
         return analysis(label, samples)
@@ -160,18 +165,14 @@ def test_run2_cannot_reuse_run1_derived_features():
             postmortem=lambda *args: {"postmortem_id":"pm",
                 "hypotheses":[{"domain":d,"status":"UNKNOWN"} for d in domains]})
 
-def test_exact_t10_required_before_any_simulation():
-    calls = []
-    def acquire(label, fixture):
-        b = bundle(label, run2=(label == "RUN2L"))
-        b["t10_snapshot"]["captured_at"] = "2026-12-26T17:19:59Z"
-        return b
-    with pytest.raises(DualRunGateError, match="T-10"):
-        execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
-            acquire=acquire, analyze=lambda *a: calls.append("analyze"),
-            build_payload=lambda *a: {}, simulate_on_server=lambda *a: calls.append("simulate"),
-            postmortem=lambda *a: {})
-    assert calls == []
+@pytest.mark.parametrize("kwargs", [{"missing_t10": True}, {"mistimed_t10": True}])
+def test_missing_or_mistimed_t10_downgrades_but_does_not_stop_dual_run(kwargs):
+    result, calls = run_pipeline(**kwargs)
+    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE"
+    assert "simulate:RUN1" in calls and "simulate:RUN2L" in calls
+    assert result["run1"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
+    assert result["run2l"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
+    assert result["audit"]["t10_qualification"] == "PARTIAL_T10_UNAVAILABLE"
 
 
 def test_sample_gate_rejects_duplicate_ids_inside_first_five():
