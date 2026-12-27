@@ -38,3 +38,18 @@ def test_open_dataset_and_openfootball_share_stable_team_and_match_identity():
     assert fc["match_id"]==of["match_id"]
     assert fc["home_team"]["id"]==of["home_team"]["id"]
     assert fc["away_team"]["id"]==of["away_team"]["id"]
+
+
+
+def test_open_dataset_excludes_conflicting_duplicate_match_ids():
+    base={
+        "country":"Austria","league_name":"Bundesliga","season":"2024-2025",
+        "match_date":"2024-08-01","kickoff_utc":"2024-08-01T18:30:00Z",
+        "home_team":"Team A","away_team":"Team B","ht_result":"1:0",
+    }
+    got=normalize_rows([
+        {**base,"ft_result":"2:1"},
+        {**base,"ft_result":"3:1"},
+    ])
+    assert got["at"]["matches"]==[]
+    assert got["at"]["duplicate_conflict_rows_excluded"]==1
