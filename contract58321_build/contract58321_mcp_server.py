@@ -27,11 +27,12 @@ from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
 from contract58321_run2l_behavior import build_run2l_behavior_features
 from contract58321_tactical_features import build_tactical_features
+from contract58321_draw_pathway import build_draw_pathway_audit
 from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.3"
+APP_VERSION = "58321-MCP-0.3.4-AMD267"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -281,6 +282,14 @@ TOOLS=[
  {"name":"contract58321_build_free_match_features","description":"Acquire five recent home matches for the home team and five recent away matches for the away team from free OpenLigaDB data; also build recent all-venue Run1 samples and transparent results-only derived features. No token required. Not a four-engine tactical prediction and not exact T-10 evidence.","inputSchema":{"type":"object","properties":{"home_team_name":{"type":"string","minLength":1},"away_team_name":{"type":"string","minLength":1},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"kickoff_utc":{"type":"string"}},"required":["home_team_name","away_team_name","league_shortcut","season","kickoff_utc"],"additionalProperties":False}},
  {"name":"contract58321_acquire_open_matchday_features","description":"Acquire keyless daily CSV match results and available team/match stats from Open-Matchday for supported competitions. Builds recent all-venue form and requires five prior home matches for the home team and five prior away matches for the away team for Run2-L. Daily historical dataset only; same-day records excluded conservatively; no player availability, coach tactics, live data or exact T-10. Free for informational/research non-commercial use under upstream terms.","inputSchema":{"type":"object","properties":{"competition_folder":{"type":"string","pattern":"^[A-Za-z0-9_-]+$"},"season_code":{"type":"string","pattern":"^\\d{4}$"},"home_team":{"type":"string","minLength":1},"away_team":{"type":"string","minLength":1},"kickoff_utc":{"type":"string"},"timeout_seconds":{"type":"number","minimum":1,"maximum":60}},"required":["competition_folder","season_code","home_team","away_team","kickoff_utc"],"additionalProperties":False}},
  {"name":"contract58321_acquire_multi_provider_match_evidence","description":"Acquire match evidence from free-tier API-Football (fixture, lineups, events/substitutions, statistics, injuries, player stats and coaches) and optional PitchAPI (lineups, shot-level xG, events, player stats and advanced metrics) plus no-key historical StatsBomb Open Data (events and lineups for selected published competitions). Requires API provider keys in Render secret environment variables; never returns keys. Missing credentials and coverage gaps remain UNKNOWN. Does not execute predictions or assert exact T-10.","inputSchema":{"type":"object","properties":{"api_football_fixture_id":{"type":"integer","minimum":1},"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"season":{"type":"integer","minimum":2000},"pitchapi_match_id":{"type":"string","minLength":1},"statsbomb_competition_id":{"type":"integer","minimum":1},"statsbomb_season_id":{"type":"integer","minimum":1},"statsbomb_match_id":{"type":"integer","minimum":1},"timeout_seconds":{"type":"number","minimum":1,"maximum":60}},"required":["api_football_fixture_id","home_team_id","away_team_id","season"],"additionalProperties":False}} ,
+ {"name":"contract58321_audit_draw_pathways",
+  "description":"AMD267 executable draw-pathway and coach-response audit. Requires five complete provenance-bearing event timelines for each of Run1 home/away and independent Run2-L home/away samples. Computes lead-lost-to-draw/defeat, equalizers after trailing, draw-to-lead/draw-to-trailing and coach tactical changes by score state. Returns explicit PARTIAL/UNKNOWN when state evidence is incomplete. Descriptive only: does not alter 1/X/2 without validated chronological coefficients and proven engine consumption.",
+  "inputSchema":{"type":"object","properties":{
+    "run1_home_recent":{"type":"array","minItems":5,"items":{"type":"object"}},
+    "run1_away_recent":{"type":"array","minItems":5,"items":{"type":"object"}},
+    "run2l_home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},
+    "run2l_away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}}
+  },"required":["run1_home_recent","run1_away_recent","run2l_home_team_home","run2l_away_team_away"],"additionalProperties":False}},
  {"name":"contract58321_analyze_run2l_behavior","description":"Derive auditable Run2-L behavioral features from five recent home-team home matches and five recent away-team away matches. Each match must include match_id, venue, team_id, evidence_record_id, events_complete=true and complete events with minute, team_id, type, score_home and score_away. Explicit goal score_state_before/after, xG and attacking change_direction are used only when present. Possession alone is never treated as intent. Incomplete event timelines return PARTIAL without zero-filling.","inputSchema":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},
  {"name":"contract58321_build_dual_run_tactical_features","description":"Mandatory two-team tactical evidence analysis for both Run1 (five recent all-venue matches per team) and independent Run2-L (five recent home-team home matches plus five recent away-team away matches). Derives attack mechanisms, opponent concessions, score-state response/protection, tactical substitutions/formation changes, attack-vulnerability interactions, and optional direct head-to-head mechanisms. Numeric features remain descriptive until chronological coefficients are independently validated and consumed; this tool does not run the four prediction engines.","inputSchema":{"type":"object","properties":{"run1_samples":{"type":"object","properties":{"home_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"away_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_recent","away_recent"],"additionalProperties":False},"run2l_samples":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},"required":["run1_samples","run2l_samples"],"additionalProperties":False}}
 ]
@@ -355,6 +364,12 @@ async def mcp(request: Request):
                     statsbomb_season_id=args.get("statsbomb_season_id"),
                     statsbomb_match_id=args.get("statsbomb_match_id"),
                     timeout_seconds=float(args.get("timeout_seconds",15)))
+            elif name=="contract58321_audit_draw_pathways":
+                payload=build_draw_pathway_audit(
+                    run1_home_recent=args["run1_home_recent"],
+                    run1_away_recent=args["run1_away_recent"],
+                    run2l_home_team_home=args["run2l_home_team_home"],
+                    run2l_away_team_away=args["run2l_away_team_away"])
             elif name=="contract58321_analyze_run2l_behavior":
                 payload=build_run2l_behavior_features(
                     args["home_team_home"], args["away_team_away"])

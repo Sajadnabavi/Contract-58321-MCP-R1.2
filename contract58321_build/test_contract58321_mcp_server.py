@@ -43,7 +43,7 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),12)
+        self.assertEqual(len(r.json()['result']['tools']),13)
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_prediction', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_by_team_names', [x['name'] for x in r.json()['result']['tools']])
@@ -52,6 +52,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('contract58321_acquire_open_matchday_features', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_analyze_run2l_behavior', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_dual_run_tactical_features', [x['name'] for x in r.json()['result']['tools']])
+        self.assertIn('contract58321_audit_draw_pathways', [x['name'] for x in r.json()['result']['tools']])
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
