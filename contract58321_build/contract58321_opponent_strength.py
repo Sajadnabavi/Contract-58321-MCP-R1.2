@@ -21,6 +21,7 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
                     minimum_matches: int = 5) -> dict[str, Any]:
     cutoff = _utc(cutoff_utc)
     stats: dict[str, dict[str, float]] = {}
+    observed_match_ids: set[str] = set()
     for m in matches:
         if not m.get("finished") or not m.get("full_time_score") or not m.get("kickoff"):
             continue
@@ -35,6 +36,8 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
                 continue
         except (KeyError, TypeError, ValueError):
             continue
+        if m.get("match_id") is not None:
+            observed_match_ids.add(str(m["match_id"]))
         for tid in (hid, aid):
             stats.setdefault(tid, {"played": 0, "points": 0, "gf": 0, "ga": 0})
         stats[hid]["played"] += 1; stats[aid]["played"] += 1
@@ -65,9 +68,7 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
         "eligible_team_count": len(ratings),
         "ratings": ratings,
         "method": "Empirical mid-rank percentile of points per match from completed league matches strictly before each cutoff; no future table leakage.",
-        "source_match_ids": sorted(str(m.get("match_id")) for m in matches
-                                   if m.get("finished") and m.get("full_time_score") and m.get("kickoff")
-                                   and _utc(m["kickoff"]) < cutoff),
+        "source_match_ids": sorted(observed_match_ids),
     }
 
 
