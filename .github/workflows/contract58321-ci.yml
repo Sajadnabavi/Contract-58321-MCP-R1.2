@@ -19,6 +19,20 @@ jobs:
       - run: pip install -r contract58321_build/requirements.txt pytest
       - run: python -m compileall -q contract58321_build
       - run: python -m pytest -q contract58321_build
+      - name: Discover and acquire all available free European top-flight history
+        if: success()
+        run: |
+          python contract58321_build/european_league_sources.py \
+            --catalog contract58321_build/data/uefa_top_flights.json \
+            --output-dir contract58321_build/data/european_leagues \
+            --report contract58321_build/data/european_coverage_report.json \
+            --start-season 2021 --end-season 2026
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: contract58321-amd273-european-coverage-report
+          path: contract58321_build/data/european_coverage_report.json
+          retention-days: 30
       - name: Build AMD272 independent chronological calibration candidates
         if: success()
         run: |
