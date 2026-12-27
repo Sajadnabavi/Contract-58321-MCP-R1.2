@@ -1,0 +1,60 @@
+from openfootball_europe_txt import parse_football_txt, DIR_CODES, WORLD_FILES
+
+
+def test_openfootball_txt_reconstructs_complete_goal_side_score_states():
+    source="""= France | Ligue 1 2025/26
+▪ Matchday 1
+Sat Aug 15 2025
+  20:00  FC Lorient 4-0 (2-0) Stade Rennais FC
+          (Bamba Dieng 5', Pablo Pagis 27', Bamba Dieng 67', Bamba Dieng 69')
+  20:00  RC Strasbourg Alsace 0-1 (0-0) Paris FC
+          (Ludovic Blas 90+1')
+"""
+    got=parse_football_txt(source,"FR","2025-26","https://source.example/fr1.txt")
+    assert got["match_count"]==2
+    first,second=got["matches"]
+    assert first["full_time_score"]=={"home":4,"away":0}
+    assert first["goal_timeline_status"]=="COMPLETE"
+    assert first["goals"][-1]=={"matchMinute":69,"scoreTeam1":4,"scoreTeam2":0}
+    assert second["goal_timeline_status"]=="COMPLETE"
+    assert second["goals"]==[{"matchMinute":91,"scoreTeam1":0,"scoreTeam2":1}]
+    assert first["kickoff"]=="2025-08-15T00:00:00Z"
+    assert first["timezone_verified"] is False
+    assert first["t10_eligible"] is False
+
+
+def test_openfootball_txt_parses_v_separator_and_keeps_missing_timeline_unknown():
+    source="""= Albania | Super League 2024/25
+▪ Matchday 1
+Sun Aug 18 2024
+  20:00  KF Teuta Durrës v KF Bylis Ballsh 2-1 (1-1)
+"""
+    got=parse_football_txt(source,"AL","2024-25","https://source.example/al1.txt")
+    match=got["matches"][0]
+    assert match["home_team"]["name"]=="KF Teuta Durrës"
+    assert match["away_team"]["name"]=="KF Bylis Ballsh"
+    assert match["full_time_score"]=={"home":2,"away":1}
+    assert match["goal_timeline_status"]=="UNKNOWN_NO_SCORER_TIMELINE"
+    assert match["goals"]==[]
+
+
+def test_openfootball_txt_parses_both_scorer_sides_and_stoppage_time():
+    source="""= Kazakhstan | Premier League 2025
+▪ Matchday 1
+Sat Mar 1 2025
+  15:00  FK Atyrau v FK Yelimay 2-1 (1-1)
+          (Home One 10', Home Two 90+1'; Away One 80')
+"""
+    got=parse_football_txt(source,"KZ","2025","https://source.example/kz1.txt")
+    events=got["matches"][0]["goals"]
+    assert events==[
+        {"matchMinute":10,"scoreTeam1":1,"scoreTeam2":0},
+        {"matchMinute":80,"scoreTeam1":1,"scoreTeam2":1},
+        {"matchMinute":91,"scoreTeam1":2,"scoreTeam2":1},
+    ]
+
+
+def test_openfootball_coverage_maps_all_47_europe_directories_and_israel_kazakhstan():
+    assert len(DIR_CODES)==47
+    assert WORLD_FILES["IL"]==["middle-east/israel/2023-24_il1.txt","middle-east/israel/2024-25_il1.txt"]
+    assert len(WORLD_FILES["KZ"])==3
