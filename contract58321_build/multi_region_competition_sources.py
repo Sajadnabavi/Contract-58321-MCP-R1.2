@@ -60,12 +60,12 @@ def _score(value: Any) -> dict[str, int] | None:
             return result if min(result.values()) >= 0 else None
         except (TypeError, ValueError):
             return None
-    match = re.fullmatch(r"\\s*(\\d+)\\s*[:\\-]\\s*(\\d+)\\s*", str(value or ""))
+    match = re.fullmatch(r"\s*(\d+)\s*[:\-]\s*(\d+)\s*", str(value or ""))
     return {"home": int(match.group(1)), "away": int(match.group(2))} if match else None
 
 
 def _season_year(value: Any) -> int | None:
-    match = re.search(r"(20\\d{2})", str(value or ""))
+    match = re.search(r"(20\d{2})", str(value or ""))
     return int(match.group(1)) if match else None
 
 
@@ -143,7 +143,7 @@ def _normalize(
         date = str(item.get("date") or item.get("match_date") or kickoff[:10])
         if not kickoff:
             clock = str(item.get("time") or "").strip()
-            if date and re.fullmatch(r"\\d{2}:\\d{2}(:\\d{2})?", clock):
+            if date and re.fullmatch(r"\d{2}:\d{2}(:\d{2})?", clock):
                 kickoff = f"{date}T{clock if len(clock) == 8 else clock + ':00'}Z"
         try:
             parsed = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
@@ -264,7 +264,7 @@ def acquire_batch(
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / f"{season}.json"
             target.write_text(
-                json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             state = {
@@ -297,7 +297,7 @@ def acquire_batch(
     })
     progress_path.parent.mkdir(parents=True, exist_ok=True)
     progress_path.write_text(
-        json.dumps(progress, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(progress, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     pending = sum(
