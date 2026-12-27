@@ -11,7 +11,8 @@
 - Domestic cup discovery families are registered for every country represented by a requested domestic league. A family is a discovery scope, not an assertion that a particular cup edition or source has already been acquired.
 - UEFA and FIFA national-team scopes are distinct.
 - UEFA Champions League, Europa League, Conference League, CONMEBOL Libertadores/Sudamericana, CONCACAF Champions Cup, Central American Cup, Caribbean Cup, and a discovery umbrella for other Latin American club competitions are registered.
-- `test_contract58321_competition_catalog.py` tests ID uniqueness, requested coverage, cup-country scope, duplicate-label normalization, fail-closed defaults, export status, and unknown-ID handling.
+- `test_contract58321_competition_catalog.py` tests ID uniqueness, requested coverage, all-55-UEFA domestic-cup discovery scope, additional cup-country scope, duplicate-label normalization, fail-closed defaults, export status, and unknown-ID handling.
+- `.github/workflows/contract58321-catalog-tests.yml` runs compile checks and the regression suite on relevant pull-request and branch changes.
 
 ## 2. Evidence and release semantics
 
@@ -41,4 +42,4 @@ For each named competition and each discovered cup edition:
 
 AMD274 does not claim that all registered competitions have a live adapter, historical results, five eligible matches, independent dual-run execution, calibration, or release authorization. No fabricated provider coverage or season counts are permitted. An entry advances from UNKNOWN only after an evidence-backed verification artifact is committed.
 
-**Status:** CATALOG IMPLEMENTED; CATALOG TESTS ADDED; CI EXECUTION PENDING; PROVIDER/SEASON COVERAGE AND RUN1/RUN2-L VALIDATION NOT YET ACCEPTED.
+**Status:** CATALOG IMPLEMENTED; REGRESSION TESTS AND DEDICATED CI WORKFLOW ADDED; CI RESULT PENDING; PROVIDER/SEASON COVERAGE AND RUN1/RUN2-L VALIDATION NOT YET ACCEPTED.
