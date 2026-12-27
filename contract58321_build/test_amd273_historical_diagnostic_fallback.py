@@ -14,8 +14,9 @@ def test_three_season_european_history_gets_historical_diagnostic_not_false_rele
                 "features":{key:0.0 for key in trainer.FEATURE_KEYS},
             })
     coef=np.zeros((3,len(trainer.FEATURE_KEYS)+1),dtype=float)
+    imputation={key:0.0 for key in trainer.FEATURE_KEYS}
     monkeypatch.setattr(trainer,"_select_model",
-        lambda train,valid:(coef,0.1,1.0,np.array([0.4,0.3,0.3]),np.zeros(3)))
+        lambda train,valid:(coef,0.1,1.0,np.array([0.4,0.3,0.3]),np.zeros(3),imputation))
     monkeypatch.setattr(trainer,"_probs",
         lambda x,c,t,b:np.tile(np.array([0.8,0.1,0.1]),(len(x),1)))
     monkeypatch.setattr(trainer,"_metrics",
