@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: amd272-strength-draw-root-correction
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -62,6 +62,10 @@ jobs:
           contract58321_build/openfootball_world_competitions.py
           contract58321_build/openfootball_europe_txt.py
           contract58321_build/historical_evidence_merge.py
+      - name: Run AMD275 independent-pair regression tests
+        env:
+          PYTHONPATH: contract58321_build
+        run: python -m pytest -q contract58321_build/test_run_amd274_global_training.py
       - name: Run independent historical Run1 and Run2-L diagnostics
         run: python contract58321_build/run_amd274_global_training.py
       - name: Verify release remains blocked
@@ -75,9 +79,18 @@ jobs:
           assert d["status"] == "HISTORICAL_DIAGNOSTICS_ONLY_NOT_RELEASE_ELIGIBLE"
           for item in d["model_diagnostics"].values():
               pair = item.get("run_pair_status")
-              assert pair in {"PAIRED", "PARTIAL", "NO_RUNS"}
-              if pair == "PAIRED":
-                  assert "RUN1" in item and "RUN2L" in item
+              assert pair in {
+                  "PAIRED_PRODUCTION_CANDIDATE",
+                  "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY",
+                  "PARTIAL_VALIDATION", "UNVALIDATED", "PARTIAL", "NO_RUNS"
+              }
+              audit = item.get("run_pair_validation", {})
+              assert audit.get("both_runs_independently_validated") is (
+                  pair in {"PAIRED_PRODUCTION_CANDIDATE", "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY"}
+              )
+              if pair in {"PAIRED_PRODUCTION_CANDIDATE", "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY"}:
+                  assert audit["RUN1"]["rolling_origin_validated"] is True
+                  assert audit["RUN2L"]["rolling_origin_validated"] is True
           assert d.get("run_pair_integrity") is not None
           assert set(d["coverage_by_competition"]) == set(d["target_competition_ids"])
           for coverage in d["coverage_by_competition"].values():
