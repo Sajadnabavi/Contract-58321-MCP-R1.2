@@ -148,15 +148,16 @@ def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str)
 
 
 
-def fetch_historical_league_seasons(league: str, current_season: int, *, seasons_back: int = 6) -> dict[str, Any]:
+def fetch_historical_league_seasons(league: str, current_season: int, *, seasons_back: int = 6, fetcher=None) -> dict[str, Any]:
     """Acquire multiple free historical seasons; retain per-season source lineage."""
     if not isinstance(seasons_back, int) or not 1 <= seasons_back <= 12:
         raise ValueError("seasons_back must be between 1 and 12")
     snapshots = []
     failures = []
+    acquire = fetcher or fetch_league_matches
     for season in range(current_season - seasons_back + 1, current_season + 1):
         try:
-            snapshots.append(fetch_league_matches(league, season))
+            snapshots.append(acquire(league, season))
         except (OpenLigaDBError, ValueError) as exc:
             failures.append({"season": season, "status": "UNAVAILABLE", "reason": str(exc)})
     return {
