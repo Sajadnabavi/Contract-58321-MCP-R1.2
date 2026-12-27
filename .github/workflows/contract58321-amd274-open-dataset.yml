@@ -93,7 +93,8 @@ jobs:
           for directory in \
             contract58321_build/data/football_charts_global \
             contract58321_build/data/openfootball_global \
-            contract58321_build/data/openfootball_world
+            contract58321_build/data/openfootball_world \
+            contract58321_build/data/amd274/history
           do
             if [ -d "$directory" ]; then
               while IFS= read -r -d '' file; do git add -f -- "$file"; done < <(find "$directory" -type f -print0)
