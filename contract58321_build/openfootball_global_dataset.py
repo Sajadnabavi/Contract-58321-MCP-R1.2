@@ -139,7 +139,8 @@ def normalize_file(
         row_sha = hashlib.sha256(
             json.dumps(dict(row), ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")
         ).hexdigest()
-        match_seed = f"{path}|{index}|{date_text}|{_slug(home)}|{_slug(away)}|{row_sha}"
+        stage = row.get("round") or row.get("matchday") or ""
+        match_seed = f"{path}|{date_text}|{_slug(home)}|{_slug(away)}|{stage}"
         match_hash = hashlib.sha256(match_seed.encode("utf-8")).hexdigest()[:24]
         matches.append({
             "match_id": f"openfootball:{competition_id.lower()}:{match_hash}",
