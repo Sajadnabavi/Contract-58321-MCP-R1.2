@@ -75,7 +75,7 @@ def test_feature_vector_emits_explicit_missingness_flags():
     assert features is not None
     assert set(FEATURE_KEYS) == set(features)
     assert features["home_recent_opponent_ppg__missing"] == 1.0
-    assert features["home_recent_opponent_ppg"] == 0.0  # neutral placeholder is paired with missing=1
+    assert features["home_recent_opponent_ppg"] is None  # raw feature remains UNKNOWN until train-only imputation
     assert features["league_draw_rate__missing"] == 1.0
     assert features["home_equalizers_per_match__missing"] == 0.0
     assert features["home_equalizers_per_match"] == 0.0  # genuinely observed zero
