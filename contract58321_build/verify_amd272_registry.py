@@ -11,7 +11,7 @@ def verify(repo_root: Path, league: str = "bl1") -> dict:
     data_dir=repo_root/"data"/"openligadb"
     snapshot_path=data_dir/f"{league}-2026.json"
     snapshot=json.loads(snapshot_path.read_text(encoding="utf-8"))
-    registry=json.loads((data_dir/"amd272"/"calibration-candidate.json").read_text(encoding="utf-8"))
+    registry=json.loads((repo_root/"data"/"amd272"/"calibration-candidate.json").read_text(encoding="utf-8"))
     run_models=registry["models"][league]
     validation_end=max(run_models[r]["validation_end_utc"] for r in ("RUN1","RUN2L"))
     candidates=[]
