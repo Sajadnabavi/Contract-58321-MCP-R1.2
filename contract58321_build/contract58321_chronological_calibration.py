@@ -170,7 +170,8 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
 
 def _source_data_dirs(data_dir: Path) -> list[Path]:
     candidates=[data_dir, data_dir.parent/"european_leagues",
-                data_dir.parent/"openligadb", data_dir.parent/"openfootball"]
+                data_dir.parent/"openligadb", data_dir.parent/"openfootball",
+                data_dir.parent/"football_charts"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
 
@@ -420,7 +421,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         "training_end_utc":training_end,
         "validation_start_utc":validation_start,
         "validation_end_utc":validation_end,
-        "production_training_seasons":[2021,2022,2023,2024,2025],
+        "production_training_seasons":sorted({int(e["season"]) for e in production_train}),
         "production_validation_season":2026,
         "counts":{"production_train":len(production_train),
                   "production_validation":len(production_valid),
@@ -434,7 +435,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "folds":[{"train_through":f["train_seasons"][1],
                       "validation":f["validation_season"],
                       "untouched_holdout":f["holdout_season"]} for f in folds],
-            "production_model_training_through":2025,
+            "production_model_training_seasons":sorted({int(e["season"]) for e in production_train}),
             "production_temperature_validation":2026,
             "same_kickoff_grouped_before_state_update":True,
             "future_results_used_for_features":False,
@@ -478,13 +479,13 @@ def train_all(data_dir: Path) -> dict[str, Any]:
             })
             result["models"][league][run_id]["source_providers"]=providers
             result["models"][league][run_id]["live_identity_verified"]=(
-                "OpenFootball" not in providers and
+                providers == ["OpenLigaDB"] and
                 all(m.get("home_team",{}).get("id") is not None and
                     m.get("away_team",{}).get("id") is not None for m in matches)
             )
             result["models"][league][run_id]["live_fixture_identity_policy"]=(
-                "SAME_PROVIDER_TEAM_IDS" if result["models"][league][run_id]["live_identity_verified"]
-                else "DATE_ONLY_OPENFOOTBALL_NAMESPACED_IDS_NOT_CROSS_PROVIDER_RESOLVED"
+                "OPENLIGADB_NATIVE_TEAM_IDS" if result["models"][league][run_id]["live_identity_verified"]
+                else "HISTORICAL_ONLY_CROSS_PROVIDER_OR_NONLIVE_IDENTITY_NOT_VERIFIED"
             )
     result["release_authorized"]=False
     result["policy"]="No cross-league transfer. Each league requires its own paired Run1/Run2-L rolling-origin validation, and historical date-only sources cannot satisfy T-10/live-fixture evidence."
