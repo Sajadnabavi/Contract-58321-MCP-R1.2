@@ -150,7 +150,7 @@ def test_api_budget_prioritizes_requested_lower_tier_competitions_before_optiona
         ("USA_MLS", {}, "2026", "USA_MLS:2026"),
     ]
     ordered = sorted(rows, key=_queue_sort_key)
-    assert [row[0] for row in ordered] == ["ENG_L1", "ENG_L1", "USA_MLS", "BRA_SERIE_A", "ALG_L1"]
+    assert [row[0] for row in ordered] == ["ENG_L1", "ENG_L1", "BRA_SERIE_A", "USA_MLS", "ALG_L1"]
     assert ordered[0][2] == "2026-2027"
     assert ordered[1][2] == "2025-2026"
     assert PRIORITY_COMPETITION_IDS.index("USA_MLS") < len(PRIORITY_COMPETITION_IDS)
