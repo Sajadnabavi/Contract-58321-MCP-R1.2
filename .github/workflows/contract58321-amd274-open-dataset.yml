@@ -6,6 +6,9 @@ on:
       - amd272-strength-draw-root-correction
     paths:
       - "contract58321_build/football_charts_competition_dataset.py"
+      - "contract58321_build/openfootball_global_dataset.py"
+      - "contract58321_build/multi_region_competition_sources.py"
+      - "contract58321_build/requirements.txt"
       - "contract58321_build/contract58321_chronological_calibration.py"
       - "contract58321_build/run_amd274_global_training.py"
       - ".github/workflows/contract58321-amd274-open-dataset.yml"
