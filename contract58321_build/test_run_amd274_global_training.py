@@ -9,6 +9,7 @@ def run(status, run_id="RUN1"):
         "status": status, "run_id": run_id, "training_scope": scope,
         "model_id": f"model-{run_id}",
         "training_sample_fingerprint": fingerprint,
+        "training_sample_count": 250,
     }
 
 
@@ -43,7 +44,7 @@ def test_two_candidates_form_a_candidate_pair_but_not_release_authorization():
 def test_one_valid_run_is_partial_validation():
     status, audit = classify_run_pair({
         "RUN1": run("ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY"),
-        "RUN2L": run("BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT"),
+        "RUN2L": run("BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT", "RUN2L"),
     })
     assert status == "PARTIAL_VALIDATION"
     assert audit["both_runs_independently_validated"] is False
@@ -208,3 +209,14 @@ def test_validated_status_without_independent_run_identity_is_not_a_valid_pair()
     assert status == "PARTIAL_VALIDATION"
     assert audit["RUN1"]["independent_identity_verified"] is False
     assert audit["both_runs_independently_validated"] is False
+
+
+def test_two_validated_runs_with_reused_model_identity_are_not_independent():
+    run1 = run("ROLLING_ORIGIN_VALIDATED_CANDIDATE", "RUN1")
+    run2l = run("ROLLING_ORIGIN_VALIDATED_CANDIDATE", "RUN2L")
+    run2l["model_id"] = run1["model_id"]
+    run2l["training_sample_fingerprint"] = run1["training_sample_fingerprint"]
+    status, audit = classify_run_pair({"RUN1": run1, "RUN2L": run2l})
+    assert status == "UNVALIDATED"
+    assert audit["both_runs_independently_validated"] is False
+    assert audit["model_ids_distinct"] is False
