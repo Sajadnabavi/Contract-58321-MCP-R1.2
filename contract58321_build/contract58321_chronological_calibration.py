@@ -5,7 +5,7 @@ without same-kickoff or future-result leakage. This produces a results-only
 candidate registry; it never authorizes release of the full contract model.
 """
 from __future__ import annotations
-import argparse, json, math, re
+import argparse, hashlib, json, math, re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
