@@ -29,7 +29,7 @@ def test_native_openligadb_ids_are_used_only_when_three_seasons_are_present():
     short_odb=[_row("OpenLigaDB",2026,"d")]
     got=_provider_consistent_rows(nonnative+short_odb)
     assert all(m["source_provider"]=="FootballChartsOpenDataset" for m in got)
-    long_odb=[_row("OpenLigaDB",2021,"e"),_row("OpenLigaDB",2022,"f"),
-              _row("OpenLigaDB",2023,"g"),_row("OpenLigaDB",2024,"h")]
+    long_odb=[_row("OpenLigaDB",season,f"{season}-{i}") for season in (2021,2022,2023)
+              for i in range(100)]
     got=_provider_consistent_rows(nonnative+long_odb)
     assert all(m["source_provider"]=="OpenLigaDB" for m in got)
