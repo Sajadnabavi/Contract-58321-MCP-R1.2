@@ -261,10 +261,7 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
     # neutral placeholder and is never confused with an observed zero because
     # each optional feature has a paired missingness indicator.
     for key in OPTIONAL_FEATURE_KEYS:
-        missing = out.get(key) is None
-        out[f"{key}__missing"] = 1.0 if missing else 0.0
-        if missing:
-            out[key] = 0.0
+        out[f"{key}__missing"] = 1.0 if out.get(key) is None else 0.0
     return out
 
 
@@ -514,11 +511,53 @@ def _bootstrap_delta(y: np.ndarray, model: np.ndarray, baseline: np.ndarray,
             "replicates":reps,"seed":seed}
 
 
+def _feature_matrix(examples: Sequence[Mapping[str, Any]],
+                    keys: Sequence[str],
+                    imputation_values: Mapping[str, float] | None = None
+                    ) -> tuple[np.ndarray, dict[str, float]]:
+    """Build a finite matrix while preserving missingness as a separate feature.
+
+    Imputation is learned from the training partition only and reused unchanged
+    for validation, holdout and live inference. None remains None in the source
+    feature package; it is never rewritten as an observed zero.
+    """
+    raw = np.empty((len(examples), len(keys)), dtype=float)
+    for i, example in enumerate(examples):
+        features = example["features"]
+        for j, key in enumerate(keys):
+            value = features.get(key)
+            if value is None:
+                raw[i, j] = np.nan
+            else:
+                numeric = float(value)
+                if not np.isfinite(numeric):
+                    raise ValueError(f"non-finite model feature: {key}")
+                raw[i, j] = numeric
+    if imputation_values is None:
+        fill = {}
+        for j, key in enumerate(keys):
+            observed = raw[np.isfinite(raw[:, j]), j]
+            # A feature entirely absent in the training partition has no
+            # learned numeric effect; its missingness indicator remains 1.
+            fill[key] = float(np.median(observed)) if len(observed) else 0.0
+    else:
+        if set(imputation_values) != set(keys):
+            raise ValueError("imputation schema does not match model feature schema")
+        fill = {key: float(imputation_values[key]) for key in keys}
+        if not all(np.isfinite(value) for value in fill.values()):
+            raise ValueError("imputation values must be finite")
+    for j, key in enumerate(keys):
+        missing = ~np.isfinite(raw[:, j])
+        if np.any(missing):
+            raw[missing, j] = fill[key]
+    return raw, fill
+
+
 def _select_model(train: Sequence[Mapping[str, Any]],
-                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray]:
-    xtr=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in train],dtype=float)
+                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray, dict[str, float]]:
+    xtr, imputation_values = _feature_matrix(train, FEATURE_KEYS)
     ytr=np.asarray([e["label"] for e in train],dtype=int)
-    xv=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in valid],dtype=float)
+    xv, _ = _feature_matrix(valid, FEATURE_KEYS, imputation_values)
     yv=np.asarray([e["label"] for e in valid],dtype=int)
     candidates=[]
     for reg in (0.001,0.01,0.1,1.0,10.0):
@@ -539,7 +578,7 @@ def _select_model(train: Sequence[Mapping[str, Any]],
             val_loss=_metrics(yv,pv)["log_loss"]
             candidates.append((val_loss,reg,temp,coef,bias))
     _,reg,temp,coef,bias=min(candidates,key=lambda x:x[0])
-    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias
+    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias,imputation_values
 
 
 def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
@@ -551,8 +590,8 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         hold=[e for e in examples if e["season"] == holdout_season]
         if min(len(train),len(valid),len(hold)) < 100:
             continue
-        coef,reg,temp,base_freq,bias=_select_model(train,valid)
-        xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
+        coef,reg,temp,base_freq,bias,imputation_values=_select_model(train,valid)
+        xh,_=_feature_matrix(hold,FEATURE_KEYS,imputation_values)
         yh=np.asarray([e["label"] for e in hold],dtype=int)
         ph=_probs(xh,coef,temp,bias)
         pbase=np.tile(base_freq,(len(yh),1))
@@ -568,6 +607,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "validation_season":holdout_season-1,
             "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
             "regularization":reg,"temperature":temp,"validation_class_bias":bias.tolist(),
+            "feature_imputation_values":imputation_values,
             "baseline":bm,"model":mm,"coefficients":coeff_map,
             "training_end_utc":max(e["kickoff"] for e in train),
             "validation_start_utc":min(e["kickoff"] for e in valid),
@@ -595,7 +635,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
     historical_only=False
     final_coeff_map=None
     if production_ready:
-        coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
+        coef,reg,temp,base_freq,bias,imputation_values=_select_model(production_train,production_valid)
         training_end=max(e["kickoff"] for e in production_train)
         validation_start=min(e["kickoff"] for e in production_valid)
         validation_end=max(e["kickoff"] for e in production_valid)
@@ -610,6 +650,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         # season and provider-native fixture identity.
         latest=max(folds,key=lambda f:f["holdout_season"])
         final_coeff_map=latest["coefficients"]
+        imputation_values=latest["feature_imputation_values"]
         reg=latest["regularization"]; temp=latest["temperature"]
         training_end=latest["training_end_utc"]
         validation_start=latest["validation_start_utc"]
@@ -644,6 +685,10 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                   "rolling_holdout":len(yh)},
         "regularization":reg,"temperature":temp,
         "feature_keys":list(FEATURE_KEYS),
+        "feature_imputation_values":imputation_values,
+        "all_missing_training_features":[key for key,value in imputation_values.items() if not any(
+            e["features"].get(key) is not None for e in (production_train if production_ready else examples)
+        )],
         "baseline_holdout":bm,"model_holdout":mm,
         "bootstrap_delta":ci,"rolling_folds":folds,
         "coefficients":final_coeff_map,
@@ -788,6 +833,18 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
     keys=model.get("feature_keys") or list(FEATURE_KEYS)
     if set(keys) != set(FEATURE_KEYS) or any(k not in features for k in keys):
         return {"status":"BLOCKED_FEATURE_SCHEMA_MISMATCH"}
+    imputation_values=model.get("feature_imputation_values")
+    if not isinstance(imputation_values, Mapping) or set(imputation_values) != set(keys):
+        return {"status":"BLOCKED_FEATURE_IMPUTATION_SCHEMA_MISMATCH"}
+    model_features={}
+    try:
+        for key in keys:
+            value=features[key]
+            model_features[key]=(float(imputation_values[key]) if value is None else float(value))
+            if not np.isfinite(model_features[key]):
+                return {"status":"BLOCKED_NONFINITE_FEATURE_VALUE","feature":key}
+    except (TypeError,ValueError):
+        return {"status":"BLOCKED_INVALID_FEATURE_VALUE"}
     coeff=model.get("coefficients") or {}
     logits={}
     for cls in CLASSES:
@@ -795,7 +852,7 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
         if set(mapping) != set(keys) | {"__intercept__"}:
             return {"status":"BLOCKED_COEFFICIENT_SCHEMA_MISMATCH"}
         logits[cls]=float(mapping["__intercept__"])+sum(
-            float(mapping[k])*float(features[k]) for k in keys)
+            float(mapping[k])*model_features[k] for k in keys)
     peak=max(logits.values())
     expv={k:math.exp(v-peak) for k,v in logits.items()}
     total=sum(expv.values())
