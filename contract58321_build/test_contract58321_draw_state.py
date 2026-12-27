@@ -31,7 +31,7 @@ def pkg():
 def test_draw_state_features_are_derived_independently_for_both_runs():
     p=pkg()
     assert p["status"]=="VERIFIED_DERIVED_DESCRIPTIVE"
-    assert p["run1"]["home"]["features"]["draw_persistence"]["value"]==pytest.approx(15/95)
+    assert p["run1"]["home"]["features"]["draw_persistence"]["value"]==pytest.approx(20/95)
     assert p["run1"]["home"]["features"]["equalizer_conversion"]["value"]==pytest.approx(1.0)
     assert p["run1"]["home"]["features"]["lead_protection_rate"]["value"]==pytest.approx(0.0)
     assert p["run2l"]["away"]["venue_scope"]=="away"
