@@ -1,158 +1,340 @@
-"""AMD274 global competition discovery and bounded free-source acquisition.
+"""AMD274 global discovery and bounded historical acquisition.
 
-One catalogue request plus at most 24 result requests per run (25/day no-key
-provider limit). Every match is namespaced by competition_id; this prevents
-same-country same-season tier collisions. Unmatched/ambiguous competitions
-remain UNKNOWN/DISCOVERY_REQUIRED.
+Provider candidates are exact-name AND exact-country matches. A missing country,
+ambiguous identity, missing kickoff, or unverified provider term is never promoted.
+Synthetic IDs are competition-scoped internal keys, not provider/canonical IDs.
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, time, urllib.error, urllib.request
+
+import argparse
+import hashlib
+import json
+import re
+import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
-BASE="https://api.football-charts.com/api/v1"
-DAILY_LIMIT=25
-USER_AGENT="Contract58321-AMD274-GlobalCompetitions/1.0"
-COUNTRY_NAMES={
- "Türkiye":["Turkey","Türkiye"],"United States":["USA","United States","United States of America"],
- "United Arab Emirates":["UAE","United Arab Emirates"],"Brazil":["Brazil"],
- "England":["England"],"Italy":["Italy"],"Portugal":["Portugal"],"Spain":["Spain"],
- "France":["France"],"Costa Rica":["Costa Rica"],"Chile":["Chile"],"Mexico":["Mexico"],
- "Paraguay":["Paraguay"],"Uruguay":["Uruguay"],"Argentina":["Argentina"],
- "Saudi Arabia":["Saudi Arabia"],"Qatar":["Qatar"],"Iran":["Iran","IR Iran"],
- "Jamaica":["Jamaica"],"Egypt":["Egypt"],"Morocco":["Morocco"],"Bolivia":["Bolivia"],
- "Algeria":["Algeria"],"Ecuador":["Ecuador"],"Colombia":["Colombia"],"Cameroon":["Cameroon"],
- "Peru":["Peru"],"Jordan":["Jordan"],"South Africa":["South Africa"],"Nigeria":["Nigeria"],
- "Canada":["Canada"]
+BASE = "https://api.football-charts.com/api/v1"
+DAILY_LIMIT = 25
+USER_AGENT = "Contract58321-AMD274-GlobalCompetitions/1.1"
+COUNTRY_NAMES = {
+    "Türkiye": ["Turkey", "Türkiye"],
+    "United States": ["USA", "United States", "United States of America"],
+    "United Arab Emirates": ["UAE", "United Arab Emirates"],
+    "Iran": ["Iran", "IR Iran"],
 }
 
-def _get(url:str)->Any:
- req=urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":USER_AGENT})
- try:
-  with urllib.request.urlopen(req,timeout=30) as r:
-   if r.status!=200: raise RuntimeError(f"HTTP_{r.status}:{url}")
-   return json.loads(r.read().decode("utf-8"))
- except urllib.error.HTTPError as e: raise RuntimeError(f"HTTP_{e.code}:{url}") from e
 
-def _slug(v:Any)->str:
- return re.sub(r"[^a-z0-9]+"," ",str(v or "").casefold()).strip()
+def _get(url: str) -> Any:
+    request = urllib.request.Request(
+        url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError(f"HTTP_{response.status}:{url}")
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"HTTP_{exc.code}:{url}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"NETWORK:{exc.reason}:{url}") from exc
 
-def _score(v:Any)->dict[str,int]|None:
- if isinstance(v,dict):
-  h=v.get("home",v.get("team1"));a=v.get("away",v.get("team2"))
-  try:return {"home":int(h),"away":int(a)}
-  except (TypeError,ValueError):return None
- m=re.fullmatch(r"\s*(\d+)\s*[:\-]\s*(\d+)\s*",str(v or ""))
- return {"home":int(m.group(1)),"away":int(m.group(2))} if m else None
 
-def discover(catalog:Mapping[str,Any], payload:Mapping[str,Any])->dict[str,Any]:
- available=payload.get("leagues",[]) if isinstance(payload,dict) else []
- results={}
- for comp in catalog.get("competitions",[]):
-  aliases={_slug(x) for x in comp.get("provider_aliases",[]) if _slug(x)}
-  region=comp.get("region","")
-  country_names={x.casefold() for x in COUNTRY_NAMES.get(region,[region])}
-  candidates=[]
-  for item in available:
-   name=_slug(item.get("name"))
-   country=str(item.get("country") or "").casefold()
-   alias_hit=name in aliases
-   if not alias_hit: continue
-   if country_names and country and country not in country_names: continue
-   seasons=item.get("seasons") or []
-   candidates.append({"league":item.get("league"),"name":item.get("name"),
-    "country":item.get("country"),"type":item.get("type"),"seasons":seasons,
-    "url":item.get("url")})
-  results[comp["competition_id"]]={
-   "status":"UNIQUE_CANDIDATE" if len(candidates)==1 else
-            "AMBIGUOUS_CANDIDATES" if len(candidates)>1 else "NO_PROVIDER_MATCH",
-   "candidates":candidates}
- return {"provider":"FootballChartsAPI","catalogue_count":len(available),
-         "competitions":results,"daily_no_key_request_limit":DAILY_LIMIT,
-         "policy":"One catalogue request plus at most 24 results requests per run."}
+def _slug(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
 
-def _normalize(payload:Mapping[str,Any],comp:Mapping[str,Any],entry:Mapping[str,Any],season:str)->dict[str,Any]:
- cid=comp["competition_id"]; rows=[]
- for item in payload.get("matches",[]):
-  home=str(item.get("homeTeam") or item.get("home_team") or "").strip()
-  away=str(item.get("awayTeam") or item.get("away_team") or "").strip()
-  ft=_score(item.get("score") or item.get("full_time_score"))
-  if not home or not away or ft is None: continue
-  kickoff=str(item.get("kickoff_utc") or "").strip()
-  date=str(item.get("date") or item.get("match_date") or kickoff[:10])
-  if not kickoff:
-   tm=str(item.get("time") or "").strip()
-   if date and re.fullmatch(r"\d{2}:\d{2}(:\d{2})?",tm):
-    kickoff=f"{date}T{tm if len(tm)==8 else tm+':00'}Z"
-  if not kickoff: continue
-  try:
-   dt=datetime.fromisoformat(kickoff.replace("Z","+00:00"))
-   if dt.tzinfo is None: continue
-   kickoff=dt.astimezone(timezone.utc).isoformat()
-  except ValueError: continue
-  year=int(re.match(r"(20\d{2})",str(season)).group(1))
-  def tid(name):
-   raw=f"{cid}:{_slug(name)}".encode()
-   return int(hashlib.sha256(raw).hexdigest()[:15],16)+1
-  mid=hashlib.sha256(f"{cid}|{year}|{date}|{_slug(home)}|{_slug(away)}".encode()).hexdigest()[:24]
-  rows.append({"match_id":f"amd274:{cid.lower()}:{year}:{mid}","competition_id":cid,
-   "competition_name":comp["name"],"competition_type":comp["competition_type"],
-   "kickoff":kickoff,"kickoff_precision":"UTC","timezone_verified":True,
-   "t10_eligible":False,"league":entry.get("name"),"provider_league_id":entry.get("league"),
-   "season":year,"home_team":{"id":tid(home),"name":home},"away_team":{"id":tid(away),"name":away},
-   "finished":True,"full_time_score":ft,"half_time_score":None,"goals":[],
-   "goal_timeline_status":"UNKNOWN_NOT_PROVIDED","source_provider":"FootballChartsAPI",
-   "source_license":"FREE_PERSONAL_RESEARCH_ATTRIBUTION","source_url":entry.get("url")})
- return {"schema":"AMD274-COMPETITION-MATCHES-1","competition_id":cid,
-  "competition_name":comp["name"],"season":year,"source_provider":"FootballChartsAPI",
-  "source_url":entry.get("url"),"match_count":len(rows),"matches":rows}
 
-def acquire_batch(catalog_path:Path,data_dir:Path,progress_path:Path,budget:int=24)->dict[str,Any]:
- catalog=json.loads(catalog_path.read_text(encoding="utf-8"))
- payload=_get(f"{BASE}/leagues/")
- report=discover(catalog,payload)
- progress=json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {"completed":{}}
- completed=progress.setdefault("completed",{}); attempted=[]; queue=[]
- byid={x["competition_id"]:x for x in catalog["competitions"]}
- for cid,entry in report["competitions"].items():
-  if entry["status"]!="UNIQUE_CANDIDATE": continue
-  candidate=entry["candidates"][0]
-  seasons=sorted({str(x) for x in candidate.get("seasons",[])},reverse=True)
-  for season in seasons:
-   key=f"{cid}:{season}"
-   if key not in completed: queue.append((cid,candidate,season,key))
- queue.sort(key=lambda x:(x[0],-int(re.match(r"(20\d{2})",x[2]).group(1))))
- target_root=data_dir/"multi_region_competitions"
- for cid,candidate,season,key in queue[:max(0,min(DAILY_LIMIT-1,budget))]:
-  url=f"{BASE}/leagues/{candidate['league']}/results/?season={season}"
-  try:
-   snapshot=_normalize(_get(url),byid[cid],candidate,season)
-   folder=target_root/cid;folder.mkdir(parents=True,exist_ok=True)
-   target=folder/f"{season}.json";target.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-   completed[key]={"status":"ACQUIRED","match_count":snapshot["match_count"],"file":str(target)}
-   attempted.append({"competition_id":cid,"season":season,"status":"ACQUIRED","match_count":snapshot["match_count"]})
-  except Exception as exc:
-   completed[key]={"status":"ACQUISITION_ERROR_RETRY_PENDING","error":str(exc)}
-   attempted.append({"competition_id":cid,"season":season,"status":"ERROR","error":str(exc)})
-  time.sleep(3.1)
- progress.update({"completed":completed,"discovery":report,"updated_at_utc":datetime.now(timezone.utc).isoformat(),
-  "daily_limit":DAILY_LIMIT,"max_result_requests_per_run":24})
- progress_path.parent.mkdir(parents=True,exist_ok=True)
- progress_path.write_text(json.dumps(progress,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- return {"discovery":report,"attempted":attempted,"completed_count":len(completed),
-         "pending_count":sum(1 for c,e in report["competitions"].items() if e["status"]=="UNIQUE_CANDIDATE"
-          for s in e["candidates"][0].get("seasons",[]) if f"{c}:{s}" not in completed)}
+def _country_aliases(country: str) -> set[str]:
+    return {_slug(value) for value in COUNTRY_NAMES.get(country, [country])}
 
-def main():
- p=argparse.ArgumentParser()
- p.add_argument("--catalog",default="contract58321_build/data/multi_region_competition_registry.json")
- p.add_argument("--data-dir",default="contract58321_build/data")
- p.add_argument("--progress",default="contract58321_build/data/amd274_global_progress.json")
- p.add_argument("--budget",type=int,default=24)
- a=p.parse_args()
- result=acquire_batch(Path(a.catalog),Path(a.data_dir),Path(a.progress),a.budget)
- print(json.dumps({"discovered":sum(x["status"]=="UNIQUE_CANDIDATE" for x in result["discovery"]["competitions"].values()),
-  "ambiguous":sum(x["status"]=="AMBIGUOUS_CANDIDATES" for x in result["discovery"]["competitions"].values()),
-  "attempted":result["attempted"],"pending_count":result["pending_count"]},ensure_ascii=False))
-if __name__=="__main__":main()
+
+def _score(value: Any) -> dict[str, int] | None:
+    if isinstance(value, dict):
+        home = value.get("home", value.get("team1"))
+        away = value.get("away", value.get("team2"))
+        try:
+            result = {"home": int(home), "away": int(away)}
+            return result if min(result.values()) >= 0 else None
+        except (TypeError, ValueError):
+            return None
+    match = re.fullmatch(r"\\s*(\\d+)\\s*[:\\-]\\s*(\\d+)\\s*", str(value or ""))
+    return {"home": int(match.group(1)), "away": int(match.group(2))} if match else None
+
+
+def _season_year(value: Any) -> int | None:
+    match = re.search(r"(20\\d{2})", str(value or ""))
+    return int(match.group(1)) if match else None
+
+
+def discover(catalog: Mapping[str, Any], payload: Mapping[str, Any]) -> dict[str, Any]:
+    available = payload.get("leagues", []) if isinstance(payload, dict) else []
+    results: dict[str, Any] = {}
+    for competition in catalog.get("competitions", []):
+        aliases = {_slug(value) for value in competition.get("provider_aliases", []) if _slug(value)}
+        country_aliases = _country_aliases(str(competition.get("region") or ""))
+        candidates = []
+        for item in available:
+            name = _slug(item.get("name"))
+            country = _slug(item.get("country"))
+            if not name or name not in aliases:
+                continue
+            # A missing country is not accepted: generic names such as "Serie B"
+            # otherwise cross-match several countries and divisions.
+            if not country or country not in country_aliases:
+                continue
+            candidates.append({
+                "league": item.get("league"),
+                "name": item.get("name"),
+                "country": item.get("country"),
+                "type": item.get("type"),
+                "seasons": item.get("seasons") or [],
+                "url": item.get("url"),
+            })
+        # De-duplicate exact duplicate catalogue rows, but never merge distinct IDs.
+        unique = {
+            (str(row.get("league")), str(row.get("name")), str(row.get("country"))): row
+            for row in candidates
+        }
+        candidates = list(unique.values())
+        results[competition["competition_id"]] = {
+            "status": (
+                "UNIQUE_CANDIDATE" if len(candidates) == 1
+                else "AMBIGUOUS_CANDIDATES" if candidates
+                else "NO_PROVIDER_MATCH"
+            ),
+            "candidates": candidates,
+        }
+    return {
+        "provider": "FootballChartsAPI",
+        "catalogue_count": len(available),
+        "competitions": results,
+        "daily_no_key_request_limit": DAILY_LIMIT,
+        "policy": "Exact provider league name and country required; discovery is not verified coverage.",
+    }
+
+
+def _normalize(
+    payload: Mapping[str, Any],
+    competition: Mapping[str, Any],
+    entry: Mapping[str, Any],
+    season: str,
+) -> dict[str, Any]:
+    competition_id = str(competition["competition_id"])
+    year = _season_year(season)
+    if year is None:
+        raise ValueError(f"unrecognized season value: {season!r}")
+    rows = []
+    rejected = {"missing_team": 0, "missing_score": 0, "missing_or_invalid_kickoff": 0}
+    source_rows = payload.get("matches", [])
+    for item in source_rows if isinstance(source_rows, list) else []:
+        home = str(item.get("homeTeam") or item.get("home_team") or "").strip()
+        away = str(item.get("awayTeam") or item.get("away_team") or "").strip()
+        if not home or not away or _slug(home) == _slug(away):
+            rejected["missing_team"] += 1
+            continue
+        full_time = _score(item.get("score") or item.get("full_time_score"))
+        if full_time is None:
+            rejected["missing_score"] += 1
+            continue
+        kickoff = str(item.get("kickoff_utc") or "").strip()
+        date = str(item.get("date") or item.get("match_date") or kickoff[:10])
+        if not kickoff:
+            clock = str(item.get("time") or "").strip()
+            if date and re.fullmatch(r"\\d{2}:\\d{2}(:\\d{2})?", clock):
+                kickoff = f"{date}T{clock if len(clock) == 8 else clock + ':00'}Z"
+        try:
+            parsed = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
+                raise ValueError("timezone missing")
+            kickoff = parsed.astimezone(timezone.utc).isoformat()
+        except (TypeError, ValueError):
+            rejected["missing_or_invalid_kickoff"] += 1
+            continue
+
+        def internal_team_key(name: str) -> int:
+            raw = f"{competition_id}:{_slug(name)}".encode("utf-8")
+            return int(hashlib.sha256(raw).hexdigest()[:15], 16) + 1
+
+        provider_match_id = item.get("match_id") or item.get("id")
+        identity_material = (
+            f"{competition_id}|{year}|{provider_match_id or ''}|{kickoff}|"
+            f"{_slug(home)}|{_slug(away)}"
+        )
+        match_hash = hashlib.sha256(identity_material.encode("utf-8")).hexdigest()[:24]
+        rows.append({
+            "match_id": f"amd274:{competition_id.lower()}:{year}:{match_hash}",
+            "source_match_id": str(provider_match_id) if provider_match_id is not None else None,
+            "competition_id": competition_id,
+            "competition_name": competition.get("name"),
+            "competition_type": competition.get("competition_type"),
+            "kickoff": kickoff,
+            "kickoff_precision": "PROVIDER_REPORTED_UTC",
+            "utc_instant_parsed": True,
+            "stadium_timezone_verified": False,
+            "t10_eligible": False,
+            "league": entry.get("name"),
+            "provider_league_id": entry.get("league"),
+            "season": year,
+            "home_team": {"id": internal_team_key(home), "name": home},
+            "away_team": {"id": internal_team_key(away), "name": away},
+            "team_identity_status": "NAME_DERIVED_COMPETITION_SCOPED_INTERNAL_KEY_NOT_CANONICAL",
+            "finished": True,
+            "full_time_score": full_time,
+            "half_time_score": None,
+            "goals": [],
+            "goal_timeline_status": "UNKNOWN_NOT_PROVIDED",
+            "source_provider": "FootballChartsAPI",
+            "source_license": "UNKNOWN_PROVIDER_TERMS_REQUIRES_REVIEW",
+            "source_url": entry.get("url"),
+        })
+    return {
+        "schema": "AMD274-COMPETITION-MATCHES-1",
+        "competition_id": competition_id,
+        "competition_name": competition.get("name"),
+        "season": year,
+        "source_provider": "FootballChartsAPI",
+        "source_url": entry.get("url"),
+        "source_terms_status": "REQUIRES_REVIEW_BEFORE_REDISTRIBUTION_OR_MODEL_RELEASE",
+        "source_match_rows": len(source_rows) if isinstance(source_rows, list) else None,
+        "match_count": len(rows),
+        "rejected_rows": rejected,
+        "matches": rows,
+    }
+
+
+def acquire_batch(
+    catalog_path: Path, data_dir: Path, progress_path: Path, budget: int = 24
+) -> dict[str, Any]:
+    if budget < 0:
+        raise ValueError("budget cannot be negative")
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    progress = (
+        json.loads(progress_path.read_text(encoding="utf-8"))
+        if progress_path.exists() else {"completed": {}, "daily_usage": {}}
+    )
+    today = datetime.now(timezone.utc).date().isoformat()
+    usage = progress.setdefault("daily_usage", {})
+    used_today = int(usage.get(today, 0))
+    remaining_today = max(0, DAILY_LIMIT - used_today)
+    if remaining_today < 1:
+        return {
+            "status": "DAILY_PROVIDER_LIMIT_REACHED",
+            "attempted": [],
+            "completed_count": len(progress.setdefault("completed", {})),
+            "pending_count": None,
+        }
+
+    # Count the catalogue request against the persistent daily quota.
+    payload = _get(f"{BASE}/leagues/")
+    usage[today] = used_today + 1
+    discovery = discover(catalog, payload)
+    completed = progress.setdefault("completed", {})
+    by_id = {row["competition_id"]: row for row in catalog["competitions"]}
+    queue = []
+    for competition_id, result in discovery["competitions"].items():
+        if result["status"] != "UNIQUE_CANDIDATE":
+            continue
+        candidate = result["candidates"][0]
+        if candidate.get("league") is None:
+            continue
+        seasons = set()
+        for value in candidate.get("seasons", []):
+            year = _season_year(value.get("season") if isinstance(value, dict) else value)
+            if year is not None:
+                seasons.add(year)
+        for year in sorted(seasons, reverse=True):
+            key = f"{competition_id}:{year}"
+            previous = completed.get(key, {})
+            if previous.get("status") == "ACQUIRED" and previous.get("match_count", 0) > 0:
+                continue
+            queue.append((competition_id, candidate, str(year), key))
+    queue.sort(key=lambda row: (row[0], -int(row[2])))
+
+    result_budget = min(DAILY_LIMIT - 1, budget, max(0, remaining_today - 1))
+    attempted = []
+    target_root = data_dir / "multi_region_competitions"
+    for competition_id, candidate, season, key in queue[:result_budget]:
+        url = f"{BASE}/leagues/{candidate['league']}/results/?season={season}"
+        try:
+            snapshot = _normalize(_get(url), by_id[competition_id], candidate, season)
+            folder = target_root / competition_id
+            folder.mkdir(parents=True, exist_ok=True)
+            target = folder / f"{season}.json"
+            target.write_text(
+                json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+            state = {
+                "status": "ACQUIRED" if snapshot["match_count"] else "ACQUIRED_EMPTY_REQUIRES_REVIEW",
+                "match_count": snapshot["match_count"],
+                "source_match_rows": snapshot["source_match_rows"],
+                "rejected_rows": snapshot["rejected_rows"],
+                "file": str(target),
+            }
+            completed[key] = state
+            attempted.append({"competition_id": competition_id, "season": season, **state})
+        except Exception as exc:
+            # Failed requests remain retryable and are never mistaken for completion.
+            completed[key] = {"status": "ACQUISITION_ERROR_RETRY_PENDING", "error": str(exc)}
+            attempted.append({
+                "competition_id": competition_id, "season": season,
+                "status": "ERROR", "error": str(exc),
+            })
+        usage[today] = int(usage.get(today, 0)) + 1
+        time.sleep(3.1)
+
+    progress.update({
+        "completed": completed,
+        "daily_usage": usage,
+        "discovery": discovery,
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "daily_limit": DAILY_LIMIT,
+        "daily_requests_used_today": usage[today],
+        "max_result_requests_per_run": 24,
+    })
+    progress_path.parent.mkdir(parents=True, exist_ok=True)
+    progress_path.write_text(
+        json.dumps(progress, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    pending = sum(
+        1 for competition_id, result in discovery["competitions"].items()
+        if result["status"] == "UNIQUE_CANDIDATE"
+        for value in result["candidates"][0].get("seasons", [])
+        if (
+            lambda year: year is not None and
+            completed.get(f"{competition_id}:{year}", {}).get("status") != "ACQUIRED"
+        )(_season_year(value.get("season") if isinstance(value, dict) else value))
+    )
+    return {
+        "status": "ACQUISITION_BATCH_EXECUTED",
+        "discovery": discovery,
+        "attempted": attempted,
+        "completed_count": len(completed),
+        "pending_count": pending,
+        "daily_requests_used_today": usage[today],
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--catalog", default="contract58321_build/data/multi_region_competition_registry.json")
+    parser.add_argument("--data-dir", default="contract58321_build/data")
+    parser.add_argument("--progress", default="contract58321_build/data/amd274_global_progress.json")
+    parser.add_argument("--budget", type=int, default=24)
+    args = parser.parse_args()
+    result = acquire_batch(Path(args.catalog), Path(args.data_dir), Path(args.progress), args.budget)
+    print(json.dumps({
+        "status": result["status"],
+        "attempted": result["attempted"],
+        "completed_count": result["completed_count"],
+        "pending_count": result["pending_count"],
+        "daily_requests_used_today": result.get("daily_requests_used_today"),
+    }, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
