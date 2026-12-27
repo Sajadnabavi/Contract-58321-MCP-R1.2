@@ -75,6 +75,7 @@ jobs:
             contract58321_build/data/football_charts_global_report.json \
             contract58321_build/data/openfootball_global \
             contract58321_build/data/openfootball_global_report.json \
+            contract58321_build/data/amd274_global_progress.json \
             contract58321_build/data/amd274/global-training-diagnostics.json
           do
             if [ -e "$path" ]; then git add -f "$path"; fi
