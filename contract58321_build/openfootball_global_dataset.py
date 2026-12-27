@@ -194,7 +194,36 @@ def normalize_file(
     }
 
 
-def acquire(output_dir: Path) -> dict[str, Any]:
+def _season_start(value: Any) -> int | None:
+    match = re.match(r"(20\\d{2})", str(value or ""))
+    return int(match.group(1)) if match else None
+
+
+def acquire(
+    output_dir: Path,
+    dataset_report_path: Path | None = None,
+    api_progress_path: Path | None = None,
+) -> dict[str, Any]:
+    dataset_report = (
+        json.loads(dataset_report_path.read_text(encoding="utf-8"))
+        if dataset_report_path and dataset_report_path.exists() else {}
+    )
+    api_progress = (
+        json.loads(api_progress_path.read_text(encoding="utf-8"))
+        if api_progress_path and api_progress_path.exists() else {}
+    )
+    excluded: dict[tuple[str, int], str] = {}
+    for competition_id, seasons in (dataset_report.get("competitions", {}) or {}).items():
+        for season in seasons:
+            year = _season_start(season)
+            if year is not None:
+                excluded[(competition_id, year)] = "Football Charts CC BY 4.0 open dataset"
+    for key, state in (api_progress.get("completed", {}) or {}).items():
+        if state.get("status") == "ACQUIRED" and state.get("match_count", 0) > 0:
+            competition_id, _, season_text = key.partition(":")
+            year = _season_start(season_text)
+            if year is not None:
+                excluded[(competition_id, year)] = "FootballChartsAPI personal-use result acquisition"
     tree_payload = json.loads(_get_bytes(TREE_URL).decode("utf-8"))
     paths = [
         item["path"] for item in tree_payload.get("tree", [])
@@ -207,9 +236,19 @@ def acquire(output_dir: Path) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     report: dict[str, dict[str, Any]] = {}
     source_labels = []
+    skipped_due_to_other_source = []
     for path in paths:
         provider_season, filename = path.split("/", 1)
         competition_id = FILE_COMPETITIONS[filename]
+        start_year = _season_start(provider_season)
+        if start_year is not None and (competition_id, start_year) in excluded:
+            skipped_due_to_other_source.append({
+                "path": path,
+                "competition_id": competition_id,
+                "provider_season": provider_season,
+                "preferred_source": excluded[(competition_id, start_year)],
+            })
+            continue
         url = f"{RAW_BASE}/{path}"
         raw = _get_bytes(url)
         file_sha = hashlib.sha256(raw).hexdigest()
@@ -237,8 +276,13 @@ def acquire(output_dir: Path) -> dict[str, Any]:
         "season_count": sum(len(seasons) for seasons in report.values()),
         "competitions": report,
         "acquired_paths": source_labels,
+        "skipped_due_to_other_source": skipped_due_to_other_source,
         "target_competition_ids": sorted(set(FILE_COMPETITIONS.values())),
-        "unmapped_target_competition_ids": sorted(set(FILE_COMPETITIONS.values()) - set(report)),
+        "covered_by_other_sources": sorted({row["competition_id"] for row in skipped_due_to_other_source}),
+        "unmapped_target_competition_ids": sorted(
+            set(FILE_COMPETITIONS.values()) - set(report) -
+            {row["competition_id"] for row in skipped_due_to_other_source}
+        ),
         "release_authorized": False,
         "policy": "Public-domain historical results only; no prediction release from date-only identities.",
     }
@@ -248,8 +292,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="contract58321_build/data/openfootball_global")
     parser.add_argument("--report", default="contract58321_build/data/openfootball_global_report.json")
+    parser.add_argument("--dataset-report", default="contract58321_build/data/football_charts_global_report.json")
+    parser.add_argument("--api-progress", default="contract58321_build/data/amd274_global_progress.json")
     args = parser.parse_args()
-    result = acquire(Path(args.output_dir))
+    result = acquire(
+        Path(args.output_dir),
+        Path(args.dataset_report) if args.dataset_report else None,
+        Path(args.api_progress) if args.api_progress else None,
+    )
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
