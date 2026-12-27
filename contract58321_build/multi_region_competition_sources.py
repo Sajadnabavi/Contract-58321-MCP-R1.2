@@ -273,8 +273,10 @@ def acquire_batch(
 
     result_budget = min(DAILY_LIMIT - 1, budget, max(0, remaining_today - 1))
     attempted = []
+    stop_reason = None
     target_root = data_dir / "multi_region_competitions"
     for competition_id, candidate, season, key in queue[:result_budget]:
+        rate_limited = False
         url = f"{BASE}/leagues/{candidate['league']}/results/?season={season}"
         try:
             snapshot = _normalize(_get(url), by_id[competition_id], candidate, season)
@@ -301,8 +303,12 @@ def acquire_batch(
                 "competition_id": competition_id, "season": season,
                 "status": "ERROR", "error": str(exc),
             })
+            rate_limited = "HTTP_429" in str(exc) or "RATE_LIMIT" in str(exc).upper()
         usage[today] = int(usage.get(today, 0)) + 1
         time.sleep(60 / PER_MINUTE_LIMIT + 0.1)
+        if rate_limited:
+            stop_reason = "PROVIDER_RATE_LIMITED_RETRY_PENDING"
+            break
 
     progress.update({
         "completed": completed,
@@ -310,6 +316,7 @@ def acquire_batch(
         "discovery": discovery,
         "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         "daily_limit": DAILY_LIMIT,
+        "stop_reason": stop_reason,
         "per_minute_limit": PER_MINUTE_LIMIT,
         "authentication_mode": "FREE_API_KEY" if API_KEY else "NO_KEY",
         "daily_requests_used_today": usage[today],
