@@ -157,7 +157,12 @@ def fetch_historical_league_seasons(league: str, current_season: int, *, seasons
     acquire = fetcher or fetch_league_matches
     for season in range(current_season - seasons_back + 1, current_season + 1):
         try:
-            snapshots.append(acquire(league, season))
+            # Test doubles and older cached snapshots may omit the requested
+            # season field. Bind the request's season to a copy of the payload;
+            # never mutate provider-owned objects or infer it from another row.
+            snapshot = dict(acquire(league, season))
+            snapshot.setdefault("season", season)
+            snapshots.append(snapshot)
         except (OpenLigaDBError, ValueError) as exc:
             failures.append({"season": season, "status": "UNAVAILABLE", "reason": str(exc)})
     return {
