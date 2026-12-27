@@ -3,63 +3,13 @@
   "association_code": "CONCACAF_CHAMPIONS_CUP",
   "season": 2024,
   "league": "CONCACAF Champions Cup",
-  "retrieved_at_utc": "2026-12-27T22:52:41.924630+00:00",
+  "retrieved_at_utc": "2026-12-27T22:54:24.805335+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
   "license": "Public Domain",
   "match_count": 51,
   "completed_count": 49,
   "goal_timeline_complete_count": 2,
   "matches": [
-    {
-      "match_id": "openfootball-world:99d1c1302dc0a16affda127e",
-      "kickoff": "2024-02-06T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 210905988013397681,
-        "name": "Comunicaciones (GUA)"
-      },
-      "away_team": {
-        "id": 211715184409056420,
-        "name": "CF Monterrey (MEX)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:a489c7643c89142ec6a08524",
-      "source_row_index": 0,
-      "source_row_sha256": "5cf28e08ec0c1543d2d3ce4453d613e93317154a1269d9aa4b26923fea1a8f5d",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-06",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
     {
       "match_id": "openfootball-world:2ba17217a5ec7cac506fa25b",
       "kickoff": "2024-02-06T00:00:00Z",
@@ -111,30 +61,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:6ab436e4790376312bdd70c9",
-      "kickoff": "2024-02-07T00:00:00Z",
+      "match_id": "openfootball-world:99d1c1302dc0a16affda127e",
+      "kickoff": "2024-02-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "CONCACAF Champions Cup",
       "league_shortcut": "concacaf_champions_cup",
       "season": 2024,
       "home_team": {
-        "id": 563624304164042512,
-        "name": "CS Herediano (CRC)"
+        "id": 210905988013397681,
+        "name": "Comunicaciones (GUA)"
       },
       "away_team": {
-        "id": 1048558096602280040,
-        "name": "Deportivo Toluca (MEX)"
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
       },
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 2
+        "away": 4
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 1
       },
       "goals": [],
@@ -145,13 +95,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:c5f6bd46cf01e22971ee16ca",
-      "source_row_index": 2,
-      "source_row_sha256": "7db4b4f5aa3345dfb2da38b3d0eaacdb3531cbc98d3b2fc8465edddf84214e6f",
+      "source_match_id": "europe:concacaf_champions_cup:2024:a489c7643c89142ec6a08524",
+      "source_row_index": 0,
+      "source_row_sha256": "5cf28e08ec0c1543d2d3ce4453d613e93317154a1269d9aa4b26923fea1a8f5d",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
-      "match_date": "2024-02-07",
+      "match_date": "2024-02-06",
       "provider_code": "concacafcl",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -211,6 +161,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:6ab436e4790376312bdd70c9",
+      "kickoff": "2024-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 563624304164042512,
+        "name": "CS Herediano (CRC)"
+      },
+      "away_team": {
+        "id": 1048558096602280040,
+        "name": "Deportivo Toluca (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:c5f6bd46cf01e22971ee16ca",
+      "source_row_index": 2,
+      "source_row_sha256": "7db4b4f5aa3345dfb2da38b3d0eaacdb3531cbc98d3b2fc8465edddf84214e6f",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-07",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:cef6c9b0b994ae8dc98f23d0",
       "kickoff": "2024-02-07T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -252,306 +252,6 @@
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
       "match_date": "2024-02-07",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:94d77fb65d592b5689536518",
-      "kickoff": "2024-02-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 802785279090143426,
-        "name": "St. Louis City SC (USA)"
-      },
-      "away_team": {
-        "id": 886231688396929479,
-        "name": "Houston Dynamo (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:714cfa1eb8b4a968f9a2145a",
-      "source_row_index": 5,
-      "source_row_sha256": "547433651d32ec42ec06338df5f8092a7e6ab00931f17d4eae388e5e1b7ed619",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-20",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:0d12817093ddb34723f53c7e",
-      "kickoff": "2024-02-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 848592236329837452,
-        "name": "Deportivo Saprissa (CRC)"
-      },
-      "away_team": {
-        "id": 993155998840049448,
-        "name": "Philadelphia Union (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:69fe7829191ac7896b2037e7",
-      "source_row_index": 6,
-      "source_row_sha256": "01553b96c9e176d8c43fe79f63667724c2b1ea37ec0775a085ba8a59602ccafb",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-20",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:f10091070dd2b13d802cd512",
-      "kickoff": "2024-02-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 546762503553254494,
-        "name": "Independiente de La Chorrera (PAN)"
-      },
-      "away_team": {
-        "id": 737146764000051997,
-        "name": "New England Revolution (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:f7106302eea6eee6d469d7f6",
-      "source_row_index": 7,
-      "source_row_sha256": "d07b6310c2d89b87f6ff5c006f15439d7c7d8f8fc8765ae58e93f86b754f54f7",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-21",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:f7b7982ecdb2ea0d4c6a3ffc",
-      "kickoff": "2024-02-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 253361730727748741,
-        "name": "Cavalry FC (CAN)"
-      },
-      "away_team": {
-        "id": 723139038731597782,
-        "name": "Orlando City (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:ca0c947daa58067a7be2ba0f",
-      "source_row_index": 8,
-      "source_row_sha256": "0bd8f48f7363c788cd7b4a86694a1c80e1a27a6c7805dde3044d06bbafb6b239",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-21",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:460f13d148c078f6977742c7",
-      "kickoff": "2024-02-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 418474101581034123,
-        "name": "Moca FC (DOM)"
-      },
-      "away_team": {
-        "id": 25450331536640744,
-        "name": "Nashville SC (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:48ace697d30199a90275e000",
-      "source_row_index": 9,
-      "source_row_sha256": "93628a97f3bdde9dec35217c6e54c15dcd488e2d9f957314ae81ae7ded0b1fa7",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-22",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:5983508630cf88fdba42daa9",
-      "kickoff": "2024-02-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "20:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 406993119671331398,
-        "name": "Cavalier FC (JAM)"
-      },
-      "away_team": {
-        "id": 801701686509022708,
-        "name": "FC Cincinnati (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:851696cf7c6462401a14fee1",
-      "source_row_index": 10,
-      "source_row_sha256": "3edb54bebcc4ce73972b1f8b4cb0c4648c43ebf28a4dc28a8c50a9e5997663a5",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-22",
       "provider_code": "concacafcl",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -811,6 +511,306 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:0d12817093ddb34723f53c7e",
+      "kickoff": "2024-02-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 848592236329837452,
+        "name": "Deportivo Saprissa (CRC)"
+      },
+      "away_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:69fe7829191ac7896b2037e7",
+      "source_row_index": 6,
+      "source_row_sha256": "01553b96c9e176d8c43fe79f63667724c2b1ea37ec0775a085ba8a59602ccafb",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-20",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:94d77fb65d592b5689536518",
+      "kickoff": "2024-02-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 802785279090143426,
+        "name": "St. Louis City SC (USA)"
+      },
+      "away_team": {
+        "id": 886231688396929479,
+        "name": "Houston Dynamo (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:714cfa1eb8b4a968f9a2145a",
+      "source_row_index": 5,
+      "source_row_sha256": "547433651d32ec42ec06338df5f8092a7e6ab00931f17d4eae388e5e1b7ed619",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-20",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:f10091070dd2b13d802cd512",
+      "kickoff": "2024-02-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 546762503553254494,
+        "name": "Independiente de La Chorrera (PAN)"
+      },
+      "away_team": {
+        "id": 737146764000051997,
+        "name": "New England Revolution (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:f7106302eea6eee6d469d7f6",
+      "source_row_index": 7,
+      "source_row_sha256": "d07b6310c2d89b87f6ff5c006f15439d7c7d8f8fc8765ae58e93f86b754f54f7",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-21",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:f7b7982ecdb2ea0d4c6a3ffc",
+      "kickoff": "2024-02-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 253361730727748741,
+        "name": "Cavalry FC (CAN)"
+      },
+      "away_team": {
+        "id": 723139038731597782,
+        "name": "Orlando City (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:ca0c947daa58067a7be2ba0f",
+      "source_row_index": 8,
+      "source_row_sha256": "0bd8f48f7363c788cd7b4a86694a1c80e1a27a6c7805dde3044d06bbafb6b239",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-21",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:460f13d148c078f6977742c7",
+      "kickoff": "2024-02-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 418474101581034123,
+        "name": "Moca FC (DOM)"
+      },
+      "away_team": {
+        "id": 25450331536640744,
+        "name": "Nashville SC (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:48ace697d30199a90275e000",
+      "source_row_index": 9,
+      "source_row_sha256": "93628a97f3bdde9dec35217c6e54c15dcd488e2d9f957314ae81ae7ded0b1fa7",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-22",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:5983508630cf88fdba42daa9",
+      "kickoff": "2024-02-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 406993119671331398,
+        "name": "Cavalier FC (JAM)"
+      },
+      "away_team": {
+        "id": 801701686509022708,
+        "name": "FC Cincinnati (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:851696cf7c6462401a14fee1",
+      "source_row_index": 10,
+      "source_row_sha256": "3edb54bebcc4ce73972b1f8b4cb0c4648c43ebf28a4dc28a8c50a9e5997663a5",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-22",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:065486e410b830156183e4af",
       "kickoff": "2024-02-27T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -861,50 +861,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:6507f81ce0605c50dd477812",
-      "kickoff": "2024-02-27T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:15",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 993155998840049448,
-        "name": "Philadelphia Union (USA)"
-      },
-      "away_team": {
-        "id": 827714184918298015,
-        "name": "Deportivo Saprissa (CRC)  3-3 a.e.t. (2-3, 2-2)"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:81e6378a0321423d8e5f34d5",
-      "source_row_index": 17,
-      "source_row_sha256": "2da28ad3a16ccf0e456e9ceaf5acb64e42ff640a959c56c3d581f0768921cb6c",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-02-27",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:317143ff0cf48908b621c777",
       "kickoff": "2024-02-27T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -942,6 +898,50 @@
       "source_match_id": "europe:concacaf_champions_cup:2024:d0851341c81847ca1b1ad2b7",
       "source_row_index": 18,
       "source_row_sha256": "db7ef98b45ac868a0c6d170863375b06a11e9a945957d929a897178d53e4cb8f",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-02-27",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:6507f81ce0605c50dd477812",
+      "kickoff": "2024-02-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "away_team": {
+        "id": 827714184918298015,
+        "name": "Deportivo Saprissa (CRC)  3-3 a.e.t. (2-3, 2-2)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:81e6378a0321423d8e5f34d5",
+      "source_row_index": 17,
+      "source_row_sha256": "2da28ad3a16ccf0e456e9ceaf5acb64e42ff640a959c56c3d581f0768921cb6c",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
@@ -1105,6 +1105,53 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:3d1ca16ccff6fc6052251fe6",
+      "kickoff": "2024-03-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 723139038731597782,
+        "name": "Orlando City (USA)"
+      },
+      "away_team": {
+        "id": 922976125932017208,
+        "name": "UANL Tigres (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:eec56ba04d1773cc34d41143",
+      "source_row_index": 24,
+      "source_row_sha256": "82b5e6edaee3ab0978c2a7d60a579e344f5cffd8b523c1f6b5f9d3d631f60517",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-03-05",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:80e260338022cd0ef07a4f09",
       "kickoff": "2024-03-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1189,53 +1236,6 @@
       "source_match_id": "europe:concacaf_champions_cup:2024:b0de780cb6094d53b1102b18",
       "source_row_index": 23,
       "source_row_sha256": "98370883da8580bf8e00bc0227f096b810000bc88bed0cad247433c4ecd8e078",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-03-05",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:3d1ca16ccff6fc6052251fe6",
-      "kickoff": "2024-03-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "20:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 723139038731597782,
-        "name": "Orlando City (USA)"
-      },
-      "away_team": {
-        "id": 922976125932017208,
-        "name": "UANL Tigres (MEX)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "COMPLETE",
-      "stage": "Round of 16",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:eec56ba04d1773cc34d41143",
-      "source_row_index": 24,
-      "source_row_sha256": "82b5e6edaee3ab0978c2a7d60a579e344f5cffd8b523c1f6b5f9d3d631f60517",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
@@ -1399,56 +1399,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:45566bd1f6792ac1f0178d87",
-      "kickoff": "2024-03-07T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 801701686509022708,
-        "name": "FC Cincinnati (USA)"
-      },
-      "away_team": {
-        "id": 211715184409056420,
-        "name": "CF Monterrey (MEX)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round of 16",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:8267c8d6b46df979a98b7efe",
-      "source_row_index": 28,
-      "source_row_sha256": "3a918835069528fa29e20b6a262ee59fbfb9cf8e90ddce7333f7d2196af2d2a3",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-03-07",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:19ee083186d41340853a6043",
       "kickoff": "2024-03-07T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1499,31 +1449,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:fb1744fcbde94b49bf208172",
-      "kickoff": "2024-03-12T00:00:00Z",
+      "match_id": "openfootball-world:45566bd1f6792ac1f0178d87",
+      "kickoff": "2024-03-07T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "16:00",
+      "local_kickoff_time": "18:00",
       "league": "CONCACAF Champions Cup",
       "league_shortcut": "concacaf_champions_cup",
       "season": 2024,
       "home_team": {
-        "id": 293722280995354354,
-        "name": "Columbus Crew (USA)"
+        "id": 801701686509022708,
+        "name": "FC Cincinnati (USA)"
       },
       "away_team": {
-        "id": 886231688396929479,
-        "name": "Houston Dynamo (USA)"
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 1
       },
       "half_time_score": {
-        "home": 1,
-        "away": 0
+        "home": 0,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1533,9 +1483,59 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:2e35412680eea547500cd59a",
-      "source_row_index": 30,
-      "source_row_sha256": "458f493d4320d75adf3d684b34a2bf8322933dc74b8403d093f155f49b768685",
+      "source_match_id": "europe:concacaf_champions_cup:2024:8267c8d6b46df979a98b7efe",
+      "source_row_index": 28,
+      "source_row_sha256": "3a918835069528fa29e20b6a262ee59fbfb9cf8e90ddce7333f7d2196af2d2a3",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-03-07",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:13f720d836a49185ea480863",
+      "kickoff": "2024-03-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 922976125932017208,
+        "name": "UANL Tigres (MEX)"
+      },
+      "away_team": {
+        "id": 723139038731597782,
+        "name": "Orlando City (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:25f1deb4b35807e5eea5fc48",
+      "source_row_index": 32,
+      "source_row_sha256": "6ea265f9d0d10ebecdbe478c07b959291c073fe79b3d2d703224f9f90647d1e7",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
@@ -1599,58 +1599,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:13f720d836a49185ea480863",
+      "match_id": "openfootball-world:fb1744fcbde94b49bf208172",
       "kickoff": "2024-03-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "20:30",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 922976125932017208,
-        "name": "UANL Tigres (MEX)"
-      },
-      "away_team": {
-        "id": 723139038731597782,
-        "name": "Orlando City (USA)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Round of 16",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:25f1deb4b35807e5eea5fc48",
-      "source_row_index": 32,
-      "source_row_sha256": "6ea265f9d0d10ebecdbe478c07b959291c073fe79b3d2d703224f9f90647d1e7",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-03-12",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:a556ca8ff8c95df824d3e1c3",
-      "kickoff": "2024-03-13T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -1659,12 +1609,12 @@
       "league_shortcut": "concacaf_champions_cup",
       "season": 2024,
       "home_team": {
-        "id": 1094270156265767475,
-        "name": "SV Robinhood (SUR)"
+        "id": 293722280995354354,
+        "name": "Columbus Crew (USA)"
       },
       "away_team": {
-        "id": 563624304164042512,
-        "name": "CS Herediano (CRC)"
+        "id": 886231688396929479,
+        "name": "Houston Dynamo (USA)"
       },
       "finished": true,
       "full_time_score": {
@@ -1672,7 +1622,7 @@
         "away": 1
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -1683,13 +1633,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:dad4d45bed19e39e8734e503",
-      "source_row_index": 33,
-      "source_row_sha256": "18a6ee282749c63290b7e5b3d0f750dbd676bbeb90615933064eba0fe5ce0648",
+      "source_match_id": "europe:concacaf_champions_cup:2024:2e35412680eea547500cd59a",
+      "source_row_index": 30,
+      "source_row_sha256": "458f493d4320d75adf3d684b34a2bf8322933dc74b8403d093f155f49b768685",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
-      "match_date": "2024-03-13",
+      "match_date": "2024-03-12",
       "provider_code": "concacafcl",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -1736,6 +1686,56 @@
       "source_match_id": "europe:concacaf_champions_cup:2024:5a882f3a96d9838746838659",
       "source_row_index": 34,
       "source_row_sha256": "ff914e077b5ebed7b2421fa37814443aa141cfa6a3b56233a171a6a5e706bf4b",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-03-13",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:a556ca8ff8c95df824d3e1c3",
+      "kickoff": "2024-03-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 1094270156265767475,
+        "name": "SV Robinhood (SUR)"
+      },
+      "away_team": {
+        "id": 563624304164042512,
+        "name": "CS Herediano (CRC)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:dad4d45bed19e39e8734e503",
+      "source_row_index": 33,
+      "source_row_sha256": "18a6ee282749c63290b7e5b3d0f750dbd676bbeb90615933064eba0fe5ce0648",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
@@ -1999,56 +1999,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:6a83f9eba565681086563ac5",
-      "kickoff": "2024-04-03T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:00",
-      "league": "CONCACAF Champions Cup",
-      "league_shortcut": "concacaf_champions_cup",
-      "season": 2024,
-      "home_team": {
-        "id": 408290900035183302,
-        "name": "Inter Miami CF (USA)"
-      },
-      "away_team": {
-        "id": 211715184409056420,
-        "name": "CF Monterrey (MEX)"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Quarterfinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
-      "source_match_id": "europe:concacaf_champions_cup:2024:d2b8cc70c7c8f2790d9642ec",
-      "source_row_index": 40,
-      "source_row_sha256": "b5d491c151fd8ea27d932840907446a504c3ba998a55c0a510f2a7db285b634f",
-      "competition_id": "CONCACAF_CHAMPIONS_CUP",
-      "competition_name": "CONCACAF Champions Cup",
-      "provider_season": "2024",
-      "match_date": "2024-04-03",
-      "provider_code": "concacafcl",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/champions-league/2024_concacafcl.txt",
-      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:2112de041b1d975f8aaab57c",
       "kickoff": "2024-04-03T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -2086,6 +2036,56 @@
       "source_match_id": "europe:concacaf_champions_cup:2024:ecac5f0c5d73080a893e0553",
       "source_row_index": 41,
       "source_row_sha256": "080a45cdb193f3bc4422a6691792d6467885e126fd51a081cb7cea5d236a6033",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2024",
+      "match_date": "2024-04-03",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2024_concacafcl.txt",
+      "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:6a83f9eba565681086563ac5",
+      "kickoff": "2024-04-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2024,
+      "home_team": {
+        "id": 408290900035183302,
+        "name": "Inter Miami CF (USA)"
+      },
+      "away_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2024:d2b8cc70c7c8f2790d9642ec",
+      "source_row_index": 40,
+      "source_row_sha256": "b5d491c151fd8ea27d932840907446a504c3ba998a55c0a510f2a7db285b634f",
       "competition_id": "CONCACAF_CHAMPIONS_CUP",
       "competition_name": "CONCACAF Champions Cup",
       "provider_season": "2024",
@@ -2557,5 +2557,10 @@
   "source_license": "Public Domain",
   "source_attribution": "OpenFootball world (public-domain football results)",
   "source_path": "north-america/champions-league/2024_concacafcl.txt",
-  "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7"
+  "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
+  "snapshot_match_count": 51,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }

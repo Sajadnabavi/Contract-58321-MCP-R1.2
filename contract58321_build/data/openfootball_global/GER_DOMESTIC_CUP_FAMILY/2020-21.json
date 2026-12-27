@@ -10,7 +10,7 @@
   "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
   "source_path": "2020-21/de.cup.json",
   "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a",
-  "retrieved_at_utc": "2026-12-27T22:52:37.206751+00:00",
+  "retrieved_at_utc": "2026-12-27T22:54:15.869218+00:00",
   "source_row_count": 63,
   "match_count": 63,
   "finished_count": 63,
@@ -109,9 +109,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:8ec32055fe0edb4aa3ade3f5",
-      "source_row_index": 2,
-      "source_row_sha256": "a73b36eca20f39f43281eb8d9318880198e81d6979afa808ab5b6f391dd03a3f",
+      "match_id": "openfootball:ger_domestic_cup_family:002151c515201580f12b7943",
+      "source_row_index": 13,
+      "source_row_sha256": "f22cefb8560710e5eafa2d6be41bab93777e24a5b5d929f73c8850b96d4eac2d",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -123,12 +123,97 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 777801024112605488,
-        "name": "1. FC Nürnberg"
+        "id": 472645279634147142,
+        "name": "Karlsruher SC"
       },
       "away_team": {
-        "id": 980203600389990926,
-        "name": "RB Leipzig"
+        "id": 406450980936243933,
+        "name": "1. FC Union Berlin"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:013c582527584ed51fed2821",
+      "source_row_index": 8,
+      "source_row_sha256": "005279f25aee074e7e4065593902963186518ecbb73bb788f24d072dc8059f08",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 437380442367165686,
+        "name": "FC Oberneuland"
+      },
+      "away_team": {
+        "id": 498222627437868108,
+        "name": "Bor. Mönchengladbach"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 8
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:0d8c599351646422e29bf456",
+      "source_row_index": 6,
+      "source_row_sha256": "0b08a572189c4dd98e0f03a1caba7dbb34ff2a16add1b31bef309664a52436f8",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 459434533286670136,
+        "name": "FV Engers 07"
+      },
+      "away_team": {
+        "id": 258317174236834578,
+        "name": "VfL Bochum"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -197,9 +282,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:eab1f2ece49ac89e7c48bab9",
-      "source_row_index": 4,
-      "source_row_sha256": "c47fb3bb096a18d7357efdf4fe848ce2522431eb99e14dc94d14ef1785a43d1f",
+      "match_id": "openfootball:ger_domestic_cup_family:3d34a664512fc8c5b8d6f275",
+      "source_row_index": 9,
+      "source_row_sha256": "e4893f1e3d1869dd48e630422b59b722ecc1c62bc53ddfd34d580a43fe76d516",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -211,18 +296,18 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 742213889947476196,
-        "name": "TSV 1860 München"
+        "id": 413296601493605950,
+        "name": "RSV Meinerzhagen"
       },
       "away_team": {
-        "id": 841396365505913664,
-        "name": "Eintracht Frankfurt"
+        "id": 459924648919072589,
+        "name": "SpVgg Greuther Fürth"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 2
+        "away": 1
       },
       "half_time_score": {
         "home": 0,
@@ -285,9 +370,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:0d8c599351646422e29bf456",
-      "source_row_index": 6,
-      "source_row_sha256": "0b08a572189c4dd98e0f03a1caba7dbb34ff2a16add1b31bef309664a52436f8",
+      "match_id": "openfootball:ger_domestic_cup_family:56258eaa6d122a5e4b8db2cb",
+      "source_row_index": 12,
+      "source_row_sha256": "56da140188066e8197e532a67f49c410b48c9dacfd9b0168e374e49d26d9178f",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -299,149 +384,17 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 459434533286670136,
-        "name": "FV Engers 07"
+        "id": 837762310742989608,
+        "name": "FC Ingolstadt 04"
       },
       "away_team": {
-        "id": 258317174236834578,
-        "name": "VfL Bochum"
+        "id": 347497542104188291,
+        "name": "Fortuna Düsseldorf"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:bab3116084b0c9bd33fc0836",
-      "source_row_index": 7,
-      "source_row_sha256": "3970af74e0da4ad7a88aef4cff848c4f15b4479ed7952d06299e07ffe6b95210",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-12",
-      "kickoff": "2020-09-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 990346236739082656,
-        "name": "Union Fürstenwalde"
-      },
-      "away_team": {
-        "id": 176924886995213606,
-        "name": "VfL Wolfsburg"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:013c582527584ed51fed2821",
-      "source_row_index": 8,
-      "source_row_sha256": "005279f25aee074e7e4065593902963186518ecbb73bb788f24d072dc8059f08",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-12",
-      "kickoff": "2020-09-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 437380442367165686,
-        "name": "FC Oberneuland"
-      },
-      "away_team": {
-        "id": 498222627437868108,
-        "name": "Bor. Mönchengladbach"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 8
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 5
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:3d34a664512fc8c5b8d6f275",
-      "source_row_index": 9,
-      "source_row_sha256": "e4893f1e3d1869dd48e630422b59b722ecc1c62bc53ddfd34d580a43fe76d516",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-12",
-      "kickoff": "2020-09-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 413296601493605950,
-        "name": "RSV Meinerzhagen"
-      },
-      "away_team": {
-        "id": 459924648919072589,
-        "name": "SpVgg Greuther Fürth"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
         "away": 1
       },
       "half_time_score": {
@@ -505,9 +458,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:dd3f0ebde3111b9aa3bdcf5d",
-      "source_row_index": 11,
-      "source_row_sha256": "ccb143bc7379708d827f365fbe568534909e2cd0cf57fa292ef9694efd43c3d9",
+      "match_id": "openfootball:ger_domestic_cup_family:8ec32055fe0edb4aa3ade3f5",
+      "source_row_index": 2,
+      "source_row_sha256": "a73b36eca20f39f43281eb8d9318880198e81d6979afa808ab5b6f391dd03a3f",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -519,108 +472,23 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 420225036543315458,
-        "name": "SSV Ulm 1846"
+        "id": 777801024112605488,
+        "name": "1. FC Nürnberg"
       },
       "away_team": {
-        "id": 938376409338353521,
-        "name": "Erzgebirge Aue"
+        "id": 980203600389990926,
+        "name": "RB Leipzig"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 0,
+        "away": 3
       },
       "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:56258eaa6d122a5e4b8db2cb",
-      "source_row_index": 12,
-      "source_row_sha256": "56da140188066e8197e532a67f49c410b48c9dacfd9b0168e374e49d26d9178f",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-12",
-      "kickoff": "2020-09-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 837762310742989608,
-        "name": "FC Ingolstadt 04"
-      },
-      "away_team": {
-        "id": 347497542104188291,
-        "name": "Fortuna Düsseldorf"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
         "home": 0,
         "away": 1
       },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:002151c515201580f12b7943",
-      "source_row_index": 13,
-      "source_row_sha256": "f22cefb8560710e5eafa2d6be41bab93777e24a5b5d929f73c8850b96d4eac2d",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-12",
-      "kickoff": "2020-09-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 472645279634147142,
-        "name": "Karlsruher SC"
-      },
-      "away_team": {
-        "id": 406450980936243933,
-        "name": "1. FC Union Berlin"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -678,32 +546,120 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:597618c9b74632b78dc780bb",
-      "source_row_index": 15,
-      "source_row_sha256": "7d0dd2846eb9507d310ef7be3da1e44fbda00412009e392b139c3babb2fd8d3a",
+      "match_id": "openfootball:ger_domestic_cup_family:bab3116084b0c9bd33fc0836",
+      "source_row_index": 7,
+      "source_row_sha256": "3970af74e0da4ad7a88aef4cff848c4f15b4479ed7952d06299e07ffe6b95210",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
       "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 321908054234474243,
-        "name": "Chemnitzer FC"
+        "id": 990346236739082656,
+        "name": "Union Fürstenwalde"
       },
       "away_team": {
-        "id": 223603333553520758,
-        "name": "1899 Hoffenheim"
+        "id": 176924886995213606,
+        "name": "VfL Wolfsburg"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 1
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:dd3f0ebde3111b9aa3bdcf5d",
+      "source_row_index": 11,
+      "source_row_sha256": "ccb143bc7379708d827f365fbe568534909e2cd0cf57fa292ef9694efd43c3d9",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 420225036543315458,
+        "name": "SSV Ulm 1846"
+      },
+      "away_team": {
+        "id": 938376409338353521,
+        "name": "Erzgebirge Aue"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:eab1f2ece49ac89e7c48bab9",
+      "source_row_index": 4,
+      "source_row_sha256": "c47fb3bb096a18d7357efdf4fe848ce2522431eb99e14dc94d14ef1785a43d1f",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 742213889947476196,
+        "name": "TSV 1860 München"
+      },
+      "away_team": {
+        "id": 841396365505913664,
+        "name": "Eintracht Frankfurt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
       },
       "half_time_score": {
         "home": 0,
@@ -766,6 +722,314 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
+      "match_id": "openfootball:ger_domestic_cup_family:1288c18660162030fca41c90",
+      "source_row_index": 25,
+      "source_row_sha256": "53b0a9246ab6bb4b1b13691a6f884886b63716384fb2d413a859d53c6b4d2273",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 106102178838272633,
+        "name": "1. FC Magdeburg"
+      },
+      "away_team": {
+        "id": 860762830024026890,
+        "name": "SV Darmstadt 98"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:41dbce20b87128521b37f481",
+      "source_row_index": 20,
+      "source_row_sha256": "4283d086df4ffe18c6d43fee550b7bc758666adfdf6d5492050a47033b6563d9",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 781644857402042316,
+        "name": "Eintracht Norderstedt"
+      },
+      "away_team": {
+        "id": 547409717305217012,
+        "name": "Bayer Leverkusen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:597618c9b74632b78dc780bb",
+      "source_row_index": 15,
+      "source_row_sha256": "7d0dd2846eb9507d310ef7be3da1e44fbda00412009e392b139c3babb2fd8d3a",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 321908054234474243,
+        "name": "Chemnitzer FC"
+      },
+      "away_team": {
+        "id": 223603333553520758,
+        "name": "1899 Hoffenheim"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:5cecdabbdc3804e62faa7133",
+      "source_row_index": 23,
+      "source_row_sha256": "4f7a18a323456a9efb1da6a6bd6dde69b189470bce21c3182ec30864eafe4b84",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 988430577623305399,
+        "name": "SV Wehen Wiesbaden"
+      },
+      "away_team": {
+        "id": 304235969847647681,
+        "name": "1. FC Heidenheim 1846"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:728b2c17a18e3d5f5649b9f7",
+      "source_row_index": 22,
+      "source_row_sha256": "c68f76ced124aeee21bdbb2ebaa332fcff3f7d0488f15b22ded07441c27992e0",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 925783910037828681,
+        "name": "SC Wiedenbrück"
+      },
+      "away_team": {
+        "id": 658163695815858949,
+        "name": "SC Paderborn 07"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:8226ec318555e2fff39847be",
+      "source_row_index": 21,
+      "source_row_sha256": "3525f8bfd10a7a35c0f2efcd20d3e760ff8abb700a249f8c626480f9a265fd41",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 770019195929053446,
+        "name": "1. FC Kaiserslautern"
+      },
+      "away_team": {
+        "id": 91870310578563624,
+        "name": "Jahn Regensburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:919366a34bbfc6ac7fccadc4",
+      "source_row_index": 19,
+      "source_row_sha256": "89f7d4e225f7fd1960307ec239a8107022c66604555772dfa8d5bfaaea5afd4a",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 877235945230512759,
+        "name": "SV 07 Elversberg"
+      },
+      "away_team": {
+        "id": 642163980017281773,
+        "name": "FC St. Pauli"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
       "match_id": "openfootball:ger_domestic_cup_family:bd39f6fe4b579c838fbf1ef0",
       "source_row_index": 17,
       "source_row_sha256": "583e91ccd26066d3ff80fe03e008c5ab6f1d783bf7674fd98434aa6d1c0320cf",
@@ -792,6 +1056,50 @@
       "full_time_score": {
         "home": 0,
         "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:e77aade36866cf3f1bb70786",
+      "source_row_index": 24,
+      "source_row_sha256": "bd48c7327b6b0704f262b67117f65ae9d9d790031e9db44592c6f8cfcb0e0a48",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-13",
+      "kickoff": "2020-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 158012464342388713,
+        "name": "Waldhof Mannheim"
+      },
+      "away_team": {
+        "id": 1059703661970404982,
+        "name": "SC Freiburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
       },
       "half_time_score": {
         "home": 0,
@@ -854,296 +1162,76 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:919366a34bbfc6ac7fccadc4",
-      "source_row_index": 19,
-      "source_row_sha256": "89f7d4e225f7fd1960307ec239a8107022c66604555772dfa8d5bfaaea5afd4a",
+      "match_id": "openfootball:ger_domestic_cup_family:017a824bcb994de926db435f",
+      "source_row_index": 27,
+      "source_row_sha256": "1ce32ea4c67d86ca7d7aa64451f270af33df6be6298edd2f69ac48b612c07f5e",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
       "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
+      "match_date": "2020-09-14",
+      "kickoff": "2020-09-14T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 877235945230512759,
-        "name": "SV 07 Elversberg"
+        "id": 620798590849479092,
+        "name": "Rot-Weiss Essen"
       },
       "away_team": {
-        "id": 642163980017281773,
-        "name": "FC St. Pauli"
+        "id": 682925397563896245,
+        "name": "Arminia Bielefeld"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:7f7c5d82d1bcf7c7df59c39a",
+      "source_row_index": 29,
+      "source_row_sha256": "9860eaf995df9e243e7a9ad88a6d9a8d7e5addbc36ef58fbc01830fa5810fb52",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-14",
+      "kickoff": "2020-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 901403061141478406,
+        "name": "Dynamo Dresden"
+      },
+      "away_team": {
+        "id": 1140371579678169295,
+        "name": "Hamburger SV"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 4,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 2,
         "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:41dbce20b87128521b37f481",
-      "source_row_index": 20,
-      "source_row_sha256": "4283d086df4ffe18c6d43fee550b7bc758666adfdf6d5492050a47033b6563d9",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 781644857402042316,
-        "name": "Eintracht Norderstedt"
-      },
-      "away_team": {
-        "id": 547409717305217012,
-        "name": "Bayer Leverkusen"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 7
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 6
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:8226ec318555e2fff39847be",
-      "source_row_index": 21,
-      "source_row_sha256": "3525f8bfd10a7a35c0f2efcd20d3e760ff8abb700a249f8c626480f9a265fd41",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 770019195929053446,
-        "name": "1. FC Kaiserslautern"
-      },
-      "away_team": {
-        "id": 91870310578563624,
-        "name": "Jahn Regensburg"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:728b2c17a18e3d5f5649b9f7",
-      "source_row_index": 22,
-      "source_row_sha256": "c68f76ced124aeee21bdbb2ebaa332fcff3f7d0488f15b22ded07441c27992e0",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 925783910037828681,
-        "name": "SC Wiedenbrück"
-      },
-      "away_team": {
-        "id": 658163695815858949,
-        "name": "SC Paderborn 07"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 5
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:5cecdabbdc3804e62faa7133",
-      "source_row_index": 23,
-      "source_row_sha256": "4f7a18a323456a9efb1da6a6bd6dde69b189470bce21c3182ec30864eafe4b84",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 988430577623305399,
-        "name": "SV Wehen Wiesbaden"
-      },
-      "away_team": {
-        "id": 304235969847647681,
-        "name": "1. FC Heidenheim 1846"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:e77aade36866cf3f1bb70786",
-      "source_row_index": 24,
-      "source_row_sha256": "bd48c7327b6b0704f262b67117f65ae9d9d790031e9db44592c6f8cfcb0e0a48",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 158012464342388713,
-        "name": "Waldhof Mannheim"
-      },
-      "away_team": {
-        "id": 1059703661970404982,
-        "name": "SC Freiburg"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:1288c18660162030fca41c90",
-      "source_row_index": 25,
-      "source_row_sha256": "53b0a9246ab6bb4b1b13691a6f884886b63716384fb2d413a859d53c6b4d2273",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-13",
-      "kickoff": "2020-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 106102178838272633,
-        "name": "1. FC Magdeburg"
-      },
-      "away_team": {
-        "id": 860762830024026890,
-        "name": "SV Darmstadt 98"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
       },
       "half_time_score": {
         "home": 2,
@@ -1206,50 +1294,6 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:017a824bcb994de926db435f",
-      "source_row_index": 27,
-      "source_row_sha256": "1ce32ea4c67d86ca7d7aa64451f270af33df6be6298edd2f69ac48b612c07f5e",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-14",
-      "kickoff": "2020-09-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 620798590849479092,
-        "name": "Rot-Weiss Essen"
-      },
-      "away_team": {
-        "id": 682925397563896245,
-        "name": "Arminia Bielefeld"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
       "match_id": "openfootball:ger_domestic_cup_family:e5b1d261ebd3471a5bf0809a",
       "source_row_index": 28,
       "source_row_sha256": "0a89ee517a77f29a15a3f8b8aca28bce0b0ef60781ca0a4c68bf29c1ac8eb1c4",
@@ -1280,50 +1324,6 @@
       "half_time_score": {
         "home": 0,
         "away": 3
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:7f7c5d82d1bcf7c7df59c39a",
-      "source_row_index": 29,
-      "source_row_sha256": "9860eaf995df9e243e7a9ad88a6d9a8d7e5addbc36ef58fbc01830fa5810fb52",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-09-14",
-      "kickoff": "2020-09-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 901403061141478406,
-        "name": "Dynamo Dresden"
-      },
-      "away_team": {
-        "id": 1140371579678169295,
-        "name": "Hamburger SV"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -1426,9 +1426,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:6e67bcee0cbb351377403c97",
-      "source_row_index": 32,
-      "source_row_sha256": "279507748e9bcc211199a5c45ad3e634d9fb5013c77d50c4b92ba909972994c3",
+      "match_id": "openfootball:ger_domestic_cup_family:024cbe1bdd4358ba7f248298",
+      "source_row_index": 39,
+      "source_row_sha256": "854ea572b77e1ff5ea8f6e0d494788d839748db6bb4d3b3369c0cda2c502030e",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -1440,110 +1440,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 420225036543315458,
-        "name": "SSV Ulm 1846"
+        "id": 406450980936243933,
+        "name": "1. FC Union Berlin"
       },
       "away_team": {
-        "id": 838849925892085749,
-        "name": "FC Schalke 04"
+        "id": 658163695815858949,
+        "name": "SC Paderborn 07"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 1,
+        "home": 2,
         "away": 3
       },
       "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:742f872b0d4ffaa3c00daeaf",
-      "source_row_index": 33,
-      "source_row_sha256": "924c85c1a8c21da48cb49e7ddb666d5ae4d5a869ed1ff36b4e1b40fc9ee6df58",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-12-22",
-      "kickoff": "2020-12-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 734183335306195726,
-        "name": "1. FC Köln"
-      },
-      "away_team": {
-        "id": 248873590327462031,
-        "name": "VfL Osnabrück"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
         "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:6ef14aec93ae01a29f9dd1db",
-      "source_row_index": 34,
-      "source_row_sha256": "c9edb9c513683866472b79ae7a2cce2a018a351ee7beed45560e3dfebae631b5",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-12-22",
-      "kickoff": "2020-12-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 354292863833161888,
-        "name": "FC Augsburg"
-      },
-      "away_team": {
-        "id": 980203600389990926,
-        "name": "RB Leipzig"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
         "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1690,6 +1602,138 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
+      "match_id": "openfootball:ger_domestic_cup_family:6e67bcee0cbb351377403c97",
+      "source_row_index": 32,
+      "source_row_sha256": "279507748e9bcc211199a5c45ad3e634d9fb5013c77d50c4b92ba909972994c3",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-22",
+      "kickoff": "2020-12-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 420225036543315458,
+        "name": "SSV Ulm 1846"
+      },
+      "away_team": {
+        "id": 838849925892085749,
+        "name": "FC Schalke 04"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:6ef14aec93ae01a29f9dd1db",
+      "source_row_index": 34,
+      "source_row_sha256": "c9edb9c513683866472b79ae7a2cce2a018a351ee7beed45560e3dfebae631b5",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-22",
+      "kickoff": "2020-12-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 354292863833161888,
+        "name": "FC Augsburg"
+      },
+      "away_team": {
+        "id": 980203600389990926,
+        "name": "RB Leipzig"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:742f872b0d4ffaa3c00daeaf",
+      "source_row_index": 33,
+      "source_row_sha256": "924c85c1a8c21da48cb49e7ddb666d5ae4d5a869ed1ff36b4e1b40fc9ee6df58",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-22",
+      "kickoff": "2020-12-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 734183335306195726,
+        "name": "1. FC Köln"
+      },
+      "away_team": {
+        "id": 248873590327462031,
+        "name": "VfL Osnabrück"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
       "match_id": "openfootball:ger_domestic_cup_family:8731615b12df3a4973ef1ed6",
       "source_row_index": 38,
       "source_row_sha256": "4cb5fb525c7228db4d852e5a09f0b89801230e6f67d045e22a7d7a0c80b49ad2",
@@ -1734,53 +1778,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:024cbe1bdd4358ba7f248298",
-      "source_row_index": 39,
-      "source_row_sha256": "854ea572b77e1ff5ea8f6e0d494788d839748db6bb4d3b3369c0cda2c502030e",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-12-22",
-      "kickoff": "2020-12-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 406450980936243933,
-        "name": "1. FC Union Berlin"
-      },
-      "away_team": {
-        "id": 658163695815858949,
-        "name": "SC Paderborn 07"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 3
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:f055fad2fdee07186999c6c9",
-      "source_row_index": 40,
-      "source_row_sha256": "097edd1c3aed5184cf428378e52c829e501c7de52bb290f0b7a2c092c4a83ee3",
+      "match_id": "openfootball:ger_domestic_cup_family:041f5101a25f1016437d9364",
+      "source_row_index": 45,
+      "source_row_sha256": "7ee2f1d7d69162a4e2490137e16f1baadd63403b77d41375593c57b168d53eca",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -1792,64 +1792,23 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 176924886995213606,
-        "name": "VfL Wolfsburg"
+        "id": 620798590849479092,
+        "name": "Rot-Weiss Essen"
       },
       "away_team": {
-        "id": 752755974560950575,
-        "name": "SV Sandhausen"
+        "id": 347497542104188291,
+        "name": "Fortuna Düsseldorf"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 4,
-        "away": 0
-      },
-      "half_time_score": {
         "home": 3,
-        "away": 0
+        "away": 2
       },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:b09a95902ed67f950fb0b377",
-      "source_row_index": 41,
-      "source_row_sha256": "56ab270afd054cce5323de9ee4240d3e5461f3e8fd23f1f370eaf972d62346ba",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2020-12-23",
-      "kickoff": "2020-12-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 988430577623305399,
-        "name": "SV Wehen Wiesbaden"
+      "half_time_score": {
+        "home": 2,
+        "away": 1
       },
-      "away_team": {
-        "id": 91870310578563624,
-        "name": "Jahn Regensburg"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -1889,6 +1848,50 @@
       "full_time_score": {
         "home": 1,
         "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:5d04e9140d825d8422b0d644",
+      "source_row_index": 44,
+      "source_row_sha256": "226d7053dc288e80abb9d39c60a9bcbc3b41b627f5032b8865ee5a25dc203523",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-23",
+      "kickoff": "2020-12-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 629075678344939188,
+        "name": "1. FSV Mainz 05"
+      },
+      "away_team": {
+        "id": 258317174236834578,
+        "name": "VfL Bochum"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
       },
       "half_time_score": {
         "home": 1,
@@ -1951,9 +1954,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:5d04e9140d825d8422b0d644",
-      "source_row_index": 44,
-      "source_row_sha256": "226d7053dc288e80abb9d39c60a9bcbc3b41b627f5032b8865ee5a25dc203523",
+      "match_id": "openfootball:ger_domestic_cup_family:b09a95902ed67f950fb0b377",
+      "source_row_index": 41,
+      "source_row_sha256": "56ab270afd054cce5323de9ee4240d3e5461f3e8fd23f1f370eaf972d62346ba",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -1965,23 +1968,20 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 629075678344939188,
-        "name": "1. FSV Mainz 05"
+        "id": 988430577623305399,
+        "name": "SV Wehen Wiesbaden"
       },
       "away_team": {
-        "id": 258317174236834578,
-        "name": "VfL Bochum"
+        "id": 91870310578563624,
+        "name": "Jahn Regensburg"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 0
       },
+      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -1995,9 +1995,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:041f5101a25f1016437d9364",
-      "source_row_index": 45,
-      "source_row_sha256": "7ee2f1d7d69162a4e2490137e16f1baadd63403b77d41375593c57b168d53eca",
+      "match_id": "openfootball:ger_domestic_cup_family:f055fad2fdee07186999c6c9",
+      "source_row_index": 40,
+      "source_row_sha256": "097edd1c3aed5184cf428378e52c829e501c7de52bb290f0b7a2c092c4a83ee3",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -2009,22 +2009,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 620798590849479092,
-        "name": "Rot-Weiss Essen"
+        "id": 176924886995213606,
+        "name": "VfL Wolfsburg"
       },
       "away_team": {
-        "id": 347497542104188291,
-        "name": "Fortuna Düsseldorf"
+        "id": 752755974560950575,
+        "name": "SV Sandhausen"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 2
+        "home": 4,
+        "away": 0
       },
       "half_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 3,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -2127,6 +2127,47 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
+      "match_id": "openfootball:ger_domestic_cup_family:00bafd5698e097ad7945b514",
+      "source_row_index": 51,
+      "source_row_sha256": "bdabe03487fe346ba00401a669d5918edec3c95165bb4444f305a52eda5f4249",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-02",
+      "kickoff": "2021-02-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 620798590849479092,
+        "name": "Rot-Weiss Essen"
+      },
+      "away_team": {
+        "id": 547409717305217012,
+        "name": "Bayer Leverkusen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
       "match_id": "openfootball:ger_domestic_cup_family:988261d3e269d5c026e18657",
       "source_row_index": 48,
       "source_row_sha256": "125b29f38e78ca69306d009bd0590d0f47fbda5e14e9f0fba62665add437b099",
@@ -2156,50 +2197,6 @@
       },
       "half_time_score": {
         "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round of 16",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
-      "match_id": "openfootball:ger_domestic_cup_family:c09011ca57fb48a2ade46043",
-      "source_row_index": 49,
-      "source_row_sha256": "5af8c844653c0d85a40347183d90884b2ff2d61b896f85d4ba8c8e280e3784ef",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2021-02-02",
-      "kickoff": "2021-02-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 848230821973837682,
-        "name": "Werder Bremen"
-      },
-      "away_team": {
-        "id": 459924648919072589,
-        "name": "SpVgg Greuther Fürth"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -2259,9 +2256,9 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:00bafd5698e097ad7945b514",
-      "source_row_index": 51,
-      "source_row_sha256": "bdabe03487fe346ba00401a669d5918edec3c95165bb4444f305a52eda5f4249",
+      "match_id": "openfootball:ger_domestic_cup_family:c09011ca57fb48a2ade46043",
+      "source_row_index": 49,
+      "source_row_sha256": "5af8c844653c0d85a40347183d90884b2ff2d61b896f85d4ba8c8e280e3784ef",
       "competition_id": "GER_DOMESTIC_CUP_FAMILY",
       "competition_name": "German domestic cup competitions",
       "provider_season": "2020-21",
@@ -2273,20 +2270,23 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 620798590849479092,
-        "name": "Rot-Weiss Essen"
+        "id": 848230821973837682,
+        "name": "Werder Bremen"
       },
       "away_team": {
-        "id": 547409717305217012,
-        "name": "Bayer Leverkusen"
+        "id": 459924648919072589,
+        "name": "SpVgg Greuther Fürth"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
+        "home": 2,
         "away": 0
       },
-      "half_time_score": null,
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -2388,50 +2388,6 @@
       "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
     },
     {
-      "match_id": "openfootball:ger_domestic_cup_family:f9cd09f5f02d085c80fa9f51",
-      "source_row_index": 54,
-      "source_row_sha256": "f62cf3d3b4140bca51273bf57e4103f1cd25ab879caee73df9b8ba7bbc240aef",
-      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
-      "competition_name": "German domestic cup competitions",
-      "provider_season": "2020-21",
-      "season": 2020,
-      "match_date": "2021-02-03",
-      "kickoff": "2021-02-03T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 91870310578563624,
-        "name": "Jahn Regensburg"
-      },
-      "away_team": {
-        "id": 734183335306195726,
-        "name": "1. FC Köln"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round of 16",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
-      "source_path": "2020-21/de.cup.json",
-      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
-    },
-    {
       "match_id": "openfootball:ger_domestic_cup_family:d9796843f14b5baa8819a266",
       "source_row_index": 55,
       "source_row_sha256": "ad423f5f5a49d472276cc7d76a7b6d8390d1f5bf8dd229ecea13e53d556624b9",
@@ -2462,6 +2418,50 @@
       "half_time_score": {
         "home": 1,
         "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/de.cup.json",
+      "source_path": "2020-21/de.cup.json",
+      "source_file_sha256": "a33e6fc9e10fce8f4e7471bc2b0a8513e82eb68b2ea245b1d07597832f83e90a"
+    },
+    {
+      "match_id": "openfootball:ger_domestic_cup_family:f9cd09f5f02d085c80fa9f51",
+      "source_row_index": 54,
+      "source_row_sha256": "f62cf3d3b4140bca51273bf57e4103f1cd25ab879caee73df9b8ba7bbc240aef",
+      "competition_id": "GER_DOMESTIC_CUP_FAMILY",
+      "competition_name": "German domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-03",
+      "kickoff": "2021-02-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 91870310578563624,
+        "name": "Jahn Regensburg"
+      },
+      "away_team": {
+        "id": 734183335306195726,
+        "name": "1. FC Köln"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -2786,5 +2786,10 @@
     "No goal minutes or scoring-side events; draw behavior remains UNKNOWN.",
     "Team identities are competition-scoped name keys, not provider-native IDs.",
     "No player, lineup, injury, coach, tactical, xG or shot data."
-  ]
+  ],
+  "snapshot_match_count": 63,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }

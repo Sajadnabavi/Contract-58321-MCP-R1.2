@@ -2,7 +2,7 @@
   "contract": "58321",
   "amendment": "AMD274",
   "status": "HISTORICAL_DIAGNOSTICS_ONLY_NOT_RELEASE_ELIGIBLE",
-  "generated_at_utc": "2026-12-27T22:53:09.229922+00:00",
+  "generated_at_utc": "2026-12-27T22:54:46.375312+00:00",
   "target_competition_ids": [
     "ALG_L1",
     "BRA_SERIE_A",
@@ -388,14 +388,156 @@
         "MAR_BOTOLA"
       ],
       "unmapped_target_competition_ids": [],
-      "source_errors": []
+      "source_errors": [
+        {
+          "path": "2011-12/en.4.json",
+          "competition_id": "ENG_L2",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2011-12/en.4.json"
+        },
+        {
+          "path": "2011-12/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2011-12/uefa.cl.json"
+        },
+        {
+          "path": "2012-13/en.3.json",
+          "competition_id": "ENG_L1",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2012-13/en.3.json"
+        },
+        {
+          "path": "2013-14/en.3.json",
+          "competition_id": "ENG_L1",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2013-14/en.3.json"
+        },
+        {
+          "path": "2013-14/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2013-14/it.2.json"
+        },
+        {
+          "path": "2014-15/en.3.json",
+          "competition_id": "ENG_L1",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/en.3.json"
+        },
+        {
+          "path": "2014-15/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/it.2.json"
+        },
+        {
+          "path": "2015-16/fr.2.json",
+          "competition_id": "FRA_LIGUE2",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2015-16/fr.2.json"
+        },
+        {
+          "path": "2015-16/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2015-16/it.2.json"
+        },
+        {
+          "path": "2017-18/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2017-18/it.2.json"
+        },
+        {
+          "path": "2018-19/ar.1.json",
+          "competition_id": "ARG_PRIMERA",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/ar.1.json"
+        },
+        {
+          "path": "2018-19/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/it.2.json"
+        },
+        {
+          "path": "2019-20/it.2.json",
+          "competition_id": "ITA_SERIE_B",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/it.2.json"
+        },
+        {
+          "path": "2019/br.1.json",
+          "competition_id": "BRA_SERIE_A",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019/br.1.json"
+        },
+        {
+          "path": "2020-21/at.cup.json",
+          "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json"
+        },
+        {
+          "path": "2020-21/fr.2.json",
+          "competition_id": "FRA_LIGUE2",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/fr.2.json"
+        },
+        {
+          "path": "2020-21/mx.1.json",
+          "competition_id": "MEX_LIGA_MX",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/mx.1.json"
+        },
+        {
+          "path": "2024-25/mx.1.json",
+          "competition_id": "MEX_LIGA_MX",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/mx.1.json"
+        }
+      ]
     },
     "openfootball_world_public_domain": {
       "repository": "https://github.com/openfootball/world",
       "license": "Public Domain",
       "competition_count": 14,
       "season_count": 41,
-      "source_errors": [],
+      "source_errors": [
+        {
+          "path": "africa/african-football-league/2023_afl.txt",
+          "competition_id": "AFRICAN_FOOTBALL_LEAGUE",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/african-football-league/2023_afl.txt"
+        },
+        {
+          "path": "africa/cameroon/2024-25_cm1.txt",
+          "competition_id": "CMR_ELITE1",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/cameroon/2024-25_cm1.txt"
+        },
+        {
+          "path": "africa/egypt/2021-22_eg1.txt",
+          "competition_id": "EGY_PREMIER",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/egypt/2021-22_eg1.txt"
+        },
+        {
+          "path": "africa/nigeria/2022-23_ng1.txt",
+          "competition_id": "NGA_PREMIER",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2022-23_ng1.txt"
+        },
+        {
+          "path": "africa/nigeria/2023-24_ng1.txt",
+          "competition_id": "NGA_PREMIER",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2023-24_ng1.txt"
+        },
+        {
+          "path": "africa/south-africa/2021-22_za1.txt",
+          "competition_id": "RSA_PREMIERSHIP",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2021-22_za1.txt"
+        },
+        {
+          "path": "africa/south-africa/2023-24_za1.txt",
+          "competition_id": "RSA_PREMIERSHIP",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2023-24_za1.txt"
+        },
+        {
+          "path": "north-america/champions-league/2023_concacafcl.txt",
+          "competition_id": "CONCACAF_CHAMPIONS_CUP",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2023_concacafcl.txt"
+        },
+        {
+          "path": "north-america/mexico/2021-22_mx2expansion.txt",
+          "competition_id": "MEX_LIGA_EXPANSION",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2021-22_mx2expansion.txt"
+        },
+        {
+          "path": "north-america/mexico/2024-25_mx2expansion.txt",
+          "competition_id": "MEX_LIGA_EXPANSION",
+          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt"
+        }
+      ],
       "unmapped_target_competition_ids": [],
       "skipped_due_to_other_source": [
         {

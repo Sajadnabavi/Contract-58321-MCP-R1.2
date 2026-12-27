@@ -10,7 +10,7 @@
   "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
   "source_path": "2025/copa.l.json",
   "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f",
-  "retrieved_at_utc": "2026-12-27T22:52:38.626701+00:00",
+  "retrieved_at_utc": "2026-12-27T22:54:18.020588+00:00",
   "source_row_count": 155,
   "match_count": 155,
   "finished_count": 154,
@@ -285,50 +285,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:5b82efe35ca8eb62c7d8befb",
-      "source_row_index": 6,
-      "source_row_sha256": "d9f2dc4b629e0c32dfaadb5bd405752c46fb2352760709e153de567a18a9c451",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-02-18",
-      "kickoff": "2025-02-18T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 229102516131996522,
-        "name": "CD Iquique (CHI)"
-      },
-      "away_team": {
-        "id": 748976184824063739,
-        "name": "Independiente Santa Fe (COL)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Qualifying, Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:065ccc537b8c349abe9f8841",
       "source_row_index": 7,
       "source_row_sha256": "8cf102b85b41e46fb672571b880de800f2c556a06997482b1a0e7b1642c05836",
@@ -359,6 +315,50 @@
       "half_time_score": {
         "home": 1,
         "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Qualifying, Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:5b82efe35ca8eb62c7d8befb",
+      "source_row_index": 6,
+      "source_row_sha256": "d9f2dc4b629e0c32dfaadb5bd405752c46fb2352760709e153de567a18a9c451",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-02-18",
+      "kickoff": "2025-02-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 229102516131996522,
+        "name": "CD Iquique (CHI)"
+      },
+      "away_team": {
+        "id": 748976184824063739,
+        "name": "Independiente Santa Fe (COL)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -417,50 +417,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:884a9fdfa6b125c0d61affcc",
-      "source_row_index": 9,
-      "source_row_sha256": "933d99a605d3d055333dd4ed3c77f5578ae5803388ccd368ebe2b65dd0271636",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-02-19",
-      "kickoff": "2025-02-19T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1055052943491379160,
-        "name": "CA Boston River (URU)"
-      },
-      "away_team": {
-        "id": 923155366381347455,
-        "name": "CD Nublense (CHI)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Qualifying, Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:40c19ba72d714f275c511394",
       "source_row_index": 10,
       "source_row_sha256": "e680d36e7a6e882dad6328d1f2c1c793334fd3f57c226a5ca53a7f605d5ba394",
@@ -487,6 +443,50 @@
       "full_time_score": {
         "home": 0,
         "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Qualifying, Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:884a9fdfa6b125c0d61affcc",
+      "source_row_index": 9,
+      "source_row_sha256": "933d99a605d3d055333dd4ed3c77f5578ae5803388ccd368ebe2b65dd0271636",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-02-19",
+      "kickoff": "2025-02-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1055052943491379160,
+        "name": "CA Boston River (URU)"
+      },
+      "away_team": {
+        "id": 923155366381347455,
+        "name": "CD Nublense (CHI)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
       },
       "half_time_score": {
         "home": 0,
@@ -637,50 +637,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:7f9f8c318f299f4fe3b79ad0",
-      "source_row_index": 14,
-      "source_row_sha256": "0751d10ce22c604fdae49b5f13cb7551cf574d709a9264e054280efe9527ee38",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-02-25",
-      "kickoff": "2025-02-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 748976184824063739,
-        "name": "Independiente Santa Fe (COL)"
-      },
-      "away_team": {
-        "id": 229102516131996522,
-        "name": "CD Iquique (CHI)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Qualifying, Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:0b21da267867208ca77466f2",
       "source_row_index": 15,
       "source_row_sha256": "f44d7e7992339c0e197107550051842cdaa2b10c0558b6c02e9e4868027a6388",
@@ -769,36 +725,36 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:6a5ac53fc3b3933bbc677837",
-      "source_row_index": 17,
-      "source_row_sha256": "cc049e9d1b7fe10aafb175902ad0c6278649a8dfb798f4a9db38f34b96ef5f40",
+      "match_id": "openfootball:conmebol_libertadores:7f9f8c318f299f4fe3b79ad0",
+      "source_row_index": 14,
+      "source_row_sha256": "0751d10ce22c604fdae49b5f13cb7551cf574d709a9264e054280efe9527ee38",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-02-26",
-      "kickoff": "2025-02-26T00:00:00Z",
+      "match_date": "2025-02-25",
+      "kickoff": "2025-02-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 923155366381347455,
-        "name": "CD Nublense (CHI)"
+        "id": 748976184824063739,
+        "name": "Independiente Santa Fe (COL)"
       },
       "away_team": {
-        "id": 1055052943491379160,
-        "name": "CA Boston River (URU)"
+        "id": 229102516131996522,
+        "name": "CD Iquique (CHI)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 1,
+        "home": 2,
         "away": 1
       },
       "half_time_score": {
         "home": 1,
-        "away": 0
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -857,6 +813,50 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:6a5ac53fc3b3933bbc677837",
+      "source_row_index": 17,
+      "source_row_sha256": "cc049e9d1b7fe10aafb175902ad0c6278649a8dfb798f4a9db38f34b96ef5f40",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-02-26",
+      "kickoff": "2025-02-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 923155366381347455,
+        "name": "CD Nublense (CHI)"
+      },
+      "away_team": {
+        "id": 1055052943491379160,
+        "name": "CA Boston River (URU)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Qualifying, Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:ec4105219375e18961a305e0",
       "source_row_index": 19,
       "source_row_sha256": "b62bb0e113f5431b4ecab7d70ee1f1f8b45dc0d599d5247cb47180ac8a66763c",
@@ -901,50 +901,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:948809a13dd1e61ebcf11368",
-      "source_row_index": 20,
-      "source_row_sha256": "fde41beccf4839c2ff00fe6bbfeb0f6647cf512dc8001116ed443f724afcc653",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-02-27",
-      "kickoff": "2025-02-27T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 448739395927884959,
-        "name": "Club Cerro Porteño (PAR)"
-      },
-      "away_team": {
-        "id": 694462320937106121,
-        "name": "Monagas SC (VEN)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Qualifying, Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:3172447ec4599876789560ad",
       "source_row_index": 21,
       "source_row_sha256": "2ca2135b75db99e0708fec36ed0b6fbd30012fd848ead253751024f772d3b8c5",
@@ -975,6 +931,50 @@
       "half_time_score": {
         "home": 0,
         "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Qualifying, Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:948809a13dd1e61ebcf11368",
+      "source_row_index": 20,
+      "source_row_sha256": "fde41beccf4839c2ff00fe6bbfeb0f6647cf512dc8001116ed443f724afcc653",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-02-27",
+      "kickoff": "2025-02-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 448739395927884959,
+        "name": "Club Cerro Porteño (PAR)"
+      },
+      "away_team": {
+        "id": 694462320937106121,
+        "name": "Monagas SC (VEN)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1426,9 +1426,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:cddd4bc6a28d4b8a1715bdd3",
-      "source_row_index": 32,
-      "source_row_sha256": "43e06608762141f82880672ba7f27e1ffa6b0daeef1735c94e8603ae64607d6b",
+      "match_id": "openfootball:conmebol_libertadores:b415ac49a2f8855dac68e5f7",
+      "source_row_index": 35,
+      "source_row_sha256": "7b24b94a458015fc085d505553ba5dd3141f3a638f9e4336932d1675aa7d9a25",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -1440,22 +1440,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 664902745783490272,
-        "name": "CA Bucaramanga (COL)"
+        "id": 546716649929253999,
+        "name": "Club Alianza Lima (PER)"
       },
       "away_team": {
-        "id": 817615416977825968,
-        "name": "CSD Colo-Colo (CHI)"
+        "id": 558434572291964332,
+        "name": "Club Libertad Asuncion (PAR)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 3
+        "home": 0,
+        "away": 1
       },
       "half_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -1499,6 +1499,50 @@
       },
       "half_time_score": {
         "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:cddd4bc6a28d4b8a1715bdd3",
+      "source_row_index": 32,
+      "source_row_sha256": "43e06608762141f82880672ba7f27e1ffa6b0daeef1735c94e8603ae64607d6b",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-01",
+      "kickoff": "2025-04-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 664902745783490272,
+        "name": "CA Bucaramanga (COL)"
+      },
+      "away_team": {
+        "id": 817615416977825968,
+        "name": "CSD Colo-Colo (CHI)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
         "away": 1
       },
       "goals": [],
@@ -1558,35 +1602,35 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:b415ac49a2f8855dac68e5f7",
-      "source_row_index": 35,
-      "source_row_sha256": "7b24b94a458015fc085d505553ba5dd3141f3a638f9e4336932d1675aa7d9a25",
+      "match_id": "openfootball:conmebol_libertadores:01b714e17fb5d5f07602598a",
+      "source_row_index": 41,
+      "source_row_sha256": "ca19637ea8a4f1c83c7305226e4479fc1a169e5fffa45099aca7a4cc78a20ed0",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-04-01",
-      "kickoff": "2025-04-01T00:00:00Z",
+      "match_date": "2025-04-02",
+      "kickoff": "2025-04-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 546716649929253999,
-        "name": "Club Alianza Lima (PER)"
+        "id": 955749295170058670,
+        "name": "CDC Atlético Nacional (COL)"
       },
       "away_team": {
-        "id": 558434572291964332,
-        "name": "Club Libertad Asuncion (PAR)"
+        "id": 817239509348165297,
+        "name": "Club Nacional de Football (URU)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 1
+        "home": 3,
+        "away": 0
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -1671,6 +1715,50 @@
       "finished": true,
       "full_time_score": {
         "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:b347a5ffd38fef5a971c68d2",
+      "source_row_index": 40,
+      "source_row_sha256": "464bce5f06376d7ff87b6d5dbc2a0105e22eaca8837a704606b5d5e41b7bda9a",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-02",
+      "kickoff": "2025-04-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 585901812680410256,
+        "name": "CA Talleres (ARG)"
+      },
+      "away_team": {
+        "id": 427841309275996482,
+        "name": "São Paulo FC (BRA)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
         "away": 1
       },
       "half_time_score": {
@@ -1778,94 +1866,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:b347a5ffd38fef5a971c68d2",
-      "source_row_index": 40,
-      "source_row_sha256": "464bce5f06376d7ff87b6d5dbc2a0105e22eaca8837a704606b5d5e41b7bda9a",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-02",
-      "kickoff": "2025-04-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 585901812680410256,
-        "name": "CA Talleres (ARG)"
-      },
-      "away_team": {
-        "id": 427841309275996482,
-        "name": "São Paulo FC (BRA)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:01b714e17fb5d5f07602598a",
-      "source_row_index": 41,
-      "source_row_sha256": "ca19637ea8a4f1c83c7305226e4479fc1a169e5fffa45099aca7a4cc78a20ed0",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-02",
-      "kickoff": "2025-04-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 955749295170058670,
-        "name": "CDC Atlético Nacional (COL)"
-      },
-      "away_team": {
-        "id": 817239509348165297,
-        "name": "Club Nacional de Football (URU)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:085eadc00de57a5675f97773",
       "source_row_index": 42,
       "source_row_sha256": "0a69597c3c774a568352e9d3ca1a1862c21bd29e82281b5ad98d174e89415c7c",
@@ -1894,50 +1894,6 @@
         "away": 0
       },
       "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:c8052a1376aa646956e3b37f",
-      "source_row_index": 43,
-      "source_row_sha256": "100be9526bf6d67243b469e347aeaefff0f061bce42f7e790a201c5d2ae84a3b",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-03",
-      "kickoff": "2025-04-03T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 712260462187596959,
-        "name": "EC Bahia (BRA)"
-      },
-      "away_team": {
-        "id": 227948099296088160,
-        "name": "SC Internacional (BRA)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -2039,9 +1995,53 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:e47afef918347d3298347d2a",
-      "source_row_index": 46,
-      "source_row_sha256": "af7057dce0747e84c76b91784bca70f5df33584d226575627b40ee3dd3edd181",
+      "match_id": "openfootball:conmebol_libertadores:c8052a1376aa646956e3b37f",
+      "source_row_index": 43,
+      "source_row_sha256": "100be9526bf6d67243b469e347aeaefff0f061bce42f7e790a201c5d2ae84a3b",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-03",
+      "kickoff": "2025-04-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 712260462187596959,
+        "name": "EC Bahia (BRA)"
+      },
+      "away_team": {
+        "id": 227948099296088160,
+        "name": "SC Internacional (BRA)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:39e8c2b2860bc2679c6c4d75",
+      "source_row_index": 49,
+      "source_row_sha256": "6a8b929adbc05bc4e51e90f03b4347ee2210ae2d18f6260a791269914098a9bc",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -2053,22 +2053,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 1081234780047547315,
-        "name": "Botafogo FR (BRA)"
+        "id": 921613689878299267,
+        "name": "Estudiantes de La Plata (ARG)"
       },
       "away_team": {
-        "id": 192862989609981320,
-        "name": "Carabobo FC (VEN)"
+        "id": 421187684008709485,
+        "name": "CF Universidad de Chile (CHI)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 1,
+        "away": 2
       },
       "half_time_score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -2112,6 +2112,50 @@
       },
       "half_time_score": {
         "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:7b4e33397feef4f0447bd65f",
+      "source_row_index": 51,
+      "source_row_sha256": "565e2ba5c23bdd10804eb2542eb6b6b5d711fc8c16dabd3bc38a27a4158162d3",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-08",
+      "kickoff": "2025-04-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 577488667916106976,
+        "name": "CAR Independiente del Valle (ECU)"
+      },
+      "away_team": {
+        "id": 714621850410220119,
+        "name": "Club Universitario de Deportes (PER)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
         "away": 0
       },
       "goals": [],
@@ -2171,50 +2215,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:39e8c2b2860bc2679c6c4d75",
-      "source_row_index": 49,
-      "source_row_sha256": "6a8b929adbc05bc4e51e90f03b4347ee2210ae2d18f6260a791269914098a9bc",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-08",
-      "kickoff": "2025-04-08T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 921613689878299267,
-        "name": "Estudiantes de La Plata (ARG)"
-      },
-      "away_team": {
-        "id": 421187684008709485,
-        "name": "CF Universidad de Chile (CHI)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:cadca2f36d448207e3ec2a1f",
       "source_row_index": 50,
       "source_row_sha256": "d6db3b41d947401a06af65fc0f9bb8b09e5387404701a3897dfd6d181f8bdb4d",
@@ -2256,9 +2256,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:7b4e33397feef4f0447bd65f",
-      "source_row_index": 51,
-      "source_row_sha256": "565e2ba5c23bdd10804eb2542eb6b6b5d711fc8c16dabd3bc38a27a4158162d3",
+      "match_id": "openfootball:conmebol_libertadores:e47afef918347d3298347d2a",
+      "source_row_index": 46,
+      "source_row_sha256": "af7057dce0747e84c76b91784bca70f5df33584d226575627b40ee3dd3edd181",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -2270,17 +2270,61 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 577488667916106976,
-        "name": "CAR Independiente del Valle (ECU)"
+        "id": 1081234780047547315,
+        "name": "Botafogo FR (BRA)"
       },
       "away_team": {
-        "id": 714621850410220119,
-        "name": "Club Universitario de Deportes (PER)"
+        "id": 192862989609981320,
+        "name": "Carabobo FC (VEN)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 1,
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:2c18a3d690b9030f66fb5103",
+      "source_row_index": 57,
+      "source_row_sha256": "0f33515cf9cbcbec8f7710ccb5942b8193d48c13fd7c8fe2dfea788f5918c611",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-09",
+      "kickoff": "2025-04-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 161469379843371529,
+        "name": "LDU de Quito (ECU)"
+      },
+      "away_team": {
+        "id": 1064649798959503559,
+        "name": "Deportivo Táchira FC (VEN)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
         "away": 0
       },
       "half_time_score": {
@@ -2344,6 +2388,50 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:3d3e46a2d550e3ccac0e5a9f",
+      "source_row_index": 56,
+      "source_row_sha256": "8fbaebe35ca99541a5cf0dbee23f64ed9eae0b083a81be0916ac499d574fff3f",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-09",
+      "kickoff": "2025-04-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1119218142008850090,
+        "name": "SE Palmeiras (BRA)"
+      },
+      "away_team": {
+        "id": 448739395927884959,
+        "name": "Club Cerro Porteño (PAR)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:410e3cbb65b60f876e20c31f",
       "source_row_index": 53,
       "source_row_sha256": "850b4f260fe1bfe8d4be6ee1f964fa9a47b132f86285c696b8db88343772d515",
@@ -2374,50 +2462,6 @@
       "half_time_score": {
         "home": 0,
         "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:d80e7f90f95e8171571e5ee2",
-      "source_row_index": 54,
-      "source_row_sha256": "2922a333003a899112f9faa0198609ba36a35e31164cb54415fd3e84e6be4fbb",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-09",
-      "kickoff": "2025-04-09T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 893033544939382836,
-        "name": "CR Flamengo (BRA)"
-      },
-      "away_team": {
-        "id": 648541974315428707,
-        "name": "CA Central Córdoba (ARG)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -2476,9 +2520,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:3d3e46a2d550e3ccac0e5a9f",
-      "source_row_index": 56,
-      "source_row_sha256": "8fbaebe35ca99541a5cf0dbee23f64ed9eae0b083a81be0916ac499d574fff3f",
+      "match_id": "openfootball:conmebol_libertadores:d80e7f90f95e8171571e5ee2",
+      "source_row_index": 54,
+      "source_row_sha256": "2922a333003a899112f9faa0198609ba36a35e31164cb54415fd3e84e6be4fbb",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -2490,21 +2534,65 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 1119218142008850090,
-        "name": "SE Palmeiras (BRA)"
+        "id": 893033544939382836,
+        "name": "CR Flamengo (BRA)"
       },
       "away_team": {
-        "id": 448739395927884959,
-        "name": "Club Cerro Porteño (PAR)"
+        "id": 648541974315428707,
+        "name": "CA Central Córdoba (ARG)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 0
+        "away": 2
       },
       "half_time_score": {
-        "home": 1,
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:2070514c14ec16cfde6a04da",
+      "source_row_index": 61,
+      "source_row_sha256": "b9e9b079567643a5741a58ba137ceb8a4ae489667f7e9fd701cbe80628e20e12",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-10",
+      "kickoff": "2025-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 427841309275996482,
+        "name": "São Paulo FC (BRA)"
+      },
+      "away_team": {
+        "id": 546716649929253999,
+        "name": "Club Alianza Lima (PER)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
         "away": 0
       },
       "goals": [],
@@ -2520,31 +2608,31 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:2c18a3d690b9030f66fb5103",
-      "source_row_index": 57,
-      "source_row_sha256": "0f33515cf9cbcbec8f7710ccb5942b8193d48c13fd7c8fe2dfea788f5918c611",
+      "match_id": "openfootball:conmebol_libertadores:3bdf048c25ea87d833624596",
+      "source_row_index": 59,
+      "source_row_sha256": "c4e968a00886169808c29719d99ef92bb56db2003b2db8fb1a95001d7baf2aad",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-04-09",
-      "kickoff": "2025-04-09T00:00:00Z",
+      "match_date": "2025-04-10",
+      "kickoff": "2025-04-10T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 161469379843371529,
-        "name": "LDU de Quito (ECU)"
+        "id": 227948099296088160,
+        "name": "SC Internacional (BRA)"
       },
       "away_team": {
-        "id": 1064649798959503559,
-        "name": "Deportivo Táchira FC (VEN)"
+        "id": 955749295170058670,
+        "name": "CDC Atlético Nacional (COL)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
+        "home": 3,
         "away": 0
       },
       "half_time_score": {
@@ -2608,50 +2696,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:3bdf048c25ea87d833624596",
-      "source_row_index": 59,
-      "source_row_sha256": "c4e968a00886169808c29719d99ef92bb56db2003b2db8fb1a95001d7baf2aad",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-10",
-      "kickoff": "2025-04-10T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 227948099296088160,
-        "name": "SC Internacional (BRA)"
-      },
-      "away_team": {
-        "id": 955749295170058670,
-        "name": "CDC Atlético Nacional (COL)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:b59213a7dc121a78a24adfee",
       "source_row_index": 60,
       "source_row_sha256": "2228c63375520fa9551cc9810fe935c13c988cc3e5e79702b3f8e54eae723d59",
@@ -2690,42 +2734,42 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:2070514c14ec16cfde6a04da",
-      "source_row_index": 61,
-      "source_row_sha256": "b9e9b079567643a5741a58ba137ceb8a4ae489667f7e9fd701cbe80628e20e12",
+      "match_id": "openfootball:conmebol_libertadores:05c7ca190398627b56ce8e47",
+      "source_row_index": 67,
+      "source_row_sha256": "1dafb325ded250002d638feaad1c2a2b3370e1aa7f64b7ec6d3f689362338045",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-04-10",
-      "kickoff": "2025-04-10T00:00:00Z",
+      "match_date": "2025-04-22",
+      "kickoff": "2025-04-22T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 427841309275996482,
-        "name": "São Paulo FC (BRA)"
+        "id": 755154455304269996,
+        "name": "Barcelona SC (ECU)"
       },
       "away_team": {
-        "id": 546716649929253999,
-        "name": "Club Alianza Lima (PER)"
+        "id": 714621850410220119,
+        "name": "Club Universitario de Deportes (PER)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 2
+        "home": 0,
+        "away": 1
       },
       "half_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 0,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
       "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 2",
+      "stage": "Group, Matchday 3",
       "source_provider": "OpenFootballJSON",
       "source_license": "Public Domain",
       "source_attribution": "OpenFootball football.json (public-domain dataset)",
@@ -2863,50 +2907,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:ec26a53df08d20442de51cc4",
-      "source_row_index": 65,
-      "source_row_sha256": "89c3e36fcb4bd80cf398667e0bb0fc5cccdda0d250f3c3477e02d2cfaa5de0a8",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-22",
-      "kickoff": "2025-04-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 817615416977825968,
-        "name": "CSD Colo-Colo (CHI)"
-      },
-      "away_team": {
-        "id": 796901960813278533,
-        "name": "Racing Club (ARG)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 3",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:eb33ada40aa2a5aab500840d",
       "source_row_index": 66,
       "source_row_sha256": "e272fd7d65c850c905cf31793b770339bf80ada391910b0191bf94152085435c",
@@ -2951,9 +2951,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:05c7ca190398627b56ce8e47",
-      "source_row_index": 67,
-      "source_row_sha256": "1dafb325ded250002d638feaad1c2a2b3370e1aa7f64b7ec6d3f689362338045",
+      "match_id": "openfootball:conmebol_libertadores:ec26a53df08d20442de51cc4",
+      "source_row_index": 65,
+      "source_row_sha256": "89c3e36fcb4bd80cf398667e0bb0fc5cccdda0d250f3c3477e02d2cfaa5de0a8",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -2965,22 +2965,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 755154455304269996,
-        "name": "Barcelona SC (ECU)"
+        "id": 817615416977825968,
+        "name": "CSD Colo-Colo (CHI)"
       },
       "away_team": {
-        "id": 714621850410220119,
-        "name": "Club Universitario de Deportes (PER)"
+        "id": 796901960813278533,
+        "name": "Racing Club (ARG)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 1
       },
       "half_time_score": {
-        "home": 0,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -3023,94 +3023,6 @@
         "away": 0
       },
       "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 3",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:ea60028c2c53c0de29e276e1",
-      "source_row_index": 69,
-      "source_row_sha256": "7eab52464f6f227e82a50cc5600c58a407fa60dec3da71157bc25238cd9fbe60",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-23",
-      "kickoff": "2025-04-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 167040529624578710,
-        "name": "San Antonio Bulo Bulo (BOL)"
-      },
-      "away_team": {
-        "id": 971276808020595342,
-        "name": "CA Vélez Sarsfield (ARG)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 3",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:f014962d1f993b56297ee1d3",
-      "source_row_index": 70,
-      "source_row_sha256": "501307759012827999b7ced3ff0a855979152b65141edb7a030fb6c59514c086",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-04-23",
-      "kickoff": "2025-04-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 921613689878299267,
-        "name": "Estudiantes de La Plata (ARG)"
-      },
-      "away_team": {
-        "id": 1081234780047547315,
-        "name": "Botafogo FR (BRA)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -3256,26 +3168,26 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:13738c7cf14f0ebd8a142471",
-      "source_row_index": 74,
-      "source_row_sha256": "e29c9141b0e1533d08809eb586f0e6726473f92f6dac5b712c3cdfc0b97078be",
+      "match_id": "openfootball:conmebol_libertadores:ea60028c2c53c0de29e276e1",
+      "source_row_index": 69,
+      "source_row_sha256": "7eab52464f6f227e82a50cc5600c58a407fa60dec3da71157bc25238cd9fbe60",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-04-24",
-      "kickoff": "2025-04-24T00:00:00Z",
+      "match_date": "2025-04-23",
+      "kickoff": "2025-04-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 648541974315428707,
-        "name": "CA Central Córdoba (ARG)"
+        "id": 167040529624578710,
+        "name": "San Antonio Bulo Bulo (BOL)"
       },
       "away_team": {
-        "id": 1064649798959503559,
-        "name": "Deportivo Táchira FC (VEN)"
+        "id": 971276808020595342,
+        "name": "CA Vélez Sarsfield (ARG)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -3284,8 +3196,52 @@
         "away": 1
       },
       "half_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 3",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:f014962d1f993b56297ee1d3",
+      "source_row_index": 70,
+      "source_row_sha256": "501307759012827999b7ced3ff0a855979152b65141edb7a030fb6c59514c086",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-23",
+      "kickoff": "2025-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 921613689878299267,
+        "name": "Estudiantes de La Plata (ARG)"
+      },
+      "away_team": {
+        "id": 1081234780047547315,
+        "name": "Botafogo FR (BRA)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -3330,6 +3286,50 @@
       "half_time_score": {
         "home": 0,
         "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 3",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:13738c7cf14f0ebd8a142471",
+      "source_row_index": 74,
+      "source_row_sha256": "e29c9141b0e1533d08809eb586f0e6726473f92f6dac5b712c3cdfc0b97078be",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-04-24",
+      "kickoff": "2025-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 648541974315428707,
+        "name": "CA Central Córdoba (ARG)"
+      },
+      "away_team": {
+        "id": 1064649798959503559,
+        "name": "Deportivo Táchira FC (VEN)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -3432,9 +3432,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:ce482c4ba1a2c22505b59369",
-      "source_row_index": 78,
-      "source_row_sha256": "981bc9e8b5ca2f693dc3e5383c7315a8521b1f3b6bbbe6c1fc01c1e19b9ed704",
+      "match_id": "openfootball:conmebol_libertadores:075f1af174d800fc2006dcbc",
+      "source_row_index": 82,
+      "source_row_sha256": "e557abc4ed1f16a78d769d0631c563fcc731ee58d8a902c4480b6cb23156002d",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -3446,22 +3446,66 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 192862989609981320,
-        "name": "Carabobo FC (VEN)"
+        "id": 167040529624578710,
+        "name": "San Antonio Bulo Bulo (BOL)"
       },
       "away_team": {
-        "id": 1081234780047547315,
-        "name": "Botafogo FR (BRA)"
+        "id": 654196215064912489,
+        "name": "CA Peñarol (URU)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 2
+        "home": 0,
+        "away": 3
       },
       "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 4",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:661eeb742946d42d87c67045",
+      "source_row_index": 81,
+      "source_row_sha256": "de7939d3b01ec187e34cae45bb08cb941693d5a9735e495c16e0cf83f928031f",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-06",
+      "kickoff": "2025-05-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 918508898689245727,
+        "name": "Fortaleza EC (BRA)"
+      },
+      "away_team": {
+        "id": 817615416977825968,
+        "name": "CSD Colo-Colo (CHI)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -3501,6 +3545,50 @@
       "finished": true,
       "full_time_score": {
         "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 4",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:ce482c4ba1a2c22505b59369",
+      "source_row_index": 78,
+      "source_row_sha256": "981bc9e8b5ca2f693dc3e5383c7315a8521b1f3b6bbbe6c1fc01c1e19b9ed704",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-06",
+      "kickoff": "2025-05-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 192862989609981320,
+        "name": "Carabobo FC (VEN)"
+      },
+      "away_team": {
+        "id": 1081234780047547315,
+        "name": "Botafogo FR (BRA)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
         "away": 2
       },
       "half_time_score": {
@@ -3564,79 +3652,35 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:661eeb742946d42d87c67045",
-      "source_row_index": 81,
-      "source_row_sha256": "de7939d3b01ec187e34cae45bb08cb941693d5a9735e495c16e0cf83f928031f",
+      "match_id": "openfootball:conmebol_libertadores:39e6c72d607243d7aa99c3ff",
+      "source_row_index": 88,
+      "source_row_sha256": "9b95655252767a1dd00e91eccdfd1b0f7ef6fac4683b4556ea2c924ca98db7c5",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-05-06",
-      "kickoff": "2025-05-06T00:00:00Z",
+      "match_date": "2025-05-07",
+      "kickoff": "2025-05-07T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 918508898689245727,
-        "name": "Fortaleza EC (BRA)"
+        "id": 411802320400558084,
+        "name": "CS Cristal (PER)"
       },
       "away_team": {
-        "id": 817615416977825968,
-        "name": "CSD Colo-Colo (CHI)"
+        "id": 243321219938689753,
+        "name": "Club Bolívar (BOL)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 4,
-        "away": 0
+        "home": 2,
+        "away": 1
       },
       "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 4",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:075f1af174d800fc2006dcbc",
-      "source_row_index": 82,
-      "source_row_sha256": "e557abc4ed1f16a78d769d0631c563fcc731ee58d8a902c4480b6cb23156002d",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-06",
-      "kickoff": "2025-05-06T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 167040529624578710,
-        "name": "San Antonio Bulo Bulo (BOL)"
-      },
-      "away_team": {
-        "id": 654196215064912489,
-        "name": "CA Peñarol (URU)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -3696,50 +3740,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:9e042708da9873f159491f89",
-      "source_row_index": 84,
-      "source_row_sha256": "283671942d1df8b950c7d79e69852233185872e9bd02407dcfada53bdc338109",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-07",
-      "kickoff": "2025-05-07T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 712260462187596959,
-        "name": "EC Bahia (BRA)"
-      },
-      "away_team": {
-        "id": 817239509348165297,
-        "name": "Club Nacional de Football (URU)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 4",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:542d3cbddb288033fe3ac266",
       "source_row_index": 85,
       "source_row_sha256": "f475b8a916813e4829f9d763f1ef8d8ed37167dbb287e1dbe23c096518803620",
@@ -3784,9 +3784,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:fe7c38652c4dee81e51b170d",
-      "source_row_index": 86,
-      "source_row_sha256": "8612c6268ef89b60f03cbd47bd056f70584bfc7de76f5da6cfbf8ae85f2f8bb1",
+      "match_id": "openfootball:conmebol_libertadores:9e042708da9873f159491f89",
+      "source_row_index": 84,
+      "source_row_sha256": "283671942d1df8b950c7d79e69852233185872e9bd02407dcfada53bdc338109",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -3798,22 +3798,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 648541974315428707,
-        "name": "CA Central Córdoba (ARG)"
+        "id": 712260462187596959,
+        "name": "EC Bahia (BRA)"
       },
       "away_team": {
-        "id": 893033544939382836,
-        "name": "CR Flamengo (BRA)"
+        "id": 817239509348165297,
+        "name": "Club Nacional de Football (URU)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 1
+        "away": 3
       },
       "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -3872,9 +3872,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:39e6c72d607243d7aa99c3ff",
-      "source_row_index": 88,
-      "source_row_sha256": "9b95655252767a1dd00e91eccdfd1b0f7ef6fac4683b4556ea2c924ca98db7c5",
+      "match_id": "openfootball:conmebol_libertadores:fe7c38652c4dee81e51b170d",
+      "source_row_index": 86,
+      "source_row_sha256": "8612c6268ef89b60f03cbd47bd056f70584bfc7de76f5da6cfbf8ae85f2f8bb1",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -3886,17 +3886,61 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 411802320400558084,
-        "name": "CS Cristal (PER)"
+        "id": 648541974315428707,
+        "name": "CA Central Córdoba (ARG)"
       },
       "away_team": {
-        "id": 243321219938689753,
-        "name": "Club Bolívar (BOL)"
+        "id": 893033544939382836,
+        "name": "CR Flamengo (BRA)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 4",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:1711950a080b800d80cae7f3",
+      "source_row_index": 92,
+      "source_row_sha256": "2c1bf5fab434e19b38e25768f26a5c874e19be0ef262033a92930c53f14ac0dc",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-08",
+      "kickoff": "2025-05-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 955749295170058670,
+        "name": "CDC Atlético Nacional (COL)"
+      },
+      "away_team": {
+        "id": 227948099296088160,
+        "name": "SC Internacional (BRA)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
         "away": 1
       },
       "half_time_score": {
@@ -4045,50 +4089,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:1711950a080b800d80cae7f3",
-      "source_row_index": 92,
-      "source_row_sha256": "2c1bf5fab434e19b38e25768f26a5c874e19be0ef262033a92930c53f14ac0dc",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-08",
-      "kickoff": "2025-05-08T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 955749295170058670,
-        "name": "CDC Atlético Nacional (COL)"
-      },
-      "away_team": {
-        "id": 227948099296088160,
-        "name": "SC Internacional (BRA)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 4",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:d8f3e4cb68ba3315f1403be3",
       "source_row_index": 93,
       "source_row_sha256": "0aca92f270f1d9e10ee5a436a0f29b4e635618aee0a3b3310880b984f31063a4",
@@ -4133,6 +4133,47 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:4aa6b6475cbbbcfc49582155",
+      "source_row_index": 96,
+      "source_row_sha256": "ccf09a4472b95ed29f420c70755c3ba9d5d29b7c9c8929ce349afbfdb4927e32",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-13",
+      "kickoff": "2025-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 918508898689245727,
+        "name": "Fortaleza EC (BRA)"
+      },
+      "away_team": {
+        "id": 664902745783490272,
+        "name": "CA Bucaramanga (COL)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 5",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:515849d42de7ed4331ac900f",
       "source_row_index": 94,
       "source_row_sha256": "c9f231334db6e0df8317fb829d749d439edc9037613b73872eabc3c6847d372d",
@@ -4159,6 +4200,50 @@
       "full_time_score": {
         "home": 1,
         "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 5",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:bfc3aa9f88ab580d4a924439",
+      "source_row_index": 97,
+      "source_row_sha256": "9346755fb0589fb9c015d3ebe69dd6f5121d674ddbcc8bbf4330ad2093728be1",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-13",
+      "kickoff": "2025-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 411802320400558084,
+        "name": "CS Cristal (PER)"
+      },
+      "away_team": {
+        "id": 448739395927884959,
+        "name": "Club Cerro Porteño (PAR)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
       },
       "half_time_score": {
         "home": 0,
@@ -4221,34 +4306,37 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:4aa6b6475cbbbcfc49582155",
-      "source_row_index": 96,
-      "source_row_sha256": "ccf09a4472b95ed29f420c70755c3ba9d5d29b7c9c8929ce349afbfdb4927e32",
+      "match_id": "openfootball:conmebol_libertadores:53c59fe19dc4c4ba762cbbf0",
+      "source_row_index": 101,
+      "source_row_sha256": "81c16067b567295a3287fc84de1e5249a007ac82147a05be3b8204b9f5d0ffd6",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-05-13",
-      "kickoff": "2025-05-13T00:00:00Z",
+      "match_date": "2025-05-14",
+      "kickoff": "2025-05-14T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 918508898689245727,
-        "name": "Fortaleza EC (BRA)"
+        "id": 1081234780047547315,
+        "name": "Botafogo FR (BRA)"
       },
       "away_team": {
-        "id": 664902745783490272,
-        "name": "CA Bucaramanga (COL)"
+        "id": 921613689878299267,
+        "name": "Estudiantes de La Plata (ARG)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
         "away": 0
       },
-      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -4262,36 +4350,80 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:bfc3aa9f88ab580d4a924439",
-      "source_row_index": 97,
-      "source_row_sha256": "9346755fb0589fb9c015d3ebe69dd6f5121d674ddbcc8bbf4330ad2093728be1",
+      "match_id": "openfootball:conmebol_libertadores:556be1ff3a3b28fc8715b2fb",
+      "source_row_index": 100,
+      "source_row_sha256": "1709beb2c67fc57344f377c14a0c01c933077fcc777135c881ee86a5a114ed95",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-05-13",
-      "kickoff": "2025-05-13T00:00:00Z",
+      "match_date": "2025-05-14",
+      "kickoff": "2025-05-14T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 411802320400558084,
-        "name": "CS Cristal (PER)"
+        "id": 971276808020595342,
+        "name": "CA Vélez Sarsfield (ARG)"
       },
       "away_team": {
-        "id": 448739395927884959,
-        "name": "Club Cerro Porteño (PAR)"
+        "id": 167040529624578710,
+        "name": "San Antonio Bulo Bulo (BOL)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
         "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 5",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:97ea8919b8835badaff1314c",
+      "source_row_index": 102,
+      "source_row_sha256": "a98e4b6db2651ff0718bb22c502a319743ee3dc0d63e7d57e9aafc4cd5d36ebe",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-14",
+      "kickoff": "2025-05-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 427841309275996482,
+        "name": "São Paulo FC (BRA)"
+      },
+      "away_team": {
+        "id": 558434572291964332,
+        "name": "Club Libertad Asuncion (PAR)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
         "away": 1
       },
       "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -4394,138 +4526,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:556be1ff3a3b28fc8715b2fb",
-      "source_row_index": 100,
-      "source_row_sha256": "1709beb2c67fc57344f377c14a0c01c933077fcc777135c881ee86a5a114ed95",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-14",
-      "kickoff": "2025-05-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 971276808020595342,
-        "name": "CA Vélez Sarsfield (ARG)"
-      },
-      "away_team": {
-        "id": 167040529624578710,
-        "name": "San Antonio Bulo Bulo (BOL)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 5",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:53c59fe19dc4c4ba762cbbf0",
-      "source_row_index": 101,
-      "source_row_sha256": "81c16067b567295a3287fc84de1e5249a007ac82147a05be3b8204b9f5d0ffd6",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-14",
-      "kickoff": "2025-05-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1081234780047547315,
-        "name": "Botafogo FR (BRA)"
-      },
-      "away_team": {
-        "id": 921613689878299267,
-        "name": "Estudiantes de La Plata (ARG)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 5",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:97ea8919b8835badaff1314c",
-      "source_row_index": 102,
-      "source_row_sha256": "a98e4b6db2651ff0718bb22c502a319743ee3dc0d63e7d57e9aafc4cd5d36ebe",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-14",
-      "kickoff": "2025-05-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 427841309275996482,
-        "name": "São Paulo FC (BRA)"
-      },
-      "away_team": {
-        "id": 558434572291964332,
-        "name": "Club Libertad Asuncion (PAR)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 5",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:cf404de62d0cefdf83b6345f",
       "source_row_index": 103,
       "source_row_sha256": "6b83c0f2809d03ea614e2722ce8b769f4b7487195e1ab8e25868829e99073dab",
@@ -4614,9 +4614,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:891ff711e01da0f535e7c800",
-      "source_row_index": 105,
-      "source_row_sha256": "0f833a105f707d46da0fd933fda0be1e37df2819c8d6f3ef3fedbc44a2318a02",
+      "match_id": "openfootball:conmebol_libertadores:51309a3c8199a09016d0ec1e",
+      "source_row_index": 108,
+      "source_row_sha256": "4b6822084ee81bd01fd57f6ae9ad8d99f16ba5937b9ece5ed579c0fbe40fdfe9",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -4628,12 +4628,56 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 585901812680410256,
-        "name": "CA Talleres (ARG)"
+        "id": 240762244662305363,
+        "name": "CA River Plate (ARG)"
       },
       "away_team": {
-        "id": 546716649929253999,
-        "name": "Club Alianza Lima (PER)"
+        "id": 577488667916106976,
+        "name": "CAR Independiente del Valle (ECU)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 5",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:823e77690eba6f21df9db6f4",
+      "source_row_index": 107,
+      "source_row_sha256": "9b53e022f42526da60d88d0a70bf975e2a31591b48e5663efa3cbcd3921d9c5d",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-15",
+      "kickoff": "2025-05-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1119218142008850090,
+        "name": "SE Palmeiras (BRA)"
+      },
+      "away_team": {
+        "id": 243321219938689753,
+        "name": "Club Bolívar (BOL)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -4702,9 +4746,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:823e77690eba6f21df9db6f4",
-      "source_row_index": 107,
-      "source_row_sha256": "9b53e022f42526da60d88d0a70bf975e2a31591b48e5663efa3cbcd3921d9c5d",
+      "match_id": "openfootball:conmebol_libertadores:891ff711e01da0f535e7c800",
+      "source_row_index": 105,
+      "source_row_sha256": "0f833a105f707d46da0fd933fda0be1e37df2819c8d6f3ef3fedbc44a2318a02",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -4716,12 +4760,12 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 1119218142008850090,
-        "name": "SE Palmeiras (BRA)"
+        "id": 585901812680410256,
+        "name": "CA Talleres (ARG)"
       },
       "away_team": {
-        "id": 243321219938689753,
-        "name": "Club Bolívar (BOL)"
+        "id": 546716649929253999,
+        "name": "Club Alianza Lima (PER)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -4732,50 +4776,6 @@
       "half_time_score": {
         "home": 2,
         "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 5",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:51309a3c8199a09016d0ec1e",
-      "source_row_index": 108,
-      "source_row_sha256": "4b6822084ee81bd01fd57f6ae9ad8d99f16ba5937b9ece5ed579c0fbe40fdfe9",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-15",
-      "kickoff": "2025-05-15T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 240762244662305363,
-        "name": "CA River Plate (ARG)"
-      },
-      "away_team": {
-        "id": 577488667916106976,
-        "name": "CAR Independiente del Valle (ECU)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 6,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -4966,6 +4966,50 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:9fe4bfa435190de50e8cca8d",
+      "source_row_index": 115,
+      "source_row_sha256": "51882db50117a2d19810127e0956515b12e271aa1d5b305e59b64f3b6ba2f814",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-27",
+      "kickoff": "2025-05-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 577488667916106976,
+        "name": "CAR Independiente del Valle (ECU)"
+      },
+      "away_team": {
+        "id": 755154455304269996,
+        "name": "Barcelona SC (ECU)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 6",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:dee87ac54fdeeb7a660a399b",
       "source_row_index": 113,
       "source_row_sha256": "9d8303af8cdb590d36e688a36b33860f42976f31c5d7654bbf6cb7ba268476e9",
@@ -5054,50 +5098,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:9fe4bfa435190de50e8cca8d",
-      "source_row_index": 115,
-      "source_row_sha256": "51882db50117a2d19810127e0956515b12e271aa1d5b305e59b64f3b6ba2f814",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-27",
-      "kickoff": "2025-05-27T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 577488667916106976,
-        "name": "CAR Independiente del Valle (ECU)"
-      },
-      "away_team": {
-        "id": 755154455304269996,
-        "name": "Barcelona SC (ECU)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 6",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:4e718196a079894a5f049731",
       "source_row_index": 116,
       "source_row_sha256": "ac38b5bea41bba3a34b06460d5d428e34707e7ce126da91c48a3333f603f76b9",
@@ -5142,6 +5142,50 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:86e4e3d216952b4c487d8dc5",
+      "source_row_index": 120,
+      "source_row_sha256": "1d8039f426229a596b72b52373b7dc456da22793b56be0fa0ec98afd31094598",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-28",
+      "kickoff": "2025-05-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1119218142008850090,
+        "name": "SE Palmeiras (BRA)"
+      },
+      "away_team": {
+        "id": 411802320400558084,
+        "name": "CS Cristal (PER)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 6",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:8cc46b6d0d21d7fa7c00e6f8",
       "source_row_index": 117,
       "source_row_sha256": "cf1992d8e165c4ca7f474f3dde48bb8df4ebc74436a561a95a88c016e3a1cea6",
@@ -5168,50 +5212,6 @@
       "full_time_score": {
         "home": 2,
         "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 6",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:f104b2670a506110ab23a20f",
-      "source_row_index": 118,
-      "source_row_sha256": "3fff8cac199526bcf13dee9f6ad2e4d40d0ea7bc7d97333924d304089c2a260e",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-28",
-      "kickoff": "2025-05-28T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 893033544939382836,
-        "name": "CR Flamengo (BRA)"
-      },
-      "away_team": {
-        "id": 1064649798959503559,
-        "name": "Deportivo Táchira FC (VEN)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
       },
       "half_time_score": {
         "home": 0,
@@ -5274,50 +5274,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:86e4e3d216952b4c487d8dc5",
-      "source_row_index": 120,
-      "source_row_sha256": "1d8039f426229a596b72b52373b7dc456da22793b56be0fa0ec98afd31094598",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-05-28",
-      "kickoff": "2025-05-28T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1119218142008850090,
-        "name": "SE Palmeiras (BRA)"
-      },
-      "away_team": {
-        "id": 411802320400558084,
-        "name": "CS Cristal (PER)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 6,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 6",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:ec38a0a782b0e1e9f2a30063",
       "source_row_index": 121,
       "source_row_sha256": "7b4726917435df3de79ce44adb7b8cede82ef521fddfd1dbb6d40453aae7d1e2",
@@ -5347,6 +5303,94 @@
       },
       "half_time_score": {
         "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 6",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:f104b2670a506110ab23a20f",
+      "source_row_index": 118,
+      "source_row_sha256": "3fff8cac199526bcf13dee9f6ad2e4d40d0ea7bc7d97333924d304089c2a260e",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-28",
+      "kickoff": "2025-05-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 893033544939382836,
+        "name": "CR Flamengo (BRA)"
+      },
+      "away_team": {
+        "id": 1064649798959503559,
+        "name": "Deportivo Táchira FC (VEN)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Group, Matchday 6",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:d0cc407dee5e2d3c4ffa2842",
+      "source_row_index": 125,
+      "source_row_sha256": "47a717569327620ce0e32b91e9530c159ada6dc73ae797f680690902b8b153da",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-05-29",
+      "kickoff": "2025-05-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 817615416977825968,
+        "name": "CSD Colo-Colo (CHI)"
+      },
+      "away_team": {
+        "id": 664902745783490272,
+        "name": "CA Bucaramanga (COL)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -5491,26 +5535,26 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:d0cc407dee5e2d3c4ffa2842",
-      "source_row_index": 125,
-      "source_row_sha256": "47a717569327620ce0e32b91e9530c159ada6dc73ae797f680690902b8b153da",
+      "match_id": "openfootball:conmebol_libertadores:531d78b8f978aa3286fb5ac0",
+      "source_row_index": 128,
+      "source_row_sha256": "7d808e50ab63e363df2a1eaf59782a8f6c579bc7f0a23ada6688984afc72ab74",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-05-29",
-      "kickoff": "2025-05-29T00:00:00Z",
+      "match_date": "2025-08-12",
+      "kickoff": "2025-08-12T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 817615416977825968,
-        "name": "CSD Colo-Colo (CHI)"
+        "id": 654196215064912489,
+        "name": "CA Peñarol (URU)"
       },
       "away_team": {
-        "id": 664902745783490272,
-        "name": "CA Bucaramanga (COL)"
+        "id": 796901960813278533,
+        "name": "Racing Club (ARG)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -5519,14 +5563,14 @@
         "away": 0
       },
       "half_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 0
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
       "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Group, Matchday 6",
+      "stage": "Finals, Round of 16",
       "source_provider": "OpenFootballJSON",
       "source_license": "Public Domain",
       "source_attribution": "OpenFootball football.json (public-domain dataset)",
@@ -5617,26 +5661,26 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:531d78b8f978aa3286fb5ac0",
-      "source_row_index": 128,
-      "source_row_sha256": "7d808e50ab63e363df2a1eaf59782a8f6c579bc7f0a23ada6688984afc72ab74",
+      "match_id": "openfootball:conmebol_libertadores:6020372b7c2002b7e890cd50",
+      "source_row_index": 130,
+      "source_row_sha256": "959fe5b419d94a15602532cfc0625099cb874c5c0cf997d95c9bac5cd9194cf0",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
       "season": 2025,
-      "match_date": "2025-08-12",
-      "kickoff": "2025-08-12T00:00:00Z",
+      "match_date": "2025-08-13",
+      "kickoff": "2025-08-13T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 654196215064912489,
-        "name": "CA Peñarol (URU)"
+        "id": 893033544939382836,
+        "name": "CR Flamengo (BRA)"
       },
       "away_team": {
-        "id": 796901960813278533,
-        "name": "Racing Club (ARG)"
+        "id": 227948099296088160,
+        "name": "SC Internacional (BRA)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
@@ -5645,7 +5689,7 @@
         "away": 0
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -5690,50 +5734,6 @@
       },
       "half_time_score": {
         "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Finals, Round of 16",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:6020372b7c2002b7e890cd50",
-      "source_row_index": 130,
-      "source_row_sha256": "959fe5b419d94a15602532cfc0625099cb874c5c0cf997d95c9bac5cd9194cf0",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-08-13",
-      "kickoff": "2025-08-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 893033544939382836,
-        "name": "CR Flamengo (BRA)"
-      },
-      "away_team": {
-        "id": 227948099296088160,
-        "name": "SC Internacional (BRA)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -5878,9 +5878,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:7b6f660562c90457b47764ef",
-      "source_row_index": 134,
-      "source_row_sha256": "c63f63aa1f9b116a9037e16834ffc107a2209d0d3fac06dc20c49cc223afd8ee",
+      "match_id": "openfootball:conmebol_libertadores:5362e6ab9eb8c229856e6675",
+      "source_row_index": 136,
+      "source_row_sha256": "7e5dadb36a77da38eee76f5adb12d4146a1535af45b15a6ba61f61ea73569982",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -5892,22 +5892,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 971276808020595342,
-        "name": "CA Vélez Sarsfield (ARG)"
+        "id": 796901960813278533,
+        "name": "Racing Club (ARG)"
       },
       "away_team": {
-        "id": 918508898689245727,
-        "name": "Fortaleza EC (BRA)"
+        "id": 654196215064912489,
+        "name": "CA Peñarol (URU)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 3,
+        "away": 1
       },
       "half_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -5966,9 +5966,9 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:5362e6ab9eb8c229856e6675",
-      "source_row_index": 136,
-      "source_row_sha256": "7e5dadb36a77da38eee76f5adb12d4146a1535af45b15a6ba61f61ea73569982",
+      "match_id": "openfootball:conmebol_libertadores:7b6f660562c90457b47764ef",
+      "source_row_index": 134,
+      "source_row_sha256": "c63f63aa1f9b116a9037e16834ffc107a2209d0d3fac06dc20c49cc223afd8ee",
       "competition_id": "CONMEBOL_LIBERTADORES",
       "competition_name": "CONMEBOL Libertadores",
       "provider_season": "2025",
@@ -5980,64 +5980,23 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 796901960813278533,
-        "name": "Racing Club (ARG)"
+        "id": 971276808020595342,
+        "name": "CA Vélez Sarsfield (ARG)"
       },
       "away_team": {
-        "id": 654196215064912489,
-        "name": "CA Peñarol (URU)"
+        "id": 918508898689245727,
+        "name": "Fortaleza EC (BRA)"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Finals, Round of 16",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
-      "match_id": "openfootball:conmebol_libertadores:a9000c6b657bc30f9cef9679",
-      "source_row_index": 137,
-      "source_row_sha256": "f821006b76ddb403b30274ea0e2d33115d87acbc2ac9020d536af7cc873cf485",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-08-20",
-      "kickoff": "2025-08-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 921613689878299267,
-        "name": "Estudiantes de La Plata (ARG)"
-      },
-      "away_team": {
-        "id": 448739395927884959,
-        "name": "Club Cerro Porteño (PAR)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
+        "home": 2,
         "away": 0
       },
-      "half_time_score": null,
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -6095,6 +6054,47 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
+      "match_id": "openfootball:conmebol_libertadores:a9000c6b657bc30f9cef9679",
+      "source_row_index": 137,
+      "source_row_sha256": "f821006b76ddb403b30274ea0e2d33115d87acbc2ac9020d536af7cc873cf485",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-08-20",
+      "kickoff": "2025-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 921613689878299267,
+        "name": "Estudiantes de La Plata (ARG)"
+      },
+      "away_team": {
+        "id": 448739395927884959,
+        "name": "Club Cerro Porteño (PAR)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Finals, Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
       "match_id": "openfootball:conmebol_libertadores:31c0a9779852459e47a6f312",
       "source_row_index": 139,
       "source_row_sha256": "63e8d35b14f49890afda47fa00bc9dd9f36844b37d165ddfe97c4266f3f91bf0",
@@ -6139,47 +6139,6 @@
       "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
     },
     {
-      "match_id": "openfootball:conmebol_libertadores:9e699126923a0c52cc2844eb",
-      "source_row_index": 140,
-      "source_row_sha256": "128f97dc06efa9b01fe481665154a9e8a39d33ef040e8bc06a54dcdc18928bab",
-      "competition_id": "CONMEBOL_LIBERTADORES",
-      "competition_name": "CONMEBOL Libertadores",
-      "provider_season": "2025",
-      "season": 2025,
-      "match_date": "2025-08-21",
-      "kickoff": "2025-08-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1119218142008850090,
-        "name": "SE Palmeiras (BRA)"
-      },
-      "away_team": {
-        "id": 714621850410220119,
-        "name": "Club Universitario de Deportes (PER)"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Finals, Round of 16",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
-      "source_path": "2025/copa.l.json",
-      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
-    },
-    {
       "match_id": "openfootball:conmebol_libertadores:5ef259db988de86b62e0e4f9",
       "source_row_index": 141,
       "source_row_sha256": "80baf338cae4aefa5d9754a2eec5cd8b9a567b13fb7e48dcce405995f064154b",
@@ -6211,6 +6170,47 @@
         "home": 1,
         "away": 1
       },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Finals, Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2025/copa.l.json",
+      "source_path": "2025/copa.l.json",
+      "source_file_sha256": "bd4ecd7719b5b307151450ebd44d8d5e1ba2af1931f384812208b17181f9780f"
+    },
+    {
+      "match_id": "openfootball:conmebol_libertadores:9e699126923a0c52cc2844eb",
+      "source_row_index": 140,
+      "source_row_sha256": "128f97dc06efa9b01fe481665154a9e8a39d33ef040e8bc06a54dcdc18928bab",
+      "competition_id": "CONMEBOL_LIBERTADORES",
+      "competition_name": "CONMEBOL Libertadores",
+      "provider_season": "2025",
+      "season": 2025,
+      "match_date": "2025-08-21",
+      "kickoff": "2025-08-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1119218142008850090,
+        "name": "SE Palmeiras (BRA)"
+      },
+      "away_team": {
+        "id": 714621850410220119,
+        "name": "Club Universitario de Deportes (PER)"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
@@ -6798,5 +6798,10 @@
     "No goal minutes or scoring-side events; draw behavior remains UNKNOWN.",
     "Team identities are competition-scoped name keys, not provider-native IDs.",
     "No player, lineup, injury, coach, tactical, xG or shot data."
-  ]
+  ],
+  "snapshot_match_count": 155,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }

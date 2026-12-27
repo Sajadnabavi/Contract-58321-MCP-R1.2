@@ -3,7 +3,7 @@
   "association_code": "MEX_LIGA_EXPANSION",
   "season": 2023,
   "league": "Liga de Expansión MX",
-  "retrieved_at_utc": "2026-12-27T22:52:43.265428+00:00",
+  "retrieved_at_utc": "2026-12-27T22:54:26.617016+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
   "license": "Public Domain",
   "match_count": 246,
@@ -158,56 +158,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d07f215e1f1fbad36a81e228",
-      "kickoff": "2023-07-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "12:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "away_team": {
-        "id": 754704534122379098,
-        "name": "Cimarrones de Sonora"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:f2da7df04348b7c55be2944d",
-      "source_row_index": 3,
-      "source_row_sha256": "099eaf64bb24ca7a9ff17fdcd1491f4797a29663290a7d35a0d8fb401b6f75df",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-07-23",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:aefd3d2570f3d56941968143",
       "kickoff": "2023-07-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -245,6 +195,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:9ba00745727af520aa47aede",
       "source_row_index": 4,
       "source_row_sha256": "48ef59a359d1c3a56bb22db86428590c88c567636822c3db3ac543e095179b19",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-07-23",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:d07f215e1f1fbad36a81e228",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "12:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
+      },
+      "away_team": {
+        "id": 754704534122379098,
+        "name": "Cimarrones de Sonora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:f2da7df04348b7c55be2944d",
+      "source_row_index": 3,
+      "source_row_sha256": "099eaf64bb24ca7a9ff17fdcd1491f4797a29663290a7d35a0d8fb401b6f75df",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -408,56 +408,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e4d8c7be66d064d48d7bfc08",
-      "kickoff": "2023-07-29T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 2",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:aa8667201a00c6062d56cedf",
-      "source_row_index": 8,
-      "source_row_sha256": "868f2b9a3db20d4287e27107ef2a35fd0d35b1511d9e504ccb8f996c61fdd71d",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-07-29",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:522796e308364a6d8f40c66a",
       "kickoff": "2023-07-29T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -508,31 +458,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:fcf4e002d0f5c095f7ae2cf9",
-      "kickoff": "2023-07-30T00:00:00Z",
+      "match_id": "openfootball-world:e4d8c7be66d064d48d7bfc08",
+      "kickoff": "2023-07-29T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:05",
+      "local_kickoff_time": "17:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "away_team": {
-        "id": 754704534122379098,
-        "name": "Cimarrones de Sonora"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "finished": true,
       "full_time_score": {
-        "home": 4,
+        "home": 1,
         "away": 2
       },
       "half_time_score": {
-        "home": 2,
-        "away": 2
+        "home": 0,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -542,13 +492,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:16ec59844af9a00908f4ddc4",
-      "source_row_index": 10,
-      "source_row_sha256": "ba7239e2adf7fed620b1b7d522e943b09bea494aa16e3c630406e319c2b3490b",
+      "source_match_id": "europe:mex_liga_expansion:2023:aa8667201a00c6062d56cedf",
+      "source_row_index": 8,
+      "source_row_sha256": "868f2b9a3db20d4287e27107ef2a35fd0d35b1511d9e504ccb8f996c61fdd71d",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2023-07-30",
+      "match_date": "2023-07-29",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -595,6 +545,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:b6009311bd1a438fb40d7398",
       "source_row_index": 11,
       "source_row_sha256": "afe65690921c14925cac610f31408f10d5ec9b89ffa3057c6f528b20b7ce6b03",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-07-30",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:fcf4e002d0f5c095f7ae2cf9",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "away_team": {
+        "id": 754704534122379098,
+        "name": "Cimarrones de Sonora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:16ec59844af9a00908f4ddc4",
+      "source_row_index": 10,
+      "source_row_sha256": "ba7239e2adf7fed620b1b7d522e943b09bea494aa16e3c630406e319c2b3490b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -658,56 +658,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e121e937e641ce63ce9a7fec",
-      "kickoff": "2023-08-19T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 2",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:6fc0a90032767626ed679367",
-      "source_row_index": 13,
-      "source_row_sha256": "30099aefa4e640ed4a2079f96cea26eb693d1507c6d67041d6f548338a5cecb0",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-19",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:13e8515d854be473404229aa",
       "kickoff": "2023-08-03T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -749,56 +699,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
       "match_date": "2023-08-03",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:ef55c59f35a52a797961a7e0",
-      "kickoff": "2023-08-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 5,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:8e9f430d2116747a4c93c5a6",
-      "source_row_index": 15,
-      "source_row_sha256": "169dec960770d11678053205b6c20e64d718a769bded63e8012982c973f6ac2c",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -908,6 +808,106 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:ef55c59f35a52a797961a7e0",
+      "kickoff": "2023-08-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "away_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:8e9f430d2116747a4c93c5a6",
+      "source_row_index": 15,
+      "source_row_sha256": "169dec960770d11678053205b6c20e64d718a769bded63e8012982c973f6ac2c",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-05",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:12ef9157a6ab1cd22eb056c8",
+      "kickoff": "2023-08-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:15ebca59b6390a75f8697930",
+      "source_row_index": 20,
+      "source_row_sha256": "67547339186c215049ef893f0f2e5ba07f4dc2fe50bd821e4767c47b07d7a459",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-06",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:1f9df13570d5bd7580757814",
       "kickoff": "2023-08-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -995,56 +995,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:1360d1a11162378edd5b2167",
       "source_row_index": 19,
       "source_row_sha256": "cf543b22577b2593ea09ebeb836ce49cbeb4a41eeae949ddcddc8a4ae5763dc7",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-06",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:12ef9157a6ab1cd22eb056c8",
-      "kickoff": "2023-08-06T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:15ebca59b6390a75f8697930",
-      "source_row_index": 20,
-      "source_row_sha256": "67547339186c215049ef893f0f2e5ba07f4dc2fe50bd821e4767c47b07d7a459",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -1402,56 +1352,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d9a69de423efb0009f42631e",
-      "kickoff": "2023-08-15T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "away_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 5",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:18b9751cc65648d4e1ac59b9",
-      "source_row_index": 28,
-      "source_row_sha256": "6449f859dd3dd9c694aa0493c3d8fc3822323aa862cfe4063e0b7f4b9456d7fe",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-15",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:72950b683e9189b9e1a7e7b5",
       "kickoff": "2023-08-15T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1489,6 +1389,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:31048a70f642ae902777a494",
       "source_row_index": 29,
       "source_row_sha256": "8b59d4d9ae1cf93c3626d594217c0085e11407cef70f2507c3939efce7428eb4",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-15",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:d9a69de423efb0009f42631e",
+      "kickoff": "2023-08-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "away_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:18b9751cc65648d4e1ac59b9",
+      "source_row_index": 28,
+      "source_row_sha256": "6449f859dd3dd9c694aa0493c3d8fc3822323aa862cfe4063e0b7f4b9456d7fe",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -1752,6 +1702,106 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:e121e937e641ce63ce9a7fec",
+      "kickoff": "2023-08-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "away_team": {
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:6fc0a90032767626ed679367",
+      "source_row_index": 13,
+      "source_row_sha256": "30099aefa4e640ed4a2079f96cea26eb693d1507c6d67041d6f548338a5cecb0",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-19",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:54a8467e2dae17f73d33e661",
+      "kickoff": "2023-08-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:d1d1901738aa3cfdc8a1d112",
+      "source_row_index": 37,
+      "source_row_sha256": "00de01bb06ec98b1efcf8ebc20d29b0e1fd9cd9c7fa85cc31c7611f5e4234c8a",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-22",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:8b5697b1e2cab7afa8d23b36",
       "kickoff": "2023-08-22T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1836,56 +1886,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:4159880ef65447cc9c60cf40",
       "source_row_index": 36,
       "source_row_sha256": "f676ac365fb286047bfbc9d827134a1a0c278cecba97d06b632efdb7623c5984",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-22",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:54a8467e2dae17f73d33e661",
-      "kickoff": "2023-08-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 6",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:d1d1901738aa3cfdc8a1d112",
-      "source_row_index": 37,
-      "source_row_sha256": "00de01bb06ec98b1efcf8ebc20d29b0e1fd9cd9c7fa85cc31c7611f5e4234c8a",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -1999,56 +1999,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:91916b5198205578558b1a64",
-      "kickoff": "2023-08-24T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 6",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:a700eeb03dab4fe73ea45bf6",
-      "source_row_index": 40,
-      "source_row_sha256": "484aee48cfec108dd79fe28ce1831f2f3b891a25395258919099d0268ad1e34f",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-08-24",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:480ead7f057ead778ec1cfbe",
       "kickoff": "2023-08-24T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -2086,6 +2036,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:bf8528761e0b286795f6bc1b",
       "source_row_index": 41,
       "source_row_sha256": "6fa54307e326c40f1b9eb73ad97d5dc9614c894d911e73aac725135a987fb802",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-08-24",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:91916b5198205578558b1a64",
+      "kickoff": "2023-08-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:a700eeb03dab4fe73ea45bf6",
+      "source_row_index": 40,
+      "source_row_sha256": "484aee48cfec108dd79fe28ce1831f2f3b891a25395258919099d0268ad1e34f",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -2199,27 +2199,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:cf5fee548e5dfc7420771bb9",
+      "match_id": "openfootball-world:940944157d71ddd9cfecc3f6",
       "kickoff": "2023-08-30T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "away_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 754704534122379098,
+        "name": "Cimarrones de Sonora"
       },
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 0
+        "home": 2,
+        "away": 1
       },
       "half_time_score": {
         "home": 1,
@@ -2233,9 +2233,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:1b467205227e66429bb4bd2e",
-      "source_row_index": 44,
-      "source_row_sha256": "6c63dd26ba842d654b77bfd1be19095be1188838a3db3b77236d0f3be6e4e9ee",
+      "source_match_id": "europe:mex_liga_expansion:2023:5b4068f6ae951f86c9f39308",
+      "source_row_index": 46,
+      "source_row_sha256": "ec3a5033620bd6e49b561dadd8443e53472c1c3c86ea9bba06c0532ea3984a82",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -2299,27 +2299,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:940944157d71ddd9cfecc3f6",
+      "match_id": "openfootball-world:cf5fee548e5dfc7420771bb9",
       "kickoff": "2023-08-30T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:05",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 754704534122379098,
-        "name": "Cimarrones de Sonora"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 3,
+        "away": 0
       },
       "half_time_score": {
         "home": 1,
@@ -2333,9 +2333,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:5b4068f6ae951f86c9f39308",
-      "source_row_index": 46,
-      "source_row_sha256": "ec3a5033620bd6e49b561dadd8443e53472c1c3c86ea9bba06c0532ea3984a82",
+      "source_match_id": "europe:mex_liga_expansion:2023:1b467205227e66429bb4bd2e",
+      "source_row_index": 44,
+      "source_row_sha256": "6c63dd26ba842d654b77bfd1be19095be1188838a3db3b77236d0f3be6e4e9ee",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -2446,56 +2446,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:455234dca9a7c0f4aec03109",
-      "kickoff": "2023-09-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 8",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:b99d437c0eb21c073e1cd8a6",
-      "source_row_index": 49,
-      "source_row_sha256": "a3bf14f8e3d01cccb9df3ae6dcdfa960f656365839cf9bcb9104ae449d0d6acf",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-09-05",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:150c03b27963124a2305f8d4",
       "kickoff": "2023-09-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -2583,6 +2533,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:87a135c8d94d81ebb545f856",
       "source_row_index": 51,
       "source_row_sha256": "39f6aae65a17052e6e196742f11160dd995113c3dcc4f414d5b360706222e1a1",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-09-05",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:455234dca9a7c0f4aec03109",
+      "kickoff": "2023-09-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "away_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:b99d437c0eb21c073e1cd8a6",
+      "source_row_index": 49,
+      "source_row_sha256": "a3bf14f8e3d01cccb9df3ae6dcdfa960f656365839cf9bcb9104ae449d0d6acf",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -2796,6 +2796,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:259a3f02cc208d1fe31dd902",
+      "kickoff": "2023-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "away_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:d5495a9c112fa153e88ec16e",
+      "source_row_index": 58,
+      "source_row_sha256": "0d10a30b0c516b15b927483cc715bf7186b42989f02562cd48c22556b104bb8b",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-09-13",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:7abd4f2c90a5b50066635b2e",
       "kickoff": "2023-09-13T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -2883,56 +2933,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:f3eb8f7049cfe97ef6a43bdf",
       "source_row_index": 57,
       "source_row_sha256": "062266461a1c116f71c8ec67eba7b3e33fc01516ced16810601fa698b95efbf1",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-09-13",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:259a3f02cc208d1fe31dd902",
-      "kickoff": "2023-09-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "away_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 9",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:d5495a9c112fa153e88ec16e",
-      "source_row_index": 58,
-      "source_row_sha256": "0d10a30b0c516b15b927483cc715bf7186b42989f02562cd48c22556b104bb8b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -3143,27 +3143,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:46a045913dcb2d1e9c309c6c",
+      "match_id": "openfootball-world:06bf4acc5d23ac95de7f40e5",
       "kickoff": "2023-09-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:05",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "finished": true,
       "full_time_score": {
         "home": 2,
-        "away": 3
+        "away": 2
       },
       "half_time_score": {
         "home": 1,
@@ -3177,9 +3177,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:0d16385b721d348322a9ce81",
-      "source_row_index": 63,
-      "source_row_sha256": "b4dd16ccf068482cbbdbf398add94e18aa474fa179121d49e8a74ba236502de9",
+      "source_match_id": "europe:mex_liga_expansion:2023:b753e61ce801ead28f9200cc",
+      "source_row_index": 65,
+      "source_row_sha256": "d06163a2293e06b2ff7cb0c0b4570d1def889096ef764a1e2c076a3bf5ee2161",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -3243,27 +3243,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:06bf4acc5d23ac95de7f40e5",
+      "match_id": "openfootball-world:46a045913dcb2d1e9c309c6c",
       "kickoff": "2023-09-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:05",
+      "local_kickoff_time": "17:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
       },
       "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
       },
       "finished": true,
       "full_time_score": {
         "home": 2,
-        "away": 2
+        "away": 3
       },
       "half_time_score": {
         "home": 1,
@@ -3277,9 +3277,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:b753e61ce801ead28f9200cc",
-      "source_row_index": 65,
-      "source_row_sha256": "d06163a2293e06b2ff7cb0c0b4570d1def889096ef764a1e2c076a3bf5ee2161",
+      "source_match_id": "europe:mex_liga_expansion:2023:0d16385b721d348322a9ce81",
+      "source_row_index": 63,
+      "source_row_sha256": "b4dd16ccf068482cbbdbf398add94e18aa474fa179121d49e8a74ba236502de9",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -3493,56 +3493,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:835ad07f730dca96b89376c2",
-      "kickoff": "2023-09-26T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 11",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:ac2948ed4dd941a27cf7190b",
-      "source_row_index": 70,
-      "source_row_sha256": "c363bea74f7a275d64e784c02db9d27cb6eb4b267d47e48fcb6584bb2a4bbc13",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-09-26",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:59fcfe884d4f31cda82e2e00",
       "kickoff": "2023-09-26T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -3593,30 +3543,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c7f6b2408e02bf559665ba2e",
-      "kickoff": "2023-09-27T00:00:00Z",
+      "match_id": "openfootball-world:835ad07f730dca96b89376c2",
+      "kickoff": "2023-09-26T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:05",
+      "local_kickoff_time": "19:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "away_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": true,
       "full_time_score": {
-        "home": 4,
+        "home": 1,
         "away": 0
       },
       "half_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 0
       },
       "goals": [],
@@ -3627,13 +3577,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:cfff9e64d1c881d27de58e9d",
-      "source_row_index": 72,
-      "source_row_sha256": "c6f2b020141a82fa6b2c863761475cf01a26012ebf4640e9d134a1ebe3c8fb04",
+      "source_match_id": "europe:mex_liga_expansion:2023:ac2948ed4dd941a27cf7190b",
+      "source_row_index": 70,
+      "source_row_sha256": "c363bea74f7a275d64e784c02db9d27cb6eb4b267d47e48fcb6584bb2a4bbc13",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2023-09-27",
+      "match_date": "2023-09-26",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -3730,6 +3680,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:444372b6521f57242fb9ed87",
       "source_row_index": 74,
       "source_row_sha256": "765805fd96343ad1ce057cada37ce64a857882170993a2286e44ff1546875dcf",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-09-27",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c7f6b2408e02bf559665ba2e",
+      "kickoff": "2023-09-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "away_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:cfff9e64d1c881d27de58e9d",
+      "source_row_index": 72,
+      "source_row_sha256": "c6f2b020141a82fa6b2c863761475cf01a26012ebf4640e9d134a1ebe3c8fb04",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -3990,56 +3990,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:81c33f8938d3e143a346998d",
-      "kickoff": "2023-10-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 754704534122379098,
-        "name": "Cimarrones de Sonora"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 12",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:e9935186d1c273eea9ea41e9",
-      "source_row_index": 80,
-      "source_row_sha256": "720b2034f61140741b9265ae0b4baadebe463c8391ca4ae831d4beac668e2bc8",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-10-05",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:7b82fd38dc834ad70545eeef",
       "kickoff": "2023-10-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4077,6 +4027,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:17c3bed84a715b05f371d8d4",
       "source_row_index": 81,
       "source_row_sha256": "53257656241f945849a096d6c69ff811a403a2be997ed5c55adf7c5df6a27f72",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-10-05",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:81c33f8938d3e143a346998d",
+      "kickoff": "2023-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 754704534122379098,
+        "name": "Cimarrones de Sonora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:e9935186d1c273eea9ea41e9",
+      "source_row_index": 80,
+      "source_row_sha256": "720b2034f61140741b9265ae0b4baadebe463c8391ca4ae831d4beac668e2bc8",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -4440,56 +4440,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:aed103f1e86c1d8297acc7b4",
-      "kickoff": "2023-10-15T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": null,
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 13",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:53feb02ffd20333b2a6b4057",
-      "source_row_index": 89,
-      "source_row_sha256": "3491013daf983290c1304ba91dcf919790cb3307eb2f36afab3c4a9a9dce38d6",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-10-15",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:4ef1c1f63a4a9dbd9d4f9e44",
       "kickoff": "2023-10-15T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4527,6 +4477,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:cdfee62b41620825ff18a660",
       "source_row_index": 90,
       "source_row_sha256": "8263aee8ec3a50e1b2c18940899f16c1f8f769dfdb52663691b53d000b490dc1",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-10-15",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:aed103f1e86c1d8297acc7b4",
+      "kickoff": "2023-10-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:53feb02ffd20333b2a6b4057",
+      "source_row_index": 89,
+      "source_row_sha256": "3491013daf983290c1304ba91dcf919790cb3307eb2f36afab3c4a9a9dce38d6",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -4840,56 +4840,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:4452fd40e75cc2073bbe6a0c",
-      "kickoff": "2023-10-29T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 14",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:919fb8a96c020921ed1a1925",
-      "source_row_index": 97,
-      "source_row_sha256": "dc87fa67b5833de18cdd04097b2d8110c2183fb44d28a18df608310069d56664",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-10-29",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:4b22575d716f92ff30c71ee7",
       "kickoff": "2023-10-28T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4931,6 +4881,56 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
       "match_date": "2023-10-28",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:4452fd40e75cc2073bbe6a0c",
+      "kickoff": "2023-10-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "away_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:919fb8a96c020921ed1a1925",
+      "source_row_index": 97,
+      "source_row_sha256": "dc87fa67b5833de18cdd04097b2d8110c2183fb44d28a18df608310069d56664",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-10-29",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -4990,56 +4990,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e6ff851562e58c1d9038ebe0",
-      "kickoff": "2023-11-01T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 15",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:aba40ab650bcb9cd1095e993",
-      "source_row_index": 100,
-      "source_row_sha256": "f42c0d86163484130b3ec2f2ce5ccfc26c80d56ed07ad714c40496323af0fa70",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-11-01",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:7085446186f75514331fdf99",
       "kickoff": "2023-11-01T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -5077,6 +5027,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:599111b465fd15b5d7016b28",
       "source_row_index": 101,
       "source_row_sha256": "dce7bfe147dba37d37d413ebbfc7d1f589f4e79b30ce5fcf25c2d88e677dc7bb",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-11-01",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:e6ff851562e58c1d9038ebe0",
+      "kickoff": "2023-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:aba40ab650bcb9cd1095e993",
+      "source_row_index": 100,
+      "source_row_sha256": "f42c0d86163484130b3ec2f2ce5ccfc26c80d56ed07ad714c40496323af0fa70",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -5237,50 +5237,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:cb3d975dc45351beb5f09605",
-      "kickoff": "2023-11-09T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "away_team": {
-        "id": 161670429099401450,
-        "name": "Venados FC               4-3 pen. (1-1, 0-0)"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura Playoffs, Qual. Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:352dc2422cec1d9d48770f94",
-      "source_row_index": 105,
-      "source_row_sha256": "8dc4282c144367c0d95c966580df0b73fd67365513d4fcccea4e99fcd301fc9d",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-11-09",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:9daec70d018e7fe141a5afd8",
       "kickoff": "2023-11-09T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -5318,6 +5274,50 @@
       "source_match_id": "europe:mex_liga_expansion:2023:c83b5e4ecd61011166881711",
       "source_row_index": 106,
       "source_row_sha256": "f8e66e725736e8459cc3dd5eb3147cceed67afa44635652cd733b2439390b15c",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-11-09",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:cb3d975dc45351beb5f09605",
+      "kickoff": "2023-11-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
+      },
+      "away_team": {
+        "id": 161670429099401450,
+        "name": "Venados FC               4-3 pen. (1-1, 0-0)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura Playoffs, Qual. Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:352dc2422cec1d9d48770f94",
+      "source_row_index": 105,
+      "source_row_sha256": "8dc4282c144367c0d95c966580df0b73fd67365513d4fcccea4e99fcd301fc9d",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -5381,56 +5381,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:970cad62669bd20979d998dd",
-      "kickoff": "2023-11-15T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura Playoffs, Quarterfinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:76695b4aa1a9740da44a3173",
-      "source_row_index": 108,
-      "source_row_sha256": "c10be4e28c6e538daa017c436c8093334bd9e10cb9edac5cf45f0c3583d15113",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2023-11-15",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:6d1f36f0a167b3ada51002d2",
       "kickoff": "2023-11-15T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -5468,6 +5418,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:23896de47a492f146afc04f3",
       "source_row_index": 109,
       "source_row_sha256": "b0858320fa7eaaba6842764a3610d9e5f34781a3aff98311974ac46da0f515ac",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2023-11-15",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:970cad62669bd20979d998dd",
+      "kickoff": "2023-11-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
+      },
+      "away_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura Playoffs, Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:76695b4aa1a9740da44a3173",
+      "source_row_index": 108,
+      "source_row_sha256": "c10be4e28c6e538daa017c436c8093334bd9e10cb9edac5cf45f0c3583d15113",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -6078,22 +6078,22 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:557d16bbf0b36f246131a2ce",
-      "kickoff": "2024-05-15T00:00:00Z",
+      "match_id": "openfootball-world:5dbc290168d14ab1c2da891a",
+      "kickoff": "2024-01-09T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "finished": true,
       "full_time_score": {
@@ -6101,68 +6101,24 @@
         "away": 1
       },
       "half_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Campéon, Final",
+      "stage": "Clausura, Matchday 1",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:cd73acadb1a945325e56c1d8",
-      "source_row_index": 122,
-      "source_row_sha256": "c4dbf7c6f3c639756a7ccd3cb7b376e7247d102b505599410c7bdb9194f4bf55",
+      "source_match_id": "europe:mex_liga_expansion:2023:aa0ca028d3885ec853aaae61",
+      "source_row_index": 125,
+      "source_row_sha256": "8dd39f9219ae2919bc482da927177bee7133fa7eda22fa8729f7a7fb326473c5",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2024-05-15",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:36f6ee17697132321fad31e7",
-      "kickoff": "2024-05-18T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 732666466062091429,
-        "name": "Cancún FC                1-3 pen. 0-0 a.e.t. (0-0)"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Campéon, Final",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:b71e08848d179ed9f12df7cb",
-      "source_row_index": 123,
-      "source_row_sha256": "598a03e594d969d86a1be63a274bc55bedc8dbb29ab8473197d4f049c3b6c119",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-05-18",
+      "match_date": "2024-01-09",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -6222,8 +6178,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:5dbc290168d14ab1c2da891a",
-      "kickoff": "2024-01-09T00:00:00Z",
+      "match_id": "openfootball-world:3a8166066c965e5ed9340155",
+      "kickoff": "2024-01-10T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -6232,17 +6188,17 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 17402348045576122,
+        "name": "Tapatío"
       },
       "away_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 2
       },
       "half_time_score": {
         "home": 0,
@@ -6256,13 +6212,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:aa0ca028d3885ec853aaae61",
-      "source_row_index": 125,
-      "source_row_sha256": "8dd39f9219ae2919bc482da927177bee7133fa7eda22fa8729f7a7fb326473c5",
+      "source_match_id": "europe:mex_liga_expansion:2023:285438e3b0d02cd7e5948d77",
+      "source_row_index": 127,
+      "source_row_sha256": "92928c59c0f7b7e55e69f48e94de6a0e9681c5159d3061c041aa6334c2e5142c",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2024-01-09",
+      "match_date": "2024-01-10",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -6309,56 +6265,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:422cf149a13e54ec6c62a7d1",
       "source_row_index": 126,
       "source_row_sha256": "bcff1fbf6794d7a2a65804664151262a0f80064116c4bebf6c8f655ef23c2d58",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-01-10",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:3a8166066c965e5ed9340155",
-      "kickoff": "2024-01-10T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:285438e3b0d02cd7e5948d77",
-      "source_row_index": 127,
-      "source_row_sha256": "92928c59c0f7b7e55e69f48e94de6a0e9681c5159d3061c041aa6334c2e5142c",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -6819,27 +6725,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c926e856482a1066da8161f7",
-      "kickoff": "2024-03-01T00:00:00Z",
+      "match_id": "openfootball-world:82ba6d0b4b4313334ac5a374",
+      "kickoff": "2024-01-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 2,
+        "away": 0
       },
       "half_time_score": {
         "home": 0,
@@ -6848,18 +6754,18 @@
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 2",
+      "stage": "Clausura, Matchday 3",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:f91d9ba664bec740ec25b37a",
-      "source_row_index": 137,
-      "source_row_sha256": "981c31aa213336e6b9d258ff62b21d266fd1fed08519803ca531428e8428df82",
+      "source_match_id": "europe:mex_liga_expansion:2023:3ad91e1ddf6b63b05528a3db",
+      "source_row_index": 139,
+      "source_row_sha256": "6c1d6e6a36581242aa1fbac883a40d1264ee69fd63abb4ec1fb79d02db14aede",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2024-03-01",
+      "match_date": "2024-01-23",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -6906,56 +6812,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:9594bf37ba24b1d6b7989232",
       "source_row_index": 138,
       "source_row_sha256": "f2e954b7f952541c32850debbcfd60d4f77a6c71ae3ae1d26409533c7c62c2b7",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-01-23",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:82ba6d0b4b4313334ac5a374",
-      "kickoff": "2024-01-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:3ad91e1ddf6b63b05528a3db",
-      "source_row_index": 139,
-      "source_row_sha256": "6c1d6e6a36581242aa1fbac883a40d1264ee69fd63abb4ec1fb79d02db14aede",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -7069,56 +6925,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f3022d8e8745644e31a2439f",
-      "kickoff": "2024-01-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:29d31ddc54f2f440eb29ab07",
-      "source_row_index": 142,
-      "source_row_sha256": "c1e6c53b6e800785ea1ceb43e02108ac075e3f82d6821c039668c70c86c1c5be",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-01-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:60f7eac7548f59cccb472371",
       "kickoff": "2024-01-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7156,6 +6962,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:13b577d30e0d69b68951eebb",
       "source_row_index": 143,
       "source_row_sha256": "16d51100f4ef38104895b4865066b060a1246bc9fc8b0769a041c55a2843dfb0",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-01-25",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:f3022d8e8745644e31a2439f",
+      "kickoff": "2024-01-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:29d31ddc54f2f440eb29ab07",
+      "source_row_index": 142,
+      "source_row_sha256": "c1e6c53b6e800785ea1ceb43e02108ac075e3f82d6821c039668c70c86c1c5be",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -7269,56 +7125,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:296747a703b3a4631bd43f55",
-      "kickoff": "2024-01-31T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 4",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:f2da8611888c7110c9e38f2f",
-      "source_row_index": 146,
-      "source_row_sha256": "27c730132d1cdcbee544095589eb06adba33e002e2d158cd6911bf150883d6ca",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-01-31",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:12284af468d0ad4b3e9f2c5f",
       "kickoff": "2024-01-31T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7356,6 +7162,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:36b99911534f98c2834eefcd",
       "source_row_index": 147,
       "source_row_sha256": "b0ad59d68845994c241f33e5a0b4574892f9f3f0494a5532d67d2bec4ea361b3",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-01-31",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:296747a703b3a4631bd43f55",
+      "kickoff": "2024-01-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:f2da8611888c7110c9e38f2f",
+      "source_row_index": 146,
+      "source_row_sha256": "27c730132d1cdcbee544095589eb06adba33e002e2d158cd6911bf150883d6ca",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -7419,56 +7275,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:a28bddf57dec97376519ed10",
-      "kickoff": "2024-02-01T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 4",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:a05ff0b46ea9cf6cb6accc88",
-      "source_row_index": 149,
-      "source_row_sha256": "e1a3f3a397bb8fe976c521bf639e0b66b8d03ba3034c80ba1ec957896a3d7d61",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-02-01",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:98789fe912855c39da8ae9cf",
       "kickoff": "2024-02-01T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7506,6 +7312,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:6db6ccb6873313b7b3615344",
       "source_row_index": 150,
       "source_row_sha256": "ef4d32bb707ad2448702e5b07ac79d55b00edfa498a221f3bf0943aa63ed9587",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-02-01",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:a28bddf57dec97376519ed10",
+      "kickoff": "2024-02-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:a05ff0b46ea9cf6cb6accc88",
+      "source_row_index": 149,
+      "source_row_sha256": "e1a3f3a397bb8fe976c521bf639e0b66b8d03ba3034c80ba1ec957896a3d7d61",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -8263,56 +8119,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:55367d3ddf09d12ccad38f71",
-      "kickoff": "2024-02-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 7",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:2eee8aa95bb84b841427703e",
-      "source_row_index": 166,
-      "source_row_sha256": "aca6b73ec013bb3332443751c825ca32d835c3a3803787c6290d0d69cb710e92",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-02-20",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:1722ba4b9ffa0ebba628dade",
       "kickoff": "2024-02-20T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8350,6 +8156,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:e30fc7ff6125c621f3061017",
       "source_row_index": 167,
       "source_row_sha256": "0a4a37cc2dee9503afc63a529d10e6348c4d9be29c690467e83804baac9e3a84",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-02-20",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:55367d3ddf09d12ccad38f71",
+      "kickoff": "2024-02-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "away_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:2eee8aa95bb84b841427703e",
+      "source_row_index": 166,
+      "source_row_sha256": "aca6b73ec013bb3332443751c825ca32d835c3a3803787c6290d0d69cb710e92",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -8613,56 +8469,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d8280c5d16301c10c9778797",
-      "kickoff": "2024-02-27T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 8",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:9a00bac1dbe63dc9c4a9fc2a",
-      "source_row_index": 173,
-      "source_row_sha256": "a59003b095892d86c7e86ff595c7f04a61e208943d8d78cf8ac3a4d4e98061ea",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-02-27",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:263e198659ab7a3f8ffb4d17",
       "kickoff": "2024-02-27T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8700,6 +8506,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:46c140cc55b2465d743d9cce",
       "source_row_index": 174,
       "source_row_sha256": "0deb4f6009704eab12b7eec866ecc4f008ff8a53612c36faaf1b77b88c319a0d",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-02-27",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:d8280c5d16301c10c9778797",
+      "kickoff": "2024-02-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:9a00bac1dbe63dc9c4a9fc2a",
+      "source_row_index": 173,
+      "source_row_sha256": "a59003b095892d86c7e86ff595c7f04a61e208943d8d78cf8ac3a4d4e98061ea",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -8863,6 +8719,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:c926e856482a1066da8161f7",
+      "kickoff": "2024-03-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "away_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:f91d9ba664bec740ec25b37a",
+      "source_row_index": 137,
+      "source_row_sha256": "981c31aa213336e6b9d258ff62b21d266fd1fed08519803ca531428e8428df82",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-01",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:fa29f9985474bae5fd7850d8",
       "kickoff": "2024-03-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8904,56 +8810,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
       "match_date": "2024-03-02",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:388828641b1485dd58f887d3",
-      "kickoff": "2024-04-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 8",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:03c409ba63587b161693f40a",
-      "source_row_index": 179,
-      "source_row_sha256": "088a9b0a8c1549f8ab9d212bcafb9b27b2f1b033437d8ce2b0b4cb08ef21a294",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-04-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -9063,56 +8919,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f10352b28d52a9342be611ae",
-      "kickoff": "2024-03-06T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 9",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:1c0b21a4f01a6054757cc23e",
-      "source_row_index": 182,
-      "source_row_sha256": "f1237a8c74322323b86be0db939d42b29cf3ccb000bdeef26740e278da8cde16",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-03-06",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:1e3b01b1d18b0376dd45b804",
       "kickoff": "2024-03-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -9163,8 +8969,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e25488eccebf9949eaed7872",
-      "kickoff": "2024-03-07T00:00:00Z",
+      "match_id": "openfootball-world:f10352b28d52a9342be611ae",
+      "kickoff": "2024-03-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -9173,20 +8979,20 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
       },
       "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "finished": true,
       "full_time_score": {
-        "home": 3,
+        "home": 2,
         "away": 0
       },
       "half_time_score": {
-        "home": 3,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -9197,13 +9003,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:c2cfabbc8849932d94e0f5ad",
-      "source_row_index": 184,
-      "source_row_sha256": "deaf450bb7aba80dd23288e7df46b99e1ea610a2cd75a31e07e5fa0b879e6743",
+      "source_match_id": "europe:mex_liga_expansion:2023:1c0b21a4f01a6054757cc23e",
+      "source_row_index": 182,
+      "source_row_sha256": "f1237a8c74322323b86be0db939d42b29cf3ccb000bdeef26740e278da8cde16",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
-      "match_date": "2024-03-07",
+      "match_date": "2024-03-06",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -9250,6 +9056,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:64ef3df4c01c9200cdea7539",
       "source_row_index": 185,
       "source_row_sha256": "879e82ce43074258a76c214eb262d7532251ac2e12e17eec33fd300b47f8e847",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-07",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:e25488eccebf9949eaed7872",
+      "kickoff": "2024-03-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "away_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:c2cfabbc8849932d94e0f5ad",
+      "source_row_index": 184,
+      "source_row_sha256": "deaf450bb7aba80dd23288e7df46b99e1ea610a2cd75a31e07e5fa0b879e6743",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -9313,56 +9169,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d1f45522780acd9c0df7a04a",
-      "kickoff": "2024-03-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 10",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:e1b1dda879aeaf6b4ae09147",
-      "source_row_index": 187,
-      "source_row_sha256": "f42247d7774c390dece0246c147ef36bc99cfd7cb93d44f32392532589371f92",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-03-12",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:15d60fc327d8cefde0cbc447",
       "kickoff": "2024-03-12T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -9400,6 +9206,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:f61b18023b70154c515ae467",
       "source_row_index": 188,
       "source_row_sha256": "9843c814fe5e914e69654a6c44bcfd47d789254e455577645fb1e8fc1a9f2f62",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-12",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:d1f45522780acd9c0df7a04a",
+      "kickoff": "2024-03-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:e1b1dda879aeaf6b4ae09147",
+      "source_row_index": 187,
+      "source_row_sha256": "f42247d7774c390dece0246c147ef36bc99cfd7cb93d44f32392532589371f92",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -9660,27 +9516,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:eda7774cfc3e8d1eea6d0c6c",
+      "match_id": "openfootball-world:0d57c38bb9d55d60518d9d78",
       "kickoff": "2024-03-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:05",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "half_time_score": {
         "home": 1,
@@ -9694,9 +9550,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:26fbac9c90d593915b3f7d95",
-      "source_row_index": 194,
-      "source_row_sha256": "713e5aea806c931fb40a163396acf2dab0dd31099cda39d53f86b02e779ad458",
+      "source_match_id": "europe:mex_liga_expansion:2023:e99be6105396e8fc0643414f",
+      "source_row_index": 196,
+      "source_row_sha256": "6853ebca12188cb5d00ffeb843a35ee5cf5665928c97220827f0bafc77119790",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -9760,27 +9616,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:0d57c38bb9d55d60518d9d78",
+      "match_id": "openfootball-world:eda7774cfc3e8d1eea6d0c6c",
       "kickoff": "2024-03-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:05",
+      "local_kickoff_time": "17:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 2,
+        "away": 0
       },
       "half_time_score": {
         "home": 1,
@@ -9794,13 +9650,60 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:e99be6105396e8fc0643414f",
-      "source_row_index": 196,
-      "source_row_sha256": "6853ebca12188cb5d00ffeb843a35ee5cf5665928c97220827f0bafc77119790",
+      "source_match_id": "europe:mex_liga_expansion:2023:26fbac9c90d593915b3f7d95",
+      "source_row_index": 194,
+      "source_row_sha256": "713e5aea806c931fb40a163396acf2dab0dd31099cda39d53f86b02e779ad458",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
       "match_date": "2024-03-19",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:4a796a331c701fcc11161eda",
+      "kickoff": "2024-03-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 754704534122379098,
+        "name": "Cimarrones de Sonora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Clausura, Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:4c1cf953c192fe6a9f40a7c4",
+      "source_row_index": 198,
+      "source_row_sha256": "07689ac401855f756ae4461455e50188cc3eb33cceb1af20d2b376b541ebdfc2",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-20",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -9847,53 +9750,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:f9793632bf1595703836f06b",
       "source_row_index": 197,
       "source_row_sha256": "07aa33e8bbea884fcea65d605d63031dff39e31b76f0b143994e68e59de7cf31",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-03-20",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:4a796a331c701fcc11161eda",
-      "kickoff": "2024-03-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 754704534122379098,
-        "name": "Cimarrones de Sonora"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "COMPLETE",
-      "stage": "Clausura, Matchday 11",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:4c1cf953c192fe6a9f40a7c4",
-      "source_row_index": 198,
-      "source_row_sha256": "07689ac401855f756ae4461455e50188cc3eb33cceb1af20d2b376b541ebdfc2",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -10107,56 +9963,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:32c7dcd441377505dc28b6fb",
-      "kickoff": "2024-03-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 12",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:4e5a6ddd2e4ab251645c9459",
-      "source_row_index": 203,
-      "source_row_sha256": "bae31ab9fc95c28d7a4d58ab4c12552ba2844e12f6965bc5eb4a0d6cf48bf236",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-03-23",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:2ea1d2300037f785e1b387b9",
       "kickoff": "2024-03-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -10194,6 +10000,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:f540b8c14f840209a09ef87f",
       "source_row_index": 204,
       "source_row_sha256": "d36021553ba17619bd55a22eeab7506e1f1f574740effbea2867dcbd1f426524",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-23",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:32c7dcd441377505dc28b6fb",
+      "kickoff": "2024-03-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "away_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:4e5a6ddd2e4ab251645c9459",
+      "source_row_index": 203,
+      "source_row_sha256": "bae31ab9fc95c28d7a4d58ab4c12552ba2844e12f6965bc5eb4a0d6cf48bf236",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -10354,56 +10210,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:72be141b98d0b8e51058f9c4",
-      "kickoff": "2024-03-26T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 13",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:fad8bd1e6890000787548d73",
-      "source_row_index": 208,
-      "source_row_sha256": "772cb4106e697613b4274da50d8a9fec396c0c440e1fc8451a08097ea3a36f1f",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-03-26",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:1143da61ad092489ee18e6d5",
       "kickoff": "2024-03-26T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -10441,6 +10247,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:eec414cc6da616db8df6df4e",
       "source_row_index": 209,
       "source_row_sha256": "1e5fc1f82d452f56f96baea5486729fa53e61ae7a2dd2715e7473f04551845eb",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-03-26",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:72be141b98d0b8e51058f9c4",
+      "kickoff": "2024-03-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:fad8bd1e6890000787548d73",
+      "source_row_index": 208,
+      "source_row_sha256": "772cb4106e697613b4274da50d8a9fec396c0c440e1fc8451a08097ea3a36f1f",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -10704,40 +10560,43 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:a125bdce26686a197408f2ec",
+      "match_id": "openfootball-world:6ca89cc1634e0d1ecf6c0fda",
       "kickoff": "2024-04-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:05",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
       },
       "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 3
       },
-      "half_time_score": null,
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
       "goals": [],
       "goal_minutes": [],
-      "goal_timeline_status": "COMPLETE",
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
       "stage": "Clausura, Matchday 14",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:5f67a8cc85f8564707b5b190",
-      "source_row_index": 215,
-      "source_row_sha256": "f7ca835beb626b690a7145fc305dd573c731d4e464d946e3292c7b4e59e4590e",
+      "source_match_id": "europe:mex_liga_expansion:2023:f899e989e8c8b898116d51f1",
+      "source_row_index": 217,
+      "source_row_sha256": "142eeab4547208c1963032524b99bfa4112fa6a6d912c7a8190754e1e9154e1e",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -10801,43 +10660,40 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:6ca89cc1634e0d1ecf6c0fda",
+      "match_id": "openfootball-world:a125bdce26686a197408f2ec",
       "kickoff": "2024-04-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:05",
+      "local_kickoff_time": "17:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2023,
       "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 17402348045576122,
+        "name": "Tapatío"
       },
       "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 3
-      },
-      "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 0
       },
+      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "goal_timeline_status": "COMPLETE",
       "stage": "Clausura, Matchday 14",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:f899e989e8c8b898116d51f1",
-      "source_row_index": 217,
-      "source_row_sha256": "142eeab4547208c1963032524b99bfa4112fa6a6d912c7a8190754e1e9154e1e",
+      "source_match_id": "europe:mex_liga_expansion:2023:5f67a8cc85f8564707b5b190",
+      "source_row_index": 215,
+      "source_row_sha256": "f7ca835beb626b690a7145fc305dd573c731d4e464d946e3292c7b4e59e4590e",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -11051,6 +10907,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:388828641b1485dd58f887d3",
+      "kickoff": "2024-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:03c409ba63587b161693f40a",
+      "source_row_index": 179,
+      "source_row_sha256": "088a9b0a8c1549f8ab9d212bcafb9b27b2f1b033437d8ce2b0b4cb08ef21a294",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-04-05",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:5d3f1a83f14792a4d90ad48d",
       "kickoff": "2024-04-09T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -11251,56 +11157,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:ee38c1b6cc8a96f30d487b9f",
-      "kickoff": "2024-04-11T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 15",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:c830534a5b7b62f0d37bd79d",
-      "source_row_index": 226,
-      "source_row_sha256": "a4abe1ab53140862ea85079fd3db7b68557fd03d9f2baf504b45e3603ce85370",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-04-11",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:179913a2f53d1e03cfabec78",
       "kickoff": "2024-04-11T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -11338,6 +11194,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:dab00bf27fa34bc6c210cab8",
       "source_row_index": 227,
       "source_row_sha256": "657f0d8dab03bd4c350890e89bd4ace8674c4bafa8536257a212e5e7a58c25b2",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-04-11",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:ee38c1b6cc8a96f30d487b9f",
+      "kickoff": "2024-04-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:c830534a5b7b62f0d37bd79d",
+      "source_row_index": 226,
+      "source_row_sha256": "a4abe1ab53140862ea85079fd3db7b68557fd03d9f2baf504b45e3603ce85370",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -11401,50 +11307,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c3a62358be295482cefdece9",
-      "kickoff": "2024-04-17T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "away_team": {
-        "id": 773238742621970752,
-        "name": "Cimarrones de Sonora     6-5 pen. (1-1, 0-0)"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura Playoffs, Qual. Round 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:b398871a8c4d1ec089b7d03c",
-      "source_row_index": 229,
-      "source_row_sha256": "ebe30b1f3f7e3143fbf926205069d6e221aa18e4f1d1eb9096185574a8c2db1b",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-04-17",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:9d83bd742a3cfcad033eb482",
       "kickoff": "2024-04-17T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -11482,6 +11344,50 @@
       "source_match_id": "europe:mex_liga_expansion:2023:c0d7b2f9be095843a51d3df0",
       "source_row_index": 230,
       "source_row_sha256": "fb0d216bc02e1f804ca4f0ab3b79ae35388f1b63817ec79477b7060c415fe719",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-04-17",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c3a62358be295482cefdece9",
+      "kickoff": "2024-04-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "away_team": {
+        "id": 773238742621970752,
+        "name": "Cimarrones de Sonora     6-5 pen. (1-1, 0-0)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura Playoffs, Qual. Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:b398871a8c4d1ec089b7d03c",
+      "source_row_index": 229,
+      "source_row_sha256": "ebe30b1f3f7e3143fbf926205069d6e221aa18e4f1d1eb9096185574a8c2db1b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -11645,6 +11551,53 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:2e957e2eaaa30dc7195bbcdf",
+      "kickoff": "2024-04-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "away_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Clausura Playoffs, Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:8f396e2a567244aff29980e8",
+      "source_row_index": 235,
+      "source_row_sha256": "57cda5a046b921148fa4a0d8daef3ef52da441774f831e7d601213ff6b2b235a",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-04-25",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:b5294c45a2148d08aa2c9c01",
       "kickoff": "2024-04-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -11682,53 +11635,6 @@
       "source_match_id": "europe:mex_liga_expansion:2023:3a3f4c3b3303e2919b6e93ff",
       "source_row_index": 234,
       "source_row_sha256": "73b5b49ed289f03a247d9bfea7760998516a546147ce9421b5023c82349ae60c",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-04-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:2e957e2eaaa30dc7195bbcdf",
-      "kickoff": "2024-04-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "COMPLETE",
-      "stage": "Clausura Playoffs, Quarterfinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:8f396e2a567244aff29980e8",
-      "source_row_index": 235,
-      "source_row_sha256": "57cda5a046b921148fa4a0d8daef3ef52da441774f831e7d601213ff6b2b235a",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -11942,56 +11848,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f2b6ea0ecd944e501216ed63",
-      "kickoff": "2024-05-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:30",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2023,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura Playoffs, Semifinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2023:1784ce37027f6338e1cff318",
-      "source_row_index": 240,
-      "source_row_sha256": "92982aefd694aed7bb32d9f553a8b3a1278e3efa22d4dce63067c87ee9ea7ceb",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2023-24",
-      "match_date": "2024-05-02",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:94cf13fea5b42239e4e73356",
       "kickoff": "2024-05-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -12029,6 +11885,56 @@
       "source_match_id": "europe:mex_liga_expansion:2023:0a740aa5c511e186147f7e93",
       "source_row_index": 241,
       "source_row_sha256": "ff14e848a3024d22efa4f8f1fbb01d4305d0e028d76aa4fbabfdc17e4c257ef6",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-05-02",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:f2b6ea0ecd944e501216ed63",
+      "kickoff": "2024-05-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:30",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura Playoffs, Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:1784ce37027f6338e1cff318",
+      "source_row_index": 240,
+      "source_row_sha256": "92982aefd694aed7bb32d9f553a8b3a1278e3efa22d4dce63067c87ee9ea7ceb",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2023-24",
@@ -12240,6 +12146,100 @@
       "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
       "stadium_timezone_verified": false,
       "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:557d16bbf0b36f246131a2ce",
+      "kickoff": "2024-05-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Campéon, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:cd73acadb1a945325e56c1d8",
+      "source_row_index": 122,
+      "source_row_sha256": "c4dbf7c6f3c639756a7ccd3cb7b376e7247d102b505599410c7bdb9194f4bf55",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-05-15",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:36f6ee17697132321fad31e7",
+      "kickoff": "2024-05-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2023,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 732666466062091429,
+        "name": "Cancún FC                1-3 pen. 0-0 a.e.t. (0-0)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Campéon, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2023-24_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2023:b71e08848d179ed9f12df7cb",
+      "source_row_index": 123,
+      "source_row_sha256": "598a03e594d969d86a1be63a274bc55bedc8dbb29ab8473197d4f049c3b6c119",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2023-24",
+      "match_date": "2024-05-18",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
+      "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
     }
   ],
   "limitations": [
@@ -12256,5 +12256,10 @@
   "source_license": "Public Domain",
   "source_attribution": "OpenFootball world (public-domain football results)",
   "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
-  "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae"
+  "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
+  "snapshot_match_count": 246,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }

@@ -10,7 +10,7 @@
   "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
   "source_path": "2018-19/at.cup.json",
   "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f",
-  "retrieved_at_utc": "2026-12-27T22:52:34.827874+00:00",
+  "retrieved_at_utc": "2026-12-27T22:54:11.283369+00:00",
   "source_row_count": 63,
   "match_count": 63,
   "finished_count": 63,
@@ -20,6 +20,226 @@
     "invalid_score": 0
   },
   "matches": [
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:048eb530da18b1f0a591e3f3",
+      "source_row_index": 9,
+      "source_row_sha256": "ccf56d8f1f007297d348ee0f3650d42e914b575d57ca7ffa388064edf2761dc7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-20",
+      "kickoff": "2018-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 895890725292753662,
+        "name": "SC Neusiedl/See 1919"
+      },
+      "away_team": {
+        "id": 4023370770562052,
+        "name": "FC Admira Wacker"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:0b01aa7d194fd0ce6a3c822d",
+      "source_row_index": 6,
+      "source_row_sha256": "2dcb2f685575dcfdfe3061d35a08f114572bb7e825dfbbc8a16285dd0516b7d2",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-20",
+      "kickoff": "2018-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 113905279564450560,
+        "name": "WSC Hertha"
+      },
+      "away_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:2a50ebadc80e605c21c1d014",
+      "source_row_index": 5,
+      "source_row_sha256": "f9975c4682a83ab46a940be0e5093d1b2ba2347ee4111eb52d08e2edd3733714",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-20",
+      "kickoff": "2018-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 711529513107424485,
+        "name": "SC Schwaz"
+      },
+      "away_team": {
+        "id": 720005797253341819,
+        "name": "FC Dornbirn"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:39c7a5fc465b8b8ce3224f7c",
+      "source_row_index": 10,
+      "source_row_sha256": "2839674aba62dc33bf266556861b0990c83899fccaa2c48b37d49783af936d74",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-20",
+      "kickoff": "2018-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 249807844385850717,
+        "name": "Deutschlandsberger SC"
+      },
+      "away_team": {
+        "id": 343695493345802631,
+        "name": "SKU Amstetten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:46e74602a771153752434be1",
+      "source_row_index": 7,
+      "source_row_sha256": "f6f96a468f8366c9c5c877aae5a75c0d2533f19b4b6a6d08cd49e49ddeead149",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-20",
+      "kickoff": "2018-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 56351108881649190,
+        "name": "USV Allerheiligen"
+      },
+      "away_team": {
+        "id": 415747236473903807,
+        "name": "SV Mattersburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
     {
       "match_id": "openfootball:aut_domestic_cup_family:5761dcee191ba0c0d91c7013",
       "source_row_index": 0,
@@ -65,9 +285,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:a9940b90cfb909d818e1db14",
-      "source_row_index": 1,
-      "source_row_sha256": "7c0c61725e06fd16b0cfbd26cbb4e8cb68f48d0687c4ef0cd710df8d0ece0a04",
+      "match_id": "openfootball:aut_domestic_cup_family:6802d5eddccbbe4b7848ea08",
+      "source_row_index": 13,
+      "source_row_sha256": "3d3f8854c711b765edab0062c638c4c0aad7c84244f8e4b5d7cf505f12c4f2cb",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -79,65 +299,21 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 399779649538670514,
-        "name": "SAK Klagenfurt"
+        "id": 827120619421849544,
+        "name": "FC Kufstein"
       },
       "away_team": {
-        "id": 125134622499752130,
-        "name": "Völkermarkter ST 1868"
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
         "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:f0f3fe6343323c878db00c83",
-      "source_row_index": 2,
-      "source_row_sha256": "e0c3968fbc876333d0119f98969dbd7b7688f8908b0cfce6d329b366312844e6",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-20",
-      "kickoff": "2018-07-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 145404627171875828,
-        "name": "SVG Reichenau"
-      },
-      "away_team": {
-        "id": 99830700614529489,
-        "name": "Kapfenberger SV 1919"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
         "away": 5
       },
       "half_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 3
       },
       "goals": [],
@@ -241,9 +417,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:2a50ebadc80e605c21c1d014",
-      "source_row_index": 5,
-      "source_row_sha256": "f9975c4682a83ab46a940be0e5093d1b2ba2347ee4111eb52d08e2edd3733714",
+      "match_id": "openfootball:aut_domestic_cup_family:a9940b90cfb909d818e1db14",
+      "source_row_index": 1,
+      "source_row_sha256": "7c0c61725e06fd16b0cfbd26cbb4e8cb68f48d0687c4ef0cd710df8d0ece0a04",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -255,110 +431,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 711529513107424485,
-        "name": "SC Schwaz"
+        "id": 399779649538670514,
+        "name": "SAK Klagenfurt"
       },
       "away_team": {
-        "id": 720005797253341819,
-        "name": "FC Dornbirn"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:0b01aa7d194fd0ce6a3c822d",
-      "source_row_index": 6,
-      "source_row_sha256": "2dcb2f685575dcfdfe3061d35a08f114572bb7e825dfbbc8a16285dd0516b7d2",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-20",
-      "kickoff": "2018-07-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 113905279564450560,
-        "name": "WSC Hertha"
-      },
-      "away_team": {
-        "id": 44902237150598280,
-        "name": "LASK"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:46e74602a771153752434be1",
-      "source_row_index": 7,
-      "source_row_sha256": "f6f96a468f8366c9c5c877aae5a75c0d2533f19b4b6a6d08cd49e49ddeead149",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-20",
-      "kickoff": "2018-07-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 56351108881649190,
-        "name": "USV Allerheiligen"
-      },
-      "away_team": {
-        "id": 415747236473903807,
-        "name": "SV Mattersburg"
+        "id": 125134622499752130,
+        "name": "Völkermarkter ST 1868"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 3
+        "away": 0
       },
       "half_time_score": {
-        "home": 1,
-        "away": 2
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -403,94 +491,6 @@
       "half_time_score": {
         "home": 0,
         "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:048eb530da18b1f0a591e3f3",
-      "source_row_index": 9,
-      "source_row_sha256": "ccf56d8f1f007297d348ee0f3650d42e914b575d57ca7ffa388064edf2761dc7",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-20",
-      "kickoff": "2018-07-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 895890725292753662,
-        "name": "SC Neusiedl/See 1919"
-      },
-      "away_team": {
-        "id": 4023370770562052,
-        "name": "FC Admira Wacker"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:39c7a5fc465b8b8ce3224f7c",
-      "source_row_index": 10,
-      "source_row_sha256": "2839674aba62dc33bf266556861b0990c83899fccaa2c48b37d49783af936d74",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-20",
-      "kickoff": "2018-07-20T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 249807844385850717,
-        "name": "Deutschlandsberger SC"
-      },
-      "away_team": {
-        "id": 343695493345802631,
-        "name": "SKU Amstetten"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -593,9 +593,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:6802d5eddccbbe4b7848ea08",
-      "source_row_index": 13,
-      "source_row_sha256": "3d3f8854c711b765edab0062c638c4c0aad7c84244f8e4b5d7cf505f12c4f2cb",
+      "match_id": "openfootball:aut_domestic_cup_family:f0f3fe6343323c878db00c83",
+      "source_row_index": 2,
+      "source_row_sha256": "e0c3968fbc876333d0119f98969dbd7b7688f8908b0cfce6d329b366312844e6",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -607,21 +607,21 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 827120619421849544,
-        "name": "FC Kufstein"
+        "id": 145404627171875828,
+        "name": "SVG Reichenau"
       },
       "away_team": {
-        "id": 276585465108430991,
-        "name": "Rapid Wien"
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
+        "home": 3,
         "away": 5
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 3
       },
       "goals": [],
@@ -667,6 +667,314 @@
       "half_time_score": {
         "home": 0,
         "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:091a24c0186944f74b66ab9b",
+      "source_row_index": 23,
+      "source_row_sha256": "0a71d900889b1fe4f5e2efbf3e31c2669dd3024fe2bd333280e357f8161d1422",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 764170662760631393,
+        "name": "Union Gurten"
+      },
+      "away_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:0e9409042b3a8aed6452d3c4",
+      "source_row_index": 22,
+      "source_row_sha256": "03aaf0cad1a49501bd591176da346dbfe8b962b212611ad4b1e80fbf7f369742",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 74665548723485507,
+        "name": "USV Scheiblingkirchen-Warth"
+      },
+      "away_team": {
+        "id": 8489514505483257,
+        "name": "Austria Lustenau"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:3676e87b7a9f1f5f2c5a9137",
+      "source_row_index": 26,
+      "source_row_sha256": "61e9eb51ffcafd7c1e51345b36f0d5923937f86f97cd743487e18937bb9809c7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 680695602908681809,
+        "name": "FC Lendorf"
+      },
+      "away_team": {
+        "id": 673026477942238605,
+        "name": "ASK-BSC Bruck/Leitha"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:3f7ba08322a9fd1a04081821",
+      "source_row_index": 17,
+      "source_row_sha256": "107e0aed465ceb8989183a6937912f063d562b754f3e0e3180836d690f0ddb37",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 436184161637367829,
+        "name": "ASV Siegendorf"
+      },
+      "away_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:5150075cbf7e4158f601735d",
+      "source_row_index": 19,
+      "source_row_sha256": "e13b79212965ddec30bea2d516c2ae4b4866b07909815bd078ea0cc12eb5061c",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1113518187082327564,
+        "name": "SC Team Wiener Linien"
+      },
+      "away_team": {
+        "id": 117111182893209150,
+        "name": "FC Wacker Innsbruck"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:594e6b6f184b35aa531642cf",
+      "source_row_index": 27,
+      "source_row_sha256": "54d9d66dc49ebcb6e4cc9a174410c9e8cf3293668e2a2c424a82d2c35f02aeaa",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 783813305241896168,
+        "name": "FC Pinzgau Saalfelden"
+      },
+      "away_team": {
+        "id": 182662178885322203,
+        "name": "SV Straßwalchen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:72bd1aff5672f7308b7d9db4",
+      "source_row_index": 21,
+      "source_row_sha256": "b3a0186965cd9b71fb2bc55bcca86c072b446dab81538d1a8975a043315dbec6",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1015048931959890996,
+        "name": "ATSV Stadl-Paura"
+      },
+      "away_team": {
+        "id": 522258131590448493,
+        "name": "FC Blau Weiß Linz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -769,9 +1077,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:3f7ba08322a9fd1a04081821",
-      "source_row_index": 17,
-      "source_row_sha256": "107e0aed465ceb8989183a6937912f063d562b754f3e0e3180836d690f0ddb37",
+      "match_id": "openfootball:aut_domestic_cup_family:9286f0dfa75bcfd21633fe7b",
+      "source_row_index": 25,
+      "source_row_sha256": "2bd0cbbb46bfcb3eac2b2b313098c69d6f59d5ad1659304e0b56294c7e6653a2",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -783,286 +1091,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 436184161637367829,
-        "name": "ASV Siegendorf"
+        "id": 221884070584518064,
+        "name": "FCM Traiskirchen"
       },
       "away_team": {
-        "id": 633601088870222185,
-        "name": "Sturm Graz"
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 0,
         "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:e01755bc6f04571b0b40377b",
-      "source_row_index": 18,
-      "source_row_sha256": "3566ca7582ba043b3ad5636eee32fd9f265e01916c8b7364cc2a63453465e1e4",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 40883273487260789,
-        "name": "FC Kitzbühel"
-      },
-      "away_team": {
-        "id": 1145779769086631408,
-        "name": "SV Lafnitz"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:5150075cbf7e4158f601735d",
-      "source_row_index": 19,
-      "source_row_sha256": "e13b79212965ddec30bea2d516c2ae4b4866b07909815bd078ea0cc12eb5061c",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1113518187082327564,
-        "name": "SC Team Wiener Linien"
-      },
-      "away_team": {
-        "id": 117111182893209150,
-        "name": "FC Wacker Innsbruck"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:ea82ea27be08c9d4870b6286",
-      "source_row_index": 20,
-      "source_row_sha256": "99123b253dde0e54bea29980ceb38537c2ef93e3847de33e381af20f312034ad",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 607400666914528628,
-        "name": "VfB Hohenems"
-      },
-      "away_team": {
-        "id": 496209131603063628,
-        "name": "Floridsdorfer AC"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 5
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 4
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:72bd1aff5672f7308b7d9db4",
-      "source_row_index": 21,
-      "source_row_sha256": "b3a0186965cd9b71fb2bc55bcca86c072b446dab81538d1a8975a043315dbec6",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1015048931959890996,
-        "name": "ATSV Stadl-Paura"
-      },
-      "away_team": {
-        "id": 522258131590448493,
-        "name": "FC Blau Weiß Linz"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
       },
       "half_time_score": {
         "home": 0,
         "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:0e9409042b3a8aed6452d3c4",
-      "source_row_index": 22,
-      "source_row_sha256": "03aaf0cad1a49501bd591176da346dbfe8b962b212611ad4b1e80fbf7f369742",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 74665548723485507,
-        "name": "USV Scheiblingkirchen-Warth"
-      },
-      "away_team": {
-        "id": 8489514505483257,
-        "name": "Austria Lustenau"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:091a24c0186944f74b66ab9b",
-      "source_row_index": 23,
-      "source_row_sha256": "0a71d900889b1fe4f5e2efbf3e31c2669dd3024fe2bd333280e357f8161d1422",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 764170662760631393,
-        "name": "Union Gurten"
-      },
-      "away_team": {
-        "id": 219386532796992599,
-        "name": "Wolfsberger AC"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1121,9 +1165,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:9286f0dfa75bcfd21633fe7b",
-      "source_row_index": 25,
-      "source_row_sha256": "2bd0cbbb46bfcb3eac2b2b313098c69d6f59d5ad1659304e0b56294c7e6653a2",
+      "match_id": "openfootball:aut_domestic_cup_family:e01755bc6f04571b0b40377b",
+      "source_row_index": 18,
+      "source_row_sha256": "3566ca7582ba043b3ad5636eee32fd9f265e01916c8b7364cc2a63453465e1e4",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -1135,110 +1179,110 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 221884070584518064,
-        "name": "FCM Traiskirchen"
+        "id": 40883273487260789,
+        "name": "FC Kitzbühel"
       },
       "away_team": {
-        "id": 250466152160841128,
-        "name": "SK Austria Klagenfurt"
+        "id": 1145779769086631408,
+        "name": "SV Lafnitz"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:3676e87b7a9f1f5f2c5a9137",
-      "source_row_index": 26,
-      "source_row_sha256": "61e9eb51ffcafd7c1e51345b36f0d5923937f86f97cd743487e18937bb9809c7",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 680695602908681809,
-        "name": "FC Lendorf"
-      },
-      "away_team": {
-        "id": 673026477942238605,
-        "name": "ASK-BSC Bruck/Leitha"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:594e6b6f184b35aa531642cf",
-      "source_row_index": 27,
-      "source_row_sha256": "54d9d66dc49ebcb6e4cc9a174410c9e8cf3293668e2a2c424a82d2c35f02aeaa",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-21",
-      "kickoff": "2018-07-21T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 783813305241896168,
-        "name": "FC Pinzgau Saalfelden"
-      },
-      "away_team": {
-        "id": 182662178885322203,
-        "name": "SV Straßwalchen"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 0
-      },
-      "half_time_score": {
         "home": 2,
-        "away": 0
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:ea82ea27be08c9d4870b6286",
+      "source_row_index": 20,
+      "source_row_sha256": "99123b253dde0e54bea29980ceb38537c2ef93e3847de33e381af20f312034ad",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-21",
+      "kickoff": "2018-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 607400666914528628,
+        "name": "VfB Hohenems"
+      },
+      "away_team": {
+        "id": 496209131603063628,
+        "name": "Floridsdorfer AC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:c9130660f8c2228479054a2c",
+      "source_row_index": 30,
+      "source_row_sha256": "c5994284aee678913a3095c3a7e77c0de663b09b6b614fe0f90b58c851c2e57e",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-07-22",
+      "kickoff": "2018-07-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1100379130106114124,
+        "name": "FV Austria XIII"
+      },
+      "away_team": {
+        "id": 392735242655876969,
+        "name": "Austria Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1327,50 +1371,6 @@
       "half_time_score": {
         "home": 0,
         "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 1",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:c9130660f8c2228479054a2c",
-      "source_row_index": 30,
-      "source_row_sha256": "c5994284aee678913a3095c3a7e77c0de663b09b6b614fe0f90b58c851c2e57e",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-07-22",
-      "kickoff": "2018-07-22T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1100379130106114124,
-        "name": "FV Austria XIII"
-      },
-      "away_team": {
-        "id": 392735242655876969,
-        "name": "Austria Wien"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -1558,94 +1558,6 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:64cfe4955b0c63458e5284dd",
-      "source_row_index": 35,
-      "source_row_sha256": "944ea06063dea1f4a38102ad88b4678105e28ee4dffcdea8cb635e1c1c1d6fe1",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-09-25",
-      "kickoff": "2018-09-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 219386532796992599,
-        "name": "Wolfsberger AC"
-      },
-      "away_team": {
-        "id": 250466152160841128,
-        "name": "SK Austria Klagenfurt"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:a9df320cf97254c58c009f32",
-      "source_row_index": 36,
-      "source_row_sha256": "b514a418c45f98d29b9096917a1e2eace2c36281e603fcb02ce31fb9e012e683",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-09-25",
-      "kickoff": "2018-09-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 1107914718213301298,
-        "name": "Union Vöcklamarkt"
-      },
-      "away_team": {
-        "id": 614994804098265660,
-        "name": "SV Ried"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
       "match_id": "openfootball:aut_domestic_cup_family:6153d0d0da659ef4ddc4f94a",
       "source_row_index": 37,
       "source_row_sha256": "00ba65012bed2db8b0570a35b6c10a84784cdd71cc52214a949524ada0eb76f3",
@@ -1715,6 +1627,50 @@
       "finished": true,
       "full_time_score": {
         "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:64cfe4955b0c63458e5284dd",
+      "source_row_index": 35,
+      "source_row_sha256": "944ea06063dea1f4a38102ad88b4678105e28ee4dffcdea8cb635e1c1c1d6fe1",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-09-25",
+      "kickoff": "2018-09-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
         "away": 0
       },
       "half_time_score": {
@@ -1819,124 +1775,36 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:5f2bb1c5620f5f59eb7beedf",
-      "source_row_index": 41,
-      "source_row_sha256": "4a0538651475336c883f2548f4f3515ef40570d85db452de9d1853d95a11989c",
+      "match_id": "openfootball:aut_domestic_cup_family:a9df320cf97254c58c009f32",
+      "source_row_index": 36,
+      "source_row_sha256": "b514a418c45f98d29b9096917a1e2eace2c36281e603fcb02ce31fb9e012e683",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
       "season": 2018,
-      "match_date": "2018-09-26",
-      "kickoff": "2018-09-26T00:00:00Z",
+      "match_date": "2018-09-25",
+      "kickoff": "2018-09-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 147368524888203557,
-        "name": "FC Stadlau"
+        "id": 1107914718213301298,
+        "name": "Union Vöcklamarkt"
       },
       "away_team": {
-        "id": 99830700614529489,
-        "name": "Kapfenberger SV 1919"
+        "id": 614994804098265660,
+        "name": "SV Ried"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 0,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:568b57adc89eb00c8a3aca7c",
-      "source_row_index": 42,
-      "source_row_sha256": "7d51afb90870dbd45ce91d080bf8f59c18ab1bf6690fa0a950561b5e1e73d9a6",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-09-26",
-      "kickoff": "2018-09-26T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 415747236473903807,
-        "name": "SV Mattersburg"
-      },
-      "away_team": {
-        "id": 276585465108430991,
-        "name": "Rapid Wien"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
         "away": 1
       },
       "half_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round 2",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
-      "match_id": "openfootball:aut_domestic_cup_family:f1c77ff6d8d4aba8fa9e063d",
-      "source_row_index": 43,
-      "source_row_sha256": "ca52b4818625eab1148c8cac49314d5b00d01803ebbb2628c8e544cbc5b85801",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2018-09-26",
-      "kickoff": "2018-09-26T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 783813305241896168,
-        "name": "FC Pinzgau Saalfelden"
-      },
-      "away_team": {
-        "id": 243617835299176543,
-        "name": "SKN St. Pölten"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 5
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -1995,9 +1863,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:86f17bd4d890c3c7f31ed38a",
-      "source_row_index": 45,
-      "source_row_sha256": "95b5da8a46b1e3426cd53e67886572026aa056d828d8d63d7a57c06994d645b1",
+      "match_id": "openfootball:aut_domestic_cup_family:568b57adc89eb00c8a3aca7c",
+      "source_row_index": 42,
+      "source_row_sha256": "7d51afb90870dbd45ce91d080bf8f59c18ab1bf6690fa0a950561b5e1e73d9a6",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -2009,22 +1877,66 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 895890725292753662,
-        "name": "SC Neusiedl/See 1919"
+        "id": 415747236473903807,
+        "name": "SV Mattersburg"
       },
       "away_team": {
-        "id": 117111182893209150,
-        "name": "FC Wacker Innsbruck"
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 3
+        "away": 1
       },
       "half_time_score": {
         "home": 1,
-        "away": 3
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:5f2bb1c5620f5f59eb7beedf",
+      "source_row_index": 41,
+      "source_row_sha256": "4a0538651475336c883f2548f4f3515ef40570d85db452de9d1853d95a11989c",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-09-26",
+      "kickoff": "2018-09-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 147368524888203557,
+        "name": "FC Stadlau"
+      },
+      "away_team": {
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -2083,6 +1995,50 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
+      "match_id": "openfootball:aut_domestic_cup_family:86f17bd4d890c3c7f31ed38a",
+      "source_row_index": 45,
+      "source_row_sha256": "95b5da8a46b1e3426cd53e67886572026aa056d828d8d63d7a57c06994d645b1",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-09-26",
+      "kickoff": "2018-09-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 895890725292753662,
+        "name": "SC Neusiedl/See 1919"
+      },
+      "away_team": {
+        "id": 117111182893209150,
+        "name": "FC Wacker Innsbruck"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
       "match_id": "openfootball:aut_domestic_cup_family:c6beff052b0492ef0cc9ae7b",
       "source_row_index": 47,
       "source_row_sha256": "7c91f6ffc5b8a9346414270c4cb549773cbef80acd47ae2329c759acbbaaf227",
@@ -2127,42 +2083,42 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:c3d9246ae3eaf3f2d9f62fae",
-      "source_row_index": 48,
-      "source_row_sha256": "8d896f7042cd99e162a9ee7aa568363f214cf964c6984437791104872e87ab0a",
+      "match_id": "openfootball:aut_domestic_cup_family:f1c77ff6d8d4aba8fa9e063d",
+      "source_row_index": 43,
+      "source_row_sha256": "ca52b4818625eab1148c8cac49314d5b00d01803ebbb2628c8e544cbc5b85801",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
       "season": 2018,
-      "match_date": "2018-10-30",
-      "kickoff": "2018-10-30T00:00:00Z",
+      "match_date": "2018-09-26",
+      "kickoff": "2018-09-26T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 392735242655876969,
-        "name": "Austria Wien"
+        "id": 783813305241896168,
+        "name": "FC Pinzgau Saalfelden"
       },
       "away_team": {
-        "id": 496209131603063628,
-        "name": "Floridsdorfer AC"
+        "id": 243617835299176543,
+        "name": "SKN St. Pölten"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 1
+        "home": 0,
+        "away": 5
       },
       "half_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 0,
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
       "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Round of 16",
+      "stage": "Round 2",
       "source_provider": "OpenFootballJSON",
       "source_license": "Public Domain",
       "source_attribution": "OpenFootball football.json (public-domain dataset)",
@@ -2215,36 +2171,36 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:8b3375c54571c34a1bc314ab",
-      "source_row_index": 50,
-      "source_row_sha256": "0ec5f48aea698a1fdd80d2bf7c3ffe134b31c69a54deb64d8031381934530b97",
+      "match_id": "openfootball:aut_domestic_cup_family:c3d9246ae3eaf3f2d9f62fae",
+      "source_row_index": 48,
+      "source_row_sha256": "8d896f7042cd99e162a9ee7aa568363f214cf964c6984437791104872e87ab0a",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
       "season": 2018,
-      "match_date": "2018-10-31",
-      "kickoff": "2018-10-31T00:00:00Z",
+      "match_date": "2018-10-30",
+      "kickoff": "2018-10-30T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 1075290607092748754,
-        "name": "SCR Altach"
+        "id": 392735242655876969,
+        "name": "Austria Wien"
       },
       "away_team": {
-        "id": 44902237150598280,
-        "name": "LASK"
+        "id": 496209131603063628,
+        "name": "Floridsdorfer AC"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 3
+        "home": 3,
+        "away": 1
       },
       "half_time_score": {
-        "home": 0,
-        "away": 2
+        "home": 2,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -2303,9 +2259,9 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:feaa477b7832e7357f95250b",
-      "source_row_index": 52,
-      "source_row_sha256": "3687dd9eb8cbb731134039a827112248aecc189585297b5712d96d938af1babe",
+      "match_id": "openfootball:aut_domestic_cup_family:8b3375c54571c34a1bc314ab",
+      "source_row_index": 50,
+      "source_row_sha256": "0ec5f48aea698a1fdd80d2bf7c3ffe134b31c69a54deb64d8031381934530b97",
       "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
       "competition_name": "Austrian domestic cup competitions",
       "provider_season": "2018-19",
@@ -2317,22 +2273,22 @@
       "stadium_timezone_verified": false,
       "t10_eligible": false,
       "home_team": {
-        "id": 1145779769086631408,
-        "name": "SV Lafnitz"
+        "id": 1075290607092748754,
+        "name": "SCR Altach"
       },
       "away_team": {
-        "id": 243617835299176543,
-        "name": "SKN St. Pölten"
+        "id": 44902237150598280,
+        "name": "LASK"
       },
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "finished": true,
       "full_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 3
       },
       "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -2421,6 +2377,50 @@
       "half_time_score": {
         "home": 0,
         "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:feaa477b7832e7357f95250b",
+      "source_row_index": 52,
+      "source_row_sha256": "3687dd9eb8cbb731134039a827112248aecc189585297b5712d96d938af1babe",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2018-10-31",
+      "kickoff": "2018-10-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1145779769086631408,
+        "name": "SV Lafnitz"
+      },
+      "away_team": {
+        "id": 243617835299176543,
+        "name": "SKN St. Pölten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -2655,50 +2655,6 @@
       "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
     },
     {
-      "match_id": "openfootball:aut_domestic_cup_family:6168482a5a02c449ae6f8f84",
-      "source_row_index": 60,
-      "source_row_sha256": "b405658f03bd4954b774ada1ab35484605482e5003f885aa47e702df13bc0fcc",
-      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-      "competition_name": "Austrian domestic cup competitions",
-      "provider_season": "2018-19",
-      "season": 2018,
-      "match_date": "2019-04-03",
-      "kickoff": "2019-04-03T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "stadium_timezone_verified": false,
-      "t10_eligible": false,
-      "home_team": {
-        "id": 44902237150598280,
-        "name": "LASK"
-      },
-      "away_team": {
-        "id": 276585465108430991,
-        "name": "Rapid Wien"
-      },
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
-      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
-      "stage": "Semifinals",
-      "source_provider": "OpenFootballJSON",
-      "source_license": "Public Domain",
-      "source_attribution": "OpenFootball football.json (public-domain dataset)",
-      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
-      "source_path": "2018-19/at.cup.json",
-      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
-    },
-    {
       "match_id": "openfootball:aut_domestic_cup_family:2600e51f111e5477ba299421",
       "source_row_index": 61,
       "source_row_sha256": "383c0ff56d412883566ceb7de384ec765db600eeb4a2bde951c23835e2b6a0c2",
@@ -2729,6 +2685,50 @@
       "half_time_score": {
         "home": 0,
         "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Semifinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json",
+      "source_path": "2018-19/at.cup.json",
+      "source_file_sha256": "ab9361531ab645e8bd23de62c1d2dff3c009e00531ff41554ff107108495b92f"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:6168482a5a02c449ae6f8f84",
+      "source_row_index": 60,
+      "source_row_sha256": "b405658f03bd4954b774ada1ab35484605482e5003f885aa47e702df13bc0fcc",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2018-19",
+      "season": 2018,
+      "match_date": "2019-04-03",
+      "kickoff": "2019-04-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -2792,5 +2792,10 @@
     "No goal minutes or scoring-side events; draw behavior remains UNKNOWN.",
     "Team identities are competition-scoped name keys, not provider-native IDs.",
     "No player, lineup, injury, coach, tactical, xG or shot data."
-  ]
+  ],
+  "snapshot_match_count": 63,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }
