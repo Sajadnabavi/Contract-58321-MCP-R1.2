@@ -217,7 +217,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "run1_feature_coverage": "AVAILABLE" if amd272_run1_features else "UNKNOWN",
         "run2l_feature_coverage": "AVAILABLE" if amd272_run2l_features else "UNKNOWN",
         "league_home_advantage_context": (
-            asof_league_context(snapshot.get("matches", []), kickoff.isoformat())
+            asof_league_context(history_snapshot.get("matches", []), kickoff.isoformat())
             if provider == "openligadb" else
             {"status":"UNKNOWN_PROVIDER_DID_NOT_SUPPLY_LEAGUE_MATCH_SNAPSHOT",
              "home_advantage_ratio":None}
@@ -238,8 +238,13 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "home_goal_timeline": goal_timeline_metrics(h2),
             "away_goal_timeline": goal_timeline_metrics(a2),
         },
-        "numeric_forecast_consumer": "NOT_APPLIED_NO_VALIDATED_CHRONOLOGICAL_COEFFICIENTS",
-        "home_advantage": "UNKNOWN_NO_VALIDATED_HOME_ADVANTAGE_COEFFICIENT",
+        "numeric_forecast_consumer": (
+            "CALIBRATED_RESULTS_ONLY_CANDIDATE_CONSUMED" if
+            amd272_run1_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE" and
+            amd272_run2l_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+            else "NOT_APPLIED_NO_ACCEPTED_FROZEN_REGISTRY"
+        ),
+        "home_advantage": "ASOF_LEAGUE_FEATURE_INCLUDED_IN_CANDIDATE_FEATURE_VECTOR_NOT_A_STANDALONE_UNCALIBRATED_MULTIPLIER",
         "lineup_player_coach_effects": "UNKNOWN_NOT_SUPPLIED_BY_RESULTS_PROVIDER",
         "release_status": "BLOCKED_DIAGNOSTICS_ONLY",
     }
