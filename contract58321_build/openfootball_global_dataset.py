@@ -34,6 +34,8 @@ FILE_COMPETITIONS = {
     "ma.1.json": "MAR_BOTOLA",
     "uefa.cl.json": "UEFA_CHAMPIONS_LEAGUE",
     "copa.l.json": "CONMEBOL_LIBERTADORES",
+    "at.cup.json": "AUT_DOMESTIC_CUP_FAMILY",
+    "de.cup.json": "GER_DOMESTIC_CUP_FAMILY",
 }
 COMPETITION_NAMES = {
     "ENG_L1": "English League One",
@@ -53,6 +55,8 @@ COMPETITION_NAMES = {
     "MAR_BOTOLA": "Morocco Botola Pro",
     "UEFA_CHAMPIONS_LEAGUE": "UEFA Champions League",
     "CONMEBOL_LIBERTADORES": "CONMEBOL Libertadores",
+    "AUT_DOMESTIC_CUP_FAMILY": "Austrian domestic cup competitions",
+    "GER_DOMESTIC_CUP_FAMILY": "German domestic cup competitions",
 }
 
 
