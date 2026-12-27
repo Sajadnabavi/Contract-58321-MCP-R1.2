@@ -33,6 +33,8 @@ jobs:
         run: python -m pip install -r contract58321_build/requirements.txt
       - name: Acquire CC BY 4.0 historical matches
         run: python contract58321_build/football_charts_competition_dataset.py
+      - name: Acquire public-domain OpenFootball global competitions
+        run: python contract58321_build/openfootball_global_dataset.py
       - name: Acquire bounded free API season results (no key; max 25 requests/day)
         run: python contract58321_build/multi_region_competition_sources.py --budget 24
       - name: Compile historical importer and training pipeline
@@ -41,6 +43,7 @@ jobs:
           contract58321_build/football_charts_competition_dataset.py
           contract58321_build/contract58321_chronological_calibration.py
           contract58321_build/run_amd274_global_training.py
+          contract58321_build/openfootball_global_dataset.py
       - name: Run independent historical Run1 and Run2-L diagnostics
         run: python contract58321_build/run_amd274_global_training.py
       - name: Verify release remains blocked
@@ -63,6 +66,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f contract58321_build/data/football_charts_global
           git add -f contract58321_build/data/football_charts_global_report.json
+          git add -f contract58321_build/data/openfootball_global
+          git add -f contract58321_build/data/openfootball_global_report.json
           git add -f contract58321_build/data/amd274/global-training-diagnostics.json
           if git diff --cached --quiet; then
             echo "No new CC BY data or diagnostics to commit."
