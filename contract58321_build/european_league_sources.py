@@ -12,6 +12,7 @@ import json
 import re
 import urllib.error
 import urllib.request
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
@@ -183,6 +184,72 @@ def discover_openligadb(catalog: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def acquire_openligadb_history(catalog: Mapping[str, Any], output_dir: Path,
+                               seasons: range, discovery: Mapping[str, Any]) -> dict[str, Any]:
+    """Acquire alias-matched national top-flight seasons; preserve unresolved as unknown."""
+    from contract58321_openligadb import fetch_league_matches
+
+    candidates=discovery.get("association_candidates") or {}
+    owners: dict[tuple[str,str], set[str]] = {}
+    selected: dict[str, dict[int, dict[str, Any]]] = {}
+    for row in catalog.get("associations", []):
+        code=row["association_code"]
+        selected[code]={}
+        for item in candidates.get(code, []):
+            try:
+                season=int(item.get("season"))
+            except (TypeError,ValueError):
+                continue
+            if season not in seasons:
+                continue
+            selected[code].setdefault(season,item)
+            if selected[code][season] != item:
+                # A second distinct competition candidate makes this season ambiguous.
+                selected[code][season]={"_ambiguous":True}
+            shortcut=str(item.get("league_shortcut") or "")
+            if shortcut:
+                owners.setdefault((shortcut,str(season)),set()).add(code)
+    results={}
+    for code, by_season in selected.items():
+        results[code]={}
+        for season,item in sorted(by_season.items()):
+            if item.get("_ambiguous"):
+                results[code][str(season)]={"status":"BLOCKED_AMBIGUOUS_COMPETITION_MATCH"}
+                continue
+            shortcut=str(item.get("league_shortcut") or "")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",shortcut):
+                results[code][str(season)]={"status":"BLOCKED_UNSAFE_OR_UNSUPPORTED_SHORTCUT"}
+                continue
+            if owners.get((shortcut,str(season)),set()) != {code}:
+                results[code][str(season)]={"status":"BLOCKED_SHORTCUT_COLLISION",
+                                            "other_associations":sorted(owners.get((shortcut,str(season)),set()))}
+                continue
+            try:
+                snapshot=fetch_league_matches(shortcut,season)
+                # Retain exact provider team IDs; this data can be joined to the same
+                # OpenLigaDB competition at live lookup, unlike OpenFootball IDs.
+                for match in snapshot.get("matches",[]):
+                    match["association_code"]=code
+                    match["source_provider"]="OpenLigaDB"
+                    match["source_license"]="ODbL-1.0"
+                snapshot["association_code"]=code
+                snapshot["source_provider"]="OpenLigaDB"
+                target=output_dir/f"{shortcut}-{season}.json"
+                target.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",
+                                  encoding="utf-8")
+                results[code][str(season)]={
+                    "status":"ACQUIRED_UNVERIFIED_COMPETITION_IDENTITY",
+                    "match_count":snapshot.get("match_count",0),
+                    "completed_count":sum(1 for m in snapshot.get("matches",[]) if m.get("finished")),
+                    "league_shortcut":shortcut,"league_name":item.get("league_name"),
+                    "file":target.name,
+                }
+            except Exception as exc:
+                results[code][str(season)]={"status":"ACQUISITION_ERROR","reason":str(exc)}
+            time.sleep(0.12)
+    return results
+
+
 def acquire_all(catalog_path: Path, output_dir: Path,
                 seasons: range = range(2021, 2027)) -> dict[str, Any]:
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
@@ -228,8 +295,10 @@ def acquire_all(catalog_path: Path, output_dir: Path,
             result["openfootball"] = {"status": "NO_MAPPED_OPENFOOTBALL_COMPETITION"}
         results[code] = result
     odb = discover_openligadb(catalog)
+    odb_acquired = acquire_openligadb_history(catalog, output_dir, seasons, odb)
     for code, result in results.items():
         candidates = odb["association_candidates"].get(code, [])
+        result["openligadb_acquired"] = odb_acquired.get(code, {})
         result["openligadb"] = {
             "status": "UNVERIFIED_CANDIDATES_FOUND" if candidates else "NO_CANDIDATE_FOUND",
             "candidates": candidates,
@@ -273,7 +342,8 @@ def main() -> int:
         "association_count": report["association_count"],
         "openfootball_historical_leagues": sum(
             1 for x in report["associations"].values()
-            if x.get("openfootball_seasons_acquired", 0) > 0),
+            if x.get("openfootball_seasons_acquired", 0) > 0 or
+               x.get("openligadb_seasons_acquired", 0) > 0),
         "global_release_authorized": False,
         "report": str(out),
     }, ensure_ascii=False))
