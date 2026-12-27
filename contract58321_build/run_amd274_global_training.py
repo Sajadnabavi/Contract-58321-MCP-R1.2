@@ -40,6 +40,16 @@ def main() -> None:
         },
         "target_competition_ids": sorted(target_ids),
         "acquired_competition_ids": sorted(dataset_report.get("competitions", {}).keys()),
+        "api_discovery": {
+            "provider": api_progress.get("discovery", {}).get("provider"),
+            "status_by_competition": {
+                key: value.get("status")
+                for key, value in (api_progress.get("discovery", {}).get("competitions", {}) or {}).items()
+            },
+            "acquired_competition_seasons": api_acquired,
+            "daily_requests_used_today": api_progress.get("daily_requests_used_today"),
+            "authentication_mode": api_progress.get("authentication_mode", "NO_KEY_OR_NOT_RUN"),
+        },
         "model_diagnostics": {
             competition_id: models.get(competition_id, {
                 "status": "NOT_TRAINED_NO_ACQUIRED_HISTORICAL_ROWS"
