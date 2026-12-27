@@ -71,7 +71,14 @@ def normalize_openfootball(payload: Mapping[str, Any], country_code: str,
         away = str(row.get("team2") or "").strip()
         if not home or not away or _slug(home) == _slug(away):
             continue
-        ft = (row.get("score") or {}).get("ft")
+        raw_score = row.get("score")
+        if isinstance(raw_score, Mapping):
+            ft = raw_score.get("ft")
+        elif isinstance(raw_score, list):
+            # Legacy OpenFootball datasets encode full time directly as [home, away].
+            ft = raw_score
+        else:
+            ft = None
         score = None
         if isinstance(ft, list) and len(ft) == 2:
             try:
