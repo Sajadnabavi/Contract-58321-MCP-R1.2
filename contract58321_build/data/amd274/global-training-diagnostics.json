@@ -2,7 +2,7 @@
   "contract": "58321",
   "amendment": "AMD274",
   "status": "HISTORICAL_DIAGNOSTICS_ONLY_NOT_RELEASE_ELIGIBLE",
-  "generated_at_utc": "2026-12-27T22:50:53.642522+00:00",
+  "generated_at_utc": "2026-12-27T22:53:09.229922+00:00",
   "target_competition_ids": [
     "ALG_L1",
     "BRA_SERIE_A",
@@ -34,9 +34,12 @@
     "AFRICAN_FOOTBALL_LEAGUE",
     "ALG_L1",
     "ARG_PRIMERA",
+    "AUT_DOMESTIC_CUP_FAMILY",
     "BRA_SERIE_A",
     "BRA_SERIE_B",
     "CAF_CHAMPIONS_LEAGUE",
+    "CMR_ELITE1",
+    "COL_PRIMERA_A",
     "CONCACAF_CHAMPIONS_CUP",
     "CONMEBOL_LIBERTADORES",
     "CRC_PRIMERA",
@@ -80,16 +83,32 @@
     "openfootball_public_domain": {
       "repository": "https://github.com/openfootball/football.json",
       "license": "Public Domain",
-      "competition_count": 12,
-      "season_count": 39,
+      "competition_count": 15,
+      "season_count": 72,
       "acquired_paths": [
+        {
+          "path": "2010-11/en.3.json",
+          "competition_id": "ENG_L1"
+        },
+        {
+          "path": "2010-11/en.4.json",
+          "competition_id": "ENG_L2"
+        },
         {
           "path": "2011-12/en.3.json",
           "competition_id": "ENG_L1"
         },
         {
+          "path": "2011-12/en.4.json",
+          "competition_id": "ENG_L2"
+        },
+        {
           "path": "2011-12/uefa.cl.json",
           "competition_id": "UEFA_CHAMPIONS_LEAGUE"
+        },
+        {
+          "path": "2012-13/en.3.json",
+          "competition_id": "ENG_L1"
         },
         {
           "path": "2012-13/en.4.json",
@@ -116,6 +135,18 @@
           "competition_id": "ESP_SEGUNDA"
         },
         {
+          "path": "2013-14/it.2.json",
+          "competition_id": "ITA_SERIE_B"
+        },
+        {
+          "path": "2013-14/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE"
+        },
+        {
+          "path": "2014-15/en.3.json",
+          "competition_id": "ENG_L1"
+        },
+        {
           "path": "2014-15/en.4.json",
           "competition_id": "ENG_L2"
         },
@@ -124,12 +155,28 @@
           "competition_id": "ESP_SEGUNDA"
         },
         {
+          "path": "2014-15/fr.2.json",
+          "competition_id": "FRA_LIGUE2"
+        },
+        {
+          "path": "2014-15/it.2.json",
+          "competition_id": "ITA_SERIE_B"
+        },
+        {
+          "path": "2014-15/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE"
+        },
+        {
           "path": "2015-16/en.3.json",
           "competition_id": "ENG_L1"
         },
         {
           "path": "2015-16/en.4.json",
           "competition_id": "ENG_L2"
+        },
+        {
+          "path": "2015-16/es.2.json",
+          "competition_id": "ESP_SEGUNDA"
         },
         {
           "path": "2015-16/fr.2.json",
@@ -144,6 +191,14 @@
           "competition_id": "UEFA_CHAMPIONS_LEAGUE"
         },
         {
+          "path": "2016-17/es.2.json",
+          "competition_id": "ESP_SEGUNDA"
+        },
+        {
+          "path": "2016-17/fr.2.json",
+          "competition_id": "FRA_LIGUE2"
+        },
+        {
           "path": "2016-17/it.2.json",
           "competition_id": "ITA_SERIE_B"
         },
@@ -156,20 +211,64 @@
           "competition_id": "ESP_SEGUNDA"
         },
         {
+          "path": "2017-18/fr.2.json",
+          "competition_id": "FRA_LIGUE2"
+        },
+        {
           "path": "2017-18/it.2.json",
           "competition_id": "ITA_SERIE_B"
+        },
+        {
+          "path": "2017-18/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE"
         },
         {
           "path": "2018-19/ar.1.json",
           "competition_id": "ARG_PRIMERA"
         },
         {
+          "path": "2018-19/at.cup.json",
+          "competition_id": "AUT_DOMESTIC_CUP_FAMILY"
+        },
+        {
           "path": "2018-19/de.cup.json",
           "competition_id": "GER_DOMESTIC_CUP_FAMILY"
         },
         {
+          "path": "2018-19/en.3.json",
+          "competition_id": "ENG_L1"
+        },
+        {
+          "path": "2018-19/en.4.json",
+          "competition_id": "ENG_L2"
+        },
+        {
+          "path": "2018-19/es.2.json",
+          "competition_id": "ESP_SEGUNDA"
+        },
+        {
           "path": "2018-19/fr.2.json",
           "competition_id": "FRA_LIGUE2"
+        },
+        {
+          "path": "2018-19/it.2.json",
+          "competition_id": "ITA_SERIE_B"
+        },
+        {
+          "path": "2018-19/mx.1.json",
+          "competition_id": "MEX_LIGA_MX"
+        },
+        {
+          "path": "2018-19/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE"
+        },
+        {
+          "path": "2019-20/ar.1.json",
+          "competition_id": "ARG_PRIMERA"
+        },
+        {
+          "path": "2019-20/at.cup.json",
+          "competition_id": "AUT_DOMESTIC_CUP_FAMILY"
         },
         {
           "path": "2019-20/de.cup.json",
@@ -184,6 +283,14 @@
           "competition_id": "ENG_L2"
         },
         {
+          "path": "2019-20/es.2.json",
+          "competition_id": "ESP_SEGUNDA"
+        },
+        {
+          "path": "2019-20/fr.2.json",
+          "competition_id": "FRA_LIGUE2"
+        },
+        {
           "path": "2019-20/it.2.json",
           "competition_id": "ITA_SERIE_B"
         },
@@ -196,8 +303,16 @@
           "competition_id": "TUR_1_LIG"
         },
         {
+          "path": "2019-20/uefa.cl.json",
+          "competition_id": "UEFA_CHAMPIONS_LEAGUE"
+        },
+        {
           "path": "2019/br.1.json",
           "competition_id": "BRA_SERIE_A"
+        },
+        {
+          "path": "2020-21/at.cup.json",
+          "competition_id": "AUT_DOMESTIC_CUP_FAMILY"
         },
         {
           "path": "2020-21/de.cup.json",
@@ -220,8 +335,20 @@
           "competition_id": "FRA_LIGUE2"
         },
         {
+          "path": "2020-21/it.2.json",
+          "competition_id": "ITA_SERIE_B"
+        },
+        {
+          "path": "2020-21/mx.1.json",
+          "competition_id": "MEX_LIGA_MX"
+        },
+        {
           "path": "2020/br.1.json",
           "competition_id": "BRA_SERIE_A"
+        },
+        {
+          "path": "2024-25/mx.1.json",
+          "competition_id": "MEX_LIGA_MX"
         },
         {
           "path": "2024-25/uefa.cl.json",
@@ -232,8 +359,16 @@
           "competition_id": "ARG_PRIMERA"
         },
         {
+          "path": "2025/co.1.json",
+          "competition_id": "COL_PRIMERA_A"
+        },
+        {
           "path": "2025/copa.l.json",
           "competition_id": "CONMEBOL_LIBERTADORES"
+        },
+        {
+          "path": "2025/mls.json",
+          "competition_id": "USA_MLS"
         },
         {
           "path": "2026/br.1.json",
@@ -252,279 +387,16 @@
         "ITA_SERIE_B",
         "MAR_BOTOLA"
       ],
-      "unmapped_target_competition_ids": [
-        "AUT_DOMESTIC_CUP_FAMILY",
-        "COL_PRIMERA_A",
-        "USA_MLS"
-      ],
-      "source_errors": [
-        {
-          "path": "2010-11/en.3.json",
-          "competition_id": "ENG_L1",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2010-11/en.3.json"
-        },
-        {
-          "path": "2010-11/en.4.json",
-          "competition_id": "ENG_L2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2010-11/en.4.json"
-        },
-        {
-          "path": "2011-12/en.4.json",
-          "competition_id": "ENG_L2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2011-12/en.4.json"
-        },
-        {
-          "path": "2012-13/en.3.json",
-          "competition_id": "ENG_L1",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2012-13/en.3.json"
-        },
-        {
-          "path": "2013-14/it.2.json",
-          "competition_id": "ITA_SERIE_B",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2013-14/it.2.json"
-        },
-        {
-          "path": "2013-14/uefa.cl.json",
-          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2013-14/uefa.cl.json"
-        },
-        {
-          "path": "2014-15/en.3.json",
-          "competition_id": "ENG_L1",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/en.3.json"
-        },
-        {
-          "path": "2014-15/fr.2.json",
-          "competition_id": "FRA_LIGUE2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/fr.2.json"
-        },
-        {
-          "path": "2014-15/it.2.json",
-          "competition_id": "ITA_SERIE_B",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/it.2.json"
-        },
-        {
-          "path": "2014-15/uefa.cl.json",
-          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2014-15/uefa.cl.json"
-        },
-        {
-          "path": "2015-16/es.2.json",
-          "competition_id": "ESP_SEGUNDA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2015-16/es.2.json"
-        },
-        {
-          "path": "2016-17/es.2.json",
-          "competition_id": "ESP_SEGUNDA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2016-17/es.2.json"
-        },
-        {
-          "path": "2016-17/fr.2.json",
-          "competition_id": "FRA_LIGUE2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2016-17/fr.2.json"
-        },
-        {
-          "path": "2017-18/fr.2.json",
-          "competition_id": "FRA_LIGUE2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2017-18/fr.2.json"
-        },
-        {
-          "path": "2017-18/uefa.cl.json",
-          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2017-18/uefa.cl.json"
-        },
-        {
-          "path": "2018-19/at.cup.json",
-          "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/at.cup.json"
-        },
-        {
-          "path": "2018-19/en.3.json",
-          "competition_id": "ENG_L1",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/en.3.json"
-        },
-        {
-          "path": "2018-19/en.4.json",
-          "competition_id": "ENG_L2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/en.4.json"
-        },
-        {
-          "path": "2018-19/es.2.json",
-          "competition_id": "ESP_SEGUNDA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/es.2.json"
-        },
-        {
-          "path": "2018-19/it.2.json",
-          "competition_id": "ITA_SERIE_B",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/it.2.json"
-        },
-        {
-          "path": "2018-19/mx.1.json",
-          "competition_id": "MEX_LIGA_MX",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/mx.1.json"
-        },
-        {
-          "path": "2018-19/uefa.cl.json",
-          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2018-19/uefa.cl.json"
-        },
-        {
-          "path": "2019-20/ar.1.json",
-          "competition_id": "ARG_PRIMERA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/ar.1.json"
-        },
-        {
-          "path": "2019-20/at.cup.json",
-          "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/at.cup.json"
-        },
-        {
-          "path": "2019-20/es.2.json",
-          "competition_id": "ESP_SEGUNDA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/es.2.json"
-        },
-        {
-          "path": "2019-20/fr.2.json",
-          "competition_id": "FRA_LIGUE2",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/fr.2.json"
-        },
-        {
-          "path": "2019-20/uefa.cl.json",
-          "competition_id": "UEFA_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2019-20/uefa.cl.json"
-        },
-        {
-          "path": "2020-21/at.cup.json",
-          "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json"
-        },
-        {
-          "path": "2020-21/it.2.json",
-          "competition_id": "ITA_SERIE_B",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/it.2.json"
-        },
-        {
-          "path": "2020-21/mx.1.json",
-          "competition_id": "MEX_LIGA_MX",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/mx.1.json"
-        },
-        {
-          "path": "2024-25/mx.1.json",
-          "competition_id": "MEX_LIGA_MX",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2024-25/mx.1.json"
-        },
-        {
-          "path": "2025/co.1.json",
-          "competition_id": "COL_PRIMERA_A",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2025/co.1.json"
-        },
-        {
-          "path": "2025/mls.json",
-          "competition_id": "USA_MLS",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/football.json/master/2025/mls.json"
-        }
-      ]
+      "unmapped_target_competition_ids": [],
+      "source_errors": []
     },
     "openfootball_world_public_domain": {
       "repository": "https://github.com/openfootball/world",
       "license": "Public Domain",
-      "competition_count": 12,
-      "season_count": 25,
-      "source_errors": [
-        {
-          "path": "africa/cameroon/2024-25_cm1.txt",
-          "competition_id": "CMR_ELITE1",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/cameroon/2024-25_cm1.txt"
-        },
-        {
-          "path": "africa/champions-league/2023-24_cafcl.txt",
-          "competition_id": "CAF_CHAMPIONS_LEAGUE",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/champions-league/2023-24_cafcl.txt"
-        },
-        {
-          "path": "africa/egypt/2021-22_eg1.txt",
-          "competition_id": "EGY_PREMIER",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/egypt/2021-22_eg1.txt"
-        },
-        {
-          "path": "africa/egypt/2022-23_eg1.txt",
-          "competition_id": "EGY_PREMIER",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/egypt/2022-23_eg1.txt"
-        },
-        {
-          "path": "africa/morocco/2022-23_ma1.txt",
-          "competition_id": "MAR_BOTOLA",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/morocco/2022-23_ma1.txt"
-        },
-        {
-          "path": "africa/nigeria/2023-24_ng1.txt",
-          "competition_id": "NGA_PREMIER",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2023-24_ng1.txt"
-        },
-        {
-          "path": "africa/nigeria/2024-25_ng1.txt",
-          "competition_id": "NGA_PREMIER",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2024-25_ng1.txt"
-        },
-        {
-          "path": "africa/nigeria/2024-25_ng2.txt",
-          "competition_id": "NGA_SECOND",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2024-25_ng2.txt"
-        },
-        {
-          "path": "africa/nigeria/2025-26_ng1.txt",
-          "competition_id": "NGA_PREMIER",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2025-26_ng1.txt"
-        },
-        {
-          "path": "africa/south-africa/2021-22_za1.txt",
-          "competition_id": "RSA_PREMIERSHIP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2021-22_za1.txt"
-        },
-        {
-          "path": "africa/south-africa/2023-24_za1.txt",
-          "competition_id": "RSA_PREMIERSHIP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2023-24_za1.txt"
-        },
-        {
-          "path": "africa/south-africa/2024-25_za1.txt",
-          "competition_id": "RSA_PREMIERSHIP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2024-25_za1.txt"
-        },
-        {
-          "path": "north-america/champions-league/2022_concacafcl.txt",
-          "competition_id": "CONCACAF_CHAMPIONS_CUP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2022_concacafcl.txt"
-        },
-        {
-          "path": "north-america/champions-league/2024_concacafcl.txt",
-          "competition_id": "CONCACAF_CHAMPIONS_CUP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt"
-        },
-        {
-          "path": "north-america/champions-league/2025_concacafcl.txt",
-          "competition_id": "CONCACAF_CHAMPIONS_CUP",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2025_concacafcl.txt"
-        },
-        {
-          "path": "north-america/major-league-soccer/2022_mls.txt",
-          "competition_id": "USA_MLS",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/major-league-soccer/2022_mls.txt"
-        },
-        {
-          "path": "north-america/major-league-soccer/2023_mls.txt",
-          "competition_id": "USA_MLS",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/major-league-soccer/2023_mls.txt"
-        },
-        {
-          "path": "north-america/mexico/2024-25_mx2expansion.txt",
-          "competition_id": "MEX_LIGA_EXPANSION",
-          "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt"
-        }
-      ],
-      "unmapped_target_competition_ids": [
-        "CMR_ELITE1"
-      ],
+      "competition_count": 14,
+      "season_count": 41,
+      "source_errors": [],
+      "unmapped_target_competition_ids": [],
       "skipped_due_to_other_source": [
         {
           "competition_id": "ALG_L1",
@@ -588,7 +460,27 @@
         },
         {
           "competition_id": "MEX_LIGA_MX",
+          "season_start_year": 2018,
+          "preferred_source": "OpenFootball football.json"
+        },
+        {
+          "competition_id": "MEX_LIGA_MX",
           "season_start_year": 2019,
+          "preferred_source": "OpenFootball football.json"
+        },
+        {
+          "competition_id": "MEX_LIGA_MX",
+          "season_start_year": 2020,
+          "preferred_source": "OpenFootball football.json"
+        },
+        {
+          "competition_id": "MEX_LIGA_MX",
+          "season_start_year": 2024,
+          "preferred_source": "OpenFootball football.json"
+        },
+        {
+          "competition_id": "USA_MLS",
+          "season_start_year": 2025,
           "preferred_source": "OpenFootball football.json"
         }
       ]
@@ -748,7 +640,7 @@
   },
   "domestic_cup_discovery": {
     "AUT_DOMESTIC_CUP_FAMILY": {
-      "status": "NO_MAPPED_PUBLIC_DOMAIN_DATASET",
+      "status": "HISTORICAL_RESULTS_ACQUIRED",
       "model_status": "NOT_TRAINED_CUP_COMPETITION_SCOPE"
     },
     "GER_DOMESTIC_CUP_FAMILY": {
@@ -56642,9 +56534,13 @@
       "public_prediction_release": "BLOCKED"
     },
     "CMR_ELITE1": {
-      "historical_source_status": "NO_ACQUIRED_SOURCE_ROWS",
-      "source_seasons": {},
-      "source_count": 0,
+      "historical_source_status": "ACQUIRED",
+      "source_seasons": {
+        "OpenFootballWorldTXT_PublicDomain": [
+          "2024-25"
+        ]
+      },
+      "source_count": 1,
       "run_pair_status": "PAIRED",
       "live_fixture_identity_status": "UNKNOWN_NOT_VERIFIED",
       "stadium_timezone_and_t10_status": "UNKNOWN_NOT_VERIFIED",
@@ -56672,9 +56568,13 @@
           "2023-2024",
           "2024-2025",
           "2025-2026"
+        ],
+        "OpenFootballWorldTXT_PublicDomain": [
+          "2021-22",
+          "2022-23"
         ]
       },
-      "source_count": 1,
+      "source_count": 2,
       "run_pair_status": "PAIRED",
       "live_fixture_identity_status": "UNKNOWN_NOT_VERIFIED",
       "stadium_timezone_and_t10_status": "UNKNOWN_NOT_VERIFIED",
@@ -56690,9 +56590,13 @@
           "2025-2026"
         ],
         "OpenFootballJSON_PublicDomain": [
+          "2010-11",
           "2011-12",
+          "2012-13",
           "2013-14",
+          "2014-15",
           "2015-16",
+          "2018-19",
           "2019-20",
           "2020-21"
         ]
@@ -56713,10 +56617,13 @@
           "2025-2026"
         ],
         "OpenFootballJSON_PublicDomain": [
+          "2010-11",
+          "2011-12",
           "2012-13",
           "2013-14",
           "2014-15",
           "2015-16",
+          "2018-19",
           "2019-20",
           "2020-21"
         ]
@@ -56772,7 +56679,11 @@
           "2012-13",
           "2013-14",
           "2014-15",
+          "2015-16",
+          "2016-17",
           "2017-18",
+          "2018-19",
+          "2019-20",
           "2020-21"
         ]
       },
@@ -56792,8 +56703,12 @@
           "2025-2026"
         ],
         "OpenFootballJSON_PublicDomain": [
+          "2014-15",
           "2015-16",
+          "2016-17",
+          "2017-18",
           "2018-19",
+          "2019-20",
           "2020-21"
         ]
       },
@@ -56829,10 +56744,14 @@
           "2025-2026"
         ],
         "OpenFootballJSON_PublicDomain": [
+          "2013-14",
+          "2014-15",
           "2015-16",
           "2016-17",
           "2017-18",
-          "2019-20"
+          "2018-19",
+          "2019-20",
+          "2020-21"
         ]
       },
       "source_count": 2,
@@ -56915,7 +56834,8 @@
           "2025-2026"
         ],
         "OpenFootballWorldTXT_PublicDomain": [
-          "2021-22"
+          "2021-22",
+          "2022-23"
         ]
       },
       "source_count": 2,
@@ -56931,7 +56851,8 @@
         "OpenFootballWorldTXT_PublicDomain": [
           "2021-22",
           "2022-23",
-          "2023-24"
+          "2023-24",
+          "2024-25"
         ]
       },
       "source_count": 1,
@@ -56946,7 +56867,10 @@
       "source_seasons": {
         "OpenFootballWorldTXT_PublicDomain": [
           "2021-22",
-          "2022-23"
+          "2022-23",
+          "2023-24",
+          "2024-25",
+          "2025-26"
         ]
       },
       "source_count": 1,
@@ -56963,6 +56887,7 @@
           "2021-22",
           "2022-23",
           "2023-24",
+          "2024-25",
           "2025-26"
         ]
       },
@@ -56993,7 +56918,10 @@
       "historical_source_status": "ACQUIRED",
       "source_seasons": {
         "OpenFootballWorldTXT_PublicDomain": [
-          "2022-23"
+          "2021-22",
+          "2022-23",
+          "2023-24",
+          "2024-25"
         ]
       },
       "source_count": 1,
