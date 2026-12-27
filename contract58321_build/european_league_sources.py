@@ -255,9 +255,14 @@ def acquire_all(catalog_path: Path, output_dir: Path,
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     output_dir.mkdir(parents=True, exist_ok=True)
     by_season: dict[int, set[str]] = {}
+    source_errors = []
     results = {}
     for season in seasons:
-        by_season[season] = discover_openfootball_files(season)
+        try:
+            by_season[season] = discover_openfootball_files(season)
+        except SourceError as exc:
+            by_season[season] = set()
+            source_errors.append({"provider":"OpenFootball","season":season,"error":str(exc)})
     for row in catalog["associations"]:
         code = row["association_code"]
         result = {"country": row["country"], "competition": row.get("competition"),
@@ -294,8 +299,15 @@ def acquire_all(catalog_path: Path, output_dir: Path,
         else:
             result["openfootball"] = {"status": "NO_MAPPED_OPENFOOTBALL_COMPETITION"}
         results[code] = result
-    odb = discover_openligadb(catalog)
-    odb_acquired = acquire_openligadb_history(catalog, output_dir, seasons, odb)
+    try:
+        odb = discover_openligadb(catalog)
+        odb_acquired = acquire_openligadb_history(catalog, output_dir, seasons, odb)
+    except SourceError as exc:
+        odb = {"provider":"OpenLigaDB","retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
+               "catalogue_entries_scanned":0,"association_candidates":{},
+               "error":str(exc),"policy":"Provider unavailable; no coverage inferred."}
+        odb_acquired = {row["association_code"]:{} for row in catalog.get("associations",[])};
+        source_errors.append({"provider":"OpenLigaDB","error":str(exc)})
     for code, result in results.items():
         candidates = odb["association_candidates"].get(code, [])
         result["openligadb_acquired"] = odb_acquired.get(code, {})
@@ -317,6 +329,7 @@ def acquire_all(catalog_path: Path, output_dir: Path,
         "association_count": len(results),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "sources": ["OpenFootball CC0 historical results", "OpenLigaDB free discovery"],
+        "source_errors": source_errors,
         "billing": "FREE_ONLY",
         "associations": results,
         "global_release_authorized": False,
