@@ -41,7 +41,7 @@ jobs:
       - name: Fetch free public league results and fixtures
         env:
           SEASON_INPUT: ${{ inputs.season }}
-          SEASONS_INPUT: ${{ inputs.seasons }}
+          SEASONS_INPUT: ${{ inputs.seasons || '2021,2022,2023,2024,2025,2026' }}
           LEAGUES_INPUT: ${{ inputs.leagues }}
         run: |
           python - <<'PY'
