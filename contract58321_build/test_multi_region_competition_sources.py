@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from multi_region_competition_sources import (
-    _normalize, _score, acquire_batch, discover,
+    _normalize, _score, _queue_sort_key, PRIORITY_COMPETITION_IDS, acquire_batch, discover,
 )
 
 
@@ -139,3 +139,18 @@ def test_api_rate_limit_stops_batch_after_first_limited_result(tmp_path):
     saved = json.loads(progress_path.read_text(encoding="utf-8"))
     assert saved["daily_requests_used_today"] == 2
     assert saved["stop_reason"] == "PROVIDER_RATE_LIMITED_RETRY_PENDING"
+
+
+def test_api_budget_prioritizes_requested_lower_tier_competitions_before_optional_scopes():
+    rows = [
+        ("ALG_L1", {}, "2026-2027", "ALG_L1:2026-2027"),
+        ("BRA_SERIE_A", {}, "2025-2026", "BRA_SERIE_A:2025-2026"),
+        ("ENG_L1", {}, "2025-2026", "ENG_L1:2025-2026"),
+        ("ENG_L1", {}, "2026-2027", "ENG_L1:2026-2027"),
+        ("USA_MLS", {}, "2026", "USA_MLS:2026"),
+    ]
+    ordered = sorted(rows, key=_queue_sort_key)
+    assert [row[0] for row in ordered] == ["ENG_L1", "ENG_L1", "USA_MLS", "BRA_SERIE_A", "ALG_L1"]
+    assert ordered[0][2] == "2026-2027"
+    assert ordered[1][2] == "2025-2026"
+    assert PRIORITY_COMPETITION_IDS.index("USA_MLS") < len(PRIORITY_COMPETITION_IDS)
