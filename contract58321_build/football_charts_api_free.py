@@ -32,8 +32,13 @@ ALIASES={
 "ES":["La Liga"],"SE":["Allsvenskan"],"CH":["Super League"],
 "TR":["Super Lig"],"UA":["Premier League"],"WA":["Cymru Premier"],
 }
-COUNTRY_ALIASES={"Czechia":"Czech Republic","Türkiye":"Turkey",
-                 "Republic of Ireland":"Ireland","North Macedonia":"North Macedonia"}
+COUNTRY_ALIASES={
+    "Czechia":["Czech Republic","Czechia"],
+    "Türkiye":["Turkey","Türkiye"],
+    "Republic of Ireland":["Ireland","Republic of Ireland"],
+    "Bosnia and Herzegovina":["Bosnia and Herzegovina","Bosnia-Herzegovina","Bosnia"],
+    "North Macedonia":["North Macedonia","Macedonia"],
+}
 
 
 def _get_json(url: str, timeout: int=30) -> Any:
@@ -133,11 +138,11 @@ def discover(catalog: Mapping[str,Any]) -> dict[str,Any]:
     result={}
     for association in catalog.get("associations",[]):
         code=association["association_code"]
-        country=COUNTRY_ALIASES.get(association["country"],association["country"])
+        country_names=COUNTRY_ALIASES.get(association["country"],[association["country"]])
         aliases=[_slug(x) for x in ALIASES.get(code,[])]
         found=[]
         for item in available:
-            if str(item.get("country") or "").casefold()!=country.casefold():
+            if str(item.get("country") or "").casefold() not in {x.casefold() for x in country_names}:
                 continue
             name=_slug(str(item.get("name") or ""))
             if aliases and any(a==name for a in aliases):
