@@ -10,10 +10,11 @@ def rows(prefix,venue):
         home_is=venue=="home"
         # A team scores first, opponent equalizes, then team attacks while level.
         ev=[
-          {"event_id":f"{prefix}-{i}-g1","minute":20,"type":"goal","team_id":team,"score_state_before":"level","score_state_after":"leading"},
-          {"event_id":f"{prefix}-{i}-s1","minute":30,"type":"shot","team_id":team,"score_state_before":"leading"},
-          {"event_id":f"{prefix}-{i}-g2","minute":65,"type":"goal","team_id":opp,"score_state_before":"leading","score_state_after":"level"},
-          {"event_id":f"{prefix}-{i}-s2","minute":80,"type":"shot","team_id":team,"score_state_before":"level"},
+          {"event_id":f"{prefix}-{i}-g1","minute":10,"type":"goal","team_id":opp,"score_state_before":"level","score_state_after":"trailing"},
+          {"event_id":f"{prefix}-{i}-s1","minute":30,"type":"shot","team_id":team,"score_state_before":"trailing"},
+          {"event_id":f"{prefix}-{i}-g2","minute":80,"type":"goal","team_id":team,"score_state_before":"trailing","score_state_after":"level"},
+          {"event_id":f"{prefix}-{i}-g3","minute":85,"type":"goal","team_id":team,"score_state_before":"level","score_state_after":"leading"},
+          {"event_id":f"{prefix}-{i}-g4","minute":90,"type":"goal","team_id":opp,"score_state_before":"leading","score_state_after":"level"},
         ]
         out.append({"match_id":f"{prefix}-{i}","match_utc":(now-timedelta(days=i+1)).isoformat(),
           "source_id":f"src-{prefix}-{i}","evidence_record_id":f"ev-{prefix}-{i}",
@@ -30,8 +31,8 @@ def pkg():
 def test_draw_state_features_are_derived_independently_for_both_runs():
     p=pkg()
     assert p["status"]=="VERIFIED_DERIVED_DESCRIPTIVE"
-    assert p["run1"]["home"]["features"]["draw_persistence"]["value"]==pytest.approx(65/95)
-    assert p["run1"]["home"]["features"]["equalizer_conversion"]["value"]==pytest.approx(0.0)
+    assert p["run1"]["home"]["features"]["draw_persistence"]["value"]==pytest.approx(15/95)
+    assert p["run1"]["home"]["features"]["equalizer_conversion"]["value"]==pytest.approx(1.0)
     assert p["run1"]["home"]["features"]["lead_protection_rate"]["value"]==pytest.approx(0.0)
     assert p["run2l"]["away"]["venue_scope"]=="away"
 
