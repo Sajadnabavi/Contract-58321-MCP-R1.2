@@ -5,6 +5,7 @@ def _model(run):
     keys=["f1","f2"]
     return {
         "status":"ROLLING_ORIGIN_VALIDATED_CANDIDATE",
+        "live_identity_verified":True,
         "model_id":run,
         "training_end_utc":"2025-05-01T00:00:00Z",
         "validation_end_utc":"2026-12-20T00:00:00Z",
@@ -30,4 +31,12 @@ def test_promote_blocks_pair_if_either_run_fails_holdout():
     bad["bootstrap_delta"]["log_loss_delta_95pct"]=[-0.1,0.01]
     candidate={"models":{"bl1":{"RUN1":_model("r1"),"RUN2L":bad}}}
     got=promote(candidate)
+    assert got["accepted_leagues"]==[]
+
+
+
+def test_promote_blocks_cross_provider_identity_unverified_models():
+    bad=_model("r1")
+    bad["live_identity_verified"]=False
+    got=promote({"models":{"bl1":{"RUN1":bad,"RUN2L":_model("r2")}}})
     assert got["accepted_leagues"]==[]
