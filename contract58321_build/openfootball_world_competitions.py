@@ -123,10 +123,14 @@ def normalize_txt(
         row_hash = hashlib.sha256(
             json.dumps(match, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")
         ).hexdigest()
+        match["goal_minutes"] = [
+            int(goal["matchMinute"]) for goal in match.get("goals", [])
+            if isinstance(goal, dict) and str(goal.get("matchMinute", "")).isdigit()
+        ]
         match.update({
             "source_match_id": original_id,
             "match_id": "openfootball-world:" + hashlib.sha256(
-                f"{path}|{index}|{original_id}|{row_hash}".encode("utf-8")
+                f"{path}|{original_id}|{match.get('stage') or match.get('round') or ''}".encode("utf-8")
             ).hexdigest()[:24],
             "source_row_index": index,
             "source_row_sha256": row_hash,
