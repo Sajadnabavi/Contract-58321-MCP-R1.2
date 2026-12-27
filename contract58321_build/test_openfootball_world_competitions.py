@@ -19,8 +19,8 @@ def test_world_txt_import_retains_scorer_event_evidence_and_day_level_limit():
     content = """= Nigeria Premier Football League
 ▪ Matchday 1
 2024-08-01
-Club A 2-1 Club B
-(1-0, 12' A. Player, 55' B. Player, 88' A. Player)
+Club A 2-1 (1-0) Club B
+(12' A. Player, 88' A. Player; 55' B. Player)
 """
     result = normalize_txt(
         content, "africa/nigeria/2024-25_ng1.txt", "NGA_PREMIER", "ng1",
@@ -35,4 +35,6 @@ Club A 2-1 Club B
     assert match["source_license"] == "Public Domain"
     assert match["source_file_sha256"] == "c" * 64
     assert match["team_identity_status"].startswith("COMPETITION_SCOPED")
+    assert match["goal_timeline_status"] == "COMPLETE"
+    assert match["goal_minutes"] == [12, 55, 88]
     assert result["match_count"] == 1
