@@ -11,6 +11,9 @@ on:
       - "contract58321_build/test_build_multi_region_registry.py"
       - "contract58321_build/football_charts_competition_dataset.py"
       - "contract58321_build/test_football_charts_competition_dataset.py"
+      - "contract58321_build/contract58321_chronological_calibration.py"
+      - "contract58321_build/test_contract58321_chronological_calibration.py"
+      - "contract58321_build/run_amd274_global_training.py"
       - "contract58321_build/AMD274_GLOBAL_COMPETITION_CATALOG.md"
       - ".github/workflows/contract58321-catalog-tests.yml"
   push:
@@ -58,7 +61,11 @@ jobs:
           build_multi_region_registry.py
           test_build_multi_region_registry.py
           football_charts_competition_dataset.py
-          test_football_charts_competition_dataset.py
+          test_football_charts_competition_dataset
+          test_contract58321_chronological_calibration.py
+          contract58321_chronological_calibration.py
+          test_contract58321_chronological_calibration.py
+          run_amd274_global_training.py
       - name: Run competition and source regression tests
         run: >-
           python -m unittest -v
