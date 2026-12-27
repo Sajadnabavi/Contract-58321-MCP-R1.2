@@ -16,6 +16,18 @@ VALIDATED_RUN_STATUSES = {
     "ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY",
 }
 
+# Explicit requested model scopes. A scope without source evidence stays UNKNOWN;
+# it is still included in coverage diagnostics rather than silently omitted.
+TARGET_COMPETITION_IDS = frozenset({
+    "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A", "ITA_SERIE_C_GROUP_B",
+    "POR_LIGA2", "POR_LIGA3", "ESP_SEGUNDA", "ESP_PRIMERA_RFEF_GROUP_1",
+    "ESP_PRIMERA_RFEF_GROUP_2", "FRA_LIGUE2", "FRA_NATIONAL", "TUR_1_LIG",
+    "BRA_SERIE_A", "BRA_SERIE_B", "BRA_SERIE_C", "USA_MLS", "EGY_PREMIER",
+    "MAR_BOTOLA", "ALG_L1", "KSA_PRO", "KSA_DIV1", "CMR_ELITE1",
+    "NGA_PREMIER", "NGA_SECOND", "RSA_PREMIERSHIP", "CRC_PRIMERA",
+    "MEX_LIGA_EXPANSION",
+})
+
 
 def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
     """Classify paired runs by validation outcome, not mere key presence."""
@@ -104,16 +116,7 @@ def main() -> None:
     openfootball_world_report = _read_json(data_dir / "openfootball_world_report.json")
     api_progress = _read_json(data_dir / "amd274_global_progress.json")
 
-    target_ids = {
-        "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A",
-        "ITA_SERIE_C_GROUP_B", "POR_LIGA2", "POR_LIGA3", "ESP_SEGUNDA",
-        "ESP_PRIMERA_RFEF_GROUP_1", "ESP_PRIMERA_RFEF_GROUP_2",
-        "FRA_LIGUE2", "FRA_NATIONAL", "TUR_1_LIG",
-        "BRA_SERIE_A", "BRA_SERIE_B", "BRA_SERIE_C", "USA_MLS", "EGY_PREMIER", "MAR_BOTOLA",
-        "ALG_L1", "KSA_PRO", "KSA_DIV1",
-        "CMR_ELITE1", "NGA_PREMIER", "NGA_SECOND", "RSA_PREMIERSHIP",
-        "CRC_PRIMERA", "MEX_LIGA_EXPANSION",
-    }
+    target_ids = set(TARGET_COMPETITION_IDS)
 
     api_completed = api_progress.get("completed", {}) or {}
     api_acquired = sorted(
