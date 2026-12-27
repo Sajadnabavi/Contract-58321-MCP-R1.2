@@ -3,8 +3,8 @@
   "registry_status": "PAIRED_ROLLING_ORIGIN_RESULTS_ONLY_DIAGNOSTIC",
   "provider": "OpenLigaDB",
   "billing": "FREE_ONLY",
-  "source_commit": "cbdf3ed65299fd40b34220e6685489a72ca2bcff",
-  "generated_at_utc": "2026-12-27T21:43:46.786190+00:00",
+  "source_commit": "5be50d82ad887c041c4b63b197b3fb001630fb96",
+  "generated_at_utc": "2026-12-27T21:44:03.935763+00:00",
   "models": {
     "bl1": {
       "RUN1": {
@@ -2077,13 +2077,7 @@
               "untouched_holdout": 2026
             }
           ],
-          "production_model_training_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "production_model_training_through": 2025,
           "production_temperature_validation": 2026,
           "same_kickoff_grouped_before_state_update": true,
           "future_results_used_for_features": false
@@ -2113,7 +2107,7 @@
           "OpenLigaDB"
         ],
         "live_identity_verified": true,
-        "live_fixture_identity_policy": "OPENLIGADB_NATIVE_TEAM_IDS"
+        "live_fixture_identity_policy": "SAME_PROVIDER_TEAM_IDS"
       },
       "RUN2L": {
         "status": "ROLLING_ORIGIN_VALIDATED_CANDIDATE",
@@ -4185,13 +4179,7 @@
               "untouched_holdout": 2026
             }
           ],
-          "production_model_training_seasons": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025
-          ],
+          "production_model_training_through": 2025,
           "production_temperature_validation": 2026,
           "same_kickoff_grouped_before_state_update": true,
           "future_results_used_for_features": false
@@ -4221,7 +4209,7 @@
           "OpenLigaDB"
         ],
         "live_identity_verified": true,
-        "live_fixture_identity_policy": "OPENLIGADB_NATIVE_TEAM_IDS"
+        "live_fixture_identity_policy": "SAME_PROVIDER_TEAM_IDS"
       }
     }
   },
