@@ -104,7 +104,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             historical_snapshots = [snapshot]
             historical_bundle = {"status": "OVERRIDE_SINGLE_SNAPSHOT", "seasons_acquired": [season], "failures": []}
         else:
-            historical_bundle = fetch_historical_league_seasons(league_shortcut, season, seasons_back=6)
+            historical_bundle = fetch_historical_league_seasons(league_shortcut, season, seasons_back=6, fetcher=fetch_league_matches)
             historical_snapshots = historical_bundle["snapshots"]
             snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
             if snapshot is None:
