@@ -179,9 +179,8 @@ def _normalize(
             "team_identity_status": "NAME_DERIVED_COMPETITION_SCOPED_INTERNAL_KEY_NOT_CANONICAL",
             "finished": True,
             "full_time_score": full_time,
-            "half_time_score": None,
-            "goals": [],
             "half_time_score": _score(item.get("ht_result")),
+            "goals": [],
             "first_goal_minute": item.get("first_goal_time"),
             "goal_minutes": item.get("goal_minutes") if isinstance(item.get("goal_minutes"), list) else None,
             "goal_timeline_status": (
