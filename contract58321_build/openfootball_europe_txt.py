@@ -123,13 +123,16 @@ def _parse_match_line(line: str) -> tuple[str,str,dict[str,int]|None,dict[str,in
 
 def _goal_events(scorer_text: str,ft: dict[str,int]) -> tuple[list[dict[str,int]],str]:
     text=scorer_text.strip()
-    if not text.startswith("(") or ")" not in text:
+    if not text or text[0] not in "([": 
         return [],"UNKNOWN_INCOMPLETE"
-    text=text[1:text.rfind(")")]
+    closing=")" if text[0]=="(" else "]"
+    if closing not in text:
+        return [],"UNKNOWN_INCOMPLETE"
+    text=text[1:text.rfind(closing)]
     parts=text.split(";",1)
     def minutes(part: str) -> list[int]:
         found=[]
-        for m in re.finditer(r"(?<!\d)(\d{1,3})(?:\s*\+\s*(\d{1,2}))?\s*['′]",part):
+        for m in re.finditer(r"(?<!\d)(\d{1,3})(?:\s*\+\s*(\d{1,2}))?\s*['′’]",part):
             found.append(int(m.group(1))+int(m.group(2) or 0))
         return found
     if len(parts)==2:
@@ -200,7 +203,7 @@ def parse_football_txt(content: str,association_code: str,season_text: str,
             tm=re.search(r"\b(\d{1,2}:\d{2})\b",line)
             current_local_time=tm.group(1) if tm else None
             continue
-        if line.startswith("(") and pending is not None:
+        if line.startswith(("(","[")) and pending is not None:
             pending["scorer_text"].append(line)
             continue
         parsed=_parse_match_line(raw)
