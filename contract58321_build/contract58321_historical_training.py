@@ -95,7 +95,7 @@ def normalize_openligadb_matches(payload: Mapping[str, Any], *, source_url: str,
         results = m.get("matchResults", [])
         score = m.get("full_time_score")
         if not score and isinstance(results, list):
-            candidates = [x for x in results if str(x.get("resultName", "")).lower() in ("endresult", "final result", "fulltime")]
+            candidates = [x for x in results if x.get("resultTypeID") == 2 or str(x.get("resultName", "")).lower() in ("endresult", "endergebnis", "final result", "fulltime")]
             if candidates:
                 score = {"home": candidates[-1].get("pointsTeam1"), "away": candidates[-1].get("pointsTeam2")}
         if not mid or not date or not hid or not aid or hid == aid or not isinstance(score, Mapping):
