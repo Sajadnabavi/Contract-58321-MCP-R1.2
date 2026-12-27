@@ -16,6 +16,8 @@ on:
       - "contract58321_build/openfootball_world_competitions.py"
       - "contract58321_build/test_openfootball_world_competitions.py"
       - "contract58321_build/openfootball_europe_txt.py"
+      - "contract58321_build/historical_evidence_merge.py"
+      - "contract58321_build/test_historical_evidence_merge.py"
       - "contract58321_build/contract58321_chronological_calibration.py"
       - "contract58321_build/test_contract58321_chronological_calibration.py"
       - "contract58321_build/run_amd274_global_training.py"
@@ -39,6 +41,8 @@ on:
       - "contract58321_build/openfootball_world_competitions.py"
       - "contract58321_build/test_openfootball_world_competitions.py"
       - "contract58321_build/openfootball_europe_txt.py"
+      - "contract58321_build/historical_evidence_merge.py"
+      - "contract58321_build/test_historical_evidence_merge.py"
       - "contract58321_build/contract58321_chronological_calibration.py"
       - "contract58321_build/test_contract58321_chronological_calibration.py"
       - "contract58321_build/run_amd274_global_training.py"
@@ -82,6 +86,8 @@ jobs:
           openfootball_world_competitions.py
           test_openfootball_world_competitions.py
           openfootball_europe_txt.py
+          historical_evidence_merge.py
+          test_historical_evidence_merge.py
           contract58321_chronological_calibration.py
           test_contract58321_chronological_calibration.py
           run_amd274_global_training.py
@@ -94,4 +100,5 @@ jobs:
           test_football_charts_competition_dataset.py
           test_openfootball_global_dataset.py
           test_openfootball_world_competitions.py
+          test_historical_evidence_merge.py
           test_contract58321_chronological_calibration.py
