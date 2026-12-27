@@ -625,11 +625,13 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         if run_id == "RUN1" else
         "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5"
     )
-    sample_payload = [{
+    sample_payload = {
+        "run_id": run_id, "training_scope": training_scope,
+        "examples": [{
         "match_id": str(e.get("match_id")), "kickoff": e["kickoff"],
         "season": int(e["season"]), "label": int(e["label"]),
         "features": e["features"],
-    } for e in examples]
+    } for e in examples]}
     training_sample_fingerprint = hashlib.sha256(
         json.dumps(sample_payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
     ).hexdigest()
