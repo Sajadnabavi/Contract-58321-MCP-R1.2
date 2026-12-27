@@ -45,9 +45,9 @@ def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> d
     source_ids = []
     evidence_ids = []
     metrics = {
-        "matches_ending_draw": 0, "matches_team_leading": 0,
+        "matches_ending_draw": 0, "matches_ending_win": 0,
         "lead_lost_to_draw": 0, "lead_lost_to_defeat": 0,
-        "equalizers_scored_when_trailing": 0, "matches_team_trailing": 0,
+        "equalizers_scored_when_trailing": 0, "matches_ending_loss": 0,
         "draw_state_to_lead": 0, "draw_state_to_trailing": 0,
         "coach_changes_while_leading": 0, "coach_changes_while_level": 0,
         "coach_changes_while_trailing": 0, "matches_with_tactical_change": 0,
@@ -91,10 +91,6 @@ def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> d
                     match_metrics["equalizers_scored_when_trailing"] += 1
                 if actor == "team" and before == "level" and after == "leading":
                     match_metrics["draw_state_to_lead"] += 1
-                if actor == "opponent" and before == "leading" and after == "level":
-                    match_metrics["lead_lost_to_draw"] += 1
-                if actor == "opponent" and before == "leading" and after == "trailing":
-                    match_metrics["lead_lost_to_defeat"] += 1
                 if actor == "opponent" and before == "level" and after == "trailing":
                     match_metrics["draw_state_to_trailing"] += 1
             if typ in {"substitution", "formation_change", "tactical_change"} and actor == "team":
@@ -111,9 +107,16 @@ def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> d
         ids.append(mid); source_ids.append(source); evidence_ids.append(record)
         final_for, final_against = row.get("goals_for"), row.get("goals_against")
         if isinstance(final_for, int) and not isinstance(final_for, bool) and isinstance(final_against, int) and not isinstance(final_against, bool):
-            if final_for == final_against: metrics["matches_ending_draw"] += 1
-            if final_for > final_against: metrics["matches_team_leading"] += 1
-            if final_for < final_against: metrics["matches_team_trailing"] += 1
+            if final_for == final_against:
+                metrics["matches_ending_draw"] += 1
+                if any(e.get("type") == "goal" and e.get("score_state_after") == "leading" and e.get("team_id") == team_id for e in events):
+                    metrics["lead_lost_to_draw"] += 1
+            elif final_for > final_against:
+                metrics["matches_ending_win"] += 1
+            else:
+                metrics["matches_ending_loss"] += 1
+                if any(e.get("type") == "goal" and e.get("score_state_after") == "leading" and e.get("team_id") == team_id for e in events):
+                    metrics["lead_lost_to_defeat"] += 1
         else:
             complete = False
     if not complete:
