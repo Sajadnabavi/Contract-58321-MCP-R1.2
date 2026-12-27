@@ -15,19 +15,19 @@
     "daily_public_api_rate_limits_must_be_respected": true,
     "women_youth_reserve_and_senior_men_must_be_separate_scopes": true
   },
-  "competition_count": 61,
+  "competition_count": 62,
   "competitions": [
     {
       "competition_id": "ENG-L2",
-      "name": "EFL League One",
+      "name": "EFL Championship",
       "region": "England",
       "competition_type": "DOMESTIC_LEAGUE",
       "gender": "MEN",
       "age_group": "SENIOR",
       "tier_or_level": "TIER_2",
       "provider_aliases": [
-        "League One",
-        "EFL League One"
+        "Championship",
+        "EFL Championship"
       ],
       "acquisition_status": "DISCOVERY_REQUIRED",
       "historical_data_status": "NOT_VERIFIED",
@@ -37,15 +37,15 @@
     },
     {
       "competition_id": "ENG-L3",
-      "name": "EFL League Two",
+      "name": "EFL League One",
       "region": "England",
       "competition_type": "DOMESTIC_LEAGUE",
       "gender": "MEN",
       "age_group": "SENIOR",
       "tier_or_level": "TIER_3",
       "provider_aliases": [
-        "League Two",
-        "EFL League Two"
+        "League One",
+        "EFL League One"
       ],
       "acquisition_status": "DISCOVERY_REQUIRED",
       "historical_data_status": "NOT_VERIFIED",
@@ -1089,6 +1089,23 @@
       "live_fixture_status": "NOT_VERIFIED",
       "model_status": "NOT_TRAINED",
       "notes": "Includes each named league jurisdiction; competition identity must be resolved separately, not merged into one table."
+    },
+    {
+      "competition_id": "USA-USL1",
+      "name": "USL League One",
+      "region": "United States",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "USL League One"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "Separate competition from USL Championship."
     }
   ],
   "cup_expansion": {
