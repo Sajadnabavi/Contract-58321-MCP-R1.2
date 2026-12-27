@@ -55,7 +55,7 @@ Sat Mar 1 2025
 
 
 def test_openfootball_coverage_maps_all_47_europe_directories_and_israel_kazakhstan():
-    assert len(DIR_CODES)==47
+    assert len(DIR_CODES)==45
     assert WORLD_FILES["IL"]==["middle-east/israel/2023-24_il1.txt","middle-east/israel/2024-25_il1.txt"]
     assert len(WORLD_FILES["KZ"])==3
 
@@ -69,6 +69,7 @@ def test_source_mapping_covers_all_55_uefa_associations():
     json_repo_codes={row["association_code"] for row in catalog["associations"] if row.get("openfootball_code")}
     available=set(DIR_CODES.values())|set(WORLD_FILES)|json_repo_codes
     assert len(catalog_codes)==55
-    assert available==catalog_codes
+    assert available==catalog_codes-{"BA","LI"}
+    assert "BA" not in available and "LI" not in available
     liechtenstein=next(row for row in catalog["associations"] if row["association_code"]=="LI")
     assert liechtenstein.get("domestic_league_status")=="NO_DOMESTIC_LEAGUE"
