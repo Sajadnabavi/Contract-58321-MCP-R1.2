@@ -100,3 +100,14 @@ def test_event_rates_use_only_rows_with_verified_timeline_coverage():
     assert features["goal_timeline_coverage"] == 0.2
     assert features["lead_opportunities_per_match"] == 1.0
     assert features["equalizers_per_match"] == 0.0
+
+
+def test_cross_source_keys_do_not_collapse_two_exact_same_day_fixtures():
+    from contract58321_chronological_calibration import _cross_source_match_key
+    base = {
+        "competition_id": "LEAGUE_X", "match_date": "2026-10-10",
+        "home_team": {"id": 1}, "away_team": {"id": 2},
+    }
+    first = {**base, "kickoff": "2026-10-10T12:00:00+00:00", "_amd274_disambiguated_kickoff": "2026-10-10T12:00:00+00:00"}
+    second = {**base, "kickoff": "2026-10-10T18:00:00+00:00", "_amd274_disambiguated_kickoff": "2026-10-10T18:00:00+00:00"}
+    assert _cross_source_match_key(first) != _cross_source_match_key(second)
