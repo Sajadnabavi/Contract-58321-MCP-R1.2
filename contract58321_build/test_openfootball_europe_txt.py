@@ -58,3 +58,17 @@ def test_openfootball_coverage_maps_all_47_europe_directories_and_israel_kazakhs
     assert len(DIR_CODES)==47
     assert WORLD_FILES["IL"]==["middle-east/israel/2023-24_il1.txt","middle-east/israel/2024-25_il1.txt"]
     assert len(WORLD_FILES["KZ"])==3
+
+
+
+def test_source_mapping_covers_all_55_uefa_associations():
+    import json
+    from pathlib import Path
+    catalog=json.loads((Path(__file__).parent/"data"/"uefa_top_flights.json").read_text(encoding="utf-8"))
+    catalog_codes={row["association_code"] for row in catalog["associations"]}
+    json_repo_codes={row["association_code"] for row in catalog["associations"] if row.get("openfootball_code")}
+    available=set(DIR_CODES.values())|set(WORLD_FILES)|json_repo_codes
+    assert len(catalog_codes)==55
+    assert available==catalog_codes
+    liechtenstein=next(row for row in catalog["associations"] if row["association_code"]=="LI")
+    assert liechtenstein.get("domestic_league_status")=="NO_DOMESTIC_LEAGUE"
