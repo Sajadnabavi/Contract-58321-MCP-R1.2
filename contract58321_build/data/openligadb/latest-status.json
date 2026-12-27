@@ -1,14 +1,65 @@
 {
   "provider": "OpenLigaDB",
-  "season": 2026,
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
   "leagues": {
     "bl1": {
-      "status": "ACQUIRED",
-      "match_count": 306
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      }
     },
     "bl2": {
-      "status": "ACQUIRED",
-      "match_count": 306
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      }
     }
   },
   "billing": "FREE_ONLY"
