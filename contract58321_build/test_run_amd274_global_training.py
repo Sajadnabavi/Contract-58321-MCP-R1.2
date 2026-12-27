@@ -220,3 +220,14 @@ def test_two_validated_runs_with_reused_model_identity_are_not_independent():
     assert status == "UNVALIDATED"
     assert audit["both_runs_independently_validated"] is False
     assert audit["model_ids_distinct"] is False
+
+
+def test_every_user_requested_competition_is_in_global_coverage_scope():
+    from run_amd274_global_training import TARGET_COMPETITION_IDS
+    required = {
+        "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A", "ITA_SERIE_C_GROUP_B",
+        "POR_LIGA2", "POR_LIGA3", "ESP_SEGUNDA", "ESP_PRIMERA_RFEF_GROUP_1",
+        "ESP_PRIMERA_RFEF_GROUP_2", "FRA_LIGUE2", "FRA_NATIONAL", "TUR_1_LIG",
+        "BRA_SERIE_A", "BRA_SERIE_B", "BRA_SERIE_C", "USA_MLS",
+    }
+    assert required <= TARGET_COMPETITION_IDS
