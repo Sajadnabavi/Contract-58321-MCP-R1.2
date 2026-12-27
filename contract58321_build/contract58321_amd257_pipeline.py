@@ -16,7 +16,8 @@ from typing import Any
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
 from contract58321_openligadb import fetch_league_matches, fetch_historical_league_seasons, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
-from contract58321_dna import build_dna_package, apply_dna_coefficients\nfrom contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
+from contract58321_dna import build_dna_package, apply_dna_coefficients
+from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
