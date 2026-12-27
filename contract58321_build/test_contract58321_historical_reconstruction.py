@@ -1,5 +1,6 @@
 import unittest
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
+from contract58321_amd257_pipeline import _rate
 
 
 def match(mid, date, home_id, away_id, hg, ag):
@@ -36,6 +37,17 @@ class HistoricalReconstructionTests(unittest.TestCase):
         self.assertTrue(all(x["evidence_class"] == "VERIFIED_DERIVED_FROM_REAL_MATCH"
                             for x in out["run2l"]["home_home"]))
         self.assertTrue(out["consumed_match_ids"])
+
+    def test_low_sample_is_consumable_and_explicitly_flagged(self):
+        rate = _rate([2, 1])
+        self.assertEqual(rate["sample_size"], 2)
+        self.assertFalse(rate["sample_target_met"])
+        self.assertIsNotNone(rate["low_sample_warning"])
+        self.assertGreater(rate["posterior_variance"], 0)
+
+    def test_empty_goal_sample_remains_unknown_not_zero(self):
+        with self.assertRaises(ValueError):
+            _rate([])
 
     def test_empty_history_does_not_fabricate_rows(self):
         out = reconstruct_from_historical_snapshots(
