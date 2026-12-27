@@ -49,7 +49,7 @@ def _one_match(row):
     if events!=ordered: raise DrawStateError("events must be supplied in chronological order")
     segments={"level":0.0,"leading":0.0,"trailing":0.0}
     attacks={"level":0,"leading":0,"trailing":0}
-    trailing_episodes=lead_episodes=lead_losses=equalizers=late_equalizers=0
+    trailing_episodes=lead_episodes=lead_losses=equalizers=late_equalizers=recovered_episodes=0
     late_trailing_minutes=0.0
     state="level"; last_minute=0.0; had_trailing=False; had_lead=False
     transitions=[]
@@ -73,6 +73,7 @@ def _one_match(row):
             if after not in STATES: raise DrawStateError("goal event requires score_state_after")
             if actor=="team" and before=="trailing" and after=="level":
                 equalizers+=1
+                recovered_episodes+=1
                 if minute>=75: late_equalizers+=1
             if before!="trailing" and after=="trailing": trailing_episodes+=1
             if before!="leading" and after=="leading": lead_episodes+=1;had_lead=True
@@ -92,12 +93,12 @@ def _one_match(row):
         "equalizer_access_per_90_trailing_minutes":attacks["trailing"]*90/total_trailing if total_trailing>0 else None,
         "equalizer_conversion":equalizers/attacks["trailing"] if attacks["trailing"]>0 else None,
         "lead_protection_rate":max(0,lead_episodes-lead_losses)/lead_episodes if lead_episodes>0 else None,
-        "draw_recovery_per_trailing_episode":equalizers/trailing_episodes if trailing_episodes>0 else None,
+        "draw_recovery_per_trailing_episode":recovered_episodes/trailing_episodes if trailing_episodes>0 else None,
         "late_equalizer_hazard_per_90_trailing_minutes":late_equalizers*90/late_trailing_minutes if late_trailing_minutes>0 else None,
         "score_state_transitions":transitions,
         "state_minutes":segments,"attacks_by_state":attacks,
         "lead_episodes":lead_episodes,"lead_losses":lead_losses,
-        "trailing_episodes":trailing_episodes,"equalizers":equalizers,
+        "trailing_episodes":trailing_episodes,"equalizers":equalizers,"recovered_trailing_episodes":recovered_episodes,
         "late_equalizers":late_equalizers,"match_duration_minutes":duration,
         "sample_id":str(row["match_id"]),"source_id":str(row["source_id"]),
         "evidence_record_id":str(row["evidence_record_id"]),
@@ -161,6 +162,8 @@ def apply_draw_state_registry(package:Mapping[str,Any],run_id:str,registry:Seque
         if any(k not in r for k in fields): raise DrawStateError("draw coefficient registry missing required fields")
         if r["run_id"]!=run_id or r["side"] not in profiles: raise DrawStateError("draw registry run/side mismatch")
         if r["parameter"] not in required: raise DrawStateError("unsupported stateful consumer parameter")
+        expected_side="home" if r["parameter"].endswith(".home") else "away"
+        if r["side"]!=expected_side: raise DrawStateError("stateful consumer target must use the matching team's independent event profile")
         p=profiles[r["side"]]
         if p["status"]!="VERIFIED_DERIVED_DESCRIPTIVE": raise DrawStateError("draw coefficient cannot consume incomplete event profile")
         feature=p["features"].get(r["feature"])
@@ -172,8 +175,8 @@ def apply_draw_state_registry(package:Mapping[str,Any],run_id:str,registry:Seque
         if not train<hs<=he<kickoff or int(r["holdout_n"])<100 or not r["model_id"] or not r["validation_id"]:
             raise DrawStateError("draw coefficient lacks chronological holdout/sample provenance")
         if not(mb<bb and ml<bl): raise DrawStateError("draw coefficient did not beat Brier and LogLoss baselines")
-        dep=(r["side"],r["parameter"],r["dependency_group"])
-        if dep in seen: raise DrawStateError("duplicate draw dependency group")
+        dep=(r["side"],r["dependency_group"])
+        if dep in seen: raise DrawStateError("duplicate draw dependency group would be reused across state parameters")
         seen.add(dep); consumed.add(r["parameter"])
         state,team=r["parameter"].split(".")
         result[state][0 if team=="home" else 1]+=coef*(float(feature["value"])-center)/scale
