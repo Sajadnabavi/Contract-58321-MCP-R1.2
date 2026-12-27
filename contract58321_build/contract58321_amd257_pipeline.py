@@ -16,6 +16,7 @@ from typing import Any
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
+from contract58321_dna import build_dna_package, apply_dna_coefficients
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -152,9 +153,26 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r2_home = _expected_goals(h2, a2)
     r2_away = _expected_goals(a2, h2)
 
-    cfg1 = RunConfig(r1_home["lambda"], r1_away["lambda"], seed=58321,
+    # AMD269: derive league/team DNA separately for each run. No forecast effect
+    # is allowed unless a frozen chronological coefficient registry is supplied.
+    league_matches = snapshot.get("matches", []) if provider == "openligadb" else []
+    dna_package = build_dna_package(
+        kickoff_utc=kickoff.isoformat(),
+        run1_home=h1, run1_away=a1,
+        run2l_home_home=h2, run2l_away_away=a2,
+        league_matches=league_matches,
+    )
+    dna_run1 = apply_dna_coefficients(
+        dna_package, "RUN1", r1_home["lambda"], r1_away["lambda"],
+        registry=None, kickoff_utc=kickoff.isoformat())
+    dna_run2l = apply_dna_coefficients(
+        dna_package, "RUN2L", r2_home["lambda"], r2_away["lambda"],
+        registry=None, kickoff_utc=kickoff.isoformat())
+    # Registry is intentionally absent in the results-only production path.
+    # Preserve base lambdas; never manufacture coefficients or neutral effects.
+    cfg1 = RunConfig(dna_run1["adjusted_lambda"]["HOME"], dna_run1["adjusted_lambda"]["AWAY"], seed=58321,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
-    cfg2 = RunConfig(r2_home["lambda"], r2_away["lambda"], seed=58322,
+    cfg2 = RunConfig(dna_run2l["adjusted_lambda"]["HOME"], dna_run2l["adjusted_lambda"]["AWAY"], seed=58322,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
     pair = execute_pair(cfg1, cfg2)
     # MC diagnostics are executed independently for both configurations.
@@ -183,6 +201,20 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "estimated_parameters": {
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
+        },
+        "amd269_dna": {
+            "feature_package": dna_package,
+            "run1_numeric_mapping": dna_run1,
+            "run2l_numeric_mapping": dna_run2l,
+            "status": "FEATURES_DERIVED_EFFECTS_NOT_APPLIED_NO_VALIDATED_REGISTRY",
+            "required_next_step": "chronological out-of-sample coefficient registry with frozen artifacts and independent Run1/Run2-L mappings",
+        },
+        "amd270_draw_state": {
+            "status": "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES",
+            "required_inputs": ["five complete event timelines per team/run", "score-state before/after each goal", "verified match duration", "source/evidence IDs", "team/opponent identity"],
+            "required_numeric_features": ["draw_persistence", "equalizer_access", "equalizer_conversion", "lead_protection", "draw_recovery", "late_equalizer_hazard", "score_state_transitions"],
+            "forecast_effect_status": "NOT_APPLIED",
+            "reason": "AMD257 results-only providers supply final scores, not complete event-state timelines; no stateful parameters are inferred from final scores.",
         },
         "native_execution": pair,
         "forecast_classes": {

@@ -120,6 +120,10 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
     assert got["forecast_classes"]["candidate_union_diagnostic"] == ["1", "X"]
     assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
+    assert got["amd269_dna"]["run1_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
+    assert got["amd269_dna"]["run2l_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
+    assert got["amd270_draw_state"]["status"] == "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES"
+    assert got["amd270_draw_state"]["forecast_effect_status"] == "NOT_APPLIED"
 
 
 def test_openligadb_rejects_snapshot_outside_strict_t10_window():
@@ -234,10 +238,10 @@ def test_football_data_provider_returns_explicit_partial_status_without_unbound_
     retrieved = "2027-01-10T18:00:00+00:00"
     rows = [{"goals_for": 2, "goals_against": 1, "match_id": i,
              "venue": "home", "date": f"2027-01-0{i}T12:00:00+00:00",
-             "opponent": f"Opponent {i}"} for i in range(1, 7)]
+             "opponent": f"Opponent {i}"} for i in range(6, 0, -1)]
     away_rows = [{"goals_for": 1, "goals_against": 2, "match_id": i+10,
                   "venue": "away", "date": f"2027-01-0{i}T12:00:00+00:00",
-                  "opponent": f"Opponent {i}"} for i in range(1, 7)]
+                  "opponent": f"Opponent {i}"} for i in range(6, 0, -1)]
     def team_payload(team_id, selected):
         return {"all_recent": selected, "home_recent": selected if team_id == 10 else [],
                 "away_recent": selected if team_id == 20 else [],
