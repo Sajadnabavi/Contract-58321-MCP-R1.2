@@ -33,6 +33,10 @@ def _rate(goals: list[int]) -> dict[str, Any]:
         "value": round(estimate, 8),
         "status": "ESTIMATED",
         "sample_size": n,
+        "minimum_sample_target": 5,
+        "sample_target_met": n >= 5,
+        "low_sample_warning": ("fewer than five verified matches; uncertainty is elevated"
+                               if n < 5 else None),
         "observed_goals": total,
         "raw_goals_per_match": round(total / n, 8),
         "method": "Gamma-Poisson posterior mean; prior Gamma(shape=0.5, rate=0.5)",
