@@ -225,13 +225,14 @@ def acquire(input_csv: Path | None, output_dir: Path) -> dict[str, Any]:
             folder = output_dir / competition_id
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / f"{season}.json"
-            target.write_text(
-                json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
+            merged_payload = merge_season_snapshot(target, payload)
+            write_json(target, merged_payload)
             summary.setdefault(competition_id, {})[season] = {
                 "status": "ACQUIRED",
-                "match_count": payload["match_count"],
+                "match_count": merged_payload["match_count"],
+                "snapshot_match_count": payload["match_count"],
+                "preserved_older_rows": merged_payload["preserved_older_rows"],
+                "updated_existing_rows": merged_payload["updated_existing_rows"],
                 "source_sha256": source_sha256,
                 "file": str(target),
             }
@@ -291,8 +292,17 @@ def main() -> None:
             "release_authorized": False,
         }
     report_path = Path(args.report)
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    result = merge_competition_report(report_path, result)
+    all_target_ids = set(COMPETITION_MAP.values())
+    result["unmapped_target_competitions"] = [
+        {"competition_id": competition_id, "accepted_source_labels": [
+            {"country": country, "league": league}
+            for (country, league), cid in COMPETITION_MAP.items() if cid == competition_id
+        ]}
+        for competition_id in sorted(all_target_ids - set(result.get("competitions", {})))
+    ]
+    write_json(report_path, result)
+
     print(json.dumps({
         "competition_count": result["competition_count"],
         "season_count": result["season_count"],
