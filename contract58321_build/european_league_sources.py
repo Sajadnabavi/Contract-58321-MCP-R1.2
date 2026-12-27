@@ -169,7 +169,7 @@ def discover_openligadb(catalog: Mapping[str, Any]) -> dict[str, Any]:
             name = _slug(str(item.get("leagueName") or ""))
             shortcut = str(item.get("leagueShortcut") or "")
             season = str(item.get("leagueSeason") or "")
-            if aliases and any(alias and alias in name for alias in aliases):
+            if aliases and any(alias and (name == alias or name.startswith(alias + '-')) for alias in aliases):
                 candidates.append({
                     "league_id": item.get("leagueId"),
                     "league_name": item.get("leagueName"),
