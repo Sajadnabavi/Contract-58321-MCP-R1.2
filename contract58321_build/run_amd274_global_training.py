@@ -49,6 +49,21 @@ def main() -> None:
         | {key.partition(":")[0] for key in api_acquired}
     )
 
+    model_diagnostics = {}
+    pair_counts = {"PAIRED": 0, "PARTIAL": 0, "NO_RUNS": 0}
+    for competition_id in sorted(target_ids):
+        diagnostic = dict(models.get(competition_id, {
+            "status": "NOT_TRAINED_NO_ACQUIRED_HISTORICAL_ROWS"
+        }))
+        has_run1 = "RUN1" in diagnostic
+        has_run2l = "RUN2L" in diagnostic
+        pair_status = "PAIRED" if has_run1 and has_run2l else (
+            "PARTIAL" if has_run1 or has_run2l else "NO_RUNS"
+        )
+        pair_counts[pair_status] += 1
+        diagnostic["run_pair_status"] = pair_status
+        model_diagnostics[competition_id] = diagnostic
+
     output = {
         "contract": "58321",
         "amendment": "AMD274",
@@ -106,12 +121,8 @@ def main() -> None:
                 if value.endswith("_DOMESTIC_CUP_FAMILY")
             })
         },
-        "model_diagnostics": {
-            competition_id: models.get(competition_id, {
-                "status": "NOT_TRAINED_NO_ACQUIRED_HISTORICAL_ROWS"
-            })
-            for competition_id in sorted(target_ids)
-        },
+        "model_diagnostics": model_diagnostics,
+        "run_pair_integrity": pair_counts,
         "global_training_run": result,
         "release_authorized": False,
         "policy": [
