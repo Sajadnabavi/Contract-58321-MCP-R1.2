@@ -20,7 +20,7 @@ def test_import_preserves_goal_minutes_but_not_unavailable_scoring_side():
     }]
     source = "a" * 64
     got = normalize_rows(rows, source)
-    payload = got["ENG_L2"]["2025"]
+    payload = got["ENG_L2"]["2025-2026"]
     match = payload["matches"][0]
     assert match["provider_season"] == "2025-2026"
     assert match["goal_minutes"] == [12, 55, 88]
