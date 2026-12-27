@@ -44,8 +44,11 @@ def main() -> None:
             "attribution": "Data: Football Charts (football-charts.com), CC BY 4.0",
         },
         "target_competition_ids": sorted(target_ids),
-        "acquired_competition_ids": sorted(set(dataset_report.get("competitions", {}).keys())
-                                           | set(openfootball_report.get("competitions", {}).keys())),
+        "acquired_competition_ids": sorted(
+            set(dataset_report.get("competitions", {}).keys())
+            | set(openfootball_report.get("competitions", {}).keys())
+            | {key.partition(":")[0] for key in api_acquired}
+        ),
         "football_charts_open_dataset": {
             "competition_count": dataset_report.get("competition_count", 0),
             "season_count": dataset_report.get("season_count", 0),
