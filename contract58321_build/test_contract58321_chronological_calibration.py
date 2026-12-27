@@ -95,6 +95,8 @@ def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
     }
     registry={"models":{"bl1":{"RUN1":model}}}
     features={k:0.0 for k in FEATURE_KEYS}
+    features["home_recent_opponent_ppg"]=None
+    features["home_recent_opponent_ppg__missing"]=1.0
     blocked=predict_candidate(registry,"bl1","RUN1",features,"2026-12-20T23:00:00Z")
     assert blocked["status"]=="BLOCKED_VALIDATION_WINDOW_NOT_BEFORE_FIXTURE"
     allowed=predict_candidate(registry,"bl1","RUN1",features,"2026-12-28T12:00:00Z")
