@@ -1,14 +1,21 @@
 from run_amd274_global_training import classify_run_pair
 
 
-def run(status):
-    return {"status": status}
+def run(status, run_id="RUN1"):
+    scope = ("RUN1_ALL_VENUE_LAST_5_PER_TEAM" if run_id == "RUN1"
+             else "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5")
+    fingerprint = "a" * 64 if run_id == "RUN1" else "b" * 64
+    return {
+        "status": status, "run_id": run_id, "training_scope": scope,
+        "model_id": f"model-{run_id}",
+        "training_sample_fingerprint": fingerprint,
+    }
 
 
 def test_two_present_but_blocked_runs_are_not_reported_as_paired():
     status, audit = classify_run_pair({
         "RUN1": run("BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER"),
-        "RUN2L": run("BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT"),
+        "RUN2L": run("BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT", "RUN2L"),
     })
     assert status == "UNVALIDATED"
     assert audit["both_runs_independently_validated"] is False
@@ -17,7 +24,7 @@ def test_two_present_but_blocked_runs_are_not_reported_as_paired():
 def test_two_historical_diagnostics_form_only_a_historical_pair():
     status, audit = classify_run_pair({
         "RUN1": run("ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY"),
-        "RUN2L": run("ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY"),
+        "RUN2L": run("ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY", "RUN2L"),
     })
     assert status == "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY"
     assert audit["both_runs_independently_validated"] is True
@@ -27,7 +34,7 @@ def test_two_historical_diagnostics_form_only_a_historical_pair():
 def test_two_candidates_form_a_candidate_pair_but_not_release_authorization():
     status, audit = classify_run_pair({
         "RUN1": run("ROLLING_ORIGIN_VALIDATED_CANDIDATE"),
-        "RUN2L": run("ROLLING_ORIGIN_VALIDATED_CANDIDATE"),
+        "RUN2L": run("ROLLING_ORIGIN_VALIDATED_CANDIDATE", "RUN2L"),
     })
     assert status == "PAIRED_PRODUCTION_CANDIDATE"
     assert audit["production_candidate_pair"] is True
@@ -191,3 +198,13 @@ def test_model_matrix_rejects_boolean_values_as_numeric_evidence():
         assert "boolean" in str(exc)
     else:
         raise AssertionError("boolean input must not be coerced into a numeric model feature")
+
+
+def test_validated_status_without_independent_run_identity_is_not_a_valid_pair():
+    status, audit = classify_run_pair({
+        "RUN1": {"status": "ROLLING_ORIGIN_VALIDATED_CANDIDATE"},
+        "RUN2L": run("ROLLING_ORIGIN_VALIDATED_CANDIDATE", "RUN2L"),
+    })
+    assert status == "PARTIAL_VALIDATION"
+    assert audit["RUN1"]["independent_identity_verified"] is False
+    assert audit["both_runs_independently_validated"] is False
