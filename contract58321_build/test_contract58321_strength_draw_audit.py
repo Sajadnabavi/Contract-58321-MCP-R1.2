@@ -19,9 +19,14 @@ class TestStrengthDrawAudit(unittest.TestCase):
                                home_rows=rows("h"), away_rows=rows("a", "AWAY"))
         self.assertEqual(r1["forecast_status"],
                          "BLOCKED_NO_CHRONOLOGICALLY_VALIDATED_STRENGTH_DRAW_COEFFICIENTS")
+        # These are valid venue-specific Run2-L samples: home side at home,
+        # away side away. A separate invalid-scope case is tested below.
+        r2 = build_run_profile(run_id="RUN2L", kickoff_utc=KICK,
+                               home_rows=rows("h", "HOME"), away_rows=rows("a", "AWAY"))
+        self.assertEqual(r2["home"]["scope"], "HOME_ONLY")
         with self.assertRaises(StrengthDrawError):
             build_run_profile(run_id="RUN2L", kickoff_utc=KICK,
-                               home_rows=rows("h"), away_rows=rows("a", "AWAY"))
+                               home_rows=rows("h", "AWAY"), away_rows=rows("a", "AWAY"))
 
     def test_run2l_accepts_home_home_and_away_away_only(self):
         out = build_run_profile(run_id="RUN2L", kickoff_utc=KICK,
