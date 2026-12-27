@@ -321,6 +321,12 @@ def acquire_all(catalog_path: Path, output_dir: Path,
     except Exception as exc:
         fc_report={"leagues":{},"top_flight_leagues_acquired":0}
         source_errors.append({"provider":"FootballChartsOpenDataset","error":str(exc)})
+    api_progress_path=output_dir.parent/"football_charts_api_progress.json"
+    try:
+        api_progress=json.loads(api_progress_path.read_text(encoding="utf-8")) if api_progress_path.exists() else {}
+    except (OSError,json.JSONDecodeError):
+        api_progress={}
+    api_completed=api_progress.get("completed",{})
     for code, result in results.items():
         candidates = odb["association_candidates"].get(code, [])
         result["openligadb_acquired"] = odb_acquired.get(code, {})
@@ -329,16 +335,19 @@ def acquire_all(catalog_path: Path, output_dir: Path,
             "candidates": candidates,
         }
         result["football_charts"] = fc_report.get("leagues",{}).get(code.lower(),{})
+        result["football_charts_api"] = api_completed.get(code,{})
         of_count = sum(v.get("status") == "ACQUIRED" for v in result["openfootball"].values()
                        if isinstance(v, dict))
         odb_count = sum(v.get("status") == "ACQUIRED_UNVERIFIED_COMPETITION_IDENTITY"
                         for v in result.get("openligadb_acquired", {}).values())
         fc_count = len(result["football_charts"])
+        api_count = 1 if result["football_charts_api"].get("status") == "ACQUIRED" else 0
         result["openfootball_seasons_acquired"] = of_count
         result["openligadb_seasons_acquired"] = odb_count
         result["football_charts_seasons_acquired"] = fc_count
+        result["football_charts_api_seasons_acquired"] = api_count
         result["data_status"] = (
-            "HISTORICAL_RESULTS_ACQUIRED_IDENTITY_OR_QUALITY_REVIEW_PENDING" if of_count or odb_count or fc_count else
+            "HISTORICAL_RESULTS_ACQUIRED_IDENTITY_OR_QUALITY_REVIEW_PENDING" if of_count or odb_count or fc_count or api_count else
             "DISCOVERY_ONLY_NO_HISTORICAL_DATA_ACQUIRED"
         )
         result["model_status"] = "NOT_TRAINED"
@@ -348,7 +357,8 @@ def acquire_all(catalog_path: Path, output_dir: Path,
         "association_count": len(results),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "sources": ["OpenFootball CC0 historical results", "OpenLigaDB free discovery",
-                    "Football Charts CC BY 4.0 open historical results and goal minutes"],
+                    "Football Charts CC BY 4.0 open historical results and goal minutes",
+                    "Football Charts no-key current-season personal/research API"],
         "source_errors": source_errors,
         "billing": "FREE_ONLY",
         "associations": results,
@@ -377,7 +387,8 @@ def main() -> int:
             1 for x in report["associations"].values()
             if x.get("openfootball_seasons_acquired", 0) > 0 or
                x.get("openligadb_seasons_acquired", 0) > 0 or
-               x.get("football_charts_seasons_acquired", 0) > 0),
+               x.get("football_charts_seasons_acquired", 0) > 0 or
+               x.get("football_charts_api_seasons_acquired", 0) > 0),
         "global_release_authorized": False,
         "report": str(out),
     }, ensure_ascii=False))
