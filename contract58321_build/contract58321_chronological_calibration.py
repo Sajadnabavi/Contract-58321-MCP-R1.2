@@ -287,6 +287,9 @@ def _cross_source_match_key(match: Mapping[str, Any]) -> str:
     away_id = (match.get("away_team") or {}).get("id")
     if competition_id and kickoff and home_id is not None and away_id is not None:
         match_date = str(match.get("match_date") or kickoff)[:10]
+        disambiguated = match.get("_amd274_disambiguated_kickoff")
+        if disambiguated:
+            return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}|{disambiguated}"
         return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}"
     return str(match.get("match_id") or "")
 
@@ -317,7 +320,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
         priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
                   "Football Charts Open Dataset":50,"OpenFootballJSON":45,"OpenFootballWorldTXT":45,
                   "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
-        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
+        exact_kickoff = bool(m.get("kickoff")) and m.get("kickoff_precision") != "DATE_ONLY"
+        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+(5 if exact_kickoff else 0)+priority+int(bool(m.get("timezone_verified")))
     def choose(group):
         scores={(str((m.get("full_time_score") or {}).get("home")),
                  str((m.get("full_time_score") or {}).get("away")))
@@ -338,6 +342,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
                 exact_group=[m for m in group if str(m.get("kickoff"))==instant]
                 chosen=choose(exact_group)
                 if chosen is not None:
+                    chosen=dict(chosen)
+                    chosen["_amd274_disambiguated_kickoff"]=instant
                     selected.append(chosen)
             continue
         chosen=choose(group)
