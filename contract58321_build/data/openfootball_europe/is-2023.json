@@ -1,0 +1,5998 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "IS",
+  "season": 2023,
+  "league": "IS",
+  "retrieved_at_utc": "2026-12-27T22:06:14.986529+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt",
+  "license": "Public Domain",
+  "match_count": 162,
+  "completed_count": 162,
+  "goal_timeline_complete_count": 5,
+  "matches": [
+    {
+      "match_id": "europe:is:2023:dc9cf31e16e75f4a9eec35c3",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:55f18267af7bb710aa8afd1b",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:66597e2b5a435f3a66e40962",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:abda3d945737c2b870ac2b6a",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:68a603bcc835a98288b84762",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9afbfaa65fc041ef7dab368e",
+      "kickoff": "2023-04-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9217f0414e5019ce0329bf16",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9548c8517da72c91455d1ec5",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:daf595a74ae0ab0b73f7c7b5",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:fb04bdfbf9f82d8343df3e30",
+      "kickoff": "2023-04-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b35be3cef24a19a682a259a8",
+      "kickoff": "2023-04-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0db5c3a9be3d1c613ce318fc",
+      "kickoff": "2023-04-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:dfc3f4ee4fa6ad2c63d24a56",
+      "kickoff": "2023-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:02585a146a9acdd76b15cfc6",
+      "kickoff": "2023-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:3b9868b812964676f8f10a71",
+      "kickoff": "2023-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:5ad0b823d97b6d775824babe",
+      "kickoff": "2023-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a1a8e3e41b7d17486dc6b5e0",
+      "kickoff": "2023-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0b1b9b4ed3377a0197e7544e",
+      "kickoff": "2023-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a78382b10995b0d411b6bcf3",
+      "kickoff": "2023-04-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:5e630568cab330478fd1c416",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9c28f439d43f6032c1388ec2",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b9f6378a4328f0a217566f14",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:46cff1bb94c67b7dc73febfa",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e081e695cfd0869c2383053b",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:bd07272fc9602c1bde98cff1",
+      "kickoff": "2023-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:442d56a85acb43f764c8b5fe",
+      "kickoff": "2023-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0c0ae470f22eb07ff3d1324c",
+      "kickoff": "2023-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:fa9cef2fea1254706f90fb28",
+      "kickoff": "2023-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:77ce747486bc48ab58203f95",
+      "kickoff": "2023-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:cd4d9e933a97b59ac93ee97a",
+      "kickoff": "2023-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:4e1c8b2b6583257c7c793602",
+      "kickoff": "2023-05-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c0a2231b169ab1f77438ef07",
+      "kickoff": "2023-05-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b5e0d7bf245be3483465d8c5",
+      "kickoff": "2023-05-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:252707fead0597afefcbf0c3",
+      "kickoff": "2023-05-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:24e3f4ab4efe907d841bc72e",
+      "kickoff": "2023-05-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:2615dd4d8464328e715181de",
+      "kickoff": "2023-05-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:770f73903a04293a104af30f",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:15f4ab6ae87c4f2276fa038c",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:24783513c519fb1613232d35",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:73c2ad49c4bec16c63b8cf08",
+      "kickoff": "2023-05-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ecb3917bbedeb43e5e424fb6",
+      "kickoff": "2023-05-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:11737353be6fbbd23e1a561c",
+      "kickoff": "2023-05-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:61fe23a6a48c7853cd70a70a",
+      "kickoff": "2023-05-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d9dfd5cf532dc4a3ef81ba0f",
+      "kickoff": "2023-05-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:7633d71bdf9db24a51052b96",
+      "kickoff": "2023-05-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ae09b1e742d87e4dd2e51d98",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:86bd219929b9c35176d9d6be",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:fcc10f7eca37019963516edd",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a8650cd0a35d78844b9150d2",
+      "kickoff": "2023-05-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:cdb5f5a710c8e5b0cffd0822",
+      "kickoff": "2023-05-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:98f9a3c3bab49ec704c7278d",
+      "kickoff": "2023-05-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:09d950cb093d59d1df2d89de",
+      "kickoff": "2023-05-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ce143cf4bd17d1115aa407c2",
+      "kickoff": "2023-05-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:dd9507c28e2dd0129af6ff0e",
+      "kickoff": "2023-05-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:f777464740f633fe3b6f81f1",
+      "kickoff": "2023-06-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:538e374053f5b095f4a112e1",
+      "kickoff": "2023-06-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e9a45f19ea8e188fd370f08a",
+      "kickoff": "2023-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:58916d78aab59ce185caca91",
+      "kickoff": "2023-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:83f414e60a68597205b9ec73",
+      "kickoff": "2023-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:680a15429238494326609b1d",
+      "kickoff": "2023-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:f560c0b85ecd0f8fbf9da7c5",
+      "kickoff": "2023-06-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:1da8e648063025673745db1f",
+      "kickoff": "2023-06-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8f53252a8a37c944b6b0eb60",
+      "kickoff": "2023-06-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:f1c0191e975b309f65531cad",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:76c494e89b74126b97168fae",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e95fb5a60f8ec241dd83cf43",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:be8dd724f9c31d6d881d8ec5",
+      "kickoff": "2023-06-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:02bfee30cb7723dc461ed949",
+      "kickoff": "2023-06-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:de6757389f93bcbc8fb260ff",
+      "kickoff": "2023-06-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b35a0789e1ac1dcdfa0f2538",
+      "kickoff": "2023-06-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ecd8772e6a0632a51ee867a6",
+      "kickoff": "2023-06-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:5f7411fa9ae8834d53b1fc2c",
+      "kickoff": "2023-06-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:dfb1dca57418d7d3f3fae193",
+      "kickoff": "2023-05-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:3cc73375f31d342128746997",
+      "kickoff": "2023-06-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:082e2688d9817b6c005c9ff6",
+      "kickoff": "2023-06-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e8492d427ed51e22a615b0fa",
+      "kickoff": "2023-06-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8321a0a2f0460530edaf17a0",
+      "kickoff": "2023-06-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:325ae7378dd98bf65229b2f8",
+      "kickoff": "2023-06-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:56fcfa21e5db8c027a643dc1",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:4012f325cd47a6790a462100",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:659e1a0cca8b59076b1622f5",
+      "kickoff": "2023-07-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d13c1d7901bcc003c69eb346",
+      "kickoff": "2023-07-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:eaa6f4d2fb163b7127225dd1",
+      "kickoff": "2023-07-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9aaac61c89da94294ad9f135",
+      "kickoff": "2023-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:30",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:66663d64a2bc29af92f85c6a",
+      "kickoff": "2023-05-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:fa387069f694e2621083ed18",
+      "kickoff": "2023-07-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:426b0a2f47b1ca09d32795ab",
+      "kickoff": "2023-07-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8136510d61ed9227ebdd35fa",
+      "kickoff": "2023-07-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0fdaa81ee92c606945dcf506",
+      "kickoff": "2023-07-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:afdeacdb2771a9151e1decd4",
+      "kickoff": "2023-07-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:61ad3ad2c444dda838aef0ea",
+      "kickoff": "2023-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ae213df220a6656b8d9cdb07",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:f74db53e800a5038268b3480",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:550836e125136d177699cb61",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:3573ad2aa3cd9d76c992803f",
+      "kickoff": "2023-07-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a6127cce7488e3a9572a00cb",
+      "kickoff": "2023-07-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:145d27c54d510c9f533dad1a",
+      "kickoff": "2023-07-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c2e8a1b439bd796baf06bb47",
+      "kickoff": "2023-07-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:eb543d3fa76ce1a6a5f765e9",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:fe50f2be4c78dac0c4286e22",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b719003f3f578ad93fcd20fc",
+      "kickoff": "2023-07-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:1e54183697292eac15b6495c",
+      "kickoff": "2023-07-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8e02106193d5be9298d5e4b3",
+      "kickoff": "2023-08-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:5c354ce980f25d6b7dc4f755",
+      "kickoff": "2023-08-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:2b5ccbf2faaa3a0047de491f",
+      "kickoff": "2023-08-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:57610bb96635531658bd7576",
+      "kickoff": "2023-08-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8bbc5ccd83e2844ab0fdc2e0",
+      "kickoff": "2023-08-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:96a483fbaa76a23786df5c84",
+      "kickoff": "2023-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:5e84897e38b614f672f0e0fa",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c3e04f840a290edf71672839",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:aadf21baf540d05a4cf39e0c",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e7e0b34ef50c04d1cc990ea7",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:150aadbd680a10a4d311f10d",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:120d9f1f35d09b647565a9c9",
+      "kickoff": "2023-08-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e57fbda88119b3f6df11f260",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:967438ad2d739e8b5a2b1b16",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0a792fcac70548ed5522d5e4",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:4263c42bc52c6e54b3393c0a",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:1c1ce8bba8d0845e69a880d2",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:31e0f7df697dfb276ec0f5a8",
+      "kickoff": "2023-08-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:857dde6eb72aa35aadd27349",
+      "kickoff": "2023-08-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:0cb1fa193ce6dd0200694bab",
+      "kickoff": "2023-08-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:21aca2ef66458cd9dfce6179",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:81a91f8bd86aa7a3513f335d",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d60ec3f4bf9b50170dab353b",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d44cd45a50f09bb363242289",
+      "kickoff": "2023-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a9133fefbcb6802830eda271",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:76f6ebf5056a812cd81e05a3",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e80e3dc2bae2506b81bf7af3",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:da1690dc82027a72add2d0d7",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8f1b187fcba45dcb2802d098",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:59ffba094b78a28808f7efcd",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:1e82563e06dda46636094f32",
+      "kickoff": "2023-09-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:b1a2eb7334dea7f1de210398",
+      "kickoff": "2023-09-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c4321d45e6cae3dce7817e18",
+      "kickoff": "2023-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a1cae42a896e5f2e1e71a2e8",
+      "kickoff": "2023-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a4f6b8a9f492b1ce3a0a82b6",
+      "kickoff": "2023-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:06287032744a6f48629ba0d3",
+      "kickoff": "2023-09-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ded5b58e063b0d381cc4fe41",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:e4c07ea59bfba313a12038d7",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:4cd173bf1ba8f1a0d8aa8526",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:715ab129337d1e3d7b78f60b",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "away_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:bd1dc9fb0e77df186749f044",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "away_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:a3b00014369c405a5726fa09",
+      "kickoff": "2023-10-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "away_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:6010d640d51abb78d7b225ec",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1009590416338882394,
+        "name": "Víkingur Reykjavík"
+      },
+      "away_team": {
+        "id": 722554696341425582,
+        "name": "Valur Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c0611d42af0671e7a43f5fff",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 226115490093965029,
+        "name": "FH Hafnarfjörður"
+      },
+      "away_team": {
+        "id": 343040250823275684,
+        "name": "KR Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:aea6343c78c8a872277ae61c",
+      "kickoff": "2023-10-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 523312755835687950,
+        "name": "Breiðablik"
+      },
+      "away_team": {
+        "id": 504698977430906602,
+        "name": "UMF Stjarnan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:4c4c52b36486ee3d3e337ebc",
+      "kickoff": "2023-09-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:2f0fd38bc7bf0d22b28d7a18",
+      "kickoff": "2023-09-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:05c02cbea1c23dab899a0c50",
+      "kickoff": "2023-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d13b514afb55b06ea42205a7",
+      "kickoff": "2023-09-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:328c598c347ac903d86ab97a",
+      "kickoff": "2023-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d84e26b4d73bec36240d3037",
+      "kickoff": "2023-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:9bf06dab722215d3a08eb9b2",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:038cef05037541c2d9689552",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:15",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:247f81028b37f48b6a29cad5",
+      "kickoff": "2023-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:796386671290bfe73ee90b57",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "away_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:d50a1d8b1536b5a669ab1cb8",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "away_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:8b0d2f3ff875a672b696f96d",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "away_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:c56b5683758791cb3ecae8f5",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 1112579010704838869,
+        "name": "ÍBV Vestmannaeyjar"
+      },
+      "away_team": {
+        "id": 168999224335103660,
+        "name": "Keflavík ÍF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:41d04263c9499fb81460fe29",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 915219171384848686,
+        "name": "KA Akureyri"
+      },
+      "away_team": {
+        "id": 938768071752038112,
+        "name": "HK Kópavogur"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    },
+    {
+      "match_id": "europe:is:2023:ebc469650244d51179091e3a",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "IS",
+      "league_shortcut": "is",
+      "association_code": "IS",
+      "season": 2023,
+      "home_team": {
+        "id": 744972744067202626,
+        "name": "Fylkir Reykjavík"
+      },
+      "away_team": {
+        "id": 128787653222914411,
+        "name": "Fram Reykjavík"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ]
+}

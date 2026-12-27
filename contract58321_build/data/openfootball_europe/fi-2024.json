@@ -1,0 +1,6162 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "FI",
+  "season": 2024,
+  "league": "FI",
+  "retrieved_at_utc": "2026-12-27T22:06:14.778431+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt",
+  "license": "Public Domain",
+  "match_count": 167,
+  "completed_count": 165,
+  "goal_timeline_complete_count": 8,
+  "matches": [
+    {
+      "match_id": "europe:fi:2024:7f81c2dd0a65d801a7515e80",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:dc3021754a9768da355a16db",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0c1e971f460fa65f4d692103",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:22277c0d8c23cffead7a12c7",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4d67e7c7f2567bcd285361d8",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5c5c874e423ba2e5b7cdfd71",
+      "kickoff": "2024-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:dfe76cd1b7473328203a5690",
+      "kickoff": "2024-04-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5e259ead66ac1cf1f3fc9ab5",
+      "kickoff": "2024-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:7817700b7688ca634615a62b",
+      "kickoff": "2024-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:d7a43a51bb60a88d7d1c6df7",
+      "kickoff": "2024-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:db88f99490b5dd62dc22d5b7",
+      "kickoff": "2024-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e37d0ab9d6ca2e4de214b571",
+      "kickoff": "2024-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:906ad0369c4e55a9e4aa7167",
+      "kickoff": "2024-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:3aab69f8e4ee21dda0014b9b",
+      "kickoff": "2024-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8938b5fb8e8475383421c5d5",
+      "kickoff": "2024-04-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:855e31de0531ccdb5f87cd35",
+      "kickoff": "2024-04-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:2ec7d16591fb633c00958b1c",
+      "kickoff": "2024-04-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:c289a62159016f3fb1eba8c6",
+      "kickoff": "2024-04-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:29b8c12614cba4f5dc091baa",
+      "kickoff": "2024-04-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:bfe940cdce21f8381ab38609",
+      "kickoff": "2024-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:05687e9db9c65e8ed30179ce",
+      "kickoff": "2024-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:044751b30694d73b510db817",
+      "kickoff": "2024-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a10d48f9b50b0618fd2959d4",
+      "kickoff": "2024-04-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:60688ff6dccb49f978d6734e",
+      "kickoff": "2024-04-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:dca6521eb37e4cdad7c12d11",
+      "kickoff": "2024-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:51390309de926aaf060a82c9",
+      "kickoff": "2024-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e0426144f74d05efe943688b",
+      "kickoff": "2024-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:769c4c63e3b100b1a4ff8ff8",
+      "kickoff": "2024-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8cae7c8b138496c4513bcf4b",
+      "kickoff": "2024-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:d10e66b59fdaf549e00e43b2",
+      "kickoff": "2024-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:91958f77133d1ec8a6fbe2dc",
+      "kickoff": "2024-05-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0eb36b4c87947107ae36a691",
+      "kickoff": "2024-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:037e4d320d6651077d45c779",
+      "kickoff": "2024-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:edfecb6f1024faee3e62ca9c",
+      "kickoff": "2024-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8de0e8f25a596d6a6a00b6e2",
+      "kickoff": "2024-05-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e25df19229dc3a0ede6fce9a",
+      "kickoff": "2024-05-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f0523a6cd71b6ce009f55614",
+      "kickoff": "2024-05-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:bcca56ccf2aa0b8b0c9b51fd",
+      "kickoff": "2024-05-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:c643c0d3b3845c38c4ca7ee5",
+      "kickoff": "2024-05-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:1c423c717ebb123ca1aac5a1",
+      "kickoff": "2024-05-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:46ce6612a08dbecf3cacd587",
+      "kickoff": "2024-05-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:c814c8d12cf5202832725628",
+      "kickoff": "2024-05-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:1e74275fc8457a8658a2f932",
+      "kickoff": "2024-05-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:6ff3defbe3f25da0eb00d2b7",
+      "kickoff": "2024-05-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:49e95fd5863580b2d5ac9118",
+      "kickoff": "2024-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:87ebd31f12f3cf60e994470e",
+      "kickoff": "2024-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5b5014d5e39d0b990c5d17ff",
+      "kickoff": "2024-05-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:6bddd67907eb28fb392fd3a8",
+      "kickoff": "2024-05-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0d2dd063a957b660264025f7",
+      "kickoff": "2024-05-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5d3ab4ed727bc711576fc065",
+      "kickoff": "2024-05-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:6426e7dc42363204b89398b4",
+      "kickoff": "2024-05-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:228a03d3371798e38c9dbd5a",
+      "kickoff": "2024-05-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:eb6579c45e5fccee7f15f57b",
+      "kickoff": "2024-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:c55eabf147bbe09bc7878807",
+      "kickoff": "2024-06-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:ee13f2cfc7ba9212940b6ef2",
+      "kickoff": "2024-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:efca09abcb80489eb40deead",
+      "kickoff": "2024-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a5711bd3a83ce29dac99458f",
+      "kickoff": "2024-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:b18636414fc39bd4dfec527b",
+      "kickoff": "2024-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:57d941c2d3030485c180906d",
+      "kickoff": "2024-06-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4be264353746e056efdde54f",
+      "kickoff": "2024-06-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8adbf0b521cd0bef73e782cf",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:bc24e483c494f780ed8bad31",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:2015c63b39f092be04c77cac",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:2f663d4c0361b2bd2b345973",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:283a732af34cb08aadc9c229",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:1439c57038f3767e81164e97",
+      "kickoff": "2024-06-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8f42a6aa0c8f907f14c964e2",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:14435f7a576813490b3a0dc2",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:9014f7b7e65b8922a0e93c9f",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a1dd60d2f2dcdc06e7fef21b",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e139371bc0d37472bcc45bb2",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4f3056315901e09465676b5a",
+      "kickoff": "2024-06-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:d20e12e703ac793e89aba2f9",
+      "kickoff": "2024-06-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8e8c92854d334c579cd68f17",
+      "kickoff": "2024-06-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:806e1ac4d4bd40b14bdb354c",
+      "kickoff": "2024-06-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "12:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:9d60f0c7dbb0cd3aaed5045f",
+      "kickoff": "2024-06-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:58cc75da663cc81bdda5d7fc",
+      "kickoff": "2024-06-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:bd78966f8f8a199115c7b0a5",
+      "kickoff": "2024-06-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8083bb14294997b54db99f98",
+      "kickoff": "2024-07-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f13e8ff10590c5e7b83b6ff0",
+      "kickoff": "2024-07-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:70509128521a787c2c2171e4",
+      "kickoff": "2024-07-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:3e3829a7fa557f4db4d93a24",
+      "kickoff": "2024-07-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:2cf0a492e5d4d00e0d99f895",
+      "kickoff": "2024-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:189903ee48efa2ed580ecad5",
+      "kickoff": "2024-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f1520de819c3ba11bf1a54a4",
+      "kickoff": "2024-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:93cb86da3f3df3a09a43b48b",
+      "kickoff": "2024-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:19728a75b5b808c51e796705",
+      "kickoff": "2024-07-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f4fcbdc87c07aeb04d908bac",
+      "kickoff": "2024-07-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a759d450ddae04811fbbe98a",
+      "kickoff": "2024-07-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:3097d1b9a3275cbc10bdbd81",
+      "kickoff": "2024-08-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:676ea3e536ba0419f8108bfd",
+      "kickoff": "2024-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:77a6724e5a884954fc898996",
+      "kickoff": "2024-07-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:28f2594e7151a0ae23e88d02",
+      "kickoff": "2024-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0d4141635619ecf104f40c21",
+      "kickoff": "2024-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:3b66f69410d9da825e46105b",
+      "kickoff": "2024-07-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f3e9eedc5b92fc05e9836850",
+      "kickoff": "2024-07-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:127618ec7a2aaec5cddeccfc",
+      "kickoff": "2024-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f782c5b1d17c23405c24261f",
+      "kickoff": "2024-07-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:21423a0874329e2b6638feea",
+      "kickoff": "2024-07-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:32af186f0d35a87d18d4c3f0",
+      "kickoff": "2024-07-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:ecdb5dc77517f76a0fb64435",
+      "kickoff": "2024-07-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e4e70c9c34e1418e1d1ff272",
+      "kickoff": "2024-07-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:002381963a33891c0c78f9d4",
+      "kickoff": "2024-08-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:7b8a632821858e4a7e629779",
+      "kickoff": "2024-08-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4808441a7e8a7ce85f29be91",
+      "kickoff": "2024-08-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:dc64589a8f8586fbab5d02c0",
+      "kickoff": "2024-08-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:658f8d7f11f9d485de623cb2",
+      "kickoff": "2024-08-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:71d26cb0b37ea2a7931a33c6",
+      "kickoff": "2024-08-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0732941a3a6b4876176051d0",
+      "kickoff": "2024-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a6c6ea6ad9c960d7d32fc7d7",
+      "kickoff": "2024-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:355bf142465202ab4affcf77",
+      "kickoff": "2024-08-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:010e83f5c72d8189ff3f3e2c",
+      "kickoff": "2024-08-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:174f282498d458e115282187",
+      "kickoff": "2024-08-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:b3ac2b591ee0e69f48cf0e1d",
+      "kickoff": "2024-08-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8eef4651f30b58c31ab5fb96",
+      "kickoff": "2024-08-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:7729defaa8e5fce6ec3dba5f",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:667aee9bcbf0d35807a27069",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:802f5cb8b92c0230721a2d51",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:90728d07031d562e815e89d1",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5998d7b0f2000bb5daafe581",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:ba69074c010257bad17f4954",
+      "kickoff": "2024-08-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:17616832791f36fd3240b6f8",
+      "kickoff": "2024-08-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:7e6f339678fd0aab13d884e1",
+      "kickoff": "2024-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:320ee5441e54a6b9caf8087f",
+      "kickoff": "2024-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:22fa462444f04b6404bc65fb",
+      "kickoff": "2024-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:721e9db38a43d4173f7ca4dd",
+      "kickoff": "2024-08-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:933d3eb248e9fe459fe08037",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:cbf8be0d6181acca7b9fcdaa",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4146ed33bc406fd2dfdb0572",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:3363f58f000fb5a5d624a9d0",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:5009002409aaecfb0a6ffe40",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:dcda90e7415b07e6d016a9c3",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a6cbb562a6ac5229facbd9e0",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a2f8ab95ecf2087a8184a4da",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:9c4e37b4353ce7b8f61b753e",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:b7f1481e95653ab668ba73be",
+      "kickoff": "2024-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:71b2f696dbd377b1b7acc66f",
+      "kickoff": "2024-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:59e0bb41e3682985cd6c7ebc",
+      "kickoff": "2024-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a24e56c498e2a62f0291aacc",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:06de5a4fff70ed32c1311d2f",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:6d33c92ca36a2563d91d0575",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:e392ed9872e35f4dc421d5e8",
+      "kickoff": "2024-10-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:0fcf6f381ca8d06c9641becc",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:18d80a0fc332ff6412d9d6a2",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f874a2b515ac8991c77498cc",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:05fa5f8ac64ba4126d9f56ed",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:8d66befff9997dd3f8cce1fe",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:9c48b6fb276a51448e182334",
+      "kickoff": "2024-10-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:ef50c131ff2c108b30d0500a",
+      "kickoff": "2024-10-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 9096204294896049,
+        "name": "Inter Turku              2-1 a.e.t. (1-1, 0-1)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:eb6ea2d0379e6abe53c2b45a",
+      "kickoff": "2024-10-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 246115191637780388,
+        "name": "IF Gnistan               4-3 pen. 3-3 a.e.t. (2-2, 1-0)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:b22b0c4915218daa6dd809d0",
+      "kickoff": "2024-10-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:66c8600b0d9d032b4ccf9cd6",
+      "kickoff": "2024-11-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:eb6927040094268edeccf83c",
+      "kickoff": "2024-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:c104d0fcb56a00c9fbec9a0f",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:2470422e89bebea3cda6fdb4",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:23309f2d9b9dbf6ce7738941",
+      "kickoff": "2024-09-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:ed4a6200e54aebfaf9d3926f",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:f503c636709b7fe2bc3682ff",
+      "kickoff": "2024-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:4b831f01f9ddd22a2702a99e",
+      "kickoff": "2024-09-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:59527f8f23063bd0134ba8a6",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:78a0717e755f0fc8e9c133aa",
+      "kickoff": "2024-09-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:51f4d424a0f2ae174666caec",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:a882651501f3e01657999bfc",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:58f87d832b835721d9e98a56",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:90694fc228f94b35430d824b",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 198323590205033429,
+        "name": "IF Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:42d3a2d1533a8d7076fcbf87",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2024:65dab0e5fad000fb4d6dacf8",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2024,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 342738489998040635,
+        "name": "Ekenäs IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2024_fi1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ]
+}

@@ -1,0 +1,7027 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "EE",
+  "retrieved_at_utc": "2026-12-27T22:06:32.348215+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 180,
+  "matches": [
+    {
+      "match_id": "europe:ee:2024:89f3b74288ffaf861eb1a4ed",
+      "kickoff": "2024-03-01T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        49
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8049659f4c3c4849733ee502",
+      "kickoff": "2024-03-02T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        18,
+        24,
+        66,
+        84,
+        87
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6738ee70bd110636abc18f0b",
+      "kickoff": "2024-03-02T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        26,
+        40,
+        62,
+        63,
+        70
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ee44fcdbb5eaf2a3440a8a8e",
+      "kickoff": "2024-03-03T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        70
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:20f114f0df55d46951634c1c",
+      "kickoff": "2024-03-03T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        73,
+        97
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:e620d03b6788490c4900a195",
+      "kickoff": "2024-03-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:274aa67d9d45a2a86442497b",
+      "kickoff": "2024-03-09T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        44,
+        52
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:9278ed4f40c2595f0977cbaa",
+      "kickoff": "2024-03-09T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        17,
+        49,
+        57,
+        67,
+        74
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7b67b8ffcd9bfc55473e26eb",
+      "kickoff": "2024-03-10T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        27,
+        65,
+        92
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:af3741b03d98fd29e0b6bd78",
+      "kickoff": "2024-03-10T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        51,
+        57,
+        78
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a007e731a7d759e8502f62fe",
+      "kickoff": "2024-03-16T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        41
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:531e998f0b93fb3d7ce94a3e",
+      "kickoff": "2024-03-16T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        31,
+        77
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d81dd0100a63ed8545b97989",
+      "kickoff": "2024-03-16T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        12,
+        47,
+        65,
+        76
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:08b0b93b3623fcaff86d62d3",
+      "kickoff": "2024-03-17T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        55,
+        64,
+        74,
+        87
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4ac7d1f32ec1718d8e0eaaec",
+      "kickoff": "2024-03-17T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1d694cb013c4fde9eb0cf6e9",
+      "kickoff": "2024-03-29T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        72,
+        84
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:81acbe8ad6540f10b5f782e2",
+      "kickoff": "2024-03-30T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        25,
+        79
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:67cd69c84e315d94c08143e9",
+      "kickoff": "2024-03-30T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        70
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0b8ed95aea2cbc023fac9bcf",
+      "kickoff": "2024-03-31T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:77649528250599cf15e32072",
+      "kickoff": "2024-03-31T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        64
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:056c17a89d8ac6f0eb5873f5",
+      "kickoff": "2024-04-05T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        77,
+        81
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:58ae26e42da08054250ca59b",
+      "kickoff": "2024-04-06T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        26,
+        30,
+        41,
+        54,
+        89
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c9a296940c51bf0d744e7d17",
+      "kickoff": "2024-04-06T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        32,
+        64,
+        95
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:910c42cf1a204a1ee70ee587",
+      "kickoff": "2024-04-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        43,
+        51,
+        55,
+        69,
+        83,
+        87
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:732a8cf1398236e37e7a22f8",
+      "kickoff": "2024-04-07T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        64,
+        79,
+        88
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:05b6eff8cdf7b54017080fb3",
+      "kickoff": "2024-04-13T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        35,
+        76
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:99af1141ff7d90192462bd48",
+      "kickoff": "2024-04-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        70,
+        79,
+        83
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:008bc72823587e2be185caba",
+      "kickoff": "2024-04-13T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        51
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:701a4f62d6bf239244e58b2a",
+      "kickoff": "2024-04-14T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        30,
+        34,
+        86
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1892d06b80307214366e67c8",
+      "kickoff": "2024-04-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        20,
+        51
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:988560335a6d0763570197a2",
+      "kickoff": "2024-04-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        79,
+        90
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:aab4877bf41a04504b1deb0b",
+      "kickoff": "2024-04-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        31,
+        42,
+        93
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:97eb9e5284a1e2d266ad9f6d",
+      "kickoff": "2024-04-20T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        37
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0741e339ae780d660acee4db",
+      "kickoff": "2024-04-20T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0380ccbbf16d80b85aac207d",
+      "kickoff": "2024-04-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        49
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4982f8a1d69a03f54ed66921",
+      "kickoff": "2024-04-21T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        30,
+        40,
+        42,
+        43
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ad8e9ed198a8889a81ddf46f",
+      "kickoff": "2024-04-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        36,
+        81,
+        93
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:3c56782ac4c5a164ae3ae53a",
+      "kickoff": "2024-04-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        16,
+        61
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:735ba80234cf187e364bc7b1",
+      "kickoff": "2024-04-27T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        55
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:5e62f0c61650e575cadcea24",
+      "kickoff": "2024-04-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        52,
+        72,
+        79
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f04a76a83d82527ec231e905",
+      "kickoff": "2024-04-28T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        13,
+        88
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6a1cadaee729965f18f22b92",
+      "kickoff": "2024-04-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        97
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fe991c17d371bbe95cb93cd5",
+      "kickoff": "2024-05-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1c01d9d9617c56d8d97c5626",
+      "kickoff": "2024-05-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        33,
+        47
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7a5d2db962fd4cf0863ee82b",
+      "kickoff": "2024-05-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        23,
+        30,
+        34,
+        35,
+        81
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:b97b385e8a9d1da3917ef3e2",
+      "kickoff": "2024-05-04T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        41
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:619f5bca55f674fc174c993f",
+      "kickoff": "2024-05-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d5a5446c2d072f19f4316410",
+      "kickoff": "2024-05-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        61
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:777a4ea926388d6ebd949135",
+      "kickoff": "2024-05-05T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1019d9d3c65045617b3da9f6",
+      "kickoff": "2024-05-11T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        94
+      ],
+      "first_goal_minute": "94",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:b3803f70dd01969278d43bc8",
+      "kickoff": "2024-05-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:335451623338acb9f07f5241",
+      "kickoff": "2024-05-12T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:00272b0d3963e7025163eb8a",
+      "kickoff": "2024-05-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:3dedbfe316ada5b105649c0d",
+      "kickoff": "2024-05-12T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fc42404123706f914622592d",
+      "kickoff": "2024-05-18T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        22,
+        79
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:eb04dfba131b3c11fcd07e75",
+      "kickoff": "2024-05-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        73,
+        83,
+        99
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ec1367b4221866ef4931a92f",
+      "kickoff": "2024-05-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        45,
+        64
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:bcd8d1bf54231bdcfb5803f6",
+      "kickoff": "2024-05-19T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        38
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:56301085e2844360202f0c6b",
+      "kickoff": "2024-05-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        95
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:86ec5ef786c3890f9a437eee",
+      "kickoff": "2024-05-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:009b5af55675633eed2b5f00",
+      "kickoff": "2024-05-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        89
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1de357048900b62ffcc530ea",
+      "kickoff": "2024-05-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        51,
+        75,
+        90
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:afdcb492d1efee3562c3ce5a",
+      "kickoff": "2024-05-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        60,
+        71,
+        79
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:819bf3fd13757856648ce8be",
+      "kickoff": "2024-05-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        56
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d46a92d76599da4e31017449",
+      "kickoff": "2024-05-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        89
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c56fcc1202d94fbf0d34ba11",
+      "kickoff": "2024-05-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        52,
+        85,
+        93
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0959bb74bd5177dded6031ac",
+      "kickoff": "2024-05-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        33
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4720dc3d2e846bfb25896f04",
+      "kickoff": "2024-05-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fecb98ec3d110481a4decd4a",
+      "kickoff": "2024-05-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        22,
+        31,
+        42,
+        52
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7659ac4af4d13c87d5550e3e",
+      "kickoff": "2024-05-31T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        49,
+        59
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2d25981048232cc38a535b8e",
+      "kickoff": "2024-06-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        32
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fefefb18791b8b6279ee4265",
+      "kickoff": "2024-06-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        72
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:b08c006e2fb77496a65a6d8b",
+      "kickoff": "2024-06-02T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        19,
+        38,
+        60,
+        97
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2c4ec3597c9e5f91e3593fea",
+      "kickoff": "2024-06-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        56,
+        59,
+        70
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:301b0249501ca9bdb9b3518c",
+      "kickoff": "2024-06-15T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        23,
+        34,
+        40,
+        73,
+        92,
+        95
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:671b0edf3cd1d0bdf4bb9314",
+      "kickoff": "2024-06-15T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a14daabb80e16452ba11360a",
+      "kickoff": "2024-06-15T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        38,
+        55,
+        69,
+        85
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d9b17532b164ae106abfef99",
+      "kickoff": "2024-06-16T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        58,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4532d1c9adb83611bf8c206b",
+      "kickoff": "2024-06-16T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        44
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0854f657f40eebb5a8e9ac91",
+      "kickoff": "2024-06-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        91
+      ],
+      "first_goal_minute": "91",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:931519bb98e358b03ab5082e",
+      "kickoff": "2024-06-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        55
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1316aba66875a473a6058e69",
+      "kickoff": "2024-06-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        22,
+        29,
+        51,
+        57,
+        66
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f152504958e880b138494d61",
+      "kickoff": "2024-06-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fc3f7275f07e5c19a1ea48cf",
+      "kickoff": "2024-06-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        42,
+        52,
+        66
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2ee8e2d620d5c7c7772a1303",
+      "kickoff": "2024-06-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        90
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c943182c3d7e1628937fdaf8",
+      "kickoff": "2024-06-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        45
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4295925203b5b1c77fefcf60",
+      "kickoff": "2024-06-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:70f83c37a8b4fb1a3ba58d4c",
+      "kickoff": "2024-06-29T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        74
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a16ba9397fc9773b7c754779",
+      "kickoff": "2024-06-29T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        39,
+        56
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0ddffb623c6195352f096c44",
+      "kickoff": "2024-07-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        17,
+        21,
+        52,
+        64,
+        86
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c554bd1cd937386e11f80513",
+      "kickoff": "2024-07-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        5,
+        17,
+        43
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2119b8a198dc0a88769ce2d7",
+      "kickoff": "2024-07-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6f95f33e09c986534500a748",
+      "kickoff": "2024-07-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        24,
+        36
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fd33b5d5e9bf0b51b5131095",
+      "kickoff": "2024-07-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        40,
+        57,
+        81
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:bb0963d8ae0e8585e210f815",
+      "kickoff": "2024-07-12T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ab78882061c5613f681ffa88",
+      "kickoff": "2024-07-13T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        92
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8a73cabaf52beb1fa2691696",
+      "kickoff": "2024-07-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        22,
+        40,
+        68
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ad3c83ac3db939943027eaac",
+      "kickoff": "2024-07-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        78
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:db2d67dacb9ad18bf452e676",
+      "kickoff": "2024-07-19T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        57,
+        78,
+        89
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:db7c91780136119bbf76fada",
+      "kickoff": "2024-07-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:649875c2d61264c2349aed08",
+      "kickoff": "2024-07-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:e942c69a0fb56b546c0f7288",
+      "kickoff": "2024-07-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        36,
+        51,
+        95
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7feb4a62b9a46c5f96d84fc1",
+      "kickoff": "2024-07-26T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        47,
+        80
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6aed98b83226129ad68744a9",
+      "kickoff": "2024-07-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        27,
+        36
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8a2745d172ed53530442add6",
+      "kickoff": "2024-07-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        69
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d35972122a7c48a108435c4f",
+      "kickoff": "2024-08-02T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a5327f45192c164d073e01cb",
+      "kickoff": "2024-08-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        85
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f2e97d5831a0a8c148b33cac",
+      "kickoff": "2024-08-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        63,
+        66,
+        88
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:78a4906141f454bc68c64c9e",
+      "kickoff": "2024-08-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        35
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:bd44d557a67e58d9af04b97a",
+      "kickoff": "2024-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ad3f341a99540246cd9b74f3",
+      "kickoff": "2024-08-09T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        82,
+        85
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c785dd8819697e9fc97df62c",
+      "kickoff": "2024-08-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        26,
+        54,
+        88,
+        90
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:de29180480ed9d490a5e1865",
+      "kickoff": "2024-08-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        72
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7f227be95fe4d5f4da52b322",
+      "kickoff": "2024-08-16T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        51,
+        56,
+        93
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:5624c0d9708945a5b99fef3d",
+      "kickoff": "2024-08-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        53,
+        79,
+        93
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:cd6c35eb150d19701047e45c",
+      "kickoff": "2024-08-18T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        12,
+        16,
+        39,
+        50,
+        65
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0e2fccd9d248b0b6c4007132",
+      "kickoff": "2024-08-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:3f7ed27ef065ea92cc7f0221",
+      "kickoff": "2024-08-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7be729f5ef6ee9e379056630",
+      "kickoff": "2024-08-23T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a4b0b8ee2a343a0e3756c6fd",
+      "kickoff": "2024-08-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:9f309b9a3cd68946a4f9960a",
+      "kickoff": "2024-08-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        46,
+        50,
+        72
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:e6f12c8e6dc4ada09f32e05d",
+      "kickoff": "2024-08-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79,
+        93
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2b1679f6c3cc6919d2cf42e2",
+      "kickoff": "2024-08-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        65,
+        67
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f040f2421cadd5bdb7cc1984",
+      "kickoff": "2024-08-30T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        79,
+        87
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:402aeaa276cb13792ab43fe0",
+      "kickoff": "2024-08-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fd906e097b22c0a04ded425d",
+      "kickoff": "2024-09-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        54,
+        71,
+        88
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:2311b17b0ed37335056c9686",
+      "kickoff": "2024-09-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        9,
+        37,
+        51,
+        62,
+        85
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a1fff071ac612ac527ec8628",
+      "kickoff": "2024-09-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8d23d088b32aa791cf57bc66",
+      "kickoff": "2024-09-13T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        26,
+        69,
+        74,
+        80
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ff4959b921ff1f716952d246",
+      "kickoff": "2024-09-14T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        29,
+        34,
+        52,
+        62,
+        76,
+        86
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:deff7c88f14a3d58c0e2e8cb",
+      "kickoff": "2024-09-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        19,
+        32,
+        42,
+        45,
+        49,
+        83,
+        87,
+        96
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7726754772e642b6665ec513",
+      "kickoff": "2024-09-15T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        27,
+        37,
+        70
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:750074d8933e938c406275e4",
+      "kickoff": "2024-09-17T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        77
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ac7fd16adea4e9470eea8eed",
+      "kickoff": "2024-09-17T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f9b8c1908faedc3bec2a9193",
+      "kickoff": "2024-09-17T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        25,
+        27,
+        45,
+        98
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6b31909dc1980ab8f261b48f",
+      "kickoff": "2024-09-18T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        56,
+        83
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c1c948af70d9cd22ce898041",
+      "kickoff": "2024-09-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        21,
+        39,
+        95
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:4f27ce9ddff81e6cee0d7181",
+      "kickoff": "2024-09-21T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        9,
+        13,
+        17,
+        46,
+        49,
+        82
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:af26e9732f0204a8dfd9a79a",
+      "kickoff": "2024-09-21T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        32,
+        63,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:a9e61c70a4289bf44c540d8a",
+      "kickoff": "2024-09-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        54,
+        93
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:31f46a35de7bea8e27863b5f",
+      "kickoff": "2024-09-22T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        11,
+        67,
+        76
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:87899258747556d02e0c17d7",
+      "kickoff": "2024-09-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        53,
+        61,
+        96
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:58dbe96b43b8e5190396447b",
+      "kickoff": "2024-09-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        31,
+        34,
+        59,
+        70
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ca9c19d6f4f5513831195581",
+      "kickoff": "2024-09-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        75,
+        81
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1c003d916be982a78e3896b3",
+      "kickoff": "2024-09-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        23,
+        34,
+        90
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:aa1e30ce9fb3d17fce409f89",
+      "kickoff": "2024-09-28T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        60,
+        66,
+        75,
+        91
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:0285003b1cfc8220375f96ac",
+      "kickoff": "2024-09-29T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        42,
+        46
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:77c59ca1013eede0fbea8465",
+      "kickoff": "2024-09-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        77,
+        85
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:1dbeebbe2a1b873812d59815",
+      "kickoff": "2024-09-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        22,
+        25,
+        44,
+        67
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:54a9a340ebaf76230206f211",
+      "kickoff": "2024-10-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8c9b74eafcfa4a94d2dae069",
+      "kickoff": "2024-10-05T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        52,
+        63,
+        70
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:8c76bbe80365f84108b688c7",
+      "kickoff": "2024-10-05T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        31
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:362dc654d3a787f564b9fef4",
+      "kickoff": "2024-10-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        71,
+        77
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f0ed1a9efee1721e5c5682af",
+      "kickoff": "2024-10-06T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        81
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d506548dd7bd06beddda9735",
+      "kickoff": "2024-10-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        44,
+        56,
+        70
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6439f4e015863c2bc3ae487c",
+      "kickoff": "2024-10-19T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        37,
+        59
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:085ebe5eb62ee7846a3c1bd6",
+      "kickoff": "2024-10-19T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        65
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c65a14ac329384b8c214fa43",
+      "kickoff": "2024-10-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        62,
+        89
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:49e249a3e224c20869e6a4c0",
+      "kickoff": "2024-10-20T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        17,
+        58,
+        71
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:643825e712ba49e7d8f25759",
+      "kickoff": "2024-10-20T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        21,
+        46
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d4cb67e1e4bc983d9f713341",
+      "kickoff": "2024-10-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        76
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f4d4146741d8ada2100ecc15",
+      "kickoff": "2024-10-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        73,
+        87
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ba80261e018e78ba0d37ed64",
+      "kickoff": "2024-10-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:e30907782e3dfc143312a527",
+      "kickoff": "2024-10-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:47c6dc47653c49b7c8bfef8d",
+      "kickoff": "2024-10-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        54,
+        65,
+        83,
+        87
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:f71efe591d056ffee6637aad",
+      "kickoff": "2024-10-26T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        49,
+        67
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:929f0f8e93fca691b19100d9",
+      "kickoff": "2024-10-26T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        58
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:b02ea7564f4f3226f95b9615",
+      "kickoff": "2024-10-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:49ef6e4dddd982bee28db16c",
+      "kickoff": "2024-10-27T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88,
+        94
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:b4822af8a870b07fcb1d7925",
+      "kickoff": "2024-10-27T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        21,
+        87,
+        94
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:61c3932deeaf02c224a118ea",
+      "kickoff": "2024-11-02T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        53,
+        59
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:6481b03b944c7a53c022ba40",
+      "kickoff": "2024-11-03T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24,
+        34,
+        39,
+        47,
+        93
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:e384f31b951e5a7ea1aba1b6",
+      "kickoff": "2024-11-03T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        67,
+        77,
+        93
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:c056ab966e81a5d9635be122",
+      "kickoff": "2024-11-03T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        54,
+        49,
+        65,
+        83,
+        89
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:d0c5ad62d9135896e79b2393",
+      "kickoff": "2024-11-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        42
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:7867bd3698d5d932b3e4b046",
+      "kickoff": "2024-11-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        25,
+        55
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ccbdd2b83452e73d86aeb40a",
+      "kickoff": "2024-11-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        39,
+        67
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ce10ca9906f45d8967c42352",
+      "kickoff": "2024-11-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        57
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:ecfa6330101d45e3cf7c9170",
+      "kickoff": "2024-11-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 45623531085396880,
+        "name": "Nomme Utd"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        45,
+        51
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2024:fa4006e364d5d09d532a6e8d",
+      "kickoff": "2024-11-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2024,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        30,
+        40,
+        59,
+        78,
+        84
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2024
+}

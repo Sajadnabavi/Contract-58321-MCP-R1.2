@@ -1,0 +1,7093 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "GR",
+  "retrieved_at_utc": "2026-12-27T22:06:32.348946+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 182,
+  "matches": [
+    {
+      "match_id": "europe:gr:2023:f80b0c788da7d226b04b78d9",
+      "kickoff": "2023-08-18T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        58,
+        60,
+        90
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:98c3cbf26f3e32975d101ab1",
+      "kickoff": "2023-08-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        53,
+        98
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:aec9e2bb0636514a372e468b",
+      "kickoff": "2023-08-20T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        38,
+        40,
+        68,
+        91
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e06abff3ea0b970d4550ed7f",
+      "kickoff": "2023-08-20T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        54,
+        59
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f22889df2465642712041bb0",
+      "kickoff": "2023-08-20T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        87
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d4ac166f72ee85bf2466670a",
+      "kickoff": "2023-08-25T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9135451ffac1034281c2fef6",
+      "kickoff": "2023-08-26T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        37,
+        74
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d114592f41e358c7a2dedb65",
+      "kickoff": "2023-08-26T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        21,
+        96
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c9d3c8ff4bf41bf9a4c436ca",
+      "kickoff": "2023-08-26T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        78
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:1744568a0e43e682208bbe50",
+      "kickoff": "2023-08-27T16:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:24efd96f3da98ab722497d10",
+      "kickoff": "2023-08-27T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        75,
+        78
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:dbf7246c28deb34ae5083e54",
+      "kickoff": "2023-08-27T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        45,
+        49,
+        77
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ad3fcef61f7c1ca20847d2ad",
+      "kickoff": "2023-09-01T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        69,
+        90
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:42edd0f6f490b3b72a7a30b3",
+      "kickoff": "2023-09-02T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        91
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6b8ece1298f8315cf11e3ddc",
+      "kickoff": "2023-09-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        97
+      ],
+      "first_goal_minute": "97",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ed9eddf4221da07333f1c28f",
+      "kickoff": "2023-09-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        32,
+        62,
+        95
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f2b070b4d3f16096672ce6cd",
+      "kickoff": "2023-09-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        28,
+        61,
+        82,
+        85
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d31591981f3bc31c9f7e65aa",
+      "kickoff": "2023-09-03T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        32,
+        37,
+        72,
+        93
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ae0f78201d5771e48aa2c9c4",
+      "kickoff": "2023-09-03T18:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:894efab73ce065f243792c89",
+      "kickoff": "2023-09-16T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        47,
+        66,
+        74
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fa4f2f1a40353d3d6fb60780",
+      "kickoff": "2023-09-16T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        46,
+        64,
+        86,
+        93
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:96a903b3b1e443a300193a30",
+      "kickoff": "2023-09-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        21,
+        28,
+        48
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:35ef877f2d26b4a8b6a91a25",
+      "kickoff": "2023-09-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        12,
+        22,
+        56,
+        72,
+        77,
+        96,
+        101
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6a40b4f7ae3c27b2a79ef14d",
+      "kickoff": "2023-09-17T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:05a67d4783b590a1ed253d0b",
+      "kickoff": "2023-09-17T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        38
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:868a711f979873734102ef23",
+      "kickoff": "2023-09-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        46
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fe11ddc9fb2a596221e5f246",
+      "kickoff": "2023-09-23T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        86
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f60d879f524d78dd1d444168",
+      "kickoff": "2023-09-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        70
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3d375316ce9b09c76048318c",
+      "kickoff": "2023-09-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        25,
+        64,
+        94
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5062d05edbcc5ceeb859365c",
+      "kickoff": "2023-09-24T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        55,
+        85
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:cc4db4354b8f31e50e7d6d42",
+      "kickoff": "2023-09-24T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        22,
+        59
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5b599690e42e2e1f32e510c6",
+      "kickoff": "2023-09-24T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        25,
+        33,
+        77
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:713303bd7c7dda284b12eb3f",
+      "kickoff": "2023-09-25T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        36,
+        70
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:88a6313a753745635aab8130",
+      "kickoff": "2023-09-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        20
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:676e2ea098598464104847b5",
+      "kickoff": "2023-09-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        84,
+        95
+      ],
+      "first_goal_minute": "84",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c9128cba87d8f927ab79d7e5",
+      "kickoff": "2023-09-27T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        46,
+        55
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f695c0cec7a7f05fab051c9b",
+      "kickoff": "2023-09-27T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        47,
+        62,
+        70,
+        84
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fae0009f2bae4af70358d6b8",
+      "kickoff": "2023-09-28T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        11,
+        32,
+        62,
+        90
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a1b086a048d0fd92a5d29160",
+      "kickoff": "2023-09-28T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        7,
+        31,
+        80,
+        87
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5bb299aafb4d7cfd6d84ce40",
+      "kickoff": "2023-09-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        89,
+        95
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:acdb81f5b464d70aba7c38de",
+      "kickoff": "2023-10-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c03948fd74569433f63b6969",
+      "kickoff": "2023-10-01T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        75
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8ed26976db92f7d29853f022",
+      "kickoff": "2023-10-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        32,
+        58,
+        96
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d23940569cec3efb1fad9d5c",
+      "kickoff": "2023-10-01T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        23,
+        91
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:517c71d267e53fecdb299f93",
+      "kickoff": "2023-10-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:779fa23e338de497cf8f028e",
+      "kickoff": "2023-10-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        83
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3f562db545910f43c805d12f",
+      "kickoff": "2023-10-08T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        36,
+        88
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8f7102df1b1533e2a86d0a91",
+      "kickoff": "2023-10-08T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        33,
+        46,
+        59,
+        92
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6ab325855eafa7f770ec535a",
+      "kickoff": "2023-10-20T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        18,
+        37
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:58a0d016dc5b83623e78531e",
+      "kickoff": "2023-10-21T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        80
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:0b1bbf6ac6d39d44c6e5df18",
+      "kickoff": "2023-10-21T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        97
+      ],
+      "first_goal_minute": "97",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:716909447f2eadc07f24cee3",
+      "kickoff": "2023-10-22T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        77,
+        86
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d6a4d56e0dab42d43fef7a72",
+      "kickoff": "2023-10-22T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ee276f8bc6e0f25a8b1d9d1f",
+      "kickoff": "2023-10-22T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        51
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5507bbbc2e240954bfc906a3",
+      "kickoff": "2023-10-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6e2a7c3b350215a0089bc15c",
+      "kickoff": "2023-10-28T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        75,
+        82
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:73c6c4fe4ae55946f0c4c21c",
+      "kickoff": "2023-10-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        49,
+        73,
+        82,
+        99
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b0f2bbf5cf916885c8d44482",
+      "kickoff": "2023-10-29T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9055184aed97279b3898b883",
+      "kickoff": "2023-10-29T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        10,
+        43,
+        57,
+        77
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:47257edcb56361e69438a77b",
+      "kickoff": "2023-10-29T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        75
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e62e969e0af6c426414e5555",
+      "kickoff": "2023-10-30T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        54
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:286803167df43259ef171056",
+      "kickoff": "2023-10-30T19:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        54
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:bb903e455b14f3bd6c7fbdb7",
+      "kickoff": "2023-11-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        64,
+        90
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:209538caa404399512139b66",
+      "kickoff": "2023-11-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        85
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:743bcdc9e720272253b55da4",
+      "kickoff": "2023-11-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8c9db141cffa87b00f45fbe2",
+      "kickoff": "2023-11-05T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        73
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:aa7deab9d1ddd405fc6fd111",
+      "kickoff": "2023-11-05T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        56,
+        65,
+        78,
+        86,
+        98
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:635ed1a0af1645b8b2f58167",
+      "kickoff": "2023-11-05T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        39,
+        55,
+        77
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f12989b38176850f672ec06b",
+      "kickoff": "2023-11-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        24,
+        88
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ed5cb6f39fbf1b7aab078bc1",
+      "kickoff": "2023-11-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        86
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e0e393fe8176878863bcb66b",
+      "kickoff": "2023-11-11T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        94
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6e68027e1ab3010e1586e75a",
+      "kickoff": "2023-11-11T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        75
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:1255da56896290c30f24c7c3",
+      "kickoff": "2023-11-12T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        26,
+        36
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c1c5b21ef76f965ce3bf3bb6",
+      "kickoff": "2023-11-12T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        36,
+        94
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b31df2dc4b25f7d8ed624913",
+      "kickoff": "2023-11-12T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        96
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:4518c28ad66d48e06fe38f76",
+      "kickoff": "2023-11-12T19:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c9131aaa4bc9a555b56eefad",
+      "kickoff": "2023-11-24T16:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        60
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:73a01fb5e9c9585e9d9f1e03",
+      "kickoff": "2023-11-25T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        17,
+        40,
+        70
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d1abb1679d33742d8c9975f6",
+      "kickoff": "2023-11-25T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        28,
+        71,
+        74,
+        80
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:712f420f73307f2c57bbc047",
+      "kickoff": "2023-11-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        34,
+        73,
+        88
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8ce2fcac8671229bc3f501d7",
+      "kickoff": "2023-11-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fff28e5642078bde7322bfca",
+      "kickoff": "2023-11-26T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        8,
+        13,
+        22,
+        55,
+        65
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9ada7fe129d172d2d18f79d2",
+      "kickoff": "2023-11-26T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        72
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:4ca9b70bccaeaf6e56f1b2e2",
+      "kickoff": "2023-11-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:643dafb045d10f2f8a49d596",
+      "kickoff": "2023-12-02T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        61,
+        78
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:0a286ca43bbedbd75794ee93",
+      "kickoff": "2023-12-02T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a876229bae34bad88c01164a",
+      "kickoff": "2023-12-03T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        44,
+        51,
+        54
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a13bbfc86ecd42d981f2f2a5",
+      "kickoff": "2023-12-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        87
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:589353221656805c1bd4f7f4",
+      "kickoff": "2023-12-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        62,
+        69,
+        91
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a8d4058c485d86a73fd4e3af",
+      "kickoff": "2023-12-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        43,
+        57
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:90015c5209075c8767038d2e",
+      "kickoff": "2023-12-04T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:26086c8329b175fe0f6d5b08",
+      "kickoff": "2023-12-16T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        10,
+        11,
+        23,
+        34,
+        92
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:78291248d9ebdb254590a368",
+      "kickoff": "2023-12-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a73e657e6870d5523f749033",
+      "kickoff": "2023-12-17T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        59,
+        63,
+        69,
+        90
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d3a40173fdf8390db23e83c2",
+      "kickoff": "2023-12-17T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        71,
+        80
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:55df15bc2271bfe433e05f06",
+      "kickoff": "2023-12-17T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        47,
+        50,
+        64,
+        93
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:818de9337ae460dfcd4ce90c",
+      "kickoff": "2023-12-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        14,
+        37,
+        65
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3c1e498f9436d457e076fdf9",
+      "kickoff": "2023-12-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e009a7210048376d28b64c01",
+      "kickoff": "2023-12-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        56,
+        74,
+        95
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:bcb6d340c9f9874fa5f9bb32",
+      "kickoff": "2023-12-20T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        66,
+        72
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:73b6a73968e48b3b7dc36667",
+      "kickoff": "2023-12-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5dfa5a060aa2e1ca0517f2cd",
+      "kickoff": "2023-12-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        39,
+        45,
+        94
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fe759405c97f72bb78b164c8",
+      "kickoff": "2023-12-21T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        55
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3ed587f44876847b40294f5b",
+      "kickoff": "2023-12-21T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        28,
+        34,
+        52,
+        72,
+        80
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e57085eeef6859e36837ae0b",
+      "kickoff": "2023-12-21T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:bd2da867bf392ec94eb5e714",
+      "kickoff": "2024-01-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        14,
+        47,
+        52,
+        61
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:86e5fba2f549b632a96e9f16",
+      "kickoff": "2024-01-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:496c30cc721e70ec5f91e305",
+      "kickoff": "2024-01-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        51,
+        74
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5bf1632d499c83cc80eca60a",
+      "kickoff": "2024-01-03T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        41,
+        89,
+        92
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:2f5096933875e871dae8b0fd",
+      "kickoff": "2024-01-03T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        48
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6391d39a03b1b58eb62cb30e",
+      "kickoff": "2024-01-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        35,
+        64,
+        71,
+        84
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:2d574fdd20094e8203da14d2",
+      "kickoff": "2024-01-04T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        56,
+        80
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:1bdd3998fbf81f961c15c0f0",
+      "kickoff": "2024-01-07T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        59,
+        97
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:7cb2e8169792d0aca3dafc94",
+      "kickoff": "2024-01-07T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        85
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:34910ec87e026a8c5ed82b1d",
+      "kickoff": "2024-01-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        89,
+        92
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:135b74f2a14316152b9bdc90",
+      "kickoff": "2024-01-07T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        32,
+        36
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:7f76e12f8849aaa52dcd12d7",
+      "kickoff": "2024-01-07T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        59,
+        75
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c89006d6ef884ec0ad956dda",
+      "kickoff": "2024-01-07T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        40,
+        44
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ca300fb787fc9acb0c012faf",
+      "kickoff": "2024-01-08T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        38
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:7d5d91b8e2265c65f2928109",
+      "kickoff": "2024-01-13T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        85,
+        98
+      ],
+      "first_goal_minute": "85",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:488b5452e3281db0390ab00d",
+      "kickoff": "2024-01-13T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        85
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8ff690acf7b37caa5a628272",
+      "kickoff": "2024-01-14T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        78,
+        90,
+        96
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:623f6cb01d0877b3ac9444c1",
+      "kickoff": "2024-01-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        39,
+        47,
+        64,
+        85
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a7d9dd43fbc1c33da3786dd5",
+      "kickoff": "2024-01-14T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        90
+      ],
+      "first_goal_minute": "90",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:007d4f13d3894e63462c5ed2",
+      "kickoff": "2024-01-14T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        31,
+        66,
+        96
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:db3a344379994c8d90e1ed8c",
+      "kickoff": "2024-01-14T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        49,
+        53,
+        66
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b430949b7ad383f630922e6c",
+      "kickoff": "2024-01-20T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        23,
+        39,
+        56,
+        87
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:bfd974e391500dde3a72bf9d",
+      "kickoff": "2024-01-20T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        16
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:de7d9feafec350d8723452b6",
+      "kickoff": "2024-01-20T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:407a7806cf43c1e2302ed1ed",
+      "kickoff": "2024-01-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        46,
+        51,
+        58,
+        71,
+        89
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b9d4af55329eb905e92b3112",
+      "kickoff": "2024-01-21T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        15,
+        35,
+        58,
+        66
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ba267ef8d2b10100aae640ec",
+      "kickoff": "2024-01-21T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        74
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3ca8753294a664e556055333",
+      "kickoff": "2024-01-21T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        21,
+        91
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:46351606a8f918a20318d797",
+      "kickoff": "2024-01-27T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        46,
+        82
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:4591f4c4d5494c8afdd71be5",
+      "kickoff": "2024-01-27T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        50,
+        59,
+        94
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9745e2919624b07dfa5557c7",
+      "kickoff": "2024-01-27T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b4559e527406a5a893cd4355",
+      "kickoff": "2024-01-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        67,
+        96
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a49fc1149e7726fe82c28963",
+      "kickoff": "2024-01-28T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        53,
+        64,
+        77
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:86d7d21fdc734adaf965fa28",
+      "kickoff": "2024-01-28T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        66,
+        75,
+        93
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d52c4978c5b2460d10e78bf3",
+      "kickoff": "2024-01-28T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        51,
+        56
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:27b25cc69d081c06afd8c7a6",
+      "kickoff": "2024-02-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        15
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3d0925175137500c0da08eb5",
+      "kickoff": "2024-02-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        95
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:63a4665a688299f0f1c01187",
+      "kickoff": "2024-02-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        64,
+        71
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:444941150740d3b05d554d7f",
+      "kickoff": "2024-02-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        22,
+        41,
+        62,
+        81
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e27f5dae3e32017d4db49ae3",
+      "kickoff": "2024-02-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        26,
+        43,
+        48,
+        76,
+        90
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ede66994f40de65120eee8c1",
+      "kickoff": "2024-02-04T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        89,
+        93
+      ],
+      "first_goal_minute": "89",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c84f22c5cebcbd7f93586ba1",
+      "kickoff": "2024-02-04T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        60
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5483125c23e34feb3bfc77ae",
+      "kickoff": "2024-02-10T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        10,
+        34,
+        58
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9325a95b4fa301115828ce80",
+      "kickoff": "2024-02-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6d826dcf46dfa781b84d957f",
+      "kickoff": "2024-02-10T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ee564adc8612f151388375a0",
+      "kickoff": "2024-02-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:73dac718221a9b4a66fa8b52",
+      "kickoff": "2024-02-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        31,
+        91
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:c2aaad15820b79d5afca2e07",
+      "kickoff": "2024-02-11T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        68,
+        80
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:1cca6a6d7323343745b1c52e",
+      "kickoff": "2024-02-11T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        89
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:991e4a682de17a8901e0a18b",
+      "kickoff": "2024-02-17T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        94
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:23e21ed5cd6728a34ccc60d3",
+      "kickoff": "2024-02-17T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        48,
+        59,
+        68
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:514acebb1c5ebaea0e711a1d",
+      "kickoff": "2024-02-18T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        47,
+        72
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6647a573cf9badba2244e558",
+      "kickoff": "2024-02-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        24,
+        90
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:d7b6083f492b64794964ba9b",
+      "kickoff": "2024-02-18T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        39,
+        54,
+        83,
+        90
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:50021a9d01443bd1aa322dc1",
+      "kickoff": "2024-02-19T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        29,
+        33,
+        79
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:db684de052346cbdc62e0204",
+      "kickoff": "2024-02-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        47,
+        65,
+        92
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:365a73e1b4dd6bdce37a3bf6",
+      "kickoff": "2024-02-24T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        41,
+        63,
+        64
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:06b00ae2b3c6217f1c4c5449",
+      "kickoff": "2024-02-24T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8a9c9837a923ee57ed29a45b",
+      "kickoff": "2024-02-25T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        68,
+        83
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:3ad410fa8537157680035831",
+      "kickoff": "2024-02-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        72,
+        73,
+        90
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:7bc89467a7e84eccfb57e586",
+      "kickoff": "2024-02-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        79,
+        87
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a817355d99056323e1a28504",
+      "kickoff": "2024-02-25T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        88
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:f8fb394722fc88169e28c239",
+      "kickoff": "2024-02-25T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        68
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:9103cd45c0efd7db1bcbf64f",
+      "kickoff": "2024-02-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "away_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        32,
+        36,
+        40,
+        47,
+        74
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:e26c07aeb16de58021e53dc6",
+      "kickoff": "2024-02-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "away_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        31,
+        61,
+        70
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:a8b9ae9bd7831f2a7b90e970",
+      "kickoff": "2024-02-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "away_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        26,
+        61,
+        82
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fd46e912fb16f5de664f2761",
+      "kickoff": "2024-02-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "away_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        72,
+        79
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:6cfd27efdf1cb6bf814b1717",
+      "kickoff": "2024-02-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "away_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        35,
+        44,
+        69,
+        74,
+        79
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:695b40d32159834029f223de",
+      "kickoff": "2024-02-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        90
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:64af1682023a05477c0b42e9",
+      "kickoff": "2024-02-28T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "away_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        52
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:29959c3b634c3d19886206b6",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1013848499125332669,
+        "name": "Lamia"
+      },
+      "away_team": {
+        "id": 547575876428801862,
+        "name": "PAOK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        92
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:4beb90474c2ba2c2fa609c76",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 232292807992900819,
+        "name": "Kifisia"
+      },
+      "away_team": {
+        "id": 448676765499871271,
+        "name": "Panetolikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        54,
+        56,
+        77
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:5404bb907a2eea96f1f4c45b",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 704461301556662107,
+        "name": "Olympiacos Piraeus"
+      },
+      "away_team": {
+        "id": 539998053495403916,
+        "name": "Volos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        51,
+        87
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:8c4ab12a5002b52c884239af",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 243353033680961086,
+        "name": "OFI Crete"
+      },
+      "away_team": {
+        "id": 849808365537530512,
+        "name": "Panathinaikos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        35,
+        81,
+        83
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:b09b55ec58f45323705cb9a1",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 891848408524530406,
+        "name": "Panserraikos"
+      },
+      "away_team": {
+        "id": 1008984769734664919,
+        "name": "Asteras Tripolis"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        51,
+        76
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:ca03481ddb69fca1cc91813c",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 1076140088589375040,
+        "name": "Giannina"
+      },
+      "away_team": {
+        "id": 1090748564887970940,
+        "name": "Atromitos"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        58
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:gr:2023:fae977e34a9c8204cae0512e",
+      "kickoff": "2024-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Super League",
+      "league_shortcut": "gr",
+      "association_code": "GR",
+      "season": 2023,
+      "home_team": {
+        "id": 452428567134736533,
+        "name": "Aris"
+      },
+      "away_team": {
+        "id": 945174880436856629,
+        "name": "AEK Athens FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        43,
+        49,
+        55,
+        67,
+        97
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

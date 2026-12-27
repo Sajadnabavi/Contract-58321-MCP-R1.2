@@ -1,0 +1,6915 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "AZ",
+  "retrieved_at_utc": "2026-12-27T22:06:32.347353+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 180,
+  "matches": [
+    {
+      "match_id": "europe:az:2024:946686f54bc60bd6e15cbd92",
+      "kickoff": "2024-08-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        9,
+        47,
+        86,
+        88
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3158235403d90349bfd71afc",
+      "kickoff": "2024-08-03T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c1230b1048c7a15a80f63a71",
+      "kickoff": "2024-08-03T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        72
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0865f9f70e31c38a1b77610d",
+      "kickoff": "2024-08-04T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        37,
+        44,
+        52
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:de8c64c613fda97dc8e53bad",
+      "kickoff": "2024-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        27,
+        45,
+        49,
+        94
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f739e42ff32b8eea0f5de3b4",
+      "kickoff": "2024-08-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        72,
+        84
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c9ada9f8644be6c68786b47e",
+      "kickoff": "2024-08-10T14:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2fcaaa5dd2ae590e64a98b47",
+      "kickoff": "2024-08-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        48
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:bdf79f3d60420dcf658d721a",
+      "kickoff": "2024-08-11T14:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:081a15c0a9ec55beec597f5f",
+      "kickoff": "2024-08-11T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        52
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b53451c216ce76366837b2a6",
+      "kickoff": "2024-08-17T14:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        19,
+        62
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9232dc0ec2f3754175984474",
+      "kickoff": "2024-08-17T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87,
+        89,
+        92
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b0010152308a6abd06d5f66d",
+      "kickoff": "2024-08-18T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        76
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f5a903680352a64824735b09",
+      "kickoff": "2024-08-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        34,
+        50,
+        54
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:271427c2c08e169cacfac2b1",
+      "kickoff": "2024-08-24T14:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:11336608d35b7bc6378bc9ee",
+      "kickoff": "2024-08-24T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        94
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0cb78a4fef99a35225407608",
+      "kickoff": "2024-08-25T14:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        44,
+        54,
+        77
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:919b178143abcb513b59c530",
+      "kickoff": "2024-08-25T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:15fb3db25cdd3f0832231039",
+      "kickoff": "2024-08-30T13:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:38a8dc3536a04db2ff1da8e5",
+      "kickoff": "2024-08-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b64faa27a8ae89fecbc66b48",
+      "kickoff": "2024-08-31T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:1649950a9f712f3117dfd867",
+      "kickoff": "2024-08-31T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        17,
+        53,
+        70,
+        85
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:be78e62cb26dde85ac6a2256",
+      "kickoff": "2024-09-01T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        33,
+        40,
+        88
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:989ce94a8ed71e2697396662",
+      "kickoff": "2024-09-13T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:87a91adab68fe7f43b1174cc",
+      "kickoff": "2024-09-14T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:60c388788b4e60e33e4ceaa1",
+      "kickoff": "2024-09-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        56,
+        58
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2632caf15d23150d5208ff51",
+      "kickoff": "2024-09-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        60
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:72b43cfb71f3fb8edad54690",
+      "kickoff": "2024-09-15T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        35,
+        46,
+        76
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2bd19edda8a06b4a6e49e750",
+      "kickoff": "2024-09-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        19
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:54567ad47ce0504f2fd07a42",
+      "kickoff": "2024-09-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        29,
+        47,
+        91
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:bf77488a9e4c750e13a110e1",
+      "kickoff": "2024-09-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        48,
+        57
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:dab522a2526a5d412738b08b",
+      "kickoff": "2024-09-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        8,
+        21,
+        27,
+        39,
+        76
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c778188a0bb3a5ae31285b87",
+      "kickoff": "2024-09-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        69
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:85451b051e06ea9fce91fe27",
+      "kickoff": "2024-09-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        52,
+        57,
+        84,
+        89
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:570082826072ebe8eaccc131",
+      "kickoff": "2024-09-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        51,
+        57
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:54fe7450e8882019b3465fd8",
+      "kickoff": "2024-09-28T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        76
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4f34904b27acd4e8c6400b0f",
+      "kickoff": "2024-09-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        48,
+        90,
+        95
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9e5f57b05792ccd1ead84629",
+      "kickoff": "2024-09-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        8,
+        17,
+        46,
+        51
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:383e899c0bd000020e608850",
+      "kickoff": "2024-10-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        24,
+        31,
+        32,
+        41,
+        48,
+        95
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9110539e9659a422d0a516f1",
+      "kickoff": "2024-10-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        68
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e3958e8e078a4c0664ddfdee",
+      "kickoff": "2024-10-05T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        8
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:7a80383c003c3b8d3439ed52",
+      "kickoff": "2024-10-06T13:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        89
+      ],
+      "first_goal_minute": "89",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6b17d8bdc31de988ebc9bac6",
+      "kickoff": "2024-10-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:02030bb3f42508b4d1821c9c",
+      "kickoff": "2024-10-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        51,
+        52,
+        67,
+        78
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0f2f69310f9c00cebbef79ac",
+      "kickoff": "2024-10-19T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6b14cc3e20e47629868b70d9",
+      "kickoff": "2024-10-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        58,
+        67,
+        93
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:04e9c6c02e9e93923ef41b9a",
+      "kickoff": "2024-10-20T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        91
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4ecfec0b85c456f1d0b1817f",
+      "kickoff": "2024-10-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        26,
+        28,
+        33,
+        78,
+        87
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:ce97e6b3bc37202c3fd23df8",
+      "kickoff": "2024-10-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        76,
+        94
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:ee14d1b05308cf9609991783",
+      "kickoff": "2024-10-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        89
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c5bf23e072a440a9443d9165",
+      "kickoff": "2024-10-26T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5037b51525a6b8b80919a74f",
+      "kickoff": "2024-10-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:8aa3bbf12b89a9ffb38de7d1",
+      "kickoff": "2024-10-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        66,
+        84
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:aa1912bd3dd12bab49dc355a",
+      "kickoff": "2024-11-01T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4e0494cd590e2db7028d508d",
+      "kickoff": "2024-11-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:cb790a54f3d14c432c3b26df",
+      "kickoff": "2024-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        63
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:15465749002f893c3d539958",
+      "kickoff": "2024-11-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        95
+      ],
+      "first_goal_minute": "95",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f2b9a7607979cd17f8b136e8",
+      "kickoff": "2024-11-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        94
+      ],
+      "first_goal_minute": "94",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:094050c4d4dc121aeafd5c67",
+      "kickoff": "2024-11-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:baf47d2c8264c32ad8aaba2a",
+      "kickoff": "2024-11-08T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        3,
+        29,
+        43
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:329a7b26ec8ca4a69e33cfed",
+      "kickoff": "2024-11-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        86
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:82e7b0ee884e42965556b093",
+      "kickoff": "2024-11-09T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        32,
+        73,
+        89
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:43e2529928a9d5ad5710c2b8",
+      "kickoff": "2024-11-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9042e4ed870a1fa7a5af107f",
+      "kickoff": "2024-11-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        52,
+        59,
+        68
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3a54ed58081a27b6c10b1680",
+      "kickoff": "2024-11-22T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        86
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:95a5fab997e5481b247bff4f",
+      "kickoff": "2024-11-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        66,
+        88
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f57a2a968eed246b0456e8b2",
+      "kickoff": "2024-11-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        51,
+        68
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c83192e9533d4d9feab9eaaa",
+      "kickoff": "2024-11-24T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        67
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:624276f0437d242482656388",
+      "kickoff": "2024-11-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        46,
+        77
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5086e0f6f6f0bbb0eec4b0d7",
+      "kickoff": "2024-11-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:51f22921745cf3d9ea776601",
+      "kickoff": "2024-11-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f436fca4aa1b3ef4e4ec5751",
+      "kickoff": "2024-11-30T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:21ccd318b0907f0b09d1a362",
+      "kickoff": "2024-11-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        37,
+        55,
+        66,
+        76
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:13d2b5bf47bba21c4f830c39",
+      "kickoff": "2024-12-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        53,
+        55
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6dc642c850bf91b0e4759010",
+      "kickoff": "2024-12-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        56
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:548554fd480d10de36160a68",
+      "kickoff": "2024-12-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        68
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0a30e6a9b1728da60eb46818",
+      "kickoff": "2024-12-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        47,
+        48,
+        73
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:44729b7925df9ea544f26e72",
+      "kickoff": "2024-12-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        43
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9f9b81813e64d957ddef1927",
+      "kickoff": "2024-12-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        21,
+        39,
+        60,
+        94
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:feaa3b4d8a954494841a8853",
+      "kickoff": "2024-12-14T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:cb95f75a0763d3b3193e5478",
+      "kickoff": "2024-12-14T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:85da850c45208fd15afbc01f",
+      "kickoff": "2024-12-15T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:dbfcf5b7ce646f8b77bad487",
+      "kickoff": "2024-12-15T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        22,
+        77
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5487baf5484dd61ec6485704",
+      "kickoff": "2024-12-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        33,
+        46,
+        75,
+        92
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:7bbd19ee9138036992bb2f9a",
+      "kickoff": "2024-12-19T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        94
+      ],
+      "first_goal_minute": "94",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c90d0becab7c03756954b9d0",
+      "kickoff": "2024-12-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4188aaf00716ca4d886e94eb",
+      "kickoff": "2024-12-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        54
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c6338ba31dcc572185e65e01",
+      "kickoff": "2024-12-21T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5a818d997952c9d28844d237",
+      "kickoff": "2024-12-22T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        38,
+        55,
+        62
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:7b78c9262ac7dd12439cf624",
+      "kickoff": "2024-12-22T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        71
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:df214508d95d43d04d040ea8",
+      "kickoff": "2025-01-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        14,
+        29,
+        39,
+        72
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3f2bcd4420e60986334ce789",
+      "kickoff": "2025-01-18T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:07e2614b9c93cd7f0a6ebd22",
+      "kickoff": "2025-01-18T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        79
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:242caaf32dd320ebbd8ceed3",
+      "kickoff": "2025-01-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        17,
+        35,
+        42,
+        56,
+        75,
+        92
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5a3a8d14591a89aa7719c1f4",
+      "kickoff": "2025-01-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77,
+        79
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2fe7b81556e5258e93161875",
+      "kickoff": "2025-01-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        47,
+        49
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2a15a7233330a4211984b63d",
+      "kickoff": "2025-01-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e7da518b70cfd7c8dffb2b7b",
+      "kickoff": "2025-01-25T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:de39bd1e5351df8594153cd2",
+      "kickoff": "2025-01-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        64,
+        68
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9867427235e5e0d263c317e9",
+      "kickoff": "2025-01-26T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        89,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:08e810ebf6f4430956d55cf4",
+      "kickoff": "2025-01-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        11,
+        49,
+        54,
+        64
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:207b6eceeacefd7ef1573c27",
+      "kickoff": "2025-01-31T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9ba1c36691bf4e6eea5f0d91",
+      "kickoff": "2025-02-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        82
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:110986da7b4895470d1f02dc",
+      "kickoff": "2025-02-01T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:68390b09552b82617712ae35",
+      "kickoff": "2025-02-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        42,
+        56,
+        67,
+        90
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f31c3ae3894e144756366304",
+      "kickoff": "2025-02-09T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f2c2f9f3de06434b857d3bc6",
+      "kickoff": "2025-02-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        50,
+        61
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:61c61cf18566079aa608e558",
+      "kickoff": "2025-02-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:82874f8b4025b8e86ed928d1",
+      "kickoff": "2025-02-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88,
+        91,
+        93
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:32f4b4e6924a0251bb11ffaa",
+      "kickoff": "2025-02-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76,
+        79,
+        85,
+        88,
+        92
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:259998a8b321aae8ffef2029",
+      "kickoff": "2025-02-15T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        36,
+        65
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e1db204971542afdd9fcbb0c",
+      "kickoff": "2025-02-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:7a7f2f429fd650936a01daed",
+      "kickoff": "2025-02-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        89
+      ],
+      "first_goal_minute": "89",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:ebd8bf91f23e84265767eb11",
+      "kickoff": "2025-02-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        55
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2ab415fb73b33a406692ca3b",
+      "kickoff": "2025-02-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:01b273bf71311b053e54242e",
+      "kickoff": "2025-02-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:428c648701057b7325d9ad02",
+      "kickoff": "2025-02-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:ae389c04d440ddc13290c75b",
+      "kickoff": "2025-02-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        35
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:545e8f26277695edc6ef7dbf",
+      "kickoff": "2025-02-23T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0d2579741c462bc1ef662782",
+      "kickoff": "2025-02-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        93
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:968d61e023932da6841ecf14",
+      "kickoff": "2025-03-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        63
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:40bfa87ea81b273806db6176",
+      "kickoff": "2025-03-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        38
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:203e7e40c2fee2e0070de12f",
+      "kickoff": "2025-03-04T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        56
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:bc20489ba397893ddc067322",
+      "kickoff": "2025-03-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        11,
+        64,
+        72
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:8afa4d47fc6a33c1475c0930",
+      "kickoff": "2025-03-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9886337f0601cfb3db25c3cc",
+      "kickoff": "2025-03-08T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        44,
+        77,
+        96
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:d2d2fa886aabf77d3ed386aa",
+      "kickoff": "2025-03-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4033f2357707a5545e1ca6d2",
+      "kickoff": "2025-03-09T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        95
+      ],
+      "first_goal_minute": "95",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b07a08d6b728fcd4e31ef0cc",
+      "kickoff": "2025-03-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        51,
+        93
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c2fecc4acd1953f49bdb8d08",
+      "kickoff": "2025-03-10T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88,
+        95
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6f9511762c89d300b069de83",
+      "kickoff": "2025-03-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        68
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:611f09c8764476fbd0740d48",
+      "kickoff": "2025-03-15T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3ec28c9230f7012ad2906d38",
+      "kickoff": "2025-03-15T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        63
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:15a97f89a892239e9cc7d91a",
+      "kickoff": "2025-03-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        29,
+        44
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b1e7c3eef2f19d5b0cc03bc2",
+      "kickoff": "2025-03-16T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        18,
+        64
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:469565786767c856b8dd9013",
+      "kickoff": "2025-03-28T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        30,
+        32,
+        84,
+        91
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f8c82b7539c78d1bb79b30e9",
+      "kickoff": "2025-03-29T12:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        7
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:56945a254593b9c341ae52ea",
+      "kickoff": "2025-03-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        18,
+        46,
+        71,
+        77,
+        87
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e06636211d89fe7c588be2f1",
+      "kickoff": "2025-03-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        68
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:1ba96594a8969e0cd7b8923c",
+      "kickoff": "2025-03-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        71,
+        93
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:5e9a0ba04ea196d31d5d230a",
+      "kickoff": "2025-04-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e1bfda798914d1187fab4b09",
+      "kickoff": "2025-04-06T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6e6c90e081f9eaaf9af2970c",
+      "kickoff": "2025-04-06T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:98673e52a066bcb1c9efa38a",
+      "kickoff": "2025-04-07T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        89
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:acbba4161516bf264e8dfcf2",
+      "kickoff": "2025-04-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        66
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:6e72f79d6de6300cb17fdf01",
+      "kickoff": "2025-04-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        19,
+        53,
+        65,
+        72
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:85fe818df63237d377b87831",
+      "kickoff": "2025-04-12T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        56,
+        57
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:24c56758f8b229df51b4fc78",
+      "kickoff": "2025-04-12T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        57,
+        60
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:007a4d65694176c787de51e9",
+      "kickoff": "2025-04-13T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:2cdb496d4554b6f615083431",
+      "kickoff": "2025-04-13T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        24,
+        43,
+        61,
+        75,
+        77
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e50e678274c1418e307351ca",
+      "kickoff": "2025-04-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        53
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:63a2cb803aec685059d5ef10",
+      "kickoff": "2025-04-19T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        31,
+        74,
+        82,
+        93
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:0864c47ea7f44059a4c4937f",
+      "kickoff": "2025-04-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        40,
+        41
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:11a1c13f6ca2237fa05b8fe3",
+      "kickoff": "2025-04-20T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        35,
+        67
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b9e9dba974dde2933c7c1f48",
+      "kickoff": "2025-04-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        46,
+        52,
+        89
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:8dd1cd2b073ce42815dbbf37",
+      "kickoff": "2025-04-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        56
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9819d241a6db70810562e417",
+      "kickoff": "2025-04-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:c33af598fc000ba843ed6371",
+      "kickoff": "2025-04-27T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        76
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:e1d27594d306e03df18760d7",
+      "kickoff": "2025-04-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        73
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b2974fc1e127f689fa9cfb19",
+      "kickoff": "2025-04-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        52,
+        60,
+        87
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:8010e92f0f1402f6c37564fa",
+      "kickoff": "2025-05-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:40c0d0e478e4caaeadfc6225",
+      "kickoff": "2025-05-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        67
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3b5ba3f717944c7c1e5790f6",
+      "kickoff": "2025-05-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        43
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:8b110f82198deec38640ae5c",
+      "kickoff": "2025-05-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59,
+        82
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:4fcaeaa22e8987dfc40f2f2d",
+      "kickoff": "2025-05-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        50,
+        62,
+        93
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:64030f43804afb9761d0310b",
+      "kickoff": "2025-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        26,
+        72,
+        93
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:3d4c9f2ddd256c7765fd5517",
+      "kickoff": "2025-05-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        91
+      ],
+      "first_goal_minute": "91",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:315611a1ceb087d88e8d7988",
+      "kickoff": "2025-05-10T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        16,
+        33
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:a4030e9c4c5c1f99e4030d6f",
+      "kickoff": "2025-05-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:f32052ebaeb464421adfd47c",
+      "kickoff": "2025-05-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        59
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:483515165d6732eecbd89953",
+      "kickoff": "2025-05-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "away_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        68
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:7183a59b62fc867b01387fc1",
+      "kickoff": "2025-05-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "away_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:b90de445374ae317f84bb07c",
+      "kickoff": "2025-05-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:28ff50732c3bb4045d6f53d6",
+      "kickoff": "2025-05-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "away_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        25,
+        79
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:147a185ed65ddf1a28996e98",
+      "kickoff": "2025-05-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        72,
+        82
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:bd247c999dbac4d9fbd1d853",
+      "kickoff": "2025-05-23T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 301619050797559094,
+        "name": "Sabail"
+      },
+      "away_team": {
+        "id": 1001448768539618886,
+        "name": "Sumqayit"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        28,
+        59,
+        79,
+        91
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:98d01db1ea95ca27205ef65a",
+      "kickoff": "2025-05-24T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1119856130655104177,
+        "name": "Shamakhi"
+      },
+      "away_team": {
+        "id": 673271346264607776,
+        "name": "Qarabag"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:27469b50055c4eeb38088a95",
+      "kickoff": "2025-05-24T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1073458902075795339,
+        "name": "Sabah Baku"
+      },
+      "away_team": {
+        "id": 1063168572304813340,
+        "name": "Neftci Baku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:feb576d0745f9ae9f4f7ffd7",
+      "kickoff": "2025-05-25T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 95052448408451484,
+        "name": "Turan Tovuz"
+      },
+      "away_team": {
+        "id": 843729963539115755,
+        "name": "Kapaz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        23,
+        42,
+        44
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:az:2024:9b0da045ca3f3f19a83fdbbb",
+      "kickoff": "2025-05-25T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Premier League",
+      "league_shortcut": "az",
+      "association_code": "AZ",
+      "season": 2024,
+      "home_team": {
+        "id": 1005757570773423807,
+        "name": "Araz"
+      },
+      "away_team": {
+        "id": 990509731176477003,
+        "name": "Zira"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2024
+}

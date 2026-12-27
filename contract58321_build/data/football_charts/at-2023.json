@@ -1,0 +1,5092 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "AT",
+  "retrieved_at_utc": "2026-12-27T22:06:32.347178+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:at:2023:6e919127438510cdfcd638bd",
+      "kickoff": "2023-07-28T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        95
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:527fefd5de288d1715f860d9",
+      "kickoff": "2023-07-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        53,
+        80,
+        97
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:68366f04d1e8890f0036b4b7",
+      "kickoff": "2023-07-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        51,
+        91
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:c2c2de15897fa53815a117e5",
+      "kickoff": "2023-07-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        48,
+        53,
+        70
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:9272956cd17a54b2e4bad0c9",
+      "kickoff": "2023-07-29T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        48
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:baad61e7e4c023de75592fe8",
+      "kickoff": "2023-07-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        38,
+        60
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:952f6460dee0decfcee7ad1b",
+      "kickoff": "2023-08-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        34,
+        59,
+        68
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:9fa4e4211519d20fe537a7ac",
+      "kickoff": "2023-08-05T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        77
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:50687c09171f26db7575f238",
+      "kickoff": "2023-08-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        30,
+        35,
+        77,
+        85,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:54be0be73d51aa4fc87d952c",
+      "kickoff": "2023-08-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        72
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:747be0e05643b9dab5537e65",
+      "kickoff": "2023-08-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        87,
+        94
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:9be32dbcaf4f394e735d6f7e",
+      "kickoff": "2023-08-09T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        66,
+        75,
+        81
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:388dd1e911e0e0b81395188a",
+      "kickoff": "2023-08-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        95
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6dff609b5d56a678e72b1bb1",
+      "kickoff": "2023-08-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:62243f66005161bfff7f15f3",
+      "kickoff": "2023-08-12T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        50
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:3de5a354e112705391dffa8f",
+      "kickoff": "2023-08-13T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        97
+      ],
+      "first_goal_minute": "97",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:43ae2bb813b940f499523e0c",
+      "kickoff": "2023-08-13T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        99
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:7d1accdddcf8fc4bf69d58eb",
+      "kickoff": "2023-08-13T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:009a43ca252b4f7225d13d1f",
+      "kickoff": "2023-08-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a036075a74d1e591917fbd7b",
+      "kickoff": "2023-08-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        70
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:4579b3bb052b3f386088cab0",
+      "kickoff": "2023-08-19T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        84
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:232e1ac920c0178e30c0dedb",
+      "kickoff": "2023-08-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:ae754083456ed87f2c3fd43c",
+      "kickoff": "2023-08-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        46,
+        47,
+        50,
+        64,
+        76
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:bbe7189f20ab5645e6dc7d41",
+      "kickoff": "2023-08-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        22,
+        64,
+        79,
+        92
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:2b2a6dabae26e41d0e7a8d9f",
+      "kickoff": "2023-08-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        61,
+        73
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:3472b6e83d49d6c570e01b5f",
+      "kickoff": "2023-08-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        7,
+        54,
+        61,
+        76
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:4ea2fc438643a8e048337f14",
+      "kickoff": "2023-08-26T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        26,
+        57
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:2301833d13cca92c87513ae4",
+      "kickoff": "2023-08-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        58
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:5a1c1e9bbfb862def281733b",
+      "kickoff": "2023-08-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        60
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:b4d1a0474b66a0ffbfbba7e9",
+      "kickoff": "2023-08-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        62,
+        94
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:48c3b6a57f474db28c0ce483",
+      "kickoff": "2023-09-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        62,
+        66
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a9e1ae30dec4e6cd02cb49c0",
+      "kickoff": "2023-09-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        10,
+        19,
+        52,
+        64,
+        74
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:25a707ce9287a17c9d90d92d",
+      "kickoff": "2023-09-02T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        78,
+        91
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:0d140e0041bbd12594bec052",
+      "kickoff": "2023-09-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79,
+        96
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:332a6e0cabf6ff4e2d283eef",
+      "kickoff": "2023-09-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        35
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:800b7b320b6754db428e4a34",
+      "kickoff": "2023-09-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        9,
+        70,
+        91
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1e8cb76ccc60ab42b84ebb1c",
+      "kickoff": "2023-09-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        26
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:308c00a361b2eef264e180c4",
+      "kickoff": "2023-09-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        40,
+        44,
+        56
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:c8c989ba63c432be26b5fa79",
+      "kickoff": "2023-09-16T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        53,
+        63,
+        73
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:19635f4dcd418ff521187708",
+      "kickoff": "2023-09-17T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        43,
+        51
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:b60ef405ad4e9b7b1ab6fb71",
+      "kickoff": "2023-09-17T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        42,
+        50,
+        57,
+        62
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:9045a3d01ab51a988da6739d",
+      "kickoff": "2023-09-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        41,
+        69,
+        76,
+        84,
+        97
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:3f3c40fd0e627d51e0c2d415",
+      "kickoff": "2023-09-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a43873a20de52b5779fe5e24",
+      "kickoff": "2023-09-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:e7b075124d9e368f1cc68e4f",
+      "kickoff": "2023-09-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        48,
+        51,
+        59,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:0a8cf85abc9f0bbb28e40600",
+      "kickoff": "2023-09-24T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:aae9a7665e034122de78ada5",
+      "kickoff": "2023-09-24T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        7,
+        15
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6089f3b9805f16447bf5584a",
+      "kickoff": "2023-09-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        25
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:61ce9d5aafcff12c6926be98",
+      "kickoff": "2023-09-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:7f7289c6c11b92b356021579",
+      "kickoff": "2023-09-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        40,
+        84
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:96c830d6804e253208313637",
+      "kickoff": "2023-09-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        25,
+        39,
+        58
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:8a3d30d07291b4aecaec7154",
+      "kickoff": "2023-10-01T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:f11ccfc9f0a9edfbcf4e0b6e",
+      "kickoff": "2023-10-01T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:d5dc1c574d9fc63832e545fd",
+      "kickoff": "2023-10-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:11efcffcfb6a79a688661864",
+      "kickoff": "2023-10-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        75,
+        92
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:27142a090f857638f088be42",
+      "kickoff": "2023-10-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        14,
+        27,
+        62,
+        80
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:5da67d0179ad8f128889c36e",
+      "kickoff": "2023-10-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        40,
+        55,
+        77
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6a175c069955a433eb8bf543",
+      "kickoff": "2023-10-08T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        54,
+        60
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:96a36a3fe1c02e8f410d1bcf",
+      "kickoff": "2023-10-08T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:e0c10cd514db1c9964967da2",
+      "kickoff": "2023-10-08T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        29,
+        46,
+        74
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:3479fb43e6779dce6d950935",
+      "kickoff": "2023-10-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:745219b329e82c60f5d45e87",
+      "kickoff": "2023-10-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        13,
+        42
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:7eaac92fb3d700558b125c6e",
+      "kickoff": "2023-10-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:185a3391fd2078ab54411ba8",
+      "kickoff": "2023-10-22T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        80
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:d62e31edd32f6648937d9ecc",
+      "kickoff": "2023-10-22T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:8839f3f4576c3fd3a8806ca6",
+      "kickoff": "2023-10-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        61,
+        66,
+        74,
+        92
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1d9cfb6cf477485b2086197a",
+      "kickoff": "2023-10-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:412e932cc6bb951faea734c9",
+      "kickoff": "2023-10-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        96
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:ed8c519d261c604a16e1e445",
+      "kickoff": "2023-10-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        46,
+        59
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:9173d4c169263b0f6032a6d1",
+      "kickoff": "2023-10-29T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:eb17e3cd416abbb32564f834",
+      "kickoff": "2023-10-29T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        59,
+        66,
+        83
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:ab8f7ff9511d691b040163ff",
+      "kickoff": "2023-10-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        22,
+        73,
+        91,
+        95,
+        96
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:8d28c2998e862ef1f9cc431e",
+      "kickoff": "2023-11-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        89
+      ],
+      "first_goal_minute": "89",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:d3dd0d8ba2b0348427473d06",
+      "kickoff": "2023-11-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        43,
+        69,
+        75
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:edff24bcaa7a0a31cf43e2d3",
+      "kickoff": "2023-11-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        95
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:11441694010771f7bd43962d",
+      "kickoff": "2023-11-05T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        69
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:b01c1cfd1cccd1ec87bd557e",
+      "kickoff": "2023-11-05T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        30,
+        40,
+        53,
+        83
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:be42d6bd9fb30a9f9176bcea",
+      "kickoff": "2023-11-05T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        46,
+        60,
+        91
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:01638cb0414b8886386879d3",
+      "kickoff": "2023-11-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        39,
+        45,
+        61,
+        64,
+        80
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:929f858e7f1d5f172dd31115",
+      "kickoff": "2023-11-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        64,
+        69,
+        78,
+        85
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:e16326c50fcb5ab3689ce6a2",
+      "kickoff": "2023-11-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:5a0722cc9414167c23a7beab",
+      "kickoff": "2023-11-12T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        82
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6d2734467686072756ff8f53",
+      "kickoff": "2023-11-12T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        19,
+        67
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:4cd04e5f82cb6fe23bb144c8",
+      "kickoff": "2023-11-12T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1ff2072951d5ba9f904e0d79",
+      "kickoff": "2023-11-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        49,
+        48,
+        56,
+        85
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:56b723d7913f1380afed03d5",
+      "kickoff": "2023-11-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:ff738fb2138d7ed8531bdf6a",
+      "kickoff": "2023-11-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        70
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:afc77911b197f7e9ca62a28b",
+      "kickoff": "2023-11-26T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:e37224b241147d5c2c2a2776",
+      "kickoff": "2023-11-26T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:15e53c5e52af11edc3bb20fb",
+      "kickoff": "2023-11-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:74b381c76bb0dc79a7db7b8e",
+      "kickoff": "2023-12-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a52319a47ebfdd6f2fee9a84",
+      "kickoff": "2023-12-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        48
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:2d0139a65443a1102b1e923e",
+      "kickoff": "2023-12-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1a866ad83b9b1509f3c8df4c",
+      "kickoff": "2023-12-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        79
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:243e540840cb9aec32355cf5",
+      "kickoff": "2023-12-05T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        74,
+        91
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a7d4ce6f2b0256636faa5422",
+      "kickoff": "2023-12-05T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        61,
+        88
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:18620cecf7ac5492263a4527",
+      "kickoff": "2023-12-09T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:55b4782fad37e600cef1913f",
+      "kickoff": "2023-12-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        61,
+        72,
+        90
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:dd6a0e5fb3d6382413c86ce2",
+      "kickoff": "2023-12-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        65,
+        75,
+        85
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:3cd4a70f276de0a4bba395f5",
+      "kickoff": "2023-12-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        53
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:c259b1c5e9db7f19d54d415e",
+      "kickoff": "2023-12-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        45,
+        48
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:8d80c24dcd95815a7bc29200",
+      "kickoff": "2023-12-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:02f52ae66a4ff45451203c85",
+      "kickoff": "2024-02-09T19:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        80
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:31235f22db382ccfd8ac3d74",
+      "kickoff": "2024-02-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        89
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:54bb9077b8bc4afc9ea2ae18",
+      "kickoff": "2024-02-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        13,
+        51,
+        55
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a7fa03a27491697f3a30d184",
+      "kickoff": "2024-02-11T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        75
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:f19d347fec2a4b466234f943",
+      "kickoff": "2024-02-11T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        94
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:82dbb4fa3b88a7ae4704164b",
+      "kickoff": "2024-02-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        36,
+        82,
+        92
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:28b8243c8f8adc37e88771dc",
+      "kickoff": "2024-02-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        43,
+        78
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:c1c597796be0072e62c88127",
+      "kickoff": "2024-02-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        30,
+        50,
+        75,
+        89
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:fcc39ab9bb1429f21d5d455a",
+      "kickoff": "2024-02-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        12
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:7bb014932a7358dac21076db",
+      "kickoff": "2024-02-18T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:8ee0b31cf018a87ee0888799",
+      "kickoff": "2024-02-18T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1a8f8296a1e5b95a81d75f8c",
+      "kickoff": "2024-02-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        41
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:030e7e0f0c1ddbc209e91bc9",
+      "kickoff": "2024-02-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        67,
+        84
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:a0b97600fa53fbaad37b642e",
+      "kickoff": "2024-02-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:b2cfb6ffd71de1c598a50180",
+      "kickoff": "2024-02-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        13,
+        18,
+        32,
+        54,
+        72,
+        88
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:4ca82f874e3cbc4403a6896e",
+      "kickoff": "2024-02-25T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        12
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:fa23f97903a69fed21bce032",
+      "kickoff": "2024-02-25T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        71
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1b48860acf1e9c8b46296584",
+      "kickoff": "2024-02-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        20,
+        39
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:26414d77a01e2b833b15a31c",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        78
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6a9b73b5d0a14da0e4c10d30",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:6d65b2f01a82162e49115f1b",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:d057afb55af32492e6c12928",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:ecdfa8a612acc12f8415a3ad",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        70,
+        85,
+        89
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:f7f1f812fe344040f4e7b403",
+      "kickoff": "2024-03-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        36,
+        46
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:0380ecac7f6f56beaf92c1e0",
+      "kickoff": "2024-03-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:0eb383b7acf197402f232485",
+      "kickoff": "2024-03-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        65
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:1af0be546ae49f0b0b513640",
+      "kickoff": "2024-03-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        74
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:276923e8f0b302edf6e04268",
+      "kickoff": "2024-03-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        15
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:7408a51994d086da21841e55",
+      "kickoff": "2024-03-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 307823679466647853,
+        "name": "A. Lustenau"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        91
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2023:81813f2b045a363dd07d4085",
+      "kickoff": "2024-03-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2023,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        88
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

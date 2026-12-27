@@ -1,0 +1,4689 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "CH",
+  "season": 2026,
+  "league": "Super League 2026/27",
+  "retrieved_at_utc": "2026-12-27T22:06:14.698105+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt",
+  "license": "Public Domain",
+  "match_count": 132,
+  "completed_count": 54,
+  "goal_timeline_complete_count": 17,
+  "matches": [
+    {
+      "match_id": "europe:ch:2026:b217f5faa52e34be0b3d3cc4",
+      "kickoff": "2026-07-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 78,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        78
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:b093f9981a3a834d80add0e9",
+      "kickoff": "2026-07-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 33,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 81,
+          "scoreTeam1": 1,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        33,
+        81
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:117c735ac361ff993d374f66",
+      "kickoff": "2026-07-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:91d1705d12cde4fa42953d3a",
+      "kickoff": "2026-07-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4339f33d8381091a9fac3bab",
+      "kickoff": "2026-07-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1f1fd9b643ae690d6b979e21",
+      "kickoff": "2026-07-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:c5ff349d117404d03ce550eb",
+      "kickoff": "2026-08-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:49e08f9169484720806f8907",
+      "kickoff": "2026-08-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 91,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        91
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:6653b1baa7551dc8e620a1fe",
+      "kickoff": "2026-08-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [
+        {
+          "matchMinute": 10,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        },
+        {
+          "matchMinute": 24,
+          "scoreTeam1": 0,
+          "scoreTeam2": 2
+        },
+        {
+          "matchMinute": 33,
+          "scoreTeam1": 0,
+          "scoreTeam2": 3
+        },
+        {
+          "matchMinute": 55,
+          "scoreTeam1": 0,
+          "scoreTeam2": 4
+        },
+        {
+          "matchMinute": 68,
+          "scoreTeam1": 0,
+          "scoreTeam2": 5
+        },
+        {
+          "matchMinute": 90,
+          "scoreTeam1": 0,
+          "scoreTeam2": 6
+        }
+      ],
+      "goal_minutes": [
+        10,
+        24,
+        33,
+        55,
+        68,
+        90
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1d19416c8812d495f7368670",
+      "kickoff": "2026-08-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1f1fd4831cfc2e1a2e065517",
+      "kickoff": "2026-08-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 9,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 70,
+          "scoreTeam1": 2,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 77,
+          "scoreTeam1": 3,
+          "scoreTeam2": 0
+        }
+      ],
+      "goal_minutes": [
+        9,
+        70,
+        77
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:053aab90e1f60e422aa2007b",
+      "kickoff": "2026-08-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:dd34f7147ef8de8375588a18",
+      "kickoff": "2026-08-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:2a4627c1fe5119aea10d95d7",
+      "kickoff": "2026-08-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8a535b1f5ccb263a64f98748",
+      "kickoff": "2026-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 16,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 34,
+          "scoreTeam1": 2,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 52,
+          "scoreTeam1": 3,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 79,
+          "scoreTeam1": 4,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 89,
+          "scoreTeam1": 5,
+          "scoreTeam2": 0
+        }
+      ],
+      "goal_minutes": [
+        16,
+        34,
+        52,
+        79,
+        89
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:de675a092e1d98096fe57477",
+      "kickoff": "2026-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:7c8c45d36d51d5dee1862f82",
+      "kickoff": "2026-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:7bbee429cb4ae78e20486526",
+      "kickoff": "2026-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0d9ad4b031ba1c35a6d1a2ce",
+      "kickoff": "2026-08-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 3,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        }
+      ],
+      "goal_minutes": [
+        3
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:27c81f3c30e472fac164e774",
+      "kickoff": "2026-08-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:80016eb478bfc9f473b3a24f",
+      "kickoff": "2026-08-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:ee736fceb7948acfab33e7e5",
+      "kickoff": "2026-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [
+        {
+          "matchMinute": 14,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 31,
+          "scoreTeam1": 1,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        14,
+        31
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:961c5598c70a10fcf6ab065f",
+      "kickoff": "2026-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a996b29e588db8b226a23f05",
+      "kickoff": "2026-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4a8a84ba687cb5b00573904d",
+      "kickoff": "2026-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:42ee38d69d450ba07c4c4747",
+      "kickoff": "2026-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:b720a7182375dccf4c3f1028",
+      "kickoff": "2026-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:d9779c4cc40b7f3808768444",
+      "kickoff": "2026-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:c94e4c30e3913923d783b7e6",
+      "kickoff": "2026-09-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8fca60c957626656049447f7",
+      "kickoff": "2026-09-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1a6d6e8253e1b9a6191e8aed",
+      "kickoff": "2026-09-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 36,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        },
+        {
+          "matchMinute": 69,
+          "scoreTeam1": 2,
+          "scoreTeam2": 0
+        }
+      ],
+      "goal_minutes": [
+        36,
+        69
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4a71b211eac2583ff6e9d554",
+      "kickoff": "2026-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 94,
+          "scoreTeam1": 1,
+          "scoreTeam2": 0
+        }
+      ],
+      "goal_minutes": [
+        94
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:07b14e0e16ab5090e790b69d",
+      "kickoff": "2026-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:c60323b7cba96664fd198fb5",
+      "kickoff": "2026-09-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:07975cb996b6a3ecae05fd91",
+      "kickoff": "2026-09-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5f3cfc9282ed8f56da818ee2",
+      "kickoff": "2026-09-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:91182c2a9da2b08fbb54d07a",
+      "kickoff": "2026-09-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [
+        {
+          "matchMinute": 6,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        },
+        {
+          "matchMinute": 50,
+          "scoreTeam1": 0,
+          "scoreTeam2": 2
+        }
+      ],
+      "goal_minutes": [
+        6,
+        50
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:2ab3bbf6eccea0b9a84dc8e4",
+      "kickoff": "2026-09-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:2334d72545212f27d462796f",
+      "kickoff": "2026-09-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1e5807b30d9f8410e5559e5e",
+      "kickoff": "2026-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [
+        {
+          "matchMinute": 37,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        },
+        {
+          "matchMinute": 46,
+          "scoreTeam1": 0,
+          "scoreTeam2": 2
+        },
+        {
+          "matchMinute": 59,
+          "scoreTeam1": 0,
+          "scoreTeam2": 3
+        }
+      ],
+      "goal_minutes": [
+        37,
+        46,
+        59
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:bb6e8b0470aba3d0487d2539",
+      "kickoff": "2026-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [
+        {
+          "matchMinute": 23,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        23
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:627858b3a761c012e594d794",
+      "kickoff": "2026-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:f3fd2b800445e95674ccd124",
+      "kickoff": "2026-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:9ca5697efe968de26a8f9edb",
+      "kickoff": "2026-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0c4c18b20f24125983e44a92",
+      "kickoff": "2026-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [
+        {
+          "matchMinute": 52,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        52
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4a4360e68a3b27ac08d8d119",
+      "kickoff": "2026-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:6b9f0a119a69dc1f8ac70832",
+      "kickoff": "2026-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:cff7a5525c6bc8d0d334ba4e",
+      "kickoff": "2026-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:be287445d5eb4e971389d4d6",
+      "kickoff": "2026-09-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [
+        {
+          "matchMinute": 5,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        },
+        {
+          "matchMinute": 38,
+          "scoreTeam1": 1,
+          "scoreTeam2": 1
+        }
+      ],
+      "goal_minutes": [
+        5,
+        38
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:31c58eb3ef802c53c6839a3b",
+      "kickoff": "2026-09-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:14861453c6804f59c044bcc8",
+      "kickoff": "2026-09-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:6fea50029f5a950446bdadd6",
+      "kickoff": "2026-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_INCOMPLETE",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0fd7d9eba986956707f21bbf",
+      "kickoff": "2026-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [
+        {
+          "matchMinute": 35,
+          "scoreTeam1": 0,
+          "scoreTeam2": 1
+        },
+        {
+          "matchMinute": 48,
+          "scoreTeam1": 0,
+          "scoreTeam2": 2
+        },
+        {
+          "matchMinute": 52,
+          "scoreTeam1": 0,
+          "scoreTeam2": 3
+        },
+        {
+          "matchMinute": 61,
+          "scoreTeam1": 0,
+          "scoreTeam2": 4
+        }
+      ],
+      "goal_minutes": [
+        35,
+        48,
+        52,
+        61
+      ],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:ca53acf1dedd22b1fcedbcf0",
+      "kickoff": "2026-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_SIDE_ATTRIBUTION",
+      "stage": "Regular Season - 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:e2ef4905f1cc46f9e1650ba1",
+      "kickoff": "2026-10-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8796c1007f2a2907c3db5e16",
+      "kickoff": "2026-10-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:271cf9e489c995f0dd1425e1",
+      "kickoff": "2026-10-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:47bf09ce1a51c2b778907daf",
+      "kickoff": "2026-10-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4b732e4ddfe9bc36339aaf05",
+      "kickoff": "2026-10-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5c02366b0bccc33a455fee3e",
+      "kickoff": "2026-10-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:7b640f470b1a327fa62113bd",
+      "kickoff": "2026-10-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:649ed6971c02933a970ded0d",
+      "kickoff": "2026-10-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:82a0b56d4e0b8b6e0515d69c",
+      "kickoff": "2026-10-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:3aab3562732008552471fa27",
+      "kickoff": "2026-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:f739ac5feedd8bf291ebf316",
+      "kickoff": "2026-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:d9f1c16d09f8a81c1263afc7",
+      "kickoff": "2026-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8b59e304c8f75e4b3a5a25a4",
+      "kickoff": "2026-10-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:b7113ddd9bb32ae40f02d062",
+      "kickoff": "2026-10-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:d1c7db78b5a9b819f94540c2",
+      "kickoff": "2026-10-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:2c338473f8918451fbafb409",
+      "kickoff": "2026-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:026e42964243073cc5e9a2fb",
+      "kickoff": "2026-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:f6e48a3efd19ee5137b48679",
+      "kickoff": "2026-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0e293dfd8e2b86de1508cb1c",
+      "kickoff": "2026-11-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5212f1af224394139869635c",
+      "kickoff": "2026-11-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4b40d443ad5a81459ef0e240",
+      "kickoff": "2026-11-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:470bd571c8ccb3bd0ddfdada",
+      "kickoff": "2026-11-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8f6b7e3a51622b78c22249f5",
+      "kickoff": "2026-11-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:594d78a8b9cf97ea3c770d75",
+      "kickoff": "2026-11-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:88168845bfd332c7353b678f",
+      "kickoff": "2026-11-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:ec4bacb6190dd6b7fc5cb5ec",
+      "kickoff": "2026-11-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:1da4c6bcd2b83570e9e3ddd2",
+      "kickoff": "2026-11-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:abcf66f69262342ad82cc7fc",
+      "kickoff": "2026-11-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0399ea17cc26817b7c72fd88",
+      "kickoff": "2026-11-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:04356f87ea0d90fb97a279d2",
+      "kickoff": "2026-11-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:88a59da594ceeded835e0ebf",
+      "kickoff": "2026-11-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:3129fcee6ea904cbbc8ef340",
+      "kickoff": "2026-11-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:e000ace09f05dee6c22d7d45",
+      "kickoff": "2026-11-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0d89adcb0b154d52c3aa3719",
+      "kickoff": "2026-11-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:35d89a62fe83f262025310f8",
+      "kickoff": "2026-11-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:3bad1fddce8839de10a674b6",
+      "kickoff": "2026-11-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:b285fcd30b63949ca28ade9c",
+      "kickoff": "2026-12-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:8f9039cb1e39de8c97e926e1",
+      "kickoff": "2026-12-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:32bec6da9c1be3e25d731333",
+      "kickoff": "2026-12-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a20c300f74eaf103189821bb",
+      "kickoff": "2026-12-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a22ee5fd31c60cf1a47e1da5",
+      "kickoff": "2026-12-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4341248e69d9f815dad620a2",
+      "kickoff": "2026-12-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:6d6ccb520ea837e55ce4c5fd",
+      "kickoff": "2026-12-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0cbe252c088f20cdad143064",
+      "kickoff": "2026-12-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a56e4c675a29a89fce3c5ce5",
+      "kickoff": "2026-12-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:86b68588cc5410a610df251f",
+      "kickoff": "2026-12-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:e2baab7fe653388e1d7f1793",
+      "kickoff": "2026-12-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:c9f9f182dbd1b20b9178216c",
+      "kickoff": "2026-12-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:fb3e74af9fb4a0de4ac1b871",
+      "kickoff": "2026-12-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:d74ecedcb283a2dc32c71398",
+      "kickoff": "2026-12-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:3af7bfce4dac070e09c59afb",
+      "kickoff": "2026-12-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:70ad2bdfaa8a8947e8497a73",
+      "kickoff": "2026-12-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:dbd3f4d550e4b8dda11348d9",
+      "kickoff": "2026-12-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:2bd11dd0448b1b99317a8370",
+      "kickoff": "2026-12-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:f42d8fdcff361ed60bba1df5",
+      "kickoff": "2027-01-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:13340de35914eec64c088af6",
+      "kickoff": "2027-01-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:79c1b0d151cbae9afd5ec119",
+      "kickoff": "2027-01-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:81e7e2648522dedabf83856a",
+      "kickoff": "2027-01-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:b2c3810732e3fd01ea74a151",
+      "kickoff": "2027-01-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:ca32ccf87761c259e04d8f83",
+      "kickoff": "2027-01-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:67d884b56c351ab722251fcd",
+      "kickoff": "2027-01-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5814ce939dd1bce6e761913c",
+      "kickoff": "2027-01-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:db70a2aec7f3b5a8e4790a26",
+      "kickoff": "2027-01-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:f8ca0a619e1809705976b3e4",
+      "kickoff": "2027-01-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:722d49f75d12594d8fece103",
+      "kickoff": "2027-01-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5f252dca276c58c37a9d1fec",
+      "kickoff": "2027-01-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:18342049e8e4acb599f9b7f8",
+      "kickoff": "2027-01-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "away_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:0f7aafa46d81abc60040655a",
+      "kickoff": "2027-01-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "away_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:059977c3e948f2e658bbf0ab",
+      "kickoff": "2027-01-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "away_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:4e49007365c66258d3aec6d7",
+      "kickoff": "2027-01-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "away_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:66e0b5313037473d5b9e0b0c",
+      "kickoff": "2027-01-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "away_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:aa1a2aa53a1bf597be623ebb",
+      "kickoff": "2027-01-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "away_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a940cb66db25f4a052ab73a0",
+      "kickoff": "2027-02-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 149366007040100606,
+        "name": "FC Lausanne-Sport"
+      },
+      "away_team": {
+        "id": 75313172447306740,
+        "name": "FC Luzern"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:ba66f09524c46281368061a8",
+      "kickoff": "2027-02-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 160889176725312274,
+        "name": "FC Thun"
+      },
+      "away_team": {
+        "id": 4379863696871178,
+        "name": "FC Vaduz"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:66407f782d7e812bd174a2fe",
+      "kickoff": "2027-02-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 703191079343335825,
+        "name": "FC Sankt Gallen"
+      },
+      "away_team": {
+        "id": 320637789857626689,
+        "name": "FC Basel"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:a17fc36f88c0428e0b2e65df",
+      "kickoff": "2027-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 195389147057716174,
+        "name": "FC Zürich"
+      },
+      "away_team": {
+        "id": 520200642429219315,
+        "name": "FC Sion"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:5b4ab901ae9a9b6cdc920c35",
+      "kickoff": "2027-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 930370892727409047,
+        "name": "Young Boys"
+      },
+      "away_team": {
+        "id": 90211007791033839,
+        "name": "Grasshoppers"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    },
+    {
+      "match_id": "europe:ch:2026:7641ef7a89b388fe771d9148",
+      "kickoff": "2027-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Super League 2026/27",
+      "league_shortcut": "ch",
+      "association_code": "CH",
+      "season": 2026,
+      "home_team": {
+        "id": 1006529775837381240,
+        "name": "Servette FC"
+      },
+      "away_team": {
+        "id": 1033318750783485407,
+        "name": "Lugano"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Regular Season - 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/switzerland/2026-27_ch1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ]
+}

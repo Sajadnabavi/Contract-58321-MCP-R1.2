@@ -1,0 +1,5088 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "FI",
+  "retrieved_at_utc": "2026-12-27T22:06:32.348318+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:fi:2023:1bb252380828f7ae29d9b736",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        53,
+        67
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:3d8ab1e3e049a78c92c967e0",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:4e1e12ab93722cce66e8a48c",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        54
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5a6f136bbaa44a270b20038e",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        66
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:63306eff0b69cc8224e38f26",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        42,
+        73
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:4ed007ac01eb39b3ed810562",
+      "kickoff": "2023-04-05T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        54
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:ba8475f1d223dfc756d8f67c",
+      "kickoff": "2023-04-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d4da33ae0a6a4e489ed079f0",
+      "kickoff": "2023-04-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        32,
+        66,
+        87
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:bb36caa46edd031b8814c331",
+      "kickoff": "2023-04-15T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        37,
+        44
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d2e615a4e2d7dced36993402",
+      "kickoff": "2023-04-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:bbaa30364e7574b5ccb8aba3",
+      "kickoff": "2023-04-15T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:bbd069a5d9a710a33a24a74c",
+      "kickoff": "2023-04-16T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        50,
+        55,
+        77,
+        81
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:24ca94475564a4999aff7b4d",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:972996b1dd8d0408335c851b",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        32,
+        73,
+        81
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:37cf4a4c75e80e5c5bcab298",
+      "kickoff": "2023-04-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:48ba78d8c22f1d76c34cbdcb",
+      "kickoff": "2023-04-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        47,
+        65
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a11132eb708a6d0ccf442ffb",
+      "kickoff": "2023-04-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c1fedbaa34af82fd12cd16c8",
+      "kickoff": "2023-04-23T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        78
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:30acb97ff4b75ed5435fc760",
+      "kickoff": "2023-04-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        90
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1011656b6ffa9b00c0c40214",
+      "kickoff": "2023-04-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        42
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:935b22dbc916210e386ed4c6",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a6e33d365efc9d80012a6481",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:fffc0669e3a27f195e316252",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        31,
+        73
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:124a951d76c567718a947606",
+      "kickoff": "2023-04-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        59
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:23996147c65044ff8dd85c5f",
+      "kickoff": "2023-05-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        54,
+        94
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:28e893948f957503a3852bf0",
+      "kickoff": "2023-05-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        53,
+        71
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:874183cd025401a5dc40862c",
+      "kickoff": "2023-05-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        45,
+        82
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d36a1ed92505debca4121a2c",
+      "kickoff": "2023-05-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        21,
+        39,
+        49,
+        60,
+        75
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:f68b6ac2cbb60b2c8b0524aa",
+      "kickoff": "2023-05-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        91,
+        92
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:f159cabfd5939d3d4edcc90b",
+      "kickoff": "2023-05-05T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        45,
+        80
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:18e917d08a68867a478631ef",
+      "kickoff": "2023-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        60
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:ae42e4453e0a393888f41e73",
+      "kickoff": "2023-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        23,
+        58,
+        78,
+        84,
+        92
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:efbb9c17ac59da5882c5d737",
+      "kickoff": "2023-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        43
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:51401d41978ac099ac3dd0bf",
+      "kickoff": "2023-05-13T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:93ac05f27bef0da71cafe269",
+      "kickoff": "2023-05-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1da302647c94f4c4fb849845",
+      "kickoff": "2023-05-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        66,
+        79
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:47c2845e23a5a45a573d1a85",
+      "kickoff": "2023-05-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        54,
+        63,
+        83,
+        90
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:940f248a2a156344ef494046",
+      "kickoff": "2023-05-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:eb6f16aa5f97ab74e64f05eb",
+      "kickoff": "2023-05-13T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        27,
+        64
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c053f78f9ea0596ce6e4117f",
+      "kickoff": "2023-05-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        45
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:0bb4847dfcc13b600be70349",
+      "kickoff": "2023-05-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        94
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:13dc03e5c783e592e54eb49b",
+      "kickoff": "2023-05-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77,
+        84
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:4b27c68ffeb042d173fa4ecf",
+      "kickoff": "2023-05-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        62
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a20c8a08b80fbad550f7a24c",
+      "kickoff": "2023-05-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        31,
+        47,
+        64
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c45174aebca577feaaf4aa2f",
+      "kickoff": "2023-05-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        11,
+        13,
+        34
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1e47141673076466884fbed0",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        53,
+        63
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:299c1438ca34b1b6542e4925",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:418a3eee5d39eff4e10348fd",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        65,
+        75
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:7f8a951ec66dcd765779e700",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:e323d52d49c8a8228a3dcfbd",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75,
+        88
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a3a8f0dc21d38da99895829a",
+      "kickoff": "2023-05-27T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c97d840ae6b950f639ba0a94",
+      "kickoff": "2023-06-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        53
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:220dc6e21b52f41018f8c20c",
+      "kickoff": "2023-06-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24,
+        49
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:2a6543dd501f6840e7caf048",
+      "kickoff": "2023-06-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        46,
+        53,
+        81,
+        85
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:6896404fbed839b43e5e38c9",
+      "kickoff": "2023-06-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:ec95c2a35a6bbcc583e9dace",
+      "kickoff": "2023-06-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:fc4b0dadae28be5b52dc7bb6",
+      "kickoff": "2023-06-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        42,
+        54,
+        62
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1550441c254b975d2761620d",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        48,
+        74
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:7c3a361a8dea7b70e5616506",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:9b3e824b0ef1f534b4394563",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        30,
+        37
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a5b9fbfbf9eac100a56ca703",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        67
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d86264c82600e151bd7a6552",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        53,
+        71
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a25d4de71074d89398eea5fa",
+      "kickoff": "2023-06-08T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        70,
+        92
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:01374423a1da5adf80ed1f67",
+      "kickoff": "2023-06-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        58
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5238a27ae5c98754e0d9546e",
+      "kickoff": "2023-06-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        91,
+        98
+      ],
+      "first_goal_minute": "91",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:27695c0b46a9bc5dbd51f077",
+      "kickoff": "2023-06-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:9103d4f242e48c2a8afd339b",
+      "kickoff": "2023-06-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:a1dae7ddeef8760dc853c68a",
+      "kickoff": "2023-06-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        47
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:dc353a65207fe5de892dc434",
+      "kickoff": "2023-06-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        84
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1cb8f0d3c799c333fcf31190",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:6e6d823ee0f6be30617b6a0d",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:b8ea9148e3ead494dcb3ac94",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        57
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c517cab72512fd2d00f84c74",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        76
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c9096dbf8815f607288686c4",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        82,
+        95
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:e9981284f76eb257c04bd21b",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        46,
+        64,
+        82,
+        86
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:002e52b6951bdfb7ea2d23f9",
+      "kickoff": "2023-07-01T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        91
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:4b158219aa7e3fcc88d24e03",
+      "kickoff": "2023-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        22,
+        25
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:8c4a20babb218dfdabd6b19e",
+      "kickoff": "2023-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        23,
+        63
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c120d8a263f45dfd9ef4ba37",
+      "kickoff": "2023-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        70
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:397e4cecbfee7bbc42b512e1",
+      "kickoff": "2023-07-01T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:8ab2c471b451c8177379f0d3",
+      "kickoff": "2023-07-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        11,
+        18,
+        56,
+        61,
+        69,
+        75
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5b5256bd02bd173f143758de",
+      "kickoff": "2023-07-08T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:16d0b417a10672e4e38840f8",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        16,
+        25,
+        40
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:645616c186803bf5bf734e8c",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d8b83aefcf1cb877872a4aec",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:feb2459e7dd4111d341fa667",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:abdf73710cb1c4f0f7bbe426",
+      "kickoff": "2023-07-09T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        41,
+        54
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:f1895a12201f610b36f91baf",
+      "kickoff": "2023-07-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        51
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:43521e70a97f3d7b9b79fcc1",
+      "kickoff": "2023-07-15T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:254bf17ca781e6daa630f872",
+      "kickoff": "2023-07-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        67,
+        90
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:9a03ba1196563a1372edaee1",
+      "kickoff": "2023-07-16T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        46
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:95a6ac528d4c4ef6bc15858f",
+      "kickoff": "2023-07-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        82
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:16798b437967043c42b92f43",
+      "kickoff": "2023-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        68,
+        71,
+        80
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5a8fb0c6aa05c0021c7d7ac4",
+      "kickoff": "2023-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:b1d3d1b010b7f49232662f05",
+      "kickoff": "2023-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        66,
+        95
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:f13b71012e4b9187b021e0b9",
+      "kickoff": "2023-07-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        90
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:7e86da2f9eb8efdde8d22123",
+      "kickoff": "2023-07-23T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        41,
+        45,
+        77,
+        91
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:66f1442e2d068d6fb065fc19",
+      "kickoff": "2023-07-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        16
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:6a2043b8bfd4fbf4b7ad7ddc",
+      "kickoff": "2023-07-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        55,
+        60
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:814a370ef1308f06439d3137",
+      "kickoff": "2023-07-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        71
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:81dc133cbea1ba8b0db5cb57",
+      "kickoff": "2023-07-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        55
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:9a5c77ab2dfbff5f8fdad477",
+      "kickoff": "2023-07-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        53,
+        66,
+        87,
+        89
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:e296b5fc687f6dd171a1ec30",
+      "kickoff": "2023-07-30T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        25
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1475af3c7af23aacba471156",
+      "kickoff": "2023-08-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        55,
+        79
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c58a70e29173e755737693f2",
+      "kickoff": "2023-08-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        19,
+        35,
+        77,
+        85,
+        90
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:155b61e07948048ed4dab328",
+      "kickoff": "2023-08-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        25,
+        31,
+        40,
+        74
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:e93721bca650fb4fe1b08847",
+      "kickoff": "2023-08-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:dba50a9a80fc37bd2d69776e",
+      "kickoff": "2023-08-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        46,
+        60,
+        68,
+        89
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:efadb52f18c9d6bafd3ad460",
+      "kickoff": "2023-08-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        55
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:7f0abba288ff936c8a26a4e6",
+      "kickoff": "2023-08-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        63
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:15ec82d545dcd8dcecebe35c",
+      "kickoff": "2023-08-13T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:46872d11b4a4909f15dfef27",
+      "kickoff": "2023-08-13T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        46,
+        91
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:55cd8a12f630993b1b7436fd",
+      "kickoff": "2023-08-15T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        47,
+        49,
+        56,
+        92
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:73bd4a3f8862a675ec7526f1",
+      "kickoff": "2023-08-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        76
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:1c1abd7cbfed6b40c3ed146e",
+      "kickoff": "2023-08-18T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5fa4706b528e6394df144a1c",
+      "kickoff": "2023-08-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        48,
+        67
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:6f7fe7966416f3b45572c440",
+      "kickoff": "2023-08-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        62,
+        64,
+        68
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:e35513247c406f208538b7bb",
+      "kickoff": "2023-08-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        90,
+        94
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5a83a7fd86bd8f8f0ad03f3a",
+      "kickoff": "2023-08-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        77,
+        86
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:829f24d285c2dd4e60b3a5d5",
+      "kickoff": "2023-08-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        51,
+        66
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:cbd2f87c72a6c8432ecbf427",
+      "kickoff": "2023-08-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        60,
+        73
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:d5d4e680a68412d6bb2726fd",
+      "kickoff": "2023-08-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        48,
+        50,
+        53,
+        93
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:38e06b8ea25526ce6e77976e",
+      "kickoff": "2023-08-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        72
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:5439d4d253c34b13cbd44315",
+      "kickoff": "2023-08-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        37,
+        49,
+        48
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:97466a5bccf7e3bdae9979dd",
+      "kickoff": "2023-08-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        68,
+        78,
+        82
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:675e4867838b79564c423569",
+      "kickoff": "2023-08-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        53,
+        65
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:247737f5dcc09ee3a43f094e",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:24b87675c79a365b68e5e2c9",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1102569925262721252,
+        "name": "Lahti"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        58,
+        63,
+        67,
+        84
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:2e914b852bc8479b98a9c22d",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 592598441162709499,
+        "name": "Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        55,
+        71
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:475557f066a89d6a495a1d1f",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        14,
+        30
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:4af6a4e7d0fe3abae2e636e7",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        25,
+        60
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2023:c656a7bcb6e81792bb7b650f",
+      "kickoff": "2023-09-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        44,
+        50,
+        58
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

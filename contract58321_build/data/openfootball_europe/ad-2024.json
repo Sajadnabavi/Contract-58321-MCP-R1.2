@@ -1,0 +1,4819 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "AD",
+  "season": 2024,
+  "league": "AD",
+  "retrieved_at_utc": "2026-12-27T22:06:14.605892+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt",
+  "license": "Public Domain",
+  "match_count": 135,
+  "completed_count": 135,
+  "goal_timeline_complete_count": 12,
+  "matches": [
+    {
+      "match_id": "europe:ad:2024:e7c2a74039b025dbd6bef5f8",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ed467838fe45af377202babb",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:3d5f14e80665c2d00c30e715",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:510ddaaca2677477f767f43c",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:2ef47a56560b4233255e0b9e",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c97c0cb2a3d84b51c482d87a",
+      "kickoff": "2024-09-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a6feb9922e800098c64fc1ec",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f05ec9d8bdee057d49843dd8",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b5d1d2e15b99b8b6a45cfd15",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f2a29417fc25c58108eaef58",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:abefaa10b24b73b15ae1bd6b",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1f3c96b11df58428dd650d49",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d22982e814c73367776bfae1",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f8fdf764f6eaeeea7565fc3a",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:29fb8acccc1f092714a02245",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c970a81c6802001b3c909cfe",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1d4a1726742508a0c594abbb",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1c56c4844c8539202104f650",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e9dbe60ea86f6db1541a3fca",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1bbaf18dd018e9598d206b61",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c94ba576128f2e88e20e297a",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:13945e6ff3acfc10791989e9",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b0dd6d296e389e1b4cec91f8",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b2e35a6818d814692f81ddad",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1927c159765b007786bfb45a",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:82316c7aa5f33f1d92080e7c",
+      "kickoff": "2024-10-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:fab2bbf22dcf2f804e79bc97",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ed0a3dcfc612f3b4871cce4f",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:90dc844c8f993811ffc5e75c",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e571dd15b824a57ea51a1a8a",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c0af6608099988dea6c15be7",
+      "kickoff": "2024-11-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:05942a959d02d1461af37489",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:64913a508a683f6876881ac8",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:643b0b31d90ea0a863927501",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f6c646fd57540e59ed435b42",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:82aeae3997cd689dce3135d3",
+      "kickoff": "2024-11-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:0d4bbdd171ee041cdd0037f7",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:20adba1dabba3d49804d480c",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:aa177d08ed502d7c3e14e90a",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e6cf4ea068bef6023f5e98a0",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e6eeb2fad616b83709322a1a",
+      "kickoff": "2024-11-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:cb8d0e14e26e95fac9049fc9",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a29f7190ba78215225db1013",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:dcf29e878fdca0275f05c246",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:83dbf913ea065cde8a1a6ac7",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f49c4e5b30bc9e07e0705886",
+      "kickoff": "2024-11-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:2816f4c9a6988c621e5cd6ed",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ce54f6d21454c46e1e1317cc",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:6bad562a66f50680587cba17",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:84cd0e22e36a4dd2eee5e583",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:fdeaaa8e1f17731becaa88d7",
+      "kickoff": "2024-12-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:74d6cb6d1aa5134424495184",
+      "kickoff": "2024-12-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:dbc378215b3d0cbb8f4e01a7",
+      "kickoff": "2024-12-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:43b9b80ae22e35cc4a840f9d",
+      "kickoff": "2024-12-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "10:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:2d503c64dd1fd9062b0dccf7",
+      "kickoff": "2024-12-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:45",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:dea9512163268169fca828cf",
+      "kickoff": "2024-12-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c1aae957ae68a520b036ed8e",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:760062f58ad5211111d21f85",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:148d085c32168b8053c1669d",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:eea854dc642eb94a7290ea8f",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e9471d6484e91349bb6193ca",
+      "kickoff": "2025-01-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 9,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:35c6216ef5ba6cdc8ba9148d",
+      "kickoff": "2025-01-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:23a321918077d4f2a1c4785e",
+      "kickoff": "2025-01-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:cb7f5ffe7d1bf94c4f21d192",
+      "kickoff": "2025-01-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a9cacb223952b587d1a74fe0",
+      "kickoff": "2025-01-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d7bf1506723a5eb35f9aa4c5",
+      "kickoff": "2025-01-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:8a6ad67ff13a4ec7483a9c4d",
+      "kickoff": "2025-01-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a3ced1320882d4fed51b0650",
+      "kickoff": "2025-01-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:7e5a217a908c72ff4fd34172",
+      "kickoff": "2025-01-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ba13cd7a6e8b2c4a7bc1af78",
+      "kickoff": "2025-01-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:e72a28e49bcff5c5587ced3e",
+      "kickoff": "2025-02-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:03c9d12b2fde24ace0878bcf",
+      "kickoff": "2025-02-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 9,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b37fcca2b91eba8e3cc75a56",
+      "kickoff": "2025-02-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:67d76f3d5ded2273828c6691",
+      "kickoff": "2025-02-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:8640e25506b4b449c189cecf",
+      "kickoff": "2025-02-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:96689a541d264fb276929d99",
+      "kickoff": "2025-02-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b781597cb23fd47f9574d6d8",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:03d9bc25eaf0311662ce3df0",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:4969b7fb9128e68668949317",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:74c5f239b2a781f7a2f40661",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:6bc477f37238a3f0faa1dea2",
+      "kickoff": "2025-02-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:6030eac6c484a052111c800e",
+      "kickoff": "2025-02-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:9a3c82e02187851ffe671d2f",
+      "kickoff": "2025-02-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:6186b23507079fadb06c449f",
+      "kickoff": "2025-02-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d9a133d6556a5b8e234f7642",
+      "kickoff": "2025-02-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d8bcf24523967be5ce99af89",
+      "kickoff": "2025-02-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:866dddb0402d9d2640e37b22",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1cc5dbb6afcda06fd45a7513",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:2bb60ee30058096a12f38713",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d539e2e1b3d4afb2a1b236db",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:33800cbbab02fccb0d9180bd",
+      "kickoff": "2025-03-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c4b518c8c6bb17cd20438c6e",
+      "kickoff": "2025-03-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f2cbed70175a6ad4bca004da",
+      "kickoff": "2025-03-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:3210895cd5572af3f177891d",
+      "kickoff": "2025-03-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:09c67bb4a76c366da42e600a",
+      "kickoff": "2025-03-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:93e4f81d73b47677586c20f0",
+      "kickoff": "2025-03-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b83e312094273a964880e376",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:3fde6332042cd2cd9af59275",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f410019949a195b2ad7026bc",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:01cf558fa6bb0dbe064fd416",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:437dc92cda74f7044b157f6a",
+      "kickoff": "2025-03-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b60900ec10e43f3e5cf8abc7",
+      "kickoff": "2025-03-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:da58b0bc621c46096c812e5c",
+      "kickoff": "2025-03-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a1d1615a48342f3dc29bff8c",
+      "kickoff": "2025-03-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a50952effc34d69c59424e9a",
+      "kickoff": "2025-03-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:287f5d979595431f523ce094",
+      "kickoff": "2025-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:04dd9b44a41e8e53a6b25862",
+      "kickoff": "2025-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d9146403f3efab47f0305eff",
+      "kickoff": "2025-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:24cc4ecfe50d211a97c75a8e",
+      "kickoff": "2025-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:78748a6231e3118162754dda",
+      "kickoff": "2025-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:abefa5b71c825333eab7d9fe",
+      "kickoff": "2025-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:94cf84629edbdadcd6e9540f",
+      "kickoff": "2025-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a78a9931b33590bd8045dff8",
+      "kickoff": "2025-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:7e42a1cd2f340b4eaa83657b",
+      "kickoff": "2025-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f180b48bbd705da98e41c23a",
+      "kickoff": "2025-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:bd43ac4f35da59cd359a3aa5",
+      "kickoff": "2025-04-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:f94cddba7be32e71fc5a7de4",
+      "kickoff": "2025-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:d82eea600a9af725bd08bd56",
+      "kickoff": "2025-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:519660b9f8655e45e4d8af4d",
+      "kickoff": "2025-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:66b18479a7b5f97653a5018d",
+      "kickoff": "2025-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:5846de3ecc3cfd07833e795d",
+      "kickoff": "2025-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:a7692a8ffdf8fcd41067009a",
+      "kickoff": "2025-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:7c7f21fffb5d3ec4b0aa54ba",
+      "kickoff": "2025-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:7b0de7540cc9cdd8d3b9d578",
+      "kickoff": "2025-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:b6632d9c44546c5908ff4061",
+      "kickoff": "2025-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:9ccd640e3e971ac932ef25a4",
+      "kickoff": "2025-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "away_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:8d52ec4777ae52be0b70ae7a",
+      "kickoff": "2025-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "away_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:1092abc36449bf71477220da",
+      "kickoff": "2025-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "away_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ba3fd873c4c6b57b5f008644",
+      "kickoff": "2025-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "away_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:63b473e215947976f544adaa",
+      "kickoff": "2025-05-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "away_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:c4ee213a59d233da19e48f3e",
+      "kickoff": "2025-05-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "10:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 439618860860835345,
+        "name": "Inter Club d'Escaldes"
+      },
+      "away_team": {
+        "id": 380825311940257783,
+        "name": "Penya Encarnada"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:bc2b96736e2b0bb0e29bb185",
+      "kickoff": "2025-05-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "11:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 52864491185596484,
+        "name": "FC Ordino"
+      },
+      "away_team": {
+        "id": 1023371348823180206,
+        "name": "FS La Massana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:ab91fe39c68d0a5b3ae9186b",
+      "kickoff": "2025-05-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 1051882554799555682,
+        "name": "CF Esperança d'Andorra"
+      },
+      "away_team": {
+        "id": 275401059157373558,
+        "name": "UE Santa Coloma"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:372debd918599e0f32bb6d07",
+      "kickoff": "2025-05-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:30",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 725812063375710842,
+        "name": "FC Pas de la Casa"
+      },
+      "away_team": {
+        "id": 762531920283598260,
+        "name": "Atlétic Escaldes"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    },
+    {
+      "match_id": "europe:ad:2024:fb0b8b282952323de3c3359f",
+      "kickoff": "2025-05-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "AD",
+      "league_shortcut": "ad",
+      "association_code": "AD",
+      "season": 2024,
+      "home_team": {
+        "id": 452453349919461317,
+        "name": "FC Santa Coloma"
+      },
+      "away_team": {
+        "id": 85709154971610355,
+        "name": "FC Rànger's"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/andorra/2024-25_ad1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ]
+}

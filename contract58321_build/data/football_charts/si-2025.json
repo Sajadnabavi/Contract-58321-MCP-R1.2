@@ -1,0 +1,6408 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "SI",
+  "retrieved_at_utc": "2026-12-27T22:06:32.351647+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 164,
+  "matches": [
+    {
+      "match_id": "europe:si:2025:a5561c612fd690dd630fadcc",
+      "kickoff": "2025-07-18T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        48,
+        90
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2a7a83d347b70b60d6be3173",
+      "kickoff": "2025-07-19T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        71,
+        79,
+        85,
+        93
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f098f69a1aefbe19c31f7496",
+      "kickoff": "2025-07-19T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:535eec5f41764851a2347882",
+      "kickoff": "2025-07-20T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        64,
+        77
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d8743d2437ea894c8cdc19d7",
+      "kickoff": "2025-07-20T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        56,
+        77
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:52408034d8c52cdf9b125b4d",
+      "kickoff": "2025-07-26T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        60
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ac1033276a3e3e596b300610",
+      "kickoff": "2025-07-26T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        8,
+        23
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:71692954b970f95bc2f83c7c",
+      "kickoff": "2025-07-27T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        42,
+        53
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:85b4abf425f7520bc08b7b09",
+      "kickoff": "2025-07-27T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        68
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f913d85d0644d7b3a3d7f511",
+      "kickoff": "2025-07-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        68
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6b2598204cf65357de6c89cf",
+      "kickoff": "2025-08-01T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        55
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d0be34baa2de407633ada959",
+      "kickoff": "2025-08-02T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        6
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:89645b2e0037194c91517f3b",
+      "kickoff": "2025-08-02T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        60,
+        73,
+        79
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b20fa96ea300f1a15eca297b",
+      "kickoff": "2025-08-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        31,
+        69,
+        82
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c789d91ae5fd9ddb4d41e35f",
+      "kickoff": "2025-08-03T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        45,
+        54,
+        64,
+        71
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:bc91ecb0734d06d126d915ee",
+      "kickoff": "2025-08-09T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        59,
+        89
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c4143c6f727500bdadfa4752",
+      "kickoff": "2025-08-09T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        35,
+        73
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:9b8b2182194a18e8f878847c",
+      "kickoff": "2025-08-10T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        53,
+        64,
+        95
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:26fddf42970814ae99c3f819",
+      "kickoff": "2025-08-10T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        67,
+        79
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8a1f82a8c75d326313344f3d",
+      "kickoff": "2025-08-10T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        81
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:42d473106d931f688196d623",
+      "kickoff": "2025-08-15T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        73,
+        76,
+        81
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:0e8185548b5fd41c0d7e2dca",
+      "kickoff": "2025-08-16T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        48,
+        92
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:28073c3efdcad088f4b9fbbb",
+      "kickoff": "2025-08-16T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        48,
+        53,
+        79,
+        87,
+        94
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:33a2cd2bc9dff564f1991f4f",
+      "kickoff": "2025-08-17T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        32,
+        53,
+        68,
+        82
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ecbe760473108745b55a57b7",
+      "kickoff": "2025-08-17T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        71,
+        88,
+        91
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a21c2def9193ed016e1a5cf4",
+      "kickoff": "2025-08-22T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        91,
+        93
+      ],
+      "first_goal_minute": "91",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d1ce92d41efeb8653b7e1d0e",
+      "kickoff": "2025-08-23T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        47,
+        54
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f5d59dfb8f2105ae0ff1a877",
+      "kickoff": "2025-08-23T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        28,
+        48,
+        76,
+        87,
+        92
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2349d6c2f24f0d0eed9cecfd",
+      "kickoff": "2025-08-24T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        49
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2648f868e275101bd8858534",
+      "kickoff": "2025-08-24T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        25,
+        37,
+        42,
+        70
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a54b0e713fc14180349cfdba",
+      "kickoff": "2025-08-29T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5070ca013efdf2fa644a1a45",
+      "kickoff": "2025-08-30T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        7,
+        32,
+        51,
+        53,
+        66
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:cd65ea040c02a2a68d2fd2e2",
+      "kickoff": "2025-08-31T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        10,
+        37,
+        84
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:600f76328102f658160aee41",
+      "kickoff": "2025-08-31T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        36,
+        44,
+        47,
+        85
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a1705e247da8ed303461ddc1",
+      "kickoff": "2025-08-31T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:58c5463b990f0e1cac411248",
+      "kickoff": "2025-09-13T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        36,
+        52,
+        78,
+        83
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:45de657ac116980c0430d902",
+      "kickoff": "2025-09-13T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6e72b76fe9fd2b6e04286585",
+      "kickoff": "2025-09-14T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        56,
+        60,
+        77,
+        86
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:05485a692544e3b914e61125",
+      "kickoff": "2025-09-14T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        62,
+        68,
+        82,
+        85,
+        94
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:dd14de54e3e6e78163e91264",
+      "kickoff": "2025-09-14T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        91
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3b272f1d9a0f8ced9760b85b",
+      "kickoff": "2025-09-19T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        26,
+        36,
+        53,
+        62
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:bf67172e166618add2967abc",
+      "kickoff": "2025-09-20T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        28,
+        46
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:e58207ed2601a54215229af5",
+      "kickoff": "2025-09-20T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        16,
+        80,
+        90
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:143f3be6460dfb72b16f54c2",
+      "kickoff": "2025-09-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:eb7e9931da5648779ced1619",
+      "kickoff": "2025-09-21T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        56,
+        70,
+        74,
+        79
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:fd8f14d59007f03c83c0d958",
+      "kickoff": "2025-09-26T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        64,
+        90
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:4d0eb5ba7e226ec483e325f8",
+      "kickoff": "2025-09-27T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:46c83657de198990a01d42f5",
+      "kickoff": "2025-09-27T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        64,
+        90
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:120d17037ef8f0a09addf28e",
+      "kickoff": "2025-09-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        35,
+        37,
+        47,
+        53,
+        95
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:4507fecda9ed45f83e758a52",
+      "kickoff": "2025-09-28T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        25
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:4d208f072f6f97f5b594159f",
+      "kickoff": "2025-10-03T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        42
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:77530eb9717afe21d4919492",
+      "kickoff": "2025-10-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        92
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:86e724f68c9bd7907b609237",
+      "kickoff": "2025-10-04T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        35,
+        81
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b535fb630d6610a7ead70f17",
+      "kickoff": "2025-10-05T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        59,
+        76
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:9392c366fc507ff22b24be7d",
+      "kickoff": "2025-10-05T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        26,
+        89
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ba9eba50cc491fa4b073f40a",
+      "kickoff": "2025-10-17T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        57,
+        65,
+        77
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:9cfdb8af7b154e296701625a",
+      "kickoff": "2025-10-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        61
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d42059f98cc3bea43748498a",
+      "kickoff": "2025-10-18T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:872d78b467f742a672ba541a",
+      "kickoff": "2025-10-19T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        70,
+        74
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:18323ddff3af258bc3deffae",
+      "kickoff": "2025-10-19T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2ec1a3e040bf4b07c660dc40",
+      "kickoff": "2025-10-24T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        73,
+        78,
+        91
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:156a09ec1514baaec160aea0",
+      "kickoff": "2025-10-25T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        75
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:011b46d34dc5b27c961b7ad7",
+      "kickoff": "2025-10-25T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        30,
+        60,
+        68
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:e9b2e58d3a1d0a940b663595",
+      "kickoff": "2025-10-26T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        54,
+        74
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:dd65ec4f18a4a5ca7cc80c9f",
+      "kickoff": "2025-10-26T19:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        28,
+        83
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3772e571b80a0163ee2ef6ca",
+      "kickoff": "2025-11-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        18,
+        21,
+        53,
+        78
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:64a2ea99ae90d14daef9d6d3",
+      "kickoff": "2025-11-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        79,
+        92
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a9610069ae45728e93eef9f2",
+      "kickoff": "2025-11-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:1f8b0e458db1b5c67cc625d4",
+      "kickoff": "2025-11-02T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        79,
+        84
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:062ba91cfed393831e3ebc1e",
+      "kickoff": "2025-11-03T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        20,
+        32,
+        53,
+        73,
+        78
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:15a5e0aeea47f85edcd88c0b",
+      "kickoff": "2025-11-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        15,
+        33,
+        76,
+        93
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8b04e5030eba6104356bfff7",
+      "kickoff": "2025-11-07T19:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        92
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a9a81c48c7fd7e1a9a2dbc2e",
+      "kickoff": "2025-11-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        59,
+        78,
+        92
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:463edaaf96cb815041d745bc",
+      "kickoff": "2025-11-08T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        92
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c5a8f692c9fd49a73abad10e",
+      "kickoff": "2025-11-09T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:18604e9d11868809953bc0e4",
+      "kickoff": "2025-11-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        41,
+        57,
+        81,
+        91
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:7b46fc059328d781ff46658d",
+      "kickoff": "2025-11-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        56
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5fd31fda70817fb6a7b1a7ce",
+      "kickoff": "2025-11-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        53
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c67f3620e332cd984611b005",
+      "kickoff": "2025-11-23T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:56570cf7692d2547347ea9a6",
+      "kickoff": "2025-11-24T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        14,
+        58,
+        79
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b59a781855fd79f29daef60e",
+      "kickoff": "2025-11-28T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:749ea1e1a247d0c6f031c3d5",
+      "kickoff": "2025-11-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ebd8edd9bf400b420ed6fa79",
+      "kickoff": "2025-11-29T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        59,
+        77
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c6654fcef43a826cee873051",
+      "kickoff": "2025-11-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:e7cb8b92ca3f19906e302989",
+      "kickoff": "2025-11-30T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        35
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2730b7779b0dfba4ce916288",
+      "kickoff": "2025-12-05T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 959166787297591356,
+        "name": "Domzale"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        26,
+        77
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:28fca7a476c271995f51370e",
+      "kickoff": "2025-12-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        40,
+        79,
+        84,
+        91
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f3e0f4ecfadb042700e75b8c",
+      "kickoff": "2025-12-06T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        39,
+        62,
+        82
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6a678d6855c341e9dcbc0cae",
+      "kickoff": "2025-12-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        56,
+        88
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:71a30ddaace8565042b9c1d2",
+      "kickoff": "2025-12-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        26,
+        30,
+        56,
+        78
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:96b783e3dd446831935d76e2",
+      "kickoff": "2026-01-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        59,
+        66
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:07fbbb9dcb55249feaf82282",
+      "kickoff": "2026-01-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5975d9043244d9295dd11fbe",
+      "kickoff": "2026-01-31T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        21,
+        22,
+        30,
+        45,
+        50,
+        63,
+        76
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:571dafc40b30b0749574b20c",
+      "kickoff": "2026-02-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        55,
+        57,
+        64,
+        78,
+        92
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6a6b36b0cf8a00e7a8c7d00c",
+      "kickoff": "2026-02-03T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        58,
+        70
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:9ccdd73c680e2a0be1fb6687",
+      "kickoff": "2026-02-03T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75,
+        83
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c3e507ac88eaecf343002a48",
+      "kickoff": "2026-02-04T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        66,
+        77,
+        87
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:cc73dbdf36d150627d6ab339",
+      "kickoff": "2026-02-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        31,
+        37
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:254e88c12b972eac173e6243",
+      "kickoff": "2026-02-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        29,
+        33,
+        51,
+        73
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ca226977308d63db18549c14",
+      "kickoff": "2026-02-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        81,
+        84
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d5680c3ea05f84ee782ef239",
+      "kickoff": "2026-02-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        46,
+        63,
+        70
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:bfca63a7ead200f8f04b9364",
+      "kickoff": "2026-02-08T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        49
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b633f6e2beff047153c4257d",
+      "kickoff": "2026-02-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        42,
+        48,
+        52,
+        75,
+        91
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8c96dfddf0c34a798a389647",
+      "kickoff": "2026-02-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        32
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8cf000fc7fc0a1fe8c4cea36",
+      "kickoff": "2026-02-15T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        47,
+        60,
+        95
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:c1181871d8f0ad953ce84d30",
+      "kickoff": "2026-02-16T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        68,
+        86
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8f4db37949ff32d2790edf56",
+      "kickoff": "2026-02-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        52,
+        58,
+        64,
+        77,
+        92
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b297d92df1a8e3a1eb09b190",
+      "kickoff": "2026-02-21T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        57,
+        92
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:28467e3a9e997187f57ae14e",
+      "kickoff": "2026-02-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        94
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:54ae6d0d8677d7dd825f26fc",
+      "kickoff": "2026-02-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59,
+        79
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d3bc42af4a0987c2989f9b12",
+      "kickoff": "2026-02-28T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        41,
+        65,
+        81
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:8894c0c36720f5c7b6a652d9",
+      "kickoff": "2026-03-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        78,
+        94
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f58039a2d9a8fa1fcba86a13",
+      "kickoff": "2026-03-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:e36943d40cf19453ecd4ef46",
+      "kickoff": "2026-03-05T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        57,
+        92
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3130681b3c93f9393cbf7acf",
+      "kickoff": "2026-03-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        44,
+        66,
+        71
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:54a0e84e00f6d0b8f7eb6273",
+      "kickoff": "2026-03-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ab8e88231d209008fd56867f",
+      "kickoff": "2026-03-08T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        12,
+        28,
+        32,
+        35,
+        89
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:fc338c9674218074463067d2",
+      "kickoff": "2026-03-09T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        30,
+        58,
+        64
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:bb37d3fb631a1e546fd4b8fa",
+      "kickoff": "2026-03-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        68,
+        83
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:819e64f1a59f80192304e89b",
+      "kickoff": "2026-03-14T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        24,
+        30
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2740bf8fce93d556b56c6180",
+      "kickoff": "2026-03-15T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5f25dd698855336205ccffda",
+      "kickoff": "2026-03-15T19:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        93
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:ff70548c46c2b17caa74567d",
+      "kickoff": "2026-03-20T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        91
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5af61c6ac4649eea9fdae46c",
+      "kickoff": "2026-03-21T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        77
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:aee59caa656e9c2237837e0c",
+      "kickoff": "2026-03-21T19:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        59,
+        68
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:26d2f1abd3abe58b324c01d5",
+      "kickoff": "2026-03-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        49,
+        62,
+        68,
+        70,
+        83
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:b33c7adbefd9382f94a173fe",
+      "kickoff": "2026-04-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        19,
+        70
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:42de8725cfae794cacc33dd3",
+      "kickoff": "2026-04-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:13170f8991c90fa6d1bda1dd",
+      "kickoff": "2026-04-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        49
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:673208bd966db2113a02d382",
+      "kickoff": "2026-04-04T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:1bbd21fdf28be7c5fc8d44f9",
+      "kickoff": "2026-04-10T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        33,
+        51,
+        67
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:7ccf81aa2dc4b360578ff637",
+      "kickoff": "2026-04-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        68,
+        73
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:5598a40cd69122d81f2d139b",
+      "kickoff": "2026-04-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        43,
+        55
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3385612a851f976bd7212d74",
+      "kickoff": "2026-04-11T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        31,
+        37,
+        77
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:fa371cf0f9207a0d75c5e08d",
+      "kickoff": "2026-04-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        61,
+        87,
+        90
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:31d9c4986f940f417d49cfaa",
+      "kickoff": "2026-04-15T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        72,
+        78
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3ade0d4f3b0413fe8f18afad",
+      "kickoff": "2026-04-15T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        49
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:1ff95e0a7e769a586817bbc7",
+      "kickoff": "2026-04-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        74,
+        91
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:a90edf4b267347f52d522562",
+      "kickoff": "2026-04-18T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        33,
+        73
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:90f4b92740647c563a248e5d",
+      "kickoff": "2026-04-18T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        86
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d8cd59174f574f7b3c3e8dd8",
+      "kickoff": "2026-04-19T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:73348867ab2de58d6fe8523a",
+      "kickoff": "2026-04-19T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6cc307a0a76fb2a82443211c",
+      "kickoff": "2026-04-25T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        40,
+        71,
+        84,
+        94
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:6d738974e0abc62b3e2a36b7",
+      "kickoff": "2026-04-26T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        47,
+        65,
+        80,
+        87
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3349a3b29f49d84b840a17d4",
+      "kickoff": "2026-04-26T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        23,
+        39,
+        51,
+        69
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:72d3036334e585a5655ca277",
+      "kickoff": "2026-04-26T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        39,
+        64
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:69d6143fa004ffcb68ffa626",
+      "kickoff": "2026-05-02T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        63,
+        81
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:0851872619e58c1002605f28",
+      "kickoff": "2026-05-02T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        24,
+        30,
+        64,
+        69
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:fa37116d4e7d9210943368c2",
+      "kickoff": "2026-05-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:4f58981be1b6a6c77d63c9aa",
+      "kickoff": "2026-05-03T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        44,
+        59
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:54c5b50a208c6bbe5e49c07e",
+      "kickoff": "2026-05-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        71,
+        98
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:fbd5022101bb4859abd7692e",
+      "kickoff": "2026-05-09T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:19cdddbf2ad1f075ea408486",
+      "kickoff": "2026-05-09T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:2d405850d16c70bdfdcd8fed",
+      "kickoff": "2026-05-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        49
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:074884cd709072c208699782",
+      "kickoff": "2026-05-16T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "away_team": {
+        "id": 357936958658458928,
+        "name": "Koper"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        49,
+        55
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:3d4f59ec407113e679253200",
+      "kickoff": "2026-05-16T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:96995b98cdf39f2abf1f141b",
+      "kickoff": "2026-05-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "away_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        66,
+        90
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:432116321fea21afed50c84c",
+      "kickoff": "2026-05-17T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "away_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        61,
+        70
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:cf049474e049c9b6bc75dafe",
+      "kickoff": "2026-05-22T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 645056401801599588,
+        "name": "Radomlje"
+      },
+      "away_team": {
+        "id": 1062339002369868328,
+        "name": "Mura"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        11,
+        17,
+        57,
+        75
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:f1b12fe1a3fe3507cfddb6da",
+      "kickoff": "2026-05-22T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 640375201617393170,
+        "name": "Celje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        23,
+        34,
+        38
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:662e07db3d92f9a4ef18375b",
+      "kickoff": "2026-05-23T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 676054156895899339,
+        "name": "Maribor"
+      },
+      "away_team": {
+        "id": 545481318036930128,
+        "name": "Aluminij"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        73,
+        89
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:bfbd0b705def7884bf4b2112",
+      "kickoff": "2026-05-23T18:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 379762298437873611,
+        "name": "Bravo"
+      },
+      "away_team": {
+        "id": 1098180182580913574,
+        "name": "O. Ljubljana"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        75,
+        84
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:cd5d8582098a364e24b40395",
+      "kickoff": "2026-05-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "away_team": {
+        "id": 643330051079270960,
+        "name": "Nafta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:si:2025:d72848051bd8482c8561a528",
+      "kickoff": "2026-05-31T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Prva liga",
+      "league_shortcut": "si",
+      "association_code": "SI",
+      "season": 2025,
+      "home_team": {
+        "id": 643330051079270960,
+        "name": "Nafta"
+      },
+      "away_team": {
+        "id": 577169274955871480,
+        "name": "Primorje"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2025
+}

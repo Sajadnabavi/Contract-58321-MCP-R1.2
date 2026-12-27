@@ -1,0 +1,7091 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "LV",
+  "retrieved_at_utc": "2026-12-27T22:06:32.349882+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 182,
+  "matches": [
+    {
+      "match_id": "europe:lv:2023:7e4a6d20bd4102c18fea11bf",
+      "kickoff": "2023-03-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:6f34c18ce4372b4e0f78de53",
+      "kickoff": "2023-03-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        30
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:19a9b22409a091d36ff53416",
+      "kickoff": "2023-03-12T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:054595c561a998b0e7b5f0e1",
+      "kickoff": "2023-03-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        68,
+        94
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ff25c4929aba35b1a8d4889e",
+      "kickoff": "2023-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        21,
+        59
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:cd053e5c29d9d391fc043a1f",
+      "kickoff": "2023-03-18T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        94
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:c5964462f6b360dd444a38a3",
+      "kickoff": "2023-03-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:84df6b60af421e7a8c4fbb5f",
+      "kickoff": "2023-03-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        87
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:02ad57165c726b057132cb9d",
+      "kickoff": "2023-03-19T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        50
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:bf7d74e404565c99b1f60e7c",
+      "kickoff": "2023-04-01T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        77,
+        91
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d6674cf43c0a6aeece177d07",
+      "kickoff": "2023-04-01T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        11,
+        45
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fbe074b369dfdbc95bdb3430",
+      "kickoff": "2023-04-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        72
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:52c3721935a7e659a6dba833",
+      "kickoff": "2023-04-02T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        72,
+        85
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3ecd4f87e93333a56cd60f71",
+      "kickoff": "2023-04-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        46,
+        74,
+        93
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:03b45525ebd0470db7c713b2",
+      "kickoff": "2023-04-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        72
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:657eb52d1f68a352c98bf68f",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72,
+        76
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:276f928c426a5c4ad7e03f54",
+      "kickoff": "2023-04-06T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        30,
+        38,
+        57,
+        58,
+        61,
+        75
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:396470417360d83727f09853",
+      "kickoff": "2023-04-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        93
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0ab6b0cdcf031cb445aedd80",
+      "kickoff": "2023-04-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        28,
+        38,
+        54,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:35751aef794102a12589e5ff",
+      "kickoff": "2023-04-09T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        17,
+        41,
+        72,
+        82
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:364e1173cfb179d76a513fad",
+      "kickoff": "2023-04-10T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        88
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:4b55bb897e94a5d4cac2eaa7",
+      "kickoff": "2023-04-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:46d3a8135d9766f784fca223",
+      "kickoff": "2023-04-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        23,
+        68
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:74340337fde3b79256dc642d",
+      "kickoff": "2023-04-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        70
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ca21edabcfcf1e49203d6164",
+      "kickoff": "2023-04-14T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        70
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:da6d5bc936e869e5bf145175",
+      "kickoff": "2023-04-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:119b8ce74047dbf6c65fc7fe",
+      "kickoff": "2023-04-15T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        73
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f633c82d1a627818bfc8e39b",
+      "kickoff": "2023-04-15T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        27,
+        43
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:4a30816cdf9ff1e734665b6c",
+      "kickoff": "2023-04-16T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:9dbc5a7c1369f6eaec2a9ca6",
+      "kickoff": "2023-04-18T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        31,
+        70
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fc2ffa8a401d69c96cbed6a5",
+      "kickoff": "2023-04-19T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        39,
+        54,
+        69,
+        81
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:1eed47b8e25d79eea541eb15",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5369efe66aaf8615fd929fd0",
+      "kickoff": "2023-04-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        21,
+        62,
+        90
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:28f3e1c271ca7e37d0dc3139",
+      "kickoff": "2023-04-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2de94a759508919d8a905da8",
+      "kickoff": "2023-04-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0c2ba577c3030c7b0b940406",
+      "kickoff": "2023-04-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        51,
+        64
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:827c5f04e14a1d273dc94f04",
+      "kickoff": "2023-04-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        44
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:a4c57fdcb08cdd5235a71c43",
+      "kickoff": "2023-04-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        42,
+        88
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d23a9ffff8e7b184f8facefb",
+      "kickoff": "2023-04-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        25,
+        61,
+        84
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ab2c38489e2be3dc24e9ae14",
+      "kickoff": "2023-04-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        35,
+        55,
+        59,
+        63,
+        68,
+        75,
+        84
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dc0c3337ea6d39afe232f876",
+      "kickoff": "2023-04-28T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        93
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:e953290fe974c8d3899427da",
+      "kickoff": "2023-04-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        52,
+        58,
+        84
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f7369f69fbf8babe58dfa4b1",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fcd5869d778d0122bee47d24",
+      "kickoff": "2023-04-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        23,
+        64
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:407c276bf84eccc13010d495",
+      "kickoff": "2023-05-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        78
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3c21916e30cbc4bed443ddc1",
+      "kickoff": "2023-05-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        57
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3c3360fc87ba4d8c0ac635a3",
+      "kickoff": "2023-05-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        15,
+        20,
+        54,
+        58,
+        74
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:a846715a3f38d0268fcc88d7",
+      "kickoff": "2023-05-04T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        39,
+        69
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f6d3df2d31c673c9f6465d24",
+      "kickoff": "2023-05-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        77,
+        88,
+        93
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ed8250befa547fa13604640b",
+      "kickoff": "2023-05-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        64,
+        73,
+        85
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fe80799927d3fa55fbdf39f1",
+      "kickoff": "2023-05-08T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        18,
+        75,
+        83
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5eb25b221f88436a06dd2cf3",
+      "kickoff": "2023-05-08T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        92
+      ],
+      "first_goal_minute": "92",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:42e6f176138760a9c2272531",
+      "kickoff": "2023-05-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        34,
+        38,
+        66,
+        77,
+        82,
+        91
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5469dbc0ec46903967e2223e",
+      "kickoff": "2023-05-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        54,
+        60,
+        63,
+        88
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2273e9a60b23594031b3a798",
+      "kickoff": "2023-05-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        62
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:bc121a73875c612adc8ac573",
+      "kickoff": "2023-05-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        33,
+        78,
+        93
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:551b9120b19a0f1a60483df1",
+      "kickoff": "2023-05-13T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        45,
+        47,
+        58,
+        64
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:52662fd01047e36426491d98",
+      "kickoff": "2023-05-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        43,
+        86,
+        92
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:450168402cc8e54852e6559f",
+      "kickoff": "2023-05-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        20,
+        32,
+        87
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:99d138f1e8c2f6e85acfed30",
+      "kickoff": "2023-05-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        49
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:7fde62053382930d87ba7dbe",
+      "kickoff": "2023-05-17T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ae3665faa59c600df380bfd6",
+      "kickoff": "2023-05-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        49,
+        53
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ed01ce7671ae4d804ab30874",
+      "kickoff": "2023-05-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        25,
+        38,
+        82
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:39d589e8bb64cb2f5cda887d",
+      "kickoff": "2023-05-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        85
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:456d30fd073ca1730d5d9244",
+      "kickoff": "2023-05-21T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        28,
+        50,
+        62,
+        78,
+        84
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2b43b336e91a1244c8d0ba99",
+      "kickoff": "2023-05-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        20
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:04f2cc3d39d133e0509c185e",
+      "kickoff": "2023-05-22T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:095e1885569288595e9dc895",
+      "kickoff": "2023-05-22T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        68,
+        79
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:163289b70e4188ec92b7e471",
+      "kickoff": "2023-05-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        28,
+        63,
+        78,
+        81
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:7d5b63e58b4fd2d41e17e6e6",
+      "kickoff": "2023-05-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        55,
+        57,
+        59,
+        64,
+        84,
+        88
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3d08d811ce7dc034a9ba5552",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:134e84bfd65019e01cf68894",
+      "kickoff": "2023-05-27T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        26,
+        52,
+        58,
+        64
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:67499764ac8c890da1683449",
+      "kickoff": "2023-05-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        55,
+        80
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5f06f918ac05892989785fa6",
+      "kickoff": "2023-05-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        75,
+        83,
+        89
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3e04ec15f410bb6aeba7be51",
+      "kickoff": "2023-05-30T14:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        45,
+        52,
+        84
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dc77e27c8b80b6a3b1f7a54f",
+      "kickoff": "2023-05-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        62
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:30881b16ff24dba1f94ff2fc",
+      "kickoff": "2023-05-31T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        22,
+        25,
+        30,
+        69,
+        75
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:48bf23af6c1c0cd20eecda44",
+      "kickoff": "2023-06-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0913c1cae24ead62c8f2c72b",
+      "kickoff": "2023-06-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:7a07ad09c9f7157a7819ef06",
+      "kickoff": "2023-06-04T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        34
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ac3add37789711ac9f0f2d55",
+      "kickoff": "2023-06-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        20,
+        52,
+        59,
+        65,
+        67,
+        82
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:08e5eefcef7c3e852bc2e82a",
+      "kickoff": "2023-06-05T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        27,
+        44
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2b44857d19ec1e92a5f508e7",
+      "kickoff": "2023-06-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        80
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dee791a7b4a81c4a876d43dd",
+      "kickoff": "2023-06-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        19,
+        23,
+        92
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:00e47562a76fba2091df1234",
+      "kickoff": "2023-06-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        37,
+        47,
+        55,
+        62,
+        78
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0aa1726eea2e63e54910f6f6",
+      "kickoff": "2023-06-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fb87cfddf9e43af6689a8f46",
+      "kickoff": "2023-06-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        29,
+        40
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fbf9025e6c3f2f63be9e42a9",
+      "kickoff": "2023-06-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        67
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:1210a17643d73205c1fe1120",
+      "kickoff": "2023-06-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        90
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:04a5c80bd488372363c2041e",
+      "kickoff": "2023-06-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        46,
+        67,
+        75,
+        85
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:c095833c1ed9423e9d228b7c",
+      "kickoff": "2023-06-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        60,
+        79
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:164847f1668d3b8b1cd6f2f4",
+      "kickoff": "2023-06-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        35,
+        55,
+        57
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:be42f7c005997305e50dbec4",
+      "kickoff": "2023-06-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        14,
+        36,
+        43,
+        50
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d80fc37021dfbef5177da149",
+      "kickoff": "2023-06-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        19,
+        28,
+        73
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:98e013ae195de50eaab502ea",
+      "kickoff": "2023-06-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        70
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:cab8f7c95eb110e5016acfc7",
+      "kickoff": "2023-06-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2838cdbbb5fbbeb4ae1aeb85",
+      "kickoff": "2023-06-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        88
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:8af1db6cc8facd960c7e4222",
+      "kickoff": "2023-06-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        29,
+        36,
+        46,
+        56,
+        60,
+        83
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:05b6b3c825567bddf9bde08d",
+      "kickoff": "2023-06-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        38,
+        46,
+        91
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2bb0677a6b570eefc6d3c588",
+      "kickoff": "2023-07-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        57
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f466db0a321f52b29889d493",
+      "kickoff": "2023-07-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:049157b1ed3e743542c2fc34",
+      "kickoff": "2023-07-04T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d6593a20fb56d8addf557303",
+      "kickoff": "2023-07-04T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        60,
+        71,
+        73
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2041ef57a71f4c0f8e5fb6e6",
+      "kickoff": "2023-07-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81,
+        87
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:9380f0d52b6c64ff7b715ab9",
+      "kickoff": "2023-07-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        36,
+        45,
+        65,
+        86,
+        89
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d73b40969a0887b5c6d45ed5",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        91
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:06add8f847ed0852e87d5268",
+      "kickoff": "2023-07-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:e25fab133b5ad3f4c78dbc79",
+      "kickoff": "2023-07-09T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        45,
+        84,
+        86
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dbee58c111b7be0e4651a024",
+      "kickoff": "2023-07-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:1680e92f7aef5f539339d711",
+      "kickoff": "2023-07-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        63,
+        77,
+        114
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:a8cf89b70888a3007bb2bb6d",
+      "kickoff": "2023-07-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        32,
+        51,
+        55,
+        82
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:87ff95818d12fbecf6efe236",
+      "kickoff": "2023-07-22T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0f2d0938f2a52b3c9f877c9d",
+      "kickoff": "2023-07-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        55,
+        57,
+        73,
+        81,
+        90,
+        92
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:444a92ad7ed6c394e006907d",
+      "kickoff": "2023-07-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        45,
+        48,
+        47,
+        56,
+        87
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:640aecd6e94d23198ee08bef",
+      "kickoff": "2023-07-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        72
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:782de690725118a670414f42",
+      "kickoff": "2023-07-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        17,
+        28,
+        37,
+        39,
+        69,
+        76
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2f03b7cbd534a817a8ca6e97",
+      "kickoff": "2023-07-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        94
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5bd6460d827ea730032afa3c",
+      "kickoff": "2023-07-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        77,
+        85
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:6dba427571b44218ff57457c",
+      "kickoff": "2023-07-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5336805215b65b744dfec4d8",
+      "kickoff": "2023-08-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        26,
+        49
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:a3384808c1c8e152d2776980",
+      "kickoff": "2023-08-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        35,
+        64
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:cb3ae7bc21b6149c05834a03",
+      "kickoff": "2023-08-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        62,
+        64
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:de62c48f22395f2a22dffb4a",
+      "kickoff": "2023-08-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        23,
+        40,
+        61,
+        82,
+        85
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:20162eab713e381797a96cd4",
+      "kickoff": "2023-08-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:754799422b368418fba35815",
+      "kickoff": "2023-08-12T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        50,
+        84
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:211898f1dcbd71139c937b0e",
+      "kickoff": "2023-08-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        52,
+        86,
+        93
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:8cc850a5493df3ebe8d97502",
+      "kickoff": "2023-08-13T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        60,
+        62,
+        79
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:1c1a9de68c1aeb622d6adab4",
+      "kickoff": "2023-08-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        26,
+        31,
+        55,
+        91
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:afcafadbed0be49d15b3aa87",
+      "kickoff": "2023-08-13T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:13fb33929390386fb48614b4",
+      "kickoff": "2023-08-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        60
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:e142eb1f349e7dfdc6a10bb0",
+      "kickoff": "2023-08-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        77,
+        83
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:4306673f71c6b67b0e4b9862",
+      "kickoff": "2023-08-27T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        28
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:ced3a75368573fd59ec86854",
+      "kickoff": "2023-08-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        15,
+        48,
+        59,
+        83
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:515afad5bb1ad17a4e02321f",
+      "kickoff": "2023-08-28T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        42
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b74221f0b129489ffb981c63",
+      "kickoff": "2023-09-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        25,
+        91
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f85578f18dd3b979fcc26089",
+      "kickoff": "2023-09-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        10,
+        21,
+        28,
+        33,
+        49,
+        57,
+        76
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:cc9a2f27e73c48fc29de8eb8",
+      "kickoff": "2023-09-02T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:653e85806b6f8ca9b496fbc2",
+      "kickoff": "2023-09-02T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        77
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b69ab8662d579e3496ad1ffa",
+      "kickoff": "2023-09-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f63ada22145caa565812db6a",
+      "kickoff": "2023-09-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        26,
+        37,
+        52
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:8cf360b16018abef8afe6b35",
+      "kickoff": "2023-09-16T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:8e2c44e084f973ade3c74e4b",
+      "kickoff": "2023-09-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b21194d1950781769f92ab36",
+      "kickoff": "2023-09-17T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        39,
+        56,
+        67,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:1d00b7feaf04efdf56cc9cad",
+      "kickoff": "2023-09-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fc553bf31c1cd32ea3ecfc40",
+      "kickoff": "2023-09-23T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88,
+        94
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:fdbcd3de6f22cdec5b43df76",
+      "kickoff": "2023-09-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:680e9c17cb725c96bc945587",
+      "kickoff": "2023-09-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        78,
+        93
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f96700c475a6b084c43ec9ae",
+      "kickoff": "2023-09-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b4ef5561a9167457e3553a79",
+      "kickoff": "2023-09-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        49,
+        69,
+        93
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b967a4a137232b26f4fed75d",
+      "kickoff": "2023-09-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        32
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:c4c50e25b1a315f75c11a165",
+      "kickoff": "2023-09-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        26,
+        77,
+        84,
+        95
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:678ddb31bce67f9fd56ed472",
+      "kickoff": "2023-09-30T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        23,
+        47,
+        58
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d418d7a3a50bb30b25d342fe",
+      "kickoff": "2023-09-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:413d6ef12dbebc3893768747",
+      "kickoff": "2023-10-01T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        54
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0cf9c70c1547cb0ebc8d6973",
+      "kickoff": "2023-10-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        45,
+        63,
+        70,
+        94
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:9c5898b091caaee80a4d4b85",
+      "kickoff": "2023-10-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        50,
+        71,
+        90
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:4d509a68c23d4f931ddd3ed1",
+      "kickoff": "2023-10-07T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:7353688536d063b94f9baa99",
+      "kickoff": "2023-10-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        54,
+        68
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:9ab6378b0838c09eacf87c65",
+      "kickoff": "2023-10-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        55
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:f6c767e8e3a1598c446524ad",
+      "kickoff": "2023-10-08T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:a715e9240647a8a2c82256a2",
+      "kickoff": "2023-10-21T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        92,
+        95
+      ],
+      "first_goal_minute": "92",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:903307a159c453ce29e60e22",
+      "kickoff": "2023-10-21T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        76
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b7fdf8db54601f1bb82b6fd4",
+      "kickoff": "2023-10-21T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        34,
+        52,
+        55,
+        73,
+        83,
+        87,
+        89,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:80e374806c018d0108ebadf6",
+      "kickoff": "2023-10-22T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:2d31f45797fca2268b9adce8",
+      "kickoff": "2023-10-22T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        45
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:3d8c848cf1c2084965219677",
+      "kickoff": "2023-10-28T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:bba9ed048280e28bd11a5563",
+      "kickoff": "2023-10-28T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        84
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:390f24606234d396839d982a",
+      "kickoff": "2023-10-29T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        11,
+        47,
+        80,
+        83
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:d63910d6cde9453d440bec0c",
+      "kickoff": "2023-10-29T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        90
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:382dc1237ff59528e82bb097",
+      "kickoff": "2023-10-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        19,
+        49,
+        89
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:25598e9e878925c89caa8783",
+      "kickoff": "2023-11-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:5523b484603fb2f7288c28f2",
+      "kickoff": "2023-11-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        34,
+        79,
+        87
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:783a4deb45aa513e99cb715d",
+      "kickoff": "2023-11-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        57,
+        66
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:b65d692be085a91778ec1982",
+      "kickoff": "2023-11-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        33,
+        45,
+        56
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:efdda47c16b06d72d154c41a",
+      "kickoff": "2023-11-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:036e52320b274e2aaae036b6",
+      "kickoff": "2023-11-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:0bb02efc66519f985b4994a5",
+      "kickoff": "2023-11-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:298fdfb2ec6895726f6c3492",
+      "kickoff": "2023-11-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        75
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dc68fa8236a354226ff3db02",
+      "kickoff": "2023-11-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:dc88fbc1092eb2de73cf0783",
+      "kickoff": "2023-11-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        90
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:6e832b182f968b275b8c36b7",
+      "kickoff": "2023-11-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 1085663380921129906,
+        "name": "Skanste"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        22,
+        25,
+        48,
+        56,
+        60,
+        70
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2023:7ca040c83b38182eee447b99",
+      "kickoff": "2023-11-25T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2023,
+      "home_team": {
+        "id": 1085663380921129906,
+        "name": "Skanste"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        39,
+        92
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

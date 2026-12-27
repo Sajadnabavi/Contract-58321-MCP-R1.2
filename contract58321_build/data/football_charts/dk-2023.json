@@ -1,0 +1,5118 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "DK",
+  "retrieved_at_utc": "2026-12-27T22:06:32.348073+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:dk:2023:a77150f6ec7ffff0e3e58bc4",
+      "kickoff": "2023-07-21T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4b600442d8a6888fffc3e0b8",
+      "kickoff": "2023-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        56,
+        72
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8965bf193f79bfc2d93eae4e",
+      "kickoff": "2023-07-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:5f3717a616d0b01e8f1d2f21",
+      "kickoff": "2023-07-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        26,
+        37,
+        95
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:c801d394a30ef22f386a7e1f",
+      "kickoff": "2023-07-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        16,
+        64
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:902f0084405e23715399cce0",
+      "kickoff": "2023-07-24T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        30,
+        49,
+        59,
+        89
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6cc178f92ea1759dac506039",
+      "kickoff": "2023-07-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        25,
+        41,
+        76
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:67807b334e8c0300f13d2695",
+      "kickoff": "2023-07-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        25,
+        34,
+        52,
+        70
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:d8c892e0d4bb795990a3b9f1",
+      "kickoff": "2023-07-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        56
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:74c01532176959371277ea60",
+      "kickoff": "2023-07-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        32,
+        34,
+        57
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:36bad7db4c9b32992bfd890b",
+      "kickoff": "2023-07-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        63,
+        95
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:c87c485cfea946a8afe56c59",
+      "kickoff": "2023-07-31T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        40,
+        51,
+        85
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:755fce186e754a3fa700eea8",
+      "kickoff": "2023-08-04T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        65,
+        92
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:f937d83441fed67dee73d52d",
+      "kickoff": "2023-08-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        23,
+        29,
+        66
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:5e1c6b8b16099454b550b61e",
+      "kickoff": "2023-08-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        75
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:95ce74d78c931b07cb51fa3b",
+      "kickoff": "2023-08-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        29,
+        58,
+        82,
+        92
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:22cc9ac5e3b3bd8253f845f3",
+      "kickoff": "2023-08-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        52,
+        74,
+        80
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:3e6c128e26fe4aa267a82d61",
+      "kickoff": "2023-08-07T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        72,
+        80
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8a17b938d4c41ab62976c6c9",
+      "kickoff": "2023-08-11T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        77,
+        90
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:010fa75199c07179671f3b3b",
+      "kickoff": "2023-08-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        59,
+        83
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:451f15828246ce2f26ac9e50",
+      "kickoff": "2023-08-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        65,
+        72,
+        81,
+        89
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:de1ca61644459a8b5acfb137",
+      "kickoff": "2023-08-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        84,
+        90
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:7d56809cfd84fd2e2eab524a",
+      "kickoff": "2023-08-13T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        90,
+        94,
+        103
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:0f9b0a5559bdcb14616c11fb",
+      "kickoff": "2023-08-14T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ea9402905b9b05436aaf3940",
+      "kickoff": "2023-08-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        76
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6ec3d56e26c72198b457ab63",
+      "kickoff": "2023-08-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        67
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:7a716af6b18525dc5abb4bb1",
+      "kickoff": "2023-08-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8d6cbfcbbd0b451dca605ed3",
+      "kickoff": "2023-08-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:d6633c6f18bc11ceeb1f4386",
+      "kickoff": "2023-08-20T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        38
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:2eaea2e53982d21f6b0a3f3d",
+      "kickoff": "2023-08-21T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        63,
+        85
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:733b9d418d17f26961cdbe5b",
+      "kickoff": "2023-08-25T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:619d3f4c81aa374890691861",
+      "kickoff": "2023-08-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        47,
+        57,
+        72
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:88e492f052a5c70d2144108d",
+      "kickoff": "2023-08-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:fc3a567de7788eb818977448",
+      "kickoff": "2023-08-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        51,
+        60,
+        65,
+        85,
+        95
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:5969b047760e950146060670",
+      "kickoff": "2023-08-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        52,
+        90
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:f6a5db97b4aabc977e4f3821",
+      "kickoff": "2023-08-28T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:45c77f18beab10e6e64db9d1",
+      "kickoff": "2023-09-01T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        20,
+        82
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:794307f82ef7e6f4a8167e5d",
+      "kickoff": "2023-09-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:909e360eae0de90639221a48",
+      "kickoff": "2023-09-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        97
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:18c62c8619f995df584a9dad",
+      "kickoff": "2023-09-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        22,
+        36,
+        72
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:2b3ea62e3c0146a730b9c701",
+      "kickoff": "2023-09-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        48
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:c67535fdd56869b42bcb4463",
+      "kickoff": "2023-09-03T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        83
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:fcfe1918754163e67e3081bd",
+      "kickoff": "2023-09-15T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        56,
+        76,
+        83
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:44491a353cc254b81cd98424",
+      "kickoff": "2023-09-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        27,
+        54,
+        63
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:aafd8f021ce302e49781b7db",
+      "kickoff": "2023-09-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        51,
+        84
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b52470ba141c7ba7be935f48",
+      "kickoff": "2023-09-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:aff8ac9d0f6f82fdcf97b9e8",
+      "kickoff": "2023-09-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        40,
+        52
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:e62a4d31d9f8d55ab9c4e55a",
+      "kickoff": "2023-09-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        61,
+        72
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:601396ad95e7e8dca4123420",
+      "kickoff": "2023-09-22T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        64
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:1f6f92bd80d2f236be9dd581",
+      "kickoff": "2023-09-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        47
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:867b45f93c1e80e85362fab4",
+      "kickoff": "2023-09-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        54,
+        70,
+        84,
+        89
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ad36cebe71d9fa2e37c789f0",
+      "kickoff": "2023-09-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        89
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:efa9a290fdb29b343e4c311c",
+      "kickoff": "2023-09-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        53,
+        94
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6de999a46fa3c760fa1b3f70",
+      "kickoff": "2023-09-25T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:0c333eba2b4b4cc24da91da6",
+      "kickoff": "2023-09-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        72
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:729f47e19409bba080a25076",
+      "kickoff": "2023-10-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:73f168052a8c04ab6123c065",
+      "kickoff": "2023-10-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:c26cdde6347d31bf5816dcfb",
+      "kickoff": "2023-10-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        50,
+        86
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4d299533ac82207ba135f6b9",
+      "kickoff": "2023-10-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        59,
+        72
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:34a774c63c2a520d86201ed2",
+      "kickoff": "2023-10-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        52,
+        60
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:cc7488e8a97177e731374785",
+      "kickoff": "2023-10-06T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        21,
+        23,
+        35,
+        82
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4726cecb3785a1661c951803",
+      "kickoff": "2023-10-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        42,
+        49,
+        70
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:57fda49d57aaf9a6ea7aa2d7",
+      "kickoff": "2023-10-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:760fc857563366643f5d6c1d",
+      "kickoff": "2023-10-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b45a01e6e4e9eeed412ab74b",
+      "kickoff": "2023-10-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        62,
+        67,
+        71
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:73b90470d6a535de66127c5c",
+      "kickoff": "2023-10-08T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73,
+        93
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4a590ad81907afc441bf1668",
+      "kickoff": "2023-10-20T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        32,
+        74
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:22c98a990f6d5cd7d8e8cdbc",
+      "kickoff": "2023-10-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        70,
+        82
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:05919224d36d4b6d69929c8a",
+      "kickoff": "2023-10-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        51
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:7b52a6463659efd123f75b3f",
+      "kickoff": "2023-10-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        83
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:d54941d0d143f5b8e5ad1873",
+      "kickoff": "2023-10-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        34,
+        59,
+        81
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ef27b6edb9bea7a70a2f7629",
+      "kickoff": "2023-10-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        44,
+        84
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:32f386e0e6c165de33f1d7e3",
+      "kickoff": "2023-10-27T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        23,
+        46
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:69602422e6f742e46f6d1e33",
+      "kickoff": "2023-10-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        12,
+        69,
+        88
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:9a7fa91f966eb1a01963659f",
+      "kickoff": "2023-10-29T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        75
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b8ded112d7bc4e72e7063d83",
+      "kickoff": "2023-10-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8cee53fa837e46ecb851f6de",
+      "kickoff": "2023-10-29T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        35,
+        64
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:d5ddd74163bbddca3d2c489c",
+      "kickoff": "2023-10-30T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        35,
+        85
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:658bd5c960fdcbf0d951e01d",
+      "kickoff": "2023-11-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        47,
+        52,
+        87
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8c06c1473de2f3a384a273de",
+      "kickoff": "2023-11-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b07bb40b3a8ccd992d98471f",
+      "kickoff": "2023-11-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        21,
+        90
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4e57673d8362f9fd71fc58f9",
+      "kickoff": "2023-11-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        7,
+        60,
+        66,
+        72,
+        96
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:428683c94c76d950a187a78a",
+      "kickoff": "2023-11-05T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        28,
+        43,
+        67,
+        91
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:04395005de2f5ef971b5182d",
+      "kickoff": "2023-11-06T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        66
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:1585f26999016cfe2b9cb607",
+      "kickoff": "2023-11-10T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        84
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:47a2e87195d62d84c500f6d2",
+      "kickoff": "2023-11-12T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:e6c6f300a43ece19599a6e6f",
+      "kickoff": "2023-11-12T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4b42bbf90044ccd884ac9785",
+      "kickoff": "2023-11-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        95
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:1f15d95ef807fd6a7b743505",
+      "kickoff": "2023-11-12T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        62
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:29727929c5d371eb0cdaf9e9",
+      "kickoff": "2023-11-12T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        78
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6c7631fcd3734ab9212320ab",
+      "kickoff": "2023-11-24T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        35
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:3abb2371c8ee781da492e4a7",
+      "kickoff": "2023-11-25T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        51,
+        92
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:991ab90bb17c67028da64a60",
+      "kickoff": "2023-11-26T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:48ea065ae0c999af48502735",
+      "kickoff": "2023-11-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:69f308792718e22827d29e6e",
+      "kickoff": "2023-11-26T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        43,
+        67,
+        84,
+        89,
+        93
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8e2542210278ba3f770f874b",
+      "kickoff": "2023-11-27T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        50,
+        51,
+        65,
+        73
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:42ed88e26fafc7bff32be259",
+      "kickoff": "2023-12-01T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:80af46f1b821703c5e1eb0b9",
+      "kickoff": "2023-12-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        74
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:e95ff95cabe118efaca567a9",
+      "kickoff": "2023-12-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        64
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:06c45ae05c29663f906933b7",
+      "kickoff": "2023-12-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        40,
+        48,
+        88
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6ad540f27cee2fd29a1d1cfd",
+      "kickoff": "2023-12-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        34,
+        58
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b07a9146064f642f90b83072",
+      "kickoff": "2023-12-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        49,
+        54,
+        54,
+        66,
+        84
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:f8003abc09a0e447a47d8e3b",
+      "kickoff": "2024-02-16T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        23,
+        34
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:798b1b3a3354a50ccb736c18",
+      "kickoff": "2024-02-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        47,
+        60,
+        86,
+        92
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:b100b33a4ca1fc60927573c4",
+      "kickoff": "2024-02-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        50,
+        51,
+        59
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:d518fd1f4499cd22901e8a20",
+      "kickoff": "2024-02-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        63,
+        88
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6d6c52a755acc9a1687d91c3",
+      "kickoff": "2024-02-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ae859f7804ecaf39632488aa",
+      "kickoff": "2024-02-19T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8995264c03bc27b6e9cf34ef",
+      "kickoff": "2024-02-23T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:333a509b3adc24a67eb52803",
+      "kickoff": "2024-02-25T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        75,
+        84,
+        95
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:6a04e631135d13fcba516dfd",
+      "kickoff": "2024-02-25T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        80
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:9dbb25f4801bda6d0933d059",
+      "kickoff": "2024-02-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        10,
+        78
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ae352529e113ddfe4bef2590",
+      "kickoff": "2024-02-25T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        49,
+        48,
+        76,
+        96
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:8d8860024fb5526743af5d84",
+      "kickoff": "2024-02-26T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        59
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ff0b3806c4e656bca34db995",
+      "kickoff": "2024-03-01T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        94
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:93d02a87273367d893573d7c",
+      "kickoff": "2024-03-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        34,
+        47
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:ee294d13d940d8187023e7ab",
+      "kickoff": "2024-03-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        51,
+        55,
+        67,
+        80,
+        83
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:55b520452a3318f629dcd9cc",
+      "kickoff": "2024-03-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83,
+        87
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:de8514b73af7d9a3c32a9269",
+      "kickoff": "2024-03-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        95
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:e4d7c4bb883c54ee68f90d13",
+      "kickoff": "2024-03-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        6,
+        25,
+        78
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:9a01c3c7d9fa6043e077280f",
+      "kickoff": "2024-03-08T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        48,
+        69
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:62840c5ef04dfb9df705b1d7",
+      "kickoff": "2024-03-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:992ba2239c9be3cd87f161b6",
+      "kickoff": "2024-03-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:03a0b8154a969cc4fb390099",
+      "kickoff": "2024-03-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        41,
+        47,
+        65
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:57f41a4ea1146d21bbbe66b0",
+      "kickoff": "2024-03-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        91,
+        94
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:aae507cea714d26a8aeb5122",
+      "kickoff": "2024-03-11T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4124e3bc2a850a93528f6812",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        50
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4a3c37891243d4b13d163f1b",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 419239571074406847,
+        "name": "Odense"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        65
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:4b50917555d76e16aa51a938",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        90
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:7c53970bd32ef79eee6454ee",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        41,
+        54,
+        59,
+        71
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:9a81ec4fb7d395dbacfded49",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        76,
+        96
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2023:9d19d31b41b8f9ba56db7711",
+      "kickoff": "2024-03-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2023,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 416403708230300361,
+        "name": "Hvidovre IF"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}
