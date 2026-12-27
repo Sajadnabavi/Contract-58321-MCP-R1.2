@@ -47,6 +47,18 @@ jobs:
           git commit -m "AMD272: freeze paired rolling-origin diagnostic candidate [skip ci]"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Verify paired candidate consumer on a real future fixture
+        if: steps.promote-amd272.outputs.promoted == 'true'
+        run: |
+          python contract58321_build/verify_amd272_registry.py \
+            --repo-root contract58321_build \
+            --output "$RUNNER_TEMP/amd272-live-candidate-verification.json"
+      - uses: actions/upload-artifact@v4
+        if: steps.promote-amd272.outputs.promoted == 'true'
+        with:
+          name: contract58321-amd272-live-candidate-verification
+          path: ${{ runner.temp }}/amd272-live-candidate-verification.json
+          retention-days: 7
       - name: Package tested source for in-environment execution
         if: success()
         run: |
