@@ -240,8 +240,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         },
         "numeric_forecast_consumer": (
             "CALIBRATED_RESULTS_ONLY_CANDIDATE_CONSUMED" if
-            amd272_run1_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE" and
-            amd272_run2l_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+            amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+            amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
             else "NOT_APPLIED_NO_ACCEPTED_FROZEN_REGISTRY"
         ),
         "home_advantage": "ASOF_LEAGUE_FEATURE_INCLUDED_IN_CANDIDATE_FEATURE_VECTOR_NOT_A_STANDALONE_UNCALIBRATED_MULTIPLIER",
@@ -354,8 +354,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": (
                 "RESULTS_ONLY_CANDIDATE_APPLIED_NOT_FULL_CONTRACT_RELEASE" if
-                amd272_run1_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE" and
-                amd272_run2l_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+                amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+                amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
                 else "NOT_ESTABLISHED_NO_ACCEPTED_FROZEN_REGISTRY"
             ),
         },
