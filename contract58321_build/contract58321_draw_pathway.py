@@ -15,7 +15,7 @@ class DrawPathwayError(ValueError):
 def _digest(value: Any) -> str:
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
 
-def _state(event: Mapping[str, Any], home: bool) -> str:
+def _state(event: Mapping[str, Any], team_is_home: bool) -> str:
     key = "score_state_before"
     value = event.get(key)
     if value in {"level", "leading", "trailing"}:
@@ -23,17 +23,17 @@ def _state(event: Mapping[str, Any], home: bool) -> str:
     sh, sa = event.get("score_home"), event.get("score_away")
     if isinstance(sh, bool) or isinstance(sa, bool) or not isinstance(sh, int) or not isinstance(sa, int):
         raise DrawPathwayError("every event requires explicit score_state_before or integer score snapshot")
-    diff = sh - sa if home else sa - sh
+    diff = sh - sa if team_is_home else sa - sh
     return "leading" if diff > 0 else "trailing" if diff < 0 else "level"
 
-def _after_state(event: Mapping[str, Any], home: bool) -> str:
+def _after_state(event: Mapping[str, Any], team_is_home: bool) -> str:
     value = event.get("score_state_after")
     if value in {"level", "leading", "trailing"}:
         return value
     sh, sa = event.get("score_home_after"), event.get("score_away_after")
     if isinstance(sh, bool) or isinstance(sa, bool) or not isinstance(sh, int) or not isinstance(sa, int):
         return ""
-    diff = sh - sa if home else sa - sh
+    diff = sh - sa if team_is_home else sa - sh
     return "leading" if diff > 0 else "trailing" if diff < 0 else "level"
 
 def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> dict:
@@ -63,9 +63,12 @@ def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> d
             raise DrawPathwayError(f"{side}: match_id, source_id and evidence_record_id are mandatory")
         if mid in ids:
             raise DrawPathwayError(f"{side}: duplicate match_id")
-        if row.get("venue") != venue or row.get("events_complete") is not True:
+        if (row.get("venue") not in {"home", "away"} if venue == "all" else row.get("venue") != venue) or row.get("events_complete") is not True:
             raise DrawPathwayError(f"{side}:{mid}: wrong venue or events_complete is not true")
         team_id, opponent_id = row.get("team_id"), row.get("opponent_team_id")
+        team_is_home = row.get("team_is_home")
+        if not isinstance(team_is_home, bool):
+            raise DrawPathwayError(f"{side}:{mid}: team_is_home boolean is required for team-relative score states")
         if team_id is None or opponent_id is None or team_id == opponent_id:
             raise DrawPathwayError(f"{side}:{mid}: team and opponent IDs required")
         events = row.get("events")
@@ -95,7 +98,7 @@ def _analyze_side(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> d
                     match_metrics["draw_state_to_trailing"] += 1
             if typ in {"substitution", "formation_change", "tactical_change"} and actor == "team":
                 try:
-                    state = _state(ev, venue == "home")
+                    state = _state(ev, team_is_home)
                 except DrawPathwayError:
                     complete = False
                     continue
@@ -143,9 +146,9 @@ def build_draw_pathway_audit(*, run1_home_recent: Sequence[Mapping[str, Any]],
                              run1_away_recent: Sequence[Mapping[str, Any]],
                              run2l_home_team_home: Sequence[Mapping[str, Any]],
                              run2l_away_team_away: Sequence[Mapping[str, Any]]) -> dict:
-    """Analyze the three draw routes and coach responses separately in both runs."""
-    r1h = _analyze_side(run1_home_recent, "home_team", "home")
-    r1a = _analyze_side(run1_away_recent, "away_team", "away")
+    """Analyze Run1 all-venue samples and independent Run2-L venue-specific samples separately."""
+    r1h = _analyze_side(run1_home_recent, "home_team", "all")
+    r1a = _analyze_side(run1_away_recent, "away_team", "all")
     r2h = _analyze_side(run2l_home_team_home, "home_team", "home")
     r2a = _analyze_side(run2l_away_team_away, "away_team", "away")
     statuses = [x["status"] for x in (r1h, r1a, r2h, r2a)]
