@@ -181,10 +181,19 @@ def _normalize(
             "full_time_score": full_time,
             "half_time_score": None,
             "goals": [],
-            "goal_timeline_status": "UNKNOWN_NOT_PROVIDED",
+            "half_time_score": _score(item.get("ht_result")),
+            "first_goal_minute": item.get("first_goal_time"),
+            "goal_minutes": item.get("goal_minutes") if isinstance(item.get("goal_minutes"), list) else None,
+            "goal_timeline_status": (
+                "COMPLETE_PROVIDER_MINUTES" if isinstance(item.get("goal_minutes"), list)
+                else "PARTIAL_FIRST_GOAL_ONLY" if item.get("first_goal_time") is not None
+                else "UNKNOWN_NOT_PROVIDED"
+            ),
+            "stage": item.get("stage"),
             "source_provider": "FootballChartsAPI",
-            "source_license": "UNKNOWN_PROVIDER_TERMS_REQUIRES_REVIEW",
-            "source_url": entry.get("url"),
+            "source_license": "PERSONAL_RESEARCH_USE_ATTRIBUTION_REQUIRED_NO_RAW_DATA_REDISTRIBUTION",
+            "source_attribution": payload.get("attribution") or "Data by football-charts.com",
+            "source_url": payload.get("source_url") or entry.get("url"),
         })
     return {
         "schema": "AMD274-COMPETITION-MATCHES-1",
@@ -192,8 +201,10 @@ def _normalize(
         "competition_name": competition.get("name"),
         "season": year,
         "source_provider": "FootballChartsAPI",
-        "source_url": entry.get("url"),
-        "source_terms_status": "REQUIRES_REVIEW_BEFORE_REDISTRIBUTION_OR_MODEL_RELEASE",
+        "source_url": payload.get("source_url") or entry.get("url"),
+        "api_request_url": f"{BASE}/leagues/{entry.get('league')}/results/?season={season}",
+        "source_attribution": payload.get("attribution") or "Data by football-charts.com",
+        "source_terms_status": "PERSONAL_RESEARCH_ONLY_ATTRIBUTION_REQUIRED_NO_RAW_DATA_REDISTRIBUTION",
         "source_match_rows": len(source_rows) if isinstance(source_rows, list) else None,
         "match_count": len(rows),
         "rejected_rows": rejected,
