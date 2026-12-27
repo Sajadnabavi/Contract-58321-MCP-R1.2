@@ -102,6 +102,7 @@ jobs:
               fi
             done
             cp "$RUNNER_TEMP/amd272-candidate-to-commit.json" contract58321_build/data/amd272/calibration-candidate.json
+            mkdir -p contract58321_build/data/openfootball_europe contract58321_build/data/football_charts contract58321_build/data/european_leagues contract58321_build/data/openfootball
             git add -A contract58321_build/data/openfootball_europe contract58321_build/data/football_charts contract58321_build/data/european_leagues contract58321_build/data/openfootball contract58321_build/data/amd272/calibration-candidate.json
             git add -A contract58321_build/data/european_coverage_report.json contract58321_build/data/football_charts_dataset_report.json contract58321_build/data/openfootball_europe_report.json 2>/dev/null || true
             if git diff --cached --quiet; then
