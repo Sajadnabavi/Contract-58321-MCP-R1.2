@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import urllib.request
 import urllib.error
+from urllib.parse import quote
 from datetime import datetime, timezone
 from typing import Any
 
@@ -24,7 +25,7 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         raise ValueError("league shortcut is required")
     if not isinstance(season, int) or season < 2000:
         raise ValueError("season must be a valid starting year")
-    url = f"{BASE}/getmatchdata/{league.strip()}/{season}"
+    url = f"{BASE}/getmatchdata/{quote(league.strip(), safe='')}/{season}"
     request = urllib.request.Request(url, headers={"Accept":"application/json",
         "User-Agent":"Contract58321-Free-Results-Adapter/1.0"})
     try:
