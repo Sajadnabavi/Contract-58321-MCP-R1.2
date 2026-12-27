@@ -8,7 +8,7 @@ on:
       - "contract58321_build/multi_region_competition_sources.py"
       - "contract58321_build/test_multi_region_competition_sources.py"
       - "contract58321_build/build_multi_region_registry.py"
-      - "contract58321_build/test_build_multi_region_registry test_football_charts_competition_dataset.py"
+      - "contract58321_build/test_build_multi_region_registry.py"
       - "contract58321_build/football_charts_competition_dataset.py"
       - "contract58321_build/test_football_charts_competition_dataset.py"
       - "contract58321_build/AMD274_GLOBAL_COMPETITION_CATALOG.md"
@@ -20,6 +20,12 @@ on:
     paths:
       - "contract58321_build/contract58321_competition_catalog.py"
       - "contract58321_build/test_contract58321_competition_catalog.py"
+      - "contract58321_build/multi_region_competition_sources.py"
+      - "contract58321_build/test_multi_region_competition_sources.py"
+      - "contract58321_build/build_multi_region_registry.py"
+      - "contract58321_build/test_build_multi_region_registry.py"
+      - "contract58321_build/football_charts_competition_dataset.py"
+      - "contract58321_build/test_football_charts_competition_dataset.py"
       - "contract58321_build/AMD274_GLOBAL_COMPETITION_CATALOG.md"
       - ".github/workflows/contract58321-catalog-tests.yml"
 
@@ -42,7 +48,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile catalog and tests
-        run: python -m compileall -q contract58321_competition_catalog.py test_contract58321_competition_catalog.py multi_region_competition_sources.py test_multi_region_competition_sources.py build_multi_region_registry.py test_build_multi_region_registry.py football_charts_competition_dataset.py test_football_charts_competition_dataset.py
-      - name: Run competition catalog regression tests
-        run: python -m unittest -v test_contract58321_competition_catalog test_multi_region_competition_sources test_build_multi_region_registry
+      - name: Compile catalog and source adapters
+        run: >-
+          python -m compileall -q
+          contract58321_competition_catalog.py
+          test_contract58321_competition_catalog.py
+          multi_region_competition_sources.py
+          test_multi_region_competition_sources.py
+          build_multi_region_registry.py
+          test_build_multi_region_registry.py
+          football_charts_competition_dataset.py
+          test_football_charts_competition_dataset.py
+      - name: Run competition and source regression tests
+        run: >-
+          python -m unittest -v
+          test_contract58321_competition_catalog
+          test_multi_region_competition_sources
+          test_build_multi_region_registry
+          test_football_charts_competition_dataset
