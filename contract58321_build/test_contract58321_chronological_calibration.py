@@ -85,10 +85,9 @@ def test_live_fixture_features_use_only_pre_kickoff_history():
 def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
     coeff={cls:{"__intercept__":0.0,**{k:0.0 for k in FEATURE_KEYS}} for cls in ("1","X","2")}
     model={
-        "status":"CALIBRATED_RESULTS_ONLY_CANDIDATE","model_id":"fixture-test",
+        "status":"ROLLING_ORIGIN_VALIDATED_CANDIDATE","model_id":"fixture-test",
         "training_end_utc":"2024-12-31T23:59:59Z",
-        "holdout_start_utc":"2026-01-01T00:00:00Z",
-        "holdout_end_utc":"2026-12-20T23:59:59Z",
+        "validation_end_utc":"2026-12-20T23:59:59Z",
         "feature_keys":list(FEATURE_KEYS),"coefficients":coeff,
         "model_holdout":{"brier":0.5,"log_loss":1.0},
         "release_reason":"results-only test",
@@ -96,8 +95,8 @@ def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
     registry={"models":{"bl1":{"RUN1":model}}}
     features={k:0.0 for k in FEATURE_KEYS}
     blocked=predict_candidate(registry,"bl1","RUN1",features,"2026-12-20T23:00:00Z")
-    assert blocked["status"]=="BLOCKED_HOLDOUT_NOT_BEFORE_FIXTURE"
+    assert blocked["status"]=="BLOCKED_VALIDATION_WINDOW_NOT_BEFORE_FIXTURE"
     allowed=predict_candidate(registry,"bl1","RUN1",features,"2026-12-28T12:00:00Z")
-    assert allowed["status"]=="EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+    assert allowed["status"]=="EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
     assert allowed["release_authorized"] is False
     assert abs(sum(allowed["probabilities"].values())-1.0)<1e-12
