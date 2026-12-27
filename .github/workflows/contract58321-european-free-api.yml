@@ -1,6 +1,11 @@
 name: Contract 58321 European Free API Acquisition
 
 on:
+  push:
+    branches:
+      - amd272-strength-draw-root-correction
+    paths:
+      - contract58321_build/data/football_charts_api_trigger.txt
   workflow_dispatch:
     inputs:
       budget:
