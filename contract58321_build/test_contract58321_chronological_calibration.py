@@ -110,8 +110,10 @@ def test_nested_competition_history_loads_and_deduplicates_across_free_sources(t
     data = tmp_path / "data"
     global_root = data / "football_charts_global" / "ENG_L2"
     api_root = data / "multi_region_competitions" / "ENG_L2"
+    openfootball_root = data / "openfootball_global" / "ENG_L2"
     global_root.mkdir(parents=True)
     api_root.mkdir(parents=True)
+    openfootball_root.mkdir(parents=True)
     common = {
         "competition_id": "ENG_L2",
         "kickoff": "2025-08-01T14:00:00+00:00",
@@ -134,9 +136,19 @@ def test_nested_competition_history_loads_and_deduplicates_across_free_sources(t
         "first_goal_minute": 12,
         "goal_timeline_status": "PARTIAL_FIRST_GOAL_ONLY",
     }
+    openfootball_match = {
+        **common,
+        "match_id": "openfootball-match-1",
+        "kickoff": "2025-08-01T00:00:00Z",
+        "match_date": "2025-08-01",
+        "kickoff_precision": "DATE_ONLY",
+        "source_provider": "OpenFootballJSON",
+        "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+    }
     for root, payload in (
         (global_root, {"competition_id": "ENG_L2", "matches": [dataset_match]}),
         (api_root, {"competition_id": "ENG_L2", "matches": [api_match]}),
+        (openfootball_root, {"competition_id": "ENG_L2", "matches": [openfootball_match]}),
     ):
         (root / "2025-2026.json").write_text(json.dumps(payload), encoding="utf-8")
 
