@@ -17,7 +17,10 @@ from contract58321_football_data_adapter import ProviderError, fetch_team_matche
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
-from contract58321_opponent_strength import attach_opponent_strength, strength_sample_summary
+from contract58321_opponent_strength import (
+    attach_opponent_strength, strength_sample_summary,
+    team_form_strength_summary, asof_league_context,
+)
 from contract58321_strength_draw_audit import goal_timeline_metrics
 
 
@@ -169,13 +172,23 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 
     amd272_strength_draw = {
         "amendment": "AMD272",
+        "league_home_advantage_context": (
+            asof_league_context(snapshot.get("matches", []), kickoff.isoformat())
+            if provider == "openligadb" else
+            {"status":"UNKNOWN_PROVIDER_DID_NOT_SUPPLY_LEAGUE_MATCH_SNAPSHOT",
+             "home_advantage_ratio":None}
+        ),
         "run1": {
+            "home_team_form_strength": team_form_strength_summary(h1),
+            "away_team_form_strength": team_form_strength_summary(a1),
             "home_opponent_strength": strength_sample_summary(h1),
             "away_opponent_strength": strength_sample_summary(a1),
             "home_goal_timeline": goal_timeline_metrics(h1),
             "away_goal_timeline": goal_timeline_metrics(a1),
         },
         "run2l": {
+            "home_team_form_strength": team_form_strength_summary(h2),
+            "away_team_form_strength": team_form_strength_summary(a2),
             "home_opponent_strength": strength_sample_summary(h2),
             "away_opponent_strength": strength_sample_summary(a2),
             "home_goal_timeline": goal_timeline_metrics(h2),
