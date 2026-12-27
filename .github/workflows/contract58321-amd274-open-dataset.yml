@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install model runtime dependencies
+        run: python -m pip install -r contract58321_build/requirements.txt
       - name: Acquire CC BY 4.0 historical matches
         run: python contract58321_build/football_charts_competition_dataset.py
       - name: Acquire bounded free API season results (no key; max 25 requests/day)
