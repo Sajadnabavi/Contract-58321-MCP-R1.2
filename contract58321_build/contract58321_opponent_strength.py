@@ -20,8 +20,11 @@ def _utc(value: str) -> datetime:
 def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
                     minimum_matches: int = 5) -> dict[str, Any]:
     cutoff = _utc(cutoff_utc)
-    stats: dict[str, dict[str, float]] = {}
-    observed_match_ids: set[str] = set()
+    # Deduplicate before accumulating team statistics. Conflicting copies of
+    # the same fixture are excluded as a group rather than double-counted or
+    # arbitrarily selecting one score.
+    grouped: dict[str, tuple[dict[str, Any], tuple[int, int]]] = {}
+    conflicts: set[str] = set()
     for m in matches:
         if not m.get("finished") or not m.get("full_time_score") or not m.get("kickoff"):
             continue
@@ -29,13 +32,34 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
             when = _utc(m["kickoff"])
             if when >= cutoff:
                 continue
-            h = m["home_team"]; a = m["away_team"]; s = m["full_time_score"]
+            h = m["home_team"]; a = m["away_team"]; score = m["full_time_score"]
             hid, aid = str(h["id"]), str(a["id"])
-            hg, ag = int(s["home"]), int(s["away"])
-            if min(hg, ag) < 0:
+            raw_h, raw_a = score["home"], score["away"]
+            if isinstance(raw_h, bool) or isinstance(raw_a, bool):
+                continue
+            hg, ag = int(raw_h), int(raw_a)
+            if (str(raw_h).strip() not in {str(hg), f"{hg}.0"} or
+                str(raw_a).strip() not in {str(ag), f"{ag}.0"} or min(hg, ag) < 0):
                 continue
         except (KeyError, TypeError, ValueError):
             continue
+        key = str(m.get("match_id") or (
+            f"{m.get('competition_id')}|{when.isoformat()}|{hid}|{aid}"
+        ))
+        previous = grouped.get(key)
+        if previous is not None:
+            if previous[1] != (hg, ag) or str(previous[0].get("home_team", {}).get("id")) != hid or str(previous[0].get("away_team", {}).get("id")) != aid:
+                conflicts.add(key)
+            continue
+        grouped[key] = (dict(m), (hg, ag))
+
+    stats: dict[str, dict[str, float]] = {}
+    observed_match_ids: set[str] = set()
+    for key, (m, score) in grouped.items():
+        if key in conflicts:
+            continue
+        hid, aid = str(m["home_team"]["id"]), str(m["away_team"]["id"])
+        hg, ag = score
         if m.get("match_id") is not None:
             observed_match_ids.add(str(m["match_id"]))
         for tid in (hid, aid):
@@ -53,7 +77,6 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
     n = len(ordered)
     for i, (tid, value) in enumerate(ordered):
         ties = [j for j, (_, v) in enumerate(ordered) if v == value]
-        # Mid-rank empirical percentile, deterministic under ties.
         rank = (ties[0] + ties[-1]) / 2
         ratings[tid] = {
             "rating": (rank / (n - 1)) if n > 1 else 0.5,
@@ -67,8 +90,9 @@ def asof_team_table(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
         "minimum_prior_matches": minimum_matches,
         "eligible_team_count": len(ratings),
         "ratings": ratings,
-        "method": "Empirical mid-rank percentile of points per match from completed league matches strictly before each cutoff; no future table leakage.",
         "source_match_ids": sorted(observed_match_ids),
+        "conflicting_duplicate_match_ids_excluded": sorted(conflicts),
+        "method": "Empirical mid-rank percentile of completed, deduplicated league matches strictly before each cutoff; conflicting duplicate IDs and invalid scores are excluded; no future table leakage.",
     }
 
 

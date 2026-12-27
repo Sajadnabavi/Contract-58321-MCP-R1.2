@@ -89,11 +89,14 @@ def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
         "training_end_utc":"2024-12-31T23:59:59Z",
         "validation_end_utc":"2026-12-20T23:59:59Z",
         "feature_keys":list(FEATURE_KEYS),"coefficients":coeff,
+        "feature_imputation_values":{k:0.0 for k in FEATURE_KEYS},
         "model_holdout":{"brier":0.5,"log_loss":1.0},
         "release_reason":"results-only test",
     }
     registry={"models":{"bl1":{"RUN1":model}}}
     features={k:0.0 for k in FEATURE_KEYS}
+    features["home_recent_opponent_ppg"]=None
+    features["home_recent_opponent_ppg__missing"]=1.0
     blocked=predict_candidate(registry,"bl1","RUN1",features,"2026-12-20T23:00:00Z")
     assert blocked["status"]=="BLOCKED_VALIDATION_WINDOW_NOT_BEFORE_FIXTURE"
     allowed=predict_candidate(registry,"bl1","RUN1",features,"2026-12-28T12:00:00Z")

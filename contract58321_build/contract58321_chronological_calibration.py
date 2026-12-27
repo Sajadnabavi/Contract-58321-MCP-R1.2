@@ -5,7 +5,7 @@ without same-kickoff or future-result leakage. This produces a results-only
 candidate registry; it never authorizes release of the full contract model.
 """
 from __future__ import annotations
-import argparse, json, math, re
+import argparse, hashlib, json, math, re
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +15,18 @@ import numpy as np
 from scipy.optimize import minimize
 
 CLASSES = ("1", "X", "2")
+OPTIONAL_FEATURE_KEYS = tuple(
+    f"{side}_{key}" for side in ("home", "away") for key in (
+        "recent_opponent_ppg", "equalizers_per_match", "late_equalizers_per_match",
+        "lead_protection_rate", "lead_opportunities_per_match",
+        "equalizer_recovery_rate", "trailing_episodes_per_match",
+        "equalized_episodes_per_match", "score_state_transitions_per_match",
+        "draw_time_fraction", "lead_time_fraction", "trailing_time_fraction",
+        "late_trailing_minutes_per_match", "draw_recovery_per_match",
+        "lead_loss_events_per_match", "late_equalizer_hazard",
+        "season_ppg", "season_goal_difference"
+    )
+) + ("league_home_goal_ratio", "league_home_win_rate", "league_draw_rate")
 FEATURE_KEYS = tuple(
     [f"{side}_{key}" for side in ("home", "away") for key in (
         "recent_ppg", "recent_goal_difference", "recent_goals_for",
@@ -32,7 +44,7 @@ FEATURE_KEYS = tuple(
     )] + [
         "league_home_goal_ratio", "league_home_win_rate",
         "league_draw_rate", "league_context_coverage"
-    ]
+    ] + [f"{key}__missing" for key in OPTIONAL_FEATURE_KEYS]
 )
 
 
@@ -48,7 +60,12 @@ def _valid_score(match: Mapping[str, Any]) -> tuple[int, int] | None:
     if not match.get("finished") or not isinstance(score, Mapping):
         return None
     try:
-        h, a = int(score["home"]), int(score["away"])
+        raw_h, raw_a = score["home"], score["away"]
+        if isinstance(raw_h, bool) or isinstance(raw_a, bool):
+            return None
+        h, a = int(raw_h), int(raw_a)
+        if str(raw_h).strip() not in {str(h), f"{h}.0"} or str(raw_a).strip() not in {str(a), f"{a}.0"}:
+            return None
     except (KeyError, TypeError, ValueError):
         return None
     return (h, a) if min(h, a) >= 0 else None
@@ -150,13 +167,14 @@ def _team_row(match: Mapping[str, Any], side: str) -> dict[str, Any]:
     if score is None:
         raise ValueError("team history row requires a completed score")
     home = side == "home"
+    opponent = (match.get("away_team") or {}) if home else (match.get("home_team") or {})
     return {
         "match_id": str(match.get("match_id")),
         "kickoff": match["kickoff"],
         "venue": "home" if home else "away",
         "gf": score[0] if home else score[1],
         "ga": score[1] if home else score[0],
-        "opponent_id": str((match.get("away_team") if home else match.get("home_team") or {}).get("id")),
+        "opponent_id": str(opponent.get("id")) if opponent.get("id") is not None else None,
         "goals": match.get("goals") or [],
     }
 
@@ -185,30 +203,30 @@ def _team_features(rows: Sequence[Mapping[str, Any]], season_rows: Sequence[Mapp
         "recent_goals_for": float(np.mean([r["gf"] for r in rows])),
         "recent_goals_against": float(np.mean([r["ga"] for r in rows])),
         "recent_draw_rate": draws / n,
-        "recent_opponent_ppg": float(np.mean(known_opp)) if known_opp else 0.0,
+        "recent_opponent_ppg": float(np.mean(known_opp)) if known_opp else None,
         "opponent_strength_coverage": len(known_opp) / n,
-        "equalizers_per_match": sum(e["equalizers"] for e in valid_events) / n,
-        "late_equalizers_per_match": sum(e["late_equalizers"] for e in valid_events) / n,
-        "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else 0.0,
-        "lead_opportunities_per_match": lead_n / n,
+        "equalizers_per_match": sum(e["equalizers"] for e in valid_events) / event_n if event_n else None,
+        "late_equalizers_per_match": sum(e["late_equalizers"] for e in valid_events) / event_n if event_n else None,
+        "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else None,
+        "lead_opportunities_per_match": lead_n / event_n if event_n else None,
         "equalizer_recovery_rate": (
             sum(e["equalized_episodes"] for e in valid_events) /
             sum(e["trailing_episodes"] for e in valid_events)
-            if sum(e["trailing_episodes"] for e in valid_events) else 0.0
+            if sum(e["trailing_episodes"] for e in valid_events) else None
         ),
-        "trailing_episodes_per_match": sum(e["trailing_episodes"] for e in valid_events) / n,
-        "equalized_episodes_per_match": sum(e["equalized_episodes"] for e in valid_events) / n,
-        "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / n,
-        "draw_time_fraction": sum(e["draw_time_fraction"] for e in valid_events) / n,
-        "lead_time_fraction": sum(e["lead_time_fraction"] for e in valid_events) / n,
-        "trailing_time_fraction": sum(e["trailing_time_fraction"] for e in valid_events) / n,
-        "late_trailing_minutes_per_match": sum(e["late_trailing_minutes"] for e in valid_events) / n,
-        "draw_recovery_per_match": sum(e["draw_recovery"] for e in valid_events) / n,
-        "lead_loss_events_per_match": sum(e["lead_loss_events"] for e in valid_events) / n,
-        "late_equalizer_hazard": float(np.mean([e["late_equalizer_hazard"] for e in valid_events])) if valid_events else 0.0,
+        "trailing_episodes_per_match": sum(e["trailing_episodes"] for e in valid_events) / event_n if event_n else None,
+        "equalized_episodes_per_match": sum(e["equalized_episodes"] for e in valid_events) / event_n if event_n else None,
+        "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / event_n if event_n else None,
+        "draw_time_fraction": sum(e["draw_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "lead_time_fraction": sum(e["lead_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "trailing_time_fraction": sum(e["trailing_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "late_trailing_minutes_per_match": sum(e["late_trailing_minutes"] for e in valid_events) / event_n if event_n else None,
+        "draw_recovery_per_match": sum(e["draw_recovery"] for e in valid_events) / event_n if event_n else None,
+        "lead_loss_events_per_match": sum(e["lead_loss_events"] for e in valid_events) / event_n if event_n else None,
+        "late_equalizer_hazard": (sum(e["late_equalizers"] for e in valid_events) / sum(e["late_trailing_minutes"] for e in valid_events)) if event_n and sum(e["late_trailing_minutes"] for e in valid_events) > 0 else None,
         "goal_timeline_coverage": event_n / n,
-        "season_ppg": float(np.mean(season_points)) if season_n else 0.0,
-        "season_goal_difference": float(np.mean(season_gd)) if season_n else 0.0,
+        "season_ppg": float(np.mean(season_points)) if season_n else None,
+        "season_goal_difference": float(np.mean(season_gd)) if season_n else None,
         "season_matches": float(season_n),
     }
 
@@ -234,11 +252,16 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
     out = {f"home_{k}":v for k,v in hf.items()}
     out.update({f"away_{k}":v for k,v in af.items()})
     out.update({
-        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] else 1.0,
-        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] else 0.0,
-        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] else 0.0,
+        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] > 0 else None,
+        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] > 0 else None,
+        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] > 0 else None,
         "league_context_coverage": min(1.0, league_state["played"] / 20.0),
     })
+    # Missing values remain null in the source feature vector. A paired
+    # missingness indicator lets the training-only imputer distinguish an
+    # unknown value from an observed numeric zero.
+    for key in OPTIONAL_FEATURE_KEYS:
+        out[f"{key}__missing"] = 1.0 if out.get(key) is None else 0.0
     return out
 
 
@@ -261,6 +284,9 @@ def _cross_source_match_key(match: Mapping[str, Any]) -> str:
     away_id = (match.get("away_team") or {}).get("id")
     if competition_id and kickoff and home_id is not None and away_id is not None:
         match_date = str(match.get("match_date") or kickoff)[:10]
+        disambiguated = match.get("_amd274_disambiguated_kickoff")
+        if disambiguated:
+            return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}|{disambiguated}"
         return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}"
     return str(match.get("match_id") or "")
 
@@ -291,7 +317,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
         priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
                   "Football Charts Open Dataset":50,"OpenFootballJSON":45,"OpenFootballWorldTXT":45,
                   "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
-        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
+        exact_kickoff = bool(m.get("kickoff")) and m.get("kickoff_precision") != "DATE_ONLY"
+        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+(5 if exact_kickoff else 0)+priority+int(bool(m.get("timezone_verified")))
     def choose(group):
         scores={(str((m.get("full_time_score") or {}).get("home")),
                  str((m.get("full_time_score") or {}).get("away")))
@@ -312,6 +339,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
                 exact_group=[m for m in group if str(m.get("kickoff"))==instant]
                 chosen=choose(exact_group)
                 if chosen is not None:
+                    chosen=dict(chosen)
+                    chosen["_amd274_disambiguated_kickoff"]=instant
                     selected.append(chosen)
             continue
         chosen=choose(group)
@@ -427,8 +456,10 @@ def _fit(x: np.ndarray, y: np.ndarray, reg: float) -> tuple[np.ndarray, np.ndarr
         return loss, grad.ravel()
     result = minimize(objective, np.zeros(3*d), jac=True, method="L-BFGS-B",
                       options={"maxiter":1200,"ftol":1e-11})
-    if not result.success and not np.isfinite(result.fun):
-        raise RuntimeError("multinomial logistic optimizer failed")
+    gradient_norm = float(np.max(np.abs(result.jac))) if result.jac is not None and np.all(np.isfinite(result.jac)) else float("inf")
+    if (not np.isfinite(result.fun) or not np.all(np.isfinite(result.x))
+            or (not result.success and gradient_norm > 1e-6)):
+        raise RuntimeError(f"multinomial logistic optimizer failed: {result.message}; gradient_inf_norm={gradient_norm}")
     w = result.x.reshape(3,d)
     # Convert standardized coefficients to raw feature-space coefficients.
     raw = w[:,1:] / sd
@@ -482,32 +513,88 @@ def _bootstrap_delta(y: np.ndarray, model: np.ndarray, baseline: np.ndarray,
             "replicates":reps,"seed":seed}
 
 
+def _feature_matrix(examples: Sequence[Mapping[str, Any]],
+                    keys: Sequence[str],
+                    imputation_values: Mapping[str, float] | None = None
+                    ) -> tuple[np.ndarray, dict[str, float]]:
+    """Build a finite matrix while preserving missingness as a separate feature.
+
+    Imputation is learned from the training partition only and reused unchanged
+    for validation, holdout and live inference. None remains None in the source
+    feature package; it is never rewritten as an observed zero.
+    """
+    raw = np.empty((len(examples), len(keys)), dtype=float)
+    for i, example in enumerate(examples):
+        features = example["features"]
+        for j, key in enumerate(keys):
+            value = features.get(key)
+            if value is None:
+                raw[i, j] = np.nan
+            else:
+                if isinstance(value, bool):
+                    raise ValueError(f"boolean model feature is invalid: {key}")
+                numeric = float(value)
+                if not np.isfinite(numeric):
+                    raise ValueError(f"non-finite model feature: {key}")
+                raw[i, j] = numeric
+    if imputation_values is None:
+        fill = {}
+        for j, key in enumerate(keys):
+            observed = raw[np.isfinite(raw[:, j]), j]
+            # A feature entirely absent in the training partition has no
+            # learned numeric effect; its missingness indicator remains 1.
+            fill[key] = float(np.median(observed)) if len(observed) else 0.0
+    else:
+        if set(imputation_values) != set(keys):
+            raise ValueError("imputation schema does not match model feature schema")
+        fill = {key: float(imputation_values[key]) for key in keys}
+        if not all(np.isfinite(value) for value in fill.values()):
+            raise ValueError("imputation values must be finite")
+    for j, key in enumerate(keys):
+        missing = ~np.isfinite(raw[:, j])
+        if np.any(missing):
+            raw[missing, j] = fill[key]
+    return raw, fill
+
+
 def _select_model(train: Sequence[Mapping[str, Any]],
-                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray]:
-    xtr=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in train],dtype=float)
+                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray, dict[str, float]]:
+    xtr, imputation_values = _feature_matrix(train, FEATURE_KEYS)
     ytr=np.asarray([e["label"] for e in train],dtype=int)
-    xv=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in valid],dtype=float)
+    xv, _ = _feature_matrix(valid, FEATURE_KEYS, imputation_values)
     yv=np.asarray([e["label"] for e in valid],dtype=int)
     candidates=[]
+    one=np.zeros((len(yv),3)); one[np.arange(len(yv)),yv]=1.0
     for reg in (0.001,0.01,0.1,1.0,10.0):
         coef,_,_=_fit(xtr,ytr,reg)
-        for temp in (0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0):
-            z=(np.column_stack([np.ones(len(xv)),xv]) @ coef.T)/temp
-            def bias_objective(bias):
-                p=_softmax(z+bias.reshape(1,3))
-                loss=-np.mean(np.log(np.clip(p[np.arange(len(yv)),yv],1e-12,1.0)))
-                loss += 0.05*np.sum(bias**2)
-                one=np.zeros_like(p);one[np.arange(len(yv)),yv]=1.0
-                grad=np.mean(p-one,axis=0)+0.1*bias
-                return loss,grad
-            fitted=minimize(bias_objective,np.zeros(3),jac=True,method="BFGS",
-                            options={"maxiter":300,"gtol":1e-8})
-            bias=fitted.x
-            pv=_softmax(z+bias.reshape(1,3))
-            val_loss=_metrics(yv,pv)["log_loss"]
-            candidates.append((val_loss,reg,temp,coef,bias))
+        z=np.column_stack([np.ones(len(xv)),xv]) @ coef.T
+        def calibration_objective(parameters):
+            log_temperature=float(parameters[0])
+            temperature=float(np.exp(log_temperature))
+            bias=parameters[1:]
+            calibrated=z/temperature+bias.reshape(1,3)
+            probabilities=_softmax(calibrated)
+            loss=-np.mean(np.log(np.clip(probabilities[np.arange(len(yv)),yv],1e-12,1.0)))
+            loss += 0.05*np.sum(bias**2)
+            residual=probabilities-one
+            gradient_log_temperature=float(np.mean(np.sum(residual*(-z/temperature),axis=1)))
+            gradient_bias=np.mean(residual,axis=0)+0.1*bias
+            return loss,np.concatenate(([gradient_log_temperature],gradient_bias))
+        fitted=minimize(
+            calibration_objective,np.zeros(4),jac=True,method="L-BFGS-B",
+            bounds=[(math.log(0.6),math.log(2.0)),(None,None),(None,None),(None,None)],
+            options={"maxiter":1000,"ftol":1e-12,"gtol":1e-8,"maxls":50},
+        )
+        gradient_norm=float(np.max(np.abs(fitted.jac))) if fitted.jac is not None and np.all(np.isfinite(fitted.jac)) else float("inf")
+        if (not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x))
+                or (not fitted.success and gradient_norm > 1e-6)):
+            raise RuntimeError(f"joint validation calibration optimizer failed: {fitted.message}; gradient_inf_norm={gradient_norm}")
+        temp=float(np.exp(fitted.x[0])); bias=fitted.x[1:]
+        pv=_softmax(z/temp+bias.reshape(1,3))
+        val_loss=_metrics(yv,pv)["log_loss"]
+        candidates.append((val_loss,reg,temp,coef,bias))
     _,reg,temp,coef,bias=min(candidates,key=lambda x:x[0])
-    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias
+    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias,imputation_values
 
 
 def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
@@ -519,8 +606,8 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         hold=[e for e in examples if e["season"] == holdout_season]
         if min(len(train),len(valid),len(hold)) < 100:
             continue
-        coef,reg,temp,base_freq,bias=_select_model(train,valid)
-        xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
+        coef,reg,temp,base_freq,bias,imputation_values=_select_model(train,valid)
+        xh,_=_feature_matrix(hold,FEATURE_KEYS,imputation_values)
         yh=np.asarray([e["label"] for e in hold],dtype=int)
         ph=_probs(xh,coef,temp,bias)
         pbase=np.tile(base_freq,(len(yh),1))
@@ -536,6 +623,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "validation_season":holdout_season-1,
             "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
             "regularization":reg,"temperature":temp,"validation_class_bias":bias.tolist(),
+            "feature_imputation_values":imputation_values,
             "baseline":bm,"model":mm,"coefficients":coeff_map,
             "training_end_utc":max(e["kickoff"] for e in train),
             "validation_start_utc":min(e["kickoff"] for e in valid),
@@ -546,8 +634,26 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         pooled_y.extend(yh.tolist())
         pooled_model.extend(ph.tolist())
         pooled_baseline.extend(pbase.tolist())
+    training_scope = (
+        "RUN1_ALL_VENUE_LAST_5_PER_TEAM"
+        if run_id == "RUN1" else
+        "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5"
+    )
+    sample_payload = {
+        "run_id": run_id, "training_scope": training_scope,
+        "examples": [{
+        "match_id": str(e.get("match_id")), "kickoff": e["kickoff"],
+        "season": int(e["season"]), "label": int(e["label"]),
+        "features": e["features"],
+    } for e in examples]}
+    training_sample_fingerprint = hashlib.sha256(
+        json.dumps(sample_payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    ).hexdigest()
     if not folds or len(pooled_y)<250:
         return {"status":"BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT",
+                "run_id":run_id,"training_scope":training_scope,
+                "training_sample_fingerprint":training_sample_fingerprint,
+                "training_sample_count":len(examples),
                 "folds":folds,"holdout_n":len(pooled_y)}
     yh=np.asarray(pooled_y,dtype=int)
     ph=np.asarray(pooled_model,dtype=float)
@@ -563,7 +669,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
     historical_only=False
     final_coeff_map=None
     if production_ready:
-        coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
+        coef,reg,temp,base_freq,bias,imputation_values=_select_model(production_train,production_valid)
         training_end=max(e["kickoff"] for e in production_train)
         validation_start=min(e["kickoff"] for e in production_valid)
         validation_end=max(e["kickoff"] for e in production_valid)
@@ -578,6 +684,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         # season and provider-native fixture identity.
         latest=max(folds,key=lambda f:f["holdout_season"])
         final_coeff_map=latest["coefficients"]
+        imputation_values=latest["feature_imputation_values"]
         reg=latest["regularization"]; temp=latest["temperature"]
         training_end=latest["training_end_utc"]
         validation_start=latest["validation_start_utc"]
@@ -590,6 +697,9 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         historical_only=True
     else:
         return {"status":"BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
+                "run_id":run_id,"training_scope":training_scope,
+                "training_sample_fingerprint":training_sample_fingerprint,
+                "training_sample_count":len(examples),
                 "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci},
                 "release_authorized":False}
     if final_coeff_map is None:
@@ -600,8 +710,10 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                 final_coeff_map[cls][key]=float(coef[i,j+1]/temp)
     return {
         "status":candidate_status,
-        "league":league,"run_id":run_id,
-        "model_id":f"AMD273-{league}-{run_id}-rolling-origin-v3",
+        "league":league,"run_id":run_id,"training_scope":training_scope,
+        "training_sample_fingerprint":training_sample_fingerprint,
+        "training_sample_count":len(examples),
+        "model_id":f"AMD273-{league}-{run_id}-rolling-origin-v4",
         "training_end_utc":training_end,
         "validation_start_utc":validation_start,
         "validation_end_utc":validation_end,
@@ -612,6 +724,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                   "rolling_holdout":len(yh)},
         "regularization":reg,"temperature":temp,
         "feature_keys":list(FEATURE_KEYS),
+        "feature_imputation_values":imputation_values,
         "baseline_holdout":bm,"model_holdout":mm,
         "bootstrap_delta":ci,"rolling_folds":folds,
         "coefficients":final_coeff_map,
@@ -625,7 +738,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "future_results_used_for_features":False,
             "historical_diagnostic_only":historical_only,
         },
-        "missingness_policy":"Event and opponent features carry explicit coverage ratios; missing values are represented as zero with coverage features, never silently treated as observed.",
+        "missingness_policy":"Optional opponent, score-event, denominator-dependent behavior, and season-context values remain null in source feature packages and carry dedicated missingness indicators. The model matrix learns median imputations from the training partition only and freezes them for validation, holdout and live inference; missing is never reported as observed zero.",
         "draw_feature_scope":{
             "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
                         "lead_protection_rate","lead_opportunities_per_match",
@@ -756,6 +869,25 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
     keys=model.get("feature_keys") or list(FEATURE_KEYS)
     if set(keys) != set(FEATURE_KEYS) or any(k not in features for k in keys):
         return {"status":"BLOCKED_FEATURE_SCHEMA_MISMATCH"}
+    imputation_values=model.get("feature_imputation_values")
+    if not isinstance(imputation_values, Mapping) or set(imputation_values) != set(keys):
+        return {"status":"BLOCKED_FEATURE_IMPUTATION_SCHEMA_MISMATCH"}
+    for key in OPTIONAL_FEATURE_KEYS:
+        value=features.get(key)
+        missing_flag=features.get(f"{key}__missing")
+        if missing_flag not in (0, 0.0, 1, 1.0) or bool(missing_flag) != (value is None):
+            return {"status":"BLOCKED_INCONSISTENT_MISSINGNESS_FLAG","feature":key}
+    model_features={}
+    try:
+        for key in keys:
+            value=features[key]
+            if isinstance(value, bool):
+                return {"status":"BLOCKED_INVALID_FEATURE_VALUE","feature":key}
+            model_features[key]=(float(imputation_values[key]) if value is None else float(value))
+            if not np.isfinite(model_features[key]):
+                return {"status":"BLOCKED_NONFINITE_FEATURE_VALUE","feature":key}
+    except (TypeError,ValueError):
+        return {"status":"BLOCKED_INVALID_FEATURE_VALUE"}
     coeff=model.get("coefficients") or {}
     logits={}
     for cls in CLASSES:
@@ -763,7 +895,7 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
         if set(mapping) != set(keys) | {"__intercept__"}:
             return {"status":"BLOCKED_COEFFICIENT_SCHEMA_MISMATCH"}
         logits[cls]=float(mapping["__intercept__"])+sum(
-            float(mapping[k])*float(features[k]) for k in keys)
+            float(mapping[k])*model_features[k] for k in keys)
     peak=max(logits.values())
     expv={k:math.exp(v-peak) for k,v in logits.items()}
     total=sum(expv.values())
