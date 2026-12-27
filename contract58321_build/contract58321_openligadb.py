@@ -145,3 +145,32 @@ def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str)
             "source_url": snapshot.get("source_url"),
             "retrieved_at_utc": snapshot.get("retrieved_at_utc"),
             "status": "RESOLVED_FROM_MATCH_SNAPSHOT"}
+
+
+
+def fetch_historical_league_seasons(league: str, current_season: int, *, seasons_back: int = 6, fetcher=None) -> dict[str, Any]:
+    """Acquire multiple free historical seasons; retain per-season source lineage."""
+    if not isinstance(seasons_back, int) or not 1 <= seasons_back <= 12:
+        raise ValueError("seasons_back must be between 1 and 12")
+    snapshots = []
+    failures = []
+    acquire = fetcher or fetch_league_matches
+    for season in range(current_season - seasons_back + 1, current_season + 1):
+        try:
+            # Test doubles and older cached snapshots may omit the requested
+            # season field. Bind the request's season to a copy of the payload;
+            # never mutate provider-owned objects or infer it from another row.
+            snapshot = dict(acquire(league, season))
+            snapshot.setdefault("season", season)
+            snapshots.append(snapshot)
+        except (OpenLigaDBError, ValueError) as exc:
+            failures.append({"season": season, "status": "UNAVAILABLE", "reason": str(exc)})
+    return {
+        "provider": "OpenLigaDB",
+        "status": "ACQUIRED" if snapshots else "NOT_ACQUIRED",
+        "snapshots": snapshots,
+        "failures": failures,
+        "seasons_requested": list(range(current_season - seasons_back + 1, current_season + 1)),
+        "seasons_acquired": [x["season"] for x in snapshots],
+        "dependency_policy": "All seasons share OpenLigaDB dependency group; they are not independent providers.",
+    }
