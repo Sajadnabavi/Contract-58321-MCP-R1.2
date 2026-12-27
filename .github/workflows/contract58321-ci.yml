@@ -71,7 +71,7 @@ jobs:
           path: ${{ runner.temp }}/amd272-live-candidate-verification.json
           retention-days: 7
       - name: Commit source datasets and fail-closed diagnostic registry
-        if: steps.promote-amd272.outputs.registry_written == 'true' && (steps.promote-amd272.outputs.promoted != 'true' || steps.verify-amd272.outcome == 'success')
+        if: github.event_name == 'push' && github.ref == 'refs/heads/amd272-strength-draw-root-correction' && steps.promote-amd272.outputs.registry_written == 'true' && (steps.promote-amd272.outputs.promoted != 'true' || steps.verify-amd272.outcome == 'success')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
