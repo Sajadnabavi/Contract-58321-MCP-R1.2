@@ -590,8 +590,9 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                         "lead_time_fraction","trailing_time_fraction",
                         "late_trailing_minutes_per_match","draw_recovery_per_match",
                         "lead_loss_events_per_match","late_equalizer_hazard"],
-            "unknown":["equalizer_chance_access","equalizer_conversion","draw_time_in_state_persistence",
-                       "late_equalizer_hazard_exposure","lineup_player_coach_effects"],
+            "unknown":["equalizer_chance_access","equalizer_conversion",
+                       "exact_stoppage_adjusted_draw_time","late_equalizer_exposure_beyond_regulation",
+                       "lineup_player_coach_effects"],
         },
         "release_authorized":False,
         "release_reason":(
