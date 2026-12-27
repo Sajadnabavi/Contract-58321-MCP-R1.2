@@ -383,7 +383,7 @@ def main() -> int:
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "association_count": report["association_count"],
-        "openfootball_historical_leagues": sum(
+        "historical_leagues_with_any_source": sum(
             1 for x in report["associations"].values()
             if x.get("openfootball_seasons_acquired", 0) > 0 or
                x.get("openligadb_seasons_acquired", 0) > 0 or
