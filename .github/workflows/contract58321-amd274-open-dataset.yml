@@ -77,6 +77,11 @@ jobs:
               if pair == "PAIRED":
                   assert "RUN1" in item and "RUN2L" in item
           assert d.get("run_pair_integrity") is not None
+          assert set(d["coverage_by_competition"]) == set(d["target_competition_ids"])
+          for coverage in d["coverage_by_competition"].values():
+              assert coverage["live_fixture_identity_status"] == "UNKNOWN_NOT_VERIFIED"
+              assert coverage["stadium_timezone_and_t10_status"] == "UNKNOWN_NOT_VERIFIED"
+              assert coverage["public_prediction_release"] == "BLOCKED"
           print("AMD274 diagnostics integrity checks passed; partial scopes remain explicitly blocked")
           PY
       - name: Commit CC BY-derived normalized history and diagnostics
