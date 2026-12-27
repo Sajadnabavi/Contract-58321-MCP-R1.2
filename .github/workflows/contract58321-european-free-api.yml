@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: contract58321-european-free-api-${{ github.ref }}
+  group: contract58321-api-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
