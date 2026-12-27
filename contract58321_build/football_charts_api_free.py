@@ -162,6 +162,7 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
     discovery=discover(catalog)
     progress=json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {"completed":{}}
     completed=progress.setdefault("completed",{})
+    errors=progress.setdefault("errors",{})
     target_dir=data_dir/"football_charts_api"
     target_dir.mkdir(parents=True,exist_ok=True)
     queue=[]
@@ -185,13 +186,14 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
             target.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             completed[code]={"status":"ACQUIRED","season":season,
                              "match_count":snapshot["match_count"],"file":str(target)}
+            errors.pop(code,None)
             attempted.append({"association":code,"status":"ACQUIRED","match_count":snapshot["match_count"]})
         except Exception as exc:
             if "HTTP_429" in str(exc):
                 attempted.append({"association":code,"status":"RATE_LIMIT_REACHED","reason":str(exc)})
                 break
-            completed[code]={"status":"ACQUISITION_ERROR","reason":str(exc)}
-            attempted.append({"association":code,"status":"ERROR","reason":str(exc)})
+            errors[code]={"status":"ACQUISITION_ERROR","reason":str(exc)}
+            attempted.append({"association":code,"status":"ERROR_RETRY_PENDING","reason":str(exc)})
         time.sleep(3.1)
     progress["completed"]=completed
     progress["discovery"]=discovery
