@@ -16,6 +16,11 @@ def main() -> None:
         json.loads(dataset_report_path.read_text(encoding="utf-8"))
         if dataset_report_path.exists() else {}
     )
+    openfootball_report_path = data_dir / "openfootball_global_report.json"
+    openfootball_report = (
+        json.loads(openfootball_report_path.read_text(encoding="utf-8"))
+        if openfootball_report_path.exists() else {}
+    )
     result = train_all(data_dir / "openligadb", target_ids)
     target_ids = {
         "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A",
@@ -39,7 +44,20 @@ def main() -> None:
             "attribution": "Data: Football Charts (football-charts.com), CC BY 4.0",
         },
         "target_competition_ids": sorted(target_ids),
-        "acquired_competition_ids": sorted(dataset_report.get("competitions", {}).keys()),
+        "acquired_competition_ids": sorted(set(dataset_report.get("competitions", {}).keys())
+                                           | set(openfootball_report.get("competitions", {}).keys())),
+        "football_charts_open_dataset": {
+            "competition_count": dataset_report.get("competition_count", 0),
+            "season_count": dataset_report.get("season_count", 0),
+            "source_sha256": dataset_report.get("source_sha256"),
+            "unmapped_target_competitions": dataset_report.get("unmapped_target_competitions", []),
+        },
+        "openfootball_public_domain": {
+            "competition_count": openfootball_report.get("competition_count", 0),
+            "season_count": openfootball_report.get("season_count", 0),
+            "acquired_paths": openfootball_report.get("acquired_paths", []),
+            "unmapped_target_competition_ids": openfootball_report.get("unmapped_target_competition_ids", []),
+        },
         "api_discovery": {
             "provider": api_progress.get("discovery", {}).get("provider"),
             "status_by_competition": {
