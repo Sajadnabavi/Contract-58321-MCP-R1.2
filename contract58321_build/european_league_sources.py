@@ -324,10 +324,13 @@ def acquire_all(catalog_path: Path, output_dir: Path,
         }
         of_count = sum(v.get("status") == "ACQUIRED" for v in result["openfootball"].values()
                        if isinstance(v, dict))
+        odb_count = sum(v.get("status") == "ACQUIRED_UNVERIFIED_COMPETITION_IDENTITY"
+                        for v in result.get("openligadb_acquired", {}).values())
         result["openfootball_seasons_acquired"] = of_count
+        result["openligadb_seasons_acquired"] = odb_count
         result["data_status"] = (
-            "HISTORICAL_RESULTS_AVAILABLE_NOT_YET_QUALITY_ACCEPTED" if of_count else
-            "DISCOVERY_ONLY_NO_VERIFIED_HISTORICAL_DATA"
+            "HISTORICAL_RESULTS_ACQUIRED_IDENTITY_OR_QUALITY_REVIEW_PENDING" if of_count or odb_count else
+            "DISCOVERY_ONLY_NO_HISTORICAL_DATA_ACQUIRED"
         )
         result["model_status"] = "NOT_TRAINED"
     report = {
