@@ -20,8 +20,11 @@ def sample(prefix, venue, final=(1, 1)):
     return rows
 
 def test_all_draw_routes_and_coach_states_are_extracted_without_fabricated_effect():
+    run1_home = sample("r1h","home")
+    run1_home[1]["venue"]="away"
+    run1_home[1]["team_is_home"]=False
     out=build_draw_pathway_audit(
-        run1_home_recent=sample("r1h","home"), run1_away_recent=sample("r1a","away"),
+        run1_home_recent=run1_home, run1_away_recent=sample("r1a","away"),
         run2l_home_team_home=sample("r2h","home"), run2l_away_team_away=sample("r2a","away"))
     assert out["status"]=="VERIFIED_DERIVED_DESCRIPTIVE"
     assert out["run1"]["home"]["counts"]["lead_lost_to_draw"]==5
