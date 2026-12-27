@@ -7,6 +7,8 @@ on:
     paths:
       - "contract58321_build/football_charts_competition_dataset.py"
       - "contract58321_build/openfootball_global_dataset.py"
+      - "contract58321_build/openfootball_world_competitions.py"
+      - "contract58321_build/openfootball_europe_txt.py"
       - "contract58321_build/multi_region_competition_sources.py"
       - "contract58321_build/requirements.txt"
       - "contract58321_build/contract58321_chronological_calibration.py"
@@ -43,6 +45,12 @@ jobs:
           python contract58321_build/openfootball_global_dataset.py
           --dataset-report contract58321_build/data/football_charts_global_report.json
           --api-progress contract58321_build/data/amd274_global_progress.json
+      - name: Acquire public-domain OpenFootball world competitions
+        run: >-
+          python contract58321_build/openfootball_world_competitions.py
+          --dataset-report contract58321_build/data/football_charts_global_report.json
+          --api-progress contract58321_build/data/amd274_global_progress.json
+          --football-json-report contract58321_build/data/openfootball_global_report.json
       - name: Compile historical importer and training pipeline
         run: >-
           python -m compileall -q
@@ -50,6 +58,8 @@ jobs:
           contract58321_build/contract58321_chronological_calibration.py
           contract58321_build/run_amd274_global_training.py
           contract58321_build/openfootball_global_dataset.py
+          contract58321_build/openfootball_world_competitions.py
+          contract58321_build/openfootball_europe_txt.py
       - name: Run independent historical Run1 and Run2-L diagnostics
         run: python contract58321_build/run_amd274_global_training.py
       - name: Verify release remains blocked
@@ -78,6 +88,8 @@ jobs:
             contract58321_build/data/football_charts_global_report.json \
             contract58321_build/data/openfootball_global \
             contract58321_build/data/openfootball_global_report.json \
+            contract58321_build/data/openfootball_world \
+            contract58321_build/data/openfootball_world_report.json \
             contract58321_build/data/amd274_global_progress.json \
             contract58321_build/data/amd274/global-training-diagnostics.json
           do
