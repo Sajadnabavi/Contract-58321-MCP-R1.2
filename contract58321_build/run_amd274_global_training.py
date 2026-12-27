@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from contract58321_chronological_calibration import train_all
+from historical_evidence_merge import write_json
 
 
 def _read_json(path: Path) -> dict:
