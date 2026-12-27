@@ -175,40 +175,49 @@ def _source_data_dirs(data_dir: Path) -> list[Path]:
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
 
-def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
-    rows=[]
-    for root in _source_data_dirs(data_dir):
-        for season in range(2021, 2027):
-            path = root / f"{league}-{season}.json"
-            if not path.exists():
-                continue
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            rows.extend(payload.get("matches", []))
-    # For a given league-season, prefer one provider consistently. Never blend
-    # team identifiers or duplicate fixtures across sources in the same season.
+def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB") for m in rows}
+    # Native OpenLigaDB IDs are only comparable with OpenLigaDB. Never blend
+    # them with namespaced IDs from historical public datasets.
+    if "OpenLigaDB" in providers:
+        return [dict(m) for m in rows
+                if str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")=="OpenLigaDB"]
     by_season: dict[int,list[dict[str,Any]]] = defaultdict(list)
     for match in rows:
         try:
             season=int(match.get("season") or match.get("leagueSeason"))
         except (TypeError,ValueError):
             continue
-        by_season[season].append(match)
+        by_season[season].append(dict(match))
+    selected=[]
+    for season_rows in by_season.values():
+        season_providers={str(m.get("source_provider") or m.get("provider") or "OpenFootball")
+                          for m in season_rows}
+        chosen=("FootballChartsOpenDataset" if "FootballChartsOpenDataset" in season_providers
+                else "OpenFootball" if "OpenFootball" in season_providers
+                else next(iter(season_providers)))
+        selected.extend(m for m in season_rows
+                        if str(m.get("source_provider") or m.get("provider") or "OpenFootball")==chosen)
+    return selected
+
+
+def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
+    rows=[]
+    for root in _source_data_dirs(data_dir):
+        for season in range(2021, 2027):
+            path = root / f"{league}-{season}.json"
+            if path.exists():
+                payload=json.loads(path.read_text(encoding="utf-8"))
+                rows.extend(payload.get("matches",[]))
+    chosen=_provider_consistent_rows(rows)
     matches={}
-    for season,season_rows in by_season.items():
-        providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
-                   for m in season_rows}
-        chosen=("OpenLigaDB" if "OpenLigaDB" in providers else
-                "FootballChartsOpenDataset" if "FootballChartsOpenDataset" in providers else
-                "OpenFootball" if "OpenFootball" in providers else next(iter(providers)))
-        for match in season_rows:
-            provider=str(match.get("source_provider") or match.get("provider") or "OpenLigaDB")
-            if provider != chosen:
-                continue
-            mid=str(match.get("match_id") or "")
-            if mid:
+    for match in chosen:
+        mid=str(match.get("match_id") or "")
+        if mid:
+            old=matches.get(mid)
+            if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
                 matches[mid]=match
     return sorted(matches.values(), key=lambda m: (_dt(m["kickoff"]), str(m.get("match_id"))))
-
 
 def build_examples(matches: Sequence[Mapping[str, Any]], run_id: str) -> list[dict[str, Any]]:
     histories: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -606,24 +615,12 @@ def load_history_matches(data_dir: Path, league: str,
             if path.exists():
                 payload=json.loads(path.read_text(encoding="utf-8"))
                 rows.extend(payload.get("matches",[]))
-    by_season: dict[int,list[dict[str,Any]]] = defaultdict(list)
-    for match in rows:
-        try:
-            sy=int(match.get("season") or match.get("leagueSeason"))
-        except (TypeError,ValueError):
-            continue
-        by_season[sy].append(match)
     matches={}
-    for season,season_rows in by_season.items():
-        providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
-                   for m in season_rows}
-        chosen=("OpenLigaDB" if "OpenLigaDB" in providers else
-                "FootballChartsOpenDataset" if "FootballChartsOpenDataset" in providers else
-                "OpenFootball" if "OpenFootball" in providers else next(iter(providers)))
-        for match in season_rows:
-            provider=str(match.get("source_provider") or match.get("provider") or "OpenLigaDB")
-            mid=str(match.get("match_id") or "")
-            if provider==chosen and mid:
+    for match in _provider_consistent_rows(rows):
+        mid=str(match.get("match_id") or "")
+        if mid:
+            old=matches.get(mid)
+            if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
                 matches[mid]=match
     if current_snapshot:
         for m in current_snapshot.get("matches",[]):
