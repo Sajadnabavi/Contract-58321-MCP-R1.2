@@ -248,6 +248,7 @@ def _source_data_dirs(data_dir: Path) -> list[Path]:
                 data_dir.parent/"football_charts", data_dir.parent/"football_charts_api",
                 data_dir.parent/"openfootball_europe",
                 data_dir.parent/"football_charts_global",
+                data_dir.parent/"openfootball_global",
                 data_dir.parent/"multi_region_competitions"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
@@ -258,7 +259,8 @@ def _cross_source_match_key(match: Mapping[str, Any]) -> str:
     home_id = (match.get("home_team") or {}).get("id")
     away_id = (match.get("away_team") or {}).get("id")
     if competition_id and kickoff and home_id is not None and away_id is not None:
-        return f"competition:{competition_id}|{kickoff}|{home_id}|{away_id}"
+        match_date = str(match.get("match_date") or kickoff)[:10]
+        return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}"
     return str(match.get("match_id") or "")
 
 
@@ -281,21 +283,39 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
         if mid:
             by_id[mid].append(match)
     selected=[]
-    for mid,group in by_id.items():
+    def quality(m):
+        provider=str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
+        event_complete=m.get("goal_timeline_status")=="COMPLETE"
+        has_goal_minutes=isinstance(m.get("goal_minutes"),list) and len(m.get("goal_minutes"))>0
+        priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
+                  "Football Charts Open Dataset":50,"OpenFootballJSON":45,
+                  "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
+        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
+    def choose(group):
         scores={(str((m.get("full_time_score") or {}).get("home")),
                  str((m.get("full_time_score") or {}).get("away")))
                 for m in group if m.get("finished")}
         if len(scores)>1:
+            return None
+        return max(group,key=quality)
+    for mid,group in by_id.items():
+        exact_times={
+            str(m.get("kickoff")) for m in group
+            if m.get("kickoff") and m.get("kickoff_precision") != "DATE_ONLY"
+        }
+        if len(exact_times)>1:
+            # Several exact kickoffs on the same day may be separate fixtures.
+            # Keep each exact instant separately and do not guess which one the
+            # date-only record represents.
+            for instant in sorted(exact_times):
+                exact_group=[m for m in group if str(m.get("kickoff"))==instant]
+                chosen=choose(exact_group)
+                if chosen is not None:
+                    selected.append(chosen)
             continue
-        def quality(m):
-            provider=str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
-            event_complete=m.get("goal_timeline_status")=="COMPLETE"
-            has_goal_minutes=isinstance(m.get("goal_minutes"),list) and len(m.get("goal_minutes"))>0
-            priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
-                      "Football Charts Open Dataset":50,
-                      "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
-            return (100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
-        selected.append(max(group,key=quality))
+        chosen=choose(group)
+        if chosen is not None:
+            selected.append(chosen)
     return selected
 
 def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
@@ -633,7 +653,7 @@ def train_all(data_dir: Path, selected_leagues: set[str] | None = None) -> dict[
             match=re.fullmatch(r"(.+)-(20[2][1-6])\.json",path.name)
             if match:
                 leagues.add(match.group(1))
-        for path in root.glob("*/20[2][1-6]*.json"):
+        for path in root.glob("*/*.json"):
             try:
                 payload=json.loads(path.read_text(encoding="utf-8"))
             except (OSError,ValueError):
