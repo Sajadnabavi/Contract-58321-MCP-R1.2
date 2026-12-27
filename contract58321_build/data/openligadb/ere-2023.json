@@ -1,0 +1,17 @@
+{
+  "provider": "OpenLigaDB",
+  "source_url": "https://api.openligadb.de/getmatchdata/ere/2023",
+  "retrieved_at_utc": "2026-12-27T21:52:36.109428+00:00",
+  "license": "ODbL",
+  "auth": "NONE",
+  "season": 2023,
+  "league_shortcut": "ere",
+  "match_count": 0,
+  "matches": [],
+  "limitations": [
+    "Community-maintained coverage; verify competition completeness and result quality",
+    "No guarantee of lineups, player minutes, injuries, xG, coach or tactical-event data",
+    "Retrieval timestamp is not an exact stadium T-10 snapshot",
+    "Do not infer missing scores or player-level facts"
+  ]
+}
