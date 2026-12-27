@@ -29,6 +29,8 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
         and run1.get("training_scope") == "RUN1_ALL_VENUE_LAST_5_PER_TEAM"
         and bool(run1.get("model_id"))
         and len(str(run1.get("training_sample_fingerprint") or "")) == 64
+        and all(ch in "0123456789abcdef" for ch in str(run1.get("training_sample_fingerprint") or "").lower())
+        and int(run1.get("training_sample_count") or 0) > 0
     )
     run2l_identity = (
         isinstance(run2l, dict)
@@ -36,12 +38,22 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
         and run2l.get("training_scope") == "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5"
         and bool(run2l.get("model_id"))
         and len(str(run2l.get("training_sample_fingerprint") or "")) == 64
+        and all(ch in "0123456789abcdef" for ch in str(run2l.get("training_sample_fingerprint") or "").lower())
+        and int(run2l.get("training_sample_count") or 0) > 0
     )
     run1_valid = run1_status in VALIDATED_RUN_STATUSES and run1_identity
     run2l_valid = run2l_status in VALIDATED_RUN_STATUSES and run2l_identity
     both_present = isinstance(run1, dict) and isinstance(run2l, dict)
+    model_ids_distinct = bool(
+        run1_identity and run2l_identity and run1.get("model_id") != run2l.get("model_id")
+    )
+    training_fingerprints_distinct = bool(
+        run1_identity and run2l_identity
+        and run1.get("training_sample_fingerprint") != run2l.get("training_sample_fingerprint")
+    )
+    independent_pair = run1_valid and run2l_valid and model_ids_distinct and training_fingerprints_distinct
 
-    if run1_valid and run2l_valid:
+    if independent_pair:
         pair_status = (
             "PAIRED_PRODUCTION_CANDIDATE"
             if run1_status == run2l_status == "ROLLING_ORIGIN_VALIDATED_CANDIDATE"
@@ -49,6 +61,8 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
         )
     elif run1_valid or run2l_valid:
         pair_status = "PARTIAL_VALIDATION"
+    elif run1_valid and run2l_valid:
+        pair_status = "UNVALIDATED"
     elif both_present:
         pair_status = "UNVALIDATED"
     elif run1 is not None or run2l is not None:
@@ -67,7 +81,9 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
                   "training_scope": run2l.get("training_scope") if isinstance(run2l, dict) else None,
                   "training_sample_fingerprint": run2l.get("training_sample_fingerprint") if isinstance(run2l, dict) else None,
                   "rolling_origin_validated": run2l_valid},
-        "both_runs_independently_validated": run1_valid and run2l_valid,
+        "model_ids_distinct": model_ids_distinct,
+        "training_fingerprints_distinct": training_fingerprints_distinct,
+        "both_runs_independently_validated": independent_pair,
         "production_candidate_pair": pair_status == "PAIRED_PRODUCTION_CANDIDATE",
     }
     return pair_status, audit
