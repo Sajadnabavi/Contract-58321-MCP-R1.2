@@ -272,8 +272,12 @@ def _fit(x: np.ndarray, y: np.ndarray, reg: float) -> tuple[np.ndarray, np.ndarr
     return np.column_stack([intercept, raw]), mu, sd
 
 
-def _probs(x: np.ndarray, coefficients: np.ndarray, temperature: float = 1.0) -> np.ndarray:
+def _probs(x: np.ndarray, coefficients: np.ndarray, temperature: float = 1.0,
+           calibration_bias: np.ndarray | None = None) -> np.ndarray:
     z = np.column_stack([np.ones(len(x)), x]) @ coefficients.T
+    if calibration_bias is not None:
+        z = z / temperature + calibration_bias.reshape(1,3)
+        return _softmax(z)
     return _softmax(z / temperature)
 
 
@@ -315,7 +319,7 @@ def _bootstrap_delta(y: np.ndarray, model: np.ndarray, baseline: np.ndarray,
 
 
 def _select_model(train: Sequence[Mapping[str, Any]],
-                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray]:
+                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray]:
     xtr=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in train],dtype=float)
     ytr=np.asarray([e["label"] for e in train],dtype=int)
     xv=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in valid],dtype=float)
@@ -323,12 +327,23 @@ def _select_model(train: Sequence[Mapping[str, Any]],
     candidates=[]
     for reg in (0.001,0.01,0.1,1.0,10.0):
         coef,_,_=_fit(xtr,ytr,reg)
-        best_t=min((0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0),
-                   key=lambda t:_metrics(yv,_probs(xv,coef,t))["log_loss"])
-        pv=_probs(xv,coef,best_t)
-        candidates.append((_metrics(yv,pv)["log_loss"],reg,best_t,coef))
-    _,reg,temp,coef=min(candidates,key=lambda x:x[0])
-    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr)
+        for temp in (0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0):
+            z=(np.column_stack([np.ones(len(xv)),xv]) @ coef.T)/temp
+            def bias_objective(bias):
+                p=_softmax(z+bias.reshape(1,3))
+                loss=-np.mean(np.log(np.clip(p[np.arange(len(yv)),yv],1e-12,1.0)))
+                loss += 0.05*np.sum(bias**2)
+                one=np.zeros_like(p);one[np.arange(len(yv)),yv]=1.0
+                grad=np.mean(p-one,axis=0)+0.1*bias
+                return loss,grad
+            fitted=minimize(bias_objective,np.zeros(3),jac=True,method="BFGS",
+                            options={"maxiter":300,"gtol":1e-8})
+            bias=fitted.x
+            pv=_softmax(z+bias.reshape(1,3))
+            val_loss=_metrics(yv,pv)["log_loss"]
+            candidates.append((val_loss,reg,temp,coef,bias))
+    _,reg,temp,coef,bias=min(candidates,key=lambda x:x[0])
+    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias
 
 
 def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
@@ -340,10 +355,10 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         hold=[e for e in examples if e["season"] == holdout_season]
         if min(len(train),len(valid),len(hold)) < 100:
             continue
-        coef,reg,temp,base_freq=_select_model(train,valid)
+        coef,reg,temp,base_freq,bias=_select_model(train,valid)
         xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
         yh=np.asarray([e["label"] for e in hold],dtype=int)
-        ph=_probs(xh,coef,temp)
+        ph=_probs(xh,coef,temp,bias)
         pbase=np.tile(base_freq,(len(yh),1))
         mm=_metrics(yh,ph); bm=_metrics(yh,pbase)
         folds.append({
@@ -351,7 +366,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "train_seasons":[2021,holdout_season-2],
             "validation_season":holdout_season-1,
             "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
-            "regularization":reg,"temperature":temp,
+            "regularization":reg,"temperature":temp,"validation_class_bias":bias.tolist(),
             "baseline":bm,"model":mm,
             "holdout_start_utc":min(e["kickoff"] for e in hold),
             "holdout_end_utc":max(e["kickoff"] for e in hold),
@@ -377,11 +392,11 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
     if min(len(production_train),len(production_valid)) < 100:
         return {"status":"BLOCKED_INSUFFICIENT_PRODUCTION_TRAIN_VALIDATION",
                 "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci}}
-    coef,reg,temp,base_freq=_select_model(production_train,production_valid)
+    coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
     # Coefficients are transformed back to raw feature space inside _fit.
     coeff_map={}
     for i,cls in enumerate(CLASSES):
-        coeff_map[cls]={"__intercept__":float(coef[i,0]/temp)}
+        coeff_map[cls]={"__intercept__":float(coef[i,0]/temp+bias[i])}
         for j,key in enumerate(FEATURE_KEYS):
             coeff_map[cls][key]=float(coef[i,j+1]/temp)
     training_end=max(e["kickoff"] for e in production_train)
