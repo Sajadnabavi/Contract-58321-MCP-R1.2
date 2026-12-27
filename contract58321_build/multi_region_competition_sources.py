@@ -337,7 +337,8 @@ def acquire_batch(
         )(str(value.get("season") if isinstance(value, dict) else value))
     )
     return {
-        "status": "ACQUISITION_BATCH_EXECUTED",
+        "status": stop_reason or "ACQUISITION_BATCH_EXECUTED",
+        "stop_reason": stop_reason,
         "discovery": discovery,
         "attempted": attempted,
         "completed_count": len(completed),
