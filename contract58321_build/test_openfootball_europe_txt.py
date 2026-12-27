@@ -100,3 +100,19 @@ Sun Aug 18 2024
     match=parse_football_txt(source,"AL","2024-25","https://source.example/al1.txt")["matches"][0]
     assert match["goal_timeline_status"]=="COMPLETE"
     assert match["goals"]==[]
+
+
+
+def test_openfootball_txt_accepts_bracketed_scorer_lines_and_curly_apostrophes():
+    source="""= Czech Republic | First League 2024/25
+Sat Aug 10 2024
+  Home FC 2-1 (1-0) Away FC
+    [Home Scorer 12’, Home Scorer 90+2’; Away Scorer 70’]
+"""
+    match=parse_football_txt(source,"CZ","2024-25","https://source.example/cz1.txt")["matches"][0]
+    assert match["goal_timeline_status"]=="COMPLETE"
+    assert match["goals"]==[
+        {"matchMinute":12,"scoreTeam1":1,"scoreTeam2":0},
+        {"matchMinute":70,"scoreTeam1":1,"scoreTeam2":1},
+        {"matchMinute":92,"scoreTeam1":2,"scoreTeam2":1},
+    ]
