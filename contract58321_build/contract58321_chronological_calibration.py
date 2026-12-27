@@ -686,9 +686,6 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         "regularization":reg,"temperature":temp,
         "feature_keys":list(FEATURE_KEYS),
         "feature_imputation_values":imputation_values,
-        "all_missing_training_features":[key for key,value in imputation_values.items() if not any(
-            e["features"].get(key) is not None for e in (production_train if production_ready else examples)
-        )],
         "baseline_holdout":bm,"model_holdout":mm,
         "bootstrap_delta":ci,"rolling_folds":folds,
         "coefficients":final_coeff_map,
