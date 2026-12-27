@@ -249,6 +249,7 @@ def _source_data_dirs(data_dir: Path) -> list[Path]:
                 data_dir.parent/"openfootball_europe",
                 data_dir.parent/"football_charts_global",
                 data_dir.parent/"openfootball_global",
+                data_dir.parent/"openfootball_world",
                 data_dir.parent/"multi_region_competitions"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
