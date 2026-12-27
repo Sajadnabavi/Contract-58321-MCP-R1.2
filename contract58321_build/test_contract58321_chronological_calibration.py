@@ -1,4 +1,6 @@
-from contract58321_chronological_calibration import build_examples, FEATURE_KEYS
+from contract58321_chronological_calibration import (
+    build_examples, build_fixture_features, predict_candidate, FEATURE_KEYS,
+)
 
 
 def _events(h, a):
@@ -62,3 +64,40 @@ def test_draw_event_features_are_explicit_and_team_perspective_specific():
     # Both sides equalize once in each of the five prior matches.
     assert rows[0]["features"]["home_equalizers_per_match"]==1.0
     assert rows[0]["features"]["away_equalizers_per_match"]==1.0
+
+def test_live_fixture_features_use_only_pre_kickoff_history():
+    matches=[]
+    for day in range(1,7):
+        matches.extend([
+            _match(day,day*10+1,1,2,2,1),
+            _match(day,day*10+2,3,4,1,0),
+            _match(day,day*10+3,5,6,0,0),
+        ])
+    # The day-six results are not available before its kickoff; the fixture
+    # cutoff is after day six, so only days one through six may be consumed.
+    got=build_fixture_features(matches,1,2,"2021-08-07T12:00:00Z",2021,"RUN1")
+    assert got is not None
+    assert got["home_season_matches"]==6
+    assert got["away_season_matches"]==6
+    assert set(got)==set(FEATURE_KEYS)
+
+
+def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
+    coeff={cls:{"__intercept__":0.0,**{k:0.0 for k in FEATURE_KEYS}} for cls in ("1","X","2")}
+    model={
+        "status":"CALIBRATED_RESULTS_ONLY_CANDIDATE","model_id":"fixture-test",
+        "training_end_utc":"2024-12-31T23:59:59Z",
+        "holdout_start_utc":"2026-01-01T00:00:00Z",
+        "holdout_end_utc":"2026-12-20T23:59:59Z",
+        "feature_keys":list(FEATURE_KEYS),"coefficients":coeff,
+        "model_holdout":{"brier":0.5,"log_loss":1.0},
+        "release_reason":"results-only test",
+    }
+    registry={"models":{"bl1":{"RUN1":model}}}
+    features={k:0.0 for k in FEATURE_KEYS}
+    blocked=predict_candidate(registry,"bl1","RUN1",features,"2026-12-20T23:00:00Z")
+    assert blocked["status"]=="BLOCKED_HOLDOUT_NOT_BEFORE_FIXTURE"
+    allowed=predict_candidate(registry,"bl1","RUN1",features,"2026-12-28T12:00:00Z")
+    assert allowed["status"]=="EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+    assert allowed["release_authorized"] is False
+    assert abs(sum(allowed["probabilities"].values())-1.0)<1e-12
