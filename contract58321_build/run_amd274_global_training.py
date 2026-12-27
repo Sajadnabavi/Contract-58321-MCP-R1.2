@@ -11,6 +11,48 @@ from contract58321_chronological_calibration import train_all
 from historical_evidence_merge import write_json
 
 
+VALIDATED_RUN_STATUSES = {
+    "ROLLING_ORIGIN_VALIDATED_CANDIDATE",
+    "ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY",
+}
+
+
+def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
+    """Classify paired runs by validation outcome, not mere key presence."""
+    run1 = diagnostic.get("RUN1")
+    run2l = diagnostic.get("RUN2L")
+    run1_status = run1.get("status") if isinstance(run1, dict) else None
+    run2l_status = run2l.get("status") if isinstance(run2l, dict) else None
+    run1_valid = run1_status in VALIDATED_RUN_STATUSES
+    run2l_valid = run2l_status in VALIDATED_RUN_STATUSES
+    both_present = isinstance(run1, dict) and isinstance(run2l, dict)
+
+    if run1_valid and run2l_valid:
+        pair_status = (
+            "PAIRED_PRODUCTION_CANDIDATE"
+            if run1_status == run2l_status == "ROLLING_ORIGIN_VALIDATED_CANDIDATE"
+            else "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY"
+        )
+    elif run1_valid or run2l_valid:
+        pair_status = "PARTIAL_VALIDATION"
+    elif both_present:
+        pair_status = "UNVALIDATED"
+    elif run1 is not None or run2l is not None:
+        pair_status = "PARTIAL"
+    else:
+        pair_status = "NO_RUNS"
+
+    audit = {
+        "RUN1": {"present": isinstance(run1, dict), "status": run1_status,
+                 "rolling_origin_validated": run1_valid},
+        "RUN2L": {"present": isinstance(run2l, dict), "status": run2l_status,
+                  "rolling_origin_validated": run2l_valid},
+        "both_runs_independently_validated": run1_valid and run2l_valid,
+        "production_candidate_pair": pair_status == "PAIRED_PRODUCTION_CANDIDATE",
+    }
+    return pair_status, audit
+
+
 def _read_json(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -57,18 +99,15 @@ def main() -> None:
     )
 
     model_diagnostics = {}
-    pair_counts = {"PAIRED": 0, "PARTIAL": 0, "NO_RUNS": 0}
+    pair_counts = {key: 0 for key in ("PAIRED_PRODUCTION_CANDIDATE", "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY", "PARTIAL_VALIDATION", "UNVALIDATED", "PARTIAL", "NO_RUNS")}
     for competition_id in sorted(target_ids):
         diagnostic = dict(models.get(competition_id, {
             "status": "NOT_TRAINED_NO_ACQUIRED_HISTORICAL_ROWS"
         }))
-        has_run1 = "RUN1" in diagnostic
-        has_run2l = "RUN2L" in diagnostic
-        pair_status = "PAIRED" if has_run1 and has_run2l else (
-            "PARTIAL" if has_run1 or has_run2l else "NO_RUNS"
-        )
+        pair_status, pair_audit = classify_run_pair(diagnostic)
         pair_counts[pair_status] += 1
         diagnostic["run_pair_status"] = pair_status
+        diagnostic["run_pair_validation"] = pair_audit
         model_diagnostics[competition_id] = diagnostic
 
     dataset_seasons = dataset_report.get("competitions", {}) or {}
@@ -232,8 +271,16 @@ def main() -> None:
     print(json.dumps({
         "status": output["status"],
         "acquired_competitions": len(output["acquired_competition_ids"]),
+        "run_outputs_present": sum(
+            isinstance(value.get("RUN1"), dict) and isinstance(value.get("RUN2L"), dict)
+            for value in output["model_diagnostics"].values()
+        ),
         "trained_competitions": sum(
-            "RUN1" in value and "RUN2L" in value
+            value["run_pair_validation"]["both_runs_independently_validated"]
+            for value in output["model_diagnostics"].values()
+        ),
+        "independently_validated_pairs": sum(
+            value["run_pair_validation"]["both_runs_independently_validated"]
             for value in output["model_diagnostics"].values()
         ),
         "release_authorized": False,
