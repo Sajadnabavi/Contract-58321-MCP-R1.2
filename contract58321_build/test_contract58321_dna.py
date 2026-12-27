@@ -79,3 +79,17 @@ def test_dna_rejects_duplicate_match_ids_and_short_samples():
     p=build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
         run1_home=rows("h",n=4),run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c"))
     assert p["run1"]["home_all_venue"]["status"]=="UNKNOWN_INSUFFICIENT_SAMPLE"
+
+
+def test_run2l_rejects_wrong_venue_and_post_kickoff_rows():
+    wrong_venue=rows("wrong","away")
+    with pytest.raises(DNAEvidenceError):
+        build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+            run1_home=rows("h"),run1_away=rows("a","away"),
+            run2l_home_home=wrong_venue,run2l_away_away=rows("b","away"))
+    future=rows("future")
+    future[0]["date"]="2026-12-29T00:00:00+00:00"
+    with pytest.raises(DNAEvidenceError):
+        build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+            run1_home=future,run1_away=rows("a","away"),
+            run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
