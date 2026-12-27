@@ -100,3 +100,51 @@ def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
     assert allowed["status"]=="EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
     assert allowed["release_authorized"] is False
     assert abs(sum(allowed["probabilities"].values())-1.0)<1e-12
+
+
+
+def test_nested_competition_history_loads_and_deduplicates_across_free_sources(tmp_path):
+    import json
+    from contract58321_chronological_calibration import load_history_matches, _load_matches
+
+    data = tmp_path / "data"
+    global_root = data / "football_charts_global" / "ENG_L2"
+    api_root = data / "multi_region_competitions" / "ENG_L2"
+    global_root.mkdir(parents=True)
+    api_root.mkdir(parents=True)
+    common = {
+        "competition_id": "ENG_L2",
+        "kickoff": "2025-08-01T14:00:00+00:00",
+        "home_team": {"id": 101, "name": "Club A"},
+        "away_team": {"id": 202, "name": "Club B"},
+        "finished": True,
+        "full_time_score": {"home": 2, "away": 1},
+    }
+    dataset_match = {
+        **common,
+        "match_id": "dataset-match-1",
+        "source_provider": "Football Charts Open Dataset",
+        "goal_minutes": [12, 55, 88],
+        "goal_timeline_status": "GOAL_MINUTES_COMPLETE_SIDE_UNKNOWN",
+    }
+    api_match = {
+        **common,
+        "match_id": "api-match-1",
+        "source_provider": "FootballChartsAPI",
+        "first_goal_minute": 12,
+        "goal_timeline_status": "PARTIAL_FIRST_GOAL_ONLY",
+    }
+    for root, payload in (
+        (global_root, {"competition_id": "ENG_L2", "matches": [dataset_match]}),
+        (api_root, {"competition_id": "ENG_L2", "matches": [api_match]}),
+    ):
+        (root / "2025-2026.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    loaded = _load_matches(data / "openligadb", "ENG_L2")
+    assert len(loaded) == 1
+    assert loaded[0]["source_provider"] == "Football Charts Open Dataset"
+    assert loaded[0]["goal_minutes"] == [12, 55, 88]
+
+    history = load_history_matches(data / "openligadb", "ENG_L2")
+    assert len(history) == 1
+    assert history[0]["competition_id"] == "ENG_L2"
