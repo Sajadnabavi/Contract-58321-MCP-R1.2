@@ -125,11 +125,16 @@ def _event_metrics(row: Mapping[str, Any]) -> dict[str, float] | None:
     expected = (int(row["gf"]), int(row["ga"])) if row["venue"] == "home" else (int(row["ga"]), int(row["gf"]))
     if previous != expected:
         return None
+    final_diff = expected[0] - expected[1]
+    if lead_active and final_diff > 0:
+        lead_protected += 1
     return {
         "equalizers": float(equalizers),
         "late_equalizers": float(late),
-        "lead_opportunity": float(had_lead),
-        "lead_protected": float(had_lead and int(row["gf"]) > int(row["ga"])),
+        "lead_opportunity": float(lead_opportunities),
+        "lead_protected": float(lead_protected),
+        "trailing_episodes": float(trailing_episodes),
+        "equalized_episodes": float(equalized_episodes),
         "transitions": float(transitions),
         "draw_time_fraction": draw_minutes / 90.0,
         "lead_time_fraction": lead_minutes / 90.0,
