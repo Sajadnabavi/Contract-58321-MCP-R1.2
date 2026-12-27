@@ -346,12 +346,34 @@ def main() -> None:
         from build_multi_region_registry import build_source_registry
         catalog_path.parent.mkdir(parents=True, exist_ok=True)
         catalog_path.write_text(json.dumps(build_source_registry(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    result = acquire_batch(catalog_path, Path(args.data_dir), Path(args.progress), args.budget)
+    progress_path = Path(args.progress)
+    try:
+        result = acquire_batch(catalog_path, Path(args.data_dir), progress_path, args.budget)
+    except Exception as exc:
+        progress_path.parent.mkdir(parents=True, exist_ok=True)
+        progress = (
+            json.loads(progress_path.read_text(encoding="utf-8"))
+            if progress_path.exists() else {"completed": {}, "daily_usage": {}}
+        )
+        progress.update({
+            "discovery_status": "SOURCE_ERROR_RETRY_PENDING",
+            "source_error": str(exc),
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "authentication_mode": "FREE_API_KEY" if API_KEY else "NO_KEY",
+            "daily_limit": DAILY_LIMIT,
+        })
+        progress_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        result = {
+            "status": "SOURCE_ERROR_RETRY_PENDING",
+            "attempted": [],
+            "completed_count": len(progress.get("completed", {})),
+            "pending_count": None,
+        }
     print(json.dumps({
         "status": result["status"],
-        "attempted": result["attempted"],
-        "completed_count": result["completed_count"],
-        "pending_count": result["pending_count"],
+        "attempted": result.get("attempted", []),
+        "completed_count": result.get("completed_count", 0),
+        "pending_count": result.get("pending_count"),
         "daily_requests_used_today": result.get("daily_requests_used_today"),
     }, ensure_ascii=False))
 
