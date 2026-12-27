@@ -22,6 +22,9 @@ from contract58321_opponent_strength import (
     team_form_strength_summary, asof_league_context,
 )
 from contract58321_strength_draw_audit import goal_timeline_metrics
+from contract58321_chronological_calibration import (
+    load_history_matches, build_fixture_features, predict_candidate,
+)
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -124,9 +127,18 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
-        home = team_form(snapshot, home_team_id, kickoff.isoformat())
-        away = team_form(snapshot, away_team_id, kickoff.isoformat())
+        history_matches = load_history_matches(
+            Path(__file__).resolve().parent / "data" / "openligadb",
+            league_shortcut, snapshot)
+        history_snapshot = dict(snapshot)
+        history_snapshot["matches"] = history_matches
+        history_snapshot["match_count"] = len(history_matches)
+        home = team_form(history_snapshot, home_team_id, kickoff.isoformat())
+        away = team_form(history_snapshot, away_team_id, kickoff.isoformat())
         source_rows = [snapshot]
+        history_seasons = sorted({int(m.get("season") or m.get("leagueSeason"))
+                                  for m in history_matches
+                                  if m.get("season") or m.get("leagueSeason")})
     elif provider == "football-data":
         home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
         away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
@@ -170,8 +182,40 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r2_home = _expected_goals(h2, a2)
     r2_away = _expected_goals(a2, h2)
 
+    amd272_run1_features = (
+        build_fixture_features(history_matches, home_team_id, away_team_id,
+                               kickoff.isoformat(), int(season), "RUN1")
+        if provider == "openligadb" else None
+    )
+    amd272_run2l_features = (
+        build_fixture_features(history_matches, home_team_id, away_team_id,
+                               kickoff.isoformat(), int(season), "RUN2L")
+        if provider == "openligadb" else None
+    )
+    registry_path = Path(__file__).resolve().parent / "data" / "amd272" / "calibration-candidate.json"
+    try:
+        calibration_registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        calibration_registry = None
+    amd272_run1_candidate = (
+        predict_candidate(calibration_registry, str(league_shortcut), "RUN1",
+                          amd272_run1_features, kickoff.isoformat())
+        if calibration_registry and amd272_run1_features else
+        {"status": "BLOCKED_NO_FROZEN_CALIBRATION_REGISTRY"}
+    )
+    amd272_run2l_candidate = (
+        predict_candidate(calibration_registry, str(league_shortcut), "RUN2L",
+                          amd272_run2l_features, kickoff.isoformat())
+        if calibration_registry and amd272_run2l_features else
+        {"status": "BLOCKED_NO_FROZEN_CALIBRATION_REGISTRY"}
+    )
     amd272_strength_draw = {
         "amendment": "AMD272",
+        "historical_training_seasons_available": history_seasons if provider == "openligadb" else [],
+        "run1_calibrated_results_only_candidate": amd272_run1_candidate,
+        "run2l_calibrated_results_only_candidate": amd272_run2l_candidate,
+        "run1_feature_coverage": "AVAILABLE" if amd272_run1_features else "UNKNOWN",
+        "run2l_feature_coverage": "AVAILABLE" if amd272_run2l_features else "UNKNOWN",
         "league_home_advantage_context": (
             asof_league_context(snapshot.get("matches", []), kickoff.isoformat())
             if provider == "openligadb" else
@@ -201,7 +245,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     }
     # AMD269: derive league/team DNA separately for each run. No forecast effect
     # is allowed unless a frozen chronological coefficient registry is supplied.
-    league_matches = snapshot.get("matches", []) if provider == "openligadb" else []
+    league_matches = history_snapshot.get("matches", []) if provider == "openligadb" else []
     dna_package = build_dna_package(
         kickoff_utc=kickoff.isoformat(),
         run1_home=h1, run1_away=a1,
@@ -244,6 +288,12 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
                     "kickoff_utc": kickoff.isoformat()},
         "sources": source_rows,
+        "historical_evidence": {
+            "provider": "OpenLigaDB" if provider == "openligadb" else provider,
+            "seasons_available": history_seasons if provider == "openligadb" else [],
+            "match_rows_available": len(history_matches) if provider == "openligadb" else None,
+            "lineage_policy": "Each match retains its own season-specific source URL and match ID.",
+        },
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "estimated_parameters": {
