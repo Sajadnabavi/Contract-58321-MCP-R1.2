@@ -42,3 +42,16 @@ The five new unit tests for sample isolation, draw UNKNOWN handling, and calibra
 6. Run full CI, replay real historical fixtures, verify no regressions, merge and deploy.
 
 **No calibrated accuracy improvement, full contract execution, or production release is claimed by AMD272.**
+
+
+## AMD272 incremental implementation (2026-12-27)
+
+The OpenLigaDB adapter now preserves historical opponent IDs and raw goal-event score timelines. Run1 is constrained to the latest five all-venue fixtures; Run2-L independently uses the latest five home-only / away-only fixtures.
+
+A new as-of opponent-strength module computes each opponent's points-per-match percentile using only completed league matches strictly before the historical fixture kickoff. Fewer than five prior matches means UNKNOWN. League home-goal advantage and each team's recent results strength are also derived as separate numeric diagnostics. These values are not applied as forecast coefficients because no chronological out-of-sample coefficient artifact has yet been trained and accepted.
+
+Where the provider goal timeline is complete and reconciles exactly to the final score, the draw audit derives team-specific equalizer events, late equalizer events, score-state transitions and lead-protection / lead-loss rates. Chance access/conversion denominators, draw time-in-state persistence and late-event hazard exposure remain UNKNOWN; they are not inferred from goals alone.
+
+The free sync workflow now requests 2021–2026 OpenLigaDB snapshots for bl1/bl2 and attempts a non-force rebase before pushing snapshots to avoid races with concurrent source commits. Acquisition success and complete historical coverage still require workflow evidence.
+
+**Release boundary remains unchanged:** final 1X2 and Double Chance are BLOCKED. This patch is not a calibrated model and is not deployed.
