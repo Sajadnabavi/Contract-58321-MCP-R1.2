@@ -5,9 +5,10 @@
 The catalogue contains all 55 UEFA member associations. The intended scope is the men's senior domestic top division. Liechtenstein is explicitly `NO_DOMESTIC_LEAGUE` and is not assigned a fabricated competition.
 
 The source map is complete at the repository level:
-- `openfootball/europe`: 47 European association directories, including Liechtenstein's cup-only directory.
+- `openfootball/europe`: 47 country directories; 45 have top-flight Football.TXT seasons. Bosnia has no top-flight file in this repository; Liechtenstein's directory is cup-only.
 - `openfootball/world`: Israel and Kazakhstan top-flight files.
-- `openfootball/football.json`: the six remaining associations not present in the Europe text repository (Austria, Belgium, England, Germany, Italy, Spain), plus overlapping leagues.
+- `openfootball/football.json`: 13 association feeds, including the six remaining established top-flight feeds not present in the Europe text repository (Austria, Belgium, England, Germany, Italy, Spain), plus overlapping leagues.
+- Bosnia and Herzegovina is explicitly searched through OpenLigaDB and the Football Charts API; it is not counted as acquired until a verified top-flight result set is returned.
 - Football Charts CC BY 4.0 open dataset: current historical top-flight coverage for 30 countries, used where it provides the richer result/timestamp record.
 - OpenLigaDB: free results/fixtures for the native leagues that actually exist in its current catalogue.
 - Football Charts no-key REST: incremental current-season personal/research acquisition, strictly capped at one league catalogue request plus 24 results requests per daily batch.
