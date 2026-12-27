@@ -66,3 +66,11 @@ def test_training_discovers_every_local_league_and_blocks_openfootball_live_iden
     assert set(got["models"])=={"PL","de"}
     assert got["models"]["PL"]["RUN1"]["live_identity_verified"] is True
     assert got["models"]["de"]["RUN1"]["live_identity_verified"] is False
+
+
+
+def test_openfootball_legacy_score_array_is_full_time_result():
+    payload={"matches":[{"date":"2024-08-01","team1":"A","team2":"B","score":[3,2]}]}
+    got=normalize_openfootball(payload,"xx","xx",2024,"https://source.example")
+    assert got["matches"][0]["finished"] is True
+    assert got["matches"][0]["full_time_score"] == {"home":3,"away":2}
