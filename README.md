@@ -87,3 +87,10 @@ The fixture execution route is now native-first. The GitHub issue queue `.github
 The existing Render handoff workflow has also been changed so the native OpenLigaDB execution runs first. Render is attempted only afterward as an optional comparison; missing credentials, DNS/connect errors, timeouts, authentication failures, and server errors cannot cancel the already attempted native execution.
 
 **Forecast boundary:** the no-secret queue executes the real-results AMD257 score baseline when OpenLigaDB provides enough eligible history. It is not the full AMD263 four-engine tactical execution. It must not invent a fixture, fabricate missing player/tactical inputs, or label partial evidence as full-contract acceptance. If no fixture is supplied/resolvable or source history is insufficient, it returns an explicit unresolved/partial result instead of false probabilities.
+
+
+## AMD271 — Evidence-based draw-class weighting in BOTH runs (mandatory)
+
+The normative additive contract is registered at `contract58321_build/AMD271_DRAW_CLASS_WEIGHTING_AND_DUAL_RUN_PATHWAY.md`. Every future fixture prediction MUST independently reconstruct and numerically consume the full draw pathways in Run1 and clean-room Run2-L: draw persistence, equalizer access and conversion, lead protection, draw recovery, late equalizer hazard, score-state transitions, and the complete k-k draw-score distribution. Run2-L must rebuild its evidence, features, parameters, priors, RNG and execution identity after Run1 Freeze; it cannot inherit Run1 draw weights or intermediate state. No arbitrary draw multiplier or forced draw is permitted. Evidence, sample size, uncertainty, source lineage, engine consumption, sensitivity, and chronological calibration must be reported. Existing AMD249 and all earlier/later gates remain mandatory; missing evidence/calibration means NOT EXECUTED / UNKNOWN and no qualified Double Chance release.
+
+**Status: NORMATIVE AMENDMENT REGISTERED; RUNTIME IMPLEMENTATION / NUMERICAL CONSUMPTION / CALIBRATION NOT YET VERIFIED.** Registration does not claim that production code or a real fixture has passed AMD271.
