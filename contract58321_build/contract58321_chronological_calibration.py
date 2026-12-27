@@ -575,6 +575,8 @@ def _select_model(train: Sequence[Mapping[str, Any]],
                 return loss,grad
             fitted=minimize(bias_objective,np.zeros(3),jac=True,method="BFGS",
                             options={"maxiter":300,"gtol":1e-8})
+            if not fitted.success or not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x)):
+                raise RuntimeError(f"validation calibration optimizer failed: {fitted.message}")
             bias=fitted.x
             pv=_softmax(z+bias.reshape(1,3))
             val_loss=_metrics(yv,pv)["log_loss"]
