@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from openfootball_europe_txt import LICENSE, parse_football_txt
+from historical_evidence_merge import merge_season_snapshot, merge_competition_report, write_json
 
 TREE_URL = "https://api.github.com/repos/openfootball/world/git/trees/master?recursive=1"
 RAW_BASE = "https://raw.githubusercontent.com/openfootball/world/master"
@@ -208,13 +209,14 @@ def acquire(
             folder = output_dir / competition_id
             folder.mkdir(parents=True, exist_ok=True)
             target = folder / f"{season_text}.json"
-            target.write_text(
-                json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
+            merged_snapshot = merge_season_snapshot(target, snapshot)
+            write_json(target, merged_snapshot)
             acquired.setdefault(competition_id, {})[season_text] = {
                 "status": "ACQUIRED",
-                "match_count": snapshot["match_count"],
+                "match_count": merged_snapshot["match_count"],
+                "snapshot_match_count": snapshot["match_count"],
+                "preserved_older_rows": merged_snapshot["preserved_older_rows"],
+                "updated_existing_rows": merged_snapshot["updated_existing_rows"],
                 "completed_count": snapshot["completed_count"],
                 "goal_timeline_complete_count": snapshot["goal_timeline_complete_count"],
                 "source_file_sha256": source_sha256,
@@ -239,6 +241,9 @@ def acquire(
             for (cid, year), provider in sorted(excluded.items())
             if cid in set(CODE_TO_COMPETITION.values())
         ],
+        "covered_by_other_sources": sorted({
+            cid for cid, _ in excluded if cid in set(CODE_TO_COMPETITION.values())
+        }),
         "target_competition_ids": sorted(set(CODE_TO_COMPETITION.values())),
         "unmapped_target_competition_ids": sorted(
             set(CODE_TO_COMPETITION.values()) - set(acquired) -
@@ -277,8 +282,8 @@ def main() -> None:
             "release_authorized": False,
         }
     report_path = Path(args.report)
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    result = merge_competition_report(report_path, result)
+    write_json(report_path, result)
     print(json.dumps({
         "competition_count": result["competition_count"],
         "season_count": result["season_count"],
