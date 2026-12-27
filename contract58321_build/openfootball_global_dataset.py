@@ -195,7 +195,7 @@ def normalize_file(
 
 
 def _season_start(value: Any) -> int | None:
-    match = re.match(r"(20\\d{2})", str(value or ""))
+    match = re.match(r"(20\d{2})", str(value or ""))
     return int(match.group(1)) if match else None
 
 
