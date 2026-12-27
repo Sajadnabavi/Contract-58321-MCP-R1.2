@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: amd272-strength-draw-root-correction
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -62,6 +62,10 @@ jobs:
           contract58321_build/openfootball_world_competitions.py
           contract58321_build/openfootball_europe_txt.py
           contract58321_build/historical_evidence_merge.py
+      - name: Run AMD275 independent-pair regression tests
+        env:
+          PYTHONPATH: contract58321_build
+        run: python -m pytest -q contract58321_build/test_run_amd274_global_training.py
       - name: Run independent historical Run1 and Run2-L diagnostics
         run: python contract58321_build/run_amd274_global_training.py
       - name: Verify release remains blocked
