@@ -392,6 +392,110 @@ def train_all(data_dir: Path) -> dict[str, Any]:
     return result
 
 
+def build_fixture_features(matches: Sequence[Mapping[str, Any]], home_team_id: int | str,
+                            away_team_id: int | str, kickoff_utc: str,
+                            season: int, run_id: str) -> dict[str, float] | None:
+    """Build live fixture features with the same strict pre-kickoff engine."""
+    cutoff=_dt(kickoff_utc)
+    histories: dict[str,list[dict[str,Any]]] = defaultdict(list)
+    season_histories: dict[str,list[dict[str,Any]]] = defaultdict(list)
+    stats: dict[str,dict[str,float]] = defaultdict(lambda:{"played":0.0,"points":0.0,"gf":0.0,"ga":0.0})
+    league_state={"played":0.0,"home_goals":0.0,"away_goals":0.0,"home_wins":0.0,"draws":0.0}
+    prepared=[]
+    for m in matches:
+        score=_valid_score(m)
+        if score is None or not m.get("kickoff"):
+            continue
+        try:
+            when=_dt(m["kickoff"])
+            if when >= cutoff:
+                continue
+            hid=str(m["home_team"]["id"]); aid=str(m["away_team"]["id"])
+            sy=int(m.get("season") or m.get("leagueSeason") or when.year)
+        except (KeyError,TypeError,ValueError):
+            continue
+        prepared.append((when,sy,hid,aid,score[0],score[1],m))
+    prepared.sort(key=lambda x:x[0])
+    i=0
+    while i<len(prepared):
+        when=prepared[i][0]; group=[]
+        while i<len(prepared) and prepared[i][0]==when:
+            group.append(prepared[i]); i+=1
+        for _,sy,hid,aid,hg,ag,m in group:
+            hr=_team_row(m,"home"); ar=_team_row(m,"away")
+            histories[hid].append(hr); histories[aid].append(ar)
+            season_histories[str(sy)+":"+hid].append(hr)
+            season_histories[str(sy)+":"+aid].append(ar)
+            stats[hid]["played"]+=1; stats[aid]["played"]+=1
+            stats[hid]["gf"]+=hg; stats[hid]["ga"]+=ag
+            stats[aid]["gf"]+=ag; stats[aid]["ga"]+=hg
+            if hg>ag: stats[hid]["points"]+=3; league_state["home_wins"]+=1
+            elif hg<ag: stats[aid]["points"]+=3
+            else:
+                stats[hid]["points"]+=1; stats[aid]["points"]+=1; league_state["draws"]+=1
+            league_state["played"]+=1
+            league_state["home_goals"]+=hg; league_state["away_goals"]+=ag
+    return _features(histories,season_histories,stats,league_state,
+                     str(home_team_id),str(away_team_id),season,run_id)
+
+
+def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
+                      features: Mapping[str, float], kickoff_utc: str) -> dict[str, Any]:
+    """Apply a frozen results-only candidate only after its untouched holdout ends."""
+    cutoff=_dt(kickoff_utc)
+    model=(registry.get("models") or {}).get(league,{}).get(run_id,{})
+    if model.get("status") != "CALIBRATED_RESULTS_ONLY_CANDIDATE":
+        return {"status":"BLOCKED_NO_ACCEPTED_CHRONOLOGICAL_CANDIDATE",
+                "model_status":model.get("status","MISSING")}
+    if _dt(model["holdout_end_utc"]) >= cutoff:
+        return {"status":"BLOCKED_HOLDOUT_NOT_BEFORE_FIXTURE",
+                "holdout_end_utc":model["holdout_end_utc"]}
+    keys=model.get("feature_keys") or list(FEATURE_KEYS)
+    if set(keys) != set(FEATURE_KEYS) or any(k not in features for k in keys):
+        return {"status":"BLOCKED_FEATURE_SCHEMA_MISMATCH"}
+    coeff=model.get("coefficients") or {}
+    logits={}
+    for cls in CLASSES:
+        mapping=coeff.get(cls) or {}
+        if set(mapping) != set(keys) | {"__intercept__"}:
+            return {"status":"BLOCKED_COEFFICIENT_SCHEMA_MISMATCH"}
+        logits[cls]=float(mapping["__intercept__"])+sum(
+            float(mapping[k])*float(features[k]) for k in keys)
+    peak=max(logits.values())
+    expv={k:math.exp(v-peak) for k,v in logits.items()}
+    total=sum(expv.values())
+    probs={k:expv[k]/total for k in CLASSES}
+    return {
+        "status":"EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE",
+        "model_id":model["model_id"],"run_id":run_id,"league":league,
+        "probabilities":probs,"selected_class":max(CLASSES,key=lambda k:probs[k]),
+        "training_end_utc":model["training_end_utc"],
+        "holdout_start_utc":model["holdout_start_utc"],
+        "holdout_end_utc":model["holdout_end_utc"],
+        "holdout_metrics":model["model_holdout"],
+        "release_authorized":False,
+        "release_reason":model.get("release_reason"),
+    }
+
+
+def load_history_matches(data_dir: Path, league: str,
+                         current_snapshot: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
+    """Merge archived seasons with the just-fetched snapshot; current data wins on duplicate IDs."""
+    matches={}
+    for season in range(2021,2027):
+        path=data_dir/f"{league}-{season}.json"
+        if path.exists():
+            payload=json.loads(path.read_text(encoding="utf-8"))
+            for m in payload.get("matches",[]):
+                if m.get("match_id") is not None:
+                    matches[str(m["match_id"])]=m
+    if current_snapshot:
+        for m in current_snapshot.get("matches",[]):
+            if m.get("match_id") is not None:
+                matches[str(m["match_id"])]=m
+    return sorted(matches.values(),key=lambda m:(_dt(m["kickoff"]),str(m.get("match_id"))))
+
+
 def main() -> int:
     p=argparse.ArgumentParser()
     p.add_argument("--data-dir",default="contract58321_build/data/openligadb")
