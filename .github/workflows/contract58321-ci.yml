@@ -76,16 +76,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp contract58321_build/data/amd272/calibration-candidate.json "$RUNNER_TEMP/amd272-candidate-to-commit.json"
-          git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
-          git reset --hard "origin/$GITHUB_REF_NAME"
-          cp "$RUNNER_TEMP/amd272-candidate-to-commit.json" contract58321_build/data/amd272/calibration-candidate.json
-          git add contract58321_build/data/amd272/calibration-candidate.json
-          if git diff --cached --quiet; then
-            echo "Candidate registry is already current."
-            exit 0
-          fi
-          git commit -m "AMD272: freeze paired rolling-origin diagnostic candidate [skip ci]"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            cp "$RUNNER_TEMP/amd272-candidate-to-commit.json" contract58321_build/data/amd272/calibration-candidate.json
+            git add contract58321_build/data/amd272/calibration-candidate.json
+            if git diff --cached --quiet; then
+              echo "Candidate registry is already current."
+              exit 0
+            fi
+            git commit -m "AMD273: freeze paired rolling-origin diagnostic candidate [skip ci]"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying from latest remote branch."
+          done
+          exit 1
       - name: Package tested source for in-environment execution
         if: success()
         run: |
