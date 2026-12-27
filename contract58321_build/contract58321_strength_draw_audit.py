@@ -175,6 +175,90 @@ def draw_diagnostics(home_rows: Sequence[Mapping[str, Any]],
     }
 
 
+def goal_timeline_metrics(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Derive only goal-event state transitions; chance denominators remain UNKNOWN."""
+    complete = []
+    transitions = 0
+    equalizers = 0
+    late_equalizers = 0
+    lead_opportunities = 0
+    protected_leads = 0
+    failed_leads = 0
+    recoveries = 0
+    audited_ids = []
+    rejected_ids = []
+    for row in rows:
+        events = row.get("goal_events")
+        if not isinstance(events, list) or len(events) != int(row["goals_for"]) + int(row["goals_against"]):
+            rejected_ids.append(str(row.get("match_id")))
+            continue
+        venue = str(row.get("venue", "")).lower()
+        if venue not in ("home", "away"):
+            rejected_ids.append(str(row.get("match_id")))
+            continue
+        previous = (0, 0)
+        sequence = []
+        valid = True
+        for event in events:
+            try:
+                h, a = int(event["scoreTeam1"]), int(event["scoreTeam2"])
+                minute = int(event["matchMinute"])
+            except (KeyError, TypeError, ValueError):
+                valid = False
+                break
+            if min(h, a, minute) < 0 or h + a != previous[0] + previous[1] + 1:
+                valid = False
+                break
+            state = (h-a) if venue == "home" else (a-h)
+            old_state = (previous[0]-previous[1]) if venue == "home" else (previous[1]-previous[0])
+            sequence.append((old_state, state, minute))
+            previous = (h, a)
+        if not valid or previous != ((int(row["goals_for"]), int(row["goals_against"])) if venue == "home"
+                                     else (int(row["goals_against"]), int(row["goals_for"]))):
+            rejected_ids.append(str(row.get("match_id")))
+            continue
+        complete.append(row)
+        audited_ids.append(str(row.get("match_id")))
+        had_lead = False
+        for old_state, state, minute in sequence:
+            if old_state != state:
+                transitions += 1
+            if state > 0:
+                had_lead = True
+            if old_state < 0 and state == 0:
+                equalizers += 1
+                recoveries += 1
+                if minute >= 75:
+                    late_equalizers += 1
+        if had_lead:
+            lead_opportunities += 1
+            final_diff = int(row["goals_for"]) - int(row["goals_against"])
+            if final_diff > 0:
+                protected_leads += 1
+            else:
+                failed_leads += 1
+    n = len(complete)
+    return {
+        "status": "VERIFIED_DERIVED_EVENT_PARTIAL" if n else "UNKNOWN_NO_COMPLETE_GOAL_TIMELINES",
+        "complete_timelines": n,
+        "rejected_or_missing_timelines": len(rejected_ids),
+        "audited_match_ids": audited_ids,
+        "rejected_match_ids": rejected_ids,
+        "score_state_transitions_per_match": transitions / n if n else None,
+        "observed_equalizer_events_per_match": equalizers / n if n else None,
+        "late_equalizer_events_per_match_75_plus": late_equalizers / n if n else None,
+        "lead_opportunities": lead_opportunities,
+        "lead_protection_rate": protected_leads / lead_opportunities if lead_opportunities else None,
+        "lead_loss_rate": failed_leads / lead_opportunities if lead_opportunities else None,
+        "draw_recovery_events_per_match": recoveries / n if n else None,
+        "equalizer_chance_access": "UNKNOWN_NO_CHANCE_DENOMINATOR",
+        "equalizer_conversion": "UNKNOWN_NO_CHANCE_DENOMINATOR",
+        "draw_persistence": "UNKNOWN_NO_TIME_IN_STATE_DATA",
+        "late_equalizer_hazard": "UNKNOWN_NO_EXPOSURE_TIME_OR_SURVIVAL_DENOMINATOR",
+        "method": "Validated goal score-after-event sequence; no inferred shots/chances or time-in-state.",
+    }
+
+
 def build_run_profile(*, run_id: str, kickoff_utc: str,
                       home_rows: Sequence[Mapping[str, Any]],
                       away_rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
