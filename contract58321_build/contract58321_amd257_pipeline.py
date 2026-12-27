@@ -233,8 +233,6 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "player roles/minutes/availability and tactical/event features are not fully reconstructed and consumed",
                 "independent Run1 and Run2-L acquisition/analysis/server consumption is not proven by this baseline",
                 "exact stadium-local T-10 and 90-minutes-plus-stoppage scope are not established by this results-only provider path",
-                "AMD269 league/team DNA features are descriptive only; no validated chronological coefficient registry is available for either run",
-                "AMD269 event-based draw persistence/equalizer/lead-protection pathways are not consumed by this results-only path",
             ],
         },
         "monte_carlo": {"run1": mc1, "run2l": mc2_hard_zero},
@@ -255,6 +253,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     }
 
 
+
+
+# AMD268: enforce the AMD249/AMD267 release boundary at every public AMD257 entry.
+# The Poisson union remains available for audit only; it is not final Double Chance.
+from contract58321_draw_release_gate import apply_draw_release_gate as _apply_amd268_draw_release_gate
+
+_unrestricted_amd257_run_pipeline = run_pipeline
+
+def run_pipeline(*args, **kwargs):
+    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
