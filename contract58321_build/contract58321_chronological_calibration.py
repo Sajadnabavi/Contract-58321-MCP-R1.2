@@ -314,56 +314,106 @@ def _bootstrap_delta(y: np.ndarray, model: np.ndarray, baseline: np.ndarray,
             "replicates":reps,"seed":seed}
 
 
-def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
-    train=[e for e in examples if 2021 <= e["season"] <= 2024]
-    valid=[e for e in examples if e["season"] == 2025]
-    hold=[e for e in examples if e["season"] == 2026]
-    if min(len(train),len(valid),len(hold)) < 100:
-        return {"status":"BLOCKED_INSUFFICIENT_CHRONOLOGICAL_SAMPLE",
-                "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)}}
+def _select_model(train: Sequence[Mapping[str, Any]],
+                  valid: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, float, float, np.ndarray]:
     xtr=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in train],dtype=float)
     ytr=np.asarray([e["label"] for e in train],dtype=int)
     xv=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in valid],dtype=float)
     yv=np.asarray([e["label"] for e in valid],dtype=int)
-    xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
-    yh=np.asarray([e["label"] for e in hold],dtype=int)
-    base_freq=np.bincount(ytr,minlength=3)/len(ytr)
-    pbasev=np.tile(base_freq,(len(yv),1))
     candidates=[]
     for reg in (0.001,0.01,0.1,1.0,10.0):
         coef,_,_=_fit(xtr,ytr,reg)
-        pv0=_probs(xv,coef)
         best_t=min((0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0),
                    key=lambda t:_metrics(yv,_probs(xv,coef,t))["log_loss"])
         pv=_probs(xv,coef,best_t)
         candidates.append((_metrics(yv,pv)["log_loss"],reg,best_t,coef))
     _,reg,temp,coef=min(candidates,key=lambda x:x[0])
-    ph=_probs(xh,coef,temp)
-    pbaseh=np.tile(base_freq,(len(yh),1))
-    mm=_metrics(yh,ph); bm=_metrics(yh,pbaseh)
-    ci=_bootstrap_delta(yh,ph,pbaseh,seed=58321+len(yh))
-    accepted=(mm["brier"]<bm["brier"] and mm["log_loss"]<bm["log_loss"]
-              and ci["brier_delta_95pct"][1]<0 and ci["log_loss_delta_95pct"][1]<0)
-    latest_train=max(e["kickoff"] for e in train)
-    hold_start=min(e["kickoff"] for e in hold)
-    hold_end=max(e["kickoff"] for e in hold)
-    coefficient_map={}
+    return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr)
+
+
+def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
+    folds=[]
+    pooled_y=[]; pooled_model=[]; pooled_baseline=[]
+    for holdout_season in (2024,2025,2026):
+        train=[e for e in examples if 2021 <= e["season"] <= holdout_season-2]
+        valid=[e for e in examples if e["season"] == holdout_season-1]
+        hold=[e for e in examples if e["season"] == holdout_season]
+        if min(len(train),len(valid),len(hold)) < 100:
+            continue
+        coef,reg,temp,base_freq=_select_model(train,valid)
+        xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
+        yh=np.asarray([e["label"] for e in hold],dtype=int)
+        ph=_probs(xh,coef,temp)
+        pbase=np.tile(base_freq,(len(yh),1))
+        mm=_metrics(yh,ph); bm=_metrics(yh,pbase)
+        folds.append({
+            "holdout_season":holdout_season,
+            "train_seasons":[2021,holdout_season-2],
+            "validation_season":holdout_season-1,
+            "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
+            "regularization":reg,"temperature":temp,
+            "baseline":bm,"model":mm,
+            "holdout_start_utc":min(e["kickoff"] for e in hold),
+            "holdout_end_utc":max(e["kickoff"] for e in hold),
+        })
+        pooled_y.extend(yh.tolist())
+        pooled_model.extend(ph.tolist())
+        pooled_baseline.extend(pbase.tolist())
+    if not folds or len(pooled_y)<250:
+        return {"status":"BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT",
+                "folds":folds,"holdout_n":len(pooled_y)}
+    yh=np.asarray(pooled_y,dtype=int)
+    ph=np.asarray(pooled_model,dtype=float)
+    pb=np.asarray(pooled_baseline,dtype=float)
+    mm=_metrics(yh,ph); bm=_metrics(yh,pb)
+    ci=_bootstrap_delta(yh,ph,pb,seed=58321+len(yh),reps=2000)
+    rolling_accepted=(mm["brier"]<bm["brier"] and mm["log_loss"]<bm["log_loss"]
+                      and ci["brier_delta_95pct"][1]<0
+                      and ci["log_loss_delta_95pct"][1]<0)
+    # Frozen candidate for future fixtures: train through 2025, tune temperature
+    # and regularization on 2026. This candidate is not an untouched future holdout.
+    production_train=[e for e in examples if 2021 <= e["season"] <= 2025]
+    production_valid=[e for e in examples if e["season"] == 2026]
+    if min(len(production_train),len(production_valid)) < 100:
+        return {"status":"BLOCKED_INSUFFICIENT_PRODUCTION_TRAIN_VALIDATION",
+                "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci}}
+    coef,reg,temp,base_freq=_select_model(production_train,production_valid)
+    # Coefficients are transformed back to raw feature space inside _fit.
+    coeff_map={}
     for i,cls in enumerate(CLASSES):
-        coefficient_map[cls]={"__intercept__":float(coef[i,0]/temp)}
+        coeff_map[cls]={"__intercept__":float(coef[i,0]/temp)}
         for j,key in enumerate(FEATURE_KEYS):
-            coefficient_map[cls][key]=float(coef[i,j+1]/temp)
+            coeff_map[cls][key]=float(coef[i,j+1]/temp)
+    training_end=max(e["kickoff"] for e in production_train)
+    validation_start=min(e["kickoff"] for e in production_valid)
+    validation_end=max(e["kickoff"] for e in production_valid)
     return {
-        "status":"CALIBRATED_RESULTS_ONLY_CANDIDATE" if accepted else "BLOCKED_HOLDOUT_NOT_BEATEN_WITH_CONFIDENCE",
-        "league":league,"run_id":run_id,"model_id":f"AMD272-{league}-{run_id}-2021_2024-v1",
-        "training_end_utc":latest_train,"validation_season":2025,
-        "holdout_start_utc":hold_start,"holdout_end_utc":hold_end,
-        "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
-        "regularization":reg,"temperature":temp,"feature_keys":list(FEATURE_KEYS),
-        "baseline_holdout":bm,"model_holdout":mm,"bootstrap_delta":ci,
-        "coefficients":coefficient_map,
-        "chronology":{"train_seasons":[2021,2022,2023,2024],"validation_season":2025,
-                      "untouched_holdout_season":2026,"same_kickoff_grouped_before_state_update":True,
-                      "future_results_used_for_features":False},
+        "status":"ROLLING_ORIGIN_VALIDATED_CANDIDATE" if rolling_accepted
+                 else "BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
+        "league":league,"run_id":run_id,
+        "model_id":f"AMD272-{league}-{run_id}-rolling-origin-v2",
+        "training_end_utc":training_end,
+        "validation_start_utc":validation_start,
+        "validation_end_utc":validation_end,
+        "production_training_seasons":[2021,2022,2023,2024,2025],
+        "production_validation_season":2026,
+        "counts":{"production_train":len(production_train),
+                  "production_validation":len(production_valid),
+                  "rolling_holdout":len(yh)},
+        "regularization":reg,"temperature":temp,
+        "feature_keys":list(FEATURE_KEYS),
+        "baseline_holdout":bm,"model_holdout":mm,
+        "bootstrap_delta":ci,"rolling_folds":folds,
+        "coefficients":coeff_map,
+        "chronology":{
+            "folds":[{"train_through":f["train_seasons"][1],
+                      "validation":f["validation_season"],
+                      "untouched_holdout":f["holdout_season"]} for f in folds],
+            "production_model_training_through":2025,
+            "production_temperature_validation":2026,
+            "same_kickoff_grouped_before_state_update":True,
+            "future_results_used_for_features":False,
+        },
         "missingness_policy":"Event and opponent features carry explicit coverage ratios; missing values are represented as zero with coverage features, never silently treated as observed.",
         "draw_feature_scope":{
             "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
@@ -373,7 +423,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                        "late_equalizer_hazard_exposure","lineup_player_coach_effects"],
         },
         "release_authorized":False,
-        "release_reason":"Results-only model candidate; unavailable chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
+        "release_reason":"Rolling-origin results-only candidate only; it has no untouched future holdout after the production 2026 validation window, and chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
     }
 
 
@@ -444,12 +494,12 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
     """Apply a frozen results-only candidate only after its untouched holdout ends."""
     cutoff=_dt(kickoff_utc)
     model=(registry.get("models") or {}).get(league,{}).get(run_id,{})
-    if model.get("status") != "CALIBRATED_RESULTS_ONLY_CANDIDATE":
+    if model.get("status") != "ROLLING_ORIGIN_VALIDATED_CANDIDATE":
         return {"status":"BLOCKED_NO_ACCEPTED_CHRONOLOGICAL_CANDIDATE",
                 "model_status":model.get("status","MISSING")}
-    if _dt(model["holdout_end_utc"]) >= cutoff:
-        return {"status":"BLOCKED_HOLDOUT_NOT_BEFORE_FIXTURE",
-                "holdout_end_utc":model["holdout_end_utc"]}
+    if _dt(model["validation_end_utc"]) >= cutoff:
+        return {"status":"BLOCKED_VALIDATION_WINDOW_NOT_BEFORE_FIXTURE",
+                "validation_end_utc":model["validation_end_utc"]}
     keys=model.get("feature_keys") or list(FEATURE_KEYS)
     if set(keys) != set(FEATURE_KEYS) or any(k not in features for k in keys):
         return {"status":"BLOCKED_FEATURE_SCHEMA_MISMATCH"}
@@ -466,12 +516,12 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
     total=sum(expv.values())
     probs={k:expv[k]/total for k in CLASSES}
     return {
-        "status":"EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE",
+        "status":"EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE",
         "model_id":model["model_id"],"run_id":run_id,"league":league,
         "probabilities":probs,"selected_class":max(CLASSES,key=lambda k:probs[k]),
         "training_end_utc":model["training_end_utc"],
-        "holdout_start_utc":model["holdout_start_utc"],
-        "holdout_end_utc":model["holdout_end_utc"],
+        "validation_end_utc":model["validation_end_utc"],
+        "rolling_holdout_metrics":model["model_holdout"],
         "holdout_metrics":model["model_holdout"],
         "release_authorized":False,
         "release_reason":model.get("release_reason"),
