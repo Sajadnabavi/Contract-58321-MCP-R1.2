@@ -15,6 +15,18 @@ import numpy as np
 from scipy.optimize import minimize
 
 CLASSES = ("1", "X", "2")
+OPTIONAL_FEATURE_KEYS = tuple(
+    f"{side}_{key}" for side in ("home", "away") for key in (
+        "recent_opponent_ppg", "equalizers_per_match", "late_equalizers_per_match",
+        "lead_protection_rate", "lead_opportunities_per_match",
+        "equalizer_recovery_rate", "trailing_episodes_per_match",
+        "equalized_episodes_per_match", "score_state_transitions_per_match",
+        "draw_time_fraction", "lead_time_fraction", "trailing_time_fraction",
+        "late_trailing_minutes_per_match", "draw_recovery_per_match",
+        "lead_loss_events_per_match", "late_equalizer_hazard",
+        "season_ppg", "season_goal_difference"
+    )
+) + ("league_home_goal_ratio", "league_home_win_rate", "league_draw_rate")
 FEATURE_KEYS = tuple(
     [f"{side}_{key}" for side in ("home", "away") for key in (
         "recent_ppg", "recent_goal_difference", "recent_goals_for",
@@ -32,7 +44,7 @@ FEATURE_KEYS = tuple(
     )] + [
         "league_home_goal_ratio", "league_home_win_rate",
         "league_draw_rate", "league_context_coverage"
-    ]
+    ] + [f"{key}__missing" for key in OPTIONAL_FEATURE_KEYS]
 )
 
 
@@ -48,7 +60,12 @@ def _valid_score(match: Mapping[str, Any]) -> tuple[int, int] | None:
     if not match.get("finished") or not isinstance(score, Mapping):
         return None
     try:
-        h, a = int(score["home"]), int(score["away"])
+        raw_h, raw_a = score["home"], score["away"]
+        if isinstance(raw_h, bool) or isinstance(raw_a, bool):
+            return None
+        h, a = int(raw_h), int(raw_a)
+        if str(raw_h).strip() not in {str(h), f"{h}.0"} or str(raw_a).strip() not in {str(a), f"{a}.0"}:
+            return None
     except (KeyError, TypeError, ValueError):
         return None
     return (h, a) if min(h, a) >= 0 else None
@@ -150,13 +167,14 @@ def _team_row(match: Mapping[str, Any], side: str) -> dict[str, Any]:
     if score is None:
         raise ValueError("team history row requires a completed score")
     home = side == "home"
+    opponent = (match.get("away_team") or {}) if home else (match.get("home_team") or {})
     return {
         "match_id": str(match.get("match_id")),
         "kickoff": match["kickoff"],
         "venue": "home" if home else "away",
         "gf": score[0] if home else score[1],
         "ga": score[1] if home else score[0],
-        "opponent_id": str((match.get("away_team") if home else match.get("home_team") or {}).get("id")),
+        "opponent_id": str(opponent.get("id")) if opponent.get("id") is not None else None,
         "goals": match.get("goals") or [],
     }
 
@@ -185,30 +203,30 @@ def _team_features(rows: Sequence[Mapping[str, Any]], season_rows: Sequence[Mapp
         "recent_goals_for": float(np.mean([r["gf"] for r in rows])),
         "recent_goals_against": float(np.mean([r["ga"] for r in rows])),
         "recent_draw_rate": draws / n,
-        "recent_opponent_ppg": float(np.mean(known_opp)) if known_opp else 0.0,
+        "recent_opponent_ppg": float(np.mean(known_opp)) if known_opp else None,
         "opponent_strength_coverage": len(known_opp) / n,
-        "equalizers_per_match": sum(e["equalizers"] for e in valid_events) / n,
-        "late_equalizers_per_match": sum(e["late_equalizers"] for e in valid_events) / n,
-        "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else 0.0,
-        "lead_opportunities_per_match": lead_n / n,
+        "equalizers_per_match": sum(e["equalizers"] for e in valid_events) / event_n if event_n else None,
+        "late_equalizers_per_match": sum(e["late_equalizers"] for e in valid_events) / event_n if event_n else None,
+        "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else None,
+        "lead_opportunities_per_match": lead_n / event_n if event_n else None,
         "equalizer_recovery_rate": (
             sum(e["equalized_episodes"] for e in valid_events) /
             sum(e["trailing_episodes"] for e in valid_events)
-            if sum(e["trailing_episodes"] for e in valid_events) else 0.0
+            if sum(e["trailing_episodes"] for e in valid_events) else None
         ),
-        "trailing_episodes_per_match": sum(e["trailing_episodes"] for e in valid_events) / n,
-        "equalized_episodes_per_match": sum(e["equalized_episodes"] for e in valid_events) / n,
-        "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / n,
-        "draw_time_fraction": sum(e["draw_time_fraction"] for e in valid_events) / n,
-        "lead_time_fraction": sum(e["lead_time_fraction"] for e in valid_events) / n,
-        "trailing_time_fraction": sum(e["trailing_time_fraction"] for e in valid_events) / n,
-        "late_trailing_minutes_per_match": sum(e["late_trailing_minutes"] for e in valid_events) / n,
-        "draw_recovery_per_match": sum(e["draw_recovery"] for e in valid_events) / n,
-        "lead_loss_events_per_match": sum(e["lead_loss_events"] for e in valid_events) / n,
-        "late_equalizer_hazard": float(np.mean([e["late_equalizer_hazard"] for e in valid_events])) if valid_events else 0.0,
+        "trailing_episodes_per_match": sum(e["trailing_episodes"] for e in valid_events) / event_n if event_n else None,
+        "equalized_episodes_per_match": sum(e["equalized_episodes"] for e in valid_events) / event_n if event_n else None,
+        "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / event_n if event_n else None,
+        "draw_time_fraction": sum(e["draw_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "lead_time_fraction": sum(e["lead_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "trailing_time_fraction": sum(e["trailing_time_fraction"] for e in valid_events) / event_n if event_n else None,
+        "late_trailing_minutes_per_match": sum(e["late_trailing_minutes"] for e in valid_events) / event_n if event_n else None,
+        "draw_recovery_per_match": sum(e["draw_recovery"] for e in valid_events) / event_n if event_n else None,
+        "lead_loss_events_per_match": sum(e["lead_loss_events"] for e in valid_events) / event_n if event_n else None,
+        "late_equalizer_hazard": (sum(e["late_equalizers"] for e in valid_events) / sum(e["late_trailing_minutes"] for e in valid_events)) if event_n and sum(e["late_trailing_minutes"] for e in valid_events) > 0 else None,
         "goal_timeline_coverage": event_n / n,
-        "season_ppg": float(np.mean(season_points)) if season_n else 0.0,
-        "season_goal_difference": float(np.mean(season_gd)) if season_n else 0.0,
+        "season_ppg": float(np.mean(season_points)) if season_n else None,
+        "season_goal_difference": float(np.mean(season_gd)) if season_n else None,
         "season_matches": float(season_n),
     }
 
@@ -234,11 +252,19 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
     out = {f"home_{k}":v for k,v in hf.items()}
     out.update({f"away_{k}":v for k,v in af.items()})
     out.update({
-        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] else 1.0,
-        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] else 0.0,
-        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] else 0.0,
+        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] > 0 else None,
+        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] > 0 else None,
+        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] > 0 else None,
         "league_context_coverage": min(1.0, league_state["played"] / 20.0),
     })
+    # Missing values stay explicitly marked. Numeric zero is only the model's
+    # neutral placeholder and is never confused with an observed zero because
+    # each optional feature has a paired missingness indicator.
+    for key in OPTIONAL_FEATURE_KEYS:
+        missing = out.get(key) is None
+        out[f"{key}__missing"] = 1.0 if missing else 0.0
+        if missing:
+            out[key] = 0.0
     return out
 
 
@@ -261,6 +287,9 @@ def _cross_source_match_key(match: Mapping[str, Any]) -> str:
     away_id = (match.get("away_team") or {}).get("id")
     if competition_id and kickoff and home_id is not None and away_id is not None:
         match_date = str(match.get("match_date") or kickoff)[:10]
+        disambiguated = match.get("_amd274_disambiguated_kickoff")
+        if disambiguated:
+            return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}|{disambiguated}"
         return f"competition:{competition_id}|{match_date}|{home_id}|{away_id}"
     return str(match.get("match_id") or "")
 
@@ -291,7 +320,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
         priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
                   "Football Charts Open Dataset":50,"OpenFootballJSON":45,"OpenFootballWorldTXT":45,
                   "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
-        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
+        exact_kickoff = bool(m.get("kickoff")) and m.get("kickoff_precision") != "DATE_ONLY"
+        return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+(5 if exact_kickoff else 0)+priority+int(bool(m.get("timezone_verified")))
     def choose(group):
         scores={(str((m.get("full_time_score") or {}).get("home")),
                  str((m.get("full_time_score") or {}).get("away")))
@@ -312,6 +342,8 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
                 exact_group=[m for m in group if str(m.get("kickoff"))==instant]
                 chosen=choose(exact_group)
                 if chosen is not None:
+                    chosen=dict(chosen)
+                    chosen["_amd274_disambiguated_kickoff"]=instant
                     selected.append(chosen)
             continue
         chosen=choose(group)
@@ -427,8 +459,8 @@ def _fit(x: np.ndarray, y: np.ndarray, reg: float) -> tuple[np.ndarray, np.ndarr
         return loss, grad.ravel()
     result = minimize(objective, np.zeros(3*d), jac=True, method="L-BFGS-B",
                       options={"maxiter":1200,"ftol":1e-11})
-    if not result.success and not np.isfinite(result.fun):
-        raise RuntimeError("multinomial logistic optimizer failed")
+    if not result.success or not np.isfinite(result.fun) or not np.all(np.isfinite(result.x)):
+        raise RuntimeError(f"multinomial logistic optimizer failed: {result.message}")
     w = result.x.reshape(3,d)
     # Convert standardized coefficients to raw feature-space coefficients.
     raw = w[:,1:] / sd
@@ -625,7 +657,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "future_results_used_for_features":False,
             "historical_diagnostic_only":historical_only,
         },
-        "missingness_policy":"Event and opponent features carry explicit coverage ratios; missing values are represented as zero with coverage features, never silently treated as observed.",
+        "missingness_policy":"Optional opponent, score-event, denominator-dependent behavior, and season-context values are first represented as null; model matrices use a neutral numeric placeholder only alongside a dedicated per-feature missingness indicator and the corresponding coverage/denominator feature. Missing is never reported as observed zero.",
         "draw_feature_scope":{
             "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
                         "lead_protection_rate","lead_opportunities_per_match",
