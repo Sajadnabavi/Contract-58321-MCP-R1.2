@@ -16,6 +16,8 @@ class CompetitionCatalogTests(unittest.TestCase):
     def test_required_european_lower_divisions_are_registered(self):
         required = {
             "ENG_L2", "ENG_L1", "ITA_SERIE_B", "ITA_SERIE_C",
+            "ITA_SERIE_C_GROUP_A", "ITA_SERIE_C_GROUP_B",
+            "ESP_PRIMERA_RFEF_GROUP_1", "ESP_PRIMERA_RFEF_GROUP_2", "KSA_DIV1",
             "POR_LIGA2", "POR_LIGA3", "ESP_SEGUNDA",
             "ESP_PRIMERA_RFEF", "FRA_LIGUE2", "FRA_NATIONAL",
             "TUR_1_LIG",
