@@ -16,7 +16,7 @@ def main() -> None:
         json.loads(dataset_report_path.read_text(encoding="utf-8"))
         if dataset_report_path.exists() else {}
     )
-    result = train_all(data_dir / "openligadb")
+    result = train_all(data_dir / "openligadb", target_ids)
     target_ids = {
         "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A",
         "ITA_SERIE_C_GROUP_B", "POR_LIGA2", "ESP_SEGUNDA",
