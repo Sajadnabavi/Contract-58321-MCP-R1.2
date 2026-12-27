@@ -111,3 +111,27 @@ def test_cross_source_keys_do_not_collapse_two_exact_same_day_fixtures():
     first = {**base, "kickoff": "2026-10-10T12:00:00+00:00", "_amd274_disambiguated_kickoff": "2026-10-10T12:00:00+00:00"}
     second = {**base, "kickoff": "2026-10-10T18:00:00+00:00", "_amd274_disambiguated_kickoff": "2026-10-10T18:00:00+00:00"}
     assert _cross_source_match_key(first) != _cross_source_match_key(second)
+
+
+def test_unknown_opponent_strength_does_not_abort_five_match_profile():
+    from contract58321_strength_draw_audit import build_run_profile
+    kickoff = "2026-12-28T12:00:00+00:00"
+    def sample(side):
+        return [{
+            "match_id": f"{side}-{i}",
+            "date": f"2026-12-{27-i:02d}T12:00:00+00:00",
+            "venue": "HOME" if side == "H" else "AWAY",
+            "source_id": "public-results-source",
+            "goals_for": 1 if i == 0 else 0,
+            "goals_against": 0,
+            "opponent_strength": None,
+            "opponent_strength_status": "UNKNOWN_INSUFFICIENT_OPPONENT_HISTORY",
+        } for i in range(5)]
+    profile = build_run_profile(
+        run_id="RUN1", kickoff_utc=kickoff,
+        home_rows=sample("H"), away_rows=sample("A"),
+    )
+    home = profile["home"]["features"]
+    assert home["opponent_strength_mean"] is None
+    assert home["opponent_strength_coverage"] == 0.0
+    assert profile["forecast_status"] == "BLOCKED_NO_CHRONOLOGICALLY_VALIDATED_STRENGTH_DRAW_COEFFICIENTS"
