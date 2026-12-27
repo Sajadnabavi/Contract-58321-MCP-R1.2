@@ -174,7 +174,9 @@ def parse_football_txt(content: str,association_code: str,season_text: str,
             return
         ft=pending["full_time_score"]
         goals=[]; status="UNKNOWN_NO_SCORER_TIMELINE"
-        if ft is not None and pending["scorer_text"]:
+        if ft == {"home":0,"away":0}:
+            goals,status=[],"COMPLETE"
+        elif ft is not None and pending["scorer_text"]:
             goals,status=_goal_events(" ".join(pending["scorer_text"]),ft)
         pending["goals"]=goals
         pending["goal_timeline_status"]=status
