@@ -266,7 +266,28 @@ def main() -> None:
     parser.add_argument("--output-dir", default="contract58321_build/data/football_charts_global")
     parser.add_argument("--report", default="contract58321_build/data/football_charts_global_report.json")
     args = parser.parse_args()
-    result = acquire(Path(args.input_csv) if args.input_csv else None, Path(args.output_dir))
+    try:
+        result = acquire(Path(args.input_csv) if args.input_csv else None, Path(args.output_dir))
+    except Exception as exc:
+        result = {
+            "provider": "Football Charts Open Dataset",
+            "license": LICENSE,
+            "doi": DOI,
+            "source_url": DATA_URL,
+            "competition_count": 0,
+            "season_count": 0,
+            "competitions": {},
+            "source_competition_labels": [],
+            "unmapped_target_competitions": [
+                {"competition_id": competition_id, "accepted_source_labels": [
+                    {"country": country, "league": league}
+                    for (country, league), cid in COMPETITION_MAP.items() if cid == competition_id
+                ]}
+                for competition_id in sorted(set(COMPETITION_MAP.values()))
+            ],
+            "source_errors": [{"error": str(exc), "status": "SOURCE_ERROR_RETRY_PENDING"}],
+            "release_authorized": False,
+        }
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
