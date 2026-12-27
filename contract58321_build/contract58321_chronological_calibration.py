@@ -457,7 +457,7 @@ def train_all(data_dir: Path) -> dict[str, Any]:
     leagues=set()
     for root in roots:
         for path in root.glob("*-20[2][1-6].json"):
-            match=re.fullmatch(r"(.+)-(20[2][1-6])\\.json",path.name)
+            match=re.fullmatch(r"(.+)-(20[2][1-6])\.json",path.name)
             if match:
                 leagues.add(match.group(1))
     result={"amendment":"AMD272/AMD273","provider":"MULTI_SOURCE_FREE_HISTORICAL_RESULTS",
