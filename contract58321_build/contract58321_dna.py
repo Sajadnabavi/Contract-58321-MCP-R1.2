@@ -48,6 +48,7 @@ def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str, ki
     gf, ga, draws, wins, losses = [], [], 0, 0, 0
     sources = []
     dates = []
+    lineage_complete = True
     for row in chosen:
         when = _dt(row.get("date") or row.get("kickoff"))
         if when >= kickoff:
@@ -58,7 +59,7 @@ def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str, ki
         if scope == "AWAY_AWAY_ONLY" and str(row.get("venue", "")).lower() != "away":
             raise DNAEvidenceError("Run2-L away DNA must contain away matches only")
         if row.get("status") not in ("REAL_PROVIDER_DATA", "VERIFIED", "VERIFIED_DERIVED"):
-            raise DNAEvidenceError(f"{run_id}/{scope}: match evidence status is not eligible")
+            lineage_complete = False
         try:
             a, b = int(row["goals_for"]), int(row["goals_against"])
         except (KeyError, TypeError, ValueError) as exc:
@@ -67,9 +68,14 @@ def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str, ki
             raise DNAEvidenceError("negative score is invalid")
         gf.append(a); ga.append(b)
         wins += a > b; draws += a == b; losses += a < b
-        source = row.get("source_id") or (f"openligadb:{row['match_id']}" if row.get("match_id") is not None else None)
+        source = row.get("source_id")
+        if not source and row.get("source_url") and row.get("match_id") is not None:
+            host = str(row["source_url"]).split("/")[2] if "://" in str(row["source_url"]) else "unknown-provider"
+            source = f"{host}:{row['match_id']}"
         if source:
             sources.append(str(source))
+        else:
+            lineage_complete = False
     if dates != sorted(dates, reverse=True) or len(set(dates)) != len(dates):
         raise DNAEvidenceError(f"{run_id}/{scope}: sample must be newest-first with distinct timestamps")
     n = len(chosen)
@@ -84,7 +90,7 @@ def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str, ki
         "conceding_variability_sd": pstdev(ga),
     }
     return {
-        "status": "VERIFIED_DERIVED" if all(x.get("status") == "REAL_PROVIDER_DATA" for x in chosen) else "DERIVED_WITH_SOURCE_STATUS_REVIEW",
+        "status": "VERIFIED_DERIVED" if lineage_complete else "PARTIAL_SOURCE_LINEAGE",
         "run_id": run_id, "scope": scope, "sample_size": n, "match_ids": ids,
         "source_ids": sorted(set(sources)), "features": {k: round(float(v), 8) for k,v in metrics.items()},
         "method": "Counts and per-match rates from completed full-time results; no score or event imputation.",
@@ -198,8 +204,8 @@ def apply_dna_coefficients(package: Mapping[str, Any], run_id: str,
         if record["run_id"] != run_id or record["scope"] not in scopes:
             raise DNAEvidenceError("coefficient registry scope/run mismatch")
         profile=scopes[record["scope"]]
-        if profile.get("status") not in ("VERIFIED_DERIVED","DERIVED_WITH_SOURCE_STATUS_REVIEW"):
-            raise DNAEvidenceError("coefficient cannot consume unavailable DNA profile")
+        if profile.get("status") != "VERIFIED_DERIVED":
+            raise DNAEvidenceError("coefficient cannot consume DNA profile with incomplete source lineage")
         if record["feature"] not in profile["features"]:
             raise DNAEvidenceError("coefficient references absent feature")
         target=record["target"]
