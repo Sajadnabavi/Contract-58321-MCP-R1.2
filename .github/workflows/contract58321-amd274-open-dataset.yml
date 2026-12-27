@@ -1,0 +1,68 @@
+name: Contract 58321 AMD274 CC BY Historical Acquisition
+
+on:
+  push:
+    branches:
+      - amd272-strength-draw-root-correction
+    paths:
+      - "contract58321_build/football_charts_competition_dataset.py"
+      - "contract58321_build/contract58321_chronological_calibration.py"
+      - "contract58321_build/run_amd274_global_training.py"
+      - ".github/workflows/contract58321-amd274-open-dataset.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contract58321-amd274-open-dataset
+  cancel-in-progress: false
+
+jobs:
+  acquire-and-diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: amd272-strength-draw-root-correction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire CC BY 4.0 historical matches
+        run: python contract58321_build/football_charts_competition_dataset.py
+      - name: Compile historical importer and training pipeline
+        run: >-
+          python -m compileall -q
+          contract58321_build/football_charts_competition_dataset.py
+          contract58321_build/contract58321_chronological_calibration.py
+          contract58321_build/run_amd274_global_training.py
+      - name: Run independent historical Run1 and Run2-L diagnostics
+        run: python contract58321_build/run_amd274_global_training.py
+      - name: Verify release remains blocked
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("contract58321_build/data/amd274/global-training-diagnostics.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          assert d["release_authorized"] is False
+          assert d["status"] == "HISTORICAL_DIAGNOSTICS_ONLY_NOT_RELEASE_ELIGIBLE"
+          for item in d["model_diagnostics"].values():
+              if "RUN1" in item or "RUN2L" in item:
+                  assert "RUN1" in item and "RUN2L" in item
+          print("AMD274 diagnostics integrity checks passed")
+          PY
+      - name: Commit CC BY-derived normalized history and diagnostics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f contract58321_build/data/football_charts_global
+          git add -f contract58321_build/data/football_charts_global_report.json
+          git add -f contract58321_build/data/amd274/global-training-diagnostics.json
+          if git diff --cached --quiet; then
+            echo "No new CC BY data or diagnostics to commit."
+          else
+            git commit -m "AMD274 acquire CC BY historical competition evidence"
+            git push origin HEAD:amd272-strength-draw-root-correction
+          fi
