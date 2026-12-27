@@ -176,20 +176,37 @@ def _source_data_dirs(data_dir: Path) -> list[Path]:
 
 
 def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
-    matches: dict[str, dict[str, Any]] = {}
+    rows=[]
     for root in _source_data_dirs(data_dir):
         for season in range(2021, 2027):
             path = root / f"{league}-{season}.json"
             if not path.exists():
                 continue
             payload = json.loads(path.read_text(encoding="utf-8"))
-            for match in payload.get("matches", []):
-                mid = str(match.get("match_id") or "")
-                if mid:
-                    # Prefer the source with the richer timestamp/event evidence.
-                    old=matches.get(mid)
-                    if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
-                        matches[mid] = match
+            rows.extend(payload.get("matches", []))
+    # For a given league-season, prefer one provider consistently. Never blend
+    # team identifiers or duplicate fixtures across sources in the same season.
+    by_season: dict[int,list[dict[str,Any]]] = defaultdict(list)
+    for match in rows:
+        try:
+            season=int(match.get("season") or match.get("leagueSeason"))
+        except (TypeError,ValueError):
+            continue
+        by_season[season].append(match)
+    matches={}
+    for season,season_rows in by_season.items():
+        providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
+                   for m in season_rows}
+        chosen=("OpenLigaDB" if "OpenLigaDB" in providers else
+                "FootballChartsOpenDataset" if "FootballChartsOpenDataset" in providers else
+                "OpenFootball" if "OpenFootball" in providers else next(iter(providers)))
+        for match in season_rows:
+            provider=str(match.get("source_provider") or match.get("provider") or "OpenLigaDB")
+            if provider != chosen:
+                continue
+            mid=str(match.get("match_id") or "")
+            if mid:
+                matches[mid]=match
     return sorted(matches.values(), key=lambda m: (_dt(m["kickoff"]), str(m.get("match_id"))))
 
 
@@ -581,19 +598,33 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
 def load_history_matches(data_dir: Path, league: str,
                          current_snapshot: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
     """Merge archived seasons with the just-fetched snapshot; current data wins on duplicate IDs."""
-    matches={}
+    rows=[]
     roots=_source_data_dirs(data_dir)
     for root in roots:
         for season in range(2021,2027):
             path=root/f"{league}-{season}.json"
             if path.exists():
                 payload=json.loads(path.read_text(encoding="utf-8"))
-                for m in payload.get("matches",[]):
-                    if m.get("match_id") is not None:
-                        mid=str(m["match_id"])
-                        old=matches.get(mid)
-                        if old is None or (m.get("timezone_verified") and not old.get("timezone_verified")):
-                            matches[mid]=m
+                rows.extend(payload.get("matches",[]))
+    by_season: dict[int,list[dict[str,Any]]] = defaultdict(list)
+    for match in rows:
+        try:
+            sy=int(match.get("season") or match.get("leagueSeason"))
+        except (TypeError,ValueError):
+            continue
+        by_season[sy].append(match)
+    matches={}
+    for season,season_rows in by_season.items():
+        providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
+                   for m in season_rows}
+        chosen=("OpenLigaDB" if "OpenLigaDB" in providers else
+                "FootballChartsOpenDataset" if "FootballChartsOpenDataset" in providers else
+                "OpenFootball" if "OpenFootball" in providers else next(iter(providers)))
+        for match in season_rows:
+            provider=str(match.get("source_provider") or match.get("provider") or "OpenLigaDB")
+            mid=str(match.get("match_id") or "")
+            if provider==chosen and mid:
+                matches[mid]=match
     if current_snapshot:
         for m in current_snapshot.get("matches",[]):
             if m.get("match_id") is not None:
