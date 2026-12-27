@@ -209,6 +209,13 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "status": "FEATURES_DERIVED_EFFECTS_NOT_APPLIED_NO_VALIDATED_REGISTRY",
             "required_next_step": "chronological out-of-sample coefficient registry with frozen artifacts and independent Run1/Run2-L mappings",
         },
+        "amd270_draw_state": {
+            "status": "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES",
+            "required_inputs": ["five complete event timelines per team/run", "score-state before/after each goal", "verified match duration", "source/evidence IDs", "team/opponent identity"],
+            "required_numeric_features": ["draw_persistence", "equalizer_access", "equalizer_conversion", "lead_protection", "draw_recovery", "late_equalizer_hazard", "score_state_transitions"],
+            "forecast_effect_status": "NOT_APPLIED",
+            "reason": "AMD257 results-only providers supply final scores, not complete event-state timelines; no stateful parameters are inferred from final scores.",
+        },
         "native_execution": pair,
         "forecast_classes": {
             "run1_selected_class": frozen_run1_class,
