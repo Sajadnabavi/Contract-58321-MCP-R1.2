@@ -59,10 +59,10 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
             if run1_status == run2l_status == "ROLLING_ORIGIN_VALIDATED_CANDIDATE"
             else "PAIRED_HISTORICAL_DIAGNOSTIC_ONLY"
         )
-    elif run1_valid or run2l_valid:
-        pair_status = "PARTIAL_VALIDATION"
     elif run1_valid and run2l_valid:
         pair_status = "UNVALIDATED"
+    elif run1_valid or run2l_valid:
+        pair_status = "PARTIAL_VALIDATION"
     elif both_present:
         pair_status = "UNVALIDATED"
     elif run1 is not None or run2l is not None:
