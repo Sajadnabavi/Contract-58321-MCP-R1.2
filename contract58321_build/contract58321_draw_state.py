@@ -102,11 +102,13 @@ def _one_match(row):
     }
 
 
-def _profile(rows:Sequence[Mapping[str,Any]],run_id:str,side:str,venue:str):
+def _profile(rows:Sequence[Mapping[str,Any]],run_id:str,side:str,venue:str,kickoff_utc:str):
     if not isinstance(rows,(list,tuple)) or len(rows)<5: return {"status":"UNKNOWN_INSUFFICIENT_SAMPLE","required":5,"observed":len(rows),"features":{}}
     chosen=list(rows[:5]); ids=[str(x.get("match_id","")) for x in chosen]
     if any(not x for x in ids) or len(set(ids))!=5: raise DrawStateError("five distinct match IDs required")
     dates=[_utc(x.get("match_utc")) for x in chosen]
+    kickoff=_utc(kickoff_utc)
+    if any(d>=kickoff for d in dates): raise DrawStateError("post-kickoff event evidence is ineligible")
     if dates!=sorted(dates,reverse=True): raise DrawStateError("five event matches must be newest-first")
     if any(x.get("venue")!=venue for x in chosen) if venue!="all" else any(x.get("venue") not in ("home","away") for x in chosen):
         raise DrawStateError(f"{run_id}/{side}: venue scope contamination")
@@ -129,11 +131,11 @@ def _profile(rows:Sequence[Mapping[str,Any]],run_id:str,side:str,venue:str):
             "uncertainty":"Five-match descriptive event sample; not a calibrated forecast interval."}
 
 
-def build_draw_state_package(*,run1_home:Sequence[Mapping[str,Any]],run1_away:Sequence[Mapping[str,Any]],
+def build_draw_state_package(*,kickoff_utc:str,run1_home:Sequence[Mapping[str,Any]],run1_away:Sequence[Mapping[str,Any]],
                              run2l_home_home:Sequence[Mapping[str,Any]],run2l_away_away:Sequence[Mapping[str,Any]]):
     profiles={
-        "run1":{"home":_profile(run1_home,"RUN1","HOME","all"),"away":_profile(run1_away,"RUN1","AWAY","all")},
-        "run2l":{"home":_profile(run2l_home_home,"RUN2L","HOME","home"),"away":_profile(run2l_away_away,"RUN2L","AWAY","away")},
+        "run1":{"home":_profile(run1_home,"RUN1","HOME","all",kickoff_utc),"away":_profile(run1_away,"RUN1","AWAY","all",kickoff_utc)},
+        "run2l":{"home":_profile(run2l_home_home,"RUN2L","HOME","home",kickoff_utc),"away":_profile(run2l_away_away,"RUN2L","AWAY","away",kickoff_utc)},
     }
     complete=all(p["status"]=="VERIFIED_DERIVED_DESCRIPTIVE" for run in profiles.values() for p in run.values())
     return {"module":"AMD270_DRAW_STATE_NUMERICAL_FEATURES","status":"VERIFIED_DERIVED_DESCRIPTIVE" if complete else "PARTIAL",
