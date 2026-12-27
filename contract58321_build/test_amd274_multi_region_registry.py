@@ -54,10 +54,17 @@ def test_amd274_global_discovery_is_competition_namespaced_and_rate_limited():
     assert got["daily_no_key_request_limit"]==25
     comp=catalog["competitions"][0]
     entry=got["competitions"]["BRA-A"]["candidates"][0]
-    snap=_normalize({"matches":[{"homeTeam":"A","awayTeam":"B","score":"2:1",
+    # Local date/time fields are deliberately insufficient: they do not prove
+    # a UTC instant and must remain rejected rather than fabricated.
+    local_only=_normalize({"matches":[{"homeTeam":"A","awayTeam":"B","score":"2:1",
       "date":"2025-02-01","time":"19:00"}]},comp,entry,"2025")
-    assert snap["matches"][0]["competition_id"]=="BRA-A"
-    assert snap["matches"][0]["match_id"].startswith("amd274:bra-a:")
-    assert snap["matches"][0]["home_team"]["id"] != _normalize(
-      {"matches":[{"homeTeam":"A","awayTeam":"B","score":"2:1","date":"2025-02-01","time":"19:00"}]},
-      catalog["competitions"][1],entry,"2025")["matches"][0]["home_team"]["id"]
+    assert local_only["match_count"]==0
+    assert local_only["rejected_rows"]["missing_or_invalid_kickoff"]==1
+
+    verified=_normalize({"matches":[{"homeTeam":"A","awayTeam":"B","score":"2:1",
+      "kickoff_utc":"2025-02-01T19:00:00Z"}]},comp,entry,"2025")
+    assert verified["matches"][0]["competition_id"]=="BRA-A"
+    assert verified["matches"][0]["match_id"].startswith("amd274:bra-a:")
+    other=_normalize({"matches":[{"homeTeam":"A","awayTeam":"B","score":"2:1",
+      "kickoff_utc":"2025-02-01T19:00:00Z"}]},catalog["competitions"][1],entry,"2025")
+    assert verified["matches"][0]["home_team"]["id"] != other["matches"][0]["home_team"]["id"]
