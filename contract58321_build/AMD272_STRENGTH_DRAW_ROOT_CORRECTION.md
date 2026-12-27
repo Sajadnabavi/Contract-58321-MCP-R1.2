@@ -55,3 +55,16 @@ Where the provider goal timeline is complete and reconciles exactly to the final
 The free sync workflow now requests 2021–2026 OpenLigaDB snapshots for bl1/bl2 and attempts a non-force rebase before pushing snapshots to avoid races with concurrent source commits. Acquisition success and complete historical coverage still require workflow evidence.
 
 **Release boundary remains unchanged:** final 1X2 and Double Chance are BLOCKED. This patch is not a calibrated model and is not deployed.
+
+ 
+## Rolling-origin training and native consumer verification
+
+All 12 OpenLigaDB season snapshots for bl1/bl2 (2021–2026) were acquired successfully. The AMD272 trainer builds independent Run1 and Run2-L feature streams and evaluates three chronological folds (2024, 2025, 2026), with train/validation/untouched-holdout periods kept separate inside each fold. Validation-only temperature and class-bias calibration is applied; paired bootstrap intervals use 2,000 replicates.
+
+The current candidate registry contains only Bundesliga 1 because both independent runs pass the aggregate rolling-origin statistical gate there. Bundesliga 2 remains excluded because neither run passes. For bl1:
+- Run1: Brier 0.6308 vs 0.6534 baseline; Log Loss 1.0485 vs 1.0778; holdout n=713; both 95% paired-bootstrap delta intervals are strictly negative.
+- Run2-L: Brier 0.6285 vs 0.6549 baseline; Log Loss 1.0484 vs 1.0800; holdout n=688; both 95% paired-bootstrap delta intervals are strictly negative.
+
+The frozen paired registry was consumed by the native pipeline for the scheduled Borussia Dortmund–Mainz fixture (2027-01-08). Both independent candidate vectors normalized to 1. The native output retained final_1x2=BLOCKED_NOT_CALIBRATED and double_chance_union=BLOCKED_NOT_CALIBRATED; candidate execution did not authorize public release.
+
+This remains a results-only candidate, not full contract acceptance. The production candidate was trained through the 2025 season and calibrated on the 2026 validation window; there is no untouched future holdout after that window. Event chance denominators, draw time-in-state persistence/hazard exposure, and verified player/lineup/coach inputs remain UNKNOWN. The candidate applies only to bl1; no cross-league transfer is assumed.
