@@ -168,17 +168,27 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
     return out
 
 
+def _source_data_dirs(data_dir: Path) -> list[Path]:
+    candidates=[data_dir, data_dir.parent/"european_leagues",
+                data_dir.parent/"openligadb", data_dir.parent/"openfootball"]
+    return list(dict.fromkeys(p for p in candidates if p.exists()))
+
+
 def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
     matches: dict[str, dict[str, Any]] = {}
-    for season in range(2021, 2027):
-        path = data_dir / f"{league}-{season}.json"
-        if not path.exists():
-            continue
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        for match in payload.get("matches", []):
-            mid = str(match.get("match_id") or "")
-            if mid:
-                matches[mid] = match
+    for root in _source_data_dirs(data_dir):
+        for season in range(2021, 2027):
+            path = root / f"{league}-{season}.json"
+            if not path.exists():
+                continue
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            for match in payload.get("matches", []):
+                mid = str(match.get("match_id") or "")
+                if mid:
+                    # Prefer the source with the richer timestamp/event evidence.
+                    old=matches.get(mid)
+                    if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
+                        matches[mid] = match
     return sorted(matches.values(), key=lambda m: (_dt(m["kickoff"]), str(m.get("match_id"))))
 
 
@@ -443,17 +453,31 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
 
 
 def train_all(data_dir: Path) -> dict[str, Any]:
-    result={"amendment":"AMD272","provider":"OpenLigaDB","billing":"FREE_ONLY",
-            "data_window":[2021,2026],"models":{}}
-    for league in ("bl1","bl2"):
+    roots=_source_data_dirs(data_dir)
+    leagues=set()
+    for root in roots:
+        for path in root.glob("*-20[2][1-6].json"):
+            match=re.fullmatch(r"(.+)-(20[2][1-6])\\.json",path.name)
+            if match:
+                leagues.add(match.group(1))
+    result={"amendment":"AMD272/AMD273","provider":"MULTI_SOURCE_FREE_HISTORICAL_RESULTS",
+            "billing":"FREE_ONLY","data_window":[2021,2026],
+            "data_directories":[str(p) for p in roots],"models":{}}
+    for league in sorted(leagues):
         matches=_load_matches(data_dir,league)
+        if not matches:
+            continue
         result["models"][league]={}
         for run_id in ("RUN1","RUN2L"):
             examples=build_examples(matches,run_id)
             result["models"][league][run_id]=_train(examples,league,run_id)
             result["models"][league][run_id]["examples_total"]=len(examples)
+            result["models"][league][run_id]["source_providers"]=sorted({
+                str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
+                for m in matches
+            })
     result["release_authorized"]=False
-    result["policy"]="Even if chronological holdout improves, do not publish final 1X2/Double Chance until all remaining contract evidence and release gates pass."
+    result["policy"]="No cross-league transfer. Each league requires its own paired Run1/Run2-L rolling-origin validation, and historical date-only sources cannot satisfy T-10/live-fixture evidence."
     return result
 
 
