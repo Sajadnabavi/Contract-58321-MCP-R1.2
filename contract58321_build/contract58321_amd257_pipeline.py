@@ -222,6 +222,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 
 
 
+
+# AMD268: enforce the AMD249/AMD267 release boundary at every public AMD257 entry.
+# The Poisson union remains available for audit only; it is not final Double Chance.
+from contract58321_draw_release_gate import apply_draw_release_gate as _apply_amd268_draw_release_gate
+
+_unrestricted_amd257_run_pipeline = run_pipeline
+
+def run_pipeline(*args, **kwargs):
+    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
                           mc_samples: int = 1_000_000,
