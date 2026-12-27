@@ -89,7 +89,7 @@ def normalize_openfootball(payload: Mapping[str, Any], country_code: str,
                 pass
         pair = f"{date}|{_slug(home)}|{_slug(away)}"
         mid = hashlib.sha256(
-            f"{country_code}|{league_slug}|{season}|{pair}".encode("utf-8")
+            f"{country_code.lower()}|{season}|{date}|{_slug(home)}|{_slug(away)}".encode("utf-8")
         ).hexdigest()[:24]
         matches.append({
             "match_id": f"europe:{country_code.lower()}:{season}:{mid}",
