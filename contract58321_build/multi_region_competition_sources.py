@@ -326,7 +326,7 @@ def main() -> None:
     if not catalog_path.exists():
         from build_multi_region_registry import build_source_registry
         catalog_path.parent.mkdir(parents=True, exist_ok=True)
-        catalog_path.write_text(json.dumps(build_source_registry(), ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        catalog_path.write_text(json.dumps(build_source_registry(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     result = acquire_batch(catalog_path, Path(args.data_dir), Path(args.progress), args.budget)
     print(json.dumps({
         "status": result["status"],
