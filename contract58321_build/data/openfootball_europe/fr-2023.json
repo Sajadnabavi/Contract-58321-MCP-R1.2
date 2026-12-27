@@ -3,7 +3,7 @@
   "association_code": "FR",
   "season": 2023,
   "league": "FR",
-  "retrieved_at_utc": "2026-12-27T22:06:14.824691+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.259869+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/france/2023-24_fr1.txt",
   "license": "Public Domain",
   "match_count": 306,
@@ -11256,5 +11256,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "c4a6995827f65e7c1d36bdc528d5cea284684f27d1fa8f5e5c88fd7d373f8ca9"
 }

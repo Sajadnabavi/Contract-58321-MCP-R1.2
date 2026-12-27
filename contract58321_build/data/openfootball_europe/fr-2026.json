@@ -3,7 +3,7 @@
   "association_code": "FR",
   "season": 2026,
   "league": "FR",
-  "retrieved_at_utc": "2026-12-27T22:06:14.872071+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.305839+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/france/2026-27_fr1.txt",
   "license": "Public Domain",
   "match_count": 306,
@@ -9759,5 +9759,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "f223f2239669717fb3331bdfa04d181e9596ca1f967dd49e13dc4587ae19df0e"
 }

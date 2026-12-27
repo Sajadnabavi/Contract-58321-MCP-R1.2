@@ -3,7 +3,7 @@
   "association_code": "IS",
   "season": 2023,
   "league": "IS",
-  "retrieved_at_utc": "2026-12-27T22:06:14.986529+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.413669+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/iceland/2023_is1.txt",
   "license": "Public Domain",
   "match_count": 162,
@@ -5994,5 +5994,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "69429397b0f5697286ddf1bb11d5082858d75aca1bad9a8812c912a37edfae4d"
 }

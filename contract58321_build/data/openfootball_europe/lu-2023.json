@@ -3,7 +3,7 @@
   "association_code": "LU",
   "season": 2023,
   "league": "LU",
-  "retrieved_at_utc": "2026-12-27T22:06:15.031381+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.456007+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/luxembourg/2023-24_lu1.txt",
   "license": "Public Domain",
   "match_count": 240,
@@ -8871,5 +8871,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "e402f770dfc12ffbc01f23bc454ad4c746d58e3f92114d4d191b05bb3aed8158"
 }

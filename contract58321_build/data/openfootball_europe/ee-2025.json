@@ -3,7 +3,7 @@
   "association_code": "EE",
   "season": 2025,
   "league": "EE",
-  "retrieved_at_utc": "2026-12-27T22:06:14.768133+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.205316+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/estonia/2025_ee1.txt",
   "license": "Public Domain",
   "match_count": 180,
@@ -5685,5 +5685,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "655b2d7e511c206b60c609e0d8989b3c67f6d3827f6c97f0346c4341e7145784"
 }

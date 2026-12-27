@@ -3,7 +3,7 @@
   "association_code": "IE",
   "season": 2024,
   "league": "IE",
-  "retrieved_at_utc": "2026-12-27T22:06:14.961078+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.389849+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/ireland/2024_ie1.txt",
   "license": "Public Domain",
   "match_count": 180,
@@ -6609,5 +6609,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "3f8d22dcefb556616f0b7081d643deb64ac98d849362fb3c314dce134fdbe6df"
 }

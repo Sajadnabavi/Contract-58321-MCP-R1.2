@@ -3,7 +3,7 @@
   "association_code": "AZ",
   "season": 2024,
   "league": "AZ",
-  "retrieved_at_utc": "2026-12-27T22:06:14.640007+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.081480+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/azerbaijan/2024-25_az1.txt",
   "license": "Public Domain",
   "match_count": 180,
@@ -6630,5 +6630,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "bb023191c0e885004b660bbbedcbd951dc6c99a5c43676455ecf5a1b96d11ff8"
 }

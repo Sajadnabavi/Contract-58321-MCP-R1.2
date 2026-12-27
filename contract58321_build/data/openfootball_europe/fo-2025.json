@@ -3,7 +3,7 @@
   "association_code": "FO",
   "season": 2025,
   "league": "FO",
-  "retrieved_at_utc": "2026-12-27T22:06:14.795623+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.231580+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/faroe-islands/2025_fo1.txt",
   "license": "Public Domain",
   "match_count": 135,
@@ -4437,5 +4437,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "28d1400c25d1505b2f4f06a96de5bf49d54740f91e9f7e72634418f6a76fff7b"
 }

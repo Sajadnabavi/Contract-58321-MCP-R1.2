@@ -3,7 +3,7 @@
   "association_code": "FR",
   "season": 2021,
   "league": "FR",
-  "retrieved_at_utc": "2026-12-27T22:06:14.802869+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.238485+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/france/2021-22_fr1.txt",
   "license": "Public Domain",
   "match_count": 380,
@@ -14003,5 +14003,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "a534c4c765b3dfcaed072e6f2bd32513f542f2c84fb61ce44ad24c067ed7984f"
 }

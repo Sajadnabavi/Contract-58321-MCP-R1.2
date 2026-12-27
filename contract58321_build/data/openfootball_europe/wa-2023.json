@@ -3,7 +3,7 @@
   "association_code": "WA",
   "season": 2023,
   "league": "WA",
-  "retrieved_at_utc": "2026-12-27T22:06:15.456977+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.874874+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/wales/2023-24_wal1.txt",
   "license": "Public Domain",
   "match_count": 195,
@@ -7188,5 +7188,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "653549afd999e820fdc5072d204899af3364d041e41296a2d71c6017cffcc18e"
 }

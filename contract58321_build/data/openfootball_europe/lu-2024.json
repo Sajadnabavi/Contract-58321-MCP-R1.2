@@ -3,7 +3,7 @@
   "association_code": "LU",
   "season": 2024,
   "league": "LU",
-  "retrieved_at_utc": "2026-12-27T22:06:15.038762+00:00",
+  "retrieved_at_utc": "2026-12-27T22:08:02.463038+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/luxembourg/2024-25_lu1.txt",
   "license": "Public Domain",
   "match_count": 240,
@@ -8844,5 +8844,6 @@
     "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
     "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
     "No shot/chance denominators, xG, lineups, player absences or coach event data."
-  ]
+  ],
+  "source_sha256": "7be417974c54c29bd41a7821439586b6eb671c50bcd445a696477a91b508fe7e"
 }
