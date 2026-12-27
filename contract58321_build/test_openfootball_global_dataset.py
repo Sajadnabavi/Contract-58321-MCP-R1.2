@@ -14,6 +14,8 @@ def test_openfootball_file_codes_map_to_canonical_global_competitions():
     assert FILE_COMPETITIONS["mls.json"] == "USA_MLS"
     assert FILE_COMPETITIONS["uefa.cl.json"] == "UEFA_CHAMPIONS_LEAGUE"
     assert FILE_COMPETITIONS["copa.l.json"] == "CONMEBOL_LIBERTADORES"
+    assert FILE_COMPETITIONS["at.cup.json"] == "AUT_DOMESTIC_CUP_FAMILY"
+    assert FILE_COMPETITIONS["de.cup.json"] == "GER_DOMESTIC_CUP_FAMILY"
 
 
 def test_normalization_preserves_public_domain_scores_and_date_only_limits():
