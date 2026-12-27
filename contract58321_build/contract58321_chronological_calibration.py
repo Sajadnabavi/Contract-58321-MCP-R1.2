@@ -787,8 +787,9 @@ def load_history_matches(data_dir: Path, league: str,
                 matches[mid]=match
     if current_snapshot:
         for m in current_snapshot.get("matches",[]):
-            if m.get("match_id") is not None:
-                matches[str(m["match_id"])]=m
+            mid=_cross_source_match_key(m)
+            if mid:
+                matches[mid]=m
     return sorted(matches.values(),key=lambda m:(_dt(m["kickoff"]),str(m.get("match_id"))))
 
 
