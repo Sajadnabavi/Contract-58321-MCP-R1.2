@@ -70,7 +70,7 @@ def _date_line(line: str,season: int,calendar_year: bool) -> str | None:
     if iso:
         try: return date(int(iso.group(1)),int(iso.group(2)),int(iso.group(3))).isoformat()
         except ValueError: return None
-    m=re.match(r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Za-z]{3})\s+(\d{1,2})(?:\s+(20\d{2}))?$",value)
+    m=re.match(r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Za-z]{3})\s+(\d{1,2})(?:\s+(20\d{2}))?(?:\s+.*)?$",value)
     if not m:
         return None
     month=MONTHS.get(m.group(1).lower())
@@ -164,6 +164,7 @@ def parse_football_txt(content: str,association_code: str,season_text: str,
     season=int(sm.group(1))
     calendar_year="-" not in season_text
     current_date=None
+    current_local_time=None
     current_stage=None
     matches=[]
     pending=None
@@ -194,6 +195,8 @@ def parse_football_txt(content: str,association_code: str,season_text: str,
         parsed_date=_date_line(line,season,calendar_year)
         if parsed_date:
             flush(); current_date=parsed_date
+            tm=re.search(r"\b(\d{1,2}:\d{2})\b",line)
+            current_local_time=tm.group(1) if tm else None
             continue
         if line.startswith("(") and pending is not None:
             pending["scorer_text"].append(line)
@@ -204,6 +207,7 @@ def parse_football_txt(content: str,association_code: str,season_text: str,
             if current_date is None:
                 continue
             home,away,ft,ht,local_time=parsed
+            local_time=local_time or current_local_time
             pending={
                 "match_id":_match_id(association_code,season,current_date,home,away),
                 "kickoff":f"{current_date}T00:00:00Z",
