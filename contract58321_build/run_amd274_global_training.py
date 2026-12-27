@@ -68,6 +68,37 @@ def main() -> None:
         diagnostic["run_pair_status"] = pair_status
         model_diagnostics[competition_id] = diagnostic
 
+    dataset_seasons = dataset_report.get("competitions", {}) or {}
+    football_json_seasons = openfootball_report.get("competitions", {}) or {}
+    world_seasons = openfootball_world_report.get("competitions", {}) or {}
+    api_seasons_by_competition: dict[str, list[str]] = {}
+    for key in api_acquired:
+        competition_id, _, season_text = key.partition(":")
+        api_seasons_by_competition.setdefault(competition_id, []).append(season_text)
+
+    coverage_by_competition = {}
+    for competition_id in sorted(target_ids):
+        sources = {}
+        for provider, seasons in (
+            ("FootballChartsOpenDataset_CC_BY_4_0", dataset_seasons.get(competition_id, {})),
+            ("OpenFootballJSON_PublicDomain", football_json_seasons.get(competition_id, {})),
+            ("OpenFootballWorldTXT_PublicDomain", world_seasons.get(competition_id, {})),
+        ):
+            if seasons:
+                sources[provider] = sorted(seasons.keys())
+        if api_seasons_by_competition.get(competition_id):
+            sources["FootballChartsAPI_PersonalUse"] = sorted(api_seasons_by_competition[competition_id])
+        coverage_by_competition[competition_id] = {
+            "historical_source_status": "ACQUIRED" if sources else "NO_ACQUIRED_SOURCE_ROWS",
+            "source_seasons": sources,
+            "source_count": len(sources),
+            "run_pair_status": model_diagnostics[competition_id]["run_pair_status"],
+            "live_fixture_identity_status": "UNKNOWN_NOT_VERIFIED",
+            "stadium_timezone_and_t10_status": "UNKNOWN_NOT_VERIFIED",
+            "draw_pathway_calibration_status": "NOT_VALIDATED",
+            "public_prediction_release": "BLOCKED",
+        }
+
     output = {
         "contract": "58321",
         "amendment": "AMD274",
@@ -158,6 +189,7 @@ def main() -> None:
             }
         },
         "model_diagnostics": model_diagnostics,
+        "coverage_by_competition": coverage_by_competition,
         "run_pair_integrity": pair_counts,
         "global_training_run": result,
         "release_authorized": False,
