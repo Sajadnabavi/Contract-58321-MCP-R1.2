@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from openfootball_global_dataset import FILE_COMPETITIONS, normalize_file
+from openfootball_global_dataset import FILE_COMPETITIONS, normalize_file, _season_start, acquire
 
 
 def test_openfootball_file_codes_map_to_canonical_global_competitions():
@@ -39,3 +39,33 @@ def test_normalization_preserves_public_domain_scores_and_date_only_limits():
     assert match["score_state_events_status"] == "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA"
     assert match["source_license"] == "Public Domain"
     assert match["source_file_sha256"] == "a" * 64
+
+
+
+def test_season_parser_and_source_precedence_prevent_duplicate_season_downloads(tmp_path):
+    import json
+    from unittest.mock import patch
+
+    assert _season_start("2025-26") == 2025
+    assert _season_start("2025") == 2025
+    assert _season_start("unknown") is None
+
+    dataset_report = tmp_path / "dataset-report.json"
+    api_progress = tmp_path / "api-progress.json"
+    dataset_report.write_text(json.dumps({
+        "competitions": {"ENG_L2": {"2025": {"match_count": 400}}}
+    }), encoding="utf-8")
+    api_progress.write_text(json.dumps({
+        "completed": {"ENG_L2:2024-25": {"status": "ACQUIRED", "match_count": 380}}
+    }), encoding="utf-8")
+    tree = {"tree": [
+        {"type": "blob", "path": "2025-26/en.4.json"},
+        {"type": "blob", "path": "2024-25/en.4.json"},
+    ]}
+    with patch("openfootball_global_dataset._get_bytes", return_value=json.dumps(tree).encode("utf-8")):
+        report = acquire(tmp_path / "out", dataset_report, api_progress)
+    assert report["competition_count"] == 0
+    assert report["covered_by_other_sources"] == ["ENG_L2"]
+    assert report["unmapped_target_competition_ids"] == sorted(
+        set(FILE_COMPETITIONS.values()) - {"ENG_L2"}
+    )
