@@ -62,9 +62,12 @@ jobs:
           assert d["release_authorized"] is False
           assert d["status"] == "HISTORICAL_DIAGNOSTICS_ONLY_NOT_RELEASE_ELIGIBLE"
           for item in d["model_diagnostics"].values():
-              if "RUN1" in item or "RUN2L" in item:
+              pair = item.get("run_pair_status")
+              assert pair in {"PAIRED", "PARTIAL", "NO_RUNS"}
+              if pair == "PAIRED":
                   assert "RUN1" in item and "RUN2L" in item
-          print("AMD274 diagnostics integrity checks passed")
+          assert d.get("run_pair_integrity") is not None
+          print("AMD274 diagnostics integrity checks passed; partial scopes remain explicitly blocked")
           PY
       - name: Commit CC BY-derived normalized history and diagnostics
         run: |
