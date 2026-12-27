@@ -118,8 +118,8 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
     assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
-    assert got["forecast_classes"]["double_chance_union"] == ["1", "X"]
-    assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
+    assert got["forecast_classes"]["candidate_union_diagnostic"] == ["1", "X"]
+    assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
 
 
 def test_openligadb_rejects_snapshot_outside_strict_t10_window():
