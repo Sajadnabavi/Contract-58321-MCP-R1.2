@@ -157,6 +157,8 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
     discovery=discover(catalog)
     progress=json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {"completed":{}}
     completed=progress.setdefault("completed",{})
+    target_dir=data_dir/"football_charts_api"
+    target_dir.mkdir(parents=True,exist_ok=True)
     queue=[]
     for code,entries in discovery["associations"].items():
         if not entries or code in completed:
@@ -174,8 +176,6 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
         try:
             payload=_get_json(url)
             snapshot=normalize_results(payload,code,str(entry["league"]),season)
-            target_dir=data_dir/"football_charts_api"
-            target_dir.mkdir(parents=True,exist_ok=True)
             target=target_dir/f"{code.lower()}-{snapshot['season']}.json"
             target.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             completed[code]={"status":"ACQUIRED","season":season,
