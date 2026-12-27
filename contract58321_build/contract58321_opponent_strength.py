@@ -110,3 +110,66 @@ def strength_sample_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]
         "ratings": [r.get("opponent_strength") for r in rows],
         "forecast_effect": "NOT_APPLIED_NO_CHRONOLOGICALLY_VALIDATED_COEFFICIENTS",
     }
+
+def team_form_strength_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    n = len(rows)
+    if not n:
+        return {"status":"UNKNOWN_NO_MATCH_SAMPLE","sample_size":0}
+    points = [3 if int(r["goals_for"]) > int(r["goals_against"]) else
+              1 if int(r["goals_for"]) == int(r["goals_against"]) else 0 for r in rows]
+    gd = [int(r["goals_for"]) - int(r["goals_against"]) for r in rows]
+    gf = [int(r["goals_for"]) for r in rows]
+    ga = [int(r["goals_against"]) for r in rows]
+    return {
+        "status":"VERIFIED_DERIVED_RESULTS_ONLY",
+        "sample_size":n,
+        "match_ids":[str(r.get("match_id")) for r in rows],
+        "points_per_match":sum(points)/n,
+        "goal_difference_per_match":sum(gd)/n,
+        "goals_for_per_match":sum(gf)/n,
+        "goals_against_per_match":sum(ga)/n,
+        "draw_rate":sum(int(r["goals_for"]) == int(r["goals_against"]) for r in rows)/n,
+        "opponent_adjusted_form":"UNKNOWN_UNTIL_ALL_OPPONENT_RATINGS_AND_VALIDATED_COEFFICIENTS_EXIST",
+        "forecast_effect":"NOT_APPLIED",
+    }
+
+
+def asof_league_context(matches: Sequence[Mapping[str, Any]], cutoff_utc: str,
+                        minimum_matches: int = 20) -> dict[str, Any]:
+    cutoff = _utc(cutoff_utc)
+    eligible = []
+    for m in matches:
+        if not m.get("finished") or not m.get("full_time_score") or not m.get("kickoff"):
+            continue
+        try:
+            if _utc(m["kickoff"]) >= cutoff:
+                continue
+            h, a = int(m["full_time_score"]["home"]), int(m["full_time_score"]["away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if min(h, a) < 0:
+            continue
+        eligible.append((str(m.get("match_id")), h, a))
+    if len(eligible) < minimum_matches:
+        return {"status":"UNKNOWN_INSUFFICIENT_PRIOR_LEAGUE_MATCHES",
+                "observed_matches":len(eligible),"required_matches":minimum_matches,
+                "home_advantage_ratio":None,"home_win_rate":None,"away_win_rate":None}
+    n=len(eligible)
+    home_goals=sum(x[1] for x in eligible)
+    away_goals=sum(x[2] for x in eligible)
+    home_w=sum(x[1]>x[2] for x in eligible)
+    draws=sum(x[1]==x[2] for x in eligible)
+    away_w=sum(x[1]<x[2] for x in eligible)
+    return {
+        "status":"VERIFIED_DERIVED",
+        "sample_size":n,
+        "source_match_ids":[x[0] for x in eligible],
+        "home_goals_per_match":home_goals/n,
+        "away_goals_per_match":away_goals/n,
+        "home_advantage_ratio":(home_goals/away_goals) if away_goals else None,
+        "home_win_rate":home_w/n,
+        "draw_rate":draws/n,
+        "away_win_rate":away_w/n,
+        "method":"Empirical league home/away scoring and result rates from completed matches strictly before fixture kickoff.",
+        "forecast_effect":"NOT_APPLIED_NO_CHRONOLOGICALLY_VALIDATED_HOME_ADVANTAGE_COEFFICIENT",
+    }
