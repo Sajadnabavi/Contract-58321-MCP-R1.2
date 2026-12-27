@@ -320,9 +320,9 @@ def acquire_batch(
         if result["status"] == "UNIQUE_CANDIDATE"
         for value in result["candidates"][0].get("seasons", [])
         if (
-            lambda year: year is not None and
-            completed.get(f"{competition_id}:{year}", {}).get("status") != "ACQUIRED"
-        )(_season_year(value.get("season") if isinstance(value, dict) else value))
+            lambda season_text: _season_year(season_text) is not None and
+            completed.get(f"{competition_id}:{season_text}", {}).get("status") != "ACQUIRED"
+        )(str(value.get("season") if isinstance(value, dict) else value))
     )
     return {
         "status": "ACQUISITION_BATCH_EXECUTED",
