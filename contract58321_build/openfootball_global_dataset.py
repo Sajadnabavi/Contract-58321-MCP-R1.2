@@ -223,7 +223,12 @@ def acquire(
             if year is not None:
                 excluded[(competition_id, year)] = "Football Charts CC BY 4.0 open dataset"
     for key, state in (api_progress.get("completed", {}) or {}).items():
-        if state.get("status") == "ACQUIRED" and state.get("match_count", 0) > 0:
+        result_file = Path(str(state.get("file") or ""))
+        if (
+            state.get("status") == "ACQUIRED"
+            and state.get("match_count", 0) > 0
+            and result_file.exists()
+        ):
             competition_id, _, season_text = key.partition(":")
             year = _season_start(season_text)
             if year is not None:
