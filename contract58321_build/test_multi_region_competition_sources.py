@@ -90,3 +90,29 @@ def test_failed_acquisition_is_retryable_and_daily_limit_persists(tmp_path):
     saved = json.loads(progress_path.read_text(encoding="utf-8"))
     assert saved["completed"]["ENG-L2:2025-2026"]["status"] == "ACQUISITION_ERROR_RETRY_PENDING"
     assert saved["daily_requests_used_today"] == 2
+
+
+
+def test_successful_autumn_spring_acquisition_uses_full_season_and_clears_pending(tmp_path):
+    catalog_path = tmp_path / "catalog.json"
+    progress_path = tmp_path / "progress.json"
+    catalog_path.write_text(json.dumps({"competitions": [
+        {"competition_id": "ENG-L2", "name": "League Two", "region": "England",
+         "competition_type": "DOMESTIC_LEAGUE", "provider_aliases": ["League Two"]},
+    ]}), encoding="utf-8")
+    league_payload = {"leagues": [
+        {"league": "eng2", "name": "League Two", "country": "England",
+         "seasons": ["2025-2026"]},
+    ]}
+    results_payload = {"matches": [
+        {"id": 7, "kickoff_utc": "2025-08-01T14:00:00Z",
+         "homeTeam": "Club A", "awayTeam": "Club B", "score": "1:0"},
+    ], "attribution": "Data by football-charts.com"}
+    with patch("multi_region_competition_sources._get", side_effect=[league_payload, results_payload]) as mocked_get:
+        with patch("multi_region_competition_sources.time.sleep"):
+            result = acquire_batch(catalog_path, tmp_path, progress_path, budget=1)
+    assert mocked_get.call_args_list[1].args[0].endswith("season=2025-2026")
+    assert result["attempted"][0]["status"] == "ACQUIRED"
+    assert result["pending_count"] == 0
+    saved = json.loads(progress_path.read_text(encoding="utf-8"))
+    assert saved["completed"]["ENG-L2:2025-2026"]["status"] == "ACQUIRED"
