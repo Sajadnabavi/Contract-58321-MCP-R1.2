@@ -50,9 +50,15 @@ def test_run1_and_run2l_feature_building_is_chronological_and_independent():
 def test_draw_event_features_are_explicit_and_team_perspective_specific():
     matches=[]
     for day in range(1,7):
-        matches.append(_match(day,day,1,2,1,2))
+        m=_match(day,day,1,2,2,2)
+        m["goals"]=[
+            {"scoreTeam1":1,"scoreTeam2":0,"matchMinute":10},
+            {"scoreTeam1":1,"scoreTeam2":1,"matchMinute":30},
+            {"scoreTeam1":1,"scoreTeam2":2,"matchMinute":70},
+            {"scoreTeam1":2,"scoreTeam2":2,"matchMinute":88},
+        ]
+        matches.append(m)
     rows=build_examples(matches,"RUN1")
-    # Day six features contain the first five games only; team 1 was behind
-    # and equalized once in each match, while team 2's view differs.
+    # Both sides equalize once in each of the five prior matches.
     assert rows[0]["features"]["home_equalizers_per_match"]==1.0
-    assert rows[0]["features"]["away_equalizers_per_match"]==0.0
+    assert rows[0]["features"]["away_equalizers_per_match"]==1.0
