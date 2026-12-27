@@ -117,6 +117,10 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
     assert got["forecast_classes"]["double_chance_union"] == ["1", "X"]
     assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
+    assert got["amd269_dna"]["run1_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
+    assert got["amd269_dna"]["run2l_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
+    assert got["amd269_dna"]["run1_numeric_mapping"]["adjusted_lambda"] == {"HOME": got["estimated_parameters"]["run1"]["home_lambda"]["lambda"], "AWAY": got["estimated_parameters"]["run1"]["away_lambda"]["lambda"]}
+    assert any("AMD269 league/team DNA" in x for x in got["contract_release_gate"]["blocking_reasons"])
 
 
 def test_openligadb_rejects_snapshot_outside_strict_t10_window():
