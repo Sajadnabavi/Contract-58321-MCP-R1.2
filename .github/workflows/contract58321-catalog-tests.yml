@@ -72,9 +72,9 @@ jobs:
           run_amd274_global_training.py
       - name: Run competition and source regression tests
         run: >-
-          python -m unittest -v
-          test_contract58321_competition_catalog
-          test_multi_region_competition_sources
-          test_build_multi_region_registry
-          test_football_charts_competition_dataset
-          test_contract58321_chronological_calibration
+          python -m pytest -q
+          test_contract58321_competition_catalog.py
+          test_multi_region_competition_sources.py
+          test_build_multi_region_registry.py
+          test_football_charts_competition_dataset.py
+          test_contract58321_chronological_calibration.py
