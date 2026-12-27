@@ -434,6 +434,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
     production_valid=[e for e in examples if e["season"] == 2026]
     production_ready=min(len(production_train),len(production_valid)) >= 100
     historical_only=False
+    final_coeff_map=None
     if production_ready:
         coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
         training_end=max(e["kickoff"] for e in production_train)
@@ -449,16 +450,8 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         # is not promoted or used as a live model without a later untouched
         # season and provider-native fixture identity.
         latest=max(folds,key=lambda f:f["holdout_season"])
-        coeff_map=latest["coefficients"]
+        final_coeff_map=latest["coefficients"]
         reg=latest["regularization"]; temp=latest["temperature"]
-        base_freq=np.bincount([e["label"] for e in examples if e["season"] in latest["train_seasons"]],
-                              minlength=3)/max(1,sum(1 for e in examples if e["season"] in latest["train_seasons"]))
-        coef=np.zeros((3,len(FEATURE_KEYS)+1),dtype=float)
-        for i,cls in enumerate(CLASSES):
-            coef[i,0]=coeff_map[cls]["__intercept__"]
-            for j,key in enumerate(FEATURE_KEYS):
-                coef[i,j+1]=coeff_map[cls][key]
-        bias=np.zeros(3)
         training_end=latest["training_end_utc"]
         validation_start=latest["validation_start_utc"]
         validation_end=latest["validation_end_utc"]
@@ -472,11 +465,12 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         return {"status":"BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
                 "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci},
                 "release_authorized":False}
-    coeff_map={}
-    for i,cls in enumerate(CLASSES):
-        coeff_map[cls]={"__intercept__":float(coef[i,0]/temp+bias[i])}
-        for j,key in enumerate(FEATURE_KEYS):
-            coeff_map[cls][key]=float(coef[i,j+1]/temp)
+    if final_coeff_map is None:
+        final_coeff_map={}
+        for i,cls in enumerate(CLASSES):
+            final_coeff_map[cls]={"__intercept__":float(coef[i,0]/temp+bias[i])}
+            for j,key in enumerate(FEATURE_KEYS):
+                final_coeff_map[cls][key]=float(coef[i,j+1]/temp)
     return {
         "status":candidate_status,
         "league":league,"run_id":run_id,
@@ -493,7 +487,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         "feature_keys":list(FEATURE_KEYS),
         "baseline_holdout":bm,"model_holdout":mm,
         "bootstrap_delta":ci,"rolling_folds":folds,
-        "coefficients":coeff_map,
+        "coefficients":final_coeff_map,
         "chronology":{
             "folds":[{"train_seasons":f["train_seasons"],
                       "validation":f["validation_season"],
