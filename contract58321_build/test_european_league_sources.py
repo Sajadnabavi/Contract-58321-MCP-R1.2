@@ -49,8 +49,10 @@ def test_training_discovers_every_local_league_and_blocks_openfootball_live_iden
     root=tmp_path/"data"
     odb=root/"openligadb"
     eu=root/"european_leagues"
+    fc=root/"football_charts"
     odb.mkdir(parents=True)
     eu.mkdir(parents=True)
+    fc.mkdir(parents=True)
     def snapshot(provider, mid):
         return {"provider":provider,"matches":[{
             "match_id":mid,"kickoff":"2025-08-01T00:00:00Z","season":2025,
@@ -60,12 +62,14 @@ def test_training_discovers_every_local_league_and_blocks_openfootball_live_iden
         }]}
     (odb/"PL-2025.json").write_text(json.dumps(snapshot("OpenLigaDB","pl1")),encoding="utf-8")
     (eu/"de-2025.json").write_text(json.dumps(snapshot("OpenFootball","de1")),encoding="utf-8")
+    (fc/"at-2025.json").write_text(json.dumps(snapshot("FootballChartsOpenDataset","at1")),encoding="utf-8")
     monkeypatch.setattr(trainer,"build_examples",lambda matches,run_id: [])
     monkeypatch.setattr(trainer,"_train",lambda examples,league,run_id: {"status":"BLOCKED_TEST"})
     got=trainer.train_all(odb)
-    assert set(got["models"])=={"PL","de"}
+    assert set(got["models"])=={"PL","at","de"}
     assert got["models"]["PL"]["RUN1"]["live_identity_verified"] is True
     assert got["models"]["de"]["RUN1"]["live_identity_verified"] is False
+    assert got["models"]["at"]["RUN1"]["live_identity_verified"] is False
 
 
 
