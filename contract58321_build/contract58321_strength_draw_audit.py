@@ -76,14 +76,21 @@ def _validate_sample(rows: Sequence[Mapping[str, Any]], *, run_id: str,
             raise StrengthDrawError(f"{run_id}/{side}/{mid}: source_id missing")
         gf = _finite(row.get("goals_for"), "goals_for")
         ga = _finite(row.get("goals_against"), "goals_against")
-        opp = _finite(row.get("opponent_strength"), "opponent_strength")
+        raw_opp = row.get("opponent_strength")
+        opp = None if raw_opp is None else _finite(raw_opp, "opponent_strength")
         if gf < 0 or ga < 0:
             raise StrengthDrawError("negative score")
-        if not 0 <= opp <= 1:
+        if opp is not None and not 0 <= opp <= 1:
             raise StrengthDrawError("opponent_strength must be a documented 0..1 pre-match rating")
         result = "W" if gf > ga else "D" if gf == ga else "L"
         out.append({**dict(row), "goals_for": gf, "goals_against": ga,
-                    "opponent_strength": opp, "result": result})
+                    "opponent_strength": opp,
+                    "opponent_strength_status": (
+                        str(row.get("opponent_strength_status") or "UNKNOWN_NOT_SUPPLIED")
+                        if opp is None else
+                        str(row.get("opponent_strength_status") or "VERIFIED_DERIVED")
+                    ),
+                    "result": result})
     if dates != sorted(dates, reverse=True) or len(set(dates)) != len(dates):
         raise StrengthDrawError(f"{run_id}/{side}: rows must be newest-first with distinct dates")
     return out
@@ -94,7 +101,12 @@ def _profile(rows: Sequence[Mapping[str, Any]], run_id: str, side: str,
     n = len(rows)
     gf = [float(r["goals_for"]) for r in rows]
     ga = [float(r["goals_against"]) for r in rows]
-    opp = [float(r["opponent_strength"]) for r in rows]
+    known_opponents = [
+        (3 if r["result"] == "W" else 1 if r["result"] == "D" else 0,
+         float(r["opponent_strength"]))
+        for r in rows if r.get("opponent_strength") is not None
+    ]
+    opp = [rating for _, rating in known_opponents]
     points = [3 if r["result"] == "W" else 1 if r["result"] == "D" else 0 for r in rows]
     draws = sum(r["result"] == "D" for r in rows)
     return {
@@ -108,17 +120,18 @@ def _profile(rows: Sequence[Mapping[str, Any]], run_id: str, side: str,
             "goals_for_per_match": mean(gf),
             "goals_against_per_match": mean(ga),
             "draw_rate": draws/n,
-            "opponent_strength_mean": mean(opp),
+            "opponent_strength_mean": mean(opp) if opp else None,
+            "opponent_strength_coverage": len(opp) / n,
             "points_against_top_half_opponents": (
-                mean([p for p,o in zip(points,opp) if o >= 0.5])
-                if any(o >= 0.5 for o in opp) else None),
+                mean([p for p,o in known_opponents if o >= 0.5])
+                if any(o >= 0.5 for _,o in known_opponents) else None),
             "points_against_lower_half_opponents": (
-                mean([p for p,o in zip(points,opp) if o < 0.5])
-                if any(o < 0.5 for o in opp) else None),
+                mean([p for p,o in known_opponents if o < 0.5])
+                if any(o < 0.5 for _,o in known_opponents) else None),
             "goal_difference_sd": pstdev([a-b for a,b in zip(gf,ga)]),
         },
         "method": "Separate descriptive dimensions from completed pre-match results and supplied pre-match opponent ratings; no hand-weighted composite score.",
-        "uncertainty": "Five-or-more match descriptive sample; no calibrated predictive interval.",
+        "uncertainty": "Five-or-more match descriptive sample; opponent-strength coverage is reported separately; no calibrated predictive interval.",
         "limitations": ["opponent_strength must be independently sourced and time-valid",
                         "no lineup/player/coach effects unless supplied by a separate verified module",
                         "descriptive features are not forecast probabilities"],
