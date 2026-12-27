@@ -246,8 +246,20 @@ def _source_data_dirs(data_dir: Path) -> list[Path]:
     candidates=[data_dir, data_dir.parent/"european_leagues",
                 data_dir.parent/"openligadb", data_dir.parent/"openfootball",
                 data_dir.parent/"football_charts", data_dir.parent/"football_charts_api",
-                data_dir.parent/"openfootball_europe"]
+                data_dir.parent/"openfootball_europe",
+                data_dir.parent/"football_charts_global",
+                data_dir.parent/"multi_region_competitions"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
+
+
+def _cross_source_match_key(match: Mapping[str, Any]) -> str:
+    competition_id = match.get("competition_id")
+    kickoff = match.get("kickoff")
+    home_id = (match.get("home_team") or {}).get("id")
+    away_id = (match.get("away_team") or {}).get("id")
+    if competition_id and kickoff and home_id is not None and away_id is not None:
+        return f"competition:{competition_id}|{kickoff}|{home_id}|{away_id}"
+    return str(match.get("match_id") or "")
 
 
 def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -265,7 +277,7 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
     source_rows=non_odb if non_odb else odb_rows
     by_id: dict[str,list[dict[str,Any]]] = defaultdict(list)
     for match in source_rows:
-        mid=str(match.get("match_id") or "")
+        mid=_cross_source_match_key(match)
         if mid:
             by_id[mid].append(match)
     selected=[]
@@ -279,6 +291,7 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
             provider=str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
             event_complete=m.get("goal_timeline_status")=="COMPLETE"
             priority={"FootballChartsAPI":60,"FootballChartsOpenDataset":50,
+                      "Football Charts Open Dataset":50,
                       "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
             return (100 if event_complete else 0)+priority+int(bool(m.get("timezone_verified")))
         selected.append(max(group,key=quality))
@@ -292,10 +305,19 @@ def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
             if path.exists():
                 payload=json.loads(path.read_text(encoding="utf-8"))
                 rows.extend(payload.get("matches",[]))
+        nested = root / league
+        if nested.is_dir():
+            for path in nested.glob("*.json"):
+                try:
+                    payload=json.loads(path.read_text(encoding="utf-8"))
+                except (OSError,ValueError):
+                    continue
+                if payload.get("competition_id") == league:
+                    rows.extend(payload.get("matches",[]))
     chosen=_provider_consistent_rows(rows)
     matches={}
     for match in chosen:
-        mid=str(match.get("match_id") or "")
+        mid=_cross_source_match_key(match)
         if mid:
             old=matches.get(mid)
             if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
@@ -610,6 +632,14 @@ def train_all(data_dir: Path) -> dict[str, Any]:
             match=re.fullmatch(r"(.+)-(20[2][1-6])\.json",path.name)
             if match:
                 leagues.add(match.group(1))
+        for path in root.glob("*/20[2][1-6]*.json"):
+            try:
+                payload=json.loads(path.read_text(encoding="utf-8"))
+            except (OSError,ValueError):
+                continue
+            competition_id=payload.get("competition_id")
+            if competition_id and payload.get("matches"):
+                leagues.add(str(competition_id))
     result={"amendment":"AMD272/AMD273","provider":"MULTI_SOURCE_FREE_HISTORICAL_RESULTS",
             "billing":"FREE_ONLY","data_window":[2021,2026],
             "data_directories":[str(p) for p in roots],"models":{}}
@@ -738,9 +768,18 @@ def load_history_matches(data_dir: Path, league: str,
             if path.exists():
                 payload=json.loads(path.read_text(encoding="utf-8"))
                 rows.extend(payload.get("matches",[]))
+        nested=root/league
+        if nested.is_dir():
+            for path in nested.glob("*.json"):
+                try:
+                    payload=json.loads(path.read_text(encoding="utf-8"))
+                except (OSError,ValueError):
+                    continue
+                if payload.get("competition_id")==league:
+                    rows.extend(payload.get("matches",[]))
     matches={}
     for match in _provider_consistent_rows(rows):
-        mid=str(match.get("match_id") or "")
+        mid=_cross_source_match_key(match)
         if mid:
             old=matches.get(mid)
             if old is None or (match.get("timezone_verified") and not old.get("timezone_verified")):
