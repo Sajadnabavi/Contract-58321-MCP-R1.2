@@ -529,6 +529,8 @@ def _feature_matrix(examples: Sequence[Mapping[str, Any]],
             if value is None:
                 raw[i, j] = np.nan
             else:
+                if isinstance(value, bool):
+                    raise ValueError(f"boolean model feature is invalid: {key}")
                 numeric = float(value)
                 if not np.isfinite(numeric):
                     raise ValueError(f"non-finite model feature: {key}")
@@ -833,10 +835,17 @@ def predict_candidate(registry: Mapping[str, Any], league: str, run_id: str,
     imputation_values=model.get("feature_imputation_values")
     if not isinstance(imputation_values, Mapping) or set(imputation_values) != set(keys):
         return {"status":"BLOCKED_FEATURE_IMPUTATION_SCHEMA_MISMATCH"}
+    for key in OPTIONAL_FEATURE_KEYS:
+        value=features.get(key)
+        missing_flag=features.get(f"{key}__missing")
+        if missing_flag not in (0, 0.0, 1, 1.0) or bool(missing_flag) != (value is None):
+            return {"status":"BLOCKED_INCONSISTENT_MISSINGNESS_FLAG","feature":key}
     model_features={}
     try:
         for key in keys:
             value=features[key]
+            if isinstance(value, bool):
+                return {"status":"BLOCKED_INVALID_FEATURE_VALUE","feature":key}
             model_features[key]=(float(imputation_values[key]) if value is None else float(value))
             if not np.isfinite(model_features[key]):
                 return {"status":"BLOCKED_NONFINITE_FEATURE_VALUE","feature":key}
