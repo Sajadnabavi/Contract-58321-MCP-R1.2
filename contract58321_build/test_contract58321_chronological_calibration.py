@@ -89,6 +89,7 @@ def test_candidate_consumer_checks_holdout_cutoff_and_keeps_release_blocked():
         "training_end_utc":"2024-12-31T23:59:59Z",
         "validation_end_utc":"2026-12-20T23:59:59Z",
         "feature_keys":list(FEATURE_KEYS),"coefficients":coeff,
+        "feature_imputation_values":{k:0.0 for k in FEATURE_KEYS},
         "model_holdout":{"brier":0.5,"log_loss":1.0},
         "release_reason":"results-only test",
     }
