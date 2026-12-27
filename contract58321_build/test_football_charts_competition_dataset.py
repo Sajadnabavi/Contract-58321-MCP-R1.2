@@ -4,6 +4,7 @@ from football_charts_competition_dataset import COMPETITION_MAP, normalize_rows
 
 
 def test_requested_lower_divisions_map_to_distinct_competition_ids():
+    assert COMPETITION_MAP[("Spain", "La Liga2")] == "ESP_SEGUNDA"
     assert COMPETITION_MAP[("England", "League Two")] == "ENG_L2"
     assert COMPETITION_MAP[("England", "League One")] == "ENG_L1"
     assert COMPETITION_MAP[("Italy", "Serie C - Group A")] != COMPETITION_MAP[("Italy", "Serie C - Group B")]
