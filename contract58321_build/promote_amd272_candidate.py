@@ -70,12 +70,12 @@ def main() -> int:
     candidate=json.loads(Path(a.input).read_text(encoding="utf-8"))
     result=promote(candidate,a.source_sha)
     promoted=bool(result["accepted_leagues"])
-    if promoted:
-        out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
-        out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if a.github_output:
         with open(a.github_output,"a",encoding="utf-8") as f:
             f.write(f"promoted={'true' if promoted else 'false'}\n")
+            f.write("registry_written=true\n")
     print(json.dumps({"promoted":promoted,"accepted_leagues":result["accepted_leagues"]}))
     return 0
 
