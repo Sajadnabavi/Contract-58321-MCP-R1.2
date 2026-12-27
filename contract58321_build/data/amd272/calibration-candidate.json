@@ -3,8 +3,8 @@
   "registry_status": "PAIRED_ROLLING_ORIGIN_RESULTS_ONLY_DIAGNOSTIC",
   "provider": "OpenLigaDB",
   "billing": "FREE_ONLY",
-  "source_commit": "c3cfc86dd6c26412e2b524203ef4e42390e8b4ec",
-  "generated_at_utc": "2026-12-27T21:36:00.166382+00:00",
+  "source_commit": "c3fa6dfeb57ad9905936b0c7cbd92119f96e082a",
+  "generated_at_utc": "2026-12-27T21:41:21.873041+00:00",
   "models": {
     "bl1": {
       "RUN1": {
@@ -2102,7 +2102,12 @@
         },
         "release_authorized": false,
         "release_reason": "Rolling-origin results-only candidate only; it has no untouched future holdout after the production 2026 validation window, and chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
-        "examples_total": 1566
+        "examples_total": 1566,
+        "source_providers": [
+          "OpenLigaDB"
+        ],
+        "live_identity_verified": true,
+        "live_fixture_identity_policy": "SAME_PROVIDER_TEAM_IDS"
       },
       "RUN2L": {
         "status": "ROLLING_ORIGIN_VALIDATED_CANDIDATE",
@@ -4199,7 +4204,12 @@
         },
         "release_authorized": false,
         "release_reason": "Rolling-origin results-only candidate only; it has no untouched future holdout after the production 2026 validation window, and chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
-        "examples_total": 1470
+        "examples_total": 1470,
+        "source_providers": [
+          "OpenLigaDB"
+        ],
+        "live_identity_verified": true,
+        "live_fixture_identity_policy": "SAME_PROVIDER_TEAM_IDS"
       }
     }
   },
