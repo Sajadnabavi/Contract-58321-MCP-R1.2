@@ -11,7 +11,7 @@ on:
       budget:
         description: "No-key results requests (maximum 24; one additional catalogue request)"
         required: false
-        default: "24"
+        default: "200"
   schedule:
     - cron: "15 2 * * *"
 
@@ -34,9 +34,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Acquire next free European league batch (no API key)
+      - name: Acquire next free European league batch (no card; optional free API key)
+        env:
+          FC_API_KEY: ${{ secrets.FC_API_KEY }}
         run: |
-          BUDGET="${{ inputs.budget || '24' }}"
+          BUDGET="${{ inputs.budget || '200' }}"
           python contract58321_build/football_charts_api_free.py \
             --catalog contract58321_build/data/uefa_top_flights.json \
             --data-dir contract58321_build/data \
