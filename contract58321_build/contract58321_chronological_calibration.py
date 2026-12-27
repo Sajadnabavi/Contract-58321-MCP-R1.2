@@ -171,7 +171,7 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
 def _source_data_dirs(data_dir: Path) -> list[Path]:
     candidates=[data_dir, data_dir.parent/"european_leagues",
                 data_dir.parent/"openligadb", data_dir.parent/"openfootball",
-                data_dir.parent/"football_charts"]
+                data_dir.parent/"football_charts", data_dir.parent/"football_charts_api"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
 
