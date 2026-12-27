@@ -24,10 +24,10 @@ LICENSE="Public Domain"
 
 DIR_CODES={
 "albania":"AL","andorra":"AD","armenia":"AM","azerbaijan":"AZ","belarus":"BY",
-"bosnia":"BA","bulgaria":"BG","croatia":"HR","cyprus":"CY","czech-republic":"CZ",
+"bulgaria":"BG","croatia":"HR","cyprus":"CY","czech-republic":"CZ",
 "denmark":"DK","estonia":"EE","faroe-islands":"FO","finland":"FI","france":"FR",
 "georgia":"GE","gibraltar":"GI","greece":"GR","hungary":"HU","iceland":"IS",
-"ireland":"IE","kosovo":"XK","latvia":"LV","liechtenstein":"LI","lithuania":"LT",
+"ireland":"IE","kosovo":"XK","latvia":"LV","lithuania":"LT",
 "luxembourg":"LU","malta":"MT","moldova":"MD","montenegro":"ME","netherlands":"NL",
 "north-macedonia":"MK","northern-ireland":"XI","norway":"NO","poland":"PL",
 "portugal":"PT","romania":"RO","russia":"RU","san-marino":"SM","scotland":"SC",
