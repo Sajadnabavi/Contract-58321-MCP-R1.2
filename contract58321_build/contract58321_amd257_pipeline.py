@@ -239,8 +239,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "away_goal_timeline": goal_timeline_metrics(a2),
         },
         "numeric_forecast_consumer": (
-            "CALIBRATED_RESULTS_ONLY_CANDIDATE_CONSUMED" if
+            "RUN1_AND_RUN2L_ROLLING_CANDIDATES_CONSUMED_DIAGNOSTIC_ONLY" if
             amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+            amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+            else "ONE_RUN_ROLLING_CANDIDATE_CONSUMED_DIAGNOSTIC_ONLY" if
+            amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" or
             amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
             else "NOT_APPLIED_NO_ACCEPTED_FROZEN_REGISTRY"
         ),
