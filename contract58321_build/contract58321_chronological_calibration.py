@@ -1,0 +1,411 @@
+"""AMD272 chronological 1X2 calibration from six seasons of OpenLigaDB.
+
+Separate Run1 all-venue and Run2-L home/away feature streams are constructed
+without same-kickoff or future-result leakage. This produces a results-only
+candidate registry; it never authorizes release of the full contract model.
+"""
+from __future__ import annotations
+import argparse, json, math
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+import numpy as np
+from scipy.optimize import minimize
+
+CLASSES = ("1", "X", "2")
+FEATURE_KEYS = tuple(
+    [f"{side}_{key}" for side in ("home", "away") for key in (
+        "recent_ppg", "recent_goal_difference", "recent_goals_for",
+        "recent_goals_against", "recent_draw_rate", "recent_opponent_ppg",
+        "opponent_strength_coverage", "equalizers_per_match",
+        "late_equalizers_per_match", "lead_protection_rate",
+        "lead_opportunities_per_match", "score_state_transitions_per_match",
+        "goal_timeline_coverage", "season_ppg", "season_goal_difference",
+        "season_matches"
+    )] + [
+        "league_home_goal_ratio", "league_home_win_rate",
+        "league_draw_rate", "league_context_coverage"
+    ]
+)
+
+
+def _dt(value: Any) -> datetime:
+    dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise ValueError("all match times must be timezone-aware")
+    return dt.astimezone(timezone.utc)
+
+
+def _valid_score(match: Mapping[str, Any]) -> tuple[int, int] | None:
+    score = match.get("full_time_score")
+    if not match.get("finished") or not isinstance(score, Mapping):
+        return None
+    try:
+        h, a = int(score["home"]), int(score["away"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return (h, a) if min(h, a) >= 0 else None
+
+
+def _event_metrics(row: Mapping[str, Any]) -> dict[str, float] | None:
+    events = row.get("goals")
+    if not isinstance(events, list) or len(events) != int(row["gf"]) + int(row["ga"]):
+        return None
+    previous = (0, 0)
+    transitions = equalizers = late = 0
+    had_lead = False
+    for event in events:
+        try:
+            h, a = int(event["scoreTeam1"]), int(event["scoreTeam2"])
+            minute = int(event["matchMinute"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        if min(h, a, minute) < 0 or h + a != previous[0] + previous[1] + 1:
+            return None
+        old = previous[0] - previous[1] if row["venue"] == "home" else previous[1] - previous[0]
+        new = h - a if row["venue"] == "home" else a - h
+        transitions += old != new
+        if new > 0:
+            had_lead = True
+        if old < 0 and new == 0:
+            equalizers += 1
+            late += minute >= 75
+        previous = (h, a)
+    expected = (int(row["gf"]), int(row["ga"])) if row["venue"] == "home" else (int(row["ga"]), int(row["gf"]))
+    if previous != expected:
+        return None
+    return {
+        "equalizers": float(equalizers),
+        "late_equalizers": float(late),
+        "lead_opportunity": float(had_lead),
+        "lead_protected": float(had_lead and int(row["gf"]) > int(row["ga"])),
+        "transitions": float(transitions),
+    }
+
+
+def _team_row(match: Mapping[str, Any], side: str) -> dict[str, Any]:
+    score = _valid_score(match)
+    if score is None:
+        raise ValueError("team history row requires a completed score")
+    home = side == "home"
+    return {
+        "match_id": str(match.get("match_id")),
+        "kickoff": match["kickoff"],
+        "venue": "home" if home else "away",
+        "gf": score[0] if home else score[1],
+        "ga": score[1] if home else score[0],
+        "opponent_id": str((match.get("away_team") if home else match.get("home_team") or {}).get("id")),
+        "goals": match.get("goals") or [],
+    }
+
+
+def _outcome(h: int, a: int) -> int:
+    return 0 if h > a else 1 if h == a else 2
+
+
+def _team_features(rows: Sequence[Mapping[str, Any]], season_rows: Sequence[Mapping[str, Any]],
+                   all_stats: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
+    n = len(rows)
+    points = [3 if r["gf"] > r["ga"] else 1 if r["gf"] == r["ga"] else 0 for r in rows]
+    draws = sum(r["gf"] == r["ga"] for r in rows)
+    known_opp = [all_stats[str(r["opponent_id"])]["points"] / all_stats[str(r["opponent_id"])]["played"]
+                 for r in rows if str(r["opponent_id"]) in all_stats and all_stats[str(r["opponent_id"])]["played"] >= 5]
+    events = [_event_metrics(r) for r in rows]
+    valid_events = [e for e in events if e is not None]
+    event_n = len(valid_events)
+    lead_n = sum(e["lead_opportunity"] for e in valid_events)
+    season_n = len(season_rows)
+    season_points = [3 if r["gf"] > r["ga"] else 1 if r["gf"] == r["ga"] else 0 for r in season_rows]
+    season_gd = [r["gf"] - r["ga"] for r in season_rows]
+    return {
+        "recent_ppg": float(np.mean(points)),
+        "recent_goal_difference": float(np.mean([r["gf"] - r["ga"] for r in rows])),
+        "recent_goals_for": float(np.mean([r["gf"] for r in rows])),
+        "recent_goals_against": float(np.mean([r["ga"] for r in rows])),
+        "recent_draw_rate": draws / n,
+        "recent_opponent_ppg": float(np.mean(known_opp)) if known_opp else 0.0,
+        "opponent_strength_coverage": len(known_opp) / n,
+        "equalizers_per_match": sum(e["equalizers"] for e in valid_events) / n,
+        "late_equalizers_per_match": sum(e["late_equalizers"] for e in valid_events) / n,
+        "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else 0.0,
+        "lead_opportunities_per_match": lead_n / n,
+        "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / n,
+        "goal_timeline_coverage": event_n / n,
+        "season_ppg": float(np.mean(season_points)) if season_n else 0.0,
+        "season_goal_difference": float(np.mean(season_gd)) if season_n else 0.0,
+        "season_matches": float(season_n),
+    }
+
+
+def _features(histories: Mapping[str, list[dict[str, Any]]],
+              season_histories: Mapping[str, list[dict[str, Any]]],
+              stats: Mapping[str, Mapping[str, float]],
+              league_state: Mapping[str, float],
+              home_id: str, away_id: str, season: int, run_id: str) -> dict[str, float] | None:
+    hh = histories.get(home_id, [])
+    ah = histories.get(away_id, [])
+    if run_id == "RUN1":
+        hrows, arows = hh[-5:], ah[-5:]
+    else:
+        hrows = [r for r in hh if r["venue"] == "home"][-5:]
+        arows = [r for r in ah if r["venue"] == "away"][-5:]
+    if len(hrows) < 5 or len(arows) < 5:
+        return None
+    hs = [r for r in season_histories.get(str(season) + ":" + home_id, [])]
+    ass = [r for r in season_histories.get(str(season) + ":" + away_id, [])]
+    hf = _team_features(hrows, hs, stats)
+    af = _team_features(arows, ass, stats)
+    out = {f"home_{k}":v for k,v in hf.items()}
+    out.update({f"away_{k}":v for k,v in af.items()})
+    out.update({
+        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] else 1.0,
+        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] else 0.0,
+        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] else 0.0,
+        "league_context_coverage": min(1.0, league_state["played"] / 20.0),
+    })
+    return out
+
+
+def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
+    matches: dict[str, dict[str, Any]] = {}
+    for season in range(2021, 2027):
+        path = data_dir / f"{league}-{season}.json"
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for match in payload.get("matches", []):
+            mid = str(match.get("match_id") or "")
+            if mid:
+                matches[mid] = match
+    return sorted(matches.values(), key=lambda m: (_dt(m["kickoff"]), str(m.get("match_id"))))
+
+
+def build_examples(matches: Sequence[Mapping[str, Any]], run_id: str) -> list[dict[str, Any]]:
+    histories: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    season_histories: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    stats: dict[str, dict[str, float]] = defaultdict(lambda: {"played":0.0,"points":0.0,"gf":0.0,"ga":0.0})
+    league_state = {"played":0.0,"home_goals":0.0,"away_goals":0.0,"home_wins":0.0,"draws":0.0}
+    prepared = []
+    for m in matches:
+        score = _valid_score(m)
+        if score is None or not m.get("kickoff"):
+            continue
+        try:
+            when = _dt(m["kickoff"])
+            hid = str(m["home_team"]["id"]); aid = str(m["away_team"]["id"])
+            season = int(m.get("season") or m.get("leagueSeason") or when.year)
+        except (KeyError, TypeError, ValueError):
+            continue
+        prepared.append((when, season, hid, aid, score[0], score[1], m))
+    prepared.sort(key=lambda x:x[0])
+    examples = []
+    i = 0
+    while i < len(prepared):
+        when = prepared[i][0]
+        group = []
+        while i < len(prepared) and prepared[i][0] == when:
+            group.append(prepared[i]); i += 1
+        # Construct every same-kickoff fixture from the same pre-kickoff state.
+        group_examples = []
+        for _, season, hid, aid, hg, ag, match in group:
+            features = _features(histories, season_histories, stats, league_state,
+                                 hid, aid, season, run_id)
+            if features is not None:
+                group_examples.append({
+                    "kickoff": when.isoformat(), "season": season,
+                    "features": features, "label": _outcome(hg, ag),
+                    "match_id": str(match.get("match_id")),
+                })
+        examples.extend(group_examples)
+        # Only after all same-time fixtures are featured do results enter history.
+        for _, season, hid, aid, hg, ag, match in group:
+            hr = _team_row(match, "home"); ar = _team_row(match, "away")
+            histories[hid].append(hr); histories[aid].append(ar)
+            season_histories[str(season)+":"+hid].append(hr)
+            season_histories[str(season)+":"+aid].append(ar)
+            stats[hid]["played"] += 1; stats[aid]["played"] += 1
+            stats[hid]["gf"] += hg; stats[hid]["ga"] += ag
+            stats[aid]["gf"] += ag; stats[aid]["ga"] += hg
+            if hg > ag: stats[hid]["points"] += 3; league_state["home_wins"] += 1
+            elif hg < ag: stats[aid]["points"] += 3
+            else:
+                stats[hid]["points"] += 1; stats[aid]["points"] += 1
+                league_state["draws"] += 1
+            league_state["played"] += 1
+            league_state["home_goals"] += hg; league_state["away_goals"] += ag
+    return examples
+
+
+def _softmax(z: np.ndarray) -> np.ndarray:
+    z = z - np.max(z, axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / np.sum(e, axis=1, keepdims=True)
+
+
+def _fit(x: np.ndarray, y: np.ndarray, reg: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    mu = x.mean(axis=0)
+    sd = x.std(axis=0)
+    sd[sd < 1e-8] = 1.0
+    xs = (x - mu) / sd
+    xb = np.column_stack([np.ones(len(xs)), xs])
+    n, d = xb.shape
+    def objective(flat):
+        w = flat.reshape(3, d)
+        z = xb @ w.T
+        p = _softmax(z)
+        loss = -np.mean(np.log(np.clip(p[np.arange(n), y], 1e-12, 1.0)))
+        loss += 0.5 * reg * np.sum(w[:,1:] ** 2)
+        one = np.zeros_like(p); one[np.arange(n), y] = 1.0
+        grad = ((p-one).T @ xb) / n
+        grad[:,1:] += reg * w[:,1:]
+        return loss, grad.ravel()
+    result = minimize(objective, np.zeros(3*d), jac=True, method="L-BFGS-B",
+                      options={"maxiter":1200,"ftol":1e-11})
+    if not result.success and not np.isfinite(result.fun):
+        raise RuntimeError("multinomial logistic optimizer failed")
+    w = result.x.reshape(3,d)
+    # Convert standardized coefficients to raw feature-space coefficients.
+    raw = w[:,1:] / sd
+    intercept = w[:,0] - np.sum(w[:,1:] * mu / sd, axis=1)
+    return np.column_stack([intercept, raw]), mu, sd
+
+
+def _probs(x: np.ndarray, coefficients: np.ndarray, temperature: float = 1.0) -> np.ndarray:
+    z = np.column_stack([np.ones(len(x)), x]) @ coefficients.T
+    return _softmax(z / temperature)
+
+
+def _metrics(y: np.ndarray, p: np.ndarray) -> dict[str, Any]:
+    one = np.eye(3)[y]
+    return {
+        "n": int(len(y)),
+        "brier": float(np.mean(np.sum((p-one)**2, axis=1))),
+        "log_loss": float(-np.mean(np.log(np.clip(p[np.arange(len(y)), y],1e-12,1.0)))),
+        "accuracy": float(np.mean(np.argmax(p,axis=1)==y)),
+        "classwise_reliability": {
+            CLASSES[k]: [
+                {"lower":b/10,"upper":(b+1)/10,
+                 "n":int(np.sum((p[:,k]>=b/10)&(p[:,k]<(b+1)/10))),
+                 "mean_probability":float(np.mean(p[(p[:,k]>=b/10)&(p[:,k]<(b+1)/10),k])) if np.any((p[:,k]>=b/10)&(p[:,k]<(b+1)/10)) else None,
+                 "observed_rate":float(np.mean(y[(p[:,k]>=b/10)&(p[:,k]<(b+1)/10)]==k)) if np.any((p[:,k]>=b/10)&(p[:,k]<(b+1)/10)) else None}
+                for b in range(10)
+            ] for k in range(3)
+        }
+    }
+
+
+def _bootstrap_delta(y: np.ndarray, model: np.ndarray, baseline: np.ndarray,
+                     seed: int = 58321, reps: int = 500) -> dict[str, Any]:
+    rng=np.random.default_rng(seed)
+    n=len(y); deltas=[]
+    one=np.eye(3)[y]
+    for _ in range(reps):
+        ix=rng.integers(0,n,n)
+        pm=model[ix]; pb=baseline[ix]; yy=y[ix]; oo=one[ix]
+        bm=np.mean(np.sum((pm-oo)**2,axis=1))-np.mean(np.sum((pb-oo)**2,axis=1))
+        lm=-np.mean(np.log(np.clip(pm[np.arange(n),yy],1e-12,1)) )
+        lb=-np.mean(np.log(np.clip(pb[np.arange(n),yy],1e-12,1)) )
+        deltas.append((bm,lm-lb))
+    a=np.asarray(deltas)
+    return {"brier_delta_95pct":[float(x) for x in np.quantile(a[:,0],[.025,.975])],
+            "log_loss_delta_95pct":[float(x) for x in np.quantile(a[:,1],[.025,.975])],
+            "replicates":reps,"seed":seed}
+
+
+def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> dict[str, Any]:
+    train=[e for e in examples if 2021 <= e["season"] <= 2024]
+    valid=[e for e in examples if e["season"] == 2025]
+    hold=[e for e in examples if e["season"] == 2026]
+    if min(len(train),len(valid),len(hold)) < 100:
+        return {"status":"BLOCKED_INSUFFICIENT_CHRONOLOGICAL_SAMPLE",
+                "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)}}
+    xtr=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in train],dtype=float)
+    ytr=np.asarray([e["label"] for e in train],dtype=int)
+    xv=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in valid],dtype=float)
+    yv=np.asarray([e["label"] for e in valid],dtype=int)
+    xh=np.asarray([[e["features"][k] for k in FEATURE_KEYS] for e in hold],dtype=float)
+    yh=np.asarray([e["label"] for e in hold],dtype=int)
+    base_freq=np.bincount(ytr,minlength=3)/len(ytr)
+    pbasev=np.tile(base_freq,(len(yv),1))
+    candidates=[]
+    for reg in (0.001,0.01,0.1,1.0,10.0):
+        coef,_,_=_fit(xtr,ytr,reg)
+        pv0=_probs(xv,coef)
+        best_t=min((0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0),
+                   key=lambda t:_metrics(yv,_probs(xv,coef,t))["log_loss"])
+        pv=_probs(xv,coef,best_t)
+        candidates.append((_metrics(yv,pv)["log_loss"],reg,best_t,coef))
+    _,reg,temp,coef=min(candidates,key=lambda x:x[0])
+    ph=_probs(xh,coef,temp)
+    pbaseh=np.tile(base_freq,(len(yh),1))
+    mm=_metrics(yh,ph); bm=_metrics(yh,pbaseh)
+    ci=_bootstrap_delta(yh,ph,pbaseh,seed=58321+len(yh))
+    accepted=(mm["brier"]<bm["brier"] and mm["log_loss"]<bm["log_loss"]
+              and ci["brier_delta_95pct"][1]<0 and ci["log_loss_delta_95pct"][1]<0)
+    latest_train=max(e["kickoff"] for e in train)
+    hold_start=min(e["kickoff"] for e in hold)
+    hold_end=max(e["kickoff"] for e in hold)
+    coefficient_map={}
+    for i,cls in enumerate(CLASSES):
+        coefficient_map[cls]={"__intercept__":float(coef[i,0]/temp)}
+        for j,key in enumerate(FEATURE_KEYS):
+            coefficient_map[cls][key]=float(coef[i,j+1]/temp)
+    return {
+        "status":"CALIBRATED_RESULTS_ONLY_CANDIDATE" if accepted else "BLOCKED_HOLDOUT_NOT_BEATEN_WITH_CONFIDENCE",
+        "league":league,"run_id":run_id,"model_id":f"AMD272-{league}-{run_id}-2021_2024-v1",
+        "training_end_utc":latest_train,"validation_season":2025,
+        "holdout_start_utc":hold_start,"holdout_end_utc":hold_end,
+        "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
+        "regularization":reg,"temperature":temp,"feature_keys":list(FEATURE_KEYS),
+        "baseline_holdout":bm,"model_holdout":mm,"bootstrap_delta":ci,
+        "coefficients":coefficient_map,
+        "chronology":{"train_seasons":[2021,2022,2023,2024],"validation_season":2025,
+                      "untouched_holdout_season":2026,"same_kickoff_grouped_before_state_update":True,
+                      "future_results_used_for_features":False},
+        "missingness_policy":"Event and opponent features carry explicit coverage ratios; missing values are represented as zero with coverage features, never silently treated as observed.",
+        "draw_feature_scope":{
+            "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
+                        "lead_protection_rate","lead_opportunities_per_match",
+                        "score_state_transitions_per_match"],
+            "unknown":["equalizer_chance_access","equalizer_conversion","draw_time_in_state_persistence",
+                       "late_equalizer_hazard_exposure","lineup_player_coach_effects"],
+        },
+        "release_authorized":False,
+        "release_reason":"Results-only model candidate; unavailable chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
+    }
+
+
+def train_all(data_dir: Path) -> dict[str, Any]:
+    result={"amendment":"AMD272","provider":"OpenLigaDB","billing":"FREE_ONLY",
+            "data_window":[2021,2026],"models":{}}
+    for league in ("bl1","bl2"):
+        matches=_load_matches(data_dir,league)
+        result["models"][league]={}
+        for run_id in ("RUN1","RUN2L"):
+            examples=build_examples(matches,run_id)
+            result["models"][league][run_id]=_train(examples,league,run_id)
+            result["models"][league][run_id]["examples_total"]=len(examples)
+    result["release_authorized"]=False
+    result["policy"]="Even if chronological holdout improves, do not publish final 1X2/Double Chance until all remaining contract evidence and release gates pass."
+    return result
+
+
+def main() -> int:
+    p=argparse.ArgumentParser()
+    p.add_argument("--data-dir",default="contract58321_build/data/openligadb")
+    p.add_argument("--output",default="contract58321_build/data/amd272/calibration-candidate.json")
+    a=p.parse_args()
+    result=train_all(Path(a.data_dir))
+    out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"status":"COMPLETED_DIAGNOSTIC_TRAINING",
+                      "output":str(out),
+                      "models":{lg:{run:val.get("status") for run,val in runs.items()}
+                                for lg,runs in result["models"].items()}},ensure_ascii=False))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
