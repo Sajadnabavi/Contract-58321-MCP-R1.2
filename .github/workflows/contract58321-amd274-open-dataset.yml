@@ -31,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Acquire CC BY 4.0 historical matches
         run: python contract58321_build/football_charts_competition_dataset.py
+      - name: Acquire bounded free API season results (no key; max 25 requests/day)
+        run: python contract58321_build/multi_region_competition_sources.py --budget 24
       - name: Compile historical importer and training pipeline
         run: >-
           python -m compileall -q
