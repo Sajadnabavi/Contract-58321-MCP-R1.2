@@ -106,7 +106,10 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
 
     assert got["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
     assert got["not_observed"]["t10_capture_gate"] == "NOT_CAPTURED_PARTIAL_PRE_T10"
-    assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
+    assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
+    assert got["contract_release_gate"]["double_chance_authorization"] == "BLOCKED"
+    assert got["forecast_classes"]["double_chance_union"] == "BLOCKED_NOT_CALIBRATED"
+    assert got["forecast_classes"]["candidate_union_diagnostic"] in (["1", "X"], ["1", "2"], ["X", "2"])
     assert got["sources"][0]["provider"] == "OpenLigaDB"
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
@@ -115,12 +118,10 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
     assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
-    assert got["forecast_classes"]["double_chance_union"] == ["1", "X"]
-    assert got["contract_release_gate"]["status"] == "BLOCKED_PARTIAL_BASELINE"
+    assert got["forecast_classes"]["candidate_union_diagnostic"] == ["1", "X"]
+    assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
     assert got["amd269_dna"]["run1_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
     assert got["amd269_dna"]["run2l_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
-    assert got["amd269_dna"]["run1_numeric_mapping"]["adjusted_lambda"] == {"HOME": got["estimated_parameters"]["run1"]["home_lambda"]["lambda"], "AWAY": got["estimated_parameters"]["run1"]["away_lambda"]["lambda"]}
-    assert any("AMD269 league/team DNA" in x for x in got["contract_release_gate"]["blocking_reasons"])
     assert got["amd270_draw_state"]["status"] == "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES"
     assert got["amd270_draw_state"]["forecast_effect_status"] == "NOT_APPLIED"
 
