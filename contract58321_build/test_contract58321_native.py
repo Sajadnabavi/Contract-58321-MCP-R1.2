@@ -80,4 +80,12 @@ class TestContract58321Native(unittest.TestCase):
         self.assertGreater(max(int(k.split('-')[0]) for k in d.grid),15)
         self.assertAlmostEqual(sum(d.vector().values()),1.0,places=12)
 
+    def test_run2l_preserves_independent_pick_before_hard_zero(self):
+        cfg1 = RunConfig(2.0, 1.0)
+        cfg2 = RunConfig(2.0, 1.0, seed=58322)
+        pair = execute_pair(cfg1, cfg2)
+        self.assertEqual(pair["run2l"]["independent_selected"], pair["run1"]["selected"])
+        self.assertEqual(pair["run2l"]["hard_zero"]["removed_class"], pair["run1"]["selected"])
+        self.assertNotEqual(pair["run2l"]["hard_zero"]["selected"], pair["run1"]["selected"])
+
 if __name__ == '__main__': unittest.main()
