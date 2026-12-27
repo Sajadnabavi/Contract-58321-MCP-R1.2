@@ -1,0 +1,28 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "NGA_PREMIER",
+  "season": 2021,
+  "league": "Nigeria Premier Football League",
+  "retrieved_at_utc": "2026-12-27T22:48:41.221402+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2021-22_ng1.txt",
+  "license": "Public Domain",
+  "match_count": 0,
+  "completed_count": 0,
+  "goal_timeline_complete_count": 0,
+  "matches": [],
+  "limitations": [
+    "Kickoff time is day-level or unverified local clock; T-10 is not eligible.",
+    "Goal events are retained only when scorer-minute data reconciles with the full-time score.",
+    "Team identities are competition-scoped name keys, not provider-native IDs.",
+    "No xG, shot denominators, lineups, injury, coach or bench data."
+  ],
+  "schema": "AMD274-OPENFOOTBALL-WORLD-TXT-1",
+  "competition_id": "NGA_PREMIER",
+  "competition_name": "Nigeria Premier Football League",
+  "provider_season": "2021-22",
+  "source_provider": "OpenFootballWorldTXT",
+  "source_license": "Public Domain",
+  "source_attribution": "OpenFootball world (public-domain football results)",
+  "source_path": "africa/nigeria/2021-22_ng1.txt",
+  "source_file_sha256": "237b02edf6b39f242038223b13e71b3fd2a249fb6e000f00e1e2b71a40bdf741"
+}

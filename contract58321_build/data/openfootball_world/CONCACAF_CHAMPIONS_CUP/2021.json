@@ -1,0 +1,1476 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "CONCACAF_CHAMPIONS_CUP",
+  "season": 2021,
+  "league": "CONCACAF Champions Cup",
+  "retrieved_at_utc": "2026-12-27T22:48:43.732309+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+  "license": "Public Domain",
+  "match_count": 29,
+  "completed_count": 29,
+  "goal_timeline_complete_count": 1,
+  "matches": [
+    {
+      "match_id": "openfootball-world:ee58231a2c85ec5909bf8b9d",
+      "kickoff": "2021-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 960600722515639764,
+        "name": "Marathón (HON)"
+      },
+      "away_team": {
+        "id": 43457101589810822,
+        "name": "Portland Timbers (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:58c2f71355cbf72ed666e171",
+      "source_row_index": 0,
+      "source_row_sha256": "c09cae986caaceb3ac5a0dc229f08bb4e7eb10678f3a28c74b18aecd79e79951",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-06",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:5c56045d0cbd7da14d0a9a71",
+      "kickoff": "2021-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 577706822225154407,
+        "name": "LD Alajuelense (CRC)"
+      },
+      "away_team": {
+        "id": 831381524700898774,
+        "name": "Atlanta United FC (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:143077c2bdfe7c13b994d127",
+      "source_row_index": 1,
+      "source_row_sha256": "bd7791329f524ea2e32c1ff96625d187db275b3d65b19f03f75ea98938619bc4",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-06",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:4eaf016432601fdb505ca259",
+      "kickoff": "2021-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 144012828648984563,
+        "name": "Arcahaie FC (HAI)"
+      },
+      "away_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:701834679d80f257a4f13773",
+      "source_row_index": 2,
+      "source_row_sha256": "848bd767d7a0ff60e3aa13c879faa7a9b8c1ac8302e90bab6c47fa2bba53dc59",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-06",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:07b6942dfc40ba47c989c411",
+      "kickoff": "2021-04-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 848592236329837452,
+        "name": "Deportivo Saprissa (CRC)"
+      },
+      "away_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:d025e7f56f6c41e4acba81b4",
+      "source_row_index": 3,
+      "source_row_sha256": "f8977ed45b439a6a13fc114ac1a21cdc07ce46f141a6761c9c7986420073a749",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-07",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:16924b19b89ddb030bc5ddb8",
+      "kickoff": "2021-04-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 692614432597696815,
+        "name": "Club León (MEX)"
+      },
+      "away_team": {
+        "id": 987946370566763015,
+        "name": "Toronto FC (CAN)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:86949860f071778882dabf9a",
+      "source_row_index": 4,
+      "source_row_sha256": "d3776caea93950fc9a0dc532803124f008c24726c87a94bebbafe5efa4268d93",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-07",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:7ad3bb24d7be21be70154164",
+      "kickoff": "2021-04-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 798421121685747365,
+        "name": "Olimpia (HON)"
+      },
+      "away_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:e7c69d2ee1e81a352736d567",
+      "source_row_index": 5,
+      "source_row_sha256": "06c2d146f121206012a9359dab04235f3c2e1ff23aa23ffa5fc8c0a6acff9973",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-07",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:36347ee3f3d7c8a6f78b3b5c",
+      "kickoff": "2021-04-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 171686694158357731,
+        "name": "Real Estelí FC (NCA)"
+      },
+      "away_team": {
+        "id": 293722280995354354,
+        "name": "Columbus Crew (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:161a3ff23b03ad3e1be100f3",
+      "source_row_index": 6,
+      "source_row_sha256": "bac163ab9fbc1a9c95fa5f076bdf6831e9fbd58b7a43ae7448207c9b2d7f1628",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-08",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:181915a322f773308e19193c",
+      "kickoff": "2021-04-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 625293568111689323,
+        "name": "CD Pantoja (DOM)"
+      },
+      "away_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:cf81b8ab4e45a5625766f659",
+      "source_row_index": 7,
+      "source_row_sha256": "99214e536047bc3acfffd00aa54c714785d991f1ee973b484b46f9cf54047435",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-08",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:9002a72a9b59bad3ce56ef66",
+      "kickoff": "2021-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 831381524700898774,
+        "name": "Atlanta United FC (USA)"
+      },
+      "away_team": {
+        "id": 577706822225154407,
+        "name": "LD Alajuelense (CRC)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:03cfce7c1ff41a0f5d9cbf22",
+      "source_row_index": 8,
+      "source_row_sha256": "fcd984d31d3065d6bc393725c394eb0fa8b0b18ef50ab8fa15b58b7871f84a85",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-13",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:f12d29a4dc14c79a80afb924",
+      "kickoff": "2021-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 43457101589810822,
+        "name": "Portland Timbers (USA)"
+      },
+      "away_team": {
+        "id": 960600722515639764,
+        "name": "Marathón (HON)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:ccc6614474d2ee4f7e122442",
+      "source_row_index": 9,
+      "source_row_sha256": "fa6df5ff7068c561d536821f430d823af279196fd3fa0c72f09a1ee033a8ca9e",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-13",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:e63c62fa5a376e5ceb51aa1f",
+      "kickoff": "2021-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "away_team": {
+        "id": 144012828648984563,
+        "name": "Arcahaie FC (HAI)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 8,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:d0cfe5ad8380703159065b51",
+      "source_row_index": 10,
+      "source_row_sha256": "3d5d6a3e1be8f094d4ec8e55aa3a1e50234196257bb0b011dca5ec6b659e1cb4",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-13",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c618aa95503d2b628bad11f0",
+      "kickoff": "2021-04-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 987946370566763015,
+        "name": "Toronto FC (CAN)"
+      },
+      "away_team": {
+        "id": 692614432597696815,
+        "name": "Club León (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:2ca3907b5e8d723bca341ae7",
+      "source_row_index": 11,
+      "source_row_sha256": "943015359ca3be7f331c8b707b562d2733f1ace8d2dfbc3dd9aa3f5f481922b0",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-14",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:cddcc768e70a5a1af8e13e32",
+      "kickoff": "2021-04-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "away_team": {
+        "id": 848592236329837452,
+        "name": "Deportivo Saprissa (CRC)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:3ec3a36b7fbf8419fe7a6394",
+      "source_row_index": 12,
+      "source_row_sha256": "b73d79126055bd149e8f195fcc5fadefbd9033034b0c5b0e452c94012286a76c",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-14",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:1ea239c7d8d7a2b502940e86",
+      "kickoff": "2021-04-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "away_team": {
+        "id": 798421121685747365,
+        "name": "Olimpia (HON)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:f86b5f675ab6877b053267ce",
+      "source_row_index": 13,
+      "source_row_sha256": "e90100a00fe59380edc100e868d5bdde925e0089101cfe1593ac6a34fbc3a48c",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-14",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:dd1fa2a632df055f1344c387",
+      "kickoff": "2021-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 293722280995354354,
+        "name": "Columbus Crew (USA)"
+      },
+      "away_team": {
+        "id": 171686694158357731,
+        "name": "Real Estelí FC (NCA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:3ee930dfb1e72bc794f81729",
+      "source_row_index": 14,
+      "source_row_sha256": "5539702e4f3710e2e7e2714e228d90322250e05604e5b2f2e20e38b5d1ba7b2a",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-15",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:e1bb5446ad24de03e7fa133a",
+      "kickoff": "2021-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "away_team": {
+        "id": 625293568111689323,
+        "name": "CD Pantoja (DOM)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Round of 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:0c3574c26121d5d9e8a334c7",
+      "source_row_index": 15,
+      "source_row_sha256": "2ded39082ce4821aa473428cc271ecee70ff1a91658859bf2573cd1c390c9486",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-15",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:fd74136cae3b5e0018919411",
+      "kickoff": "2021-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 831381524700898774,
+        "name": "Atlanta United FC (USA)"
+      },
+      "away_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:baae8126bc45c48f11e9a10d",
+      "source_row_index": 16,
+      "source_row_sha256": "454b43b8b83ab81b546a6ce39e44b0895d44feb6b011a6d42ba3c1db7000a599",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-27",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:9d86b5f1b5339ed312b38a6b",
+      "kickoff": "2021-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 987946370566763015,
+        "name": "Toronto FC (CAN)"
+      },
+      "away_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:c732600617e73938867a5053",
+      "source_row_index": 17,
+      "source_row_sha256": "51356e510a66d881361c96a88ca8ab2c4be4639ec00c6da7c6b6277c30abb51b",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-27",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c388d33cf4e5474b29cd556c",
+      "kickoff": "2021-04-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 293722280995354354,
+        "name": "Columbus Crew (USA)"
+      },
+      "away_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:48cea5e1395853b980ea46d0",
+      "source_row_index": 18,
+      "source_row_sha256": "11516b27bfcb28503e68344d3001af24b29a1bf3877634f77ea21b54d9c8cbf9",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-28",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:22457a5941c2eb1f4313a4de",
+      "kickoff": "2021-04-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:30",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 43457101589810822,
+        "name": "Portland Timbers (USA)"
+      },
+      "away_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:05e7652f8733b33eb2b4274f",
+      "source_row_index": 19,
+      "source_row_sha256": "d9bc856c4771be32dc9b4b82989ba25404b3021ae6b791e8fd6c192941ca6047",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-04-28",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:1f4ecda6061ebca43ccd7bfe",
+      "kickoff": "2021-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "away_team": {
+        "id": 831381524700898774,
+        "name": "Atlanta United FC (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:93429fc993994b4ebff52b12",
+      "source_row_index": 20,
+      "source_row_sha256": "13e596fe46f9db55a3f65bbc766764d502570af5baa914492d138bc6a0850a01",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-05-04",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:ce92fa36ee03d8e95d6d4062",
+      "kickoff": "2021-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:15",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "away_team": {
+        "id": 987946370566763015,
+        "name": "Toronto FC (CAN)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:d1bc10b5740ea41d8234a459",
+      "source_row_index": 21,
+      "source_row_sha256": "c742b724660ee5537fa361b87cda7efde34776c7ca3af293c20336bb4a2e483a",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-05-04",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:43d230414a2a12dac8551001",
+      "kickoff": "2021-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "away_team": {
+        "id": 293722280995354354,
+        "name": "Columbus Crew (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:b3b83a8681755fd3a3c1ca34",
+      "source_row_index": 22,
+      "source_row_sha256": "38c135b2ba4aa177d9add0841730d16c8e69f96e6cac5c581ccf4e5bfd8cfdfb",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-05-05",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c970e42e7dd1a43d31fb7e61",
+      "kickoff": "2021-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:15",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "away_team": {
+        "id": 43457101589810822,
+        "name": "Portland Timbers (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:85350f29d31333b4076603e1",
+      "source_row_index": 23,
+      "source_row_sha256": "d209dcb5a66fec9a5fc512c9fa9ab12f1d6272ec874c4a08969ffed74d532e63",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-05-05",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:e4ba7f02eb04e68e24724fa9",
+      "kickoff": "2021-08-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "away_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:afe802cabd208294009e7377",
+      "source_row_index": 24,
+      "source_row_sha256": "0a30fa30ba5586beac92680f7feef8449d2f7e754f4f5c44d8ca9abc0e49b8df",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-08-11",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:4c0f3663fde0791b0fdd6750",
+      "kickoff": "2021-08-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "away_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:3ed99aca617e3249b62c0a4a",
+      "source_row_index": 25,
+      "source_row_sha256": "5050a30b61e7239cd23b345f85d5e1e6aa236e93e8b02f658d1c255990924002",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-08-12",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:4b74f0a0147bf142e9ae112b",
+      "kickoff": "2021-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 993155998840049448,
+        "name": "Philadelphia Union (USA)"
+      },
+      "away_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:0fefcfab5ab4d7162b165e8e",
+      "source_row_index": 26,
+      "source_row_sha256": "c7f6f08da55be25dc5fd19859e7e18d5f48a85f00c20e6ef24b1dfd06f1bf1ea",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-09-15",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:6b1a8f71b644d1fd62315c6e",
+      "kickoff": "2021-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 69493548909696967,
+        "name": "Cruz Azul (MEX)"
+      },
+      "away_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:426a15846d02c3fed6b5d608",
+      "source_row_index": 27,
+      "source_row_sha256": "26baecd4b2513afd3343679d9bb18f5a232686f26b8877a3ca48a7e8c01bb694",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-09-16",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:0aeacf6f95d89d1462a5eeea",
+      "kickoff": "2021-10-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "CONCACAF Champions Cup",
+      "league_shortcut": "concacaf_champions_cup",
+      "season": 2021,
+      "home_team": {
+        "id": 211715184409056420,
+        "name": "CF Monterrey (MEX)"
+      },
+      "away_team": {
+        "id": 429769532917078992,
+        "name": "CF América (MEX)"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2021_concacafcl.txt",
+      "source_match_id": "europe:concacaf_champions_cup:2021:4d59207233132cae97129ff1",
+      "source_row_index": 28,
+      "source_row_sha256": "824795a9619ddf388181826d04f790d94d31c7af4c379b1cf4dae34c35e45bea",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "competition_name": "CONCACAF Champions Cup",
+      "provider_season": "2021",
+      "match_date": "2021-10-28",
+      "provider_code": "concacafcl",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/champions-league/2021_concacafcl.txt",
+      "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    }
+  ],
+  "limitations": [
+    "Kickoff time is day-level or unverified local clock; T-10 is not eligible.",
+    "Goal events are retained only when scorer-minute data reconciles with the full-time score.",
+    "Team identities are competition-scoped name keys, not provider-native IDs.",
+    "No xG, shot denominators, lineups, injury, coach or bench data."
+  ],
+  "schema": "AMD274-OPENFOOTBALL-WORLD-TXT-1",
+  "competition_id": "CONCACAF_CHAMPIONS_CUP",
+  "competition_name": "CONCACAF Champions Cup",
+  "provider_season": "2021",
+  "source_provider": "OpenFootballWorldTXT",
+  "source_license": "Public Domain",
+  "source_attribution": "OpenFootball world (public-domain football results)",
+  "source_path": "north-america/champions-league/2021_concacafcl.txt",
+  "source_file_sha256": "6c460308c42305b910df449da48b7363ba22a0548b808ab0c34ca83e2ee91775"
+}

@@ -2,9 +2,9 @@
   "provider": "OpenFootball football.json",
   "repository": "https://github.com/openfootball/football.json",
   "license": "Public Domain",
-  "retrieved_at_utc": "2026-12-27T22:43:43.591483+00:00",
+  "retrieved_at_utc": "2026-12-27T22:48:38.941071+00:00",
   "competition_count": 15,
-  "season_count": 70,
+  "season_count": 72,
   "competitions": {
     "ENG_L1": {
       "2010-11": {
@@ -450,6 +450,14 @@
         "source_file_sha256": "f535aa39e3ddbe2769bba2161d83ce7bd73f86a38b41fc6a58afc71ffbc76a48",
         "source_path": "2019-20/ar.1.json",
         "file": "contract58321_build/data/openfootball_global/ARG_PRIMERA/2019-20.json"
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "finished_count": 240,
+        "source_file_sha256": "f4ad6caff17f1347c9be45d307111d6e80b7f20f738327d545d41f50d6929f7f",
+        "source_path": "2025/ar.1.json",
+        "file": "contract58321_build/data/openfootball_global/ARG_PRIMERA/2025.json"
       }
     },
     "AUT_DOMESTIC_CUP_FAMILY": {
@@ -564,6 +572,14 @@
         "source_file_sha256": "eadadaa1e59f397b3a3cccf3cfc85438bd3af2e991ae84eaa97b97f266ed167f",
         "source_path": "2020/br.1.json",
         "file": "contract58321_build/data/openfootball_global/BRA_SERIE_A/2020.json"
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "finished_count": 277,
+        "source_file_sha256": "828be04070293393096d88f13c9e7f06784516963843ff09ba47fedd08c4e171",
+        "source_path": "2026/br.1.json",
+        "file": "contract58321_build/data/openfootball_global/BRA_SERIE_A/2026.json"
       }
     },
     "COL_PRIMERA_A": {
@@ -867,6 +883,10 @@
       "competition_id": "UEFA_CHAMPIONS_LEAGUE"
     },
     {
+      "path": "2025/ar.1.json",
+      "competition_id": "ARG_PRIMERA"
+    },
+    {
       "path": "2025/co.1.json",
       "competition_id": "COL_PRIMERA_A"
     },
@@ -877,6 +897,10 @@
     {
       "path": "2025/mls.json",
       "competition_id": "USA_MLS"
+    },
+    {
+      "path": "2026/br.1.json",
+      "competition_id": "BRA_SERIE_A"
     }
   ],
   "source_errors": [],
@@ -933,55 +957,43 @@
       "path": "2025-26/en.3.json",
       "competition_id": "ENG_L1",
       "provider_season": "2025-26",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025-26/en.4.json",
       "competition_id": "ENG_L2",
       "provider_season": "2025-26",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025-26/es.2.json",
       "competition_id": "ESP_SEGUNDA",
       "provider_season": "2025-26",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025-26/fr.2.json",
       "competition_id": "FRA_LIGUE2",
       "provider_season": "2025-26",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025-26/it.2.json",
       "competition_id": "ITA_SERIE_B",
       "provider_season": "2025-26",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
-    },
-    {
-      "path": "2025/ar.1.json",
-      "competition_id": "ARG_PRIMERA",
-      "provider_season": "2025",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025/br.1.json",
       "competition_id": "BRA_SERIE_A",
       "provider_season": "2025",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     },
     {
       "path": "2025/br.2.json",
       "competition_id": "BRA_SERIE_B",
       "provider_season": "2025",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
-    },
-    {
-      "path": "2026/br.1.json",
-      "competition_id": "BRA_SERIE_A",
-      "provider_season": "2026",
-      "preferred_source": "FootballChartsAPI personal-use result acquisition"
+      "preferred_source": "Football Charts CC BY 4.0 open dataset"
     }
   ],
   "target_competition_ids": [
@@ -1007,7 +1019,6 @@
   ],
   "covered_by_other_sources": [
     "ALG_L1",
-    "ARG_PRIMERA",
     "BRA_SERIE_A",
     "BRA_SERIE_B",
     "EGY_PREMIER",
