@@ -14,9 +14,9 @@ from pathlib import Path
 from typing import Any
 
 from contract58321_football_data_adapter import ProviderError, fetch_team_matches
-from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
+from contract58321_openligadb import fetch_league_matches, fetch_historical_league_seasons, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
-from contract58321_dna import build_dna_package, apply_dna_coefficients
+from contract58321_dna import build_dna_package, apply_dna_coefficients\nfrom contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -98,10 +98,21 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     if provider == "openligadb":
         if not league_shortcut or season is None:
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
-        snapshot = snapshot_override if snapshot_override is not None else fetch_league_matches(league_shortcut, season)
-        retrieved = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
-        if retrieved.tzinfo is None:
+        if snapshot_override is not None:
+            snapshot = snapshot_override
+            historical_snapshots = [snapshot]
+            historical_bundle = {"status": "OVERRIDE_SINGLE_SNAPSHOT", "seasons_acquired": [season], "failures": []}
+        else:
+            historical_bundle = fetch_historical_league_seasons(league_shortcut, season, seasons_back=6)
+            historical_snapshots = historical_bundle["snapshots"]
+            snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
+            if snapshot is None:
+                raise ProviderError("OpenLigaDB current-season snapshot unavailable")
+        retrieved_values = [datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+                            for x in historical_snapshots]
+        if any(x.tzinfo is None for x in retrieved_values):
             raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
+        retrieved = max(retrieved_values).astimezone(timezone.utc)
         # OpenLigaDB's own adapter contract says retrieved_at_utc is the
         # completed HTTP-response time, NOT a stadium-local immutable T-10
         # snapshot. Even a coincidental timestamp exactly at kickoff-10m is
@@ -121,7 +132,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
         home = team_form(snapshot, home_team_id, kickoff.isoformat())
         away = team_form(snapshot, away_team_id, kickoff.isoformat())
-        source_rows = [snapshot]
+        source_rows = [{"provider": x.get("provider", "OpenLigaDB"), "source_url": x["source_url"],
+                        "retrieved_at_utc": x["retrieved_at_utc"], "season": x.get("season")}
+                       for x in historical_snapshots]
     elif provider == "football-data":
         home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
         away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
@@ -162,14 +175,43 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         run2l_home_home=h2, run2l_away_away=a2,
         league_matches=league_matches,
     )
+    amd271_training = {"status": "NOT_EXECUTED_PROVIDER_HAS_NO_LEAGUE_HISTORY",
+                       "run1": {"status": "BLOCKED_NO_TRAINING_ROWS", "registry": []},
+                       "run2l": {"status": "BLOCKED_NO_TRAINING_ROWS", "registry": []}}
+    if provider == "openligadb":
+        try:
+            canonical = []
+            for historical in historical_snapshots:
+                canonical.extend(normalize_openligadb_matches(
+                    historical, source_url=historical["source_url"],
+                    retrieved_at_utc=historical["retrieved_at_utc"],
+                    dependency_group=f"openligadb:{league_shortcut}:{historical.get('season', season)}"))
+            canonical = [x for x in canonical if datetime.fromisoformat(x["kickoff_utc"].replace("Z","+00:00")) < kickoff]
+            training_rows = build_training_rows(canonical)
+            amd271_training = train_both(training_rows, kickoff_utc=kickoff.isoformat())
+            amd271_training["source_audit"] = {
+                "provider": "OpenLigaDB", "seasons_acquired": historical_bundle.get("seasons_acquired", []),
+                "seasons_failed": historical_bundle.get("failures", []),
+                "canonical_match_count": len(canonical),
+                "data_fingerprint": __import__("hashlib").sha256(
+                    json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                "independent_provider_count": 1,
+                "provider_dependency_group": "OpenLigaDB",
+            }
+        except (TrainingError, KeyError, TypeError, ValueError) as exc:
+            amd271_training = {"status": "BLOCKED_HISTORICAL_TRAINING_INPUT_INVALID",
+                               "reason": str(exc),
+                               "run1": {"status": "BLOCKED", "registry": []},
+                               "run2l": {"status": "BLOCKED", "registry": []}}
+    r1_registry = amd271_training.get("run1", {}).get("registry", [])
+    r2_registry = amd271_training.get("run2l", {}).get("registry", [])
     dna_run1 = apply_dna_coefficients(
         dna_package, "RUN1", r1_home["lambda"], r1_away["lambda"],
-        registry=None, kickoff_utc=kickoff.isoformat())
+        registry=r1_registry, kickoff_utc=kickoff.isoformat())
     dna_run2l = apply_dna_coefficients(
         dna_package, "RUN2L", r2_home["lambda"], r2_away["lambda"],
-        registry=None, kickoff_utc=kickoff.isoformat())
-    # Registry is intentionally absent in the results-only production path.
-    # Preserve base lambdas; never manufacture coefficients or neutral effects.
+        registry=r2_registry, kickoff_utc=kickoff.isoformat())
+    # Effects are applied only when the independent chronological holdout gates pass.
     cfg1 = RunConfig(dna_run1["adjusted_lambda"]["HOME"], dna_run1["adjusted_lambda"]["AWAY"], seed=58321,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
     cfg2 = RunConfig(dna_run2l["adjusted_lambda"]["HOME"], dna_run2l["adjusted_lambda"]["AWAY"], seed=58322,
@@ -202,12 +244,14 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
+        "amd271_historical_training": amd271_training,
         "amd269_dna": {
             "feature_package": dna_package,
             "run1_numeric_mapping": dna_run1,
             "run2l_numeric_mapping": dna_run2l,
-            "status": "FEATURES_DERIVED_EFFECTS_NOT_APPLIED_NO_VALIDATED_REGISTRY",
-            "required_next_step": "chronological out-of-sample coefficient registry with frozen artifacts and independent Run1/Run2-L mappings",
+            "status": "AMD271_HISTORICAL_TRAINING_ATTEMPTED",
+            "historical_training": amd271_training,
+            "required_next_step": "Resolve BLOCKED status from source coverage/holdout evidence; never substitute unvalidated coefficients",
         },
         "amd270_draw_state": {
             "status": "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES",
