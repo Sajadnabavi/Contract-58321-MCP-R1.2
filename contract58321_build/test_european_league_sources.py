@@ -1,0 +1,42 @@
+import json
+from pathlib import Path
+
+from european_league_sources import normalize_openfootball, acquire_all
+
+
+def test_catalog_contains_all_55_uefa_associations():
+    root=Path(__file__).parent/"data"/"uefa_top_flights.json"
+    data=json.loads(root.read_text(encoding="utf-8"))
+    assert data["association_count"] == 55
+    assert len(data["associations"]) == 55
+    assert len({x["association_code"] for x in data["associations"]}) == 55
+    liechtenstein=next(x for x in data["associations"] if x["association_code"]=="LI")
+    assert liechtenstein["competition"] is None
+
+
+def test_openfootball_normalization_is_deterministic_and_never_t10():
+    payload={"name":"Belgium First Division A","matches":[
+        {"date":"2025-08-01","team1":"Club A","team2":"Club B","score":{"ft":[2,1]}},
+        {"date":"2025-08-02","team1":"Club C","team2":"Club D","score":{}},
+    ]}
+    one=normalize_openfootball(payload,"be","be",2025,"https://source.example/be.1.json")
+    two=normalize_openfootball(payload,"be","be",2025,"https://source.example/be.1.json")
+    assert one["matches"] == two["matches"]
+    assert one["matches"][0]["finished"] is True
+    assert one["matches"][0]["full_time_score"] == {"home":2,"away":1}
+    assert one["matches"][1]["finished"] is False
+    assert all(m["t10_eligible"] is False for m in one["matches"])
+    assert all(m["timezone_verified"] is False for m in one["matches"])
+    assert all(m["kickoff_precision"] == "DATE_ONLY" for m in one["matches"])
+
+
+def test_openfootball_normalizer_rejects_bad_rows_without_fabrication():
+    payload={"matches":[
+        {"date":"not-a-date","team1":"A","team2":"B","score":{"ft":[1,0]}},
+        {"date":"2025-08-01","team1":"A","team2":"A","score":{"ft":[1,0]}},
+        {"date":"2025-08-02","team1":"C","team2":"D","score":{"ft":["x",0]}},
+    ]}
+    got=normalize_openfootball(payload,"xx","xx",2025,"https://source.example")
+    assert len(got["matches"]) == 1
+    assert got["matches"][0]["finished"] is False
+    assert got["matches"][0]["full_time_score"] is None
