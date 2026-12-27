@@ -24,7 +24,7 @@ def rows(prefix,venue):
 
 
 def pkg():
-    return build_draw_state_package(run1_home=rows("r1h","home"),run1_away=rows("r1a","away"),
+    return build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",run1_home=rows("r1h","home"),run1_away=rows("r1a","away"),
       run2l_home_home=rows("r2h","home"),run2l_away_away=rows("r2a","away"))
 
 
@@ -46,7 +46,7 @@ def test_draw_state_missing_registry_is_not_silently_zero_or_applied():
 def test_draw_state_rejects_incomplete_event_timeline():
     bad=rows("bad","home");bad[0]["events_complete"]=False
     with pytest.raises(DrawStateError):
-        build_draw_state_package(run1_home=bad,run1_away=rows("a","away"),
+        build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",run1_home=bad,run1_away=rows("a","away"),
           run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
 
 
@@ -63,3 +63,11 @@ def test_draw_state_registry_requires_all_six_consumers_and_holdout_validation()
     got=apply_draw_state_registry(p,"RUN1",partial,"2026-12-28T20:00:00+00:00")
     assert got["status"]=="BLOCKED_INCOMPLETE_STATE_PARAMETER_REGISTRY"
     assert got["state_effects"] is None
+
+
+def test_draw_state_rejects_post_kickoff_events():
+    bad=rows("future","home")
+    bad[0]["match_utc"]="2026-12-29T00:00:00+00:00"
+    with pytest.raises(DrawStateError):
+        build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",run1_home=bad,
+          run1_away=rows("a","away"),run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
