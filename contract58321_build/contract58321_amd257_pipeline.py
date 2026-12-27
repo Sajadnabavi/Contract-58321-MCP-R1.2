@@ -356,8 +356,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": (
-                "RESULTS_ONLY_CANDIDATE_APPLIED_NOT_FULL_CONTRACT_RELEASE" if
+                "BOTH_RUNS_RESULTS_ONLY_CANDIDATE_APPLIED_NOT_FULL_RELEASE" if
                 amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+                amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+                else "ONE_RUN_RESULTS_ONLY_CANDIDATE_APPLIED_OTHER_RUN_BLOCKED" if
+                amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" or
                 amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
                 else "NOT_ESTABLISHED_NO_ACCEPTED_FROZEN_REGISTRY"
             ),
