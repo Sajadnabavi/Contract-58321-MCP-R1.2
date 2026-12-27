@@ -71,3 +71,22 @@ def test_draw_state_rejects_post_kickoff_events():
     with pytest.raises(DrawStateError):
         build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",run1_home=bad,
           run1_away=rows("a","away"),run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
+
+
+def test_validated_draw_parameters_reach_stateful_match_config():
+    from contract58321_draw_state import build_stateful_match_config
+    p=pkg()
+    base={"run_id":"RUN1","side":"home","feature":"draw_persistence","coefficient":0.01,
+      "center":0.5,"scale":0.1,"model_id":"frozen-state-model","validation_id":"chronological-holdout",
+      "training_end_utc":"2025-01-01T00:00:00+00:00","holdout_start_utc":"2025-01-02T00:00:00+00:00",
+      "holdout_end_utc":"2026-12-01T00:00:00+00:00","holdout_n":500,
+      "baseline_brier":0.22,"model_brier":0.20,"baseline_logloss":1.05,"model_logloss":0.98}
+    params=("home_leading.home","home_leading.away","home_trailing.home","home_trailing.away","level.home","level.away")
+    registry=[{**base,"parameter":k,"dependency_group":k} for k in params]
+    got=build_stateful_match_config(package=p,run_id="RUN1",registry=registry,
+      kickoff_utc="2026-12-28T20:00:00+00:00",home_lambda90=1.4,away_lambda90=1.1,
+      seed=58321,simulations=1000)
+    assert got["status"]=="EXECUTED_VALIDATED_DRAW_STATE_EFFECTS"
+    assert got["numeric_consumer"]=="contract58321_stateful.MatchConfig.state_effects"
+    assert got["numeric_effect_applied"] is True
+    assert got["config"].state_effects["home_leading"][0] != 0.0
