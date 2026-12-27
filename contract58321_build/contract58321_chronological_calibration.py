@@ -171,35 +171,44 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
 def _source_data_dirs(data_dir: Path) -> list[Path]:
     candidates=[data_dir, data_dir.parent/"european_leagues",
                 data_dir.parent/"openligadb", data_dir.parent/"openfootball",
-                data_dir.parent/"football_charts", data_dir.parent/"football_charts_api"]
+                data_dir.parent/"football_charts", data_dir.parent/"football_charts_api",
+                data_dir.parent/"openfootball_europe"]
     return list(dict.fromkeys(p for p in candidates if p.exists()))
 
 
 def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     providers={str(m.get("source_provider") or m.get("provider") or "OpenLigaDB") for m in rows}
-    # Native OpenLigaDB IDs are only comparable with OpenLigaDB. Never blend
-    # them with namespaced IDs from historical public datasets.
-    if "OpenLigaDB" in providers:
-        return [dict(m) for m in rows
-                if str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")=="OpenLigaDB"]
-    by_season: dict[int,list[dict[str,Any]]] = defaultdict(list)
-    for match in rows:
-        try:
-            season=int(match.get("season") or match.get("leagueSeason"))
-        except (TypeError,ValueError):
-            continue
-        by_season[season].append(dict(match))
+    odb_rows=[dict(m) for m in rows
+              if str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")=="OpenLigaDB"]
+    non_odb=[dict(m) for m in rows
+             if str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")!="OpenLigaDB"]
+    odb_seasons={int(m.get("season") or m.get("leagueSeason") or 0) for m in odb_rows}
+    # Native provider IDs are preferred only when the same provider supplies
+    # at least three seasons and a substantial result sample. Otherwise use
+    # stable name-derived IDs from the public cross-provider history.
+    if odb_rows and (not non_odb or (len(odb_seasons)>=3 and len(odb_rows)>=300)):
+        return odb_rows
+    source_rows=non_odb if non_odb else odb_rows
+    by_id: dict[str,list[dict[str,Any]]] = defaultdict(list)
+    for match in source_rows:
+        mid=str(match.get("match_id") or "")
+        if mid:
+            by_id[mid].append(match)
     selected=[]
-    for season_rows in by_season.values():
-        season_providers={str(m.get("source_provider") or m.get("provider") or "OpenFootball")
-                          for m in season_rows}
-        chosen=("FootballChartsOpenDataset" if "FootballChartsOpenDataset" in season_providers
-                else "OpenFootball" if "OpenFootball" in season_providers
-                else next(iter(season_providers)))
-        selected.extend(m for m in season_rows
-                        if str(m.get("source_provider") or m.get("provider") or "OpenFootball")==chosen)
+    for mid,group in by_id.items():
+        scores={(str((m.get("full_time_score") or {}).get("home")),
+                 str((m.get("full_time_score") or {}).get("away")))
+                for m in group if m.get("finished")}
+        if len(scores)>1:
+            continue
+        def quality(m):
+            provider=str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
+            event_complete=m.get("goal_timeline_status")=="COMPLETE"
+            priority={"FootballChartsAPI":60,"FootballChartsOpenDataset":50,
+                      "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
+            return (100 if event_complete else 0)+priority+int(bool(m.get("timezone_verified")))
+        selected.append(max(group,key=quality))
     return selected
-
 
 def _load_matches(data_dir: Path, league: str) -> list[dict[str, Any]]:
     rows=[]
