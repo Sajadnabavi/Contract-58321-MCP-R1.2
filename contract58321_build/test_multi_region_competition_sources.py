@@ -116,3 +116,26 @@ def test_successful_autumn_spring_acquisition_uses_full_season_and_clears_pendin
     assert result["pending_count"] == 0
     saved = json.loads(progress_path.read_text(encoding="utf-8"))
     assert saved["completed"]["ENG-L2:2025-2026"]["status"] == "ACQUIRED"
+
+
+
+def test_api_rate_limit_stops_batch_after_first_limited_result(tmp_path):
+    catalog_path = tmp_path / "catalog.json"
+    progress_path = tmp_path / "progress.json"
+    catalog_path.write_text(json.dumps({"competitions": [
+        {"competition_id": "ENG-L2", "name": "League Two", "region": "England",
+         "competition_type": "DOMESTIC_LEAGUE", "provider_aliases": ["League Two"]},
+    ]}), encoding="utf-8")
+    league_payload = {"leagues": [
+        {"league": "eng2", "name": "League Two", "country": "England",
+         "seasons": ["2025-2026", "2024-2025", "2023-2024"]},
+    ]}
+    with patch("multi_region_competition_sources._get", side_effect=[league_payload, RuntimeError("HTTP_429:rate limited")]) as mocked_get:
+        with patch("multi_region_competition_sources.time.sleep"):
+            result = acquire_batch(catalog_path, tmp_path, progress_path, budget=5)
+    assert mocked_get.call_count == 2
+    assert result["status"] == "PROVIDER_RATE_LIMITED_RETRY_PENDING"
+    assert result["pending_count"] == 3
+    saved = json.loads(progress_path.read_text(encoding="utf-8"))
+    assert saved["daily_requests_used_today"] == 2
+    assert saved["stop_reason"] == "PROVIDER_RATE_LIMITED_RETRY_PENDING"
