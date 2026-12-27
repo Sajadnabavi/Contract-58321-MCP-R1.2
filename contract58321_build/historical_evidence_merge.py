@@ -8,8 +8,10 @@ from typing import Any, Mapping
 
 def _identity(match: Mapping[str, Any], fallback: str) -> str:
     competition_id = match.get("competition_id")
-    home_id = (match.get("home_team") or {}).get("id")
-    away_id = (match.get("away_team") or {}).get("id")
+    home = match.get("home_team")
+    away = match.get("away_team")
+    home_id = home.get("id") if isinstance(home, Mapping) else home
+    away_id = away.get("id") if isinstance(away, Mapping) else away
     kickoff = str(match.get("kickoff") or "")
     match_date = str(match.get("match_date") or kickoff[:10])
     stage = str(match.get("stage") or match.get("round") or match.get("matchday") or "")
