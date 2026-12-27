@@ -317,12 +317,17 @@ def acquire_batch(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--catalog", default="contract58321_build/data/multi_region_competition_registry.json")
+    parser.add_argument("--catalog", default="contract58321_build/data/amd274_source_registry.json")
     parser.add_argument("--data-dir", default="contract58321_build/data")
     parser.add_argument("--progress", default="contract58321_build/data/amd274_global_progress.json")
     parser.add_argument("--budget", type=int, default=24)
     args = parser.parse_args()
-    result = acquire_batch(Path(args.catalog), Path(args.data_dir), Path(args.progress), args.budget)
+    catalog_path = Path(args.catalog)
+    if not catalog_path.exists():
+        from build_multi_region_registry import build_source_registry
+        catalog_path.parent.mkdir(parents=True, exist_ok=True)
+        catalog_path.write_text(json.dumps(build_source_registry(), ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    result = acquire_batch(catalog_path, Path(args.data_dir), Path(args.progress), args.budget)
     print(json.dumps({
         "status": result["status"],
         "attempted": result["attempted"],
