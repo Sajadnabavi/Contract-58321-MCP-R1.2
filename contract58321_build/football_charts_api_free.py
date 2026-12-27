@@ -177,7 +177,7 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
         queue.append((code,entry,season))
     queue.sort(key=lambda x:x[0])
     attempted=[]
-    for index,(code,entry,season) in enumerate(queue[:max(0,min(24,budget))]):
+    for index,(code,entry,season) in enumerate(queue[:max(0,min(DAILY_LIMIT-1,budget))]):
         url=f"{BASE}/leagues/{entry['league']}/results/?season={season}"
         try:
             payload=_get_json(url)
@@ -197,6 +197,8 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
         time.sleep(3.1)
     progress["completed"]=completed
     progress["discovery"]=discovery
+    progress["auth_mode"]="FREE_KEY_200_PER_DAY" if API_KEY else "NO_KEY_25_PER_DAY"
+    progress["daily_limit"]=DAILY_LIMIT
     progress["updated_at_utc"]=datetime.now(timezone.utc).isoformat()
     progress["pending_count"]=sum(1 for code,entries in discovery["associations"].items()
                                   if entries and code not in completed)
@@ -211,11 +213,13 @@ def main():
     p.add_argument("--catalog",default="contract58321_build/data/uefa_top_flights.json")
     p.add_argument("--data-dir",default="contract58321_build/data")
     p.add_argument("--progress",default="contract58321_build/data/football_charts_api_progress.json")
-    p.add_argument("--budget",type=int,default=24)
+    p.add_argument("--budget",type=int,default=200)
     a=p.parse_args()
     result=acquire_batch(Path(a.catalog),Path(a.data_dir),Path(a.progress),a.budget)
     print(json.dumps({"available_league_count":result["discovery"]["available_league_count"],
                       "matched_associations":[code for code,items in result["discovery"]["associations"].items() if items],
+                      "auth_mode":"FREE_KEY_200_PER_DAY" if API_KEY else "NO_KEY_25_PER_DAY",
+                      "daily_limit":DAILY_LIMIT,
                       "attempted":result["attempted"],"completed_count":result["completed_count"],
                       "pending_count":result["pending_count"]},ensure_ascii=False))
     return 0
