@@ -78,3 +78,20 @@ def test_openfootball_legacy_score_array_is_full_time_result():
     got=normalize_openfootball(payload,"xx","xx",2024,"https://source.example")
     assert got["matches"][0]["finished"] is True
     assert got["matches"][0]["full_time_score"] == {"home":3,"away":2}
+
+
+
+def test_openligadb_alias_discovery_does_not_match_womens_or_foreign_leagues(monkeypatch):
+    import european_league_sources as sources
+    monkeypatch.setattr(sources,"_get_json",lambda url:[
+        {"sport":{"sportName":"Fußball"},"leagueName":"Damallsvenskan","leagueShortcut":"DALL","leagueSeason":2026},
+        {"sport":{"sportName":"Fußball"},"leagueName":"Allsvenskan","leagueShortcut":"SE1","leagueSeason":2026},
+        {"sport":{"sportName":"Fußball"},"leagueName":"Suisse Super League 22/23","leagueShortcut":"ssl2223","leagueSeason":2022},
+    ])
+    catalog={"associations":[
+        {"association_code":"SE","openligadb_aliases":["Allsvenskan"]},
+        {"association_code":"GR","openligadb_aliases":["Super League Greece"]},
+    ]}
+    got=sources.discover_openligadb(catalog)["association_candidates"]
+    assert [x["league_shortcut"] for x in got["SE"]]==["SE1"]
+    assert got["GR"]==[]
