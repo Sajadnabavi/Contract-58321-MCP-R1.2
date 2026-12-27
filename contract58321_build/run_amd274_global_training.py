@@ -203,8 +203,14 @@ def main() -> None:
         ],
     }
     target = data_dir / "amd274" / "global-training-diagnostics.json"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if target.exists():
+        previous = _read_json(target)
+        previous_stamp = str(previous.get("generated_at_utc") or "legacy").replace(":", "").replace("-", "")
+        history_path = data_dir / "amd274" / "history" / f"{previous_stamp}.json"
+        if not history_path.exists():
+            write_json(history_path, previous)
+    write_json(target, output)
+
     print(json.dumps({
         "status": output["status"],
         "acquired_competitions": len(output["acquired_competition_ids"]),
