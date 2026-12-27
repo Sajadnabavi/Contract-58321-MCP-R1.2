@@ -17,6 +17,10 @@ on:
         description: "Comma-separated OpenLigaDB shortcuts"
         required: false
         default: "bl1,bl2"
+      seasons:
+        description: "Comma-separated season start years for chronological training (default 2021-2026)"
+        required: false
+        default: "2021,2022,2023,2024,2025,2026"
 
 permissions:
   contents: write
@@ -37,6 +41,7 @@ jobs:
       - name: Fetch free public league results and fixtures
         env:
           SEASON_INPUT: ${{ inputs.season }}
+          SEASONS_INPUT: ${{ inputs.seasons }}
           LEAGUES_INPUT: ${{ inputs.leagues }}
         run: |
           python - <<'PY'
@@ -45,21 +50,30 @@ jobs:
           from datetime import datetime, timezone
           sys.path.insert(0, "contract58321_build")
           from contract58321_openligadb import fetch_league_matches
-          season=int(os.getenv("SEASON_INPUT") or datetime.now(timezone.utc).year)
+          raw_seasons=os.getenv("SEASONS_INPUT") or ""
+          seasons=sorted({int(x.strip()) for x in raw_seasons.split(",") if x.strip()})
+          if not seasons:
+              seasons=[int(os.getenv("SEASON_INPUT") or datetime.now(timezone.utc).year)]
+          if any(s < 2000 or s > datetime.now(timezone.utc).year for s in seasons):
+              raise SystemExit("Invalid season start year in SEASONS_INPUT")
           leagues=[x.strip() for x in (os.getenv("LEAGUES_INPUT") or "bl1,bl2").split(",") if x.strip()]
           out=Path("contract58321_build/data/openligadb")
           out.mkdir(parents=True,exist_ok=True)
-          status={"provider":"OpenLigaDB","season":season,"leagues":{},"billing":"FREE_ONLY"}
+          status={"provider":"OpenLigaDB","seasons":seasons,"leagues":{},"billing":"FREE_ONLY"}
+          acquired=0
           for league in leagues:
-              try:
-                  data=fetch_league_matches(league,season)
-                  (out/f"{league}-{season}.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-                  status["leagues"][league]={"status":"ACQUIRED","match_count":data["match_count"]}
-              except Exception as exc:
-                  status["leagues"][league]={"status":"FAILED","error_type":type(exc).__name__,"reason":str(exc)}
+              status["leagues"][league]={}
+              for season in seasons:
+                  try:
+                      data=fetch_league_matches(league,season)
+                      (out/f"{league}-{season}.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+                      status["leagues"][league][str(season)]={"status":"ACQUIRED","match_count":data["match_count"]}
+                      acquired += 1
+                  except Exception as exc:
+                      status["leagues"][league][str(season)]={"status":"FAILED","error_type":type(exc).__name__,"reason":str(exc)}
           (out/"latest-status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          if not any(x.get("status")=="ACQUIRED" for x in status["leagues"].values()):
-              raise SystemExit("No OpenLigaDB league snapshot was acquired")
+          if acquired == 0:
+              raise SystemExit("No OpenLigaDB league-season snapshot was acquired")
           PY
       - name: Commit versioned source snapshots
         run: |
