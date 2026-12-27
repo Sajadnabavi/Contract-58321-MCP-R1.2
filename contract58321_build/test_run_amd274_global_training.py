@@ -85,3 +85,18 @@ def test_invalid_non_integer_scores_are_rejected_not_truncated():
     assert _valid_score({"finished": True, "full_time_score": {"home": 1.7, "away": 0}}) is None
     assert _valid_score({"finished": True, "full_time_score": {"home": True, "away": 0}}) is None
     assert _valid_score({"finished": True, "full_time_score": {"home": 2, "away": 1}}) == (2, 1)
+
+
+def test_event_rates_use_only_rows_with_verified_timeline_coverage():
+    from contract58321_chronological_calibration import _team_features
+    rows = [{
+        "venue": "home", "gf": 1, "ga": 0, "opponent_id": None,
+        "goals": [{"scoreTeam1": 1, "scoreTeam2": 0, "matchMinute": 10}],
+    }] + [
+        {"venue": "home", "gf": 1, "ga": 0, "opponent_id": None, "goals": []}
+        for _ in range(4)
+    ]
+    features = _team_features(rows, [], {})
+    assert features["goal_timeline_coverage"] == 0.2
+    assert features["lead_opportunities_per_match"] == 1.0
+    assert features["equalizers_per_match"] == 0.0
