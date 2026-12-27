@@ -181,3 +181,24 @@ def apply_draw_state_registry(package:Mapping[str,Any],run_id:str,registry:Seque
             "state_effects":{k:tuple(v) for k,v in result.items()},
             "numeric_effect_applied":True,"consumer":"contract58321_stateful.MatchConfig.state_effects",
             "validated_parameters":sorted(consumed)}
+
+
+def build_stateful_match_config(*,package:Mapping[str,Any],run_id:str,registry:Sequence[Mapping[str,Any]]|None,
+                                kickoff_utc:str,home_lambda90:float,away_lambda90:float,
+                                seed:int,simulations:int):
+    """Bind validated draw parameters to the actual stateful MatchConfig consumer.
+
+    Returns config=None unless the complete six-parameter registry passes validation.
+    """
+    gate=apply_draw_state_registry(package,run_id,registry,kickoff_utc)
+    if gate["status"]!="EXECUTED_VALIDATED_DRAW_STATE_EFFECTS":
+        return {"status":gate["status"],"config":None,"numeric_consumer":"NOT_EXECUTED",
+                "numeric_effect_applied":False,"gate":gate}
+    from contract58321_stateful import MatchConfig
+    cfg=MatchConfig(home_lambda90=home_lambda90,away_lambda90=away_lambda90,
+                   seed=seed,simulations=simulations,state_effects=gate["state_effects"])
+    cfg.validate()
+    return {"status":"EXECUTED_VALIDATED_DRAW_STATE_EFFECTS",
+            "config":cfg,"numeric_consumer":"contract58321_stateful.MatchConfig.state_effects",
+            "numeric_effect_applied":True,"consumed_state_effects":gate["state_effects"],
+            "run_id":run_id}
