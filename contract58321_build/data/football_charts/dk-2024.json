@@ -1,0 +1,5170 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "DK",
+  "retrieved_at_utc": "2026-12-27T23:40:29.134161+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:dk:2024:734ee7609522bfffc1d091a1",
+      "kickoff": "2024-07-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        48
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:7ad7c70d779123ab4e0b915c",
+      "kickoff": "2024-07-19T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        19,
+        88
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:5661d549e5f9030c3d284f36",
+      "kickoff": "2024-07-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a47a3bbde97b1e73e08035d7",
+      "kickoff": "2024-07-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        57,
+        59,
+        87,
+        92
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:666d5236ff65169b8d5cbe08",
+      "kickoff": "2024-07-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        30,
+        33,
+        92,
+        96,
+        98
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:81c0abe3ec97ef4ecbcc689c",
+      "kickoff": "2024-07-22T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        30
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:90369e242e0d914c64545932",
+      "kickoff": "2024-07-26T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        20
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:4fd91304e089f64316dbc1d4",
+      "kickoff": "2024-07-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        29,
+        34,
+        45
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:3c7e1e1e56266fb09819871b",
+      "kickoff": "2024-07-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        39,
+        49,
+        75
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:27853e79a7aa7d3b58022d41",
+      "kickoff": "2024-07-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        52,
+        90
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:498aff1a2495001164f9283c",
+      "kickoff": "2024-07-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        27,
+        32,
+        73,
+        78
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:9840f9d241696e091f81f75b",
+      "kickoff": "2024-07-29T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        47,
+        52
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:033d39c25f4e953af5056916",
+      "kickoff": "2024-08-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        50,
+        49,
+        56
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a40451195413f11b755ad5e1",
+      "kickoff": "2024-08-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        77
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1816a30b8768e0b076cb947f",
+      "kickoff": "2024-08-04T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        12,
+        40,
+        47,
+        52
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1ccc19a9f4c2c69b9b08ae29",
+      "kickoff": "2024-08-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        64
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:4192d6777b51fb10560e4cd7",
+      "kickoff": "2024-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        17
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a757b16d69084bf6efcc32d8",
+      "kickoff": "2024-08-05T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:cbda2a9bd57e008613fbe867",
+      "kickoff": "2024-08-09T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        59
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:09c67298a00dd67d20f61876",
+      "kickoff": "2024-08-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        66
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:6ada9723f5d787a0cb71afa8",
+      "kickoff": "2024-08-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        34
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:8243b1f7e2113db3abfaa470",
+      "kickoff": "2024-08-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:860a576c41342052f1498c59",
+      "kickoff": "2024-08-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        86
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:669203715bc868398d7440d7",
+      "kickoff": "2024-08-12T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        35,
+        39,
+        53,
+        56
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:25f172d769eb4569b9ae575e",
+      "kickoff": "2024-08-16T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        73,
+        97
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:18531ac4f91a7632ef7c4493",
+      "kickoff": "2024-08-18T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        28,
+        48
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:affb13a557aede1a77d5c2da",
+      "kickoff": "2024-08-18T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        33,
+        35,
+        71,
+        74
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:90135ac389e8c48810d4d5c5",
+      "kickoff": "2024-08-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        78
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:e0ddd3611f61500982746e4e",
+      "kickoff": "2024-08-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        36,
+        56,
+        90
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:8290a313f1352db6a1dfc47c",
+      "kickoff": "2024-08-19T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        22,
+        32,
+        36,
+        59,
+        65
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:4160f2654c3c9ab58a6e9b4d",
+      "kickoff": "2024-08-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        20,
+        38,
+        85
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:c0cccb10da4d889d5fa8d436",
+      "kickoff": "2024-08-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        15,
+        33,
+        56,
+        76
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:aebb237c729ff8bd01ecefab",
+      "kickoff": "2024-08-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        73,
+        89,
+        93
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:6287b8d588bda38e58be72f6",
+      "kickoff": "2024-08-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        5,
+        30,
+        54,
+        78
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:5d4838c5379d8550b8f94d85",
+      "kickoff": "2024-08-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        72,
+        82,
+        89
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:d4c87ba3048cda2398fb6041",
+      "kickoff": "2024-08-26T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:115b2cbd10f1de542b584274",
+      "kickoff": "2024-08-30T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:202f509396be1d97e046886e",
+      "kickoff": "2024-08-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        12,
+        16,
+        50,
+        54,
+        89
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:52ea10eb87cff1202435cae8",
+      "kickoff": "2024-09-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        17,
+        61,
+        75
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a6563d190a29340436452069",
+      "kickoff": "2024-09-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        37,
+        53,
+        72
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:179866b0064c23e8102fdf0a",
+      "kickoff": "2024-09-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        29,
+        44,
+        77
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:2ce7b48691338be05ded5344",
+      "kickoff": "2024-09-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:758df9f027b7e69a82dfbe0d",
+      "kickoff": "2024-09-13T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        71,
+        94
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:7ec35923f9a4fe9c1fb53bec",
+      "kickoff": "2024-09-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        69,
+        80
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:ea12fcb3ef94eb1221c0c9eb",
+      "kickoff": "2024-09-15T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        28
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:12e55094093c55507ea4bdf2",
+      "kickoff": "2024-09-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        56,
+        65,
+        68,
+        85
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:8eb04971e59ee5eaea4788ef",
+      "kickoff": "2024-09-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        75
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:76a1857a740d2b45ead6846e",
+      "kickoff": "2024-09-16T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78,
+        96
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:8bc366e53629545252b0a012",
+      "kickoff": "2024-09-20T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        28,
+        39,
+        46,
+        86
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:28c186d0506eb9fec634530a",
+      "kickoff": "2024-09-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        74,
+        97
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:6149d13d73bc88dee56d6579",
+      "kickoff": "2024-09-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        19,
+        48,
+        91
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:051c53693cd6bbb2dc037181",
+      "kickoff": "2024-09-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:c094342b66bb38e03e5ab73a",
+      "kickoff": "2024-09-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        23,
+        58,
+        63,
+        67,
+        72
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:20214f4f6084d57adb54b66d",
+      "kickoff": "2024-09-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        72
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1eda5ec4b9c25a79297932a1",
+      "kickoff": "2024-09-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        44,
+        62,
+        79
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:7d825a221e8edf71ebe5aaf1",
+      "kickoff": "2024-09-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        62,
+        77
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b3471534cd7b6e113723df57",
+      "kickoff": "2024-09-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        39,
+        71,
+        73
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:102cac35d1bde2e670df61cb",
+      "kickoff": "2024-09-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        59,
+        84,
+        94
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:d2a9fefa4ffffa42b692c517",
+      "kickoff": "2024-09-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        62,
+        85
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:3a4652e8c4cada59ae37bfe5",
+      "kickoff": "2024-09-30T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        18,
+        21,
+        25,
+        34
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:d0bc439fa5da540d4c46cef1",
+      "kickoff": "2024-10-04T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        50,
+        55,
+        83
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:d5c097bf03455cee15c84312",
+      "kickoff": "2024-10-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        66
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:ea5a48096a3b0e97bdc9a7d0",
+      "kickoff": "2024-10-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        24,
+        36,
+        85,
+        93
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:cbcc8007c57d04978304c550",
+      "kickoff": "2024-10-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        68
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:e8b9195526f1e6651a3f3a01",
+      "kickoff": "2024-10-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        68
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:39172535b6564aa5de863363",
+      "kickoff": "2024-10-06T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        28,
+        71,
+        85
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a62d6a8f823bf97b9e28036b",
+      "kickoff": "2024-10-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        59,
+        77,
+        92
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:70f68a2d15801286a929739e",
+      "kickoff": "2024-10-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:f641d97ee532b8c39ecee4c7",
+      "kickoff": "2024-10-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        96
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:25ede870348563e8dd2b972f",
+      "kickoff": "2024-10-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        73
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:ad2ee50abd00edd2205381c5",
+      "kickoff": "2024-10-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        51,
+        63,
+        78,
+        85
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:74ec53c0e1e14ad5ed32c3e3",
+      "kickoff": "2024-10-21T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:dbaee90072d362fc257e1252",
+      "kickoff": "2024-10-25T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        92
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:49e35e606421463063184efd",
+      "kickoff": "2024-10-27T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1ba9112861e9881699331afc",
+      "kickoff": "2024-10-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        62
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:fb8c361b226f509e3d4dfcc5",
+      "kickoff": "2024-10-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        43,
+        58,
+        70,
+        75,
+        83
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:4097af7d061bbf12e3d0a1ed",
+      "kickoff": "2024-10-27T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        90
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:f6c82cf391a58f1bd96d67e0",
+      "kickoff": "2024-10-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        33,
+        75,
+        79
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:adc801f46010b2df622e9119",
+      "kickoff": "2024-11-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        13,
+        17,
+        24,
+        42
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:164af277e02aecae897c51e7",
+      "kickoff": "2024-11-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        52,
+        52,
+        61,
+        71,
+        83
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:654afaa308068f6990a85a7a",
+      "kickoff": "2024-11-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        44,
+        50
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:2a5e2eb635758e350a9bfa1f",
+      "kickoff": "2024-11-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        88,
+        95
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:212fc44282e9c7e9bd51e3d5",
+      "kickoff": "2024-11-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        50,
+        51,
+        57,
+        80,
+        89
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:99aabf6b870ed0dedb8b3476",
+      "kickoff": "2024-11-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        48,
+        91,
+        99
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:d0b0188320cf8f49018544f6",
+      "kickoff": "2024-11-08T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        24
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:8d5eeb50829b442ca57962d2",
+      "kickoff": "2024-11-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        52,
+        55,
+        89
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:f7fd916c8ccb19848a472147",
+      "kickoff": "2024-11-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:dea7363b554f9670222b9bdf",
+      "kickoff": "2024-11-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a061152c0caa639bf3fd6349",
+      "kickoff": "2024-11-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        47
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:ae7257fd47985236dcd363a0",
+      "kickoff": "2024-11-10T19:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        45
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:e731df703923a49ad12055b3",
+      "kickoff": "2024-11-22T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        92
+      ],
+      "first_goal_minute": "92",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:4e1c4872bbbc9e08d57a3f15",
+      "kickoff": "2024-11-24T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        67
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:c1ee4917e2af3cedf3a1ac6b",
+      "kickoff": "2024-11-24T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:83d92d492d05a52ccae7182a",
+      "kickoff": "2024-11-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        49,
+        66,
+        84
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:999374bc62e7c6b02d26551d",
+      "kickoff": "2024-11-24T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        81,
+        88
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1f137b70e79f2e2cfd6029ba",
+      "kickoff": "2024-11-25T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:08c008ddf2366b0adc2b1619",
+      "kickoff": "2024-11-29T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:9f558a70063f88928253349c",
+      "kickoff": "2024-12-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        95
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b9d25bdaf54e7af26a415075",
+      "kickoff": "2024-12-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        64,
+        91
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:141610a20c32318bb2816567",
+      "kickoff": "2024-12-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        84,
+        89
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:c90fdb510b446cf6349eab09",
+      "kickoff": "2024-12-01T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        82
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b97d9dea3584656218878df9",
+      "kickoff": "2024-12-02T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        40,
+        81,
+        84
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:e131f1aeb26c995acdbafd74",
+      "kickoff": "2025-02-14T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        27,
+        47,
+        63,
+        81
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:51e8da0c199feaaa4933b87a",
+      "kickoff": "2025-02-16T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:969b0df982523221559a20ce",
+      "kickoff": "2025-02-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        26,
+        34,
+        47,
+        51
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:3d0ccd6b8edf8b53f1480a1c",
+      "kickoff": "2025-02-16T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b3e8cd94b685873f6e9a1ed1",
+      "kickoff": "2025-02-17T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        29,
+        46
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:94c057bb9cf0ab352c26de1e",
+      "kickoff": "2025-02-21T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:74a1f00ff02a44c70ef584a0",
+      "kickoff": "2025-02-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        47,
+        50,
+        71
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:7ff0a2ca2e3d9602fe8f4af4",
+      "kickoff": "2025-02-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        25,
+        27,
+        58,
+        84
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:2e2fd981cac0ee63f7409277",
+      "kickoff": "2025-02-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        62,
+        68,
+        76
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:c0a8e18e774e03de65e20c64",
+      "kickoff": "2025-02-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:50a9a781f4d5ee0c735436af",
+      "kickoff": "2025-02-24T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        30,
+        37,
+        83,
+        87
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:13f759a8f75152d4cf9ba93d",
+      "kickoff": "2025-02-26T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        79,
+        94
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:2dbfa2e23e72e926efc788a8",
+      "kickoff": "2025-02-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        33
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1a9964bba208884474ce94cd",
+      "kickoff": "2025-03-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        32,
+        44,
+        52
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:9cbf99eb8aace9395fff0889",
+      "kickoff": "2025-03-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        35,
+        67,
+        97
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:e688a8385e57da66ed5a1667",
+      "kickoff": "2025-03-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        76,
+        92
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:16762e5cb0b0383f314a84df",
+      "kickoff": "2025-03-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:ac5dcff83a21e4f54b3fdaab",
+      "kickoff": "2025-03-03T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        93
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1d1dfcd1c089a6f0f98dfa75",
+      "kickoff": "2025-03-07T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "away_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        29,
+        55,
+        83
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b7b8990bf0dca193c03ae598",
+      "kickoff": "2025-03-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "away_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        23,
+        53,
+        78,
+        89
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b906060fe47f4612bfe7adc8",
+      "kickoff": "2025-03-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "away_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:0be8583a9fda158176965585",
+      "kickoff": "2025-03-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "away_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        79
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:77f86035000288857c3b5b4b",
+      "kickoff": "2025-03-09T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "away_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        43
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:66c28d385765004227dec58c",
+      "kickoff": "2025-03-10T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "away_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        55,
+        59,
+        69,
+        74,
+        92
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:1a89369b6b4168a11de4861a",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1001864832380610402,
+        "name": "Sonderjyske"
+      },
+      "away_team": {
+        "id": 150821928850656548,
+        "name": "Aalborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        47,
+        59
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:5c70bede696d5a077c52cb29",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 339611051134470704,
+        "name": "Viborg"
+      },
+      "away_team": {
+        "id": 449709455403152887,
+        "name": "FC Copenhagen"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        41,
+        48,
+        61,
+        66
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:a4aa47afbad259014292d79b",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 206247680935814326,
+        "name": "Lyngby"
+      },
+      "away_team": {
+        "id": 406721956515648278,
+        "name": "Nordsjaelland"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:b3d0ccae84c289fd32f695a1",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 1027484562216217351,
+        "name": "Vejle"
+      },
+      "away_team": {
+        "id": 692079367003597323,
+        "name": "Aarhus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        42,
+        44,
+        81,
+        89
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:cda6bf213f4c65a00dfc5f22",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 864258444435959643,
+        "name": "Brondby"
+      },
+      "away_team": {
+        "id": 844189034271774475,
+        "name": "Silkeborg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        25,
+        36,
+        76
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:dk:2024:dac6b3180461e9e3a7a4dd09",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Superliga",
+      "league_shortcut": "dk",
+      "association_code": "DK",
+      "season": 2024,
+      "home_team": {
+        "id": 174678537941555906,
+        "name": "Midtjylland"
+      },
+      "away_team": {
+        "id": 166525655078895719,
+        "name": "Randers FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        14,
+        18,
+        50,
+        59,
+        74
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2024
+}

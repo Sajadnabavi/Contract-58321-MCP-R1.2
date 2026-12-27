@@ -1,0 +1,7094 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "LV",
+  "retrieved_at_utc": "2026-12-27T23:40:29.136461+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 182,
+  "matches": [
+    {
+      "match_id": "europe:lv:2025:f7d11be58487dc0049db45c8",
+      "kickoff": "2025-03-05T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        14,
+        58
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3ce4abfddd3074ddddb15639",
+      "kickoff": "2025-03-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        81
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7dd6d4b8d064448820923ce2",
+      "kickoff": "2025-03-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        50
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7cd2f63863ae31512b9e46bd",
+      "kickoff": "2025-03-07T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        64,
+        85
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:451a9089734d876626d35d0e",
+      "kickoff": "2025-03-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        30,
+        38,
+        64
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:c09949b436403d979960ce44",
+      "kickoff": "2025-03-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        52,
+        63,
+        81
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a1cb054cdd1a4d5d5fc39af1",
+      "kickoff": "2025-03-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        56,
+        64,
+        84,
+        88
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7b2a2493bf523a97b9fa9a37",
+      "kickoff": "2025-03-11T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f1434df595639578dc06c0a4",
+      "kickoff": "2025-03-12T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:be1fe41544b613ceaab1435e",
+      "kickoff": "2025-03-12T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        49,
+        74,
+        92
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d73f37c0839b3d54eee26a2e",
+      "kickoff": "2025-03-15T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        65
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:400e1d015078c61c215176f9",
+      "kickoff": "2025-03-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        39,
+        73
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b8f1dd84d07edaa3df55637b",
+      "kickoff": "2025-03-16T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        16,
+        43,
+        55,
+        62
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:5ac5802c490738b0225081c3",
+      "kickoff": "2025-03-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d2ea267e5f863bdea8fd7189",
+      "kickoff": "2025-03-16T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        25,
+        40,
+        47,
+        84
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:bfbe6ad5926358aecfa7dd2a",
+      "kickoff": "2025-03-29T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        66,
+        70
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b368d0c3ed9c9f8991965253",
+      "kickoff": "2025-03-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        47,
+        48,
+        54,
+        88
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:469d0389d46cc31e14d22185",
+      "kickoff": "2025-03-30T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        29,
+        41,
+        45,
+        57,
+        67
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:79a713d9b0b065fb9844003a",
+      "kickoff": "2025-03-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        87
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:60e03d9298b43213a1bfd5ea",
+      "kickoff": "2025-03-31T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        37,
+        42,
+        76
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:dde3b332a494d0f0369a4928",
+      "kickoff": "2025-04-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        15,
+        27,
+        29,
+        36,
+        59,
+        82
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4a2e410632155ac406289441",
+      "kickoff": "2025-04-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d3170f49ec015cf646564cce",
+      "kickoff": "2025-04-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        51,
+        70
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:02cce53c957504ad952269af",
+      "kickoff": "2025-04-05T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        8
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:757d3e28b10c9b67c31bbf6a",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        49,
+        68
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f3fddbcf9a585e2ca8d78d5e",
+      "kickoff": "2025-04-08T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        87
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a9a4d3b329e6bf40915a0aae",
+      "kickoff": "2025-04-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        49,
+        53
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2dc3cf3b00b1ae047bb1f85d",
+      "kickoff": "2025-04-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        45
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:8479529b7e123ca304fd0ead",
+      "kickoff": "2025-04-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        13,
+        29,
+        55,
+        92
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:36a888407e4136346d87e83c",
+      "kickoff": "2025-04-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        48
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a12f734963a3948ec31aabf4",
+      "kickoff": "2025-04-13T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3e612510a16d473142ce46d1",
+      "kickoff": "2025-04-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        40,
+        71
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:6aee6c91538b168bef172747",
+      "kickoff": "2025-04-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e72a1662acd2e31b2f099aa6",
+      "kickoff": "2025-04-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        57,
+        69,
+        74,
+        84
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0a9b54cc968fb2ba336489d0",
+      "kickoff": "2025-04-15T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        77
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:393a53b7d5071ed6f6593b02",
+      "kickoff": "2025-04-18T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:62dc73ad3486548deea45003",
+      "kickoff": "2025-04-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        51
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:054355acfb9f670a8c95d746",
+      "kickoff": "2025-04-19T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        66,
+        78,
+        79,
+        86,
+        88
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4e421246c1365e4f49e0dc93",
+      "kickoff": "2025-04-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        95,
+        97
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:dcb3533854f34bcea4cec796",
+      "kickoff": "2025-04-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        46,
+        65
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f2edac37bf30dfc8abd8baab",
+      "kickoff": "2025-04-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        84,
+        85
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:76c430adb7014710c9c77c82",
+      "kickoff": "2025-04-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        86
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0615f2d9ff400116af9e7dbd",
+      "kickoff": "2025-04-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        23,
+        54,
+        85
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:855844e1b8c52cbbd55a0f4a",
+      "kickoff": "2025-04-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        15
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:73b5c432a6c4eb96e8c90be2",
+      "kickoff": "2025-04-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:213b05bfcb7d1a051664ea09",
+      "kickoff": "2025-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:68e9e2a1895a86b8989afafb",
+      "kickoff": "2025-04-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4fcb66f3f442f6ea7f4bc6b8",
+      "kickoff": "2025-05-01T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        36,
+        58,
+        63,
+        75,
+        77
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e2b23fd3e080f2e0bfefcfb4",
+      "kickoff": "2025-05-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a32227d13b3cfe7d4f4b4e7f",
+      "kickoff": "2025-05-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        41,
+        60,
+        75,
+        88,
+        92
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2bdd143eb5e8a86416b40c71",
+      "kickoff": "2025-05-04T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:72eb7c02a16989753f8692ec",
+      "kickoff": "2025-05-05T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76,
+        83,
+        84,
+        91
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4c77ab26f861d5fbe1cf0ad9",
+      "kickoff": "2025-05-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        37,
+        45,
+        57
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:364a575d6e5aa9424d2a66ac",
+      "kickoff": "2025-05-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        28,
+        45,
+        78
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f0b58c4ee93d356afc25a180",
+      "kickoff": "2025-05-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86,
+        88
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:afbf171af2b06adf6364f000",
+      "kickoff": "2025-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        16,
+        62,
+        71,
+        87,
+        88
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:949f1c0fdb075efa41b30dab",
+      "kickoff": "2025-05-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        73
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:06461688cda5ae63c0c6956e",
+      "kickoff": "2025-05-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        81
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2f60ff77a57c01105e43b9d1",
+      "kickoff": "2025-05-11T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        84
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:25f6ee914773647b69c48b3c",
+      "kickoff": "2025-05-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        88
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:6ee13f4c64bfcb0f402bb85b",
+      "kickoff": "2025-05-14T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        80
+      ],
+      "first_goal_minute": "80",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3e4af9f16ed151e6d459f567",
+      "kickoff": "2025-05-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        24,
+        47
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:784da895f0664512ba326b22",
+      "kickoff": "2025-05-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        29,
+        34,
+        90
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:1e17832061254268b254a626",
+      "kickoff": "2025-05-15T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        68
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:cf81aa8ef029396b1e22e393",
+      "kickoff": "2025-05-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        82
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a6e3557ddfec2e9f3face306",
+      "kickoff": "2025-05-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        67
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:1290e3b4723891e5b65b30b8",
+      "kickoff": "2025-05-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        78
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:8d9ca923f2e3d68b07e72dda",
+      "kickoff": "2025-05-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        48
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:146c767fc62e78c478772432",
+      "kickoff": "2025-05-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        80
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3d78462086933ef4a3b6623b",
+      "kickoff": "2025-05-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:cd24e23e08c5779888b85286",
+      "kickoff": "2025-05-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        34,
+        61
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a153b92ae7fa561166c1b000",
+      "kickoff": "2025-05-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0c009590e440b5490e78626e",
+      "kickoff": "2025-05-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3aa51c5afbc3738081210abe",
+      "kickoff": "2025-05-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        37,
+        48,
+        50,
+        52,
+        67,
+        95
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:83ab3f73bb0f5d9e210442f6",
+      "kickoff": "2025-05-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        93
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b40caff234bf7bf8788f9c72",
+      "kickoff": "2025-05-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        19,
+        50,
+        60,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:6124e30b9616a0581122cad2",
+      "kickoff": "2025-05-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:127d7e9a4fd37cd81ac389dd",
+      "kickoff": "2025-05-31T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        53,
+        94
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:50aad9c1de8b74a469c4d917",
+      "kickoff": "2025-05-31T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        12,
+        19,
+        33,
+        47,
+        91
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b0ea2aff9ad7c48506e95fae",
+      "kickoff": "2025-06-01T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        34,
+        37,
+        48,
+        51
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f3ae9b416757251806fcf205",
+      "kickoff": "2025-06-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        36,
+        50,
+        68,
+        71
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f6e63d8581c437c3312e74b5",
+      "kickoff": "2025-06-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        60
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0c3d374124bc00f3f2c9143f",
+      "kickoff": "2025-06-13T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        29,
+        91
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:8f3a0076648953b946283b8c",
+      "kickoff": "2025-06-14T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        46
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d77661917089ccf926a4df28",
+      "kickoff": "2025-06-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        32,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:be9e2146ebdab0eedab67e4c",
+      "kickoff": "2025-06-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        39,
+        46,
+        78
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:80a60f6887422a02fa21fe95",
+      "kickoff": "2025-06-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        85
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:c27cb51f587272393faf7063",
+      "kickoff": "2025-06-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        42,
+        47,
+        83
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:330b733d832ed13b4cc37404",
+      "kickoff": "2025-06-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        14,
+        70
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3cc1dab620143929a2ea6136",
+      "kickoff": "2025-06-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        54,
+        88,
+        92
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a03faea03f1ba2a390faa6f9",
+      "kickoff": "2025-06-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        47,
+        92
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7886039ee7a08fc0a8428319",
+      "kickoff": "2025-06-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        85
+      ],
+      "first_goal_minute": "85",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2d9b360873eb0c7b1427c1d0",
+      "kickoff": "2025-06-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:1a6cee58d33a30297af8347f",
+      "kickoff": "2025-06-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        90
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:1e5ab8c38b62ec92def5a48c",
+      "kickoff": "2025-06-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b6c7adec466223e4ca4d2856",
+      "kickoff": "2025-06-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        27,
+        69,
+        91
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:1b75794f3ad57bfd58ff63a5",
+      "kickoff": "2025-06-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        12,
+        32,
+        53,
+        75
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:c3981c8a707c147d977af86c",
+      "kickoff": "2025-06-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:db4b852b70af4df1d553d98d",
+      "kickoff": "2025-06-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        17,
+        57,
+        87
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:8b79cda37ed6ca67ada875f0",
+      "kickoff": "2025-06-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        68
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:fde4b8cd9f344e1a4d8a277b",
+      "kickoff": "2025-06-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        13,
+        16,
+        54,
+        56,
+        59,
+        65,
+        75
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:9e770f56ce15cf143f101269",
+      "kickoff": "2025-06-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        88
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:933e36536e49077fb0434550",
+      "kickoff": "2025-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:65ae8ca4aa2dd6a9c8273d68",
+      "kickoff": "2025-07-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        16,
+        54
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:806762fbb867b40b5b23d376",
+      "kickoff": "2025-07-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        86,
+        89
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:296e8b66572912727413ce64",
+      "kickoff": "2025-07-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        63,
+        94
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:9baf85f30a59de69bc51860c",
+      "kickoff": "2025-07-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        81
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:76a08b501f71b5822c05e257",
+      "kickoff": "2025-07-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0fb5d0ba9958e7320be4d146",
+      "kickoff": "2025-07-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:5fbfb6a60b7fced75dffcac5",
+      "kickoff": "2025-07-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        85
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f450c35d9c10adac3b143297",
+      "kickoff": "2025-07-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        12,
+        42,
+        66,
+        90
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:31b78e4842e1d9bb8d44823e",
+      "kickoff": "2025-07-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        30,
+        65,
+        77
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:02a0bd2e2f7f62c4a2a8d0a6",
+      "kickoff": "2025-07-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        63,
+        81,
+        95
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:aa40b9854051a15a268b90d1",
+      "kickoff": "2025-07-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:94d033172c0e88de02bd5bfd",
+      "kickoff": "2025-07-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        71,
+        82
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:95627e49bc627b9078e48be7",
+      "kickoff": "2025-07-26T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f9e743ece40ea637a00fb71a",
+      "kickoff": "2025-07-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        33,
+        37,
+        42,
+        46,
+        51,
+        54,
+        91
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:65d0d5ffa65bf9834e0d4fae",
+      "kickoff": "2025-07-27T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        93
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:75c7c42bc1c6e79e2e7544c6",
+      "kickoff": "2025-07-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        68
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7204e32a7a5154ccf8086d8e",
+      "kickoff": "2025-07-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        37,
+        51,
+        54,
+        79
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d1eb2e42f6941617c1d97e37",
+      "kickoff": "2025-08-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        60,
+        75
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:8f53495f29571fb4f9f80256",
+      "kickoff": "2025-08-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        83
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3e912665658729122acb0e65",
+      "kickoff": "2025-08-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        20,
+        46,
+        62,
+        80
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:979206555e293a8b11f3669d",
+      "kickoff": "2025-08-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7c0a30f8b7506dff722ad7dd",
+      "kickoff": "2025-08-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f4a390de1cbbf8ea6d4169d9",
+      "kickoff": "2025-08-09T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        64,
+        89
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e9c701e047fa854133c362bc",
+      "kickoff": "2025-08-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        61,
+        65,
+        74
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:58df6b27aa91451187bd8f7a",
+      "kickoff": "2025-08-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:ec387a95148d346f2814e4e1",
+      "kickoff": "2025-08-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        76
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7e64657a7d0674f87cd5a28a",
+      "kickoff": "2025-08-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        26,
+        36,
+        73,
+        87
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d2bdfd995d916a71feaab2c9",
+      "kickoff": "2025-08-23T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        27
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:352e813961e21cea973a1a71",
+      "kickoff": "2025-08-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        40,
+        54,
+        56,
+        74,
+        78
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2c88194618cf5a5fe42753a7",
+      "kickoff": "2025-08-24T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:afea209cd9a3ecea1c514961",
+      "kickoff": "2025-08-25T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        47,
+        92
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4836034eac17fde8e5539868",
+      "kickoff": "2025-08-29T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        39,
+        55
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e72954e56371abb48ae6ced3",
+      "kickoff": "2025-08-29T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        31,
+        36,
+        40,
+        45
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:876261d4a81e8130e495697b",
+      "kickoff": "2025-08-30T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        28,
+        29,
+        45,
+        53,
+        72,
+        89,
+        92
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:5da3c9db933c60fb761d28cd",
+      "kickoff": "2025-08-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f3a326bd691195980de50fbc",
+      "kickoff": "2025-08-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a82803bc21c8a5ed157e2cdc",
+      "kickoff": "2025-09-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        38,
+        43,
+        72,
+        75
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:820356c4688955bfab4335ac",
+      "kickoff": "2025-09-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        18,
+        62,
+        73,
+        77,
+        80
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:74ea21a1caac66922129d9e5",
+      "kickoff": "2025-09-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        82,
+        83
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:beef03a5df7383edd6d79449",
+      "kickoff": "2025-09-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        25,
+        43,
+        81,
+        92
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:46c67f53f496f17c3c8adb64",
+      "kickoff": "2025-09-15T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        19,
+        53,
+        75,
+        90
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:7f7feeb5243eed2fb226566f",
+      "kickoff": "2025-09-20T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        11,
+        52,
+        87,
+        94
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:78d44555d79d46fb19b33da3",
+      "kickoff": "2025-09-21T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        56,
+        63,
+        75,
+        91
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a2bfd403129180f7fba6e429",
+      "kickoff": "2025-09-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        91
+      ],
+      "first_goal_minute": "91",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:4d4733995048c81cf10cbc08",
+      "kickoff": "2025-09-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        25,
+        36,
+        67,
+        81,
+        92
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3f901e3c0accfffb9c37d3e6",
+      "kickoff": "2025-09-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        27,
+        29,
+        73,
+        92
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:00e823edd3c8b85755ee388f",
+      "kickoff": "2025-09-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e9c637a8cd49131ec35bf11a",
+      "kickoff": "2025-09-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:76acdc6862413cb0e68b142c",
+      "kickoff": "2025-09-27T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        78
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:c47d423a79e7e7fd468785d8",
+      "kickoff": "2025-09-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        64,
+        86
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0272a6ce7c650358a956de41",
+      "kickoff": "2025-09-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        53,
+        59,
+        88
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:291386b5dbf0bdd22d5fd155",
+      "kickoff": "2025-09-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:32c3f923a6c00e4ee944f9d3",
+      "kickoff": "2025-10-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        68,
+        79
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:05731f5f11104571d4613b34",
+      "kickoff": "2025-10-04T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:10f9a3b4d875e5c404faf622",
+      "kickoff": "2025-10-04T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73,
+        81
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:ca172e1a8c4e2d1c9fad8177",
+      "kickoff": "2025-10-05T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:d14d2939524d0b0e40c89c7b",
+      "kickoff": "2025-10-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        40,
+        49,
+        60,
+        83,
+        85
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:29b8a8bb03049d456d4b5376",
+      "kickoff": "2025-10-18T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:671493d69d9cd19acc633fba",
+      "kickoff": "2025-10-18T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:00139425885a384305fe6731",
+      "kickoff": "2025-10-19T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        8,
+        24,
+        27,
+        51,
+        95
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0247870135e9909c84b9f259",
+      "kickoff": "2025-10-19T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:a4b402d2afeb2c512acaad7f",
+      "kickoff": "2025-10-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        20,
+        75
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:74597bfcf9a028ecddd099c5",
+      "kickoff": "2025-10-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:abf5568b9eb9488d8682c655",
+      "kickoff": "2025-10-25T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        57,
+        67,
+        96
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:0c8e151a8e9db7355b7123ef",
+      "kickoff": "2025-10-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        12,
+        23,
+        37
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:16d65b4c44f00f1a6111b25f",
+      "kickoff": "2025-10-26T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        48,
+        53,
+        86,
+        94
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:9dcac571ec38661e8a3a9ba9",
+      "kickoff": "2025-10-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        44,
+        47,
+        48,
+        76
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:2c664af390b7addc7597e016",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        68,
+        74,
+        89
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:3f7643f4ebdbd2022995b370",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:5777c50ff5b9d34128751217",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        66
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e130dccd29fc6df52f050d9b",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        36,
+        54,
+        65
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:e86d54983edadeba3885e35a",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        52,
+        90
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:b6f9655548660589e4fc7b0d",
+      "kickoff": "2025-11-07T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        33,
+        54,
+        65,
+        67,
+        87,
+        93
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:09f55838f5de57254944ef09",
+      "kickoff": "2025-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        84
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:478ef956821bab6b756c904d",
+      "kickoff": "2025-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        18,
+        39,
+        47
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:edcaa37338b6b05d9a609a05",
+      "kickoff": "2025-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 912203693255770013,
+        "name": "Super Nova"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        42,
+        47
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:f5f8091989b030f621125ceb",
+      "kickoff": "2025-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        20,
+        62,
+        87
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:841884abf743ee4981857d87",
+      "kickoff": "2025-11-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 358591191523531271,
+        "name": "Alberts JDFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2025:cf7f608a12c352ab814ef66e",
+      "kickoff": "2025-11-23T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2025,
+      "home_team": {
+        "id": 358591191523531271,
+        "name": "Alberts JDFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2025
+}

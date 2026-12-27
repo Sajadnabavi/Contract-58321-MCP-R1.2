@@ -1,0 +1,5195 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "FI",
+  "retrieved_at_utc": "2026-12-27T23:40:29.134454+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:fi:2025:0c888433261c943e3caf9eab",
+      "kickoff": "2025-04-05T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        14,
+        38,
+        68,
+        77
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:302a5d90674701ababc41cfe",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        55
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:90621a3ac221de70ff1dbefe",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:bc96827e8acb7bb83c887095",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        76
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:dc935361df4ab8666ab40f95",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        41,
+        57,
+        69,
+        73,
+        90,
+        91
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:4a816de30fda776ac5ca485f",
+      "kickoff": "2025-04-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        56,
+        71,
+        90,
+        100
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:217095fa20e71e0d5388826c",
+      "kickoff": "2025-04-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        39,
+        65,
+        95
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:059d178117f4fe0017298e35",
+      "kickoff": "2025-04-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ef37d948ebc446ea6829f684",
+      "kickoff": "2025-04-12T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        23,
+        81
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ba8aa33aa7718a357a17f535",
+      "kickoff": "2025-04-12T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:fea3f981b53af9df607f8b90",
+      "kickoff": "2025-04-12T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        89,
+        93
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:bb8dc6fa49cae4f525237d2b",
+      "kickoff": "2025-04-12T14:23:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:8feb10431f80cb07be4f8ef7",
+      "kickoff": "2025-04-19T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        57
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:3b0022f24878e3e7eb344115",
+      "kickoff": "2025-04-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        56,
+        77
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:5e53f8d489df085e3b1bcb3e",
+      "kickoff": "2025-04-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        55,
+        57,
+        64,
+        72
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:a2d7d26accc6df9b482a9800",
+      "kickoff": "2025-04-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        57,
+        84
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:6d1d13ab764b61e844cbc6cb",
+      "kickoff": "2025-04-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        84
+      ],
+      "first_goal_minute": "84",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:af7394eed68c14d1ae7557ab",
+      "kickoff": "2025-04-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:122d58066362011fed4e729b",
+      "kickoff": "2025-04-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        43,
+        72,
+        80,
+        83
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:942026d30f01acdf9f62ff19",
+      "kickoff": "2025-04-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        42,
+        53,
+        65
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:4ec043f34de7b9e7c684494e",
+      "kickoff": "2025-04-26T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        28,
+        36,
+        81,
+        88
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:7186a85729b179ee901e3455",
+      "kickoff": "2025-04-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        34,
+        63,
+        74,
+        77
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:5873aec8bb88b35098232e00",
+      "kickoff": "2025-04-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        46,
+        62,
+        88
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:9022191b579962fc59748d27",
+      "kickoff": "2025-04-27T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        47,
+        77
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:7bf6b2a382c9f45b5054df80",
+      "kickoff": "2025-04-27T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        29,
+        55,
+        60,
+        61
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:d97cad6ef7948d9810e31ef3",
+      "kickoff": "2025-04-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        76,
+        90,
+        96
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:69fb2c68f4b2a75314cdba0b",
+      "kickoff": "2025-05-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:758b568a031fcc862d839eef",
+      "kickoff": "2025-05-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ef4175cecd36389a9364ad91",
+      "kickoff": "2025-05-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        78,
+        88,
+        92
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:1d076093d0eb80c3bed6cdfe",
+      "kickoff": "2025-05-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2e184e4dcfd220c5ebd49859",
+      "kickoff": "2025-05-03T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        6
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:734117c96b8de8167bc02485",
+      "kickoff": "2025-05-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        73
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:539e65286c7659456f6dbde9",
+      "kickoff": "2025-05-09T14:31:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        36,
+        41,
+        87,
+        90
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2967974d3a27b1294f800e9b",
+      "kickoff": "2025-05-10T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        44,
+        57
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:403e2bd9849f493b72b8ea2b",
+      "kickoff": "2025-05-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        70,
+        72,
+        83
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:09c90c55b0d302b8dc17d6cb",
+      "kickoff": "2025-05-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        50,
+        58,
+        65,
+        87
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2b63024c36faf65a5772e269",
+      "kickoff": "2025-05-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        72,
+        82
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:6739f795eb1ef515147917a1",
+      "kickoff": "2025-05-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        23,
+        50,
+        63,
+        91
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:090438dcc30567bd1a4c4b85",
+      "kickoff": "2025-05-16T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        25,
+        60,
+        72
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2890134d396d9177856dc76e",
+      "kickoff": "2025-05-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        75,
+        89,
+        93
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:1435219a35ce1a83baa9c29f",
+      "kickoff": "2025-05-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        34,
+        66,
+        70,
+        91
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:22761487719ae05cf8de42f6",
+      "kickoff": "2025-05-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:64f160afca245e30261ba5d8",
+      "kickoff": "2025-05-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        10,
+        81,
+        89
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ef398447a1d0812aaf498e98",
+      "kickoff": "2025-05-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f5f558b426d4dd1b370be859",
+      "kickoff": "2025-05-20T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        15,
+        35,
+        56,
+        68,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:7f51e86beeb84823e299b30a",
+      "kickoff": "2025-05-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        70,
+        89
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:5249e0d0b4864dda94b1795f",
+      "kickoff": "2025-05-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:440652681c91395d0ddb4225",
+      "kickoff": "2025-05-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        42
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:d5e48f98b259f1b8254179db",
+      "kickoff": "2025-05-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f9e2e8d852483e831ccbbdc1",
+      "kickoff": "2025-05-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        53,
+        76,
+        87
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2e200369d3c10cbb25e45402",
+      "kickoff": "2025-05-25T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        65
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:52ebbaed46aac8ad3a59e8b5",
+      "kickoff": "2025-05-25T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e6e685464e006c32ba35cf7c",
+      "kickoff": "2025-05-31T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        49,
+        68,
+        93
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:1b67a0dbdfe26347010c421f",
+      "kickoff": "2025-05-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        70,
+        76
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:9d74891f0150e43c3e880de2",
+      "kickoff": "2025-05-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        66,
+        88,
+        94
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:1ff6a6a21b74e1c515b2095f",
+      "kickoff": "2025-05-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:6920d78c0caad2e96368e41c",
+      "kickoff": "2025-06-01T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87,
+        94
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:8ba04839218faaed0c514bd1",
+      "kickoff": "2025-06-01T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:27308b2fa21f2039d159ed66",
+      "kickoff": "2025-06-14T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        54
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:51c148278e78ef14d49d067a",
+      "kickoff": "2025-06-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        71,
+        78,
+        91
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:097cd1d3f517355a1f9dc251",
+      "kickoff": "2025-06-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        54,
+        57,
+        67,
+        72,
+        80
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:350b47099a717fa3ac3c9da3",
+      "kickoff": "2025-06-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        65,
+        92
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:441c146b97e999572f1defbf",
+      "kickoff": "2025-06-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        29,
+        87,
+        94
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f1d5c9062c3dce4139fb7a82",
+      "kickoff": "2025-06-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        44,
+        56
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:83a9840bc36fb40c5739458a",
+      "kickoff": "2025-06-18T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:acc1dd87cd123bce524902a9",
+      "kickoff": "2025-06-18T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        61,
+        69,
+        90,
+        93
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:159464ae0e2ace9791124d5d",
+      "kickoff": "2025-06-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        71,
+        88
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ab4c6c1dc3d1ebb5de6dafe1",
+      "kickoff": "2025-06-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ae84a8e1e7fdcb8420aa49d1",
+      "kickoff": "2025-06-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        23,
+        26,
+        58
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:68a978f568822d6701bf518c",
+      "kickoff": "2025-06-19T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        44,
+        61,
+        82,
+        92
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:802e1317c976986c00fe4437",
+      "kickoff": "2025-06-27T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        26,
+        45,
+        92
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ae4b8d56fbe99cd3c0b5e320",
+      "kickoff": "2025-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        8,
+        71
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ba32672b46a0bb1504310004",
+      "kickoff": "2025-06-28T07:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        17,
+        18,
+        64,
+        93
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:aa0a65456aa208fa0261e264",
+      "kickoff": "2025-06-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        49,
+        89,
+        93
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:97ef64c6e667d23533eda92f",
+      "kickoff": "2025-06-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        34,
+        43,
+        49,
+        94
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:58e0dba4ab8779709e09fe45",
+      "kickoff": "2025-06-28T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        43,
+        57
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2329373584f040f91dbb6e77",
+      "kickoff": "2025-07-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        37,
+        41,
+        46,
+        48,
+        51,
+        64,
+        80
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:0c42141c44013e34b9a79a08",
+      "kickoff": "2025-07-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        13,
+        33
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:518d99026c420b977ec05447",
+      "kickoff": "2025-07-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        54,
+        56,
+        61,
+        96
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e0e6ca52a45e27b55b8d4ac9",
+      "kickoff": "2025-07-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f6ef3d2377f489daad9d4515",
+      "kickoff": "2025-07-02T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        46,
+        85
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:7c9f8dea6635d3aaabd99bd1",
+      "kickoff": "2025-07-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        52,
+        65,
+        78
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:604b98eacdfe0c198060af7b",
+      "kickoff": "2025-07-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        64
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:6b60bc87c8469bfa0ce0537f",
+      "kickoff": "2025-07-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        70
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:296e84108dd031d8a8ee00a6",
+      "kickoff": "2025-07-06T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        50
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:d699faebc73856c1d047a21d",
+      "kickoff": "2025-07-06T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:cc3b7eefe49918572a44ce36",
+      "kickoff": "2025-07-07T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ece27698a5153b6803ed0b35",
+      "kickoff": "2025-07-12T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        40,
+        46,
+        77
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e4f33b6ca6ed6098636ecf4b",
+      "kickoff": "2025-07-13T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        71
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2f9cc4875ad0444585aae43a",
+      "kickoff": "2025-07-13T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        55,
+        58,
+        75,
+        89
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2cd2677e4fdc9baf8077e27b",
+      "kickoff": "2025-07-14T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        48,
+        75,
+        85,
+        89
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:669b868d668d381828d57b6f",
+      "kickoff": "2025-07-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        28,
+        31,
+        33
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:87545f7311b02ca620edd768",
+      "kickoff": "2025-07-19T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        80,
+        89
+      ],
+      "first_goal_minute": "80",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:d3d8dc00a78700c457363eab",
+      "kickoff": "2025-07-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        59,
+        63,
+        85
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:04350f19062b444d0a5cefa5",
+      "kickoff": "2025-07-20T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ac57e9c9275184d216561cbd",
+      "kickoff": "2025-07-20T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        32,
+        56,
+        90
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:c7246055a0fa50d25c0e36ae",
+      "kickoff": "2025-07-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        57
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:234110629cc50f1604970fb8",
+      "kickoff": "2025-07-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        62,
+        68,
+        71
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e9f6320772cae06aac0629ff",
+      "kickoff": "2025-07-26T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        24,
+        51,
+        53,
+        61
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e65a07966a3e6ad3d89c171a",
+      "kickoff": "2025-07-26T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        85
+      ],
+      "first_goal_minute": "85",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:1233c7c29b631408ae97fbfe",
+      "kickoff": "2025-07-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        27,
+        38,
+        46,
+        95
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:97990abe733815891eb30836",
+      "kickoff": "2025-07-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        54,
+        57,
+        65,
+        74,
+        81
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:60ea2c9983cb0662b7303bae",
+      "kickoff": "2025-08-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63,
+        95
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:4710d216b1bc59c7d4f82d08",
+      "kickoff": "2025-08-02T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        31,
+        51,
+        59,
+        77
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f755bddc5e577517c9d891a4",
+      "kickoff": "2025-08-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ef06d7d4b90f984f7bed3962",
+      "kickoff": "2025-08-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        45,
+        73
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:447075b13bcfa34e74340d66",
+      "kickoff": "2025-08-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        12,
+        54,
+        75
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:b57c1d1903d950e0215160a3",
+      "kickoff": "2025-08-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        27,
+        70,
+        86,
+        91
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ed23b1bcfbc79ce2567d5d0d",
+      "kickoff": "2025-08-08T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        47,
+        58,
+        64,
+        88
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:fb2b8250d330fb1c153f526f",
+      "kickoff": "2025-08-09T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        73,
+        77
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:0386bca176a2ed2e0939329d",
+      "kickoff": "2025-08-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        85
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:cac8e6cce32c240038b970fb",
+      "kickoff": "2025-08-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        15,
+        51,
+        53,
+        62,
+        68,
+        71
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:0753b4557cd019f20ba3bc55",
+      "kickoff": "2025-08-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        52,
+        78
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:33448472a7f560e219441a52",
+      "kickoff": "2025-08-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        70,
+        72,
+        86,
+        89,
+        93
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:3b973331d07a541d4f42449c",
+      "kickoff": "2025-08-15T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:191a9a1976481423ef278d00",
+      "kickoff": "2025-08-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        54,
+        81,
+        86
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:10c9e0ba3ad9cffa29998228",
+      "kickoff": "2025-08-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        63,
+        89
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:9be87186d53c4604eedb8e22",
+      "kickoff": "2025-08-17T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        51,
+        67
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:9d4c9e224063181846ffe408",
+      "kickoff": "2025-08-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        78,
+        85
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:2cef029ecebb644734935fcd",
+      "kickoff": "2025-08-18T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        29,
+        34,
+        77
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:025ddb909e855f3c79a94426",
+      "kickoff": "2025-08-22T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        22,
+        47,
+        48,
+        57
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:02667b9fb143b946a6d02cca",
+      "kickoff": "2025-08-23T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:835ce8b877287b9e75c0b2fa",
+      "kickoff": "2025-08-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 8,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        15,
+        29,
+        43,
+        46,
+        63,
+        70,
+        73,
+        77,
+        89
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:866bbb2b0d55099a991f15e7",
+      "kickoff": "2025-08-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        39,
+        67,
+        73
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:9e7347519af56d18d1e852d3",
+      "kickoff": "2025-08-25T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "away_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        51,
+        59,
+        66,
+        91
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:0f997d6db426f1168a805acf",
+      "kickoff": "2025-08-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        21,
+        74,
+        82,
+        83
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:16c92e6952287aad72352426",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 685847421938611024,
+        "name": "Gnistan"
+      },
+      "away_team": {
+        "id": 766265544535401035,
+        "name": "Jaro"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        53,
+        56
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:3671fae82657d5dfee53971c",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 427589502473911456,
+        "name": "SJK"
+      },
+      "away_team": {
+        "id": 634116536654698279,
+        "name": "KuPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        24
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:5485c851f90a91d46139d007",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 350817602568747962,
+        "name": "Ilves"
+      },
+      "away_team": {
+        "id": 846134057674972727,
+        "name": "Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        75,
+        84
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:ca20a6b4a900a15adf045cc7",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 687823586364312207,
+        "name": "VPS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        85,
+        98
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:e8a815c48662663b881f0a67",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 693300548618256874,
+        "name": "Haka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        16,
+        40,
+        45,
+        90
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:fi:2025:f184943c156c79070d4114f6",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Veikkausliiga",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2025,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 518816270799803234,
+        "name": "HJK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        31,
+        35,
+        54,
+        76
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2025
+}

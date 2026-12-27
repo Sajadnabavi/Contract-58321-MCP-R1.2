@@ -7,10 +7,15 @@ from __future__ import annotations
 import json
 import urllib.request
 import urllib.error
+from urllib.parse import quote
 from datetime import datetime, timezone
 from typing import Any
 
 BASE = "https://api.openligadb.de"
+
+# Goal timeline fields used by AMD272's score-state audit. These are provider
+# facts; absence or mismatch is retained as UNKNOWN, never imputed.
+GOAL_TIMELINE_FIELDS = ("scoreTeam1", "scoreTeam2", "matchMinute")
 
 class OpenLigaDBError(RuntimeError):
     pass
@@ -20,7 +25,7 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         raise ValueError("league shortcut is required")
     if not isinstance(season, int) or season < 2000:
         raise ValueError("season must be a valid starting year")
-    url = f"{BASE}/getmatchdata/{league.strip()}/{season}"
+    url = f"{BASE}/getmatchdata/{quote(league.strip(), safe='')}/{season}"
     request = urllib.request.Request(url, headers={"Accept":"application/json",
         "User-Agent":"Contract58321-Free-Results-Adapter/1.0"})
     try:
@@ -59,7 +64,9 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
                                if score else None),
             "goals":item.get("goals") or [],
             "source_status":"REAL_PROVIDER_DATA",
-            "source_last_updated":item.get("lastUpdateDateTime")
+            "source_last_updated":item.get("lastUpdateDateTime"),
+            "source_url":url,
+            "source_retrieved_at_utc":retrieved
         })
     return {
         "provider":"OpenLigaDB",
@@ -93,16 +100,17 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
             continue
         h=m["home_team"]; a=m["away_team"]; s=m["full_time_score"]
         if h["id"]==team_id:
-            venue="home"; gf,ga=s["home"],s["away"]; opponent=a["name"]
+            venue="home"; gf,ga=s["home"],s["away"]; opponent=a["name"]; opponent_id=a["id"]
         elif a["id"]==team_id:
-            venue="away"; gf,ga=s["away"],s["home"]; opponent=h["name"]
+            venue="away"; gf,ga=s["away"],s["home"]; opponent=h["name"]; opponent_id=h["id"]
         else:
             continue
         if gf is None or ga is None: continue
         rows.append({"match_id":m["match_id"],"date":dt.astimezone(timezone.utc).isoformat(),
-            "venue":venue,"opponent":opponent,"goals_for":gf,"goals_against":ga,
-            "result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
-            "source_url":snapshot["source_url"]})
+            "venue":venue,"opponent":opponent,"opponent_id":opponent_id,
+            "goals_for":gf,"goals_against":ga,"goal_events":m.get("goals") or [],
+            "source_id":"openligadb:" + str(m["match_id"]),"result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
+            "source_url":m.get("source_url") or snapshot["source_url"]})
     rows.sort(key=lambda x:x["date"],reverse=True)
     return {"team_id":team_id,"all_recent":rows[:10],
         "home_recent":[x for x in rows if x["venue"]=="home"][:5],

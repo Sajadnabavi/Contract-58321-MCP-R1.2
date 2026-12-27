@@ -1,0 +1,42 @@
+{
+  "provider": "OpenLigaDB",
+  "source_url": "https://api.openligadb.de/getmatchdata/pl/2022",
+  "retrieved_at_utc": "2026-12-27T21:53:17.465440+00:00",
+  "license": "ODbL",
+  "auth": "NONE",
+  "season": 2022,
+  "league_shortcut": "pl",
+  "match_count": 1,
+  "matches": [
+    {
+      "match_id": 63062,
+      "kickoff": "2021-08-12T22:00:00Z",
+      "timezone_id": null,
+      "league": "Englische Premier Legue",
+      "league_shortcut": "pl",
+      "season": 2022,
+      "group": "1. Spieltag",
+      "home_team": {
+        "id": 0,
+        "name": null
+      },
+      "away_team": {
+        "id": 0,
+        "name": null
+      },
+      "finished": false,
+      "full_time_score": null,
+      "goals": [],
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_last_updated": null,
+      "source_url": "https://api.openligadb.de/getmatchdata/pl/2022",
+      "source_retrieved_at_utc": "2026-12-27T21:53:17.465440+00:00"
+    }
+  ],
+  "limitations": [
+    "Community-maintained coverage; verify competition completeness and result quality",
+    "No guarantee of lineups, player minutes, injuries, xG, coach or tactical-event data",
+    "Retrieval timestamp is not an exact stadium T-10 snapshot",
+    "Do not infer missing scores or player-level facts"
+  ]
+}

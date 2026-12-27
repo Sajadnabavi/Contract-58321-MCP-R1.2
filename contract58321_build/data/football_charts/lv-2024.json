@@ -1,0 +1,7119 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "LV",
+  "retrieved_at_utc": "2026-12-27T23:40:29.136461+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 182,
+  "matches": [
+    {
+      "match_id": "europe:lv:2024:9d2e9fc8380452fb6662610a",
+      "kickoff": "2024-03-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        60,
+        91
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bff18ab822a85cbb860c7eda",
+      "kickoff": "2024-03-09T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        74
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:01b66961eb2a1ab00716d46d",
+      "kickoff": "2024-03-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8a15a3ddb4e93f29f2be25b8",
+      "kickoff": "2024-03-10T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3dcf8713917c0a1c59d93181",
+      "kickoff": "2024-03-10T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        73
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bcaa366d9a62382c48668c82",
+      "kickoff": "2024-03-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f61c51a06b790a76058e99d5",
+      "kickoff": "2024-03-16T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        85
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:11470559cec16025a2c2189a",
+      "kickoff": "2024-03-16T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:038f72b90764389e677e1811",
+      "kickoff": "2024-03-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        58
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:2cecaafd0b1b4ac3f2209a05",
+      "kickoff": "2024-03-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        30,
+        47,
+        65,
+        83
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:cf7df17d29cc5dbb19bc73dd",
+      "kickoff": "2024-03-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:7ee531df4d0985453de40266",
+      "kickoff": "2024-03-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        56,
+        71
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:164d688ec88355788df0de76",
+      "kickoff": "2024-03-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        49,
+        53,
+        89
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8cb6f1ada80580bb132ecd31",
+      "kickoff": "2024-03-31T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        87
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:66ed7f007d1e891cd60e7e19",
+      "kickoff": "2024-03-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        47,
+        54
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:81224a1e8349e144fba4831b",
+      "kickoff": "2024-04-03T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:29dd1b6b7b9f50e3d70f6e5c",
+      "kickoff": "2024-04-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        14,
+        28,
+        30,
+        69,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:66dc6c51ad59f79a607d0e37",
+      "kickoff": "2024-04-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        90
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:c84371e61ddc3ee22dc35639",
+      "kickoff": "2024-04-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        49,
+        71,
+        89
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3d3aac757409a3e29e5b0019",
+      "kickoff": "2024-04-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        47,
+        57,
+        63
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:45d35b39981cbea1abbb6ef0",
+      "kickoff": "2024-04-07T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        50
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1ea2637b25e5b282f76aca29",
+      "kickoff": "2024-04-08T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f11bfa10f51c0432a282bbc0",
+      "kickoff": "2024-04-08T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        91
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a6e558b7ba0e1eab7bdece37",
+      "kickoff": "2024-04-09T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        94
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3602dcfec002edac3627d9c6",
+      "kickoff": "2024-04-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f0c1d61c933fa064546c1ffd",
+      "kickoff": "2024-04-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        92
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ee0de2e769748393a84f8307",
+      "kickoff": "2024-04-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        39,
+        48,
+        85
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bc545ab224e7249053eed1a7",
+      "kickoff": "2024-04-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        15,
+        52
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a67dff750698699a05c262b2",
+      "kickoff": "2024-04-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:0ee34ec199999536f5f8837c",
+      "kickoff": "2024-04-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e6d41e69f06317e5448d9f85",
+      "kickoff": "2024-04-16T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        70,
+        84
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:fbe3f8e1f87bb983931f35e1",
+      "kickoff": "2024-04-17T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:932e98721f46682f7b4451cf",
+      "kickoff": "2024-04-17T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        65
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ab8b8828601c5a389e71e888",
+      "kickoff": "2024-04-18T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        50,
+        54,
+        76,
+        85
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:17cf40f1a18eb20e87c0ed6f",
+      "kickoff": "2024-04-18T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        50,
+        65
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:04678b4510fe574727593bb9",
+      "kickoff": "2024-04-21T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        63,
+        71
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5883d4665fe75643136c0960",
+      "kickoff": "2024-04-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        65
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5d8cccfcc44c1a32973fb3d8",
+      "kickoff": "2024-04-22T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:71d97df797e1337d93d76838",
+      "kickoff": "2024-04-23T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        26,
+        59,
+        73
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bdc6d43ad11f7aea4103fae4",
+      "kickoff": "2024-04-23T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:34f1130c5327d274c03275be",
+      "kickoff": "2024-04-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        33,
+        60,
+        85
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3e65570520fceda9757aa622",
+      "kickoff": "2024-04-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        70,
+        77
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e0a159772b5a7e6298aeffe5",
+      "kickoff": "2024-04-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        56,
+        80
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:99b2721a34958d629e09b294",
+      "kickoff": "2024-04-28T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ad698ff037dc2dc55202bc94",
+      "kickoff": "2024-04-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        46,
+        69
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:d22abe625150ec039ff58dee",
+      "kickoff": "2024-05-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        20,
+        85
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:24ef744cbedd4089cdf8b338",
+      "kickoff": "2024-05-01T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        80
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:44d0bc364aa8f7af35ec827f",
+      "kickoff": "2024-05-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:6ee0ee13aae453c1a6337ddf",
+      "kickoff": "2024-05-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        62
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:970a527ce8aa9e0f7b28d8a7",
+      "kickoff": "2024-05-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:eb909f4c7b3f4450c1097e4a",
+      "kickoff": "2024-05-05T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        78
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ee66502ed9b0708b0f895871",
+      "kickoff": "2024-05-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        61,
+        72
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3abba3533c14e97f052964c2",
+      "kickoff": "2024-05-06T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        49,
+        79
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:549b22bf3b9f2eae79da29fd",
+      "kickoff": "2024-05-07T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        32,
+        36,
+        60
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8d08deb6821a80b1505a9509",
+      "kickoff": "2024-05-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        48,
+        91
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:863e7b63abd96f3305bf07dd",
+      "kickoff": "2024-05-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        31,
+        37,
+        51,
+        93
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a62ce14ac03339e25ec1c01d",
+      "kickoff": "2024-05-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        67
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:39bc8a178c81298f52caec67",
+      "kickoff": "2024-05-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        17,
+        25
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bd35a00ce254ca934498a3a2",
+      "kickoff": "2024-05-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        30,
+        41,
+        85
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:9893f64420353c9ab15109c0",
+      "kickoff": "2024-05-12T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        33,
+        37,
+        59,
+        68
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:cad863064a1ba6aadb03f671",
+      "kickoff": "2024-05-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        80
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:33586d0b85a1fbea1430be0d",
+      "kickoff": "2024-05-15T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        56,
+        83
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:230db480f7bddda5b5c2a3c6",
+      "kickoff": "2024-05-15T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        58,
+        76
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:715459b978731bdce21f938d",
+      "kickoff": "2024-05-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        64,
+        78
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e7ca36567389c7c35749e624",
+      "kickoff": "2024-05-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        34,
+        43,
+        79
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:9d4ec00334c07dbb5be293df",
+      "kickoff": "2024-05-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        8,
+        15,
+        50,
+        58,
+        69
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5fb775f5b709682805bab2ca",
+      "kickoff": "2024-05-19T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        37
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:296f525b0423eb4c1a981d45",
+      "kickoff": "2024-05-20T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        88
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e1acba1d4c2e88eac1f80880",
+      "kickoff": "2024-05-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        60,
+        63,
+        73,
+        87
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f96a23b7490cf98883dee998",
+      "kickoff": "2024-05-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83,
+        97
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5de793aeb42ec39b1b14e899",
+      "kickoff": "2024-05-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1c69a5041558e1462e68ea1e",
+      "kickoff": "2024-05-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        52
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3b46c46d49b4c7b1455d5e6c",
+      "kickoff": "2024-05-24T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        33,
+        47
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:73767639bed531a954433b1f",
+      "kickoff": "2024-05-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        89
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:84043b2093881ee7e8551245",
+      "kickoff": "2024-05-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ac3a9dac166a53372ba30091",
+      "kickoff": "2024-05-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        46,
+        65,
+        80
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3796b2c73bd287a44fc4da92",
+      "kickoff": "2024-05-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        56,
+        83
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:571290d73b5cab408a47602e",
+      "kickoff": "2024-05-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        18,
+        30,
+        41,
+        49,
+        60
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a6beb560eeea9b630f43399f",
+      "kickoff": "2024-05-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        55,
+        91
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e894eef1a54389b3b0ac3fe6",
+      "kickoff": "2024-05-29T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        10,
+        58
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:955e02cfd21615e52872284b",
+      "kickoff": "2024-06-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        10,
+        16,
+        32,
+        35,
+        42,
+        73
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:38fa1422e0230842594cd50d",
+      "kickoff": "2024-06-02T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        93
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:84ca386513b2e3f4166a3ad3",
+      "kickoff": "2024-06-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        58,
+        65,
+        72,
+        82
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:b75d50637905d3d285e8b462",
+      "kickoff": "2024-06-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        43,
+        51,
+        55,
+        77
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:6ce2a7ef8fc7ed2d4593643d",
+      "kickoff": "2024-06-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        68,
+        74,
+        78,
+        87
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:d0e4e27e454773d5bc0f6aeb",
+      "kickoff": "2024-06-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        11,
+        16,
+        20,
+        25,
+        35,
+        70
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:11043f4751045025dcdb7f7b",
+      "kickoff": "2024-06-15T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        65
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:431643d6cea1892c85133d82",
+      "kickoff": "2024-06-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        41,
+        69,
+        79,
+        88,
+        94
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5b1abd5b0d8c9b03042372e8",
+      "kickoff": "2024-06-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        22,
+        26,
+        50
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:14ee33089300553adb1ea073",
+      "kickoff": "2024-06-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        53,
+        60,
+        71
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5dbb42646d430248fbc0696d",
+      "kickoff": "2024-06-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        90,
+        95
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:11ff3b69066d4b9d2fb1feec",
+      "kickoff": "2024-06-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        39,
+        81
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8eace326600a075bc7e984a8",
+      "kickoff": "2024-06-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72,
+        77,
+        80
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:45608df2602e390f1dcff19f",
+      "kickoff": "2024-06-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        48,
+        61,
+        76
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:897b321efe0c5e4a05060162",
+      "kickoff": "2024-06-22T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        28,
+        33,
+        36,
+        51,
+        73
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:b651e078ca299a0e71ce4606",
+      "kickoff": "2024-06-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        54,
+        56,
+        66,
+        72,
+        92
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1e17267c9c49ff47719438e0",
+      "kickoff": "2024-06-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:af9ea14bc24411654dab9ab6",
+      "kickoff": "2024-06-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:0f8dffec9ee862467017c4cd",
+      "kickoff": "2024-06-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        37,
+        47,
+        84,
+        92
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5ab1ecc1710a2e969999f99e",
+      "kickoff": "2024-06-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        53,
+        60
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:13873265544fa0e9771f0aba",
+      "kickoff": "2024-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:78cf1ed50b12b2e3f27386f9",
+      "kickoff": "2024-07-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        33,
+        56,
+        79
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:cc42aacae3d2d42c8f3dc6db",
+      "kickoff": "2024-07-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        52,
+        65,
+        94
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:d39f99bd716371b1a4dfcf90",
+      "kickoff": "2024-07-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:642358e360fcfa0a8789ea17",
+      "kickoff": "2024-07-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        52,
+        62
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3c59055c5accc7851de7b2ef",
+      "kickoff": "2024-07-05T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        8,
+        26,
+        40,
+        47,
+        79,
+        88
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:aaba52b5772f0a2ca75910ea",
+      "kickoff": "2024-07-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:989c5f66ff35401b0deddd5c",
+      "kickoff": "2024-07-07T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        11,
+        13,
+        88,
+        92
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1c2b2e7b63cd70da8c1c4fb1",
+      "kickoff": "2024-07-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        50,
+        70
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:6cc1f3c9b5ab139abb1637b1",
+      "kickoff": "2024-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        89,
+        95
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:84a96e1ac504af67a6960895",
+      "kickoff": "2024-07-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        21,
+        43,
+        49,
+        52,
+        67,
+        81
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f1c8cf5483392a53c020e8cb",
+      "kickoff": "2024-07-21T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f721686db0c0a6132f43090a",
+      "kickoff": "2024-07-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        66
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:0064a3ff4110ac1a47011a8e",
+      "kickoff": "2024-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:51e76a2244372f75647df140",
+      "kickoff": "2024-07-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        25,
+        60,
+        66,
+        80
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8aa079575a82d4f97d68c77e",
+      "kickoff": "2024-07-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        49,
+        80
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:b58d79c6017580095cff732f",
+      "kickoff": "2024-07-28T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:0f58d618b1c0b022f7dbee5f",
+      "kickoff": "2024-07-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        29,
+        45,
+        83
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ce5710a4422e18e73d008d17",
+      "kickoff": "2024-07-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:62e8829343484373ab973512",
+      "kickoff": "2024-08-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1e3079f22dc6d56dd719a8cd",
+      "kickoff": "2024-08-04T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        81,
+        85,
+        88
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5b67e588e5863facf4cb4528",
+      "kickoff": "2024-08-04T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        65,
+        71,
+        75,
+        81
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:b37e87548c8d70bbca011d85",
+      "kickoff": "2024-08-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:77bdf0848595c5bb5a4083a8",
+      "kickoff": "2024-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        38,
+        44,
+        63,
+        68,
+        85
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:c4e2de0deebb5c5e770ee2ca",
+      "kickoff": "2024-08-10T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        24,
+        49,
+        59,
+        93,
+        94
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3ffc1d359d642d2c9bd45db5",
+      "kickoff": "2024-08-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        62,
+        74
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f6c4e66eb77e8e5eae0d7bdb",
+      "kickoff": "2024-08-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        29,
+        40,
+        86,
+        94
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:688ef1c167625ddc7d9b504a",
+      "kickoff": "2024-08-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        63,
+        90
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:00cdb21c2dedd902fc46e439",
+      "kickoff": "2024-08-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        15,
+        56,
+        71,
+        77
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:42753fa0947a8bf59e672f2a",
+      "kickoff": "2024-08-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        33,
+        50,
+        53,
+        66
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8547f6cbd5ace2a634c7da3e",
+      "kickoff": "2024-08-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        60
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f5df99ab32535bbf7cdcb490",
+      "kickoff": "2024-08-25T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        75,
+        78,
+        88
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ad8da378ea751b6b8b3b4f53",
+      "kickoff": "2024-08-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:2f30662833738623ef00d862",
+      "kickoff": "2024-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        16,
+        42,
+        82
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:839565ff15faac0c7cf8df43",
+      "kickoff": "2024-08-31T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        10,
+        36,
+        51,
+        60,
+        82,
+        87
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:1c0a1a41512db8a95b86fc43",
+      "kickoff": "2024-09-01T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f443d8a65b2660570f5313d4",
+      "kickoff": "2024-09-01T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        48,
+        69,
+        88
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:fdd6bae306d75ec3a122b6ed",
+      "kickoff": "2024-09-13T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        44,
+        57
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:64164f947fcd99358ea3e042",
+      "kickoff": "2024-09-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        34,
+        56,
+        82
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:97c27395350ccd8e23181ea4",
+      "kickoff": "2024-09-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        46,
+        71,
+        89
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a29575008b8d1f12e55d4d7c",
+      "kickoff": "2024-09-15T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24,
+        33,
+        41,
+        46,
+        57
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:eb42302644e59bf866b655a4",
+      "kickoff": "2024-09-15T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        80,
+        88
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ba1c772591fa979eeeb08dd3",
+      "kickoff": "2024-09-17T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        17,
+        45,
+        79,
+        90
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:42d7ba24e1cfb3a4ec43f045",
+      "kickoff": "2024-09-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f98007cc870b1e57ad0415f2",
+      "kickoff": "2024-09-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        61
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:7454b0fa8000c51892f5f07f",
+      "kickoff": "2024-09-21T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:a0754717d934158b38382ffc",
+      "kickoff": "2024-09-22T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        47
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ab758a0fb12633e7fbb1e8c2",
+      "kickoff": "2024-09-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        16
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:03ba184d38324d37d4c35d8f",
+      "kickoff": "2024-09-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        90
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:5e45dd4b40b579cfe1555cb4",
+      "kickoff": "2024-09-28T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        37,
+        53,
+        78,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:afc6ae6d39b675a95bf2f645",
+      "kickoff": "2024-09-28T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        20,
+        30
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:b51c633c3d25974eee4a450a",
+      "kickoff": "2024-09-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:ade7f9728ea4313d3f041a8c",
+      "kickoff": "2024-09-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        76
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:4462d5f06d665a3c440e8cc5",
+      "kickoff": "2024-10-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79,
+        86
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:07fe8b82a1a2482cc2399540",
+      "kickoff": "2024-10-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        32,
+        45,
+        72,
+        91
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:586b84fe58dc9acb73c59fd7",
+      "kickoff": "2024-10-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        87
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e88503cf44c47f7e191bc452",
+      "kickoff": "2024-10-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        74,
+        95
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3aaaad56d1c9052784fe9dc6",
+      "kickoff": "2024-10-06T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:848ab522ad16f177f6da400e",
+      "kickoff": "2024-10-06T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        42,
+        92
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:0a7d6db84ee47547da3d7ecc",
+      "kickoff": "2024-10-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        75,
+        89
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:d234b1f902b52f3fecfc1902",
+      "kickoff": "2024-10-19T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        43,
+        52,
+        72,
+        89
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:76da277898e0cb715969e8a5",
+      "kickoff": "2024-10-20T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        51,
+        78
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:f072d1771e30614b55b715a8",
+      "kickoff": "2024-10-20T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:4a5488f462a48d3edbd10a8e",
+      "kickoff": "2024-10-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        41,
+        46,
+        49,
+        58
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:e3c0f1211a05fc949e5b7474",
+      "kickoff": "2024-10-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        56,
+        76
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:62eb7de272cd4aa9255bd983",
+      "kickoff": "2024-10-26T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        63,
+        70,
+        73,
+        77
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:bd62331738d11a299b53e611",
+      "kickoff": "2024-10-26T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        42,
+        90,
+        94
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:9b47324d736ee537f453ec67",
+      "kickoff": "2024-10-26T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        80,
+        88
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3350abc42433eafc425dcdac",
+      "kickoff": "2024-10-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 10,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        7,
+        10,
+        41,
+        52,
+        49,
+        55,
+        63,
+        74,
+        88,
+        91
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:530cdb2359d0c2af828e8bc1",
+      "kickoff": "2024-10-28T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        68,
+        94
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:2e17ed1504e9101786084577",
+      "kickoff": "2024-11-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "away_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        22,
+        54,
+        57,
+        65,
+        74
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:6634ddf183ada9478e51be00",
+      "kickoff": "2024-11-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        72
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:86f7e40e0241e49c95598123",
+      "kickoff": "2024-11-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        37,
+        81,
+        90
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:c3b12c73fcc582fedbc1488a",
+      "kickoff": "2024-11-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "away_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        69,
+        89
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:dafc860785bd9f33d720b30f",
+      "kickoff": "2024-11-03T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        27,
+        35,
+        63
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:04841d8df628c61330deb5fe",
+      "kickoff": "2024-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 362829053664850212,
+        "name": "Auda"
+      },
+      "away_team": {
+        "id": 828056099729415338,
+        "name": "Metta"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        37,
+        56,
+        76,
+        87
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:33004f64cdf4513b548cb0e7",
+      "kickoff": "2024-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 566619956147034425,
+        "name": "Jelgava"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        62
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:6827424ac428a779fd72c3a8",
+      "kickoff": "2024-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 412280701545692810,
+        "name": "Valmiera"
+      },
+      "away_team": {
+        "id": 610718724701725269,
+        "name": "Tukums 2000"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        37,
+        51,
+        58,
+        78
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:dcc4849b3a212513dfbaf642",
+      "kickoff": "2024-11-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 574468296725336679,
+        "name": "FK Liepaja"
+      },
+      "away_team": {
+        "id": 724671365024240023,
+        "name": "BFC Daugavpils"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        37,
+        45,
+        47,
+        68,
+        94
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:8ab3ab76842bd30767bd9027",
+      "kickoff": "2024-11-10T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 154580053982496114,
+        "name": "RFS"
+      },
+      "away_team": {
+        "id": 780819834775899162,
+        "name": "Riga FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        34,
+        91
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:3ab4761da2cfcfe20d3076eb",
+      "kickoff": "2024-11-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "away_team": {
+        "id": 358591191523531271,
+        "name": "Alberts JDFS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        16,
+        20,
+        40,
+        43
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lv:2024:955d8c83d876731224f5f8a1",
+      "kickoff": "2024-11-23T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Virsliga",
+      "league_shortcut": "lv",
+      "association_code": "LV",
+      "season": 2024,
+      "home_team": {
+        "id": 358591191523531271,
+        "name": "Alberts JDFS"
+      },
+      "away_team": {
+        "id": 848776911135944405,
+        "name": "Grobina"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        41
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2024
+}

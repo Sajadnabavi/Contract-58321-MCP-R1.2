@@ -17,6 +17,14 @@ from contract58321_football_data_adapter import ProviderError, fetch_team_matche
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
+from contract58321_opponent_strength import (
+    attach_opponent_strength, strength_sample_summary,
+    team_form_strength_summary, asof_league_context,
+)
+from contract58321_strength_draw_audit import goal_timeline_metrics
+from contract58321_chronological_calibration import (
+    load_history_matches, build_fixture_features, predict_candidate,
+)
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -119,9 +127,18 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
-        home = team_form(snapshot, home_team_id, kickoff.isoformat())
-        away = team_form(snapshot, away_team_id, kickoff.isoformat())
+        history_matches = load_history_matches(
+            Path(__file__).resolve().parent / "data" / "openligadb",
+            league_shortcut, snapshot)
+        history_snapshot = dict(snapshot)
+        history_snapshot["matches"] = history_matches
+        history_snapshot["match_count"] = len(history_matches)
+        home = team_form(history_snapshot, home_team_id, kickoff.isoformat())
+        away = team_form(history_snapshot, away_team_id, kickoff.isoformat())
         source_rows = [snapshot]
+        history_seasons = sorted({int(m.get("season") or m.get("leagueSeason"))
+                                  for m in history_matches
+                                  if m.get("season") or m.get("leagueSeason")})
     elif provider == "football-data":
         home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
         away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
@@ -140,8 +157,20 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
-    h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
+    # Contract samples: Run1 is the five latest all-venue matches; Run2-L
+    # independently reacquires five home-only / away-only matches.
+    h1, a1 = home["all_recent"][:5], away["all_recent"][:5]
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
+    if provider == "openligadb":
+        h1 = attach_opponent_strength(snapshot, h1)
+        a1 = attach_opponent_strength(snapshot, a1)
+        h2 = attach_opponent_strength(snapshot, h2)
+        a2 = attach_opponent_strength(snapshot, a2)
+    else:
+        for sample in (h1, a1, h2, a2):
+            for row in sample:
+                row.setdefault("opponent_strength", None)
+                row.setdefault("opponent_strength_status", "UNKNOWN_PROVIDER_DID_NOT_SUPPLY_OPPONENT_ID_ASOF_TABLE")
     if min(len(h1), len(a1), len(h2), len(a2)) < 5:
         raise ProviderError(
             f"insufficient eligible sample: R1 home={len(h1)} away={len(a1)}; "
@@ -153,9 +182,78 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r2_home = _expected_goals(h2, a2)
     r2_away = _expected_goals(a2, h2)
 
+    amd272_run1_features = (
+        build_fixture_features(history_matches, home_team_id, away_team_id,
+                               kickoff.isoformat(), int(season), "RUN1")
+        if provider == "openligadb" else None
+    )
+    amd272_run2l_features = (
+        build_fixture_features(history_matches, home_team_id, away_team_id,
+                               kickoff.isoformat(), int(season), "RUN2L")
+        if provider == "openligadb" else None
+    )
+    registry_path = Path(__file__).resolve().parent / "data" / "amd272" / "calibration-candidate.json"
+    try:
+        calibration_registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        calibration_registry = None
+    amd272_run1_candidate = (
+        predict_candidate(calibration_registry, str(league_shortcut), "RUN1",
+                          amd272_run1_features, kickoff.isoformat())
+        if calibration_registry and amd272_run1_features else
+        {"status": "BLOCKED_NO_FROZEN_CALIBRATION_REGISTRY"}
+    )
+    amd272_run2l_candidate = (
+        predict_candidate(calibration_registry, str(league_shortcut), "RUN2L",
+                          amd272_run2l_features, kickoff.isoformat())
+        if calibration_registry and amd272_run2l_features else
+        {"status": "BLOCKED_NO_FROZEN_CALIBRATION_REGISTRY"}
+    )
+    amd272_strength_draw = {
+        "amendment": "AMD272",
+        "historical_training_seasons_available": history_seasons if provider == "openligadb" else [],
+        "run1_calibrated_results_only_candidate": amd272_run1_candidate,
+        "run2l_calibrated_results_only_candidate": amd272_run2l_candidate,
+        "run1_feature_coverage": "AVAILABLE" if amd272_run1_features else "UNKNOWN",
+        "run2l_feature_coverage": "AVAILABLE" if amd272_run2l_features else "UNKNOWN",
+        "league_home_advantage_context": (
+            asof_league_context(history_snapshot.get("matches", []), kickoff.isoformat())
+            if provider == "openligadb" else
+            {"status":"UNKNOWN_PROVIDER_DID_NOT_SUPPLY_LEAGUE_MATCH_SNAPSHOT",
+             "home_advantage_ratio":None}
+        ),
+        "run1": {
+            "home_team_form_strength": team_form_strength_summary(h1),
+            "away_team_form_strength": team_form_strength_summary(a1),
+            "home_opponent_strength": strength_sample_summary(h1),
+            "away_opponent_strength": strength_sample_summary(a1),
+            "home_goal_timeline": goal_timeline_metrics(h1),
+            "away_goal_timeline": goal_timeline_metrics(a1),
+        },
+        "run2l": {
+            "home_team_form_strength": team_form_strength_summary(h2),
+            "away_team_form_strength": team_form_strength_summary(a2),
+            "home_opponent_strength": strength_sample_summary(h2),
+            "away_opponent_strength": strength_sample_summary(a2),
+            "home_goal_timeline": goal_timeline_metrics(h2),
+            "away_goal_timeline": goal_timeline_metrics(a2),
+        },
+        "numeric_forecast_consumer": (
+            "RUN1_AND_RUN2L_ROLLING_CANDIDATES_CONSUMED_DIAGNOSTIC_ONLY" if
+            amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+            amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+            else "ONE_RUN_ROLLING_CANDIDATE_CONSUMED_DIAGNOSTIC_ONLY" if
+            amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" or
+            amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+            else "NOT_APPLIED_NO_ACCEPTED_FROZEN_REGISTRY"
+        ),
+        "home_advantage": "ASOF_LEAGUE_FEATURE_INCLUDED_IN_CANDIDATE_FEATURE_VECTOR_NOT_A_STANDALONE_UNCALIBRATED_MULTIPLIER",
+        "lineup_player_coach_effects": "UNKNOWN_NOT_SUPPLIED_BY_RESULTS_PROVIDER",
+        "release_status": "BLOCKED_DIAGNOSTICS_ONLY",
+    }
     # AMD269: derive league/team DNA separately for each run. No forecast effect
     # is allowed unless a frozen chronological coefficient registry is supplied.
-    league_matches = snapshot.get("matches", []) if provider == "openligadb" else []
+    league_matches = history_snapshot.get("matches", []) if provider == "openligadb" else []
     dna_package = build_dna_package(
         kickoff_utc=kickoff.isoformat(),
         run1_home=h1, run1_away=a1,
@@ -185,6 +283,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_pre_hard_zero = pair["run2l"]["distribution"]
     run2l_conditional = pair["run2l"]["hard_zero"]["conditional"]
     run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
+    # Independent raw Run2-L pick is distinct from its conditional Hard-Zero survivor.
+    run2l_raw_selected_class = pair["run2l"].get("independent_selected")
     double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
     return {
@@ -196,12 +296,19 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
                     "kickoff_utc": kickoff.isoformat()},
         "sources": source_rows,
+        "historical_evidence": {
+            "provider": "OpenLigaDB" if provider == "openligadb" else provider,
+            "seasons_available": history_seasons if provider == "openligadb" else [],
+            "match_rows_available": len(history_matches) if provider == "openligadb" else None,
+            "lineage_policy": "Each match retains its own season-specific source URL and match ID.",
+        },
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "estimated_parameters": {
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
+        "amd272_strength_draw": amd272_strength_draw,
         "amd269_dna": {
             "feature_package": dna_package,
             "run1_numeric_mapping": dna_run1,
@@ -210,11 +317,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "required_next_step": "chronological out-of-sample coefficient registry with frozen artifacts and independent Run1/Run2-L mappings",
         },
         "amd270_draw_state": {
-            "status": "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES",
+            "status": "PARTIAL_GOAL_TIMELINE_FEATURES_WITH_CHANCE_METRICS_UNKNOWN",
             "required_inputs": ["five complete event timelines per team/run", "score-state before/after each goal", "verified match duration", "source/evidence IDs", "team/opponent identity"],
             "required_numeric_features": ["draw_persistence", "equalizer_access", "equalizer_conversion", "lead_protection", "draw_recovery", "late_equalizer_hazard", "score_state_transitions"],
-            "forecast_effect_status": "NOT_APPLIED",
-            "reason": "AMD257 results-only providers supply final scores, not complete event-state timelines; no stateful parameters are inferred from final scores.",
+            "forecast_effect_status": "NOT_APPLIED_NO_VALIDATED_COEFFICIENTS",
+            "reason": "OpenLigaDB goal score-after-event timelines are audited where complete; chance access/conversion denominators, time-in-state and hazard exposure remain UNKNOWN. No unobserved values are imputed.",
         },
         "native_execution": pair,
         "forecast_classes": {
@@ -222,6 +329,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_pre_hard_zero_vector": run2l_pre_hard_zero,
             "run2l_conditional_vector": run2l_conditional,
             "run2l_selected_class": run2l_selected_class,
+            "run2l_independent_raw_selected_class": run2l_raw_selected_class,
+            "run2l_hard_zero_conditional_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
             "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
@@ -241,15 +350,23 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "lineups_player_minutes_injuries": "UNKNOWN",
             "coach_regime_tactics_and_substitutions": "UNKNOWN",
             "set_pieces_and_event_chains": "UNKNOWN",
-            "opponent_quality_adjustment": "UNKNOWN",
+            "opponent_quality_adjustment": "ASOF_OPPONENT_RATINGS_DERIVED; NUMERIC_EFFECT_ONLY_IF_FROZEN_CANDIDATE_REGISTRY_IS_APPLIED",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
             "t10_capture_gate": t10_capture_status,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
-            "empirical_calibration": "NOT_ESTABLISHED",
+            "empirical_calibration": (
+                "BOTH_RUNS_RESULTS_ONLY_CANDIDATE_APPLIED_NOT_FULL_RELEASE" if
+                amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" and
+                amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+                else "ONE_RUN_RESULTS_ONLY_CANDIDATE_APPLIED_OTHER_RUN_BLOCKED" if
+                amd272_run1_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE" or
+                amd272_run2l_candidate.get("status") == "EXECUTED_ROLLING_ORIGIN_RESULTS_ONLY_CANDIDATE"
+                else "NOT_ESTABLISHED_NO_ACCEPTED_FROZEN_REGISTRY"
+            ),
         },
         "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
-        "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
+        "warning": "Results-only Poisson outputs are diagnostics. AMD272 chronological candidates are separate and remain non-authorized until all contract evidence and release gates pass.",
     }
 
 

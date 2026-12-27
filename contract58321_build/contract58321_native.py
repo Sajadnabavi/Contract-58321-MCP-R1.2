@@ -192,14 +192,16 @@ def execute_pair(run1_config: RunConfig, run2_config: RunConfig) -> dict:
     r1 = score_distribution(run1_config.home_lambda, run1_config.away_lambda, run1_config.max_goals, run1_config.tail_tolerance)
     r2 = score_distribution(run2_config.home_lambda, run2_config.away_lambda, run2_config.max_goals, run2_config.tail_tolerance)
     pick1 = select_run1(r1, tail_tolerance=run1_config.tail_tolerance)
-    # Run2-L is also a full three-class distribution and must pass the same tail gate.
-    _ = select_run1(r2, tail_tolerance=run2_config.tail_tolerance)
+    # Preserve Run2-L's independent raw 1/X/2 pick BEFORE the contract Hard-Zero.
+    # The conditional survivor is a separate diagnostic and must never be mislabeled
+    # as the independent Run2-L prediction.
+    pick2_raw = select_run1(r2, tail_tolerance=run2_config.tail_tolerance)
     r2l = run2_hard_zero(r2, pick1)
     return {
         "run1": {"distribution": asdict(r1), "selected": pick1,
                  "manifest": independent_run_manifest("RUN1", run1_config, r1),
                  "qc": validate_distribution(r1)},
-        "run2l": {"distribution": asdict(r2), "hard_zero": r2l,
+        "run2l": {"distribution": asdict(r2), "independent_selected": pick2_raw, "hard_zero": r2l,
                   "manifest": independent_run_manifest("RUN2L", run2_config, r2),
                   "qc": validate_distribution(r2)},
         "warning": "Independent inputs/configs are caller responsibility; identical configs are not evidence of independence. This core is a Poisson baseline, not the full tactical/stateful engine."

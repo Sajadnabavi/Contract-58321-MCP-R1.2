@@ -1,0 +1,6939 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "EE",
+  "retrieved_at_utc": "2026-12-27T23:40:29.134326+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 180,
+  "matches": [
+    {
+      "match_id": "europe:ee:2023:baeb2a56ac335d937bd09e0e",
+      "kickoff": "2023-03-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        40,
+        62,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6f4a38337071b6ce36e42e7d",
+      "kickoff": "2023-03-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:5cf93544afca1b9c89d78f0e",
+      "kickoff": "2023-03-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        26,
+        58
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:676e5b393a53adeee37200d0",
+      "kickoff": "2023-03-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9aa0705ed87562e69c7a62b3",
+      "kickoff": "2023-03-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        80
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f6ba3d39d46e1e23bcd79503",
+      "kickoff": "2023-03-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        31,
+        53,
+        78,
+        89
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:33d7e758bd39d41aa1cf9558",
+      "kickoff": "2023-03-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        72
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:db8cedae7d2b7eb39ec19423",
+      "kickoff": "2023-03-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24,
+        79
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:81b9e6efb5c741a4bb055b33",
+      "kickoff": "2023-03-15T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        90
+      ],
+      "first_goal_minute": "90",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:c7bcbba967257a5992172ba8",
+      "kickoff": "2023-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        72
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:875abf9776b899305d780bcc",
+      "kickoff": "2023-03-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        74
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:e03a23799709ca42b25f5dcb",
+      "kickoff": "2023-03-18T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72,
+        82
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0089cb36f0a6c67af560ed95",
+      "kickoff": "2023-03-19T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        79,
+        84
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:41a1eb70fb80e55f2de653ed",
+      "kickoff": "2023-03-19T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        55,
+        70
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d42588315686fc5c5f8f6300",
+      "kickoff": "2023-03-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b8170cc97924b89151928141",
+      "kickoff": "2023-04-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        93
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:c22f1cb536684836893f812f",
+      "kickoff": "2023-04-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:32ce7fcd887a3cb68307231e",
+      "kickoff": "2023-04-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        44
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1f95564db093530129198535",
+      "kickoff": "2023-04-02T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        52
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0af39dbeba6b6a7c16131e47",
+      "kickoff": "2023-04-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        34,
+        42,
+        46,
+        51
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:bbee4b6cbdef9f90fadd4761",
+      "kickoff": "2023-04-08T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        45,
+        66
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b83402b65b49de237cc0eae6",
+      "kickoff": "2023-04-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        12,
+        41,
+        47,
+        57
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:46b389ce3ac4c207dad05524",
+      "kickoff": "2023-04-08T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        90
+      ],
+      "first_goal_minute": "90",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:383bd905d2c86484276c3b10",
+      "kickoff": "2023-04-09T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        94
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:709b2673ffdc10eb9acc1596",
+      "kickoff": "2023-04-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        37
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:db2b68be9024fbfe6a36ee16",
+      "kickoff": "2023-04-15T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:27734949f5311f1f90c17fed",
+      "kickoff": "2023-04-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        13,
+        18,
+        20,
+        53,
+        70,
+        83
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:72d3bbfb17bb76c28a4032ae",
+      "kickoff": "2023-04-16T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        79
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:c3668118469c72b53c27a022",
+      "kickoff": "2023-04-16T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        26,
+        31,
+        37
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:4b0181cea6f383e15744ba2b",
+      "kickoff": "2023-04-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:5309e5dc4b956f72c9bba95c",
+      "kickoff": "2023-04-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        94
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9932540e983d49cf00a6fdb8",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        58,
+        86
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:acbcb741e895dfd288f8e41c",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:4e1f017cf4dbb44d165621dd",
+      "kickoff": "2023-04-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        46,
+        60,
+        94
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:75bb7c896f471a14d312487f",
+      "kickoff": "2023-04-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        62,
+        66
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9bbc9678dba74dbc6cb45829",
+      "kickoff": "2023-04-23T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        17,
+        36,
+        38,
+        66
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:96575665e621a6d822497ad8",
+      "kickoff": "2023-04-23T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        63
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:19f3cca44d8aa5cca18e580d",
+      "kickoff": "2023-04-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        60
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:fd5448a6916973df60b2731c",
+      "kickoff": "2023-04-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        17,
+        36,
+        86
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:aaa319deff3f922a2a425d33",
+      "kickoff": "2023-04-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        60
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f504d34a2c35171ebd4adabb",
+      "kickoff": "2023-04-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        51,
+        89
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d7c6f3b155e312c3c1c4eef6",
+      "kickoff": "2023-04-29T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        52,
+        100
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0b53275c7de24ba9f164fd3e",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        42,
+        73,
+        80
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8d81151b567ee1bcacbad489",
+      "kickoff": "2023-04-29T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:852a046c338e52b17b00d838",
+      "kickoff": "2023-05-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        73
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:c974a6ebd5713dec26a0ecdd",
+      "kickoff": "2023-05-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        84,
+        90,
+        92
+      ],
+      "first_goal_minute": "84",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:cdd799e3790d41506cbafe4b",
+      "kickoff": "2023-05-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        11,
+        29
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b31dc7f0593cbdb6fc951264",
+      "kickoff": "2023-05-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        28
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:ab6f36e93b7be873b9d185d0",
+      "kickoff": "2023-05-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        65,
+        95
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2ff513aab1a96167e902f02f",
+      "kickoff": "2023-05-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        52,
+        97
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:492ad245a46410bcaa0275ab",
+      "kickoff": "2023-05-07T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        39,
+        46,
+        51,
+        92
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1360f98748fdcb4c4e6f4619",
+      "kickoff": "2023-05-07T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        43,
+        74,
+        85
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:ee59558bb1a89b20ae2bfb07",
+      "kickoff": "2023-05-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        43
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1f5793427dfae56a8ee60897",
+      "kickoff": "2023-05-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        75
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d58f82091002d981a0f451d2",
+      "kickoff": "2023-05-12T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        52
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:371c7bb1bdd43aab563643c4",
+      "kickoff": "2023-05-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        75
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:153a12d80e2f1716797ae27a",
+      "kickoff": "2023-05-13T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:fb85c51710829915d0dbf6cd",
+      "kickoff": "2023-05-14T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        36,
+        75
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:ac50bdfd24249f4a49e9567c",
+      "kickoff": "2023-05-14T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:de0e17ee0c30b01836c8d8ff",
+      "kickoff": "2023-05-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:38f8cda78a39aacc332d0a3f",
+      "kickoff": "2023-05-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        92
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:efb1928abe9937104af7fb08",
+      "kickoff": "2023-05-20T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        66,
+        70
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1a5fb9ad5bf42509f43ca7cb",
+      "kickoff": "2023-05-21T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        32,
+        67
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:32a02c2aa0486f1fa882ff0a",
+      "kickoff": "2023-05-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8d32cfe135059b049c0b61f5",
+      "kickoff": "2023-05-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f4529fd9c7e441ee5df302a1",
+      "kickoff": "2023-05-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        38
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:5edea1e9b66509fd50713c15",
+      "kickoff": "2023-05-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        71,
+        89
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d7f435f37a4686e28593dc77",
+      "kickoff": "2023-05-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        71
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f465290452280a4cc8c336df",
+      "kickoff": "2023-05-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:14d79358562c3639fb33d190",
+      "kickoff": "2023-05-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7aabf809ac25cb90a2d4d530",
+      "kickoff": "2023-05-27T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        19,
+        93
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:530b1a82ff13bee02ac6b47e",
+      "kickoff": "2023-05-28T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        31,
+        54
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f699ad90eb4b2cb03d60bc82",
+      "kickoff": "2023-05-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8d03e123665b3a5626a6813e",
+      "kickoff": "2023-05-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        17,
+        75
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:3625a62a71c53744985b21b5",
+      "kickoff": "2023-06-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76,
+        83
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:66793628484cb94521b55fbc",
+      "kickoff": "2023-06-06T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:76145f922bcfefd652886205",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        89
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:dd8bf9bb3dc0d757605569ef",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:02dd9c3023ba777410a73483",
+      "kickoff": "2023-06-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:821b471fee8d8c070aa86800",
+      "kickoff": "2023-06-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        46,
+        54,
+        88,
+        92,
+        95
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:4719bc48c4445580a060e490",
+      "kickoff": "2023-06-10T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        91
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d818e58202c439ec5339f3b0",
+      "kickoff": "2023-06-11T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:36c89e8f262e06ffecaa06c8",
+      "kickoff": "2023-06-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        32,
+        79
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:dbe61df3ab0b0f19a3914292",
+      "kickoff": "2023-06-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        62
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:066a23dcf5d3d4290e8cfcbc",
+      "kickoff": "2023-06-27T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        49,
+        55
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:53b15db12192cfc0f68f20e6",
+      "kickoff": "2023-06-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        15,
+        60,
+        81,
+        90
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:e3ddece1ec79b7336afa2a62",
+      "kickoff": "2023-06-27T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7d0baa28738d218f99875858",
+      "kickoff": "2023-06-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        85
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d34a68a79de878993357b6d4",
+      "kickoff": "2023-06-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:dbf71503598bbb93acefe40c",
+      "kickoff": "2023-06-30T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        63
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b9622a75018c16c3aa1b668a",
+      "kickoff": "2023-07-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        82
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:ac5869c9f85097658e263bd8",
+      "kickoff": "2023-07-01T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        54,
+        84
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6c04ccdff1dcf4eddf697e48",
+      "kickoff": "2023-07-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        84,
+        87
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7a82d8115ea4896a8e87b5d7",
+      "kickoff": "2023-07-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        73,
+        79
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:928e78d151aba757b64547a9",
+      "kickoff": "2023-07-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d4db8012a904c4e233d8a31e",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        8,
+        49,
+        86
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6e37f3445b844ec89eb222c1",
+      "kickoff": "2023-07-08T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        49,
+        88,
+        92
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7b9440fc85c1dc5c2fa9cc01",
+      "kickoff": "2023-07-09T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        76,
+        78
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9eeb0b075aea0b395f39a79e",
+      "kickoff": "2023-07-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        33,
+        36
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8a5d9099a9386ea37d58e628",
+      "kickoff": "2023-07-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        80
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1c3daa2f3296314a2b207c5e",
+      "kickoff": "2023-07-22T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:a7970d6fc0822c25e91f920b",
+      "kickoff": "2023-07-23T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        45,
+        73,
+        84
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:68a7ab2b3c7bb3d5e8d50ad7",
+      "kickoff": "2023-07-23T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d58fb8b513d764a175b22c94",
+      "kickoff": "2023-07-23T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        20,
+        34,
+        69,
+        73
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7dfd43f092dcb6b0e4108644",
+      "kickoff": "2023-07-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        77
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:89fab026f88f9c6b627f58ab",
+      "kickoff": "2023-07-31T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        17,
+        54,
+        82
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:a93c43ab96f43b3710306361",
+      "kickoff": "2023-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        37,
+        48,
+        75
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7bc7f2cf55350a5fc220ab2d",
+      "kickoff": "2023-08-05T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        44,
+        92,
+        94
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2429f259bbdbe11346ccb59a",
+      "kickoff": "2023-08-05T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        76
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6b23596ab63409a8e8c37ba6",
+      "kickoff": "2023-08-06T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:bb83bce36321ca9ce2469420",
+      "kickoff": "2023-08-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        40,
+        83
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:60f30b403c13c04cb8b4da45",
+      "kickoff": "2023-08-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72,
+        82
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9fb499e6153b41a265362b15",
+      "kickoff": "2023-08-12T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81,
+        97
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:de5f8a1a20d2615ca8a9144e",
+      "kickoff": "2023-08-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        97
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d9a14729b0bde5e2830d4974",
+      "kickoff": "2023-08-13T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        67
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2a9de65c16488dcbcc921666",
+      "kickoff": "2023-08-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        93
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6a289cd683dca3c42479658b",
+      "kickoff": "2023-08-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        16,
+        21,
+        27,
+        37,
+        39,
+        53,
+        58,
+        65
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:3ef92840cc18d9566e6951e8",
+      "kickoff": "2023-08-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        28,
+        47,
+        52,
+        64,
+        69
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:30fcda171f52ad672255f06b",
+      "kickoff": "2023-08-20T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        23,
+        83
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:da3cb7cb6afc1db0f02f3240",
+      "kickoff": "2023-08-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        31
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:db87d0423744ce2ceba840d5",
+      "kickoff": "2023-08-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        92
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8958fa8cc62cba2892c9b74a",
+      "kickoff": "2023-08-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:3e3fe163ddfeed6a179e0b2c",
+      "kickoff": "2023-08-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        94
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0b5fa5f6f864edb1657237ae",
+      "kickoff": "2023-08-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b6c60aa5936c2973f378d4cb",
+      "kickoff": "2023-08-27T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        22,
+        33,
+        49,
+        54
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:b9de60005610abf4ddebcda0",
+      "kickoff": "2023-09-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        64,
+        79
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9aa6739bde59e65b44a01974",
+      "kickoff": "2023-09-02T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        42,
+        55,
+        72
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:bde43f43d39d708b59f7a4ad",
+      "kickoff": "2023-09-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        40
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:09e46061569ffa6f6f75b363",
+      "kickoff": "2023-09-03T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        71
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:4eca559c4f51535c50896ec6",
+      "kickoff": "2023-09-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        42,
+        59,
+        83
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:22df7a9d696c9ef503291776",
+      "kickoff": "2023-09-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        54,
+        59,
+        93
+      ],
+      "first_goal_minute": "54",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:418545a8c2a444b639883df1",
+      "kickoff": "2023-09-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        75,
+        80
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:063cd49386c4ae34e4fad972",
+      "kickoff": "2023-09-16T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7b2c5a4262e4195f7c7fbadc",
+      "kickoff": "2023-09-17T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:09ce38fb971f4a72856a0b58",
+      "kickoff": "2023-09-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        52,
+        75,
+        76
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:55ceeba0b549558967749ef3",
+      "kickoff": "2023-09-22T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:a323ff6ad7baf732c264bfd9",
+      "kickoff": "2023-09-23T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        52,
+        73,
+        95
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:cf5dc8df9e232a6357b7b9d9",
+      "kickoff": "2023-09-23T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        19,
+        36
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:bb3bbf91c4b78f290fc7f7c0",
+      "kickoff": "2023-09-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        44,
+        59,
+        65,
+        93
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:a9f27e3d54d8bdbbdea161ef",
+      "kickoff": "2023-09-23T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        28,
+        47,
+        58
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0e2077f114e309f9747619e9",
+      "kickoff": "2023-09-26T14:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        77
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:0754e956afff6305ea3735b1",
+      "kickoff": "2023-09-26T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2441cc76bcfec8bf0f2b04cb",
+      "kickoff": "2023-09-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        75,
+        86
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:34fa3e4bce955ade628fb25e",
+      "kickoff": "2023-09-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        59,
+        68,
+        98,
+        99
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6df07dad07264f418e3623d5",
+      "kickoff": "2023-09-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        47,
+        50
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:146b6990ec583bf5adb0ca96",
+      "kickoff": "2023-09-30T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d7f3d027d3382305bb9feb5b",
+      "kickoff": "2023-09-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        24,
+        83
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2afbf10bb17b9a5862ba3b11",
+      "kickoff": "2023-10-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        44
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d371277b590a5d3a71d4cb74",
+      "kickoff": "2023-10-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:2c6e6d011312368f5e2dd51d",
+      "kickoff": "2023-10-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        14,
+        88
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6e5a518a35cb9a04b9a45feb",
+      "kickoff": "2023-10-07T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        97
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:d8a734e37396530587e8241f",
+      "kickoff": "2023-10-07T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        75,
+        79
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:3a53e68b52bdb0cb2cdfda22",
+      "kickoff": "2023-10-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        18
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:9b794558194b9387a9b3f8c5",
+      "kickoff": "2023-10-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        59,
+        79
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:75f2980fb13b1162f542c3a7",
+      "kickoff": "2023-10-08T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        38,
+        76,
+        82
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:efb092d8f061c2aed7ce5feb",
+      "kickoff": "2023-10-21T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:f06e1b026ca6cc6720863d27",
+      "kickoff": "2023-10-21T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        40,
+        68
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7706a7714605a13448085bcf",
+      "kickoff": "2023-10-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        28,
+        47
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:757416d4426b844bee3713ec",
+      "kickoff": "2023-10-22T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:72b9e82c98d40cb79218b161",
+      "kickoff": "2023-10-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        43,
+        67,
+        70,
+        96
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:5fce19f7e4cea881f8c3e8d7",
+      "kickoff": "2023-10-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:87a69098676f9213d0504471",
+      "kickoff": "2023-10-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        22,
+        35,
+        38,
+        57,
+        81,
+        85,
+        93,
+        96
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:14495dc0afe39cd58a4442a5",
+      "kickoff": "2023-10-28T09:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:4cd9316f68cf5a72a8af26a9",
+      "kickoff": "2023-10-28T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        65,
+        80
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:3c95a72424f8e26b8fcb9ec0",
+      "kickoff": "2023-10-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        29,
+        54,
+        66,
+        69,
+        80,
+        84
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6c4aaddad99943505dc9967d",
+      "kickoff": "2023-10-31T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "away_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        81
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:36218da9eee4131cb8396617",
+      "kickoff": "2023-10-31T17:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        5,
+        9,
+        16,
+        39,
+        92
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:294c5aaf29520ebe9d07101e",
+      "kickoff": "2023-11-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:44b53439190fd155e42efbaa",
+      "kickoff": "2023-11-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:1c67a1b4aa4959289b135125",
+      "kickoff": "2023-11-01T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        35,
+        71,
+        89
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6441053a4a380bf9ae021ea2",
+      "kickoff": "2023-11-04T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        71
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:e2b2d4537c4f01842921fbe8",
+      "kickoff": "2023-11-04T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "away_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        7,
+        72,
+        78
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:8914d0c67f1a0a1d68060b10",
+      "kickoff": "2023-11-05T10:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        20
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:30c0c4ed7121ef21f0ac9a1b",
+      "kickoff": "2023-11-05T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "away_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        70,
+        95
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7e99475562780dffc5ac835d",
+      "kickoff": "2023-11-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "away_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        81
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7e91e12077883c94ef5f96dd",
+      "kickoff": "2023-11-10T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 235337652940611653,
+        "name": "Tammeka"
+      },
+      "away_team": {
+        "id": 1024936901409083558,
+        "name": "Harju JK Laagri"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        63,
+        67
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:443b2dec750a23fb2e2dc60a",
+      "kickoff": "2023-11-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 566841295507651085,
+        "name": "Paide"
+      },
+      "away_team": {
+        "id": 269072140299452549,
+        "name": "Levadia"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        32,
+        82,
+        96
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:6606965cbd9d4aec1c66f683",
+      "kickoff": "2023-11-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 970878190875237656,
+        "name": "Flora"
+      },
+      "away_team": {
+        "id": 827556028599387919,
+        "name": "Kalju"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:7b1f72df65eb159eba1ab918",
+      "kickoff": "2023-11-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 447590176994222378,
+        "name": "Tallinna Kalev"
+      },
+      "away_team": {
+        "id": 632056505141108621,
+        "name": "Narva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        42,
+        52,
+        64,
+        81
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:ee:2023:905346ffce78d9b06cc6b54c",
+      "kickoff": "2023-11-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Meistriliiga",
+      "league_shortcut": "ee",
+      "association_code": "EE",
+      "season": 2023,
+      "home_team": {
+        "id": 1102971169167566621,
+        "name": "Kuressaare"
+      },
+      "away_team": {
+        "id": 410305299998892627,
+        "name": "Parnu JK Vaprus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        80
+      ],
+      "first_goal_minute": "80",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

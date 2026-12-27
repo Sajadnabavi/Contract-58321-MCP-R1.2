@@ -1,0 +1,85 @@
+name: Contract 58321 European Free API Acquisition
+
+on:
+  push:
+    branches:
+      - amd272-strength-draw-root-correction
+    paths:
+      - contract58321_build/data/football_charts_api_trigger.txt
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "No-key results requests (maximum 24; one additional catalogue request)"
+        required: false
+        default: "200"
+  schedule:
+    - cron: "15 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contract58321-api-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire next free European league batch (no card; optional free API key)
+        env:
+          FC_API_KEY: ${{ secrets.FC_API_KEY }}
+        run: |
+          BUDGET="${{ inputs.budget || '200' }}"
+          python contract58321_build/football_charts_api_free.py \
+            --catalog contract58321_build/data/uefa_top_flights.json \
+            --data-dir contract58321_build/data \
+            --progress contract58321_build/data/football_charts_api_progress.json \
+            --budget "$BUDGET"
+      - name: Preserve acquired batch as artifact before branch update
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-european-api-batch
+          path: |
+            contract58321_build/data/football_charts_api/**
+            contract58321_build/data/football_charts_api_progress.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Commit acquired data and progress (race-safe)
+        run: |
+          mkdir -p "$RUNNER_TEMP/amd273-acquired"
+          if [ -d contract58321_build/data/football_charts_api ]; then
+            cp -a contract58321_build/data/football_charts_api "$RUNNER_TEMP/amd273-acquired/"
+          fi
+          cp contract58321_build/data/football_charts_api_progress.json "$RUNNER_TEMP/amd273-acquired/progress.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            mkdir -p contract58321_build/data/football_charts_api
+            if [ -d "$RUNNER_TEMP/amd273-acquired/football_charts_api" ]; then
+              cp -a "$RUNNER_TEMP/amd273-acquired/football_charts_api/." contract58321_build/data/football_charts_api/
+            fi
+            cp "$RUNNER_TEMP/amd273-acquired/progress.json" contract58321_build/data/football_charts_api_progress.json
+            git add -A contract58321_build/data/football_charts_api contract58321_build/data/football_charts_api_progress.json
+            if git diff --cached --quiet; then
+              echo "No new league data or progress changes."
+              exit 0
+            fi
+            git commit -m "AMD273: acquire next free European league results batch"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying with latest branch state."
+          done
+          exit 1

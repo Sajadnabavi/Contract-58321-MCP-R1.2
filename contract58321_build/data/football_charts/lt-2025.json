@@ -1,0 +1,6964 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "LT",
+  "retrieved_at_utc": "2026-12-27T23:40:29.136615+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 180,
+  "matches": [
+    {
+      "match_id": "europe:lt:2025:b26b4f5c3aea3f56a9ab8e13",
+      "kickoff": "2025-02-28T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        55,
+        72,
+        91
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:10995fb1798ab11736026bea",
+      "kickoff": "2025-03-01T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        51
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:3e0f3ac45653ea8e5b69ae33",
+      "kickoff": "2025-03-01T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        7,
+        32,
+        47,
+        46,
+        49,
+        71
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:068631a368a82f6a5b3ab6d4",
+      "kickoff": "2025-03-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        11,
+        24,
+        70
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:afebc6715c80bc6dc981e721",
+      "kickoff": "2025-03-02T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        42,
+        71
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2b45ffb1d4febf53fba3cecf",
+      "kickoff": "2025-03-07T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        16,
+        36,
+        46,
+        49,
+        54
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:39d5ac9f18a6621dcd91e353",
+      "kickoff": "2025-03-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        47,
+        82,
+        87
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:909ab87d0543951fb585ea9c",
+      "kickoff": "2025-03-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        75,
+        88
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a0da9786831555127c59ab9f",
+      "kickoff": "2025-03-09T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        52,
+        54
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c7a8a00133a62afdbeea9744",
+      "kickoff": "2025-03-09T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        90
+      ],
+      "first_goal_minute": "90",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0a50dc240a48ef7d066deeb9",
+      "kickoff": "2025-03-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        87
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:6b3f4763d0ad22c9bffcfda8",
+      "kickoff": "2025-03-15T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:740f4ccac3de9810ca997c75",
+      "kickoff": "2025-03-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60,
+        84
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:ce7e480d890b71328b85d5bd",
+      "kickoff": "2025-03-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67,
+        78
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:621435e0521ed7846a63c88f",
+      "kickoff": "2025-03-16T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0a1cffd1229fde473afd53b9",
+      "kickoff": "2025-03-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:d3096bc3ceb40783a6157cb4",
+      "kickoff": "2025-03-29T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        35,
+        47,
+        59,
+        77
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:be14894ba07cb6fc08a9367b",
+      "kickoff": "2025-03-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        43,
+        63
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:cb4eb262c25c221488caa3b5",
+      "kickoff": "2025-03-30T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        61
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a30df0290a0772799c6250b7",
+      "kickoff": "2025-03-30T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        99
+      ],
+      "first_goal_minute": "99",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:29964b159a0d7dd7b71aa5d6",
+      "kickoff": "2025-04-04T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:96228c57bf5b2d64aa7681a8",
+      "kickoff": "2025-04-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        67,
+        84,
+        90
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0aff777fe18eec8c4a46739e",
+      "kickoff": "2025-04-05T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        57,
+        81
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7ef46c72368f504b822394ef",
+      "kickoff": "2025-04-06T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        79
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:41a27ac60d24906874339541",
+      "kickoff": "2025-04-06T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:4a365b258cdaf3af2c3d0a14",
+      "kickoff": "2025-04-12T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0fbc17ab3b9edd7b4bf99579",
+      "kickoff": "2025-04-12T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        77
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2885d916def7720d21d23d93",
+      "kickoff": "2025-04-12T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        50,
+        79,
+        90
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:36269bdc78171f3b50b8869f",
+      "kickoff": "2025-04-12T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:da0cea9de982fe79dbfeab4f",
+      "kickoff": "2025-04-12T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        40,
+        51,
+        65,
+        85
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:e3c1f81723a55b2593f645c9",
+      "kickoff": "2025-04-16T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c40417aee2fc93ad17a6ee60",
+      "kickoff": "2025-04-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        56,
+        71,
+        91
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c7f8a5adf07a4932371b291a",
+      "kickoff": "2025-04-16T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        51,
+        62,
+        87
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:512c92b629f2041087a9cb64",
+      "kickoff": "2025-04-16T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        71,
+        93
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:b5b6b0a17a9586706b466280",
+      "kickoff": "2025-04-16T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        26,
+        27,
+        58
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:3f6c212d3c16eb00c79de556",
+      "kickoff": "2025-04-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        94
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:4944915fe82c9a22654e8034",
+      "kickoff": "2025-04-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        69
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:44b1cecdeaf38c489a57307b",
+      "kickoff": "2025-04-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:e6db3bd664e0f09e6d11d680",
+      "kickoff": "2025-04-20T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        85,
+        88
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9e1c97ddadb8216fd800087f",
+      "kickoff": "2025-04-20T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        26,
+        37
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:f555c309bdda835e4b817120",
+      "kickoff": "2025-04-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        24,
+        45,
+        72,
+        82
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:720c4ca7534398fc388a4690",
+      "kickoff": "2025-04-26T09:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:d342f970550add063a3e520e",
+      "kickoff": "2025-04-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        66
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:f464664a9df37446828a8be2",
+      "kickoff": "2025-04-27T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        63
+      ],
+      "first_goal_minute": "63",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:fb68a6dea5bcd40921c145ab",
+      "kickoff": "2025-04-27T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        23,
+        36,
+        38
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:356592705298946148c0bb0f",
+      "kickoff": "2025-05-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        55,
+        85
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:16285415c042366666e21502",
+      "kickoff": "2025-05-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        87
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c70026606b163695b6e630b6",
+      "kickoff": "2025-05-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        36
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:082013052eca220994917fd0",
+      "kickoff": "2025-05-04T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:855fef49f245097df32edc3a",
+      "kickoff": "2025-05-04T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        49,
+        73,
+        75
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a8bb78e85dbb1b8d171acba3",
+      "kickoff": "2025-05-09T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        50
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c37e7726f5bba862e63245a4",
+      "kickoff": "2025-05-09T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:68cf712bcbdb05ecf1aee20c",
+      "kickoff": "2025-05-10T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77,
+        97,
+        100
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:6e59814a95616ccecb369b57",
+      "kickoff": "2025-05-11T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:bf6f93aba7fde7d041afa9a3",
+      "kickoff": "2025-05-11T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        27,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5a6c3e59e44cf29072bfa917",
+      "kickoff": "2025-05-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        79,
+        93
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2d333397375b256112af0c22",
+      "kickoff": "2025-05-17T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a6b58a27c8dcbd398378166f",
+      "kickoff": "2025-05-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        43,
+        93
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:1712c2b5581e0c4b8bc1d041",
+      "kickoff": "2025-05-17T12:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        26,
+        57
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:381abf84d659d36c58618d4b",
+      "kickoff": "2025-05-18T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        42,
+        64
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9e3f0dbef266cfdcc318ed25",
+      "kickoff": "2025-05-23T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        47,
+        58
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c67e9a36d79f22c8824bbee0",
+      "kickoff": "2025-05-23T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        96
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:11d200bb4a230f6606ccbe07",
+      "kickoff": "2025-05-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        11,
+        26,
+        28,
+        68,
+        74
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c941819453bcf6e5ed6e4935",
+      "kickoff": "2025-05-25T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        65
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5d565e9639255b5b07afb7a0",
+      "kickoff": "2025-05-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        74
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:161345e6f8d4c5f85d0474ae",
+      "kickoff": "2025-05-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        62,
+        78,
+        82
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:4d7c16ed40abb6ac900ed656",
+      "kickoff": "2025-05-31T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        39
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:11c99b8c198d8c2c66c2aece",
+      "kickoff": "2025-05-31T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        92,
+        101
+      ],
+      "first_goal_minute": "92",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:4181263e897ed81c5f4b50e2",
+      "kickoff": "2025-06-01T11:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        26,
+        43,
+        60,
+        87
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:717afbe11dfcb49255dc1e97",
+      "kickoff": "2025-06-01T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        69,
+        85
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2526440bdea722b3be80e3e5",
+      "kickoff": "2025-06-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:1df54eaf81f4fe11e38ad962",
+      "kickoff": "2025-06-13T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:1fcad13a749fc810a8da0a68",
+      "kickoff": "2025-06-13T15:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        60
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:63e29a22eb28a23298819939",
+      "kickoff": "2025-06-14T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        78,
+        84
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:97b0743dfa7d214b8c1efcbb",
+      "kickoff": "2025-06-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        48,
+        53,
+        67
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5be215ff5cb17077bc79ebd1",
+      "kickoff": "2025-06-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        92
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:bb1b5566669eed08d94a086b",
+      "kickoff": "2025-06-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        25,
+        57,
+        61
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:07d6fbea1a5b37df52d62fbd",
+      "kickoff": "2025-06-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:41f27fae64eed70388cb8e8a",
+      "kickoff": "2025-06-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        60,
+        68
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a95ced3a69e7ec9d2ffb2524",
+      "kickoff": "2025-06-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:6b15021f8d2d85d205455938",
+      "kickoff": "2025-06-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        77,
+        93
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:83c36ee89e8dafd4c2c0c7e9",
+      "kickoff": "2025-06-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7dcffae4985cb3e907175fd5",
+      "kickoff": "2025-06-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        62,
+        68
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a6e3e7c5016ad5316f1ab43e",
+      "kickoff": "2025-06-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        64,
+        72
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a858a94b78dcb0f3b4a6b9e0",
+      "kickoff": "2025-06-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        60,
+        74,
+        82
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2e9ac678eb73a0380c013c91",
+      "kickoff": "2025-06-29T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        44
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:e2204f12c6e8f510324bea42",
+      "kickoff": "2025-06-29T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        45,
+        59,
+        60,
+        65
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:ba727948870320ecb2c475e2",
+      "kickoff": "2025-06-29T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        23,
+        30,
+        37,
+        64,
+        85
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0c62db899744bc051e1773be",
+      "kickoff": "2025-06-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73,
+        93
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:8d86b6160d7d1e625aa15263",
+      "kickoff": "2025-06-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        62
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:40a12e88a56452b4e6455e24",
+      "kickoff": "2025-07-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:8b2f5c465ba025b4e0ab2eb1",
+      "kickoff": "2025-07-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        28,
+        47,
+        56,
+        67,
+        91
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:af848c4a59e38bd979117290",
+      "kickoff": "2025-07-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        31,
+        65,
+        68,
+        81,
+        89,
+        96
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9590a997f74fa580073648df",
+      "kickoff": "2025-07-06T11:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        63
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:251a6b7cec13a0a1ff4d448f",
+      "kickoff": "2025-07-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        39,
+        45
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:bfcd0b698cbd3c9fd869fe9d",
+      "kickoff": "2025-07-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        90
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:95e35af4eeb9051f83a97187",
+      "kickoff": "2025-07-13T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:af897388c46bd7d6a9e5c589",
+      "kickoff": "2025-07-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        18,
+        86
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9cf2c55209ca06e7fdfeb0ee",
+      "kickoff": "2025-07-19T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        78
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:020d93be8fa61a6a43a23d67",
+      "kickoff": "2025-07-20T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        64
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:79d2590c6fbbc54d41649b05",
+      "kickoff": "2025-07-20T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:cc4e87f6f020b598cf81e82c",
+      "kickoff": "2025-07-21T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        89,
+        91
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:b14b9c7f47677b09cc87d154",
+      "kickoff": "2025-07-27T11:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        43,
+        49,
+        53,
+        63
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c0878315fcf9cb75ea783c03",
+      "kickoff": "2025-07-28T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        18,
+        47,
+        78
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:1be0d951addc1c0549ea9503",
+      "kickoff": "2025-07-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        72,
+        76
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:6bacdd092639c4b16778f5df",
+      "kickoff": "2025-08-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        40,
+        81,
+        84
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c8d1e4ca19e3f81660c4c75a",
+      "kickoff": "2025-08-03T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        58,
+        80,
+        82,
+        89
+      ],
+      "first_goal_minute": "58",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:3d2d782cf8c7f6c859246dba",
+      "kickoff": "2025-08-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5fcf213c27f8a47e5f95e3f0",
+      "kickoff": "2025-08-04T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5323743c98e1623465cf4907",
+      "kickoff": "2025-08-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        82,
+        95
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:09241ab8c664bb0a295a4a1d",
+      "kickoff": "2025-08-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:6ecb037b821fe22cf54e6b27",
+      "kickoff": "2025-08-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:1327e0ce7fd179492a227b1e",
+      "kickoff": "2025-08-10T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        94
+      ],
+      "first_goal_minute": "94",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:b09227be1abd285a0a47918c",
+      "kickoff": "2025-08-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        55
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:41dcc6743975e31fc9ff4654",
+      "kickoff": "2025-08-11T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        25,
+        51,
+        91
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:ed7c46db32016057f7b83be5",
+      "kickoff": "2025-08-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2ea2f02e33f3cf3fb62f1fc4",
+      "kickoff": "2025-08-17T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        47,
+        74
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:26add0f193fa1abb07694d57",
+      "kickoff": "2025-08-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        32,
+        54,
+        58
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:db730a88e48d8e6e09d78751",
+      "kickoff": "2025-08-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        15,
+        21,
+        23
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:8e9212ba20204b354c5a2d71",
+      "kickoff": "2025-08-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        21,
+        68
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:63bb7f2919f6d5c9887d1802",
+      "kickoff": "2025-08-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        35,
+        38,
+        83
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:8ca99875a7ee1c6db1bac2fd",
+      "kickoff": "2025-08-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53,
+        89
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:91c658755befad0ef8c5f061",
+      "kickoff": "2025-08-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:aa3cbec5a2cc6e212d708b58",
+      "kickoff": "2025-08-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        80
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:212df6be9b45ab419204a24b",
+      "kickoff": "2025-08-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        33,
+        51,
+        56,
+        66
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7c9c0de584e419629385c51a",
+      "kickoff": "2025-08-24T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9c70e294db837f3a7d45f6f5",
+      "kickoff": "2025-08-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        34,
+        54,
+        78
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a15a705a63ad31ccfbb3cd5b",
+      "kickoff": "2025-08-25T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        48,
+        75
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2959fe11d7a3d9bd7cc0be04",
+      "kickoff": "2025-08-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        51,
+        68
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:425b32de92b9095b7f88e762",
+      "kickoff": "2025-08-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:f20aea8fc5f7fa9ed8d18d44",
+      "kickoff": "2025-08-30T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        34,
+        91
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7941cc3f04fce9206fa1e3ad",
+      "kickoff": "2025-08-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        47,
+        82
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a842300bc9c39eff05b89a5e",
+      "kickoff": "2025-08-31T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        24,
+        28,
+        57
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:27e893df97cc0ac48c691271",
+      "kickoff": "2025-08-31T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        91,
+        93
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:58ab22ac836fbbd3b9bd7cea",
+      "kickoff": "2025-09-12T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        89
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:de284e09baf64813e5ce4d2e",
+      "kickoff": "2025-09-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        76,
+        78
+      ],
+      "first_goal_minute": "76",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:e7e6ba6d3ddbca73654bd4e8",
+      "kickoff": "2025-09-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        74
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2fcf9fee1e5dbc9c34f420e4",
+      "kickoff": "2025-09-14T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        25,
+        42,
+        49,
+        54,
+        78,
+        84
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:31850534e99bcfc0f99b2027",
+      "kickoff": "2025-09-14T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        81
+      ],
+      "first_goal_minute": "81",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a27edf9796ec77aadbcd9c4c",
+      "kickoff": "2025-09-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        41,
+        81,
+        85
+      ],
+      "first_goal_minute": "41",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:fce00a0305e93ccb8f973f95",
+      "kickoff": "2025-09-19T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        55
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:5009db13b4e1ff8c9bfd172a",
+      "kickoff": "2025-09-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:b45df9d5e09a74fd0f4e0d79",
+      "kickoff": "2025-09-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        39,
+        43
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:60bfbcb102eef6bf8142ebcb",
+      "kickoff": "2025-09-21T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:19c31203cd63e5cef85a7f37",
+      "kickoff": "2025-09-24T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        98
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:f14cc1fe54bb67804768e4c8",
+      "kickoff": "2025-09-26T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:cb88cc6b941c662d8aee0c36",
+      "kickoff": "2025-09-27T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        45,
+        84
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:53ae29af6c8fcdd35ef5906f",
+      "kickoff": "2025-09-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        38,
+        50,
+        87
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:50045e6d011ec2afb51d23b8",
+      "kickoff": "2025-10-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        55,
+        80,
+        85
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:fa4440c8c4d2e1ec0f1ffbf3",
+      "kickoff": "2025-10-01T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:c690f52abb35997268d7b070",
+      "kickoff": "2025-10-04T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:ba41551d8bcb45dce71e3a56",
+      "kickoff": "2025-10-04T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:050b49d6afadd4ac517f5c27",
+      "kickoff": "2025-10-05T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        37,
+        50
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:3ed7e17710dbbf43213c05e0",
+      "kickoff": "2025-10-05T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        33,
+        51,
+        69,
+        73,
+        94
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:8af7fb03d26ad0414c1730c3",
+      "kickoff": "2025-10-05T14:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:d88a647dbf6b4ff7165bbff2",
+      "kickoff": "2025-10-17T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        56,
+        57,
+        63
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:dcddcba4f6937f310a2f5c7d",
+      "kickoff": "2025-10-18T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        23,
+        45,
+        49
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9d047f57f0ceae2d43a2290f",
+      "kickoff": "2025-10-18T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70,
+        93
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:2c6acf7db8091d8e3e410e0e",
+      "kickoff": "2025-10-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47,
+        88
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:dc531c940cdc537265137000",
+      "kickoff": "2025-10-18T13:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7946889936b4fa30c88e9419",
+      "kickoff": "2025-10-22T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        64,
+        93,
+        94
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a344c56c12808637c59781bf",
+      "kickoff": "2025-10-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        65,
+        100
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:eb0ca0175968d42a9459d522",
+      "kickoff": "2025-10-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        72
+      ],
+      "first_goal_minute": "72",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:3a973bd6ebff5d961aca7e6d",
+      "kickoff": "2025-10-23T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        40,
+        55,
+        59,
+        74
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:0f76dfef2e610947eeeafaf0",
+      "kickoff": "2025-10-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        79,
+        85
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:87fbc92520c1e5a0a1d567eb",
+      "kickoff": "2025-10-26T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        26,
+        39,
+        59
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:efdc5a7fb48c6208a3d5a63b",
+      "kickoff": "2025-10-26T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        26,
+        40,
+        54,
+        90
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:76f0dd24c6cf35b85a27d431",
+      "kickoff": "2025-10-26T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:9ef3165e8cf8bb69fdfcc455",
+      "kickoff": "2025-10-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        85
+      ],
+      "first_goal_minute": "85",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:b1940500782c793b9836b8ff",
+      "kickoff": "2025-10-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        55
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:d3927f64f10924abe081c342",
+      "kickoff": "2025-11-02T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        39,
+        64,
+        71,
+        88
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:02c1a810f62679b6c1f9b1e7",
+      "kickoff": "2025-11-02T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        49,
+        52,
+        62,
+        94
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:54c5638179b6b1734b8cd326",
+      "kickoff": "2025-11-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        29,
+        50,
+        53,
+        68,
+        77
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7b7fe03c1417b20f7e86e387",
+      "kickoff": "2025-11-02T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        52,
+        55,
+        89
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:d2ca25f84edad0b072c1fe88",
+      "kickoff": "2025-11-02T15:25:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        20,
+        45,
+        71
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:02d879c570e17680f1a5ce25",
+      "kickoff": "2025-11-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        31,
+        36,
+        94
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:446c3754be568d8aaf1075ab",
+      "kickoff": "2025-11-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        70
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:7aa3c8a0480e67c5c62d08ea",
+      "kickoff": "2025-11-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64,
+        67,
+        72
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a18561e081a965c0a9d53a2d",
+      "kickoff": "2025-11-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2025:a59673c76910258a2639523b",
+      "kickoff": "2025-11-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2025,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        15,
+        38,
+        52
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2025
+}

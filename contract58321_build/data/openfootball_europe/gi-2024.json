@@ -1,0 +1,4546 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "GI",
+  "season": 2024,
+  "league": "GI",
+  "retrieved_at_utc": "2026-12-27T23:40:16.034253+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt",
+  "license": "Public Domain",
+  "match_count": 125,
+  "completed_count": 125,
+  "goal_timeline_complete_count": 6,
+  "matches": [
+    {
+      "match_id": "europe:gi:2024:48240e4a2b7a4e078d471230",
+      "kickoff": "2024-10-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:0c6d2ad9fffeb0f72e86eda0",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:ed217796fe9246b677f476b8",
+      "kickoff": "2024-10-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:51fef66f9f90385c29d0d41a",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:6b25088b5f38d88b063819ad",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:3dc05905343274a0cea6706c",
+      "kickoff": "2024-08-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:cf62716eede1f08c1454a5b1",
+      "kickoff": "2024-08-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8fe91fe91aa59d2707b7337d",
+      "kickoff": "2024-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1b6cf86199e783ecd5f4199a",
+      "kickoff": "2024-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:0aae1764279848381f668463",
+      "kickoff": "2024-10-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:08810c22fc69460254905ec0",
+      "kickoff": "2024-08-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e6cf4e9c3a8e5ae5c24cda33",
+      "kickoff": "2024-08-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:d8f4fa9f3ad6c25328633251",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:4a8f8da2d33e1d3f98176b9e",
+      "kickoff": "2024-09-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:0e632bfe4761293cca024f87",
+      "kickoff": "2024-12-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:34bda75afec046c7d4e00b37",
+      "kickoff": "2024-09-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:c35800d66116cdcf06af4355",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e869f98745ce23e71cd8b87b",
+      "kickoff": "2024-09-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:4c0c2c177535e8a13cdae1f4",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:cfaaf1a9bb5d393cb7c64841",
+      "kickoff": "2024-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:36c3b71dd9f2ab3cbb4dfc0d",
+      "kickoff": "2024-09-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:49216e46fa7f4f42b91cbe8b",
+      "kickoff": "2024-09-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e6581106df8aa9e2e5b952d8",
+      "kickoff": "2024-09-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1705ed164ce32d98eed0b487",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1ae250ec181416454d70a32c",
+      "kickoff": "2024-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:960ce4c7838a67ca7967b931",
+      "kickoff": "2024-09-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:528325668010472e1bd2f2dc",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:26d526ab3503ae0688a5f592",
+      "kickoff": "2024-09-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:39ba9d235db41b2e48f5fdec",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:de9181f99e488a6a21daaafb",
+      "kickoff": "2024-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:b2998a56ebc552afabc5a001",
+      "kickoff": "2024-10-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:442969a3b34bc23a01ea1d86",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:5dfa98aaa4b967ef37ce1bff",
+      "kickoff": "2024-10-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:3713358bf0a7260189c7340c",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1cc7557741dd8ff6a240e6d7",
+      "kickoff": "2024-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:228e135e415c1e998d48f3a6",
+      "kickoff": "2024-08-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:641eb6e813d6d53dc8e2ba0b",
+      "kickoff": "2024-08-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:836cb77e45ed835b2ced9072",
+      "kickoff": "2024-08-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:fc3d15fdee78c78a428dd945",
+      "kickoff": "2024-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:24eb5949c59c139f21b132f1",
+      "kickoff": "2024-10-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:932d15bd228f582d81fa410a",
+      "kickoff": "2024-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:44e7495c999555bc3347bc83",
+      "kickoff": "2024-10-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:5fc7ec61882de43447524440",
+      "kickoff": "2024-10-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:819d7a9dc94e781edad2b15a",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:a08c532b3a08812112679b33",
+      "kickoff": "2024-10-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1d22b331e463e3411bf45541",
+      "kickoff": "2024-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:d588e5e1f9cc7f78f1beda7e",
+      "kickoff": "2024-11-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:6a146bc9aca3f20b9a26a431",
+      "kickoff": "2024-11-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:a3cd1daa955d621267a2232a",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:24e406a4b68441f0bd972fd9",
+      "kickoff": "2024-11-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:42f089509e9ebc5771965585",
+      "kickoff": "2024-11-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:cd91fbe80b3171b479d63181",
+      "kickoff": "2024-11-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8f01f2bc4d0e2679fcdac16c",
+      "kickoff": "2024-11-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:bb325db131e6cc18529f8f09",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:4e2628513145638129f039aa",
+      "kickoff": "2024-11-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:bc394b70eec8c345ab3f8933",
+      "kickoff": "2024-11-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:527da69b96a590f814e00733",
+      "kickoff": "2024-11-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:c40a1b13f1ed828943985bc2",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:d8cd32cb0a4bee4e261fcce3",
+      "kickoff": "2024-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:6a4679f975362371d98ae4c0",
+      "kickoff": "2024-11-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:153abb882f7496bbcfb6ea9c",
+      "kickoff": "2024-11-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:65396cfdbfa81007d59abd58",
+      "kickoff": "2024-11-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:38cf6e26f795db1c50d973f9",
+      "kickoff": "2024-11-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:aa1dcc767fae4bcaa069eddc",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:26b8e7d6abfbdf95259ae200",
+      "kickoff": "2024-12-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 8,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:60975553f2a2d7097c3b8233",
+      "kickoff": "2024-12-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:28b5e5f035cde9904f9b3833",
+      "kickoff": "2024-12-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:7d3c6e0850b645a2a7f36d57",
+      "kickoff": "2024-12-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:d461c9f2a477de9cb02e5961",
+      "kickoff": "2024-12-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:fe3028c756496906e1330823",
+      "kickoff": "2024-12-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:468986ed08214ee3b24b5f49",
+      "kickoff": "2024-12-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:a07e257a2f112dcfc7eff48b",
+      "kickoff": "2024-12-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:da2decaaa9f10627db3371c9",
+      "kickoff": "2024-12-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:c91d3a8ad63b2e8ccd5068d7",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:df7acd04c287afa0ff973202",
+      "kickoff": "2024-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:dc0be75a9e0bc8c854e1c8db",
+      "kickoff": "2024-12-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:4039f41891d62bb1e39de40b",
+      "kickoff": "2024-12-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e38c8b71204c9765004d3358",
+      "kickoff": "2024-12-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:5fb4a97d183a595693114e6c",
+      "kickoff": "2024-12-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:30b740aa13a58258439bdff0",
+      "kickoff": "2024-12-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e5482544cf9e64ce0cf17c88",
+      "kickoff": "2025-01-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:0d005a7d05218684c7ac8e8c",
+      "kickoff": "2025-01-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:11a5b9f4e27e290a13cb1290",
+      "kickoff": "2025-01-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:ff37348cc9d340b990755bd7",
+      "kickoff": "2025-01-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:f9f5701cd63a15b827164208",
+      "kickoff": "2025-01-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:cd1aee6224bf1a879c516ce1",
+      "kickoff": "2025-01-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:29ebb13f3aed2702fa12f8b6",
+      "kickoff": "2025-01-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:60a961d7865f1c793ce3f29d",
+      "kickoff": "2025-02-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:35773dddb855f722475d8895",
+      "kickoff": "2025-02-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:2f50c9848f72a42830ec3b9f",
+      "kickoff": "2025-02-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:c9acda65e7a236e1ea03afc7",
+      "kickoff": "2025-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:45c00e4a9dadb48998de3166",
+      "kickoff": "2025-02-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:6d4389ab270b9bc2234945fa",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:102864b3cfedffcb02bfdefd",
+      "kickoff": "2025-02-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:be74b12dfae92a5affa22f1c",
+      "kickoff": "2025-02-10T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1a13699f43c137b20c389501",
+      "kickoff": "2025-02-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8a2453f257c596e68e640a3c",
+      "kickoff": "2025-02-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1bc8dca4636ac6d1ea1f75ab",
+      "kickoff": "2025-02-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:28b7cbd131b477bf39a5c327",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:80dae8ce37c6549288f39ff5",
+      "kickoff": "2025-02-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:4727ae415c47260169226f79",
+      "kickoff": "2025-03-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:1138ca4c27152e80133370a9",
+      "kickoff": "2025-03-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:42bf226a0ae63a217f6357b1",
+      "kickoff": "2025-03-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:359d1e3a040f8f2b150fec26",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:556436cc08bc09ab60f1b7df",
+      "kickoff": "2025-03-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:9624e5792e95d5b92da87505",
+      "kickoff": "2025-03-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 972119130748276417,
+        "name": "Glacis United FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:baf18e471c2c0543841fe063",
+      "kickoff": "2025-03-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 665442033512452939,
+        "name": "Mons Calpe S.C."
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:19c24f2552ead67ad1af7cc8",
+      "kickoff": "2025-03-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8b83b5397b3dc388949220aa",
+      "kickoff": "2025-03-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 91980981108976435,
+        "name": "Lynx FC"
+      },
+      "away_team": {
+        "id": 83373250852197691,
+        "name": "College 1975 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:993e4f07c3aa30e8dac6f55b",
+      "kickoff": "2025-03-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 1131288264372517778,
+        "name": "Europa Point FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8e8912bf04dede894d915e3a",
+      "kickoff": "2025-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:fde9d56ca65f0a9f943f0eec",
+      "kickoff": "2025-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:91a1e6a9b86856a82c6a1b40",
+      "kickoff": "2025-04-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:ba6ffd85b7d9a2a204e38409",
+      "kickoff": "2025-04-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:f7fa7039353d4b7debf8c0b7",
+      "kickoff": "2025-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:e4ea76e17a8668a1a8ae3472",
+      "kickoff": "2025-04-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:3712fb3bada7f6f6e3dddbbe",
+      "kickoff": "2025-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:737bec90efcb3500b1426ff3",
+      "kickoff": "2025-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "away_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:74db822e6d7b0c285e79ebc3",
+      "kickoff": "2025-04-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:80b589d832cf5f969d943390",
+      "kickoff": "2025-04-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "away_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:8a7f0c726671ce642f562420",
+      "kickoff": "2025-04-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:51c763da73ef9a9faa4dd4bf",
+      "kickoff": "2025-04-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:3269edc07d7a6eb7b6ae3568",
+      "kickoff": "2025-05-02T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 956671047255157973,
+        "name": "Manchester 62 FC"
+      },
+      "away_team": {
+        "id": 813561848822929584,
+        "name": "Lincoln Red Imps"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:03b19754e0b0268f1dda086a",
+      "kickoff": "2025-05-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 200209799611093229,
+        "name": "St. Joseph's FC"
+      },
+      "away_team": {
+        "id": 212479864990109575,
+        "name": "Lions Gibraltar"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    },
+    {
+      "match_id": "europe:gi:2024:ea6a82113ff4289a32a83194",
+      "kickoff": "2025-05-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:30",
+      "league": "GI",
+      "league_shortcut": "gi",
+      "association_code": "GI",
+      "season": 2024,
+      "home_team": {
+        "id": 134088777159585221,
+        "name": "Europa FC"
+      },
+      "away_team": {
+        "id": 132804063536297955,
+        "name": "FCB Magpies"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/gibraltar/2024-25_gi1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ],
+  "source_sha256": "7d22d59df9c6ad1c33371cfdfe1d853a3b1c9b24e2091e9f42653aa418deabea"
+}

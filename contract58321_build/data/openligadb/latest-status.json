@@ -1,14 +1,143 @@
 {
   "provider": "OpenLigaDB",
-  "season": 2026,
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
   "leagues": {
     "bl1": {
-      "status": "ACQUIRED",
-      "match_count": 306
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      }
     },
     "bl2": {
-      "status": "ACQUIRED",
-      "match_count": 306
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      }
+    },
+    "pl": {
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 1
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 380
+      }
+    },
+    "ere": {
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 306
+      }
+    },
+    "öbl": {
+      "2021": {
+        "status": "ACQUIRED",
+        "match_count": 2
+      },
+      "2022": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      },
+      "2026": {
+        "status": "ACQUIRED",
+        "match_count": 0
+      }
     }
   },
   "billing": "FREE_ONLY"

@@ -4,7 +4,12 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: contract58321-ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -19,6 +24,98 @@ jobs:
       - run: pip install -r contract58321_build/requirements.txt pytest
       - run: python -m compileall -q contract58321_build
       - run: python -m pytest -q contract58321_build
+      - name: Discover and acquire all available free European top-flight history
+        if: success()
+        run: |
+          python contract58321_build/european_league_sources.py \
+            --catalog contract58321_build/data/uefa_top_flights.json \
+            --output-dir contract58321_build/data/european_leagues \
+            --report contract58321_build/data/european_coverage_report.json \
+            --start-season 2021 --end-season 2026
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: contract58321-amd273-european-coverage-report
+          path: contract58321_build/data/european_coverage_report.json
+          retention-days: 30
+      - name: Build AMD272 independent chronological calibration candidates
+        if: success()
+        run: |
+          python contract58321_build/contract58321_chronological_calibration.py --data-dir contract58321_build/data/openligadb --output "$RUNNER_TEMP/contract58321-amd272-calibration-candidate.json"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: contract58321-amd272-calibration-candidate
+          path: ${{ runner.temp }}/contract58321-amd272-calibration-candidate.json
+          retention-days: 7
+      - name: Promote paired rolling-origin candidate to diagnostic registry
+        if: success() && github.event_name == 'push'
+        id: promote-amd272
+        run: |
+          python contract58321_build/promote_amd272_candidate.py \
+            --input "$RUNNER_TEMP/contract58321-amd272-calibration-candidate.json" \
+            --output contract58321_build/data/amd272/calibration-candidate.json \
+            --source-sha "$GITHUB_SHA" \
+            --github-output "$GITHUB_OUTPUT"
+      - name: Verify paired candidate consumer on every promoted league
+        id: verify-amd272
+        if: steps.promote-amd272.outputs.promoted == 'true'
+        run: |
+          python contract58321_build/verify_amd272_registry.py \
+            --repo-root contract58321_build \
+            --output "$RUNNER_TEMP/amd272-live-candidate-verification.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.promote-amd272.outputs.promoted == 'true'
+        with:
+          name: contract58321-amd272-live-candidate-verification
+          path: ${{ runner.temp }}/amd272-live-candidate-verification.json
+          retention-days: 7
+      - name: Commit source datasets and fail-closed diagnostic registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/amd272-strength-draw-root-correction' && steps.promote-amd272.outputs.registry_written == 'true' && (steps.promote-amd272.outputs.promoted != 'true' || steps.verify-amd272.outcome == 'success')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp contract58321_build/data/amd272/calibration-candidate.json "$RUNNER_TEMP/amd272-candidate-to-commit.json"
+          mkdir -p "$RUNNER_TEMP/amd273-static-data"
+          for item in openfootball_europe football_charts european_leagues openfootball; do
+            if [ -d "contract58321_build/data/$item" ]; then
+              cp -a "contract58321_build/data/$item" "$RUNNER_TEMP/amd273-static-data/"
+            fi
+          done
+          for item in european_coverage_report.json football_charts_dataset_report.json openfootball_europe_report.json; do
+            if [ -f "contract58321_build/data/$item" ]; then
+              cp "contract58321_build/data/$item" "$RUNNER_TEMP/amd273-static-data/$item"
+            fi
+          done
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            for item in openfootball_europe football_charts european_leagues openfootball; do
+              if [ -d "$RUNNER_TEMP/amd273-static-data/$item" ]; then
+                mkdir -p "contract58321_build/data/$item"
+                cp -a "$RUNNER_TEMP/amd273-static-data/$item/." "contract58321_build/data/$item/"
+              fi
+            done
+            for item in european_coverage_report.json football_charts_dataset_report.json openfootball_europe_report.json; do
+              if [ -f "$RUNNER_TEMP/amd273-static-data/$item" ]; then
+                cp "$RUNNER_TEMP/amd273-static-data/$item" "contract58321_build/data/$item"
+              fi
+            done
+            cp "$RUNNER_TEMP/amd272-candidate-to-commit.json" contract58321_build/data/amd272/calibration-candidate.json
+            mkdir -p contract58321_build/data/openfootball_europe contract58321_build/data/football_charts contract58321_build/data/european_leagues contract58321_build/data/openfootball
+            git add -A contract58321_build/data/openfootball_europe contract58321_build/data/football_charts contract58321_build/data/european_leagues contract58321_build/data/openfootball contract58321_build/data/amd272/calibration-candidate.json
+            git add -A contract58321_build/data/european_coverage_report.json contract58321_build/data/football_charts_dataset_report.json contract58321_build/data/openfootball_europe_report.json 2>/dev/null || true
+            if git diff --cached --quiet; then
+              echo "European source datasets and candidate registry are already current."
+              exit 0
+            fi
+            git commit -m "AMD273: persist multi-source UEFA history and fail-closed candidate registry [skip ci]"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying from latest remote branch."
+          done
+          exit 1
       - name: Package tested source for in-environment execution
         if: success()
         run: |

@@ -1,0 +1,1127 @@
+{
+  "schema": "AMD274-MULTI_REGION-COMPETITION-REGISTRY-1",
+  "created_at": "2026-12-28",
+  "scope": "Additive extension beyond UEFA men's senior top flights. Includes every explicitly requested domestic division, reserve/youth league, senior national-team fixtures, continental club competitions, and domestic cup scope.",
+  "coverage_policy": {
+    "zero_fabrication": true,
+    "unknown_is_not_zero": true,
+    "discovery_is_not_acquisition": true,
+    "acquired_is_not_model_trained": true,
+    "no_cross_competition_team_id_collisions": true,
+    "no_cross_provider_duplicate_match_double_counting": true,
+    "season_level_provenance_required": true,
+    "live_fixture_requires_verified_utc_and_source_identity": true,
+    "historical_results_may_train_but_never_qualify_as_T10_live_evidence": true,
+    "daily_public_api_rate_limits_must_be_respected": true,
+    "women_youth_reserve_and_senior_men_must_be_separate_scopes": true
+  },
+  "competition_count": 62,
+  "competitions": [
+    {
+      "competition_id": "ENG-L2",
+      "name": "EFL Championship",
+      "region": "England",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Championship",
+        "EFL Championship"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ENG-L3",
+      "name": "EFL League One",
+      "region": "England",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "League One",
+        "EFL League One"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ITA-B",
+      "name": "Serie B",
+      "region": "Italy",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Serie B"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ITA-C",
+      "name": "Serie C",
+      "region": "Italy",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "Serie C",
+        "Lega Pro"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "POR-L2",
+      "name": "Liga Portugal 2",
+      "region": "Portugal",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Liga Portugal 2",
+        "Liga Portugal 2 SABSEG"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "POR-L3",
+      "name": "Campeonato de Portugal / Liga 3",
+      "region": "Portugal",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "Liga 3",
+        "Campeonato de Portugal"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ESP-L2",
+      "name": "Segunda División",
+      "region": "Spain",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "LaLiga 2",
+        "Segunda Division"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ESP-L3",
+      "name": "Primera Federación",
+      "region": "Spain",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "Primera Federacion"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "FRA-L2",
+      "name": "Ligue 2",
+      "region": "France",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Ligue 2"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "FRA-L3",
+      "name": "Championnat National",
+      "region": "France",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "National",
+        "Championnat National"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "TUR-L2",
+      "name": "TFF 1. Lig",
+      "region": "Türkiye",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "1. Lig",
+        "TFF 1. Lig"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "BRA-A",
+      "name": "Campeonato Brasileiro Série A",
+      "region": "Brazil",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Serie A",
+        "Brasileirao Serie A"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "BRA-B",
+      "name": "Campeonato Brasileiro Série B",
+      "region": "Brazil",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Serie B",
+        "Brasileirao Serie B"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "BRA-C",
+      "name": "Campeonato Brasileiro Série C",
+      "region": "Brazil",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "Serie C",
+        "Brasileirao Serie C"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "USA-MLS",
+      "name": "Major League Soccer",
+      "region": "United States",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Major League Soccer",
+        "MLS"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "USA-USL",
+      "name": "USL Championship",
+      "region": "United States",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "USL Championship"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CRC-1",
+      "name": "Liga FPD",
+      "region": "Costa Rica",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Primera Division",
+        "Liga FPD"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CHI-1",
+      "name": "Primera División de Chile",
+      "region": "Chile",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Primera Division",
+        "Campeonato Nacional"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "MEX-1",
+      "name": "Liga MX",
+      "region": "Mexico",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Liga MX"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "PAR-1",
+      "name": "Primera División Paraguaya",
+      "region": "Paraguay",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Primera Division",
+        "Division Profesional"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "URU-1",
+      "name": "Primera División Uruguaya",
+      "region": "Uruguay",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Primera Division"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ARG-1",
+      "name": "Primera División Argentina",
+      "region": "Argentina",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Liga Profesional",
+        "Primera Division"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ARG-2",
+      "name": "Primera Nacional",
+      "region": "Argentina",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_2",
+      "provider_aliases": [
+        "Primera Nacional",
+        "Nacional B"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ARG-RES",
+      "name": "Torneo Proyección / Reserva",
+      "region": "Argentina",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "RESERVE",
+      "provider_aliases": [
+        "Reserva",
+        "Torneo Proyeccion"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "KSA-1",
+      "name": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Saudi Pro League",
+        "Roshn Saudi League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UAE-1",
+      "name": "UAE Pro League",
+      "region": "United Arab Emirates",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "UAE Pro League",
+        "ADNOC Pro League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "QAT-1",
+      "name": "Qatar Stars League",
+      "region": "Qatar",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Qatar Stars League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "IRN-1",
+      "name": "Persian Gulf Pro League",
+      "region": "Iran",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Persian Gulf Pro League",
+        "PGPL"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "JAM-1",
+      "name": "Jamaica Premier League",
+      "region": "Jamaica",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Jamaica Premier League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "EGY-1",
+      "name": "Egyptian Premier League",
+      "region": "Egypt",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Egyptian Premier League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "MAR-1",
+      "name": "Botola Pro",
+      "region": "Morocco",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Botola Pro",
+        "Botola"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "BOL-1",
+      "name": "División Profesional",
+      "region": "Bolivia",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Division Profesional"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ALG-1",
+      "name": "Ligue Professionnelle 1",
+      "region": "Algeria",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Ligue 1",
+        "Ligue Professionnelle 1"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ECU-1",
+      "name": "LigaPro Serie A",
+      "region": "Ecuador",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "LigaPro Serie A",
+        "Serie A"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "COL-1",
+      "name": "Categoría Primera A",
+      "region": "Colombia",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Primera A",
+        "Categoria Primera A"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CMR-1",
+      "name": "Elite One",
+      "region": "Cameroon",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Elite One"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "PER-1",
+      "name": "Liga 1",
+      "region": "Peru",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Liga 1"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "JOR-1",
+      "name": "Jordan Pro League",
+      "region": "Jordan",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Jordan Pro League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "RSA-1",
+      "name": "Betway Premiership",
+      "region": "South Africa",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Premier Soccer League",
+        "Betway Premiership"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "NGA-1",
+      "name": "Nigeria Premier Football League",
+      "region": "Nigeria",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "NPFL",
+        "Nigeria Premier League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "BRA-U20",
+      "name": "Campeonato Brasileiro Sub-20",
+      "region": "Brazil",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "U20",
+      "provider_aliases": [
+        "Brasileirao U20",
+        "Sub-20"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "ENG-U21",
+      "name": "Premier League 2",
+      "region": "England",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "U21",
+      "provider_aliases": [
+        "Premier League 2",
+        "PL2"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "USA-CAN",
+      "name": "Canadian Premier League",
+      "region": "Canada",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_1",
+      "provider_aliases": [
+        "Canadian Premier League",
+        "CPL"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "Separate from MLS and Canadian domestic cup."
+    },
+    {
+      "competition_id": "UEFA-NATIONAL",
+      "name": "UEFA member national teams — senior A internationals",
+      "region": "UEFA",
+      "competition_type": "NATIONAL_TEAMS",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "SENIOR_A",
+      "provider_aliases": [
+        "UEFA national teams"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "All 55 UEFA associations; fixtures/results include friendlies and competitive matches, not a league."
+    },
+    {
+      "competition_id": "FIFA-NATIONAL",
+      "name": "All FIFA member national teams — senior A internationals",
+      "region": "WORLD",
+      "competition_type": "NATIONAL_TEAMS",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "SENIOR_A",
+      "provider_aliases": [
+        "FIFA national teams"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "All FIFA member associations; overlaps UEFA-NATIONAL by design and must not be double-counted."
+    },
+    {
+      "competition_id": "UEFA-UCL",
+      "name": "UEFA Champions League",
+      "region": "Europe",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "UEFA Champions League",
+        "Champions League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UEFA-UEL",
+      "name": "UEFA Europa League",
+      "region": "Europe",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "UEFA Europa League",
+        "Europa League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UEFA-UECL",
+      "name": "UEFA Conference League",
+      "region": "Europe",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "UEFA Conference League",
+        "Conference League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UEFA-NL",
+      "name": "UEFA Nations League",
+      "region": "Europe",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "UEFA Nations League"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UEFA-EURO",
+      "name": "UEFA European Championship and qualifiers",
+      "region": "Europe",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "European Championship",
+        "EURO"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CONMEBOL-LIB",
+      "name": "Copa Libertadores",
+      "region": "South America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Copa Libertadores",
+        "Libertadores"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CONMEBOL-SUD",
+      "name": "Copa Sudamericana",
+      "region": "South America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Copa Sudamericana",
+        "Sudamericana"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CONMEBOL-REC",
+      "name": "Recopa Sudamericana",
+      "region": "South America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Recopa Sudamericana"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "CONCACAF-CC",
+      "name": "CONCACAF Champions Cup",
+      "region": "North/Central America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "CONCACAF Champions Cup",
+        "Champions Cup"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "FIFA-WC",
+      "name": "FIFA World Cup and qualifiers",
+      "region": "World",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "FIFA World Cup",
+        "World Cup qualifiers"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "FIFA-INTL",
+      "name": "FIFA senior A international friendlies",
+      "region": "World",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "International Friendlies",
+        "Friendlies"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "COPA-AM",
+      "name": "Copa América",
+      "region": "South America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Copa America"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "GOLD-CUP",
+      "name": "CONCACAF Gold Cup",
+      "region": "North/Central America",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Gold Cup"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "AFCON",
+      "name": "Africa Cup of Nations",
+      "region": "Africa",
+      "competition_type": "INTERNATIONAL_TOURNAMENT",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "CUP_OR_FINALS",
+      "provider_aliases": [
+        "Africa Cup of Nations",
+        "AFCON"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": ""
+    },
+    {
+      "competition_id": "UEFA-ALL-CUPS",
+      "name": "All UEFA domestic national cups — all 55 associations",
+      "region": "UEFA",
+      "competition_type": "DOMESTIC_CUPS",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "NATIONAL_CUP",
+      "provider_aliases": "National cup",
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "Every UEFA member association's senior men's principal knockout cup; each cup-season is a separate competition instance."
+    },
+    {
+      "competition_id": "REQUESTED-ALL-CUPS",
+      "name": "Domestic cups for every country with a requested league above",
+      "region": "MULTI_REGION",
+      "competition_type": "DOMESTIC_CUPS",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "NATIONAL_CUP",
+      "provider_aliases": "National cup; FA Cup; Copa; Cup",
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "Includes each named league jurisdiction; competition identity must be resolved separately, not merged into one table."
+    },
+    {
+      "competition_id": "USA-USL1",
+      "name": "USL League One",
+      "region": "United States",
+      "competition_type": "DOMESTIC_LEAGUE",
+      "gender": "MEN",
+      "age_group": "SENIOR",
+      "tier_or_level": "TIER_3",
+      "provider_aliases": [
+        "USL League One"
+      ],
+      "acquisition_status": "DISCOVERY_REQUIRED",
+      "historical_data_status": "NOT_VERIFIED",
+      "live_fixture_status": "NOT_VERIFIED",
+      "model_status": "NOT_TRAINED",
+      "notes": "Separate competition from USL Championship."
+    }
+  ],
+  "cup_expansion": {
+    "rule": "Expand UEFA-ALL-CUPS into one record per association and REQUESTED-ALL-CUPS into one record per named national cup. Do not treat this umbrella row as an acquired competition.",
+    "status": "REGISTRY_RULE_DEFINED_COMPETITION_INSTANCES_NOT_YET_DISCOVERED"
+  },
+  "international_scope": {
+    "national_team_scope": "Senior A men's teams of all FIFA members; UEFA subset is a view, not a second dataset.",
+    "confederations": [
+      "UEFA",
+      "CONMEBOL",
+      "CONCACAF",
+      "CAF",
+      "AFC",
+      "OFC"
+    ],
+    "status": "DISCOVERY_REQUIRED"
+  }
+}

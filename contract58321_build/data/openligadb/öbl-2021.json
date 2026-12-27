@@ -1,0 +1,99 @@
+{
+  "provider": "OpenLigaDB",
+  "source_url": "https://api.openligadb.de/getmatchdata/%C3%B6bl/2021",
+  "retrieved_at_utc": "2026-12-27T21:53:26.914863+00:00",
+  "license": "ODbL",
+  "auth": "NONE",
+  "season": 2021,
+  "league_shortcut": "öbl",
+  "match_count": 2,
+  "matches": [
+    {
+      "match_id": 62544,
+      "kickoff": "2021-07-23T17:00:00Z",
+      "timezone_id": "W. Europe Standard Time",
+      "league": "Ö-Bundesliga",
+      "league_shortcut": "ÖBL",
+      "season": 2021,
+      "group": "1. Spieltag",
+      "home_team": {
+        "id": 254,
+        "name": "SK Puntigamer Sturm Graz"
+      },
+      "away_team": {
+        "id": 252,
+        "name": "FC Red Bull Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [
+        {
+          "goalID": 90616,
+          "scoreTeam1": 0,
+          "scoreTeam2": 3,
+          "matchMinute": null,
+          "goalGetterID": 0,
+          "goalGetterName": "",
+          "scoringTeamId": null,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "isOvertime": false,
+          "comment": null
+        },
+        {
+          "goalID": 90617,
+          "scoreTeam1": 1,
+          "scoreTeam2": 3,
+          "matchMinute": null,
+          "goalGetterID": 0,
+          "goalGetterName": "",
+          "scoringTeamId": 254,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "isOvertime": false,
+          "comment": null
+        }
+      ],
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_last_updated": "2021-08-30T09:58:59.867",
+      "source_url": "https://api.openligadb.de/getmatchdata/%C3%B6bl/2021",
+      "source_retrieved_at_utc": "2026-12-27T21:53:26.914863+00:00"
+    },
+    {
+      "match_id": 62543,
+      "kickoff": "2021-07-24T15:00:00Z",
+      "timezone_id": "W. Europe Standard Time",
+      "league": "Ö-Bundesliga",
+      "league_shortcut": "ÖBL",
+      "season": 2021,
+      "group": "1. Spieltag",
+      "home_team": {
+        "id": 253,
+        "name": "SK Rapid Wien"
+      },
+      "away_team": {
+        "id": 1918,
+        "name": "TSV Egger Glas Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_last_updated": "2021-08-30T08:20:34.177",
+      "source_url": "https://api.openligadb.de/getmatchdata/%C3%B6bl/2021",
+      "source_retrieved_at_utc": "2026-12-27T21:53:26.914863+00:00"
+    }
+  ],
+  "limitations": [
+    "Community-maintained coverage; verify competition completeness and result quality",
+    "No guarantee of lineups, player minutes, injuries, xG, coach or tactical-event data",
+    "Retrieval timestamp is not an exact stadium T-10 snapshot",
+    "Do not infer missing scores or player-level facts"
+  ]
+}

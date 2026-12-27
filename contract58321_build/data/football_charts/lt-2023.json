@@ -1,0 +1,6901 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "LT",
+  "retrieved_at_utc": "2026-12-27T23:40:29.136615+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 180,
+  "matches": [
+    {
+      "match_id": "europe:lt:2023:7a52c8cd0569a170425e9d89",
+      "kickoff": "2023-03-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:90060daebacbb7f217572507",
+      "kickoff": "2023-03-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        35,
+        50,
+        61,
+        86,
+        92
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:37fe1d30dacd1154409ad18c",
+      "kickoff": "2023-03-04T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        54,
+        87
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:fec5dcd3990c704394aa9519",
+      "kickoff": "2023-03-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        43,
+        71,
+        73
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:5f8adbc63e56e12444b4075f",
+      "kickoff": "2023-03-05T15:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        26,
+        31,
+        37,
+        65
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:aeed693344c94144717eacc6",
+      "kickoff": "2023-03-10T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f881ac15f2da67dd8e136bfc",
+      "kickoff": "2023-03-11T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        48
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e07ae32983dd8c9a8d1d4d17",
+      "kickoff": "2023-03-11T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        84
+      ],
+      "first_goal_minute": "84",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:802b4ce95d41e74ea183f4a8",
+      "kickoff": "2023-03-12T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:2c21763feed284b87b2f31d7",
+      "kickoff": "2023-03-12T15:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        36,
+        57,
+        83
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d268eca03a710b6eb845ec9d",
+      "kickoff": "2023-03-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        49,
+        52,
+        54
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:18d81b3204dfe5cf0635e381",
+      "kickoff": "2023-03-14T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        70
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:193bae5985264343918b6952",
+      "kickoff": "2023-03-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        68
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:13509780604611f468648bcb",
+      "kickoff": "2023-03-15T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        82
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:55efd9add6fc2e76d756ba20",
+      "kickoff": "2023-03-15T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:cce8a6b95c367c8db87949fe",
+      "kickoff": "2023-03-18T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        86
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6e1756f6bce46f04adf6b524",
+      "kickoff": "2023-03-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        69,
+        83
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:088107bd3dc6b14882fc05dc",
+      "kickoff": "2023-03-19T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        57,
+        87
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:73122dbeb99f7b5718e1f4b3",
+      "kickoff": "2023-03-19T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        36,
+        43
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:07808b52c807b6a813bce531",
+      "kickoff": "2023-03-19T15:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        88
+      ],
+      "first_goal_minute": "88",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0c451b2bce67a29e5b282363",
+      "kickoff": "2023-03-31T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        18,
+        38,
+        66,
+        75
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b64d0f551d89d171885192bd",
+      "kickoff": "2023-04-01T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78,
+        82,
+        85,
+        95
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:a4af648ff20d4bbf29d2da74",
+      "kickoff": "2023-04-01T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        28
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:9f8f129ed12178594970d538",
+      "kickoff": "2023-04-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        56,
+        59,
+        73
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:dad6f1403f182e863f3f468c",
+      "kickoff": "2023-04-02T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:361b9783678fa31557dc41b5",
+      "kickoff": "2023-04-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        31,
+        32,
+        61,
+        68,
+        89
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:7073bf228818d5933d0ba9dd",
+      "kickoff": "2023-04-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c2b3e5a863bdd778b310794f",
+      "kickoff": "2023-04-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        56,
+        60,
+        85
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:232f7c1cd61cc29d6c38cb5b",
+      "kickoff": "2023-04-05T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0464fa2ed7caf41598820662",
+      "kickoff": "2023-04-05T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        72
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:7f5c1a7c1adc2a3dec273988",
+      "kickoff": "2023-04-08T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:980690f9e6e97d2b4638a93a",
+      "kickoff": "2023-04-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d3bf67eae5b3ebc4b04b2dcd",
+      "kickoff": "2023-04-09T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0bc2353ca649f41bfaac0172",
+      "kickoff": "2023-04-09T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        8
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:993c2fb80c1a74c4aeffb372",
+      "kickoff": "2023-04-09T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        28
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b09d598f0160e64d61c3c640",
+      "kickoff": "2023-04-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        92
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:ffd421751656ed08f2e242b9",
+      "kickoff": "2023-04-15T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:82055274957023bfcc6ea42a",
+      "kickoff": "2023-04-15T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        78
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:795a78a2d5a023ffb7487b40",
+      "kickoff": "2023-04-15T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        44,
+        52,
+        73
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e44e22be438b40545ff7b406",
+      "kickoff": "2023-04-16T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d3c5e1ac4eb1a575b788c436",
+      "kickoff": "2023-04-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        45
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f0c53eda0a5a0f9246e5033b",
+      "kickoff": "2023-04-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:12bfdfe48403a60ba916e154",
+      "kickoff": "2023-04-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        75,
+        85
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:5950c9e7aa212a6bdebb0d09",
+      "kickoff": "2023-04-19T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        65,
+        74,
+        78,
+        84
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:cddd050c2057fc8503b0646e",
+      "kickoff": "2023-04-19T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        77
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:5fd8fe56767d5c4e0f452320",
+      "kickoff": "2023-04-22T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        78
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d97f20c4d439b99785fc5313",
+      "kickoff": "2023-04-23T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        93
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:733fafa7e0970701318b86e8",
+      "kickoff": "2023-04-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        86
+      ],
+      "first_goal_minute": "86",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:dfdc781134e770c1794155d5",
+      "kickoff": "2023-04-23T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        50,
+        79,
+        92
+      ],
+      "first_goal_minute": "50",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:4aa41ac67663a51e42e19969",
+      "kickoff": "2023-04-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        72
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6ed29c763e4d52a3b0f2dab8",
+      "kickoff": "2023-04-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        33,
+        35,
+        60,
+        74,
+        88
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0f4b9aa83cb0ec822524394d",
+      "kickoff": "2023-04-29T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        53,
+        55,
+        92
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:3d722105e7c52f91b98054e9",
+      "kickoff": "2023-04-29T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        35,
+        50,
+        95
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c3c0778a2c6b655641ec1d52",
+      "kickoff": "2023-04-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        53
+      ],
+      "first_goal_minute": "53",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:babed9c6de42083820f480c2",
+      "kickoff": "2023-04-30T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73,
+        83
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0f82ebec5c3d34b0e1956cd4",
+      "kickoff": "2023-05-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        67
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0f0d616f9dffe9b6d3f3123d",
+      "kickoff": "2023-05-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        22
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:9c5c72bb1c837dd9e685c50c",
+      "kickoff": "2023-05-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        35,
+        48
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f04c5f3c8d720ae54b1b0b69",
+      "kickoff": "2023-05-03T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        77
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:3520113da4bcfcb4003339a8",
+      "kickoff": "2023-05-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:af84fb10e0c171f9706d7ad4",
+      "kickoff": "2023-05-12T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        42,
+        43,
+        45,
+        56
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:1d37607efe54c362f9abf89b",
+      "kickoff": "2023-05-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        54,
+        66,
+        80,
+        87
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:110151d94e0fdeb86fecfc1a",
+      "kickoff": "2023-05-13T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:036c5a6d6e0405d9d58f017c",
+      "kickoff": "2023-05-14T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        58,
+        89
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:ed55768de1dff6a1a73ded74",
+      "kickoff": "2023-05-14T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        74,
+        92
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:862973780776c07516d28f57",
+      "kickoff": "2023-05-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        39,
+        45,
+        67,
+        85
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:719ca62446aa8e987ab3c986",
+      "kickoff": "2023-05-20T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        59,
+        84
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c3f3f0980ada8e2317e36148",
+      "kickoff": "2023-05-20T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:ce18cf0497c92508d127d463",
+      "kickoff": "2023-05-21T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        84,
+        96
+      ],
+      "first_goal_minute": "84",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:ffcadaefae27c78cbfcd572c",
+      "kickoff": "2023-05-21T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:202c7742f0197ce7b33e16de",
+      "kickoff": "2023-05-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:4999f61816eb4282aac4f73e",
+      "kickoff": "2023-05-27T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        62
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d4cf896b5fcfeb8825bedd70",
+      "kickoff": "2023-05-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        40,
+        58,
+        71
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e1d2a3522eb2d6f2a4e51351",
+      "kickoff": "2023-05-28T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:73363e2cbdee6c8940a72db6",
+      "kickoff": "2023-05-28T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        75,
+        97
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f86c0605de11443c3a8439e4",
+      "kickoff": "2023-06-02T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d8498b1b48fdc9dc12b6d77d",
+      "kickoff": "2023-06-03T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        82,
+        86
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:88f64e43eba48da613cb3692",
+      "kickoff": "2023-06-03T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        75,
+        84
+      ],
+      "first_goal_minute": "75",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c5156f3e8540e0e645899037",
+      "kickoff": "2023-06-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        32
+      ],
+      "first_goal_minute": "32",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:3cc230521a76936c0856cf5d",
+      "kickoff": "2023-06-04T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        26,
+        28,
+        83
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:8e0e5b93996fcad0a62dc1d3",
+      "kickoff": "2023-06-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        4
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b120487ac1a4460b2450750f",
+      "kickoff": "2023-06-06T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        26
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c2039d8501b52cd155c4702a",
+      "kickoff": "2023-06-07T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59,
+        78
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:7f224d38a86b39e3b389733c",
+      "kickoff": "2023-06-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:544b573d6facc1f7d906bf16",
+      "kickoff": "2023-06-07T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        90
+      ],
+      "first_goal_minute": "90",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:3e1ef0505028c23f5a1b15e1",
+      "kickoff": "2023-06-10T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:641892317e20e400a6ede527",
+      "kickoff": "2023-06-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        39,
+        66
+      ],
+      "first_goal_minute": "39",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:3c55aa154a95ad35dd611be5",
+      "kickoff": "2023-06-11T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:de8360ead8d2c2de14f6f62b",
+      "kickoff": "2023-06-11T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        46,
+        63,
+        93
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:51a0062bcff0271f20117593",
+      "kickoff": "2023-06-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        66,
+        77
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:8dfe73a787d1840d4612c8b9",
+      "kickoff": "2023-06-22T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93,
+        97
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:aeca9469d24645a4bee0c25c",
+      "kickoff": "2023-06-24T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:bad333ecb0bfac03c98df6f8",
+      "kickoff": "2023-06-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        64
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:77aaf621786da21a74be5cb8",
+      "kickoff": "2023-06-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:597dbc745d876a90eabcbd94",
+      "kickoff": "2023-06-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        31,
+        45,
+        58,
+        65,
+        83,
+        85
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c47636544e637b1a364b3466",
+      "kickoff": "2023-06-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        48,
+        67,
+        86
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:538f0d64ef0daa8546da9fb3",
+      "kickoff": "2023-06-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:33f9ebc3abf1d969b0399880",
+      "kickoff": "2023-07-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        57,
+        85
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:4951be39e43f2c70d0c7ac8b",
+      "kickoff": "2023-07-02T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        25,
+        31,
+        71,
+        79
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:5de54b29fded09cba9e43f51",
+      "kickoff": "2023-07-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        47,
+        68,
+        84,
+        91
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c24b81766e17ee45cccf81d3",
+      "kickoff": "2023-07-02T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:38817d72dbecedded466d78e",
+      "kickoff": "2023-07-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        49,
+        90
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:2fc169de333cb21bd19dc22b",
+      "kickoff": "2023-07-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        53,
+        92
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:73a783e3a4268d20a96c206d",
+      "kickoff": "2023-07-08T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        83,
+        84
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:fc740557a4f5e9e899717da1",
+      "kickoff": "2023-07-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        38,
+        87,
+        90,
+        95
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:07a1b543f335a5b5908c6d28",
+      "kickoff": "2023-07-09T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        93
+      ],
+      "first_goal_minute": "93",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:70cde2ffc5ff990d8396b68d",
+      "kickoff": "2023-07-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f088c96de782541702476f13",
+      "kickoff": "2023-07-16T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        34,
+        35,
+        43
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:13877cde74592dccd86d132d",
+      "kickoff": "2023-07-18T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        63
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:85c3398e35dcfa2ed54f4b08",
+      "kickoff": "2023-07-21T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52,
+        62,
+        65,
+        76
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6784eb2ffa686c7645199316",
+      "kickoff": "2023-07-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83,
+        96
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e00b2363fb4c7396d1671acc",
+      "kickoff": "2023-07-23T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        41,
+        44,
+        96
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:641bcaef14670385d86a065e",
+      "kickoff": "2023-07-24T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        73,
+        80
+      ],
+      "first_goal_minute": "73",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6e1bddd8620804eff932e3ca",
+      "kickoff": "2023-07-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        40,
+        85
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b7e1bd056fe970376d44ba09",
+      "kickoff": "2023-07-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        82,
+        86
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:4f10af7c82e871c96de5e543",
+      "kickoff": "2023-07-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        37
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:235cf38f8513c3406d79ac75",
+      "kickoff": "2023-07-30T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:4319ae78f0db2ef299d4255a",
+      "kickoff": "2023-07-30T18:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        33,
+        68
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:31b766dae6991bece6c8f73c",
+      "kickoff": "2023-08-04T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        68,
+        95
+      ],
+      "first_goal_minute": "68",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6b7f9c94232d933fad54c39a",
+      "kickoff": "2023-08-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:bf12d0d223999e46a99b3f14",
+      "kickoff": "2023-08-06T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:d2c84a034a96cd2af2075488",
+      "kickoff": "2023-08-06T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:2704aa58731950d9953e1df8",
+      "kickoff": "2023-08-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        53,
+        59,
+        89
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:1782981fde799270eee4b0dc",
+      "kickoff": "2023-08-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:19d7f5f9506ec7f923d3629a",
+      "kickoff": "2023-08-11T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e920480e1e4af99d1355401b",
+      "kickoff": "2023-08-13T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        69
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0f71b2d1cb30570d797c5d7e",
+      "kickoff": "2023-08-13T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        14,
+        26,
+        46,
+        48
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c0b6018cfc6c0a2b889e60d2",
+      "kickoff": "2023-08-13T17:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        20,
+        32,
+        69
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b179e7ed913b770ec585b45b",
+      "kickoff": "2023-08-18T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        84,
+        93
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b45183cf6416e0feb729bc13",
+      "kickoff": "2023-08-19T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        65,
+        94
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:54ad9e7c2f79f3d17e2ebca6",
+      "kickoff": "2023-08-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        76
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:c629104bbace649a6e229de6",
+      "kickoff": "2023-08-20T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        67,
+        72
+      ],
+      "first_goal_minute": "67",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:a74e4f970fb7e890ef633239",
+      "kickoff": "2023-08-20T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        61
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e341c32299f5a4ac5f25f448",
+      "kickoff": "2023-08-25T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        70
+      ],
+      "first_goal_minute": "70",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f21da8455270f0dc5fd556e9",
+      "kickoff": "2023-08-26T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        12,
+        25,
+        56,
+        61,
+        81,
+        84,
+        93
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f7e3fcb5e2b86b315ba86f83",
+      "kickoff": "2023-08-26T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        50,
+        87
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f76b9ed972f0ca463bf75f7f",
+      "kickoff": "2023-08-27T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        82
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:e5da418e116d6caf1704e377",
+      "kickoff": "2023-08-27T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        34,
+        62,
+        64,
+        88
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:dd279772208bbbb20859399c",
+      "kickoff": "2023-09-02T10:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        28,
+        82
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:6daf772820cc685655530dbc",
+      "kickoff": "2023-09-02T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        51
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:5e53834bece0be6d1a01abb1",
+      "kickoff": "2023-09-02T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        52
+      ],
+      "first_goal_minute": "52",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:416a0f9ca8785e964c5abe9b",
+      "kickoff": "2023-09-03T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        99
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:19f35d2c7dc76f509affa62f",
+      "kickoff": "2023-09-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:97fc8f0a2014127c2134e604",
+      "kickoff": "2023-09-16T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:1d448fafc918e8420f0bc8ef",
+      "kickoff": "2023-09-16T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        94
+      ],
+      "first_goal_minute": "94",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:46ad68099e44d72cdf6f2d33",
+      "kickoff": "2023-09-17T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        77
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:50531536cd86d27825389408",
+      "kickoff": "2023-09-17T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 6
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        14,
+        18,
+        49,
+        58,
+        61,
+        64,
+        84
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f7df1aed695c4169984ce60f",
+      "kickoff": "2023-09-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:011563728dca785940f899c3",
+      "kickoff": "2023-09-23T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        87
+      ],
+      "first_goal_minute": "87",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:01922b501e72010d510d9f87",
+      "kickoff": "2023-09-23T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        21,
+        35,
+        38
+      ],
+      "first_goal_minute": "21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:9f61909d8decb9117f442d60",
+      "kickoff": "2023-09-24T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        49,
+        59,
+        91
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:57dd90a6f291d59d3dfaf03c",
+      "kickoff": "2023-09-24T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        75
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:54288cdb1b246ebe8c492dd3",
+      "kickoff": "2023-09-28T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        66
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:770a36ffe62560d703007844",
+      "kickoff": "2023-09-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:2fae807895a3852fc969ba55",
+      "kickoff": "2023-09-30T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        93
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:778279ad9c7ba49e89a29f7a",
+      "kickoff": "2023-09-30T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:b93763cbc9117fa19154fa71",
+      "kickoff": "2023-10-07T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        40,
+        53,
+        61
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f4461ba43528eed8273b98ca",
+      "kickoff": "2023-10-07T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:cbc56aae7948ebde38c8d3f5",
+      "kickoff": "2023-10-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        51,
+        72,
+        86,
+        87,
+        95
+      ],
+      "first_goal_minute": "51",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:829a7a31b126c4cc214f60bd",
+      "kickoff": "2023-10-08T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:9c89de80b37cb797cd6d2e7b",
+      "kickoff": "2023-10-08T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        86
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:8136960fe020e2fcdf145d66",
+      "kickoff": "2023-10-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        22,
+        48,
+        51
+      ],
+      "first_goal_minute": "22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:38dbfad0a8d549f8adb1b2a8",
+      "kickoff": "2023-10-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:86558f1766eca79869613b7c",
+      "kickoff": "2023-10-21T12:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        91
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:f292b30defad77fbae45e89c",
+      "kickoff": "2023-10-21T14:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        45,
+        56,
+        85
+      ],
+      "first_goal_minute": "45",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:11a677b70308ca6ba20048a4",
+      "kickoff": "2023-10-22T14:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        37,
+        63,
+        75,
+        87
+      ],
+      "first_goal_minute": "37",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:88e561314ef52a7c73af8ab1",
+      "kickoff": "2023-10-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66,
+        82
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:10bc5d23b528d0177c79c0bf",
+      "kickoff": "2023-10-25T15:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        74,
+        93
+      ],
+      "first_goal_minute": "74",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:67df47c60fe036bfb84bc1db",
+      "kickoff": "2023-10-29T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        48,
+        84,
+        92
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0169e3a260c3e8870758a371",
+      "kickoff": "2023-10-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        63
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0fc67cfcc62ea2018835acee",
+      "kickoff": "2023-11-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "away_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        83
+      ],
+      "first_goal_minute": "83",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:51fefcf43d54461f853ea53a",
+      "kickoff": "2023-11-04T11:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "away_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        23,
+        45,
+        47,
+        65,
+        80
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:7f643f0df82aa94a841e735d",
+      "kickoff": "2023-11-04T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "away_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        82
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:51fcf1edc5012808833db19a",
+      "kickoff": "2023-11-05T13:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "away_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        64,
+        89
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:12a7d8962f19188896418160",
+      "kickoff": "2023-11-05T15:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "away_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        47,
+        82,
+        96
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:0834e78081e10ca4bec36a68",
+      "kickoff": "2023-11-12T12:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 900401279569770188,
+        "name": "FK Panevezys"
+      },
+      "away_team": {
+        "id": 902705567459734761,
+        "name": "Dziugas Telsiai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:272313e2a632369489cca110",
+      "kickoff": "2023-11-12T12:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 349764891825263847,
+        "name": "Kauno Zalgiris"
+      },
+      "away_team": {
+        "id": 532782858878352420,
+        "name": "Hegelmann"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        30,
+        55,
+        63,
+        71,
+        95
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:2b5c475c2b5f6ba10d9fd872",
+      "kickoff": "2023-11-12T12:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 643114375948376948,
+        "name": "Zalgiris"
+      },
+      "away_team": {
+        "id": 609571408990661419,
+        "name": "Dainava Alytus"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        28
+      ],
+      "first_goal_minute": "28",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:326905157ecfb7a8b496b569",
+      "kickoff": "2023-11-12T12:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 239429299529845681,
+        "name": "Suduva"
+      },
+      "away_team": {
+        "id": 469550919803198737,
+        "name": "Riteriai"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        66,
+        83
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:lt:2023:705e3040a279db2285aa4d6f",
+      "kickoff": "2023-11-12T12:55:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "A Lyga",
+      "league_shortcut": "lt",
+      "association_code": "LT",
+      "season": 2023,
+      "home_team": {
+        "id": 613113559186159363,
+        "name": "Siauliai FA"
+      },
+      "away_team": {
+        "id": 754970126298053231,
+        "name": "Banga"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        40,
+        54
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2023
+}

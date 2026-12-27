@@ -1,0 +1,33 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "NGA_PREMIER",
+  "season": 2023,
+  "league": "Nigeria Premier Football League",
+  "retrieved_at_utc": "2026-12-27T23:31:57.445744+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2023-24_ng1.txt",
+  "license": "Public Domain",
+  "match_count": 0,
+  "completed_count": 0,
+  "goal_timeline_complete_count": 0,
+  "matches": [],
+  "limitations": [
+    "Kickoff time is day-level or unverified local clock; T-10 is not eligible.",
+    "Goal events are retained only when scorer-minute data reconciles with the full-time score.",
+    "Team identities are competition-scoped name keys, not provider-native IDs.",
+    "No xG, shot denominators, lineups, injury, coach or bench data."
+  ],
+  "schema": "AMD274-OPENFOOTBALL-WORLD-TXT-1",
+  "competition_id": "NGA_PREMIER",
+  "competition_name": "Nigeria Premier Football League",
+  "provider_season": "2023-24",
+  "source_provider": "OpenFootballWorldTXT",
+  "source_license": "Public Domain",
+  "source_attribution": "OpenFootball world (public-domain football results)",
+  "source_path": "africa/nigeria/2023-24_ng1.txt",
+  "source_file_sha256": "540bfd0138b971936efc0cca94ef8190d88c1cdb691e1248b421e6122c9a4008",
+  "snapshot_match_count": 0,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
+}

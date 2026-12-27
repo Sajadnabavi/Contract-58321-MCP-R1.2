@@ -1,0 +1,5131 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "duplicate_conflict_rows_excluded": 0,
+  "association_code": "AT",
+  "retrieved_at_utc": "2026-12-27T23:40:29.133073+00:00",
+  "license": "CC-BY-4.0",
+  "source_url": "https://www.football-charts.com/dataset",
+  "doi": "10.5281/zenodo.23348754",
+  "match_count": 132,
+  "matches": [
+    {
+      "match_id": "europe:at:2024:ccd51a964254e08dcd98ed22",
+      "kickoff": "2024-08-02T18:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        6,
+        10,
+        18,
+        46
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:0fb111d7b9ecf03f284242c3",
+      "kickoff": "2024-08-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        57,
+        61
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8abf49a9179319e86140b5ce",
+      "kickoff": "2024-08-03T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        74,
+        82
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f1c4631a9d292a90b00fd96d",
+      "kickoff": "2024-08-03T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        21,
+        23,
+        78,
+        82
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:c2754ae437f4eefddfb803d0",
+      "kickoff": "2024-08-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        30
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d80b73d9b4013b98f8fe0b1a",
+      "kickoff": "2024-08-04T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        79
+      ],
+      "first_goal_minute": "79",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:4c1a69be9633882c6993f40e",
+      "kickoff": "2024-08-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        27,
+        69
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:888cb28af2841d6b3b8b913f",
+      "kickoff": "2024-08-10T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:fbbca913861c4c780ee355fd",
+      "kickoff": "2024-08-10T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        15,
+        34,
+        64,
+        73,
+        78
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:579011915901e1c0d7e0b447",
+      "kickoff": "2024-08-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        87
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:73f39659bacad0c0ac30b02f",
+      "kickoff": "2024-08-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        18
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e4238241f5da2dc868f40054",
+      "kickoff": "2024-08-11T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        26,
+        70,
+        93,
+        96
+      ],
+      "first_goal_minute": "26",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1cb4ca4201c4b7fe04b007f2",
+      "kickoff": "2024-08-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        71,
+        98
+      ],
+      "first_goal_minute": "71",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5fc03a5f083421eabd9c9705",
+      "kickoff": "2024-08-17T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        41,
+        60,
+        73
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:64f55a9a0b4ee6824ac85351",
+      "kickoff": "2024-08-17T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        64
+      ],
+      "first_goal_minute": "64",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1de1fc54b98b67c27608ae54",
+      "kickoff": "2024-08-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        42,
+        67
+      ],
+      "first_goal_minute": "42",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:65cb8b78924f7ea20a450bbd",
+      "kickoff": "2024-08-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        51
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:b9920eb4631821eb1acee42c",
+      "kickoff": "2024-08-18T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        28
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:9728623b0a6700ab88883fed",
+      "kickoff": "2024-08-24T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        66
+      ],
+      "first_goal_minute": "66",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:4bf88947e4bd24f085a5f875",
+      "kickoff": "2024-08-24T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        78,
+        87
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:0675d8bb300942d3af6b02a4",
+      "kickoff": "2024-08-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        29,
+        60
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6a7a13fc6ac246bcba94c723",
+      "kickoff": "2024-08-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        35,
+        60,
+        65,
+        73,
+        81,
+        82
+      ],
+      "first_goal_minute": "35",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:b95767b7866ba8830520c895",
+      "kickoff": "2024-08-25T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        21,
+        87
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:87bd954be5f59e204864091b",
+      "kickoff": "2024-08-31T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        13,
+        47,
+        82,
+        90
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:aef816e6f8897b7595843b72",
+      "kickoff": "2024-08-31T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        58
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:97c94215eadf6548c9d610a1",
+      "kickoff": "2024-08-31T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        38,
+        44,
+        66,
+        76,
+        94
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:634c5300c14c076587f000c4",
+      "kickoff": "2024-09-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        30,
+        48,
+        51,
+        85,
+        92
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:80b0eb60a766340b1ecdcea0",
+      "kickoff": "2024-09-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        26
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:efdfc72548db0a7c1ac90fa6",
+      "kickoff": "2024-09-01T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        19,
+        37,
+        48,
+        60
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d2f6a4470f64427bdd6cf29b",
+      "kickoff": "2024-09-14T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        51
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8945d049412fe6067c15dc65",
+      "kickoff": "2024-09-14T17:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        16
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:89d87fb7de25053d2e7500b7",
+      "kickoff": "2024-09-15T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        4,
+        20
+      ],
+      "first_goal_minute": "4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:40bbd51685a1c0058f2adb91",
+      "kickoff": "2024-09-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        14,
+        22,
+        30,
+        51,
+        64,
+        95
+      ],
+      "first_goal_minute": "14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5141ab2fa55604930d654cf9",
+      "kickoff": "2024-09-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        69,
+        78,
+        96
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:964b3617fbc7c15a5e22ab43",
+      "kickoff": "2024-09-21T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        47
+      ],
+      "first_goal_minute": "47",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:b058bedee83f4af071d1e2a2",
+      "kickoff": "2024-09-22T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f2d0140404fd49b34fa87951",
+      "kickoff": "2024-09-22T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        72,
+        95
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:ac90a0938fa1d7661b1c7b28",
+      "kickoff": "2024-09-22T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        45,
+        60
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1cf68c772b76b2b0f597a991",
+      "kickoff": "2024-09-25T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        41,
+        60,
+        74
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e948c62051f706517a2c5239",
+      "kickoff": "2024-09-26T16:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        89
+      ],
+      "first_goal_minute": "89",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8db02d25a12b701194ba2d94",
+      "kickoff": "2024-09-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        88
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d7a3f712c454a0c3f4690466",
+      "kickoff": "2024-09-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        33,
+        71
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e05a909af7bcc83e89008d00",
+      "kickoff": "2024-09-28T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        27,
+        46
+      ],
+      "first_goal_minute": "27",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6ee69c34ce2631e8da2e8f6e",
+      "kickoff": "2024-09-29T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        68
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f380691b0664d09a8208f038",
+      "kickoff": "2024-09-29T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        48,
+        69,
+        70,
+        93
+      ],
+      "first_goal_minute": "48",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:2f171f3c4316c754bb5918e4",
+      "kickoff": "2024-09-29T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        34
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:3dfe3a865785c3c541e032f1",
+      "kickoff": "2024-10-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        51,
+        70
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d6168006eb33694d926da51d",
+      "kickoff": "2024-10-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        83
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f285502c24eae1b1d996786c",
+      "kickoff": "2024-10-05T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        56,
+        67,
+        71,
+        93
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:bd40ae9364f4c6c981462ecc",
+      "kickoff": "2024-10-06T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        25,
+        56,
+        70,
+        89
+      ],
+      "first_goal_minute": "25",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:c19911b15eb563d2d9e1732b",
+      "kickoff": "2024-10-06T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:65fefc8a5bbe96104889a74c",
+      "kickoff": "2024-10-06T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        30,
+        51,
+        62,
+        76
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5a358e3fd7e2584a8ab71edd",
+      "kickoff": "2024-10-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        59,
+        84,
+        87
+      ],
+      "first_goal_minute": "59",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5bbc6b8a3dc17439efadc339",
+      "kickoff": "2024-10-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8dda5e12deb4eef24147b42f",
+      "kickoff": "2024-10-19T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        40,
+        50,
+        54,
+        56,
+        64,
+        79
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:907ac8ca38124d822b9d0f5e",
+      "kickoff": "2024-10-20T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        40,
+        87
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:c14c7f9178baed8a9db93241",
+      "kickoff": "2024-10-20T12:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:443dd70fb4b32b016f33669f",
+      "kickoff": "2024-10-20T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        21,
+        84
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:a0ef6b9fc3b8e4c817444224",
+      "kickoff": "2024-10-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        55,
+        63,
+        73
+      ],
+      "first_goal_minute": "55",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:c097433a6fffc0ed18cd2317",
+      "kickoff": "2024-10-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        6,
+        50,
+        87
+      ],
+      "first_goal_minute": "6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d8829e81ba91549dd2f9d4fb",
+      "kickoff": "2024-10-26T15:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        19,
+        24,
+        51,
+        72
+      ],
+      "first_goal_minute": "19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1ed0f320d8cd0bc97ebab6dd",
+      "kickoff": "2024-10-27T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        93
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:282752f6ef2a960538385de6",
+      "kickoff": "2024-10-27T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e3c684e757e025561b561a6e",
+      "kickoff": "2024-10-27T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        33,
+        59,
+        84
+      ],
+      "first_goal_minute": "33",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:20f68f7d30dafa26e7e81c89",
+      "kickoff": "2024-11-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:37011f98b80c06e876c24749",
+      "kickoff": "2024-11-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        48
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:ff57aa18d9da24c7a0a8422e",
+      "kickoff": "2024-11-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        82,
+        90
+      ],
+      "first_goal_minute": "82",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5331074b709f0ddbfb73358d",
+      "kickoff": "2024-11-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e80be1d500730bd882d9f50f",
+      "kickoff": "2024-11-03T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        23,
+        70
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f3334226b063a2e56e6efc1d",
+      "kickoff": "2024-11-03T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        52,
+        60
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:aab40effdc7993f8616982c6",
+      "kickoff": "2024-11-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:b0b3f7857272af57a6cbd5ad",
+      "kickoff": "2024-11-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        56,
+        92
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d0de8533c080859c76a8782b",
+      "kickoff": "2024-11-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        60,
+        76
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6d6db4cde7a5af663d114eec",
+      "kickoff": "2024-11-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        65,
+        90,
+        94
+      ],
+      "first_goal_minute": "65",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8aec8318abf741f98680c764",
+      "kickoff": "2024-11-10T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        58
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8bcf8de8123acf3e737fa42d",
+      "kickoff": "2024-11-10T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        23
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:40da5cfa646b418af9db0a5b",
+      "kickoff": "2024-11-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        62,
+        73,
+        88
+      ],
+      "first_goal_minute": "62",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:633a85ab4885c9cb0d573910",
+      "kickoff": "2024-11-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:825033203da86898fa4be775",
+      "kickoff": "2024-11-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        32,
+        38,
+        40,
+        55,
+        65,
+        91
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:078b632d56cc6db3da1914b6",
+      "kickoff": "2024-11-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77,
+        86
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f1d93ac447190ede1d8d8777",
+      "kickoff": "2024-11-24T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        41,
+        48
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:fecbef4ae3f7412ba6300f8f",
+      "kickoff": "2024-11-24T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        77
+      ],
+      "first_goal_minute": "77",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:07849a03d3ba53e4f17c7d8b",
+      "kickoff": "2024-11-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        44,
+        70
+      ],
+      "first_goal_minute": "44",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:18eca19faf5bd998ccf250af",
+      "kickoff": "2024-11-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        46,
+        88
+      ],
+      "first_goal_minute": "46",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8903754c7a476fe8e946019c",
+      "kickoff": "2024-11-30T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        11,
+        36,
+        80,
+        83,
+        92,
+        98
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:3e64f99e66927a0751982802",
+      "kickoff": "2024-12-01T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        60
+      ],
+      "first_goal_minute": "60",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:7bc935ebab6ca2f7daaada9a",
+      "kickoff": "2024-12-01T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7,
+        87,
+        94
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:eb085549a0d523c6479959bf",
+      "kickoff": "2024-12-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        20,
+        48,
+        72,
+        78
+      ],
+      "first_goal_minute": "20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:bbe2b171428d77354aee5ce2",
+      "kickoff": "2024-12-04T19:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        36,
+        51,
+        75
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d056f4b33f781a57da2533f5",
+      "kickoff": "2024-12-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        43,
+        48,
+        50
+      ],
+      "first_goal_minute": "43",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d1c4533f23dfa1b347b300b4",
+      "kickoff": "2024-12-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        34,
+        48,
+        56,
+        74
+      ],
+      "first_goal_minute": "34",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:ec9eb900f70dbf883d37a741",
+      "kickoff": "2024-12-07T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        80,
+        85
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:4fc4b7b3d21d1cf1bfb4e3e7",
+      "kickoff": "2024-12-08T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        39,
+        67
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:96d0eb1f0c7beaebda7bae0d",
+      "kickoff": "2024-12-08T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        60,
+        84
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1ca89e5170ec2b39e25155b0",
+      "kickoff": "2024-12-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        64,
+        76
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:a32126a4875b243cb129e087",
+      "kickoff": "2024-12-14T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        40,
+        44,
+        73
+      ],
+      "first_goal_minute": "40",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d3f077b51699d93d426b9a7a",
+      "kickoff": "2025-02-07T19:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        29,
+        37,
+        60,
+        74
+      ],
+      "first_goal_minute": "29",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:aaf39925e1d5153863342d2a",
+      "kickoff": "2025-02-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        38,
+        73,
+        85,
+        93
+      ],
+      "first_goal_minute": "38",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e484ad86e689368d8aa68057",
+      "kickoff": "2025-02-08T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        61,
+        75,
+        81
+      ],
+      "first_goal_minute": "61",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:37ac548ec819fc827691a726",
+      "kickoff": "2025-02-09T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:959a82b14a1e5a97978e4fbb",
+      "kickoff": "2025-02-09T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:59a62b101e9e544dfcc81659",
+      "kickoff": "2025-02-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:51d19292cc3ec8a40fb12f23",
+      "kickoff": "2025-02-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        58,
+        68,
+        72
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5e7f6cab1d11299500f6771c",
+      "kickoff": "2025-02-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        2,
+        53
+      ],
+      "first_goal_minute": "2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:e75d33087f24775b55db8c1f",
+      "kickoff": "2025-02-15T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        17,
+        23,
+        83
+      ],
+      "first_goal_minute": "17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5b91bb703fe58cdac52b43d1",
+      "kickoff": "2025-02-16T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        69,
+        85
+      ],
+      "first_goal_minute": "69",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:ffa8692602114cd8b4c42840",
+      "kickoff": "2025-02-16T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1f82bfaff9491ba9299c7f91",
+      "kickoff": "2025-02-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        30,
+        41,
+        47
+      ],
+      "first_goal_minute": "30",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:1cce0ca3d76f1805313a46b4",
+      "kickoff": "2025-02-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        12,
+        60,
+        62,
+        73,
+        78,
+        94
+      ],
+      "first_goal_minute": "12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6b352562e2da4c40f5fdd89c",
+      "kickoff": "2025-02-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        9,
+        24,
+        65,
+        84,
+        91,
+        99
+      ],
+      "first_goal_minute": "9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:b251b5e1ff26eeb98a8a1c5c",
+      "kickoff": "2025-02-22T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        7
+      ],
+      "first_goal_minute": "7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8a96a4fdb3dd86ef9a9ef72d",
+      "kickoff": "2025-02-23T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        18,
+        43,
+        83
+      ],
+      "first_goal_minute": "18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:a6bb8562992bb6f06915de57",
+      "kickoff": "2025-02-23T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "first_goal_minute": null,
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:8e8717b61a716d7cdd1e1660",
+      "kickoff": "2025-02-23T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        78,
+        90
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:37b697d6e65b7f237e508a32",
+      "kickoff": "2025-03-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        56,
+        62,
+        91
+      ],
+      "first_goal_minute": "56",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:60d0a9fe39132cd39d8e438d",
+      "kickoff": "2025-03-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        77,
+        95
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6e2e6370f8b98c678f53ec35",
+      "kickoff": "2025-03-01T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        8,
+        56,
+        68,
+        78,
+        95
+      ],
+      "first_goal_minute": "8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:00b2411a0beefe0508f405a6",
+      "kickoff": "2025-03-02T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        3,
+        14,
+        61
+      ],
+      "first_goal_minute": "3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:ed7b43f3b3693d243b553ab2",
+      "kickoff": "2025-03-02T13:30:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        1,
+        30,
+        92
+      ],
+      "first_goal_minute": "1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5637a6c256dcb4731c166420",
+      "kickoff": "2025-03-02T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        10,
+        72,
+        84,
+        87
+      ],
+      "first_goal_minute": "10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:2e3c65b3f5b54ccf58293c76",
+      "kickoff": "2025-03-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "away_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        15,
+        20
+      ],
+      "first_goal_minute": "15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:3e6950bf6504068a06e55b9a",
+      "kickoff": "2025-03-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "away_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        11,
+        80
+      ],
+      "first_goal_minute": "11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:64bc44aba7f5231733c49fbe",
+      "kickoff": "2025-03-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        24,
+        42,
+        94
+      ],
+      "first_goal_minute": "24",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:6f1de2379a2a3a5de153aca6",
+      "kickoff": "2025-03-09T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        36,
+        71,
+        87
+      ],
+      "first_goal_minute": "36",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:d782bae16b6f9b42c68509e9",
+      "kickoff": "2025-03-09T16:15:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        78,
+        86,
+        92
+      ],
+      "first_goal_minute": "78",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:9e381aaccf9e3ed5d3807240",
+      "kickoff": "2025-03-09T16:45:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "away_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        49,
+        74,
+        84
+      ],
+      "first_goal_minute": "49",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:0df413a2813ec5f5a0de4598",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 861545161678827497,
+        "name": "BW Linz"
+      },
+      "away_team": {
+        "id": 507075238055586830,
+        "name": "Hartberg"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [
+        16,
+        40,
+        48,
+        70,
+        86
+      ],
+      "first_goal_minute": "16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:5b932ae21c5da527851073b9",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1139324978108272056,
+        "name": "A. Klagenfurt"
+      },
+      "away_team": {
+        "id": 307281699819409595,
+        "name": "Altach"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [
+        5,
+        11,
+        14,
+        95
+      ],
+      "first_goal_minute": "5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:964f99d2c018a3950dd32507",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 1144825967416080693,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 273029927513864953,
+        "name": "LASK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        31,
+        50,
+        77,
+        83,
+        85,
+        96
+      ],
+      "first_goal_minute": "31",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:a8cdaaa0ba3c5cdd88f73324",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 196774193657420270,
+        "name": "Tirol"
+      },
+      "away_team": {
+        "id": 947864885976724214,
+        "name": "Austria Vienna"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        57,
+        81
+      ],
+      "first_goal_minute": "57",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:c05c77fee4b0d06fc08ad10b",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 702163489966482662,
+        "name": "Salzburg"
+      },
+      "away_team": {
+        "id": 148388780813256148,
+        "name": "Wolfsberger AC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        13
+      ],
+      "first_goal_minute": "13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    },
+    {
+      "match_id": "europe:at:2024:f5f4d290b18292c4b3c302a8",
+      "kickoff": "2025-03-16T16:00:00+00:00",
+      "kickoff_precision": "UTC",
+      "timezone_verified": true,
+      "t10_eligible": false,
+      "league": "Bundesliga",
+      "league_shortcut": "at",
+      "association_code": "AT",
+      "season": 2024,
+      "home_team": {
+        "id": 34542564342992681,
+        "name": "SK Rapid"
+      },
+      "away_team": {
+        "id": 996766595843680073,
+        "name": "Grazer AK"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [
+        23,
+        32,
+        44
+      ],
+      "first_goal_minute": "23",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "FootballChartsOpenDataset",
+      "source_license": "CC-BY-4.0",
+      "source_url": "https://www.football-charts.com/dataset"
+    }
+  ],
+  "limitations": [
+    "Historical snapshot only; no upcoming fixtures or live T-10 capture",
+    "Goal minutes are present but goal-side attribution is not; score-state event metrics remain UNKNOWN",
+    "No xG, shot denominators, player lineups, absences or coach event data in this open file"
+  ],
+  "season": 2024
+}

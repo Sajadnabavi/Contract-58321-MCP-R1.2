@@ -114,16 +114,18 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
-    assert got["forecast_classes"]["run1_selected_class"] == "1"
+    assert got["forecast_classes"]["diagnostic_run1_selected_class"] == "1"
+    assert got["forecast_classes"]["run1_selected_class"] == "BLOCKED_NOT_CALIBRATED"
     assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
     assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
-    assert got["forecast_classes"]["run2l_selected_class"] == "X"
+    assert got["forecast_classes"]["diagnostic_run2l_hard_zero_conditional_selected_class"] == "X"
+    assert got["forecast_classes"]["run2l_selected_class"] == "BLOCKED_NOT_CALIBRATED"
     assert got["forecast_classes"]["candidate_union_diagnostic"] == ["1", "X"]
     assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
     assert got["amd269_dna"]["run1_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
     assert got["amd269_dna"]["run2l_numeric_mapping"]["status"] == "BLOCKED_NO_VALIDATED_COEFFICIENTS"
-    assert got["amd270_draw_state"]["status"] == "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES"
-    assert got["amd270_draw_state"]["forecast_effect_status"] == "NOT_APPLIED"
+    assert got["amd270_draw_state"]["status"] == "PARTIAL_GOAL_TIMELINE_FEATURES_WITH_CHANCE_METRICS_UNKNOWN"
+    assert got["amd270_draw_state"]["forecast_effect_status"] == "NOT_APPLIED_NO_VALIDATED_COEFFICIENTS"
 
 
 def test_openligadb_rejects_snapshot_outside_strict_t10_window():

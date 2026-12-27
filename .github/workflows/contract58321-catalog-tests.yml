@@ -1,0 +1,104 @@
+name: Contract 58321 Competition Catalog Tests
+
+on:
+  pull_request:
+    paths:
+      - "contract58321_build/contract58321_competition_catalog.py"
+      - "contract58321_build/test_contract58321_competition_catalog.py"
+      - "contract58321_build/multi_region_competition_sources.py"
+      - "contract58321_build/test_multi_region_competition_sources.py"
+      - "contract58321_build/build_multi_region_registry.py"
+      - "contract58321_build/test_build_multi_region_registry.py"
+      - "contract58321_build/football_charts_competition_dataset.py"
+      - "contract58321_build/test_football_charts_competition_dataset.py"
+      - "contract58321_build/openfootball_global_dataset.py"
+      - "contract58321_build/test_openfootball_global_dataset.py"
+      - "contract58321_build/openfootball_world_competitions.py"
+      - "contract58321_build/test_openfootball_world_competitions.py"
+      - "contract58321_build/openfootball_europe_txt.py"
+      - "contract58321_build/historical_evidence_merge.py"
+      - "contract58321_build/test_historical_evidence_merge.py"
+      - "contract58321_build/contract58321_chronological_calibration.py"
+      - "contract58321_build/test_contract58321_chronological_calibration.py"
+      - "contract58321_build/run_amd274_global_training.py"
+      - "contract58321_build/AMD274_GLOBAL_COMPETITION_CATALOG.md"
+      - ".github/workflows/contract58321-catalog-tests.yml"
+  push:
+    branches:
+      - main
+      - amd272-strength-draw-root-correction
+    paths:
+      - "contract58321_build/contract58321_competition_catalog.py"
+      - "contract58321_build/test_contract58321_competition_catalog.py"
+      - "contract58321_build/multi_region_competition_sources.py"
+      - "contract58321_build/test_multi_region_competition_sources.py"
+      - "contract58321_build/build_multi_region_registry.py"
+      - "contract58321_build/test_build_multi_region_registry.py"
+      - "contract58321_build/football_charts_competition_dataset.py"
+      - "contract58321_build/test_football_charts_competition_dataset.py"
+      - "contract58321_build/openfootball_global_dataset.py"
+      - "contract58321_build/test_openfootball_global_dataset.py"
+      - "contract58321_build/openfootball_world_competitions.py"
+      - "contract58321_build/test_openfootball_world_competitions.py"
+      - "contract58321_build/openfootball_europe_txt.py"
+      - "contract58321_build/historical_evidence_merge.py"
+      - "contract58321_build/test_historical_evidence_merge.py"
+      - "contract58321_build/contract58321_chronological_calibration.py"
+      - "contract58321_build/test_contract58321_chronological_calibration.py"
+      - "contract58321_build/run_amd274_global_training.py"
+      - "contract58321_build/AMD274_GLOBAL_COMPETITION_CATALOG.md"
+      - ".github/workflows/contract58321-catalog-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract58321-catalog-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  catalog-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: contract58321_build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install model runtime dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile catalog and source adapters
+        run: >-
+          python -m compileall -q
+          contract58321_competition_catalog.py
+          test_contract58321_competition_catalog.py
+          multi_region_competition_sources.py
+          test_multi_region_competition_sources.py
+          build_multi_region_registry.py
+          test_build_multi_region_registry.py
+          football_charts_competition_dataset.py
+          test_football_charts_competition_dataset.py
+          openfootball_global_dataset.py
+          test_openfootball_global_dataset.py
+          openfootball_world_competitions.py
+          test_openfootball_world_competitions.py
+          openfootball_europe_txt.py
+          historical_evidence_merge.py
+          test_historical_evidence_merge.py
+          contract58321_chronological_calibration.py
+          test_contract58321_chronological_calibration.py
+          run_amd274_global_training.py
+      - name: Run competition and source regression tests
+        run: >-
+          python -m pytest -q
+          test_contract58321_competition_catalog.py
+          test_multi_region_competition_sources.py
+          test_build_multi_region_registry.py
+          test_football_charts_competition_dataset.py
+          test_openfootball_global_dataset.py
+          test_openfootball_world_competitions.py
+          test_historical_evidence_merge.py
+          test_contract58321_chronological_calibration.py

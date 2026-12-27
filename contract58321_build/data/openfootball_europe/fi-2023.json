@@ -1,0 +1,6151 @@
+{
+  "provider": "OpenFootballTXT",
+  "association_code": "FI",
+  "season": 2023,
+  "league": "FI",
+  "retrieved_at_utc": "2026-12-27T23:40:15.870401+00:00",
+  "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt",
+  "license": "Public Domain",
+  "match_count": 167,
+  "completed_count": 165,
+  "goal_timeline_complete_count": 12,
+  "matches": [
+    {
+      "match_id": "europe:fi:2023:7d9aad27675ea9337bf6c3bc",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:5a6f136bbaa44a270b20038e",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e94a8e0c8aa9e3e13d655dd0",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:9663ada1fcbaf79bd6de4f66",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b0be8a5bb3e187dd8ca0a431",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3e6f63f7a3fb437aa5fd9f3a",
+      "kickoff": "2023-04-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a2fa287e046d5821a419e553",
+      "kickoff": "2023-04-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:17f9983b650f9147bf90c360",
+      "kickoff": "2023-04-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fdacc56a1994c8185f7aa503",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "13:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:11cee45831f5a5cdb244936e",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d23085816f2727b36b07ff4f",
+      "kickoff": "2023-04-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d4b40368919436a931e00b36",
+      "kickoff": "2023-04-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:7a426e22d6598d333c3489bc",
+      "kickoff": "2023-04-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fc8718bafb4af16f2da7a523",
+      "kickoff": "2023-04-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:9ed6f1a82634cda9a989d721",
+      "kickoff": "2023-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8147d9f82eba123700ec4a3d",
+      "kickoff": "2023-04-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:38fb1b1ff0620976dcb217f4",
+      "kickoff": "2023-04-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8e6608f4e9f50630c660c181",
+      "kickoff": "2023-07-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:249e30b31dc6be8d2a587fe5",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:934037b408998d6494f4cb0b",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:117815a408e960182a6be8f3",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a05a9564598b1021ad137da7",
+      "kickoff": "2023-04-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:95389539454bef5e533a5c84",
+      "kickoff": "2023-04-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:5cb5e43c1c071a5d2eee0711",
+      "kickoff": "2023-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:39e37346bdf8b401d2f928e5",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:51a762f578c90f76d60ec689",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:38164782536562db4ae1c712",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:1cafa5d17b0eeea90f29b2f9",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:feb67adc639f16c959a290da",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e93f72f805f3744b1f0c7b64",
+      "kickoff": "2023-05-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4c97affc8fd871232fac7da7",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:6acb651e83c86f2f70bd59e9",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e42d8a742960fd6e8735ac2a",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:28d2653e0dd39aa6aad2f7b2",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:7a830ca9469b3e68f33aa60e",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b18debff287290d20dda0bc3",
+      "kickoff": "2023-05-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a191cfbf10e987526431eccb",
+      "kickoff": "2023-05-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:40a5859588ec616a0e9a5267",
+      "kickoff": "2023-05-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:1a77df810841d2b25b0587e3",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3a296040e94c8c3e3feb3efd",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:dc9d08f01a88a4c6876afd61",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:70d30deaa61fa462fd793a99",
+      "kickoff": "2023-05-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 7",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:2bbadca5c8b8313429d968ae",
+      "kickoff": "2023-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0fe2245c13a4f53593296fba",
+      "kickoff": "2023-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d94073c971d52fd6e2f0b322",
+      "kickoff": "2023-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:891300eba2bb35518d2b8184",
+      "kickoff": "2023-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:5f272121a95122f6aefc7b2a",
+      "kickoff": "2023-05-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4efa87bf9464013872b0ea22",
+      "kickoff": "2023-05-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e221a4ae1594796851f2f012",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:93be847f58ca7af1513a7963",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:39bcc488083dbe75f1408719",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:5fa7dd0b4cea3f318629082b",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0e70984bad11ce8d68015e20",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:f09019dee0138bc88e444cc7",
+      "kickoff": "2023-06-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:10e80ef07adaed713efc8751",
+      "kickoff": "2023-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:5f90cbb1197030aa57954a5a",
+      "kickoff": "2023-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d01deda2fca82f21e9d35014",
+      "kickoff": "2023-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d86264c82600e151bd7a6552",
+      "kickoff": "2023-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:7cdb00d70effeb67dd8cba09",
+      "kickoff": "2023-06-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:24455be30832ab415dd9cabb",
+      "kickoff": "2023-06-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:15",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:01374423a1da5adf80ed1f67",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e209e37a3aa9c2807722d0b6",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:ec85ee132af738d93f7d391d",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:254cd0a2eebc459610b48f4f",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:7ba1b11af99d20116f62d807",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:21aba08d864e6d37ca136cf5",
+      "kickoff": "2023-06-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0fc6446673db0bca5dda66e5",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0b00c5f849b12f69dd1e2f8e",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:1658f0f393eb8646052beb22",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:dec9a6b200cfd0a237ece011",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:c9d54d8080945c1542411a90",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:dc496e37838c8b1c322b56b4",
+      "kickoff": "2023-06-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3e9de22d412bc4653d19f3de",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:98792c946ba1b3fcd65d5bb0",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a47d996dc3f5561e987ca44e",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8dcb29ed3a7c10eedf99c08c",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:2b7e45caf3f553f7699c027b",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:ddf24530473a510126ab9f75",
+      "kickoff": "2023-07-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:c157bd83111f789b6e454029",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3b0ae3842d10304cb8d2baa9",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:bb3d38836c86f7796832c871",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:1f24cc490ac48f9cfd3c57fe",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:6e18dd4ce3ad64e7aafbde54",
+      "kickoff": "2023-07-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:09d085997f5318a91a46947c",
+      "kickoff": "2023-07-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:9787b62fa9e830600038a9ff",
+      "kickoff": "2023-05-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:1d7c089dcb12f8e66cdcf8f0",
+      "kickoff": "2023-05-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b7c253670e6b119c7b4ca0d4",
+      "kickoff": "2023-07-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:96c4e0b9137c9959da9d6ef8",
+      "kickoff": "2023-07-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:ec72a5ef0bca60ea4e00810a",
+      "kickoff": "2023-07-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fe90205746fa124fcf5762d6",
+      "kickoff": "2023-07-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:9f9585a237f436f2e5a93f0f",
+      "kickoff": "2023-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:16798b437967043c42b92f43",
+      "kickoff": "2023-07-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:7707e77fb1eb1e9864e4d4d4",
+      "kickoff": "2023-07-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4d513562a9b1825b7520e266",
+      "kickoff": "2023-07-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:90e71b115bb4cbd169ffa1a6",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4c0461fc9a538c0c2c90889c",
+      "kickoff": "2023-07-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 16",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:88eadf956aa59c08f1c37765",
+      "kickoff": "2023-07-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:9879216994cf9bbda270c5aa",
+      "kickoff": "2023-07-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d07b6c29860cd8bdc22fbe52",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b3b74bee110e14c2c425c9b7",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:040fbec6f54873d2907a092f",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8067b62402dc5231b02162c0",
+      "kickoff": "2023-07-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 17",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d44f912e7e656e17deb2fcf2",
+      "kickoff": "2023-05-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:6e6c7265d0a685c3d0b57722",
+      "kickoff": "2023-08-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:6ebdb71aa3139e1bd8e5dcf4",
+      "kickoff": "2023-08-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d18d86096b50596be2aad665",
+      "kickoff": "2023-08-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:155b61e07948048ed4dab328",
+      "kickoff": "2023-08-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:181c4604e313d1bdac0efe4e",
+      "kickoff": "2023-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 18",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4caf35750f39ad0f74d47e1f",
+      "kickoff": "2023-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:262768cb540cd3a92373b2fc",
+      "kickoff": "2023-08-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:090d48b25b0c1b15d4e08e64",
+      "kickoff": "2023-08-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:48a2863c7f820b5162d58103",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e165dc24b9ffeb56f7007daa",
+      "kickoff": "2023-08-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:add37cd34343b51ff03ca8ac",
+      "kickoff": "2023-08-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 19",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:f8887d40686ca24e93d41e9e",
+      "kickoff": "2023-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:71b3b25724f06088821d7e41",
+      "kickoff": "2023-08-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:c5e2a677a9166f6fb0e976c0",
+      "kickoff": "2023-08-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3692661d32536c0256a82ca4",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8b29c9e9549552366221ca0d",
+      "kickoff": "2023-08-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fdc25f314ef5b30799629890",
+      "kickoff": "2023-08-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 20",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:50d25abd26cbe5079c70f623",
+      "kickoff": "2023-08-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:24c605e9c92ce0244471d6d0",
+      "kickoff": "2023-08-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:3e3e07215e9c0e688bdc2435",
+      "kickoff": "2023-08-26T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:26234f6eb114752cc704ecd4",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:13e15cec2e88b69e4ac5d7f3",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:2dd85f33931387ff880992a8",
+      "kickoff": "2023-08-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 21",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:ea76e8ec7a35820b3a0f0ec3",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0a2167a61010113fd9199db2",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:2590dc1684fdbc68d09cf245",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:59715e70d1bc2d5fe96d7c39",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4af6a4e7d0fe3abae2e636e7",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:c4792d60af6aef97ca575b5a",
+      "kickoff": "2023-09-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Matchday 22",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:0a26551088db59fcad43fbb0",
+      "kickoff": "2023-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8f3168daad4ba715dbc3fe73",
+      "kickoff": "2023-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:6ea9c3df687f08e0f9576e14",
+      "kickoff": "2023-09-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e66f1c44396f17b48de44e10",
+      "kickoff": "2023-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d8f1fb2f7fa26b1e54178c34",
+      "kickoff": "2023-09-23T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "14:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a9226d4ed82ed863aef77fb4",
+      "kickoff": "2023-09-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:78ed0d1e09ffbd475e98b085",
+      "kickoff": "2023-09-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:a676cbf434334b70fc5737de",
+      "kickoff": "2023-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:ec326f6f5859172bf35a3eb2",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:68cc66bdb04ec553ca1a930a",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "away_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b4cbf814ccf2e3a59c9e18ab",
+      "kickoff": "2023-10-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:72dbfcf46d9499ba93b6445f",
+      "kickoff": "2023-10-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:8d5c46df6fb3ebeaf142cb1b",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1111786713523917679,
+        "name": "HJK Helsinki"
+      },
+      "away_team": {
+        "id": 1081683855258781483,
+        "name": "Kuopion PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d93c3ce4326d972e49980701",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 878186377093862179,
+        "name": "Inter Turku"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:80065c0df1e3b88511f4d86f",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Championship, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:df0a6b5b1e25275f249b0e15",
+      "kickoff": "2023-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 557650800280251404,
+        "name": "Inter Turku              4-2 pen. 0-0 a.e.t. (0-0)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:20ea6d159f57a8e195cf393c",
+      "kickoff": "2023-10-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1152094647203342668,
+        "name": "SJK Seinäjoki"
+      },
+      "away_team": {
+        "id": 619814843824624677,
+        "name": "AC Oulu                  4-5 pen. 2-2 a.e.t. (2-2, 2-1)"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:e34f8ed7c447c3412a5f60c5",
+      "kickoff": "2023-10-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Round 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:41647e216d6b57a7be414e25",
+      "kickoff": "2023-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "away_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:32db330c6d5e66c6790b7146",
+      "kickoff": "2023-11-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 646278875289530960,
+        "name": "Vaasan PS"
+      },
+      "away_team": {
+        "id": 528073835716470670,
+        "name": "FC Honka"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "ECL Playoff, Final",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:07cef5e49d7c24daf1055a3e",
+      "kickoff": "2023-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:b1cd786c515c851ae87dc7fb",
+      "kickoff": "2023-09-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4936773e703c4bfb72f8c1de",
+      "kickoff": "2023-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4173b538c42586474f808d35",
+      "kickoff": "2023-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:d1b0415b8965986d4f235ab3",
+      "kickoff": "2023-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:61e04d6320dc342c91d703e6",
+      "kickoff": "2023-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:30",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fa294b3ee9992d23093c4b39",
+      "kickoff": "2023-09-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:4e29e5b4c756a3856370b38a",
+      "kickoff": "2023-09-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:fa7b8d07bbf90a84a05cb62a",
+      "kickoff": "2023-10-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "16:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:060405ed41dee8f0c5747347",
+      "kickoff": "2023-10-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "away_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:bda56f8b70365b3fdac5c6d4",
+      "kickoff": "2023-10-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "away_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:61498bd9893de38b51bfc589",
+      "kickoff": "2023-10-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "away_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "COMPLETE",
+      "stage": "Relegation, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:632dae7bdfd95461c2e21b95",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "15:00",
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 647070404248923365,
+        "name": "KTP"
+      },
+      "away_team": {
+        "id": 968344607681218503,
+        "name": "IFK Mariehamn"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:685daa149eb4e883aac4aefc",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 1067295608314162201,
+        "name": "FC Lahti"
+      },
+      "away_team": {
+        "id": 941921610816292176,
+        "name": "Ilves Tampere"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    },
+    {
+      "match_id": "europe:fi:2023:cf2920d24d0d6b6f19e4f6cb",
+      "kickoff": "2023-10-21T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "FI",
+      "league_shortcut": "fi",
+      "association_code": "FI",
+      "season": 2023,
+      "home_team": {
+        "id": 461661653027740660,
+        "name": "AC Oulu"
+      },
+      "away_team": {
+        "id": 231562493636591022,
+        "name": "Haka Valkeakoski"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Relegation, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/europe/master/finland/2023_fi1.txt"
+    }
+  ],
+  "limitations": [
+    "Kickoff time is local source time and timezone is not verified; chronology is day-level only.",
+    "Goal events are used only when scorer minutes reconcile exactly with full-time score.",
+    "No shot/chance denominators, xG, lineups, player absences or coach event data."
+  ],
+  "source_sha256": "00eae83ab22adc0aa3aacb69f9b700923b337a408fd13afff3d3a7cb321c217e"
+}
