@@ -1,0 +1,51 @@
+name: Contract 58321 European Free API Acquisition
+
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "No-key results requests (maximum 24; one additional catalogue request)"
+        required: false
+        default: "24"
+  schedule:
+    - cron: "15 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contract58321-european-free-api-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire next free European league batch (no API key)
+        run: |
+          BUDGET="${{ inputs.budget || '24' }}"
+          python contract58321_build/football_charts_api_free.py \
+            --catalog contract58321_build/data/uefa_top_flights.json \
+            --data-dir contract58321_build/data \
+            --progress contract58321_build/data/football_charts_api_progress.json \
+            --budget "$BUDGET"
+      - name: Commit acquired data and progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contract58321_build/data/football_charts_api
+          git add contract58321_build/data/football_charts_api_progress.json
+          if git diff --cached --quiet; then
+            echo "No new league data or progress changes."
+            exit 0
+          fi
+          git commit -m "AMD273: acquire next free European league results batch [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"
