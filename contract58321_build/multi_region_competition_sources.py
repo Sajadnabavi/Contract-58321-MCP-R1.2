@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -18,7 +19,9 @@ from pathlib import Path
 from typing import Any, Mapping
 
 BASE = "https://api.football-charts.com/api/v1"
-DAILY_LIMIT = 25
+API_KEY = os.getenv("FOOTBALL_CHARTS_API_KEY")
+DAILY_LIMIT = 100 if API_KEY else 25
+PER_MINUTE_LIMIT = 60 if API_KEY else 20
 USER_AGENT = "Contract58321-AMD274-GlobalCompetitions/1.1"
 COUNTRY_NAMES = {
     "Türkiye": ["Turkey", "Türkiye"],
@@ -29,9 +32,10 @@ COUNTRY_NAMES = {
 
 
 def _get(url: str) -> Any:
-    request = urllib.request.Request(
-        url, headers={"Accept": "application/json", "User-Agent": USER_AGENT}
-    )
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
+    if API_KEY:
+        headers["Authorization"] = f"Bearer {API_KEY}"
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             if response.status != 200:
@@ -174,6 +178,7 @@ def _normalize(
             "league": entry.get("name"),
             "provider_league_id": entry.get("league"),
             "season": year,
+            "provider_season": str(season),
             "home_team": {"id": internal_team_key(home), "name": home},
             "away_team": {"id": internal_team_key(away), "name": away},
             "team_identity_status": "NAME_DERIVED_COMPETITION_SCOPED_INTERNAL_KEY_NOT_CANONICAL",
@@ -199,6 +204,7 @@ def _normalize(
         "competition_id": competition_id,
         "competition_name": competition.get("name"),
         "season": year,
+        "provider_season": str(season),
         "source_provider": "FootballChartsAPI",
         "source_url": payload.get("source_url") or entry.get("url"),
         "api_request_url": f"{BASE}/leagues/{entry.get('league')}/results/?season={season}",
@@ -248,16 +254,17 @@ def acquire_batch(
             continue
         seasons = set()
         for value in candidate.get("seasons", []):
-            year = _season_year(value.get("season") if isinstance(value, dict) else value)
-            if year is not None:
-                seasons.add(year)
-        for year in sorted(seasons, reverse=True):
-            key = f"{competition_id}:{year}"
+            season_value = value.get("season") if isinstance(value, dict) else value
+            season_text = str(season_value)
+            if _season_year(season_text) is not None:
+                seasons.add(season_text)
+        for season_text in sorted(seasons, key=lambda value: (_season_year(value) or 0, value), reverse=True):
+            key = f"{competition_id}:{season_text}"
             previous = completed.get(key, {})
             if previous.get("status") == "ACQUIRED" and previous.get("match_count", 0) > 0:
                 continue
-            queue.append((competition_id, candidate, str(year), key))
-    queue.sort(key=lambda row: (row[0], -int(row[2])))
+            queue.append((competition_id, candidate, season_text, key))
+    queue.sort(key=lambda row: (row[0], -(_season_year(row[2]) or 0), row[2]))
 
     result_budget = min(DAILY_LIMIT - 1, budget, max(0, remaining_today - 1))
     attempted = []
@@ -290,7 +297,7 @@ def acquire_batch(
                 "status": "ERROR", "error": str(exc),
             })
         usage[today] = int(usage.get(today, 0)) + 1
-        time.sleep(3.1)
+        time.sleep(60 / PER_MINUTE_LIMIT + 0.1)
 
     progress.update({
         "completed": completed,
@@ -298,6 +305,8 @@ def acquire_batch(
         "discovery": discovery,
         "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         "daily_limit": DAILY_LIMIT,
+        "per_minute_limit": PER_MINUTE_LIMIT,
+        "authentication_mode": "FREE_API_KEY" if API_KEY else "NO_KEY",
         "daily_requests_used_today": usage[today],
         "max_result_requests_per_run": 24,
     })
