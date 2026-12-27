@@ -235,10 +235,10 @@ def test_football_data_provider_returns_explicit_partial_status_without_unbound_
     retrieved = "2027-01-10T18:00:00+00:00"
     rows = [{"goals_for": 2, "goals_against": 1, "match_id": i,
              "venue": "home", "date": f"2027-01-0{i}T12:00:00+00:00",
-             "opponent": f"Opponent {i}"} for i in range(1, 7)]
+             "opponent": f"Opponent {i}"} for i in range(6, 0, -1)]
     away_rows = [{"goals_for": 1, "goals_against": 2, "match_id": i+10,
                   "venue": "away", "date": f"2027-01-0{i}T12:00:00+00:00",
-                  "opponent": f"Opponent {i}"} for i in range(1, 7)]
+                  "opponent": f"Opponent {i}"} for i in range(6, 0, -1)]
     def team_payload(team_id, selected):
         return {"all_recent": selected, "home_recent": selected if team_id == 10 else [],
                 "away_recent": selected if team_id == 20 else [],
