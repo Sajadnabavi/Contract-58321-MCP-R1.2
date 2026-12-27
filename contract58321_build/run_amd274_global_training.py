@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -208,7 +210,23 @@ def main() -> None:
         previous_stamp = str(previous.get("generated_at_utc") or "legacy").replace(":", "").replace("-", "")
         history_path = data_dir / "amd274" / "history" / f"{previous_stamp}.json"
         if not history_path.exists():
-            write_json(history_path, previous)
+            repo_root = Path(__file__).resolve().parents[1]
+            try:
+                source_commit = subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=repo_root, text=True
+                ).strip()
+            except Exception:
+                source_commit = "UNKNOWN_GIT_COMMIT"
+            source_sha256 = hashlib.sha256(target.read_bytes()).hexdigest()
+            write_json(history_path, {
+                "schema": "AMD274-DIAGNOSTIC-HISTORY-POINTER-1",
+                "generated_at_utc": previous.get("generated_at_utc"),
+                "source_commit": source_commit,
+                "source_path": "contract58321_build/data/amd274/global-training-diagnostics.json",
+                "source_file_sha256": source_sha256,
+                "release_authorized": False,
+                "note": "The exact prior report remains available at source_commit:source_path in Git history.",
+            })
     write_json(target, output)
 
     print(json.dumps({
