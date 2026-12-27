@@ -73,3 +73,19 @@ def test_source_mapping_covers_all_55_uefa_associations():
     assert "BA" not in available and "LI" not in available
     liechtenstein=next(row for row in catalog["associations"] if row["association_code"]=="LI")
     assert liechtenstein.get("domestic_league_status")=="NO_DOMESTIC_LEAGUE"
+
+
+
+def test_openfootball_txt_accepts_date_lines_with_time_timezone_and_venue_metadata():
+    source="""= France | Ligue 1 2025/26
+▪ Regular Season - 1
+Fri Aug 15 20:45 UTC+2 @ Roazhon Park, Rennes, Att: 28360
+  Rennes v Olympique Marseille 1-0 (0-0)
+     (Ludovic Blas 90+1')
+"""
+    got=parse_football_txt(source,"FR","2025-26","https://source.example/fr1-full.txt")
+    match=got["matches"][0]
+    assert match["kickoff"]=="2025-08-15T00:00:00Z"
+    assert match["local_kickoff_time"]=="20:45"
+    assert match["goal_timeline_status"]=="COMPLETE"
+    assert match["goals"]==[{"matchMinute":91,"scoreTeam1":1,"scoreTeam2":0}]
