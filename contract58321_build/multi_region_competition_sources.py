@@ -261,7 +261,12 @@ def acquire_batch(
         for season_text in sorted(seasons, key=lambda value: (_season_year(value) or 0, value), reverse=True):
             key = f"{competition_id}:{season_text}"
             previous = completed.get(key, {})
-            if previous.get("status") == "ACQUIRED" and previous.get("match_count", 0) > 0:
+            previous_file = Path(str(previous.get("file") or ""))
+            if (
+                previous.get("status") == "ACQUIRED"
+                and previous.get("match_count", 0) > 0
+                and previous_file.exists()
+            ):
                 continue
             queue.append((competition_id, candidate, season_text, key))
     queue.sort(key=lambda row: (row[0], -(_season_year(row[2]) or 0), row[2]))
