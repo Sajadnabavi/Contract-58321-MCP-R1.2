@@ -1,0 +1,2749 @@
+{
+  "schema": "AMD274-OPENFOOTBALL-COMPETITION-SEASON-1",
+  "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+  "competition_name": "Austrian domestic cup competitions",
+  "provider_season": "2020-21",
+  "season": 2020,
+  "source_provider": "OpenFootballJSON",
+  "source_license": "Public Domain",
+  "source_attribution": "OpenFootball football.json (public-domain dataset)",
+  "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+  "source_path": "2020-21/at.cup.json",
+  "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc",
+  "retrieved_at_utc": "2026-12-27T22:43:42.367124+00:00",
+  "source_row_count": 62,
+  "match_count": 62,
+  "finished_count": 62,
+  "rejected_rows": {
+    "invalid_date": 0,
+    "invalid_teams": 0,
+    "invalid_score": 0
+  },
+  "matches": [
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:51d94380f9b28486c489f452",
+      "source_row_index": 0,
+      "source_row_sha256": "3dcb451a9d56d9162066922fce27964f7b9524839628819fb01d0b512f7542e2",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 895890725292753662,
+        "name": "SC Neusiedl/See 1919"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:77e79377893539522298a325",
+      "source_row_index": 1,
+      "source_row_sha256": "2c7edeefd0feaae982e807ba12317afd181e407d09ce46e3de5de0d6275cad25",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 113905279564450560,
+        "name": "WSC Hertha"
+      },
+      "away_team": {
+        "id": 4023370770562052,
+        "name": "FC Admira Wacker"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:088bb101e8b124ed452e88cb",
+      "source_row_index": 2,
+      "source_row_sha256": "03d8df84a86bdd03f72a266894071ad37fd3d458712ec0dfd77b074d8fbcb471",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
+      },
+      "away_team": {
+        "id": 1015048931959890996,
+        "name": "ATSV Stadl-Paura"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:d599fc5fcb7ef9aa0b63fb19",
+      "source_row_index": 3,
+      "source_row_sha256": "7aad77f21135f715a448516d534c0f0f35f4f2810a44d956b07a0b34c4b298d2",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 804762980552900688,
+        "name": "SV Grödig"
+      },
+      "away_team": {
+        "id": 343695493345802631,
+        "name": "SKU Amstetten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:95e96d6d121ce0a4ff93dd57",
+      "source_row_index": 4,
+      "source_row_sha256": "b51a3c22d41536c7aeef44fe47f434b0f640b1232af3114cbfe09c5eda04cd8c",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 450950407615496725,
+        "name": "SK Treibach"
+      },
+      "away_team": {
+        "id": 24792963746039825,
+        "name": "SV Horn"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:185d690f181b1b864a693cf3",
+      "source_row_index": 5,
+      "source_row_sha256": "68ad7329eb9dbbbc40c28baad9ad80e6dd85c0323fd53560086ebce034bc0bdc",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 741463669649443576,
+        "name": "FC Gleisdorf 09"
+      },
+      "away_team": {
+        "id": 614994804098265660,
+        "name": "SV Ried"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:50c63ec3cb6c90d66b7f18f8",
+      "source_row_index": 6,
+      "source_row_sha256": "4eed3a71d666a120aba2b3e330b4ae3f596dc172688e76763a24ea5db4803dff",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 842828287872894765,
+        "name": "First Vienna FC"
+      },
+      "away_team": {
+        "id": 594684045271871089,
+        "name": "FC Marchfeld Donauauen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:edec919ec622bcfaf2bea2d7",
+      "source_row_index": 7,
+      "source_row_sha256": "cfcea97564ee3c0030c12b7dded20fc1b3747e93dbf302ab69709b61309a3801",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 156952653000671650,
+        "name": "SV Wörgl"
+      },
+      "away_team": {
+        "id": 1107914718213301298,
+        "name": "Union Vöcklamarkt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:b6e4e943b582dce675fa11e7",
+      "source_row_index": 8,
+      "source_row_sha256": "0fe5065674e5c08a6e169db9417e1df1e85c657d84f8b9c4bd271df7bf55b641",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
+      },
+      "away_team": {
+        "id": 1058807453982514804,
+        "name": "USK Maximarkt Anif"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:d82e5be0015105ebe460fabd",
+      "source_row_index": 9,
+      "source_row_sha256": "2d9642f9ce79a8755400fda5518d02841226159a777301c9876f3c29054985b7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-28",
+      "kickoff": "2020-08-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 405739931038914022,
+        "name": "SV Innsbruck"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 8,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:361fc6a22846338095f974d7",
+      "source_row_index": 10,
+      "source_row_sha256": "c1f52209ee345e5d85384d79115839a3be5416c5cb6698d301826e03d30f5b6a",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 339878834879494470,
+        "name": "ATSV Wolfsberg"
+      },
+      "away_team": {
+        "id": 243617835299176543,
+        "name": "SKN St. Pölten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:46ae97b3653a84679212cdb3",
+      "source_row_index": 11,
+      "source_row_sha256": "45e4d79a67103c999ea426d3e6a86be562e0e0bca143774e494012f043c5b78d",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 720005797253341819,
+        "name": "FC Dornbirn"
+      },
+      "away_team": {
+        "id": 56351108881649190,
+        "name": "USV Allerheiligen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:cf0eaf6144075fe9689896eb",
+      "source_row_index": 12,
+      "source_row_sha256": "cb437d9f1d8d87d78edc5aacae8994d104875869519dafa0ba89ee16fca4a91b",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 496209131603063628,
+        "name": "Floridsdorfer AC"
+      },
+      "away_team": {
+        "id": 604663064590959890,
+        "name": "ASV Draßburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:0369c2e2485e346215cf1468",
+      "source_row_index": 13,
+      "source_row_sha256": "8b94a497b0febf050934f569985484f6c7fb2601fda234c186f0cd9c8b3adbda",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 962797383900455532,
+        "name": "ASV Schrems"
+      },
+      "away_team": {
+        "id": 117111182893209150,
+        "name": "FC Wacker Innsbruck"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:63c64acedd45933193deedde",
+      "source_row_index": 14,
+      "source_row_sha256": "e2f12929ad1e7078083b651d833657bca30a6f2d0f1de6fb366fe3b916c8e903",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 8489514505483257,
+        "name": "Austria Lustenau"
+      },
+      "away_team": {
+        "id": 442084418939280058,
+        "name": "SV Stripfing/Weiden"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:35d4bcfb692a0df20508db5c",
+      "source_row_index": 15,
+      "source_row_sha256": "a3407b971b5728a6ee1a44ec0907292b61398f183203e122311d6c7b99fe306f",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 947174641349552756,
+        "name": "TuS Bad Gleichenberg"
+      },
+      "away_team": {
+        "id": 1145779769086631408,
+        "name": "SV Lafnitz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:132e1efbc4e82d559b6869d4",
+      "source_row_index": 16,
+      "source_row_sha256": "fa76240f6765d007e2d7240a6fd52faf0f088baa6f2079a671e00ab65ca493b0",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 11012814637828208,
+        "name": "WSG Tirol"
+      },
+      "away_team": {
+        "id": 1074345934925922650,
+        "name": "USV St. Anna"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:1b20d742c2961fbd7563d6d4",
+      "source_row_index": 17,
+      "source_row_sha256": "e4d987692ee8cd8e28a420c8589ebabff192138e5d5b7d25c364f93b9900827f",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-29",
+      "kickoff": "2020-08-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 436184161637367829,
+        "name": "ASV Siegendorf"
+      },
+      "away_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:f87a05f3f25e07f856561565",
+      "source_row_index": 18,
+      "source_row_sha256": "b3bbc6c218f501d2ae4bc263b583824802841a701161221060b4aff45f16b52f",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-30",
+      "kickoff": "2020-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 392735242655876969,
+        "name": "Austria Wien"
+      },
+      "away_team": {
+        "id": 804907126777363673,
+        "name": "SC Retz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:4afb226f7a5afdc879de789b",
+      "source_row_index": 19,
+      "source_row_sha256": "5eb817ab26a07ff708d856b7d9eb3a352f9c59f8e036f2670fa61805ea3be074",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-30",
+      "kickoff": "2020-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
+      },
+      "away_team": {
+        "id": 512519754634396181,
+        "name": "TSV St. Johann"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:2ed5b07754b6d2822f569816",
+      "source_row_index": 20,
+      "source_row_sha256": "60d6a5a4fcc15e6a547f17ece8f6c7526b54f3b83c6ec5b62ffcf7d4a607f38e",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-30",
+      "kickoff": "2020-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1012755711128329316,
+        "name": "Grazer AK"
+      },
+      "away_team": {
+        "id": 457747056855913591,
+        "name": "SV Seekirchen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:123dfd61f2d8e435e7826f3f",
+      "source_row_index": 21,
+      "source_row_sha256": "b51199bcc06b86fd8c12db818aa1e1cb57e1c2fbda97626fc5549f031d0b2455",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-30",
+      "kickoff": "2020-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 522258131590448493,
+        "name": "FC Blau Weiß Linz"
+      },
+      "away_team": {
+        "id": 1113518187082327564,
+        "name": "SC Team Wiener Linien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:2d83d964f91f856372ca4d35",
+      "source_row_index": 22,
+      "source_row_sha256": "4d5a007b26b0e7976a9b10eb0b87646cb64859818959b10007dd55a71558f612",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-08-30",
+      "kickoff": "2020-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 565884252104494007,
+        "name": "Dornbirner SV"
+      },
+      "away_team": {
+        "id": 914966746383622683,
+        "name": "TSV Hartberg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 7
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:165875683e87a8603c8d670f",
+      "source_row_index": 23,
+      "source_row_sha256": "9feeb293ad14248d263ade3d86ab6004d7ed7826da045e2a58feeeb90eb7da7f",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-08",
+      "kickoff": "2020-09-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 721532860535001288,
+        "name": "FC Deutschkreutz"
+      },
+      "away_team": {
+        "id": 232274943321367808,
+        "name": "1. Wiener Neustädter SC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:6e884b5f7c9564884707bc91",
+      "source_row_index": 24,
+      "source_row_sha256": "e6b0079ad41c38bff10f2b893fbb911bfded033c9fdbb8e1a06606f80c0d5b58",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-09",
+      "kickoff": "2020-09-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 468915427790257931,
+        "name": "Wiener Sport-Club"
+      },
+      "away_team": {
+        "id": 337424329690833475,
+        "name": "SV St. Jakob/Rosental"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:1ccc67b26825350fc0099950",
+      "source_row_index": 25,
+      "source_row_sha256": "1b4d21d14d5d904a2a4ea5d4c6aeec1d68cc405ed5d6fafebe70002890249f97",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-09",
+      "kickoff": "2020-09-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 692554124506623582,
+        "name": "Vorwärts Steyr"
+      },
+      "away_team": {
+        "id": 673026477942238605,
+        "name": "ASK-BSC Bruck/Leitha"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:7ee6849b41d75a4b2c2d237c",
+      "source_row_index": 26,
+      "source_row_sha256": "d5223250e13568ca4d6d19105c17f06e0feb670fa5af86f47cc45faea95b372a",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-09",
+      "kickoff": "2020-09-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 39190919981492218,
+        "name": "Schwarz-Weiß Bregenz"
+      },
+      "away_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 10
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 8
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:af8e752382cee4c8f51a6873",
+      "source_row_index": 27,
+      "source_row_sha256": "f966ceabb2242a0aef97ddd76aa69d1104d8b14dafd61631eb6c53c56dd19ee4",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-12",
+      "kickoff": "2020-09-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 901079345967510509,
+        "name": "SV Wallern"
+      },
+      "away_team": {
+        "id": 145404627171875828,
+        "name": "SVG Reichenau"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:cb2a35bf9769803fdda76fa4",
+      "source_row_index": 28,
+      "source_row_sha256": "29e7e0fc9ddb2e101c04dda6ce4e12ffce9674986d516583cb89bdac51187ec2",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-16",
+      "kickoff": "2020-09-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 764170662760631393,
+        "name": "Union Gurten"
+      },
+      "away_team": {
+        "id": 1075290607092748754,
+        "name": "SCR Altach"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:87980405b7124e0b9db60c75",
+      "source_row_index": 29,
+      "source_row_sha256": "b93619984cb3b15e9587f42ea7791bb53203dd10315c1eac5243b1a778610069",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-22",
+      "kickoff": "2020-09-22T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 873290319291837050,
+        "name": "SC Weiz"
+      },
+      "away_team": {
+        "id": 162061960626366905,
+        "name": "AS Koma Elektra"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:2559890fc09baf8c48d1d043",
+      "source_row_index": 30,
+      "source_row_sha256": "521ae0b694f64d4f0fe39ed1510807248bdd036440e1793ef1f3fa632b2e6fd4",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-09-30",
+      "kickoff": "2020-09-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 711529513107424485,
+        "name": "SC Schwaz"
+      },
+      "away_team": {
+        "id": 607400666914528628,
+        "name": "VfB Hohenems"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 1",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:1753a378c2c44c0cfe4f7202",
+      "source_row_index": 31,
+      "source_row_sha256": "e6172b98b831899febb66613554273fdf554c78222b8d42b33ee0c4737746c90",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-16",
+      "kickoff": "2020-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 4023370770562052,
+        "name": "FC Admira Wacker"
+      },
+      "away_team": {
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:9f22cbe0cdfeb4e30e6de43a",
+      "source_row_index": 32,
+      "source_row_sha256": "1ffb3f39d72c16963ffdb5d20635a251015c94ddfdf9867f20c88af2695bc404",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-16",
+      "kickoff": "2020-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 11012814637828208,
+        "name": "WSG Tirol"
+      },
+      "away_team": {
+        "id": 496209131603063628,
+        "name": "Floridsdorfer AC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:d8638aa7ac76b725587fc4b8",
+      "source_row_index": 33,
+      "source_row_sha256": "2f49242c711bbb09942df9e217bb7bdbf257a8875af7418b54b62ebc1b7a6cb0",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-16",
+      "kickoff": "2020-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1145779769086631408,
+        "name": "SV Lafnitz"
+      },
+      "away_team": {
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:7ffc87fcda548d7e7622a116",
+      "source_row_index": 34,
+      "source_row_sha256": "88ddb32174ed1df03e0c5123c649610e1fd598c7af0bb484a68e43601f98dedf",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-16",
+      "kickoff": "2020-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 24792963746039825,
+        "name": "SV Horn"
+      },
+      "away_team": {
+        "id": 162061960626366905,
+        "name": "AS Koma Elektra"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:c69a654c1cb83c9087becdeb",
+      "source_row_index": 35,
+      "source_row_sha256": "e2a68c1bf9125f0d8714bd0dba95d2c6aad3bf80082beaa0835d5e7d70b25436",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-16",
+      "kickoff": "2020-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 468915427790257931,
+        "name": "Wiener Sport-Club"
+      },
+      "away_team": {
+        "id": 392735242655876969,
+        "name": "Austria Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:e814bb55d66360a0e8d7230d",
+      "source_row_index": 36,
+      "source_row_sha256": "fd15090ec3ddc84c7714bea0fbc580cab6e2cd9411d99ebc7b9b92fd04a533d4",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 243617835299176543,
+        "name": "SKN St. Pölten"
+      },
+      "away_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:737aef9cbebe0856893e5df9",
+      "source_row_index": 37,
+      "source_row_sha256": "8b1224f863311d3334235443ef64f5051755736387e5d5fc7d87b6fed4356104",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 665379775631054605,
+        "name": "ASKÖ Gmünd"
+      },
+      "away_team": {
+        "id": 914966746383622683,
+        "name": "TSV Hartberg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:a80fd33b1447f116672a049b",
+      "source_row_index": 38,
+      "source_row_sha256": "a5cd31a99e401d830fc9f6f24737571bcd26fa71db5d77e8a9cb164d3a4b0726",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 607400666914528628,
+        "name": "VfB Hohenems"
+      },
+      "away_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:14bdc0428843b1a28de4fda8",
+      "source_row_index": 39,
+      "source_row_sha256": "b23e29cbf6a1640c4ff7320cbb79a01bf8b13afe3a763956f597c05b2bd64ebc",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 117111182893209150,
+        "name": "FC Wacker Innsbruck"
+      },
+      "away_team": {
+        "id": 442084418939280058,
+        "name": "SV Stripfing/Weiden"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:f65e1ef89646c1c805343afd",
+      "source_row_index": 40,
+      "source_row_sha256": "b143f92671dbb99d0e6c91677c69948203e8dae7ec8c2d71ae86d3a96852184d",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 1075290607092748754,
+        "name": "SCR Altach"
+      },
+      "away_team": {
+        "id": 457747056855913591,
+        "name": "SV Seekirchen"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 7,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:4cdd81f55b844bc6cd124950",
+      "source_row_index": 41,
+      "source_row_sha256": "60eb6702d020370ee82b26150fa8a7a7145f439b1d9c758169cec8f88a72b47e",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 232274943321367808,
+        "name": "1. Wiener Neustädter SC"
+      },
+      "away_team": {
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 5
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:fa8aacdc4ec89085ec5d3563",
+      "source_row_index": 42,
+      "source_row_sha256": "f5a182279915074268cb2cf6a4fb9883fc94a3672ca0c4a40c6273d1fabbc987",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 156952653000671650,
+        "name": "SV Wörgl"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:0cb797cd62db9d414136a249",
+      "source_row_index": 43,
+      "source_row_sha256": "4b577ba4f44357da243b46abf9423cc3e3bfe7b2c6556ce26bd8f81673017364",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-17",
+      "kickoff": "2020-10-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 842828287872894765,
+        "name": "First Vienna FC"
+      },
+      "away_team": {
+        "id": 692554124506623582,
+        "name": "Vorwärts Steyr"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:11499d282892cbb001614542",
+      "source_row_index": 44,
+      "source_row_sha256": "3c53fa3fae9cd1f037253e134f7fbc6e447bb51260c8a62c1a06a35faeefcaab",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-10-18",
+      "kickoff": "2020-10-18T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 614994804098265660,
+        "name": "SV Ried"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:ddefd34c9cb97fcc3bd03b5b",
+      "source_row_index": 45,
+      "source_row_sha256": "491b427697c41962a63b896c67b2dbefbff8ea2986888c6cf15b9f6df9ce0b2d",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-14",
+      "kickoff": "2020-11-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 145404627171875828,
+        "name": "SVG Reichenau"
+      },
+      "away_team": {
+        "id": 522258131590448493,
+        "name": "FC Blau Weiß Linz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:508cf96acd92fd058f37402a",
+      "source_row_index": 46,
+      "source_row_sha256": "25a8c7c60e8c5476e3e12e3e65dba494d30409cbcfb0e6de78ad58e42f8e7d57",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-14",
+      "kickoff": "2020-11-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 496209131603063628,
+        "name": "Floridsdorfer AC"
+      },
+      "away_team": {
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:49e5bf99da718746545c0646",
+      "source_row_index": 47,
+      "source_row_sha256": "59322cbfb7ebfaa27e3228c2c89116f49a6a168edb9a4e8c458cd4258aed41c3",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-14",
+      "kickoff": "2020-11-14T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 56351108881649190,
+        "name": "USV Allerheiligen"
+      },
+      "away_team": {
+        "id": 343695493345802631,
+        "name": "SKU Amstetten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round 2",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:600ef87938a7c2034a4170cf",
+      "source_row_index": 48,
+      "source_row_sha256": "ce46af649421416a87ddc30ab05e60df6d0efc0f54633df0ca8d9836645c43bc",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-24",
+      "kickoff": "2020-11-24T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 117111182893209150,
+        "name": "FC Wacker Innsbruck"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:d978c507cb3b356cc83d6b11",
+      "source_row_index": 49,
+      "source_row_sha256": "3e500dcf82a94bb196357fc42abbf5ade3f261dcd7bad9f7f4e5e9d3eee7aee7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-25",
+      "kickoff": "2020-11-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 392735242655876969,
+        "name": "Austria Wien"
+      },
+      "away_team": {
+        "id": 914966746383622683,
+        "name": "TSV Hartberg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:b96f45c6daac36ede18170c8",
+      "source_row_index": 50,
+      "source_row_sha256": "2ad4067427730c4814c51054661bb705a2ff91b8a19d619c75ccdb72f99dba40",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-11-25",
+      "kickoff": "2020-11-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 842828287872894765,
+        "name": "First Vienna FC"
+      },
+      "away_team": {
+        "id": 1075290607092748754,
+        "name": "SCR Altach"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:db95dc9ee776387cbf56b5af",
+      "source_row_index": 51,
+      "source_row_sha256": "6b2c075ad03bbe23a31d3d4d04767a1a2487d7237bb0e8269e37998c51f74dc8",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-15",
+      "kickoff": "2020-12-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
+      },
+      "away_team": {
+        "id": 522258131590448493,
+        "name": "FC Blau Weiß Linz"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:0a7e946a5ed8bf0572a368b9",
+      "source_row_index": 52,
+      "source_row_sha256": "9586e95f78f981ee1d5977b56327e1491af3ba48e18047e82fa6a3c1682a6a08",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-16",
+      "kickoff": "2020-12-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 162061960626366905,
+        "name": "AS Koma Elektra"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:92e5524dae02ccd8bae34cd3",
+      "source_row_index": 53,
+      "source_row_sha256": "a0ec705e374b9482c56ba90cae689c34b354e0da74c6246b3fc7908760decea3",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-16",
+      "kickoff": "2020-12-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "away_team": {
+        "id": 276585465108430991,
+        "name": "Rapid Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 6,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:7555cc83d4d7d2292bb736cf",
+      "source_row_index": 54,
+      "source_row_sha256": "5445ebf9f48126d4ecd49dfc2ee5c584af4f26b3673c14fdea6baa0ab8c6a06d",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2020-12-16",
+      "kickoff": "2020-12-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 343695493345802631,
+        "name": "SKU Amstetten"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Round of 16",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:dba2c96fdad9efbd3db8a8dc",
+      "source_row_index": 55,
+      "source_row_sha256": "79917ef6142a10ffdcf7dd82012bed43eb62733e30d4a65e04e711bfff71f00f",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-05",
+      "kickoff": "2021-02-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 99830700614529489,
+        "name": "Kapfenberger SV 1919"
+      },
+      "away_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Quarterfinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:ac3ee864406ee4ed1e288e36",
+      "source_row_index": 56,
+      "source_row_sha256": "0660cd062e842a06e6212d17e86dbebdc2fb260789d3c4ceb6440aed485b4bc9",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-05",
+      "kickoff": "2021-02-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 842828287872894765,
+        "name": "First Vienna FC"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Quarterfinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:e1f202c34a1dfa0f4a6648d7",
+      "source_row_index": 57,
+      "source_row_sha256": "b7b28c346b81735b5b0560404dd80d8510250d7b4206b9a8128c6f98d282ba26",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-06",
+      "kickoff": "2021-02-06T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "away_team": {
+        "id": 392735242655876969,
+        "name": "Austria Wien"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Quarterfinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:d8d1da0c928aada3f3a714fd",
+      "source_row_index": 58,
+      "source_row_sha256": "2e3a5d448caa52dfcda1fee789e3e1acad08e58b3be34852d29df4cc552367f7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-02-07",
+      "kickoff": "2021-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 250466152160841128,
+        "name": "SK Austria Klagenfurt"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Quarterfinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:c03d8de5f0ffed81c6aba284",
+      "source_row_index": 59,
+      "source_row_sha256": "57a930eed9c4e450788202b4fcbd1afad66d08aa12fb8279fd186dbf14e86de7",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-03-03",
+      "kickoff": "2021-03-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 633601088870222185,
+        "name": "Sturm Graz"
+      },
+      "away_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 4
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Semifinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:331ad4a91e19d75a3b12dc15",
+      "source_row_index": 60,
+      "source_row_sha256": "1bd68fcbcabf71404167f9109779e658ee11cea17553191ab818905c6b4f361b",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-03-03",
+      "kickoff": "2021-03-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 219386532796992599,
+        "name": "Wolfsberger AC"
+      },
+      "away_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Semifinals",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    },
+    {
+      "match_id": "openfootball:aut_domestic_cup_family:e4fef1526edb5150a57e5370",
+      "source_row_index": 61,
+      "source_row_sha256": "e053bd279542d382f9ce362c057cf97ce9779fbe775df5e64b4293668ce44355",
+      "competition_id": "AUT_DOMESTIC_CUP_FAMILY",
+      "competition_name": "Austrian domestic cup competitions",
+      "provider_season": "2020-21",
+      "season": 2020,
+      "match_date": "2021-05-01",
+      "kickoff": "2021-05-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "stadium_timezone_verified": false,
+      "t10_eligible": false,
+      "home_team": {
+        "id": 44902237150598280,
+        "name": "LASK"
+      },
+      "away_team": {
+        "id": 698226636877977975,
+        "name": "RB Salzburg"
+      },
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_GOAL_MINUTES",
+      "score_state_events_status": "UNKNOWN_NO_GOAL_SIDE_OR_MINUTE_DATA",
+      "stage": "Final",
+      "source_provider": "OpenFootballJSON",
+      "source_license": "Public Domain",
+      "source_attribution": "OpenFootball football.json (public-domain dataset)",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2020-21/at.cup.json",
+      "source_path": "2020-21/at.cup.json",
+      "source_file_sha256": "63b876657e5dc145a30cbe463836d804e6ca174a07261fb9c3be39c88b1fafdc"
+    }
+  ],
+  "limitations": [
+    "Kickoff is date-only; no stadium timezone or T-10 eligibility.",
+    "No goal minutes or scoring-side events; draw behavior remains UNKNOWN.",
+    "Team identities are competition-scoped name keys, not provider-native IDs.",
+    "No player, lineup, injury, coach, tactical, xG or shot data."
+  ]
+}

@@ -1,0 +1,763 @@
+{
+  "provider": "Football Charts Open Dataset",
+  "license": "CC-BY-4.0",
+  "doi": "10.5281/zenodo.23348754",
+  "source_url": "https://zenodo.org/records/23348754/files/football_charts_matches.csv?download=1",
+  "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+  "competition_count": 19,
+  "season_count": 57,
+  "competitions": {
+    "ALG_L1": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ALG_L1/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ALG_L1/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ALG_L1/2025-2026.json"
+      }
+    },
+    "BRA_SERIE_A": {
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 375,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_A/2023.json"
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_A/2024.json"
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_A/2025.json"
+      }
+    },
+    "BRA_SERIE_B": {
+      "2023": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_B/2023.json"
+      },
+      "2024": {
+        "status": "ACQUIRED",
+        "match_count": 373,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_B/2024.json"
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/BRA_SERIE_B/2025.json"
+      }
+    },
+    "EGY_PREMIER": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/EGY_PREMIER/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 153,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/EGY_PREMIER/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 322,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/EGY_PREMIER/2025-2026.json"
+      }
+    },
+    "ENG_L1": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 552,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L1/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 552,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L1/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 557,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L1/2025-2026.json"
+      }
+    },
+    "ENG_L2": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 552,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L2/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 552,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L2/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 556,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ENG_L2/2025-2026.json"
+      }
+    },
+    "FRA_LIGUE2": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_LIGUE2/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_LIGUE2/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 309,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_LIGUE2/2025-2026.json"
+      }
+    },
+    "FRA_NATIONAL": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_NATIONAL/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 272,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_NATIONAL/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 272,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/FRA_NATIONAL/2025-2026.json"
+      }
+    },
+    "ITA_SERIE_B": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_B/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_B/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 390,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_B/2025-2026.json"
+      }
+    },
+    "ITA_SERIE_C_GROUP_A": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_A/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_A/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_A/2025-2026.json"
+      }
+    },
+    "ITA_SERIE_C_GROUP_B": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_B/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_B/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 357,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ITA_SERIE_C_GROUP_B/2025-2026.json"
+      }
+    },
+    "MAR_BOTOLA": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/MAR_BOTOLA/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 240,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/MAR_BOTOLA/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 248,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/MAR_BOTOLA/2025-2026.json"
+      }
+    },
+    "POR_LIGA2": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/POR_LIGA2/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/POR_LIGA2/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 310,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/POR_LIGA2/2025-2026.json"
+      }
+    },
+    "ESP_PRIMERA_RFEF_GROUP_1": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_1/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_1/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 398,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_1/2025-2026.json"
+      }
+    },
+    "ESP_PRIMERA_RFEF_GROUP_2": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_2/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_2/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_PRIMERA_RFEF_GROUP_2/2025-2026.json"
+      }
+    },
+    "KSA_PRO": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_PRO/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_PRO/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 314,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_PRO/2025-2026.json"
+      }
+    },
+    "KSA_DIV1": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_DIV1/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_DIV1/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 307,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/KSA_DIV1/2025-2026.json"
+      }
+    },
+    "ESP_SEGUNDA": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 462,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_SEGUNDA/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 462,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_SEGUNDA/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 509,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/ESP_SEGUNDA/2025-2026.json"
+      }
+    },
+    "TUR_1_LIG": {
+      "2023-2024": {
+        "status": "ACQUIRED",
+        "match_count": 306,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/TUR_1_LIG/2023-2024.json"
+      },
+      "2024-2025": {
+        "status": "ACQUIRED",
+        "match_count": 380,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/TUR_1_LIG/2024-2025.json"
+      },
+      "2025-2026": {
+        "status": "ACQUIRED",
+        "match_count": 384,
+        "source_sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10",
+        "file": "contract58321_build/data/football_charts_global/TUR_1_LIG/2025-2026.json"
+      }
+    }
+  },
+  "source_competition_labels": [
+    {
+      "country": "Algeria",
+      "league": "Ligue 1"
+    },
+    {
+      "country": "Australia",
+      "league": "A-League"
+    },
+    {
+      "country": "Austria",
+      "league": "2. Liga"
+    },
+    {
+      "country": "Austria",
+      "league": "Bundesliga"
+    },
+    {
+      "country": "Azerbaijan",
+      "league": "Premier League"
+    },
+    {
+      "country": "Belgium",
+      "league": "Jupiler Pro League"
+    },
+    {
+      "country": "Belgium",
+      "league": "Super League Women"
+    },
+    {
+      "country": "Brazil",
+      "league": "Serie A Betano"
+    },
+    {
+      "country": "Brazil",
+      "league": "Serie B Superbet"
+    },
+    {
+      "country": "Bulgaria",
+      "league": "Parva liga"
+    },
+    {
+      "country": "China",
+      "league": "Super League"
+    },
+    {
+      "country": "Czech Republic",
+      "league": "3. CFL - Group A"
+    },
+    {
+      "country": "Czech Republic",
+      "league": "3. CFL - Group B"
+    },
+    {
+      "country": "Czech Republic",
+      "league": "ChNL"
+    },
+    {
+      "country": "Czech Republic",
+      "league": "Chance Liga"
+    },
+    {
+      "country": "Denmark",
+      "league": "1st Division"
+    },
+    {
+      "country": "Denmark",
+      "league": "Superliga"
+    },
+    {
+      "country": "Egypt",
+      "league": "Premier League"
+    },
+    {
+      "country": "England",
+      "league": "Championship"
+    },
+    {
+      "country": "England",
+      "league": "League One"
+    },
+    {
+      "country": "England",
+      "league": "League Two"
+    },
+    {
+      "country": "England",
+      "league": "National League"
+    },
+    {
+      "country": "England",
+      "league": "National League North"
+    },
+    {
+      "country": "England",
+      "league": "National League South"
+    },
+    {
+      "country": "England",
+      "league": "Premier League"
+    },
+    {
+      "country": "Estonia",
+      "league": "Meistriliiga"
+    },
+    {
+      "country": "Finland",
+      "league": "Veikkausliiga"
+    },
+    {
+      "country": "Finland",
+      "league": "Ykkonen"
+    },
+    {
+      "country": "France",
+      "league": "Division 1 Women"
+    },
+    {
+      "country": "France",
+      "league": "Ligue 1"
+    },
+    {
+      "country": "France",
+      "league": "Ligue 2"
+    },
+    {
+      "country": "France",
+      "league": "National"
+    },
+    {
+      "country": "Germany",
+      "league": "2. Bundesliga"
+    },
+    {
+      "country": "Germany",
+      "league": "3. Liga"
+    },
+    {
+      "country": "Germany",
+      "league": "Bundesliga"
+    },
+    {
+      "country": "Germany",
+      "league": "Frauen-Bundesliga"
+    },
+    {
+      "country": "Germany",
+      "league": "Regionalliga North"
+    },
+    {
+      "country": "Greece",
+      "league": "Super League"
+    },
+    {
+      "country": "Greece",
+      "league": "Super League 2"
+    },
+    {
+      "country": "Hungary",
+      "league": "Merkantil Bank Liga"
+    },
+    {
+      "country": "Hungary",
+      "league": "NB I."
+    },
+    {
+      "country": "India",
+      "league": "ISL"
+    },
+    {
+      "country": "Ireland",
+      "league": "Division 1"
+    },
+    {
+      "country": "Ireland",
+      "league": "Premier Division"
+    },
+    {
+      "country": "Italy",
+      "league": "Primavera 1"
+    },
+    {
+      "country": "Italy",
+      "league": "Serie A"
+    },
+    {
+      "country": "Italy",
+      "league": "Serie B"
+    },
+    {
+      "country": "Italy",
+      "league": "Serie C - Group A"
+    },
+    {
+      "country": "Italy",
+      "league": "Serie C - Group B"
+    },
+    {
+      "country": "Japan",
+      "league": "J1 League"
+    },
+    {
+      "country": "Japan",
+      "league": "J2 League"
+    },
+    {
+      "country": "Kuwait",
+      "league": "Premier League"
+    },
+    {
+      "country": "Latvia",
+      "league": "Virsliga"
+    },
+    {
+      "country": "Lithuania",
+      "league": "A Lyga"
+    },
+    {
+      "country": "Morocco",
+      "league": "Botola Pro"
+    },
+    {
+      "country": "Netherlands",
+      "league": "Eerste Divisie"
+    },
+    {
+      "country": "Netherlands",
+      "league": "Eredivisie"
+    },
+    {
+      "country": "Netherlands",
+      "league": "Tweede Divisie"
+    },
+    {
+      "country": "Norway",
+      "league": "Eliteserien"
+    },
+    {
+      "country": "Poland",
+      "league": "Division 1"
+    },
+    {
+      "country": "Poland",
+      "league": "Ekstraklasa"
+    },
+    {
+      "country": "Portugal",
+      "league": "Liga Portugal"
+    },
+    {
+      "country": "Portugal",
+      "league": "Liga Portugal 2"
+    },
+    {
+      "country": "Romania",
+      "league": "Liga 1"
+    },
+    {
+      "country": "Russia",
+      "league": "Premier League"
+    },
+    {
+      "country": "Saudi Arabia",
+      "league": "Division 1"
+    },
+    {
+      "country": "Saudi Arabia",
+      "league": "Saudi Professional League"
+    },
+    {
+      "country": "Scotland",
+      "league": "Championship"
+    },
+    {
+      "country": "Scotland",
+      "league": "League One"
+    },
+    {
+      "country": "Scotland",
+      "league": "League Two"
+    },
+    {
+      "country": "Scotland",
+      "league": "Premiership"
+    },
+    {
+      "country": "Serbia",
+      "league": "Serbia"
+    },
+    {
+      "country": "Slovenia",
+      "league": "Prva liga"
+    },
+    {
+      "country": "South Korea",
+      "league": "K League 1"
+    },
+    {
+      "country": "South Korea",
+      "league": "K League 2"
+    },
+    {
+      "country": "Spain",
+      "league": "La Liga"
+    },
+    {
+      "country": "Spain",
+      "league": "La Liga2"
+    },
+    {
+      "country": "Spain",
+      "league": "Primera RFEF - Group 1"
+    },
+    {
+      "country": "Spain",
+      "league": "Primera RFEF - Group 2"
+    },
+    {
+      "country": "Spain",
+      "league": "Segunda Division B - Group 1"
+    },
+    {
+      "country": "Spain",
+      "league": "Segunda Division B - Group 2"
+    },
+    {
+      "country": "Spain",
+      "league": "Segunda Division B - Group 3"
+    },
+    {
+      "country": "Spain",
+      "league": "Segunda Division B - Group 4"
+    },
+    {
+      "country": "Spain",
+      "league": "Segunda Division B - Group 5"
+    },
+    {
+      "country": "Sweden",
+      "league": "Allsvenskan"
+    },
+    {
+      "country": "Sweden",
+      "league": "Allsvenskan Women"
+    },
+    {
+      "country": "Sweden",
+      "league": "Superettan"
+    },
+    {
+      "country": "Switzerland",
+      "league": "Challenge League"
+    },
+    {
+      "country": "Switzerland",
+      "league": "Super League"
+    },
+    {
+      "country": "Thailand",
+      "league": "Thai League 1"
+    },
+    {
+      "country": "Turkey",
+      "league": "1. Lig"
+    },
+    {
+      "country": "Turkey",
+      "league": "Super Lig"
+    }
+  ],
+  "unmapped_target_competitions": [],
+  "policy": "CC BY 4.0 attribution retained; no coverage inferred for unmapped competitions."
+}
