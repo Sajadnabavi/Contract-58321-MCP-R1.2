@@ -51,7 +51,8 @@ def test_normalization_does_not_promote_synthetic_identity_or_timezone():
     entry = {"league": 17, "name": "Serie B", "url": "https://provider.example/serie-b"}
     payload = {"matches": [
         {"id": 99, "kickoff_utc": "2025-08-01T18:30:00Z",
-         "homeTeam": "Club A", "awayTeam": "Club B", "score": "2:1"},
+         "homeTeam": "Club A", "awayTeam": "Club B", "score": "2:1",
+         "ht_result": "1:0", "first_goal_time": 12},
         {"date": "2025-08-02", "time": "18:30", "homeTeam": "Club C",
          "awayTeam": "Club D", "score": "0:0"},
     ]}
@@ -63,7 +64,11 @@ def test_normalization_does_not_promote_synthetic_identity_or_timezone():
     assert first["team_identity_status"].startswith("NAME_DERIVED")
     assert first["stadium_timezone_verified"] is False
     assert first["t10_eligible"] is False
-    assert first["source_license"] == "UNKNOWN_PROVIDER_TERMS_REQUIRES_REVIEW"
+    assert first["source_license"].startswith("PERSONAL_RESEARCH_USE")
+    assert first["half_time_score"] == {"home": 1, "away": 0}
+    assert first["first_goal_minute"] == 12
+    assert first["goal_timeline_status"] == "PARTIAL_FIRST_GOAL_ONLY"
+    assert first["source_attribution"] == "Data by football-charts.com"
     assert first["kickoff"].endswith("+00:00")
     assert got["source_terms_status"].startswith("REQUIRES_REVIEW")
 
