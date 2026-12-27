@@ -22,6 +22,9 @@ FEATURE_KEYS = tuple(
         "opponent_strength_coverage", "equalizers_per_match",
         "late_equalizers_per_match", "lead_protection_rate",
         "lead_opportunities_per_match", "score_state_transitions_per_match",
+        "draw_time_fraction", "lead_time_fraction", "trailing_time_fraction",
+        "late_trailing_minutes_per_match", "draw_recovery_per_match",
+        "lead_loss_events_per_match", "late_equalizer_hazard",
         "goal_timeline_coverage", "season_ppg", "season_goal_difference",
         "season_matches"
     )] + [
@@ -55,7 +58,11 @@ def _event_metrics(row: Mapping[str, Any]) -> dict[str, float] | None:
         return None
     previous = (0, 0)
     transitions = equalizers = late = 0
+    lead_losses = 0
     had_lead = False
+    draw_minutes = lead_minutes = trailing_minutes = late_trailing_minutes = 0.0
+    cursor = 0.0
+    previous_minute = -1
     for event in events:
         try:
             h, a = int(event["scoreTeam1"]), int(event["scoreTeam2"])
@@ -64,15 +71,44 @@ def _event_metrics(row: Mapping[str, Any]) -> dict[str, float] | None:
             return None
         if min(h, a, minute) < 0 or h + a != previous[0] + previous[1] + 1:
             return None
+        if minute < previous_minute or minute > 130:
+            return None
         old = previous[0] - previous[1] if row["venue"] == "home" else previous[1] - previous[0]
         new = h - a if row["venue"] == "home" else a - h
+        # Accumulate score-state exposure to regulation time. Stoppage goals
+        # are retained for hazard counts; the exposure clock is capped at 90.
+        end = min(float(minute), 90.0)
+        if end > cursor:
+            if old == 0:
+                draw_minutes += end - cursor
+            elif old > 0:
+                lead_minutes += end - cursor
+            else:
+                trailing_minutes += end - cursor
+            late_start = max(cursor, 75.0)
+            if old < 0 and end > late_start:
+                late_trailing_minutes += end - late_start
         transitions += old != new
         if new > 0:
             had_lead = True
         if old < 0 and new == 0:
             equalizers += 1
             late += minute >= 75
+        if old > 0 and new <= 0:
+            lead_losses += 1
         previous = (h, a)
+        cursor = max(cursor, end)
+        previous_minute = minute
+    if cursor < 90.0:
+        final_diff = (previous[0] - previous[1] if row["venue"] == "home"
+                      else previous[1] - previous[0])
+        if final_diff == 0:
+            draw_minutes += 90.0 - cursor
+        elif final_diff > 0:
+            lead_minutes += 90.0 - cursor
+        else:
+            trailing_minutes += 90.0 - cursor
+            late_trailing_minutes += max(0.0,90.0-max(cursor,75.0))
     expected = (int(row["gf"]), int(row["ga"])) if row["venue"] == "home" else (int(row["ga"]), int(row["gf"]))
     if previous != expected:
         return None
@@ -82,8 +118,14 @@ def _event_metrics(row: Mapping[str, Any]) -> dict[str, float] | None:
         "lead_opportunity": float(had_lead),
         "lead_protected": float(had_lead and int(row["gf"]) > int(row["ga"])),
         "transitions": float(transitions),
+        "draw_time_fraction": draw_minutes / 90.0,
+        "lead_time_fraction": lead_minutes / 90.0,
+        "trailing_time_fraction": trailing_minutes / 90.0,
+        "late_trailing_minutes": late_trailing_minutes,
+        "draw_recovery": float(equalizers),
+        "lead_loss_events": float(lead_losses),
+        "late_equalizer_hazard": float(late / late_trailing_minutes) if late_trailing_minutes > 0 else 0.0,
     }
-
 
 def _team_row(match: Mapping[str, Any], side: str) -> dict[str, Any]:
     score = _valid_score(match)
@@ -132,6 +174,13 @@ def _team_features(rows: Sequence[Mapping[str, Any]], season_rows: Sequence[Mapp
         "lead_protection_rate": (sum(e["lead_protected"] for e in valid_events) / lead_n) if lead_n else 0.0,
         "lead_opportunities_per_match": lead_n / n,
         "score_state_transitions_per_match": sum(e["transitions"] for e in valid_events) / n,
+        "draw_time_fraction": sum(e["draw_time_fraction"] for e in valid_events) / n,
+        "lead_time_fraction": sum(e["lead_time_fraction"] for e in valid_events) / n,
+        "trailing_time_fraction": sum(e["trailing_time_fraction"] for e in valid_events) / n,
+        "late_trailing_minutes_per_match": sum(e["late_trailing_minutes"] for e in valid_events) / n,
+        "draw_recovery_per_match": sum(e["draw_recovery"] for e in valid_events) / n,
+        "lead_loss_events_per_match": sum(e["lead_loss_events"] for e in valid_events) / n,
+        "late_equalizer_hazard": float(np.mean([e["late_equalizer_hazard"] for e in valid_events])) if valid_events else 0.0,
         "goal_timeline_coverage": event_n / n,
         "season_ppg": float(np.mean(season_points)) if season_n else 0.0,
         "season_goal_difference": float(np.mean(season_gd)) if season_n else 0.0,
@@ -511,7 +560,10 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         "draw_feature_scope":{
             "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
                         "lead_protection_rate","lead_opportunities_per_match",
-                        "score_state_transitions_per_match"],
+                        "score_state_transitions_per_match","draw_time_fraction",
+                        "lead_time_fraction","trailing_time_fraction",
+                        "late_trailing_minutes_per_match","draw_recovery_per_match",
+                        "lead_loss_events_per_match","late_equalizer_hazard"],
             "unknown":["equalizer_chance_access","equalizer_conversion","draw_time_in_state_persistence",
                        "late_equalizer_hazard_exposure","lineup_player_coach_effects"],
         },
