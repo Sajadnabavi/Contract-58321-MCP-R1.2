@@ -70,22 +70,45 @@ jobs:
           name: contract58321-amd272-live-candidate-verification
           path: ${{ runner.temp }}/amd272-live-candidate-verification.json
           retention-days: 7
-      - name: Commit accepted diagnostic registry (never final-release authorization)
-        if: steps.promote-amd272.outputs.promoted == 'true' && steps.verify-amd272.outcome == 'success'
+      - name: Commit source datasets and fail-closed diagnostic registry
+        if: steps.promote-amd272.outputs.registry_written == 'true' && (steps.promote-amd272.outputs.promoted != 'true' || steps.verify-amd272.outcome == 'success') && steps.verify-amd272.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp contract58321_build/data/amd272/calibration-candidate.json "$RUNNER_TEMP/amd272-candidate-to-commit.json"
+          mkdir -p "$RUNNER_TEMP/amd273-static-data"
+          for item in openfootball_europe football_charts european_leagues openfootball; do
+            if [ -d "contract58321_build/data/$item" ]; then
+              cp -a "contract58321_build/data/$item" "$RUNNER_TEMP/amd273-static-data/"
+            fi
+          done
+          for item in european_coverage_report.json football_charts_dataset_report.json openfootball_europe_report.json; do
+            if [ -f "contract58321_build/data/$item" ]; then
+              cp "contract58321_build/data/$item" "$RUNNER_TEMP/amd273-static-data/$item"
+            fi
+          done
           for attempt in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
             git reset --hard "origin/$GITHUB_REF_NAME"
+            for item in openfootball_europe football_charts european_leagues openfootball; do
+              if [ -d "$RUNNER_TEMP/amd273-static-data/$item" ]; then
+                mkdir -p "contract58321_build/data/$item"
+                cp -a "$RUNNER_TEMP/amd273-static-data/$item/." "contract58321_build/data/$item/"
+              fi
+            done
+            for item in european_coverage_report.json football_charts_dataset_report.json openfootball_europe_report.json; do
+              if [ -f "$RUNNER_TEMP/amd273-static-data/$item" ]; then
+                cp "$RUNNER_TEMP/amd273-static-data/$item" "contract58321_build/data/$item"
+              fi
+            done
             cp "$RUNNER_TEMP/amd272-candidate-to-commit.json" contract58321_build/data/amd272/calibration-candidate.json
-            git add contract58321_build/data/amd272/calibration-candidate.json
+            git add -A contract58321_build/data/openfootball_europe contract58321_build/data/football_charts contract58321_build/data/european_leagues contract58321_build/data/openfootball contract58321_build/data/amd272/calibration-candidate.json
+            git add -A contract58321_build/data/european_coverage_report.json contract58321_build/data/football_charts_dataset_report.json contract58321_build/data/openfootball_europe_report.json 2>/dev/null || true
             if git diff --cached --quiet; then
-              echo "Candidate registry is already current."
+              echo "European source datasets and candidate registry are already current."
               exit 0
             fi
-            git commit -m "AMD273: freeze paired rolling-origin diagnostic candidate [skip ci]"
+            git commit -m "AMD273: persist multi-source UEFA history and fail-closed candidate registry [skip ci]"
             if git push origin "HEAD:$GITHUB_REF_NAME"; then
               exit 0
             fi
