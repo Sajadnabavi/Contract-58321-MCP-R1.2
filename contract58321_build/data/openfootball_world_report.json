@@ -2,8 +2,8 @@
   "provider": "OpenFootball world",
   "repository": "https://github.com/openfootball/world",
   "license": "Public Domain",
-  "competition_count": 14,
-  "season_count": 41,
+  "competition_count": 12,
+  "season_count": 25,
   "competitions": {
     "AFRICAN_FOOTBALL_LEAGUE": {
       "2023": {
@@ -36,27 +36,7 @@
         "file": "contract58321_build/data/openfootball_world/ALG_L1/2022-23.json"
       }
     },
-    "CMR_ELITE1": {
-      "2024-25": {
-        "status": "ACQUIRED",
-        "match_count": 240,
-        "completed_count": 231,
-        "goal_timeline_complete_count": 23,
-        "source_file_sha256": "7039f22448cde29c16594339dbaa5ac860b619b0624e4f640601e06f5d7a0f86",
-        "source_path": "africa/cameroon/2024-25_cm1.txt",
-        "file": "contract58321_build/data/openfootball_world/CMR_ELITE1/2024-25.json"
-      }
-    },
     "CAF_CHAMPIONS_LEAGUE": {
-      "2023-24": {
-        "status": "ACQUIRED",
-        "match_count": 138,
-        "completed_count": 130,
-        "goal_timeline_complete_count": 23,
-        "source_file_sha256": "48d48929d9f9938b89995ab9a447f98ad3f5eb661538439621063393e51073ba",
-        "source_path": "africa/champions-league/2023-24_cafcl.txt",
-        "file": "contract58321_build/data/openfootball_world/CAF_CHAMPIONS_LEAGUE/2023-24.json"
-      },
       "2024-25": {
         "status": "ACQUIRED",
         "match_count": 148,
@@ -65,26 +45,6 @@
         "source_file_sha256": "b24149edc50a535c0e4f77419873e6b79443d1145e2d6bb17e913a6de3412a35",
         "source_path": "africa/champions-league/2024-25_cafcl.txt",
         "file": "contract58321_build/data/openfootball_world/CAF_CHAMPIONS_LEAGUE/2024-25.json"
-      }
-    },
-    "EGY_PREMIER": {
-      "2021-22": {
-        "status": "ACQUIRED",
-        "match_count": 306,
-        "completed_count": 306,
-        "goal_timeline_complete_count": 42,
-        "source_file_sha256": "7e9398936712436db084b1aa58ae0cca0e5be6b72669e24d11f7c187c26bf88f",
-        "source_path": "africa/egypt/2021-22_eg1.txt",
-        "file": "contract58321_build/data/openfootball_world/EGY_PREMIER/2021-22.json"
-      },
-      "2022-23": {
-        "status": "ACQUIRED",
-        "match_count": 306,
-        "completed_count": 306,
-        "goal_timeline_complete_count": 52,
-        "source_file_sha256": "0e1ffb22f54f63abf01e36c82150070bd6d4f317bd28cc432fe944da0f24a81f",
-        "source_path": "africa/egypt/2022-23_eg1.txt",
-        "file": "contract58321_build/data/openfootball_world/EGY_PREMIER/2022-23.json"
       }
     },
     "MAR_BOTOLA": {
@@ -96,15 +56,6 @@
         "source_file_sha256": "860a2b3102ee1a9a07f9f1e7bbd6500a548d0b3b4c55949e7877621ebe84124c",
         "source_path": "africa/morocco/2021-22_ma1.txt",
         "file": "contract58321_build/data/openfootball_world/MAR_BOTOLA/2021-22.json"
-      },
-      "2022-23": {
-        "status": "ACQUIRED",
-        "match_count": 240,
-        "completed_count": 240,
-        "goal_timeline_complete_count": 34,
-        "source_file_sha256": "add22d7f8dbb883d43b93ddcac6cdf897f5677c0ba797d4bec797383e1f7a1a1",
-        "source_path": "africa/morocco/2022-23_ma1.txt",
-        "file": "contract58321_build/data/openfootball_world/MAR_BOTOLA/2022-23.json"
       }
     },
     "NGA_PREMIER": {
@@ -125,33 +76,6 @@
         "source_file_sha256": "ea763b2c33119646274797ab0811a69d37b84bf741ebd8fafc8b0e4706c4b72c",
         "source_path": "africa/nigeria/2022-23_ng1.txt",
         "file": "contract58321_build/data/openfootball_world/NGA_PREMIER/2022-23.json"
-      },
-      "2023-24": {
-        "status": "ACQUIRED",
-        "match_count": 0,
-        "completed_count": 0,
-        "goal_timeline_complete_count": 0,
-        "source_file_sha256": "540bfd0138b971936efc0cca94ef8190d88c1cdb691e1248b421e6122c9a4008",
-        "source_path": "africa/nigeria/2023-24_ng1.txt",
-        "file": "contract58321_build/data/openfootball_world/NGA_PREMIER/2023-24.json"
-      },
-      "2024-25": {
-        "status": "ACQUIRED",
-        "match_count": 0,
-        "completed_count": 0,
-        "goal_timeline_complete_count": 0,
-        "source_file_sha256": "a5d9f1595699144f2e137ab0ec8d87ae4fc84a77e3412e89193e92d51cd1d14e",
-        "source_path": "africa/nigeria/2024-25_ng1.txt",
-        "file": "contract58321_build/data/openfootball_world/NGA_PREMIER/2024-25.json"
-      },
-      "2025-26": {
-        "status": "ACQUIRED",
-        "match_count": 380,
-        "completed_count": 379,
-        "goal_timeline_complete_count": 44,
-        "source_file_sha256": "210f8102a96cc2356637398947e2804c0eb19e1fc6b492417ec3d85fe2495656",
-        "source_path": "africa/nigeria/2025-26_ng1.txt",
-        "file": "contract58321_build/data/openfootball_world/NGA_PREMIER/2025-26.json"
       }
     },
     "NGA_SECOND": {
@@ -182,15 +106,6 @@
         "source_path": "africa/nigeria/2023-24_ng2.txt",
         "file": "contract58321_build/data/openfootball_world/NGA_SECOND/2023-24.json"
       },
-      "2024-25": {
-        "status": "ACQUIRED",
-        "match_count": 0,
-        "completed_count": 0,
-        "goal_timeline_complete_count": 0,
-        "source_file_sha256": "67897eae23b457fbe29de50a73245dd45792ee87fdf7ecd95853fd77149b6f7b",
-        "source_path": "africa/nigeria/2024-25_ng2.txt",
-        "file": "contract58321_build/data/openfootball_world/NGA_SECOND/2024-25.json"
-      },
       "2025-26": {
         "status": "ACQUIRED",
         "match_count": 275,
@@ -202,15 +117,6 @@
       }
     },
     "RSA_PREMIERSHIP": {
-      "2021-22": {
-        "status": "ACQUIRED",
-        "match_count": 246,
-        "completed_count": 246,
-        "goal_timeline_complete_count": 46,
-        "source_file_sha256": "414d70dae688a8323091dec93cc9290f713cf37959fdb80afdde2c4a424896ee",
-        "source_path": "africa/south-africa/2021-22_za1.txt",
-        "file": "contract58321_build/data/openfootball_world/RSA_PREMIERSHIP/2021-22.json"
-      },
       "2022-23": {
         "status": "ACQUIRED",
         "match_count": 246,
@@ -219,24 +125,6 @@
         "source_file_sha256": "c09bd94651d4c40f5266f4aa39092942f50ef422c888181cb82d07aa8c140342",
         "source_path": "africa/south-africa/2022-23_za1.txt",
         "file": "contract58321_build/data/openfootball_world/RSA_PREMIERSHIP/2022-23.json"
-      },
-      "2023-24": {
-        "status": "ACQUIRED",
-        "match_count": 246,
-        "completed_count": 244,
-        "goal_timeline_complete_count": 33,
-        "source_file_sha256": "48aab29c7b5a302eea2b5ed0684ab96a0222596b2e4ca7ae17a873b34bcb9c44",
-        "source_path": "africa/south-africa/2023-24_za1.txt",
-        "file": "contract58321_build/data/openfootball_world/RSA_PREMIERSHIP/2023-24.json"
-      },
-      "2024-25": {
-        "status": "ACQUIRED",
-        "match_count": 240,
-        "completed_count": 189,
-        "goal_timeline_complete_count": 18,
-        "source_file_sha256": "f99f4ab6f2377ce51d1ffd23b398f4f3c68ac1696664b99de9e873e82bc5e722",
-        "source_path": "africa/south-africa/2024-25_za1.txt",
-        "file": "contract58321_build/data/openfootball_world/RSA_PREMIERSHIP/2024-25.json"
       }
     },
     "CRC_PRIMERA": {
@@ -260,15 +148,6 @@
         "source_path": "north-america/champions-league/2021_concacafcl.txt",
         "file": "contract58321_build/data/openfootball_world/CONCACAF_CHAMPIONS_CUP/2021.json"
       },
-      "2022": {
-        "status": "ACQUIRED",
-        "match_count": 30,
-        "completed_count": 27,
-        "goal_timeline_complete_count": 2,
-        "source_file_sha256": "3e5fd376facf2b506dafbf64ad30fc8d7c0afe4e651d12ec010b2e11a3d0187a",
-        "source_path": "north-america/champions-league/2022_concacafcl.txt",
-        "file": "contract58321_build/data/openfootball_world/CONCACAF_CHAMPIONS_CUP/2022.json"
-      },
       "2023": {
         "status": "ACQUIRED",
         "match_count": 30,
@@ -277,24 +156,6 @@
         "source_file_sha256": "fe174f670cbcd89ba7e4860bcac84cd134f6e75d23719b1785ab628fabe9dd38",
         "source_path": "north-america/champions-league/2023_concacafcl.txt",
         "file": "contract58321_build/data/openfootball_world/CONCACAF_CHAMPIONS_CUP/2023.json"
-      },
-      "2024": {
-        "status": "ACQUIRED",
-        "match_count": 51,
-        "completed_count": 49,
-        "goal_timeline_complete_count": 2,
-        "source_file_sha256": "674d077e47fef555f46ba322bd00d9a3672899fdf7a18cc1608d21a7adf9d5a7",
-        "source_path": "north-america/champions-league/2024_concacafcl.txt",
-        "file": "contract58321_build/data/openfootball_world/CONCACAF_CHAMPIONS_CUP/2024.json"
-      },
-      "2025": {
-        "status": "ACQUIRED",
-        "match_count": 51,
-        "completed_count": 50,
-        "goal_timeline_complete_count": 4,
-        "source_file_sha256": "31b48db3eaa8244fbc8a4e207fc2debe465f82c6105de5154d87f1c0cbcecdbc",
-        "source_path": "north-america/champions-league/2025_concacafcl.txt",
-        "file": "contract58321_build/data/openfootball_world/CONCACAF_CHAMPIONS_CUP/2025.json"
       }
     },
     "USA_MLS": {
@@ -307,24 +168,6 @@
         "source_path": "north-america/major-league-soccer/2021_mls.txt",
         "file": "contract58321_build/data/openfootball_world/USA_MLS/2021.json"
       },
-      "2022": {
-        "status": "ACQUIRED",
-        "match_count": 489,
-        "completed_count": 486,
-        "goal_timeline_complete_count": 29,
-        "source_file_sha256": "4bbbf66e0e9a8d94fa6aecd269148ce87aecf7b143fd306bf3c5df9ad09e672f",
-        "source_path": "north-america/major-league-soccer/2022_mls.txt",
-        "file": "contract58321_build/data/openfootball_world/USA_MLS/2022.json"
-      },
-      "2023": {
-        "status": "ACQUIRED",
-        "match_count": 521,
-        "completed_count": 515,
-        "goal_timeline_complete_count": 43,
-        "source_file_sha256": "f754d0d5413be8259211cc17e5dfa87e4a58e4123474688f679aaa640b108eed",
-        "source_path": "north-america/major-league-soccer/2023_mls.txt",
-        "file": "contract58321_build/data/openfootball_world/USA_MLS/2023.json"
-      },
       "2024": {
         "status": "ACQUIRED",
         "match_count": 522,
@@ -333,6 +176,15 @@
         "source_file_sha256": "1bce23f76d178536361856b45828d9aad8df236fdcbb7da55067647f4ca294cd",
         "source_path": "north-america/major-league-soccer/2024_mls.txt",
         "file": "contract58321_build/data/openfootball_world/USA_MLS/2024.json"
+      },
+      "2025": {
+        "status": "ACQUIRED",
+        "match_count": 510,
+        "completed_count": 164,
+        "goal_timeline_complete_count": 18,
+        "source_file_sha256": "865b2d74df180bd2c81f63b7100d0abbfd45042e9798d06cebed7c0726fe4fb3",
+        "source_path": "north-america/major-league-soccer/2025_mls.txt",
+        "file": "contract58321_build/data/openfootball_world/USA_MLS/2025.json"
       }
     },
     "MEX_LIGA_MX": {
@@ -362,6 +214,15 @@
         "source_file_sha256": "0c3986cfa8cff971c84aae90fde13eaea3f2e554bc7d6ceacaca95d692db60c6",
         "source_path": "north-america/mexico/2023-24_mx1.txt",
         "file": "contract58321_build/data/openfootball_world/MEX_LIGA_MX/2023-24.json"
+      },
+      "2024-25": {
+        "status": "ACQUIRED",
+        "match_count": 340,
+        "completed_count": 338,
+        "goal_timeline_complete_count": 25,
+        "source_file_sha256": "97c2acd4c419f5d4d20ab717fb7de5e1a1659c07b9baf5535cc1e898392cebf9",
+        "source_path": "north-america/mexico/2024-25_mx1.txt",
+        "file": "contract58321_build/data/openfootball_world/MEX_LIGA_MX/2024-25.json"
       }
     },
     "MEX_LIGA_EXPANSION": {
@@ -391,19 +252,101 @@
         "source_file_sha256": "e4f2cd1bb79503720ecd9829d9ca2b6439144eff21a40d8a2d5d7106556d6dae",
         "source_path": "north-america/mexico/2023-24_mx2expansion.txt",
         "file": "contract58321_build/data/openfootball_world/MEX_LIGA_EXPANSION/2023-24.json"
-      },
-      "2024-25": {
-        "status": "ACQUIRED",
-        "match_count": 224,
-        "completed_count": 196,
-        "goal_timeline_complete_count": 9,
-        "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-        "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-        "file": "contract58321_build/data/openfootball_world/MEX_LIGA_EXPANSION/2024-25.json"
       }
     }
   },
-  "source_errors": [],
+  "source_errors": [
+    {
+      "path": "africa/cameroon/2024-25_cm1.txt",
+      "competition_id": "CMR_ELITE1",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/cameroon/2024-25_cm1.txt"
+    },
+    {
+      "path": "africa/champions-league/2023-24_cafcl.txt",
+      "competition_id": "CAF_CHAMPIONS_LEAGUE",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/champions-league/2023-24_cafcl.txt"
+    },
+    {
+      "path": "africa/egypt/2021-22_eg1.txt",
+      "competition_id": "EGY_PREMIER",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/egypt/2021-22_eg1.txt"
+    },
+    {
+      "path": "africa/egypt/2022-23_eg1.txt",
+      "competition_id": "EGY_PREMIER",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/egypt/2022-23_eg1.txt"
+    },
+    {
+      "path": "africa/morocco/2022-23_ma1.txt",
+      "competition_id": "MAR_BOTOLA",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/morocco/2022-23_ma1.txt"
+    },
+    {
+      "path": "africa/nigeria/2023-24_ng1.txt",
+      "competition_id": "NGA_PREMIER",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2023-24_ng1.txt"
+    },
+    {
+      "path": "africa/nigeria/2024-25_ng1.txt",
+      "competition_id": "NGA_PREMIER",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2024-25_ng1.txt"
+    },
+    {
+      "path": "africa/nigeria/2024-25_ng2.txt",
+      "competition_id": "NGA_SECOND",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2024-25_ng2.txt"
+    },
+    {
+      "path": "africa/nigeria/2025-26_ng1.txt",
+      "competition_id": "NGA_PREMIER",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/nigeria/2025-26_ng1.txt"
+    },
+    {
+      "path": "africa/south-africa/2021-22_za1.txt",
+      "competition_id": "RSA_PREMIERSHIP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2021-22_za1.txt"
+    },
+    {
+      "path": "africa/south-africa/2023-24_za1.txt",
+      "competition_id": "RSA_PREMIERSHIP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2023-24_za1.txt"
+    },
+    {
+      "path": "africa/south-africa/2024-25_za1.txt",
+      "competition_id": "RSA_PREMIERSHIP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/africa/south-africa/2024-25_za1.txt"
+    },
+    {
+      "path": "north-america/champions-league/2022_concacafcl.txt",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2022_concacafcl.txt"
+    },
+    {
+      "path": "north-america/champions-league/2024_concacafcl.txt",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2024_concacafcl.txt"
+    },
+    {
+      "path": "north-america/champions-league/2025_concacafcl.txt",
+      "competition_id": "CONCACAF_CHAMPIONS_CUP",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/champions-league/2025_concacafcl.txt"
+    },
+    {
+      "path": "north-america/major-league-soccer/2022_mls.txt",
+      "competition_id": "USA_MLS",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/major-league-soccer/2022_mls.txt"
+    },
+    {
+      "path": "north-america/major-league-soccer/2023_mls.txt",
+      "competition_id": "USA_MLS",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/major-league-soccer/2023_mls.txt"
+    },
+    {
+      "path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "error": "HTTP_503:https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt"
+    }
+  ],
   "skipped_due_to_other_source": [
     {
       "competition_id": "ALG_L1",
@@ -467,27 +410,7 @@
     },
     {
       "competition_id": "MEX_LIGA_MX",
-      "season_start_year": 2018,
-      "preferred_source": "OpenFootball football.json"
-    },
-    {
-      "competition_id": "MEX_LIGA_MX",
       "season_start_year": 2019,
-      "preferred_source": "OpenFootball football.json"
-    },
-    {
-      "competition_id": "MEX_LIGA_MX",
-      "season_start_year": 2020,
-      "preferred_source": "OpenFootball football.json"
-    },
-    {
-      "competition_id": "MEX_LIGA_MX",
-      "season_start_year": 2024,
-      "preferred_source": "OpenFootball football.json"
-    },
-    {
-      "competition_id": "USA_MLS",
-      "season_start_year": 2025,
       "preferred_source": "OpenFootball football.json"
     }
   ],
@@ -508,6 +431,8 @@
     "RSA_PREMIERSHIP",
     "USA_MLS"
   ],
-  "unmapped_target_competition_ids": [],
+  "unmapped_target_competition_ids": [
+    "CMR_ELITE1"
+  ],
   "release_authorized": false
 }
