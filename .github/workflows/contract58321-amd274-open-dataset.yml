@@ -88,22 +88,41 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in \
+          for directory in \
             contract58321_build/data/football_charts_global \
-            contract58321_build/data/football_charts_global_report.json \
             contract58321_build/data/openfootball_global \
+            contract58321_build/data/openfootball_world
+          do
+            if [ -d "$directory" ]; then
+              while IFS= read -r -d '' file; do git add -f -- "$file"; done < <(find "$directory" -type f -print0)
+            fi
+          done
+          for file in \
+            contract58321_build/data/football_charts_global_report.json \
             contract58321_build/data/openfootball_global_report.json \
-            contract58321_build/data/openfootball_world \
             contract58321_build/data/openfootball_world_report.json \
             contract58321_build/data/amd274_global_progress.json \
             contract58321_build/data/amd274/global-training-diagnostics.json
           do
-            if [ -e "$path" ]; then git add -f "$path"; fi
+            if [ -f "$file" ]; then git add -f -- "$file"; fi
           done
+          if ! git diff --cached --diff-filter=D --quiet; then
+            echo "Refusing staged deletions under ZERO-DELETION policy."
+            git diff --cached --diff-filter=D --name-only
+            exit 1
+          fi
           if git diff --cached --quiet; then
-            echo "No new CC BY data or diagnostics to commit."
+            echo "No additive historical data or diagnostics to commit."
           else
-            git commit -m "AMD274 acquire CC BY historical competition evidence"
-            git pull --rebase origin amd272-strength-draw-root-correction
-            git push origin HEAD:amd272-strength-draw-root-correction
+            git commit -m "AMD274 additive historical evidence acquisition"
+            for attempt in 1 2 3; do
+              git fetch origin amd272-strength-draw-root-correction
+              git rebase origin/amd272-strength-draw-root-correction
+              if git push origin HEAD:amd272-strength-draw-root-correction; then
+                exit 0
+              fi
+              echo "Push raced with a concurrent branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            exit 1
           fi
