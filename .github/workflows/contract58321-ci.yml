@@ -5,6 +5,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+concurrency:
+  group: contract58321-european-free-api-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   tests:
     runs-on: ubuntu-latest
