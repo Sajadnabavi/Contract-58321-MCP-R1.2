@@ -9,6 +9,7 @@ on:
       - "contract58321_build/openfootball_global_dataset.py"
       - "contract58321_build/openfootball_world_competitions.py"
       - "contract58321_build/openfootball_europe_txt.py"
+      - "contract58321_build/historical_evidence_merge.py"
       - "contract58321_build/multi_region_competition_sources.py"
       - "contract58321_build/requirements.txt"
       - "contract58321_build/contract58321_chronological_calibration.py"
@@ -60,6 +61,7 @@ jobs:
           contract58321_build/openfootball_global_dataset.py
           contract58321_build/openfootball_world_competitions.py
           contract58321_build/openfootball_europe_txt.py
+          contract58321_build/historical_evidence_merge.py
       - name: Run independent historical Run1 and Run2-L diagnostics
         run: python contract58321_build/run_amd274_global_training.py
       - name: Verify release remains blocked
