@@ -347,15 +347,20 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "lineups_player_minutes_injuries": "UNKNOWN",
             "coach_regime_tactics_and_substitutions": "UNKNOWN",
             "set_pieces_and_event_chains": "UNKNOWN",
-            "opponent_quality_adjustment": "UNKNOWN",
+            "opponent_quality_adjustment": "ASOF_OPPONENT_RATINGS_DERIVED; NUMERIC_EFFECT_ONLY_IF_FROZEN_CANDIDATE_REGISTRY_IS_APPLIED",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
             "t10_capture_gate": t10_capture_status,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
-            "empirical_calibration": "NOT_ESTABLISHED",
+            "empirical_calibration": (
+                "RESULTS_ONLY_CANDIDATE_APPLIED_NOT_FULL_CONTRACT_RELEASE" if
+                amd272_run1_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE" and
+                amd272_run2l_candidate.get("status") == "EXECUTED_CALIBRATED_RESULTS_ONLY_CANDIDATE"
+                else "NOT_ESTABLISHED_NO_ACCEPTED_FROZEN_REGISTRY"
+            ),
         },
         "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
-        "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
+        "warning": "Results-only Poisson outputs are diagnostics. AMD272 chronological candidates are separate and remain non-authorized until all contract evidence and release gates pass.",
     }
 
 
