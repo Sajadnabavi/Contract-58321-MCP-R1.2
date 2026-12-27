@@ -3,63 +3,13 @@
   "association_code": "MEX_LIGA_EXPANSION",
   "season": 2024,
   "league": "Liga de Expansión MX",
-  "retrieved_at_utc": "2026-12-27T22:52:43.494498+00:00",
+  "retrieved_at_utc": "2026-12-27T22:56:24.404715+00:00",
   "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
   "license": "Public Domain",
   "match_count": 224,
   "completed_count": 196,
   "goal_timeline_complete_count": 9,
   "matches": [
-    {
-      "match_id": "openfootball-world:a9152339a71c784ee3af367c",
-      "kickoff": "2024-07-26T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:99c203fa04a3bba6a9a3eb2a",
-      "source_row_index": 0,
-      "source_row_sha256": "fd52df3fec7d09a53d27e7e96e42a2ada789dd6c3eac6f2d96bc78088ab45874",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-07-26",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
     {
       "match_id": "openfootball-world:14524aaa2878d9659174be98",
       "kickoff": "2024-07-26T00:00:00Z",
@@ -111,31 +61,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:b5d1cafbf8906339fb743a51",
-      "kickoff": "2024-07-27T00:00:00Z",
+      "match_id": "openfootball-world:a9152339a71c784ee3af367c",
+      "kickoff": "2024-07-26T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 2
+        "home": 1,
+        "away": 1
       },
       "half_time_score": {
         "home": 0,
-        "away": 2
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -145,13 +95,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:3e96d02c59ebb1cfc54d6acb",
-      "source_row_index": 2,
-      "source_row_sha256": "7d63acdb88f88e4b9aad9127e850d41ec332cca87c6d84693606c440cea6d3a2",
+      "source_match_id": "europe:mex_liga_expansion:2024:99c203fa04a3bba6a9a3eb2a",
+      "source_row_index": 0,
+      "source_row_sha256": "fd52df3fec7d09a53d27e7e96e42a2ada789dd6c3eac6f2d96bc78088ab45874",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-07-27",
+      "match_date": "2024-07-26",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -261,31 +211,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:9d39819a00c05fb5aea42f8d",
-      "kickoff": "2024-09-25T00:00:00Z",
+      "match_id": "openfootball-world:b5d1cafbf8906339fb743a51",
+      "kickoff": "2024-07-27T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "finished": true,
       "full_time_score": {
         "home": 0,
-        "away": 1
+        "away": 2
       },
       "half_time_score": {
         "home": 0,
-        "away": 1
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -295,63 +245,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:d02fb0f13fe60b30b62bec6a",
-      "source_row_index": 5,
-      "source_row_sha256": "6d0258b4fb5459b3e3f2c84d26523070583899680eab8d8389009a9a988784f9",
+      "source_match_id": "europe:mex_liga_expansion:2024:3e96d02c59ebb1cfc54d6acb",
+      "source_row_index": 2,
+      "source_row_sha256": "7d63acdb88f88e4b9aad9127e850d41ec332cca87c6d84693606c440cea6d3a2",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-09-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:2e0bab450b32382efaedb75a",
-      "kickoff": "2024-10-16T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "away_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:b9a6f3c8feef1a3cabd80a87",
-      "source_row_index": 6,
-      "source_row_sha256": "2b7eb3c9b4f53457dd93a517548fbb9270440de438e667d703a6703b9443f98c",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-10-16",
+      "match_date": "2024-07-27",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -402,56 +302,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2024-08-01",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:c20e5c67820b7b4ec899b574",
-      "kickoff": "2024-08-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 2",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:96f8f35fd077f77675e7cb7c",
-      "source_row_index": 8,
-      "source_row_sha256": "d0b1f3e981c80e1bc40fcd3afbcbb5c6e0611f26b2d50acd1346aa87abe0d318",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-08-02",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -558,30 +408,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:90bc8d038f2d7367e077b573",
-      "kickoff": "2024-08-03T00:00:00Z",
+      "match_id": "openfootball-world:c20e5c67820b7b4ec899b574",
+      "kickoff": "2024-08-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
       },
       "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
+        "home": 3,
         "away": 0
       },
       "half_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 0
       },
       "goals": [],
@@ -592,9 +442,59 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:8a8f97f02fa1aabaf81d1147",
-      "source_row_index": 11,
-      "source_row_sha256": "2ccd17a10f2c9a58c99ded7bc3f635ab10604a107375babcb4d48e1986f93e9b",
+      "source_match_id": "europe:mex_liga_expansion:2024:96f8f35fd077f77675e7cb7c",
+      "source_row_index": 8,
+      "source_row_sha256": "d0b1f3e981c80e1bc40fcd3afbcbb5c6e0611f26b2d50acd1346aa87abe0d318",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-08-02",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:5f56535e2a1c1823b3cc4ebc",
+      "kickoff": "2024-08-03T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "away_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 2",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:39538280421b4d62dc3d72d3",
+      "source_row_index": 13,
+      "source_row_sha256": "576bcf0dd812385fd23820872317663e50419a9e0f4bdf485cf7ab442d6f0dfe",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -658,30 +558,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:5f56535e2a1c1823b3cc4ebc",
+      "match_id": "openfootball-world:90bc8d038f2d7367e077b573",
       "kickoff": "2024-08-03T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 1
+        "home": 2,
+        "away": 0
       },
       "half_time_score": {
-        "home": 0,
+        "home": 2,
         "away": 0
       },
       "goals": [],
@@ -692,9 +592,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:39538280421b4d62dc3d72d3",
-      "source_row_index": 13,
-      "source_row_sha256": "576bcf0dd812385fd23820872317663e50419a9e0f4bdf485cf7ab442d6f0dfe",
+      "source_match_id": "europe:mex_liga_expansion:2024:8a8f97f02fa1aabaf81d1147",
+      "source_row_index": 11,
+      "source_row_sha256": "2ccd17a10f2c9a58c99ded7bc3f635ab10604a107375babcb4d48e1986f93e9b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -758,6 +658,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:1dac7ae1384d60a8a77ad8e6",
+      "kickoff": "2024-08-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:f056eac1fe5aeb1fe2d4c572",
+      "source_row_index": 16,
+      "source_row_sha256": "373f8747106c0862861c006938a0a2890b00bfefd9ebe243717f3e66e43af09e",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-08-09",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:d6f6d079f6bf1fc9e83cbaef",
       "kickoff": "2024-08-09T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -808,47 +758,44 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:1dac7ae1384d60a8a77ad8e6",
-      "kickoff": "2024-08-09T00:00:00Z",
+      "match_id": "openfootball-world:8eb6fa3e13ea0cc749561a90",
+      "kickoff": "2024-08-10T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": "20:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 0
       },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
+      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "goal_timeline_status": "COMPLETE",
       "stage": "Apertura, Matchday 3",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f056eac1fe5aeb1fe2d4c572",
-      "source_row_index": 16,
-      "source_row_sha256": "373f8747106c0862861c006938a0a2890b00bfefd9ebe243717f3e66e43af09e",
+      "source_match_id": "europe:mex_liga_expansion:2024:eea9d3e614ac9d06c73b24cb",
+      "source_row_index": 18,
+      "source_row_sha256": "e206e604f90f1ef1dc0515e5af6592f0fd7e526092c77a83238d36d06407d427",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-09",
+      "match_date": "2024-08-10",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -908,44 +855,47 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:8eb6fa3e13ea0cc749561a90",
-      "kickoff": "2024-08-10T00:00:00Z",
+      "match_id": "openfootball-world:124d1e48b3d160736895eb8f",
+      "kickoff": "2024-08-11T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "20:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
         "away": 0
       },
-      "half_time_score": null,
       "goals": [],
       "goal_minutes": [],
-      "goal_timeline_status": "COMPLETE",
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
       "stage": "Apertura, Matchday 3",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:eea9d3e614ac9d06c73b24cb",
-      "source_row_index": 18,
-      "source_row_sha256": "e206e604f90f1ef1dc0515e5af6592f0fd7e526092c77a83238d36d06407d427",
+      "source_match_id": "europe:mex_liga_expansion:2024:ba2c88f072c82f92e156eb43",
+      "source_row_index": 20,
+      "source_row_sha256": "440603c049bfea9d493522bfa8abf575978125663cd7c8c859ab3d1b20319fd0",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-10",
+      "match_date": "2024-08-11",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -992,56 +942,6 @@
       "source_match_id": "europe:mex_liga_expansion:2024:583cffef9655a990e6bf4064",
       "source_row_index": 19,
       "source_row_sha256": "9bb171129def38337648f8efae831d0db12dd7141d986ca65088fb53c15ae262",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-08-11",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:124d1e48b3d160736895eb8f",
-      "kickoff": "2024-08-11T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:ba2c88f072c82f92e156eb43",
-      "source_row_index": 20,
-      "source_row_sha256": "440603c049bfea9d493522bfa8abf575978125663cd7c8c859ab3d1b20319fd0",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -1102,56 +1002,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:cf70528f64e1cf5805091d66",
-      "kickoff": "2024-08-16T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 4",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:aa2eae6aadd59eba516ce5e2",
-      "source_row_index": 22,
-      "source_row_sha256": "aaab0c39ca4cd5dce4af7f4052a945128227422625f6891ea698047428b2cd2a",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-08-16",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:1deed858d699d3d1d749c85e",
       "kickoff": "2024-08-16T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1202,31 +1052,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:972756d6951d97caf9c8663d",
-      "kickoff": "2024-08-17T00:00:00Z",
+      "match_id": "openfootball-world:cf70528f64e1cf5805091d66",
+      "kickoff": "2024-08-16T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "half_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -1236,13 +1086,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:d48110cf845a23ee394bb5d4",
-      "source_row_index": 24,
-      "source_row_sha256": "f84a941893e7873409b1ffa9516bfe5bcb7c1481704ef31737272c025dc14151",
+      "source_match_id": "europe:mex_liga_expansion:2024:aa2eae6aadd59eba516ce5e2",
+      "source_row_index": 22,
+      "source_row_sha256": "aaab0c39ca4cd5dce4af7f4052a945128227422625f6891ea698047428b2cd2a",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-17",
+      "match_date": "2024-08-16",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -1336,6 +1186,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:029cd1edc6f7894d72848770",
       "source_row_index": 26,
       "source_row_sha256": "90d845c0f9fd896a5becab6b4d9ac19be76400f4a506d9b15c7c12ae6920d8e9",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-08-17",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:972756d6951d97caf9c8663d",
+      "kickoff": "2024-08-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
+      },
+      "away_team": {
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 4",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:d48110cf845a23ee394bb5d4",
+      "source_row_index": 24,
+      "source_row_sha256": "f84a941893e7873409b1ffa9516bfe5bcb7c1481704ef31737272c025dc14151",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -1449,56 +1349,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:781ff483bf152a80173ec383",
-      "kickoff": "2024-08-23T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 5",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:b88655c3cb5916341ca15e6c",
-      "source_row_index": 29,
-      "source_row_sha256": "d810e3718bcb7061e07a4cecb2b7dacec3a4a3a98d94a9467640a5e985797525",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-08-23",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:534ed75cc110563088727fdc",
       "kickoff": "2024-08-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1549,30 +1399,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e263d50107650f5293ac8442",
-      "kickoff": "2024-08-24T00:00:00Z",
+      "match_id": "openfootball-world:781ff483bf152a80173ec383",
+      "kickoff": "2024-08-23T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
       },
       "away_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "half_time_score": {
-        "home": 0,
+        "home": 1,
         "away": 0
       },
       "goals": [],
@@ -1583,13 +1433,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f3f49db0e344157f2e5c89e2",
-      "source_row_index": 31,
-      "source_row_sha256": "7d269303f50a911312b46a6a4352cb9ed0d00f83547d2105f1a6f59d2dcf6045",
+      "source_match_id": "europe:mex_liga_expansion:2024:b88655c3cb5916341ca15e6c",
+      "source_row_index": 29,
+      "source_row_sha256": "d810e3718bcb7061e07a4cecb2b7dacec3a4a3a98d94a9467640a5e985797525",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-24",
+      "match_date": "2024-08-23",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -1649,31 +1499,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:e95278253bb465e0bec337d5",
-      "kickoff": "2024-08-25T00:00:00Z",
+      "match_id": "openfootball-world:e263d50107650f5293ac8442",
+      "kickoff": "2024-08-24T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "12:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
+        "home": 0,
         "away": 1
       },
       "half_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -1683,13 +1533,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:ae29d1735851a78b70aca988",
-      "source_row_index": 33,
-      "source_row_sha256": "3ed188cb7e274c1752f23d093914bcb7a1c7a1d1756a70a5be26ab55e5ee873e",
+      "source_match_id": "europe:mex_liga_expansion:2024:f3f49db0e344157f2e5c89e2",
+      "source_row_index": 31,
+      "source_row_sha256": "7d269303f50a911312b46a6a4352cb9ed0d00f83547d2105f1a6f59d2dcf6045",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-25",
+      "match_date": "2024-08-24",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -1749,47 +1599,47 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f35a956fececf857c4c2b0ce",
-      "kickoff": "2024-08-30T00:00:00Z",
+      "match_id": "openfootball-world:e95278253bb465e0bec337d5",
+      "kickoff": "2024-08-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "12:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "finished": true,
       "full_time_score": {
         "home": 1,
-        "away": 0
+        "away": 1
       },
       "half_time_score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 6",
+      "stage": "Apertura, Matchday 5",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:2772cec362ea1fe473c58c08",
-      "source_row_index": 35,
-      "source_row_sha256": "5c8d71acf7777a4522ee9a81730fc6a66deab26410bf4c8862c364a7f37f5a37",
+      "source_match_id": "europe:mex_liga_expansion:2024:ae29d1735851a78b70aca988",
+      "source_row_index": 33,
+      "source_row_sha256": "3ed188cb7e274c1752f23d093914bcb7a1c7a1d1756a70a5be26ab55e5ee873e",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-08-30",
+      "match_date": "2024-08-25",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -1899,6 +1749,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:f35a956fececf857c4c2b0ce",
+      "kickoff": "2024-08-30T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
+      },
+      "away_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:2772cec362ea1fe473c58c08",
+      "source_row_index": 35,
+      "source_row_sha256": "5c8d71acf7777a4522ee9a81730fc6a66deab26410bf4c8862c364a7f37f5a37",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-08-30",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:058b64bb0d7d295e1c48a4c4",
       "kickoff": "2024-08-31T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -1949,56 +1849,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:8ec316db5f2a4e9a827cac29",
-      "kickoff": "2024-08-31T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 5,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 6",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:bd151b8bdd031ac7606819de",
-      "source_row_index": 39,
-      "source_row_sha256": "a7179a1432dd979e9945c70e19d6ce48d322a11dcb983a49b4175500d3cf5def",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-08-31",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:5aa07e4d6b1032f2604c88e0",
       "kickoff": "2024-08-31T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -2036,6 +1886,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:125ddc48274a567f749b54f3",
       "source_row_index": 40,
       "source_row_sha256": "7464b4d035edd59794e3b8ce32942932baf5b959803ef559910ee46f2b37ae26",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-08-31",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:8ec316db5f2a4e9a827cac29",
+      "kickoff": "2024-08-31T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "away_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:bd151b8bdd031ac7606819de",
+      "source_row_index": 39,
+      "source_row_sha256": "a7179a1432dd979e9945c70e19d6ce48d322a11dcb983a49b4175500d3cf5def",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -3049,8 +2949,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:7b6c4a080fcec07affa2c867",
-      "kickoff": "2024-10-02T00:00:00Z",
+      "match_id": "openfootball-world:9d39819a00c05fb5aea42f8d",
+      "kickoff": "2024-09-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -3059,87 +2959,37 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "away_team": {
         "id": 1121296870279080818,
         "name": "Club Celaya"
       },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 9",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:61d0c4dd8ea0e88b47c8b619",
-      "source_row_index": 61,
-      "source_row_sha256": "3ba37c62575e983c32c4a091607f13f30debdee00fe43165c7f7b5e51c61ade9",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-10-02",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:1b167fb2d530cfead953b270",
-      "kickoff": "2024-10-29T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
-      },
       "away_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "finished": true,
       "full_time_score": {
-        "home": 4,
+        "home": 0,
         "away": 1
       },
       "half_time_score": {
-        "home": 4,
+        "home": 0,
         "away": 1
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 9",
+      "stage": "Apertura, Matchday 1",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:c941e13ba96836f2d72b7e12",
-      "source_row_index": 62,
-      "source_row_sha256": "37219ed7e001b036b3bb95f55d88a37ae4362540ca618b9dc3ab4c672006a5f8",
+      "source_match_id": "europe:mex_liga_expansion:2024:d02fb0f13fe60b30b62bec6a",
+      "source_row_index": 5,
+      "source_row_sha256": "6d0258b4fb5459b3e3f2c84d26523070583899680eab8d8389009a9a988784f9",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-10-29",
+      "match_date": "2024-09-25",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -3190,56 +3040,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2024-09-26",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:633054b2ee674b999a7297b4",
-      "kickoff": "2024-09-27T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 10",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:2a9efd6d10307d5fef4eecb7",
-      "source_row_index": 64,
-      "source_row_sha256": "a776de2c914e5713eb51941a5ecfbddd9ba3dd2b9ee2bfa719abe9d82b44be6c",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-09-27",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -3336,6 +3136,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:bcdb7aa9ad0f93e0138d8718",
       "source_row_index": 66,
       "source_row_sha256": "6eb6d766d04ab91029235e4fd48b1a37d9dabcfe7a5d088c8146f2cd386f4ef9",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-09-27",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:633054b2ee674b999a7297b4",
+      "kickoff": "2024-09-27T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:2a9efd6d10307d5fef4eecb7",
+      "source_row_index": 64,
+      "source_row_sha256": "a776de2c914e5713eb51941a5ecfbddd9ba3dd2b9ee2bfa719abe9d82b44be6c",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -3496,8 +3346,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c445744351bb37d239b6b747",
-      "kickoff": "2024-10-04T00:00:00Z",
+      "match_id": "openfootball-world:7b6c4a080fcec07affa2c867",
+      "kickoff": "2024-10-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -3506,37 +3356,37 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
       },
       "finished": true,
       "full_time_score": {
-        "home": 5,
-        "away": 1
+        "home": 2,
+        "away": 0
       },
       "half_time_score": {
-        "home": 3,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 11",
+      "stage": "Apertura, Matchday 9",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:d608dbb4720a4813e192ea13",
-      "source_row_index": 70,
-      "source_row_sha256": "5a1f7c6772ba38700412339eaa6094eeabce12e79a7e9ff0f4f4124233aa891f",
+      "source_match_id": "europe:mex_liga_expansion:2024:61d0c4dd8ea0e88b47c8b619",
+      "source_row_index": 61,
+      "source_row_sha256": "3ba37c62575e983c32c4a091607f13f30debdee00fe43165c7f7b5e51c61ade9",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-10-04",
+      "match_date": "2024-10-02",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -3596,6 +3446,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:c445744351bb37d239b6b747",
+      "kickoff": "2024-10-04T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 5,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 11",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:d608dbb4720a4813e192ea13",
+      "source_row_index": 70,
+      "source_row_sha256": "5a1f7c6772ba38700412339eaa6094eeabce12e79a7e9ff0f4f4124233aa891f",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-10-04",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:c8c85ef922242a9564784b58",
       "kickoff": "2024-10-04T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -3637,56 +3537,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2024-10-04",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:f593dea1cda9e559d994d7a4",
-      "kickoff": "2024-10-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 11",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:c24eaddef2c2a885f24022b6",
-      "source_row_index": 73,
-      "source_row_sha256": "63591ee51a7fb19a9aa9e677becb6d0e335b6da425856f9cbafdfecd711857ec",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-10-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -3796,30 +3646,30 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:bb48d86c4e13fcbd5ea7db76",
-      "kickoff": "2024-10-22T00:00:00Z",
+      "match_id": "openfootball-world:f593dea1cda9e559d994d7a4",
+      "kickoff": "2024-10-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "away_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 375895223328332511,
+        "name": "Leones Negros"
       },
       "finished": true,
       "full_time_score": {
-        "home": 4,
-        "away": 3
+        "home": 0,
+        "away": 2
       },
       "half_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 1
       },
       "goals": [],
@@ -3830,13 +3680,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:2f22bc87260f0413affb2e77",
-      "source_row_index": 76,
-      "source_row_sha256": "e4222b2bc933a89900c8dcdd09a19a8d665094efd63c26d4d6c33634e91cb1b2",
+      "source_match_id": "europe:mex_liga_expansion:2024:c24eaddef2c2a885f24022b6",
+      "source_row_index": 73,
+      "source_row_sha256": "63591ee51a7fb19a9aa9e677becb6d0e335b6da425856f9cbafdfecd711857ec",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-10-22",
+      "match_date": "2024-10-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -4196,6 +4046,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:2e0bab450b32382efaedb75a",
+      "kickoff": "2024-10-16T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "away_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:b9a6f3c8feef1a3cabd80a87",
+      "source_row_index": 6,
+      "source_row_sha256": "2b7eb3c9b4f53457dd93a517548fbb9270440de438e667d703a6703b9443f98c",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-10-16",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:6725620d8e3e0dba4f553df7",
       "kickoff": "2024-10-17T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4443,6 +4343,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:7c2a23d9ce5ef55a3ad503d3",
+      "kickoff": "2024-10-20T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 13",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:5a9aae57294ad995f13bc811",
+      "source_row_index": 90,
+      "source_row_sha256": "bc42862806a0db05347b832bff6da076e043d777f872c01ccc319e40837ffdf5",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-10-20",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:8d1e8f1e1618b37887991a3f",
       "kickoff": "2024-10-20T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4493,47 +4443,47 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:7c2a23d9ce5ef55a3ad503d3",
-      "kickoff": "2024-10-20T00:00:00Z",
+      "match_id": "openfootball-world:bb48d86c4e13fcbd5ea7db76",
+      "kickoff": "2024-10-22T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
       },
       "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
       },
       "finished": true,
       "full_time_score": {
-        "home": 3,
-        "away": 1
+        "home": 4,
+        "away": 3
       },
       "half_time_score": {
-        "home": 1,
-        "away": 0
+        "home": 2,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 13",
+      "stage": "Apertura, Matchday 11",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:5a9aae57294ad995f13bc811",
-      "source_row_index": 90,
-      "source_row_sha256": "bc42862806a0db05347b832bff6da076e043d777f872c01ccc319e40837ffdf5",
+      "source_match_id": "europe:mex_liga_expansion:2024:2f22bc87260f0413affb2e77",
+      "source_row_index": 76,
+      "source_row_sha256": "e4222b2bc933a89900c8dcdd09a19a8d665094efd63c26d4d6c33634e91cb1b2",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-10-20",
+      "match_date": "2024-10-22",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -4893,6 +4843,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:1b167fb2d530cfead953b270",
+      "kickoff": "2024-10-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "away_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:c941e13ba96836f2d72b7e12",
+      "source_row_index": 62,
+      "source_row_sha256": "37219ed7e001b036b3bb95f55d88a37ae4362540ca618b9dc3ab4c672006a5f8",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-10-29",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:dfaa1cf7518087d9fb7a1514",
       "kickoff": "2024-10-31T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -4934,56 +4934,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2024-10-31",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:ea3ceef8f0a7a376935e0350",
-      "kickoff": "2024-11-01T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura, Matchday 15",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:ba82a0f86ec6071b6e08daf8",
-      "source_row_index": 99,
-      "source_row_sha256": "fb9c9158fd12c6425ef04ebf4691a19e02b83ba33b4ce70afcc59790955991b3",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-11-01",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -5080,6 +5030,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:896f316f65d3ce26bd9238e3",
       "source_row_index": 101,
       "source_row_sha256": "047b115165f4d0bd70a1903863ffa3ef87f7c0cc65948be160a9bb08d53d009e",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-11-01",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:ea3ceef8f0a7a376935e0350",
+      "kickoff": "2024-11-01T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura, Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:ba82a0f86ec6071b6e08daf8",
+      "source_row_index": 99,
+      "source_row_sha256": "fb9c9158fd12c6425ef04ebf4691a19e02b83ba33b4ce70afcc59790955991b3",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -5243,56 +5243,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:22caf477e07586870e199442",
-      "kickoff": "2024-11-06T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura Playoffs, Quarterfinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:1b4b32ad1d6805df8c88154c",
-      "source_row_index": 105,
-      "source_row_sha256": "b710c5284d5a41f9384ec65981daa74a81e65c1eb9ada50b35c2dcc2c94fe159",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-11-06",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:0b05d6db94174874b4392a71",
       "kickoff": "2024-11-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -5343,8 +5293,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d68ae3cc8cb5c38fcf852d44",
-      "kickoff": "2024-11-07T00:00:00Z",
+      "match_id": "openfootball-world:22caf477e07586870e199442",
+      "kickoff": "2024-11-06T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -5353,21 +5303,21 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 3,
+        "away": 4
       },
       "half_time_score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -5377,13 +5327,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f3afa2413a036607a2c4a16a",
-      "source_row_index": 107,
-      "source_row_sha256": "82f25304a6d08f30cdef26b5e422ca6ed597e754e27e89bf3135fa7bbfdadc60",
+      "source_match_id": "europe:mex_liga_expansion:2024:1b4b32ad1d6805df8c88154c",
+      "source_row_index": 105,
+      "source_row_sha256": "b710c5284d5a41f9384ec65981daa74a81e65c1eb9ada50b35c2dcc2c94fe159",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-11-07",
+      "match_date": "2024-11-06",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -5443,8 +5393,8 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c8dd5640511f39603af88e21",
-      "kickoff": "2024-11-09T00:00:00Z",
+      "match_id": "openfootball-world:d68ae3cc8cb5c38fcf852d44",
+      "kickoff": "2024-11-07T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
@@ -5453,20 +5403,20 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 17402348045576122,
+        "name": "Tapatío"
       },
       "finished": true,
       "full_time_score": {
-        "home": 3,
+        "home": 1,
         "away": 1
       },
       "half_time_score": {
-        "home": 2,
+        "home": 0,
         "away": 0
       },
       "goals": [],
@@ -5477,13 +5427,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f83fa5ed62f38f416eeee3e9",
-      "source_row_index": 109,
-      "source_row_sha256": "952d525c5c50ed048be74dba24172c9c2820f419f3fb3ece4a1b91a6e67f92ad",
+      "source_match_id": "europe:mex_liga_expansion:2024:f3afa2413a036607a2c4a16a",
+      "source_row_index": 107,
+      "source_row_sha256": "82f25304a6d08f30cdef26b5e422ca6ed597e754e27e89bf3135fa7bbfdadc60",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-11-09",
+      "match_date": "2024-11-07",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -5530,6 +5480,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:a4fbda5bc70378857424dafa",
       "source_row_index": 110,
       "source_row_sha256": "fbbaa1a37e16c886dbea6084ef739dd7f08002ea8b406d60a569aadd358bb119",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-11-09",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c8dd5640511f39603af88e21",
+      "kickoff": "2024-11-09T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "away_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura Playoffs, Quarterfinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:f83fa5ed62f38f416eeee3e9",
+      "source_row_index": 109,
+      "source_row_sha256": "952d525c5c50ed048be74dba24172c9c2820f419f3fb3ece4a1b91a6e67f92ad",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -5643,56 +5643,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:9a732d9c610c0b35661797cf",
-      "kickoff": "2024-11-14T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:30",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Apertura Playoffs, Semifinals",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:dfaae3cf75089ca7dcdffc23",
-      "source_row_index": 113,
-      "source_row_sha256": "aa7731c8d4fb01ffa49fcce50f8e13ab4842a3fd3ac17065b77e6fcbda4ef37a",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2024-11-14",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:548a9edde41b8d6da9aeb9ce",
       "kickoff": "2024-11-14T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -5743,31 +5693,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:dd92a988529ee2dca40a9888",
-      "kickoff": "2024-11-17T00:00:00Z",
+      "match_id": "openfootball-world:9a732d9c610c0b35661797cf",
+      "kickoff": "2024-11-14T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "12:00",
+      "local_kickoff_time": "18:30",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
         "id": 1121296870279080818,
         "name": "Club Celaya"
       },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 3
+        "home": 1,
+        "away": 1
       },
       "half_time_score": {
-        "home": 0,
-        "away": 2
+        "home": 1,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -5777,13 +5727,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:9deb2f39af7016dc92a98804",
-      "source_row_index": 115,
-      "source_row_sha256": "a0a61425f7583217f776c654bd798956027b0f449395f337f59161a64a932168",
+      "source_match_id": "europe:mex_liga_expansion:2024:dfaae3cf75089ca7dcdffc23",
+      "source_row_index": 113,
+      "source_row_sha256": "aa7731c8d4fb01ffa49fcce50f8e13ab4842a3fd3ac17065b77e6fcbda4ef37a",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2024-11-17",
+      "match_date": "2024-11-14",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -5830,6 +5780,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:e221105bc534218fe2a21c20",
       "source_row_index": 116,
       "source_row_sha256": "4c86802773e4e229b60a68080ff55bb8b69da5d19974c03ebd1558e9fc728aa4",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2024-11-17",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:dd92a988529ee2dca40a9888",
+      "kickoff": "2024-11-17T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "12:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Apertura Playoffs, Semifinals",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:9deb2f39af7016dc92a98804",
+      "source_row_index": 115,
+      "source_row_sha256": "a0a61425f7583217f776c654bd798956027b0f449395f337f59161a64a932168",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -5943,56 +5943,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d64d915cf0a1a786d918e97f",
-      "kickoff": "2025-01-10T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 1",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f8e36f1782628bb820924b5e",
-      "source_row_index": 119,
-      "source_row_sha256": "1cf257fac24a59b95a00c0502ec52ed646ec4e4950f19bb5d737e5c2f778d1f6",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-01-10",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:94ba2f3b600651f03f1e7b6f",
       "kickoff": "2025-01-10T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -6043,27 +5993,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f4e0065e14e288b0cea8e570",
-      "kickoff": "2025-01-11T00:00:00Z",
+      "match_id": "openfootball-world:d64d915cf0a1a786d918e97f",
+      "kickoff": "2025-01-10T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 0
+        "home": 2,
+        "away": 2
       },
       "half_time_score": {
         "home": 0,
@@ -6077,13 +6027,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:ec9a6cbcc8c2b1074250b68b",
-      "source_row_index": 121,
-      "source_row_sha256": "816478aa840bd07092d01f4cfcb68dcf541200920a8a237f27c2b5ee912fec7b",
+      "source_match_id": "europe:mex_liga_expansion:2024:f8e36f1782628bb820924b5e",
+      "source_row_index": 119,
+      "source_row_sha256": "1cf257fac24a59b95a00c0502ec52ed646ec4e4950f19bb5d737e5c2f778d1f6",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2025-01-11",
+      "match_date": "2025-01-10",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -6130,6 +6080,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:81d52fc30b89e15d5bf07c23",
       "source_row_index": 122,
       "source_row_sha256": "30de13a8640d3a8091d0e5e5358bd8f6161f6abe18b16ff0055a5ab52bbd0249",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-01-11",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:13596a39aa1c4bd0d19aaade",
+      "kickoff": "2025-01-11T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "away_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 1",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:f5d5536d1c13e63b871a2ba0",
+      "source_row_index": 124,
+      "source_row_sha256": "87edca64d3f829351e8cfc8791bc52876537f51cf709d78bf577135616122e6f",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -6193,27 +6193,27 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:13596a39aa1c4bd0d19aaade",
+      "match_id": "openfootball-world:f4e0065e14e288b0cea8e570",
       "kickoff": "2025-01-11T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": "17:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 2
+        "home": 1,
+        "away": 0
       },
       "half_time_score": {
         "home": 0,
@@ -6227,9 +6227,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:f5d5536d1c13e63b871a2ba0",
-      "source_row_index": 124,
-      "source_row_sha256": "87edca64d3f829351e8cfc8791bc52876537f51cf709d78bf577135616122e6f",
+      "source_match_id": "europe:mex_liga_expansion:2024:ec9a6cbcc8c2b1074250b68b",
+      "source_row_index": 121,
+      "source_row_sha256": "816478aa840bd07092d01f4cfcb68dcf541200920a8a237f27c2b5ee912fec7b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -6343,31 +6343,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:cfa6a302bc4d47f87f7c71fc",
+      "match_id": "openfootball-world:8f5ffa53ee5768ae3b466359",
       "kickoff": "2025-01-17T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "21:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
       },
       "finished": true,
       "full_time_score": {
-        "home": 0,
-        "away": 1
+        "home": 1,
+        "away": 2
       },
       "half_time_score": {
-        "home": 0,
-        "away": 0
+        "home": 1,
+        "away": 1
       },
       "goals": [],
       "goal_minutes": [],
@@ -6377,9 +6377,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:575707960e2b77d08e8e3bc5",
-      "source_row_index": 127,
-      "source_row_sha256": "fd6f757d35c256d605ca983261ccf614d40f89fb74fd5b8464fd795cd3f09f60",
+      "source_match_id": "europe:mex_liga_expansion:2024:61b7a0a0b55e52f5ec9d722c",
+      "source_row_index": 129,
+      "source_row_sha256": "92f69168b6a9afe9cd94ec3b5b2bfc59d00cf207fe0b67337e24881e7024f0e2",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -6443,31 +6443,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:8f5ffa53ee5768ae3b466359",
+      "match_id": "openfootball-world:cfa6a302bc4d47f87f7c71fc",
       "kickoff": "2025-01-17T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "away_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 2
+        "home": 0,
+        "away": 1
       },
       "half_time_score": {
-        "home": 1,
-        "away": 1
+        "home": 0,
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -6477,9 +6477,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:61b7a0a0b55e52f5ec9d722c",
-      "source_row_index": 129,
-      "source_row_sha256": "92f69168b6a9afe9cd94ec3b5b2bfc59d00cf207fe0b67337e24881e7024f0e2",
+      "source_match_id": "europe:mex_liga_expansion:2024:575707960e2b77d08e8e3bc5",
+      "source_row_index": 127,
+      "source_row_sha256": "fd6f757d35c256d605ca983261ccf614d40f89fb74fd5b8464fd795cd3f09f60",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -6693,6 +6693,156 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:1c8887875b0f6f5f30af5366",
+      "kickoff": "2025-01-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:1acfeef84af588cc92a7f7fc",
+      "source_row_index": 138,
+      "source_row_sha256": "24109ffff6daffe0a909be4e5fa505c6e0fba99ddb62eb97acc0bfc1bfb0734b",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-01-25",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:649c55cbdca7fc670d3a2517",
+      "kickoff": "2025-01-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "away_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:63aa941c992c09da45ca9d6d",
+      "source_row_index": 137,
+      "source_row_sha256": "f9f48399f5fa42985943c5715c48c7f7cb018d11b22bcf9ed57623eeae0ed08e",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-01-25",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:6fb2317950ce1b84f20aab28",
+      "kickoff": "2025-01-25T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:05",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "away_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 3",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:3468191bbfeef44e6e98d3a7",
+      "source_row_index": 139,
+      "source_row_sha256": "3676f13852553fd3c6d7847249c98394ccbf5b0a4ea896d78deb8ea06abf7bcd",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-01-25",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:9d4001a48fbfb6c62ed3d115",
       "kickoff": "2025-01-25T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -6827,156 +6977,6 @@
       "source_match_id": "europe:mex_liga_expansion:2024:091fbedc09de5aa367a3063f",
       "source_row_index": 136,
       "source_row_sha256": "c2ee5c31e8d70e6d5e4b24e6d4953edf9fd3571ad90830da685c6baf1a3fd149",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-01-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:649c55cbdca7fc670d3a2517",
-      "kickoff": "2025-01-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:63aa941c992c09da45ca9d6d",
-      "source_row_index": 137,
-      "source_row_sha256": "f9f48399f5fa42985943c5715c48c7f7cb018d11b22bcf9ed57623eeae0ed08e",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-01-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:1c8887875b0f6f5f30af5366",
-      "kickoff": "2025-01-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:1acfeef84af588cc92a7f7fc",
-      "source_row_index": 138,
-      "source_row_sha256": "24109ffff6daffe0a909be4e5fa505c6e0fba99ddb62eb97acc0bfc1bfb0734b",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-01-25",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:6fb2317950ce1b84f20aab28",
-      "kickoff": "2025-01-25T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 3",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:3468191bbfeef44e6e98d3a7",
-      "source_row_index": 139,
-      "source_row_sha256": "3676f13852553fd3c6d7847249c98394ccbf5b0a4ea896d78deb8ea06abf7bcd",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -7240,56 +7240,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:bb237b98ba824bcf7b66b3ae",
-      "kickoff": "2025-02-02T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "12:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
-      },
-      "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 5,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 4",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:cc7a9d0dafb7777bd20c7ebc",
-      "source_row_index": 145,
-      "source_row_sha256": "1c6bcb3cddf6feee1014b9bd45e7b563003a03fbe43981d25f215f4ae6fc10a2",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-02-02",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:87588d970cbce57861322396",
       "kickoff": "2025-02-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7340,47 +7290,47 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:feb0e43b3c6d15a2e429f32d",
-      "kickoff": "2025-02-07T00:00:00Z",
+      "match_id": "openfootball-world:bb237b98ba824bcf7b66b3ae",
+      "kickoff": "2025-02-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "12:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 375895223328332511,
+        "name": "Leones Negros"
       },
       "away_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": true,
       "full_time_score": {
-        "home": 1,
-        "away": 0
+        "home": 5,
+        "away": 1
       },
       "half_time_score": {
-        "home": 0,
+        "home": 3,
         "away": 0
       },
       "goals": [],
       "goal_minutes": [],
       "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 5",
+      "stage": "Clausura, Matchday 4",
       "source_status": "REAL_PROVIDER_DATA",
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:6cf7736183169452c9401a3c",
-      "source_row_index": 147,
-      "source_row_sha256": "c923ddabd819b7ff3d4bef27595ec70786ecffb879851d3352b8e444146604d5",
+      "source_match_id": "europe:mex_liga_expansion:2024:cc7a9d0dafb7777bd20c7ebc",
+      "source_row_index": 145,
+      "source_row_sha256": "1c6bcb3cddf6feee1014b9bd45e7b563003a03fbe43981d25f215f4ae6fc10a2",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2025-02-07",
+      "match_date": "2025-02-02",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -7427,6 +7377,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:d13ebd7998e8092206e4e393",
       "source_row_index": 148,
       "source_row_sha256": "84a8091af5ab0b845815221174082cdcc424f4f3709d96b1219ddd8ab4f1bfcb",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-07",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:feb0e43b3c6d15a2e429f32d",
+      "kickoff": "2025-02-07T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "away_team": {
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:6cf7736183169452c9401a3c",
+      "source_row_index": 147,
+      "source_row_sha256": "c923ddabd819b7ff3d4bef27595ec70786ecffb879851d3352b8e444146604d5",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -7490,56 +7490,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:fa189b51eee532bfb0403272",
-      "kickoff": "2025-02-08T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "18:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 3,
-        "away": 3
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 3
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 5",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:e2f102289b21fb1c87c977e7",
-      "source_row_index": 150,
-      "source_row_sha256": "1f0c3dc2d2259a2de68a60c30164d52f46a0c8f26fb043c28996a8f372fcad90",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-02-08",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:5e158aa1db7129e04f73395d",
       "kickoff": "2025-02-08T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7577,56 +7527,6 @@
       "source_match_id": "europe:mex_liga_expansion:2024:30a7f635a507437cd43f7c08",
       "source_row_index": 151,
       "source_row_sha256": "7a7e5a19abc9c4ea2a7015cf14ceadcde0bba40c865d82b95da94d199f0efaf6",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-02-08",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:fbdeedefa40499ac9906df7e",
-      "kickoff": "2025-02-08T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": null,
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 336417336492059585,
-        "name": "Correcaminos UAT"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 1
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 1
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 5",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:7e30952a80cca64dec96284b",
-      "source_row_index": 152,
-      "source_row_sha256": "b447327396415e0834d24d6b6137b3e2e31780bc98bb331693bb2620f4c0129e",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -7690,6 +7590,106 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:fa189b51eee532bfb0403272",
+      "kickoff": "2025-02-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "18:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "away_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 3,
+        "away": 3
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 3
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:e2f102289b21fb1c87c977e7",
+      "source_row_index": 150,
+      "source_row_sha256": "1f0c3dc2d2259a2de68a60c30164d52f46a0c8f26fb043c28996a8f372fcad90",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-08",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:fbdeedefa40499ac9906df7e",
+      "kickoff": "2025-02-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "away_team": {
+        "id": 336417336492059585,
+        "name": "Correcaminos UAT"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 5",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:7e30952a80cca64dec96284b",
+      "source_row_index": 152,
+      "source_row_sha256": "b447327396415e0834d24d6b6137b3e2e31780bc98bb331693bb2620f4c0129e",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-08",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:ba6159f361c0413bc372b8ce",
       "kickoff": "2025-02-12T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7740,56 +7740,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:975ee9ac328457a216d859ba",
-      "kickoff": "2025-02-13T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 2,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 6",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:d0d451c2694f36e86d4c0ec2",
-      "source_row_index": 155,
-      "source_row_sha256": "89185c8fc01aae201468c8b69a3beaed0880d0fea0467c6ff0d8dce0bcdb2a2f",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-02-13",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:45a94567607c4c83c19c8768",
       "kickoff": "2025-02-13T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -7827,6 +7777,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:0a6251ec746c61d4c37a46f4",
       "source_row_index": 156,
       "source_row_sha256": "6742159abf9adcb7aaf6499b3640d0ac3f4d06e111770decca71035da335aa0a",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-13",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:975ee9ac328457a216d859ba",
+      "kickoff": "2025-02-13T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "away_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:d0d451c2694f36e86d4c0ec2",
+      "source_row_index": 155,
+      "source_row_sha256": "89185c8fc01aae201468c8b69a3beaed0880d0fea0467c6ff0d8dce0bcdb2a2f",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -7940,56 +7940,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:b7d3c687eec4b30916d399bd",
-      "kickoff": "2025-02-15T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "19:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
-      },
-      "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 0,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 6",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:ac5c1fad72c32ad56cf5f325",
-      "source_row_index": 159,
-      "source_row_sha256": "5ff73bfc37548d7e370ba94c18d4f9996656bcbb5f5eb7c67b16ffaf0ebf60b0",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-02-15",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:16ae49f98da8ecf24f7b6ee6",
       "kickoff": "2025-02-15T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8027,6 +7977,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:cb10139dbfab0f785bb7dda0",
       "source_row_index": 160,
       "source_row_sha256": "bdd369177edb596cfff630a2e71d32b5f76011afd4584b786b406dc3ed9dfc06",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-15",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:b7d3c687eec4b30916d399bd",
+      "kickoff": "2025-02-15T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "19:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 904716615686598990,
+        "name": "Cancún FC"
+      },
+      "away_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 1,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 0,
+        "away": 2
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 6",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:ac5c1fad72c32ad56cf5f325",
+      "source_row_index": 159,
+      "source_row_sha256": "5ff73bfc37548d7e370ba94c18d4f9996656bcbb5f5eb7c67b16ffaf0ebf60b0",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -8390,6 +8390,56 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:a42c13cb24aab86f25b8b35b",
+      "kickoff": "2025-02-28T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 2,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 8",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:cbca0ab61d0f6faa29bff700",
+      "source_row_index": 170,
+      "source_row_sha256": "a252ed0f7297bb122b8c483bde620b07b26994a6fa7350db7dd0953b437986bf",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-02-28",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:ae47aba0390b7eeec3d0d397",
       "kickoff": "2025-02-28T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8490,31 +8540,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:a42c13cb24aab86f25b8b35b",
-      "kickoff": "2025-02-28T00:00:00Z",
+      "match_id": "openfootball-world:26248acfdd16c0f593010f25",
+      "kickoff": "2025-03-01T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": "21:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
       },
       "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 256550833282865413,
+        "name": "Atlante"
       },
       "finished": true,
       "full_time_score": {
-        "home": 4,
-        "away": 1
+        "home": 1,
+        "away": 4
       },
       "half_time_score": {
-        "home": 2,
-        "away": 0
+        "home": 1,
+        "away": 2
       },
       "goals": [],
       "goal_minutes": [],
@@ -8524,13 +8574,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:cbca0ab61d0f6faa29bff700",
-      "source_row_index": 170,
-      "source_row_sha256": "a252ed0f7297bb122b8c483bde620b07b26994a6fa7350db7dd0953b437986bf",
+      "source_match_id": "europe:mex_liga_expansion:2024:5cbb1fc225966ac9f592f461",
+      "source_row_index": 173,
+      "source_row_sha256": "0ef621b2321aa162f0f7367d2d8056e35e795652b65147458508432c65358f90",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
-      "match_date": "2025-02-28",
+      "match_date": "2025-03-01",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -8637,56 +8687,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:26248acfdd16c0f593010f25",
-      "kickoff": "2025-03-01T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:05",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
-      },
-      "away_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 4
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 2
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 8",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:5cbb1fc225966ac9f592f461",
-      "source_row_index": 173,
-      "source_row_sha256": "0ef621b2321aa162f0f7367d2d8056e35e795652b65147458508432c65358f90",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-03-01",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:54deae612aca6bc7380dd178",
       "kickoff": "2025-03-02T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -8728,6 +8728,56 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2025-03-02",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:3a7775d689d701599ffc9154",
+      "kickoff": "2025-03-05T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "20:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 491590451198162804,
+        "name": "Venados FC"
+      },
+      "away_team": {
+        "id": 17402348045576122,
+        "name": "Tapatío"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 4,
+        "away": 2
+      },
+      "half_time_score": {
+        "home": 3,
+        "away": 0
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 10",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:12a13c393eb7f8e20a11db8e",
+      "source_row_index": 182,
+      "source_row_sha256": "026ceaf58ab97bdf3a476e5b5d603a2312910f34738c13e51d35db41e824ad21",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-03-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -8837,31 +8887,31 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:c78349fe14b3be5c3c7f6c1f",
+      "match_id": "openfootball-world:01bd21d809f976cce66ad079",
       "kickoff": "2025-03-08T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "17:00",
+      "local_kickoff_time": null,
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
       },
       "away_team": {
-        "id": 375895223328332511,
-        "name": "Leones Negros"
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
       },
       "finished": true,
       "full_time_score": {
-        "home": 2,
-        "away": 1
+        "home": 1,
+        "away": 0
       },
       "half_time_score": {
         "home": 1,
-        "away": 1
+        "away": 0
       },
       "goals": [],
       "goal_minutes": [],
@@ -8871,9 +8921,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:38458552c2fdf0c3f32b177b",
-      "source_row_index": 177,
-      "source_row_sha256": "515984013cb66cddfa9ba7b445917f30b85aec3fb83f9da85adeb3997f818f35",
+      "source_match_id": "europe:mex_liga_expansion:2024:2762176ed11134df5bfae3d3",
+      "source_row_index": 179,
+      "source_row_sha256": "8013b6445afff3586a76a4a0d2be12d57cc09de27c214c955b32e2499a85c760",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -8937,56 +8987,6 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:01bd21d809f976cce66ad079",
-      "kickoff": "2025-03-08T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": null,
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "half_time_score": {
-        "home": 1,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 9",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:2762176ed11134df5bfae3d3",
-      "source_row_index": 179,
-      "source_row_sha256": "8013b6445afff3586a76a4a0d2be12d57cc09de27c214c955b32e2499a85c760",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-03-08",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
       "match_id": "openfootball-world:92ff2f9be28a6a4932fc75a6",
       "kickoff": "2025-03-08T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -9024,6 +9024,56 @@
       "source_match_id": "europe:mex_liga_expansion:2024:67f94adab6d3fbd48c981995",
       "source_row_index": 180,
       "source_row_sha256": "4fa1b03defe0199aea4a8fde5c8f549ce49768e1ba9bf38d9d1ffffeeda0d8c9",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-03-08",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:c78349fe14b3be5c3c7f6c1f",
+      "kickoff": "2025-03-08T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 375895223328332511,
+        "name": "Leones Negros"
+      },
+      "finished": true,
+      "full_time_score": {
+        "home": 2,
+        "away": 1
+      },
+      "half_time_score": {
+        "home": 1,
+        "away": 1
+      },
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 9",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:38458552c2fdf0c3f32b177b",
+      "source_row_index": 177,
+      "source_row_sha256": "515984013cb66cddfa9ba7b445917f30b85aec3fb83f9da85adeb3997f818f35",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -9078,56 +9128,6 @@
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2025-03-09",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:3a7775d689d701599ffc9154",
-      "kickoff": "2025-03-05T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "20:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
-      },
-      "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
-      },
-      "finished": true,
-      "full_time_score": {
-        "home": 4,
-        "away": 2
-      },
-      "half_time_score": {
-        "home": 3,
-        "away": 0
-      },
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 10",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:12a13c393eb7f8e20a11db8e",
-      "source_row_index": 182,
-      "source_row_sha256": "026ceaf58ab97bdf3a476e5b5d603a2312910f34738c13e51d35db41e824ad21",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-03-05",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -9916,6 +9916,94 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:815256fc5a722a96b32e90a4",
+      "kickoff": "2025-03-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "21:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 383353189854703495,
+        "name": "Tampico Madero"
+      },
+      "away_team": {
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:72a9097b9aa37a3138e64e6e",
+      "source_row_index": 202,
+      "source_row_sha256": "6d4b0b463daf6bc35039a2583ab606d8c9fcfded595ad6cbd5e5e028fc7a51be",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-03-29",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:a9f32a7a35a4d3dbbe7c95ac",
+      "kickoff": "2025-03-29T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
+      },
+      "away_team": {
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 12",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:cb9b18a7680e9926ca7b2109",
+      "source_row_index": 201,
+      "source_row_sha256": "5b21d17a4e7c4a83b762382b05759f6d4b05c8909750238fe1a3041254cad4bb",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-03-29",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:bb4ecc760f168c86ee4ff8ee",
       "kickoff": "2025-03-29T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -9991,94 +10079,6 @@
       "source_match_id": "europe:mex_liga_expansion:2024:aacd85858283fde6ad9d218b",
       "source_row_index": 200,
       "source_row_sha256": "8e7ca2c09e3918b70073efda1134613e3e2b2ac26eef03302f59a9525bc62c80",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-03-29",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:a9f32a7a35a4d3dbbe7c95ac",
-      "kickoff": "2025-03-29T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": null,
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
-      },
-      "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 12",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:cb9b18a7680e9926ca7b2109",
-      "source_row_index": 201,
-      "source_row_sha256": "5b21d17a4e7c4a83b762382b05759f6d4b05c8909750238fe1a3041254cad4bb",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-03-29",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:815256fc5a722a96b32e90a4",
-      "kickoff": "2025-03-29T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "21:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 383353189854703495,
-        "name": "Tampico Madero"
-      },
-      "away_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 12",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:72a9097b9aa37a3138e64e6e",
-      "source_row_index": 202,
-      "source_row_sha256": "6d4b0b463daf6bc35039a2583ab606d8c9fcfded595ad6cbd5e5e028fc7a51be",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10180,22 +10180,22 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:d8a00b221b3e48841ea10000",
+      "match_id": "openfootball-world:14eb61ed2007fb9a2b599380",
       "kickoff": "2025-04-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "19:00",
+      "local_kickoff_time": "20:05",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 1120180196423354380,
+        "name": "Dorados de Sinaloa"
       },
       "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "finished": false,
       "full_time_score": null,
@@ -10208,9 +10208,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:9e0a8adf5a6d55af3c6d70f4",
-      "source_row_index": 205,
-      "source_row_sha256": "d695e4d8dd6382655c9fe0f30bc77ffa361985bba530e32cf665a8ae8fa7b0f4",
+      "source_match_id": "europe:mex_liga_expansion:2024:0b43a02c8ba94d69c5c4a235",
+      "source_row_index": 208,
+      "source_row_sha256": "22dca503a9cfc2eeb8a4ccbdec8118794eab5785888b9c7afbe519dbd1e12d29",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10312,22 +10312,22 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:14eb61ed2007fb9a2b599380",
+      "match_id": "openfootball-world:d8a00b221b3e48841ea10000",
       "kickoff": "2025-04-05T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "20:05",
+      "local_kickoff_time": "19:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 1120180196423354380,
-        "name": "Dorados de Sinaloa"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "away_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
+        "id": 17402348045576122,
+        "name": "Tapatío"
       },
       "finished": false,
       "full_time_score": null,
@@ -10340,9 +10340,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:0b43a02c8ba94d69c5c4a235",
-      "source_row_index": 208,
-      "source_row_sha256": "22dca503a9cfc2eeb8a4ccbdec8118794eab5785888b9c7afbe519dbd1e12d29",
+      "source_match_id": "europe:mex_liga_expansion:2024:9e0a8adf5a6d55af3c6d70f4",
+      "source_row_index": 205,
+      "source_row_sha256": "d695e4d8dd6382655c9fe0f30bc77ffa361985bba530e32cf665a8ae8fa7b0f4",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10444,22 +10444,22 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:b8b8bca7063d7f6c61b5f7ba",
+      "match_id": "openfootball-world:4f4ad7ed0b91f22f08ae79d1",
       "kickoff": "2025-04-11T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": null,
+      "local_kickoff_time": "21:00",
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 164249726899527762,
-        "name": "Tepatitlán"
+        "id": 491590451198162804,
+        "name": "Venados FC"
       },
       "away_team": {
-        "id": 238148085771086207,
-        "name": "Alebrijes de Oaxaca"
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
       },
       "finished": false,
       "full_time_score": null,
@@ -10472,9 +10472,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:b2611a5ba221fcf852fa9b20",
-      "source_row_index": 211,
-      "source_row_sha256": "677e669adc050a9d0fb3457e99af05b427fe6ff7c3dda8b7a54dc7fec902047b",
+      "source_match_id": "europe:mex_liga_expansion:2024:2c599ed26a693dfdb5ffa9e0",
+      "source_row_index": 213,
+      "source_row_sha256": "d166912080687b8ca4d9b4806b4c2353035a25339437781639c0367aaebfcab6",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10532,22 +10532,22 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:4f4ad7ed0b91f22f08ae79d1",
+      "match_id": "openfootball-world:b8b8bca7063d7f6c61b5f7ba",
       "kickoff": "2025-04-11T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
       "t10_eligible": false,
-      "local_kickoff_time": "21:00",
+      "local_kickoff_time": null,
       "league": "Liga de Expansión MX",
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 491590451198162804,
-        "name": "Venados FC"
+        "id": 164249726899527762,
+        "name": "Tepatitlán"
       },
       "away_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
+        "id": 238148085771086207,
+        "name": "Alebrijes de Oaxaca"
       },
       "finished": false,
       "full_time_score": null,
@@ -10560,57 +10560,13 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:2c599ed26a693dfdb5ffa9e0",
-      "source_row_index": 213,
-      "source_row_sha256": "d166912080687b8ca4d9b4806b4c2353035a25339437781639c0367aaebfcab6",
+      "source_match_id": "europe:mex_liga_expansion:2024:b2611a5ba221fcf852fa9b20",
+      "source_row_index": 211,
+      "source_row_sha256": "677e669adc050a9d0fb3457e99af05b427fe6ff7c3dda8b7a54dc7fec902047b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
       "match_date": "2025-04-11",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:fad8aab9aac5bcd5f7f601c1",
-      "kickoff": "2025-04-12T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": "17:00",
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 256550833282865413,
-        "name": "Atlante"
-      },
-      "away_team": {
-        "id": 272578913120122719,
-        "name": "Mineros de Zacatecas"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 14",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:195ef52d46ee6e975ef92ba4",
-      "source_row_index": 214,
-      "source_row_sha256": "f2806418353d1fc508f63358df3190b97800afc4a735e9bd74393252caf36bbb",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-04-12",
       "provider_code": "mx2expansion",
       "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
       "source_attribution": "OpenFootball world (public-domain football results)",
@@ -10695,6 +10651,50 @@
       "source_match_id": "europe:mex_liga_expansion:2024:62ef232731d0be37f836984e",
       "source_row_index": 216,
       "source_row_sha256": "37f2a9d2d0832c0cf58058dd70c36eac615f1af2da3b1de4aa9f7f0e5eb16ce6",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-04-12",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
+      "match_id": "openfootball-world:fad8aab9aac5bcd5f7f601c1",
+      "kickoff": "2025-04-12T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": "17:00",
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 256550833282865413,
+        "name": "Atlante"
+      },
+      "away_team": {
+        "id": 272578913120122719,
+        "name": "Mineros de Zacatecas"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 14",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:195ef52d46ee6e975ef92ba4",
+      "source_row_index": 214,
+      "source_row_sha256": "f2806418353d1fc508f63358df3190b97800afc4a735e9bd74393252caf36bbb",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10796,7 +10796,7 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:f1969d79cffd3c7ab4e326ad",
+      "match_id": "openfootball-world:a81d09fddf2a8c33cb63adce",
       "kickoff": "2025-04-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
@@ -10806,12 +10806,12 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 1121296870279080818,
-        "name": "Club Celaya"
+        "id": 904716615686598990,
+        "name": "Cancún FC"
       },
       "away_team": {
-        "id": 17402348045576122,
-        "name": "Tapatío"
+        "id": 287530780058337102,
+        "name": "Atlético La Paz"
       },
       "finished": false,
       "full_time_score": null,
@@ -10824,53 +10824,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:bc771a781c928a824ee834a9",
-      "source_row_index": 219,
-      "source_row_sha256": "1d805160a7769eefd98c6818add4f17e9a57534a5714c5b4037b104d3bd826ee",
-      "competition_id": "MEX_LIGA_EXPANSION",
-      "competition_name": "Liga de Expansión MX",
-      "provider_season": "2024-25",
-      "match_date": "2025-04-19",
-      "provider_code": "mx2expansion",
-      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
-      "source_attribution": "OpenFootball world (public-domain football results)",
-      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
-      "stadium_timezone_verified": false,
-      "utc_instant_parsed": false
-    },
-    {
-      "match_id": "openfootball-world:bf3d5f9dc0b8078ef0b757d7",
-      "kickoff": "2025-04-19T00:00:00Z",
-      "kickoff_precision": "DATE_ONLY",
-      "timezone_verified": false,
-      "t10_eligible": false,
-      "local_kickoff_time": null,
-      "league": "Liga de Expansión MX",
-      "league_shortcut": "mex_liga_expansion",
-      "season": 2024,
-      "home_team": {
-        "id": 832535937709459753,
-        "name": "Coyotes de Tlaxcala"
-      },
-      "away_team": {
-        "id": 281737248301409159,
-        "name": "Atlético Morelia"
-      },
-      "finished": false,
-      "full_time_score": null,
-      "half_time_score": null,
-      "goals": [],
-      "goal_minutes": [],
-      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
-      "stage": "Clausura, Matchday 15",
-      "source_status": "REAL_PROVIDER_DATA",
-      "source_provider": "OpenFootballWorldTXT",
-      "source_license": "Public Domain",
-      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:9432a48606a477b61b522b05",
-      "source_row_index": 220,
-      "source_row_sha256": "651339868b1b6f1f7c7b0a832853ffc685abf9293e7d8bd025afca00041e025b",
+      "source_match_id": "europe:mex_liga_expansion:2024:c6d4de4e949685ca609a9e43",
+      "source_row_index": 223,
+      "source_row_sha256": "3522ec8deccd7e26a536e3e9e39f4a94013bf00635ca8dcae9a3479dd12f5f0b",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -10928,6 +10884,50 @@
       "utc_instant_parsed": false
     },
     {
+      "match_id": "openfootball-world:bf3d5f9dc0b8078ef0b757d7",
+      "kickoff": "2025-04-19T00:00:00Z",
+      "kickoff_precision": "DATE_ONLY",
+      "timezone_verified": false,
+      "t10_eligible": false,
+      "local_kickoff_time": null,
+      "league": "Liga de Expansión MX",
+      "league_shortcut": "mex_liga_expansion",
+      "season": 2024,
+      "home_team": {
+        "id": 832535937709459753,
+        "name": "Coyotes de Tlaxcala"
+      },
+      "away_team": {
+        "id": 281737248301409159,
+        "name": "Atlético Morelia"
+      },
+      "finished": false,
+      "full_time_score": null,
+      "half_time_score": null,
+      "goals": [],
+      "goal_minutes": [],
+      "goal_timeline_status": "UNKNOWN_NO_SCORER_TIMELINE",
+      "stage": "Clausura, Matchday 15",
+      "source_status": "REAL_PROVIDER_DATA",
+      "source_provider": "OpenFootballWorldTXT",
+      "source_license": "Public Domain",
+      "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
+      "source_match_id": "europe:mex_liga_expansion:2024:9432a48606a477b61b522b05",
+      "source_row_index": 220,
+      "source_row_sha256": "651339868b1b6f1f7c7b0a832853ffc685abf9293e7d8bd025afca00041e025b",
+      "competition_id": "MEX_LIGA_EXPANSION",
+      "competition_name": "Liga de Expansión MX",
+      "provider_season": "2024-25",
+      "match_date": "2025-04-19",
+      "provider_code": "mx2expansion",
+      "team_identity_status": "COMPETITION_SCOPED_NAME_KEY_NOT_CANONICAL_PROVIDER_ID",
+      "source_attribution": "OpenFootball world (public-domain football results)",
+      "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
+      "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+      "stadium_timezone_verified": false,
+      "utc_instant_parsed": false
+    },
+    {
       "match_id": "openfootball-world:e60b769930eb1b313f630e71",
       "kickoff": "2025-04-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
@@ -10972,7 +10972,7 @@
       "utc_instant_parsed": false
     },
     {
-      "match_id": "openfootball-world:a81d09fddf2a8c33cb63adce",
+      "match_id": "openfootball-world:f1969d79cffd3c7ab4e326ad",
       "kickoff": "2025-04-19T00:00:00Z",
       "kickoff_precision": "DATE_ONLY",
       "timezone_verified": false,
@@ -10982,12 +10982,12 @@
       "league_shortcut": "mex_liga_expansion",
       "season": 2024,
       "home_team": {
-        "id": 904716615686598990,
-        "name": "Cancún FC"
+        "id": 1121296870279080818,
+        "name": "Club Celaya"
       },
       "away_team": {
-        "id": 287530780058337102,
-        "name": "Atlético La Paz"
+        "id": 17402348045576122,
+        "name": "Tapatío"
       },
       "finished": false,
       "full_time_score": null,
@@ -11000,9 +11000,9 @@
       "source_provider": "OpenFootballWorldTXT",
       "source_license": "Public Domain",
       "source_url": "https://raw.githubusercontent.com/openfootball/world/master/north-america/mexico/2024-25_mx2expansion.txt",
-      "source_match_id": "europe:mex_liga_expansion:2024:c6d4de4e949685ca609a9e43",
-      "source_row_index": 223,
-      "source_row_sha256": "3522ec8deccd7e26a536e3e9e39f4a94013bf00635ca8dcae9a3479dd12f5f0b",
+      "source_match_id": "europe:mex_liga_expansion:2024:bc771a781c928a824ee834a9",
+      "source_row_index": 219,
+      "source_row_sha256": "1d805160a7769eefd98c6818add4f17e9a57534a5714c5b4037b104d3bd826ee",
       "competition_id": "MEX_LIGA_EXPANSION",
       "competition_name": "Liga de Expansión MX",
       "provider_season": "2024-25",
@@ -11030,5 +11030,10 @@
   "source_license": "Public Domain",
   "source_attribution": "OpenFootball world (public-domain football results)",
   "source_path": "north-america/mexico/2024-25_mx2expansion.txt",
-  "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7"
+  "source_file_sha256": "6953071015f292e3cada3e1f5ece1584ffca5cb63c4498fb986ea0e99d2285b7",
+  "snapshot_match_count": 224,
+  "preserved_older_rows": 0,
+  "updated_existing_rows": 0,
+  "conflicting_score_updates": 0,
+  "snapshot_history": []
 }
