@@ -362,7 +362,7 @@ def main() -> None:
             "authentication_mode": "FREE_API_KEY" if API_KEY else "NO_KEY",
             "daily_limit": DAILY_LIMIT,
         })
-        progress_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        progress_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         result = {
             "status": "SOURCE_ERROR_RETRY_PENDING",
             "attempted": [],
