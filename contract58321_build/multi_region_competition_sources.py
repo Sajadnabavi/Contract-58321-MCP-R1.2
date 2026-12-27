@@ -75,30 +75,26 @@ def discover(catalog: Mapping[str, Any], payload: Mapping[str, Any]) -> dict[str
     for competition in catalog.get("competitions", []):
         aliases = {_slug(value) for value in competition.get("provider_aliases", []) if _slug(value)}
         country_aliases = _country_aliases(str(competition.get("region") or ""))
-        candidates = []
+        grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
         for item in available:
             name = _slug(item.get("name"))
             country = _slug(item.get("country"))
-            if not name or name not in aliases:
+            if not name or name not in aliases or not country or country not in country_aliases:
                 continue
-            # A missing country is not accepted: generic names such as "Serie B"
-            # otherwise cross-match several countries and divisions.
-            if not country or country not in country_aliases:
-                continue
-            candidates.append({
-                "league": item.get("league"),
+            provider_id = item.get("league")
+            key = (str(provider_id), name, country)
+            candidate = grouped.setdefault(key, {
+                "league": provider_id,
                 "name": item.get("name"),
                 "country": item.get("country"),
                 "type": item.get("type"),
-                "seasons": item.get("seasons") or [],
+                "seasons": [],
                 "url": item.get("url"),
             })
-        # De-duplicate exact duplicate catalogue rows, but never merge distinct IDs.
-        unique = {
-            (str(row.get("league")), str(row.get("name")), str(row.get("country"))): row
-            for row in candidates
-        }
-        candidates = list(unique.values())
+            for season in item.get("seasons") or []:
+                if season not in candidate["seasons"]:
+                    candidate["seasons"].append(season)
+        candidates = list(grouped.values())
         results[competition["competition_id"]] = {
             "status": (
                 "UNIQUE_CANDIDATE" if len(candidates) == 1
@@ -139,12 +135,12 @@ def _normalize(
         if full_time is None:
             rejected["missing_score"] += 1
             continue
+        # Date plus a local clock is not UTC evidence. Only accept an explicit
+        # provider UTC instant; do not append Z to an unqualified local time.
         kickoff = str(item.get("kickoff_utc") or "").strip()
-        date = str(item.get("date") or item.get("match_date") or kickoff[:10])
         if not kickoff:
-            clock = str(item.get("time") or "").strip()
-            if date and re.fullmatch(r"\d{2}:\d{2}(:\d{2})?", clock):
-                kickoff = f"{date}T{clock if len(clock) == 8 else clock + ':00'}Z"
+            rejected["missing_or_invalid_kickoff"] += 1
+            continue
         try:
             parsed = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
             if parsed.tzinfo is None or parsed.utcoffset() is None:
