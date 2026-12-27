@@ -233,6 +233,14 @@ def acquire(input_csv: Path | None, output_dir: Path) -> dict[str, Any]:
                 "source_sha256": source_sha256,
                 "file": str(target),
             }
+    source_labels = sorted({
+        (str(row.get("country") or "").strip(), str(row.get("league_name") or "").strip())
+        for row in rows
+        if row.get("country") and row.get("league_name")
+    })
+    labels_by_id: dict[str, list[dict[str, str]]] = {}
+    for (country, league), competition_id in COMPETITION_MAP.items():
+        labels_by_id.setdefault(competition_id, []).append({"country": country, "league": league})
     return {
         "provider": "Football Charts Open Dataset",
         "license": LICENSE,
@@ -242,10 +250,11 @@ def acquire(input_csv: Path | None, output_dir: Path) -> dict[str, Any]:
         "competition_count": len(summary),
         "season_count": sum(len(seasons) for seasons in summary.values()),
         "competitions": summary,
+        "source_competition_labels": [{"country": c, "league": l} for c, l in source_labels],
         "unmapped_target_competitions": [
-            {"country": country, "league": league}
-            for country, league in COMPETITION_MAP
-            if COMPETITION_MAP[(country, league)] not in grouped
+            {"competition_id": competition_id, "accepted_source_labels": labels}
+            for competition_id, labels in sorted(labels_by_id.items())
+            if competition_id not in grouped
         ],
         "policy": "CC BY 4.0 attribution retained; no coverage inferred for unmapped competitions.",
     }
