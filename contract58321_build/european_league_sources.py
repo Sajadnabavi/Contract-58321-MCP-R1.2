@@ -224,7 +224,7 @@ def acquire_openligadb_history(catalog: Mapping[str, Any], output_dir: Path,
                 results[code][str(season)]={"status":"BLOCKED_AMBIGUOUS_COMPETITION_MATCH"}
                 continue
             shortcut=str(item.get("league_shortcut") or "")
-            if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",shortcut):
+            if not shortcut or len(shortcut)>32 or not all(ch.isalnum() or ch in "_-" for ch in shortcut):
                 results[code][str(season)]={"status":"BLOCKED_UNSAFE_OR_UNSUPPORTED_SHORTCUT"}
                 continue
             if owners.get((shortcut,str(season)),set()) != {code}:
