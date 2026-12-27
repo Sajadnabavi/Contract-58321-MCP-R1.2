@@ -9,7 +9,7 @@ def sample(prefix, venue, final=(1, 1)):
         rows.append({
             "match_id":f"{prefix}-{i}", "source_id":f"src-{prefix}",
             "evidence_record_id":f"ev-{prefix}-{i}", "venue":venue,
-            "events_complete":True, "team_id":team, "opponent_team_id":opp,
+            "events_complete":True, "team_id":team, "opponent_team_id":opp, "team_is_home":venue=="home",
             "goals_for":final[0], "goals_against":final[1],
             "events":[
                 {"event_id":f"{prefix}-{i}-g1","minute":20,"team_id":team,"type":"goal","score_state_before":"level","score_state_after":"leading"},
@@ -50,7 +50,9 @@ def test_wrong_venue_and_missing_samples_fail_closed():
             run2l_home_team_home=sample("r2h","home"), run2l_away_team_away=sample("r2a","away"))
 
 def test_lost_lead_to_defeat_is_counted_at_match_level():
-    rows=sample("loss","home",final=(1,2))
+    rows=sample("loss","home",final=(1,1))
+    rows[0]["goals_against"]=2
+    rows[0]["events"].append({
     rows[0]["events"].append({
         "event_id":"loss-0-winner","minute":88,"team_id":20,"type":"goal",
         "score_state_before":"level","score_state_after":"trailing"})
