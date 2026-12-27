@@ -17,6 +17,8 @@ from contract58321_football_data_adapter import ProviderError, fetch_team_matche
 from contract58321_openligadb import fetch_league_matches, team_form, resolve_team_names
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
+from contract58321_opponent_strength import attach_opponent_strength, strength_sample_summary
+from contract58321_strength_draw_audit import goal_timeline_metrics
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -140,8 +142,20 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
     # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
-    h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
+    # Contract samples: Run1 is the five latest all-venue matches; Run2-L
+    # independently reacquires five home-only / away-only matches.
+    h1, a1 = home["all_recent"][:5], away["all_recent"][:5]
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
+    if provider == "openligadb":
+        h1 = attach_opponent_strength(snapshot, h1)
+        a1 = attach_opponent_strength(snapshot, a1)
+        h2 = attach_opponent_strength(snapshot, h2)
+        a2 = attach_opponent_strength(snapshot, a2)
+    else:
+        for sample in (h1, a1, h2, a2):
+            for row in sample:
+                row.setdefault("opponent_strength", None)
+                row.setdefault("opponent_strength_status", "UNKNOWN_PROVIDER_DID_NOT_SUPPLY_OPPONENT_ID_ASOF_TABLE")
     if min(len(h1), len(a1), len(h2), len(a2)) < 5:
         raise ProviderError(
             f"insufficient eligible sample: R1 home={len(h1)} away={len(a1)}; "
@@ -153,6 +167,25 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r2_home = _expected_goals(h2, a2)
     r2_away = _expected_goals(a2, h2)
 
+    amd272_strength_draw = {
+        "amendment": "AMD272",
+        "run1": {
+            "home_opponent_strength": strength_sample_summary(h1),
+            "away_opponent_strength": strength_sample_summary(a1),
+            "home_goal_timeline": goal_timeline_metrics(h1),
+            "away_goal_timeline": goal_timeline_metrics(a1),
+        },
+        "run2l": {
+            "home_opponent_strength": strength_sample_summary(h2),
+            "away_opponent_strength": strength_sample_summary(a2),
+            "home_goal_timeline": goal_timeline_metrics(h2),
+            "away_goal_timeline": goal_timeline_metrics(a2),
+        },
+        "numeric_forecast_consumer": "NOT_APPLIED_NO_VALIDATED_CHRONOLOGICAL_COEFFICIENTS",
+        "home_advantage": "UNKNOWN_NO_VALIDATED_HOME_ADVANTAGE_COEFFICIENT",
+        "lineup_player_coach_effects": "UNKNOWN_NOT_SUPPLIED_BY_RESULTS_PROVIDER",
+        "release_status": "BLOCKED_DIAGNOSTICS_ONLY",
+    }
     # AMD269: derive league/team DNA separately for each run. No forecast effect
     # is allowed unless a frozen chronological coefficient registry is supplied.
     league_matches = snapshot.get("matches", []) if provider == "openligadb" else []
@@ -204,6 +237,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
+        "amd272_strength_draw": amd272_strength_draw,
         "amd269_dna": {
             "feature_package": dna_package,
             "run1_numeric_mapping": dna_run1,
@@ -212,11 +246,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "required_next_step": "chronological out-of-sample coefficient registry with frozen artifacts and independent Run1/Run2-L mappings",
         },
         "amd270_draw_state": {
-            "status": "NOT_EXECUTED_MISSING_COMPLETE_EVENT_TIMELINES",
+            "status": "PARTIAL_GOAL_TIMELINE_FEATURES_WITH_CHANCE_METRICS_UNKNOWN",
             "required_inputs": ["five complete event timelines per team/run", "score-state before/after each goal", "verified match duration", "source/evidence IDs", "team/opponent identity"],
             "required_numeric_features": ["draw_persistence", "equalizer_access", "equalizer_conversion", "lead_protection", "draw_recovery", "late_equalizer_hazard", "score_state_transitions"],
-            "forecast_effect_status": "NOT_APPLIED",
-            "reason": "AMD257 results-only providers supply final scores, not complete event-state timelines; no stateful parameters are inferred from final scores.",
+            "forecast_effect_status": "NOT_APPLIED_NO_VALIDATED_COEFFICIENTS",
+            "reason": "OpenLigaDB goal score-after-event timelines are audited where complete; chance access/conversion denominators, time-in-state and hazard exposure remain UNKNOWN. No unobserved values are imputed.",
         },
         "native_execution": pair,
         "forecast_classes": {
