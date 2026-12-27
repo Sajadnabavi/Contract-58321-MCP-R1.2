@@ -29,3 +29,20 @@ def test_missing_candidate_still_blocks_final_coverage():
     out = apply_draw_release_gate({"forecast_classes": {}})
     assert out["forecast_classes"]["double_chance_union"] == BLOCKED
     assert out["draw_release_guard"]["authorized"] is False
+
+def test_results_only_1x2_picks_are_diagnostic_and_final_pick_is_blocked():
+    source = {"forecast_classes": {
+        "run1_selected_class": "1",
+        "run2l_independent_raw_selected_class": "X",
+        "run2l_selected_class": "2",
+    }}
+    out = apply_draw_release_gate(source)
+    fc = out["forecast_classes"]
+    assert fc["diagnostic_run1_selected_class"] == "1"
+    assert fc["diagnostic_run2l_independent_raw_selected_class"] == "X"
+    assert fc["diagnostic_run2l_hard_zero_conditional_selected_class"] == "2"
+    assert fc["run1_selected_class"] == BLOCKED
+    assert fc["run2l_independent_raw_selected_class"] == BLOCKED
+    assert fc["run2l_selected_class"] == BLOCKED
+    assert fc["final_1x2"] == BLOCKED
+    assert fc["one_x_two_release"]["authorized"] is False
