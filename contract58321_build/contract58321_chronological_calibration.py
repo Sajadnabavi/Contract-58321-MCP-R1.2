@@ -620,8 +620,24 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         pooled_y.extend(yh.tolist())
         pooled_model.extend(ph.tolist())
         pooled_baseline.extend(pbase.tolist())
+    training_scope = (
+        "RUN1_ALL_VENUE_LAST_5_PER_TEAM"
+        if run_id == "RUN1" else
+        "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5"
+    )
+    sample_payload = [{
+        "match_id": str(e.get("match_id")), "kickoff": e["kickoff"],
+        "season": int(e["season"]), "label": int(e["label"]),
+        "features": e["features"],
+    } for e in examples]
+    training_sample_fingerprint = hashlib.sha256(
+        json.dumps(sample_payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    ).hexdigest()
     if not folds or len(pooled_y)<250:
         return {"status":"BLOCKED_INSUFFICIENT_ROLLING_ORIGIN_HOLDOUT",
+                "run_id":run_id,"training_scope":training_scope,
+                "training_sample_fingerprint":training_sample_fingerprint,
+                "training_sample_count":len(examples),
                 "folds":folds,"holdout_n":len(pooled_y)}
     yh=np.asarray(pooled_y,dtype=int)
     ph=np.asarray(pooled_model,dtype=float)
@@ -665,6 +681,9 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         historical_only=True
     else:
         return {"status":"BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
+                "run_id":run_id,"training_scope":training_scope,
+                "training_sample_fingerprint":training_sample_fingerprint,
+                "training_sample_count":len(examples),
                 "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci},
                 "release_authorized":False}
     if final_coeff_map is None:
@@ -675,8 +694,10 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                 final_coeff_map[cls][key]=float(coef[i,j+1]/temp)
     return {
         "status":candidate_status,
-        "league":league,"run_id":run_id,
-        "model_id":f"AMD273-{league}-{run_id}-rolling-origin-v3",
+        "league":league,"run_id":run_id,"training_scope":training_scope,
+        "training_sample_fingerprint":training_sample_fingerprint,
+        "training_sample_count":len(examples),
+        "model_id":f"AMD273-{league}-{run_id}-rolling-origin-v4",
         "training_end_utc":training_end,
         "validation_start_utc":validation_start,
         "validation_end_utc":validation_end,
