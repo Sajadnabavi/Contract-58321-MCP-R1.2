@@ -46,6 +46,16 @@ class CompetitionCatalogTests(unittest.TestCase):
         }
         self.assertTrue(expected.issubset(countries))
 
+    def test_domestic_cup_discovery_covers_all_uefa_associations(self):
+        rows = [x for x in COMPETITIONS if x.competition_type == "DOMESTIC_CUP_FAMILY"]
+        countries = {x.country for x in rows}
+        self.assertGreaterEqual(len(countries), 55)
+        self.assertTrue({
+            "England", "Scotland", "Wales", "Northern Ireland",
+            "Republic of Ireland", "Liechtenstein", "Bosnia and Herzegovina",
+            "Türkiye", "Kazakhstan", "Azerbaijan",
+        }.issubset(countries))
+
     def test_duplicate_user_labels_resolve_to_one_competition(self):
         self.assertEqual(len(find_competitions("لیگ دو پرتغال")), 1)
         self.assertEqual(len(find_competitions("لیگ دو ترکیه")), 1)
