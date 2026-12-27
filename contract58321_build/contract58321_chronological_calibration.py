@@ -564,27 +564,35 @@ def _select_model(train: Sequence[Mapping[str, Any]],
     xv, _ = _feature_matrix(valid, FEATURE_KEYS, imputation_values)
     yv=np.asarray([e["label"] for e in valid],dtype=int)
     candidates=[]
+    one=np.zeros((len(yv),3)); one[np.arange(len(yv)),yv]=1.0
     for reg in (0.001,0.01,0.1,1.0,10.0):
         coef,_,_=_fit(xtr,ytr,reg)
-        for temp in (0.6,0.75,0.9,1.0,1.15,1.3,1.5,1.8,2.0):
-            z=(np.column_stack([np.ones(len(xv)),xv]) @ coef.T)/temp
-            def bias_objective(bias):
-                p=_softmax(z+bias.reshape(1,3))
-                loss=-np.mean(np.log(np.clip(p[np.arange(len(yv)),yv],1e-12,1.0)))
-                loss += 0.05*np.sum(bias**2)
-                one=np.zeros_like(p);one[np.arange(len(yv)),yv]=1.0
-                grad=np.mean(p-one,axis=0)+0.1*bias
-                return loss,grad
-            fitted=minimize(bias_objective,np.zeros(3),jac=True,method="L-BFGS-B",
-                            options={"maxiter":1000,"ftol":1e-12,"gtol":1e-8,"maxls":50})
-            gradient_norm = float(np.max(np.abs(fitted.jac))) if fitted.jac is not None and np.all(np.isfinite(fitted.jac)) else float("inf")
-            if (not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x))
-                    or (not fitted.success and gradient_norm > 1e-6)):
-                raise RuntimeError(f"validation calibration optimizer failed: {fitted.message}; gradient_inf_norm={gradient_norm}")
-            bias=fitted.x
-            pv=_softmax(z+bias.reshape(1,3))
-            val_loss=_metrics(yv,pv)["log_loss"]
-            candidates.append((val_loss,reg,temp,coef,bias))
+        z=np.column_stack([np.ones(len(xv)),xv]) @ coef.T
+        def calibration_objective(parameters):
+            log_temperature=float(parameters[0])
+            temperature=float(np.exp(log_temperature))
+            bias=parameters[1:]
+            calibrated=z/temperature+bias.reshape(1,3)
+            probabilities=_softmax(calibrated)
+            loss=-np.mean(np.log(np.clip(probabilities[np.arange(len(yv)),yv],1e-12,1.0)))
+            loss += 0.05*np.sum(bias**2)
+            residual=probabilities-one
+            gradient_log_temperature=float(np.mean(np.sum(residual*(-z/temperature),axis=1)))
+            gradient_bias=np.mean(residual,axis=0)+0.1*bias
+            return loss,np.concatenate(([gradient_log_temperature],gradient_bias))
+        fitted=minimize(
+            calibration_objective,np.zeros(4),jac=True,method="L-BFGS-B",
+            bounds=[(math.log(0.6),math.log(2.0)),(None,None),(None,None),(None,None)],
+            options={"maxiter":1000,"ftol":1e-12,"gtol":1e-8,"maxls":50},
+        )
+        gradient_norm=float(np.max(np.abs(fitted.jac))) if fitted.jac is not None and np.all(np.isfinite(fitted.jac)) else float("inf")
+        if (not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x))
+                or (not fitted.success and gradient_norm > 1e-6)):
+            raise RuntimeError(f"joint validation calibration optimizer failed: {fitted.message}; gradient_inf_norm={gradient_norm}")
+        temp=float(np.exp(fitted.x[0])); bias=fitted.x[1:]
+        pv=_softmax(z/temp+bias.reshape(1,3))
+        val_loss=_metrics(yv,pv)["log_loss"]
+        candidates.append((val_loss,reg,temp,coef,bias))
     _,reg,temp,coef,bias=min(candidates,key=lambda x:x[0])
     return coef,reg,temp,np.bincount(ytr,minlength=3)/len(ytr),bias,imputation_values
 
