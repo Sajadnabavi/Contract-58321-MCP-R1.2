@@ -23,8 +23,22 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
     run2l = diagnostic.get("RUN2L")
     run1_status = run1.get("status") if isinstance(run1, dict) else None
     run2l_status = run2l.get("status") if isinstance(run2l, dict) else None
-    run1_valid = run1_status in VALIDATED_RUN_STATUSES
-    run2l_valid = run2l_status in VALIDATED_RUN_STATUSES
+    run1_identity = (
+        isinstance(run1, dict)
+        and run1.get("run_id") == "RUN1"
+        and run1.get("training_scope") == "RUN1_ALL_VENUE_LAST_5_PER_TEAM"
+        and bool(run1.get("model_id"))
+        and len(str(run1.get("training_sample_fingerprint") or "")) == 64
+    )
+    run2l_identity = (
+        isinstance(run2l, dict)
+        and run2l.get("run_id") == "RUN2L"
+        and run2l.get("training_scope") == "RUN2L_INDEPENDENT_HOME_LAST_5_AND_AWAY_LAST_5"
+        and bool(run2l.get("model_id"))
+        and len(str(run2l.get("training_sample_fingerprint") or "")) == 64
+    )
+    run1_valid = run1_status in VALIDATED_RUN_STATUSES and run1_identity
+    run2l_valid = run2l_status in VALIDATED_RUN_STATUSES and run2l_identity
     both_present = isinstance(run1, dict) and isinstance(run2l, dict)
 
     if run1_valid and run2l_valid:
@@ -44,8 +58,14 @@ def classify_run_pair(diagnostic: dict) -> tuple[str, dict]:
 
     audit = {
         "RUN1": {"present": isinstance(run1, dict), "status": run1_status,
+                 "independent_identity_verified": run1_identity,
+                 "training_scope": run1.get("training_scope") if isinstance(run1, dict) else None,
+                 "training_sample_fingerprint": run1.get("training_sample_fingerprint") if isinstance(run1, dict) else None,
                  "rolling_origin_validated": run1_valid},
         "RUN2L": {"present": isinstance(run2l, dict), "status": run2l_status,
+                  "independent_identity_verified": run2l_identity,
+                  "training_scope": run2l.get("training_scope") if isinstance(run2l, dict) else None,
+                  "training_sample_fingerprint": run2l.get("training_sample_fingerprint") if isinstance(run2l, dict) else None,
                   "rolling_origin_validated": run2l_valid},
         "both_runs_independently_validated": run1_valid and run2l_valid,
         "production_candidate_pair": pair_status == "PAIRED_PRODUCTION_CANDIDATE",
