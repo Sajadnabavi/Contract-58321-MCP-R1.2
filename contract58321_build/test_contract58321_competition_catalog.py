@@ -33,6 +33,9 @@ class CompetitionCatalogTests(unittest.TestCase):
             "CONMEBOL_LIBERTADORES", "CONCACAF_CHAMPIONS_CUP",
             "CAN_PREMIER", "BRA_U20", "ENG_U20", "USA_USL_LEAGUE_ONE",
             "USA_USL_LEAGUE_TWO", "USA_USL_SYSTEM",
+            "CMR_ELITE1", "NGA_PREMIER", "NGA_SECOND", "RSA_PREMIERSHIP",
+            "CRC_PRIMERA", "MEX_LIGA_EXPANSION", "CAF_CHAMPIONS_LEAGUE",
+            "AFRICAN_FOOTBALL_LEAGUE",
         }
         self.assertTrue(required.issubset({x.competition_id for x in COMPETITIONS}))
 
