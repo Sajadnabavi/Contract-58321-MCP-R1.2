@@ -313,12 +313,15 @@ def acquire(output_dir: Path) -> dict[str,Any]:
             url=f"https://raw.githubusercontent.com/openfootball/europe/master/{path.split('/',1)[1]}"
         league_name=""
         parsed=parse_football_txt(content,code,season_text,url,league_name)
+        source_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest()
+        parsed["source_sha256"]=source_sha256
         target=output_dir/f"{code.lower()}-{year}.json"
         target.write_text(json.dumps(parsed,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         report.setdefault(code,{})[str(year)]={
             "status":"ACQUIRED","match_count":parsed["match_count"],
             "completed_count":parsed["completed_count"],
             "goal_timeline_complete_count":parsed["goal_timeline_complete_count"],
+            "source_sha256":source_sha256,
             "file":target.name,"source_path":path,
         }
     return {
