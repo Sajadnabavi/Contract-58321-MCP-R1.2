@@ -140,7 +140,7 @@ def merge_competition_report(report_path: Path, incoming: dict[str, Any]) -> dic
     result["competitions"] = merged_competitions
     result["competition_count"] = len(merged_competitions)
     result["season_count"] = sum(len(seasons) for seasons in merged_competitions.values())
-    for field in ("acquired_paths", "skipped_due_to_other_source"):
+    for field in ("acquired_paths", "skipped_due_to_other_source", "source_competition_labels", "covered_by_other_sources"):
         if field in old or field in incoming:
             unique = {}
             for row in list(old.get(field, [])) + list(incoming.get(field, [])):
