@@ -398,13 +398,21 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         ph=_probs(xh,coef,temp,bias)
         pbase=np.tile(base_freq,(len(yh),1))
         mm=_metrics(yh,ph); bm=_metrics(yh,pbase)
+        coeff_map={}
+        for i,cls in enumerate(CLASSES):
+            coeff_map[cls]={"__intercept__":float(coef[i,0]/temp+bias[i])}
+            for j,key in enumerate(FEATURE_KEYS):
+                coeff_map[cls][key]=float(coef[i,j+1]/temp)
         folds.append({
             "holdout_season":holdout_season,
-            "train_seasons":[2021,holdout_season-2],
+            "train_seasons":sorted({int(e["season"]) for e in train}),
             "validation_season":holdout_season-1,
             "counts":{"train":len(train),"validation":len(valid),"holdout":len(hold)},
             "regularization":reg,"temperature":temp,"validation_class_bias":bias.tolist(),
-            "baseline":bm,"model":mm,
+            "baseline":bm,"model":mm,"coefficients":coeff_map,
+            "training_end_utc":max(e["kickoff"] for e in train),
+            "validation_start_utc":min(e["kickoff"] for e in valid),
+            "validation_end_utc":max(e["kickoff"] for e in valid),
             "holdout_start_utc":min(e["kickoff"] for e in hold),
             "holdout_end_utc":max(e["kickoff"] for e in hold),
         })
@@ -422,35 +430,64 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
     rolling_accepted=(mm["brier"]<bm["brier"] and mm["log_loss"]<bm["log_loss"]
                       and ci["brier_delta_95pct"][1]<0
                       and ci["log_loss_delta_95pct"][1]<0)
-    # Frozen candidate for future fixtures: train through 2025, tune temperature
-    # and regularization on 2026. This candidate is not an untouched future holdout.
     production_train=[e for e in examples if 2021 <= e["season"] <= 2025]
     production_valid=[e for e in examples if e["season"] == 2026]
-    if min(len(production_train),len(production_valid)) < 100:
-        return {"status":"BLOCKED_INSUFFICIENT_PRODUCTION_TRAIN_VALIDATION",
-                "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci}}
-    coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
-    # Coefficients are transformed back to raw feature space inside _fit.
+    production_ready=min(len(production_train),len(production_valid)) >= 100
+    historical_only=False
+    if production_ready:
+        coef,reg,temp,base_freq,bias=_select_model(production_train,production_valid)
+        training_end=max(e["kickoff"] for e in production_train)
+        validation_start=min(e["kickoff"] for e in production_valid)
+        validation_end=max(e["kickoff"] for e in production_valid)
+        training_seasons=sorted({int(e["season"]) for e in production_train})
+        validation_season=2026
+        candidate_status="ROLLING_ORIGIN_VALIDATED_CANDIDATE" if rolling_accepted else "BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER"
+        production_train_count=len(production_train)
+        production_valid_count=len(production_valid)
+    elif rolling_accepted:
+        # Keep a rigorously evaluated historical fold as diagnostic only. It
+        # is not promoted or used as a live model without a later untouched
+        # season and provider-native fixture identity.
+        latest=max(folds,key=lambda f:f["holdout_season"])
+        coeff_map=latest["coefficients"]
+        reg=latest["regularization"]; temp=latest["temperature"]
+        base_freq=np.bincount([e["label"] for e in examples if e["season"] in latest["train_seasons"]],
+                              minlength=3)/max(1,sum(1 for e in examples if e["season"] in latest["train_seasons"]))
+        coef=np.zeros((3,len(FEATURE_KEYS)+1),dtype=float)
+        for i,cls in enumerate(CLASSES):
+            coef[i,0]=coeff_map[cls]["__intercept__"]
+            for j,key in enumerate(FEATURE_KEYS):
+                coef[i,j+1]=coeff_map[cls][key]
+        bias=np.zeros(3)
+        training_end=latest["training_end_utc"]
+        validation_start=latest["validation_start_utc"]
+        validation_end=latest["validation_end_utc"]
+        training_seasons=latest["train_seasons"]
+        validation_season=latest["validation_season"]
+        candidate_status="ROLLING_ORIGIN_VALIDATED_HISTORICAL_DIAGNOSTIC_ONLY"
+        production_train_count=latest["counts"]["train"]
+        production_valid_count=latest["counts"]["validation"]
+        historical_only=True
+    else:
+        return {"status":"BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
+                "folds":folds,"rolling_holdout":{"baseline":bm,"model":mm,"bootstrap_delta":ci},
+                "release_authorized":False}
     coeff_map={}
     for i,cls in enumerate(CLASSES):
         coeff_map[cls]={"__intercept__":float(coef[i,0]/temp+bias[i])}
         for j,key in enumerate(FEATURE_KEYS):
             coeff_map[cls][key]=float(coef[i,j+1]/temp)
-    training_end=max(e["kickoff"] for e in production_train)
-    validation_start=min(e["kickoff"] for e in production_valid)
-    validation_end=max(e["kickoff"] for e in production_valid)
     return {
-        "status":"ROLLING_ORIGIN_VALIDATED_CANDIDATE" if rolling_accepted
-                 else "BLOCKED_ROLLING_ORIGIN_METRICS_NOT_CONFIDENTLY_BETTER",
+        "status":candidate_status,
         "league":league,"run_id":run_id,
-        "model_id":f"AMD272-{league}-{run_id}-rolling-origin-v2",
+        "model_id":f"AMD273-{league}-{run_id}-rolling-origin-v3",
         "training_end_utc":training_end,
         "validation_start_utc":validation_start,
         "validation_end_utc":validation_end,
-        "production_training_seasons":sorted({int(e["season"]) for e in production_train}),
-        "production_validation_season":2026,
-        "counts":{"production_train":len(production_train),
-                  "production_validation":len(production_valid),
+        "production_training_seasons":training_seasons,
+        "production_validation_season":validation_season,
+        "counts":{"production_train":production_train_count,
+                  "production_validation":production_valid_count,
                   "rolling_holdout":len(yh)},
         "regularization":reg,"temperature":temp,
         "feature_keys":list(FEATURE_KEYS),
@@ -458,13 +495,14 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         "bootstrap_delta":ci,"rolling_folds":folds,
         "coefficients":coeff_map,
         "chronology":{
-            "folds":[{"train_through":f["train_seasons"][1],
+            "folds":[{"train_seasons":f["train_seasons"],
                       "validation":f["validation_season"],
                       "untouched_holdout":f["holdout_season"]} for f in folds],
-            "production_model_training_seasons":sorted({int(e["season"]) for e in production_train}),
-            "production_temperature_validation":2026,
+            "production_model_training_seasons":training_seasons,
+            "production_temperature_validation":validation_season,
             "same_kickoff_grouped_before_state_update":True,
             "future_results_used_for_features":False,
+            "historical_diagnostic_only":historical_only,
         },
         "missingness_policy":"Event and opponent features carry explicit coverage ratios; missing values are represented as zero with coverage features, never silently treated as observed.",
         "draw_feature_scope":{
@@ -475,9 +513,12 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
                        "late_equalizer_hazard_exposure","lineup_player_coach_effects"],
         },
         "release_authorized":False,
-        "release_reason":"Rolling-origin results-only candidate only; it has no untouched future holdout after the production 2026 validation window, and chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset.",
+        "release_reason":(
+            "Historical rolling-origin diagnostic only; no later untouched season and no provider-native live fixture identity."
+            if historical_only else
+            "Rolling-origin results-only candidate only; it has no untouched future holdout after the production 2026 validation window, and chance denominators, time-in-state hazard exposure, and verified lineup/player/coach inputs remain outside this dataset."
+        ),
     }
-
 
 def train_all(data_dir: Path) -> dict[str, Any]:
     roots=_source_data_dirs(data_dir)
