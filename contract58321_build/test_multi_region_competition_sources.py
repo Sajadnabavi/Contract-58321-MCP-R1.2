@@ -30,7 +30,7 @@ def test_discovery_preserves_ambiguity_instead_of_guessing():
          "competition_type": "DOMESTIC_LEAGUE", "provider_aliases": ["League Two"]},
     ]}
     payload = {"leagues": [
-        {"league": 1, "name": "League Two", "country": "England", "seasons": [2025]},
+        {"league": 1, "name": "League Two", "country": "England", "seasons": ["2025-2026"]},
         {"league": 2, "name": "League Two", "country": "England", "seasons": [2024]},
     ]}
     result = discover(catalog, payload)["competitions"]["ENG-L2"]
@@ -56,11 +56,12 @@ def test_normalization_does_not_promote_synthetic_identity_or_timezone():
         {"date": "2025-08-02", "time": "18:30", "homeTeam": "Club C",
          "awayTeam": "Club D", "score": "0:0"},
     ]}
-    got = _normalize(payload, competition, entry, "2025")
+    got = _normalize(payload, competition, entry, "2025-2026")
     assert got["match_count"] == 1
     assert got["rejected_rows"]["missing_or_invalid_kickoff"] == 1
     first = got["matches"][0]
     assert first["source_match_id"] == "99"
+    assert first["provider_season"] == "2025-2026"
     assert first["team_identity_status"].startswith("NAME_DERIVED")
     assert first["stadium_timezone_verified"] is False
     assert first["t10_eligible"] is False
@@ -87,5 +88,5 @@ def test_failed_acquisition_is_retryable_and_daily_limit_persists(tmp_path):
         result = acquire_batch(catalog_path, tmp_path, progress_path, budget=1)
     assert result["attempted"][0]["status"] == "ERROR"
     saved = json.loads(progress_path.read_text(encoding="utf-8"))
-    assert saved["completed"]["ENG-L2:2025"]["status"] == "ACQUISITION_ERROR_RETRY_PENDING"
+    assert saved["completed"]["ENG-L2:2025-2026"]["status"] == "ACQUISITION_ERROR_RETRY_PENDING"
     assert saved["daily_requests_used_today"] == 2
