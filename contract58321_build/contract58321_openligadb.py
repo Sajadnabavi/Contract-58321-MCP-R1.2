@@ -63,7 +63,9 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
                                if score else None),
             "goals":item.get("goals") or [],
             "source_status":"REAL_PROVIDER_DATA",
-            "source_last_updated":item.get("lastUpdateDateTime")
+            "source_last_updated":item.get("lastUpdateDateTime"),
+            "source_url":url,
+            "source_retrieved_at_utc":retrieved
         })
     return {
         "provider":"OpenLigaDB",
@@ -107,7 +109,7 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
             "venue":venue,"opponent":opponent,"opponent_id":opponent_id,
             "goals_for":gf,"goals_against":ga,"goal_events":m.get("goals") or [],
             "source_id":"openligadb:" + str(m["match_id"]),"result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
-            "source_url":snapshot["source_url"]})
+            "source_url":m.get("source_url") or snapshot["source_url"]})
     rows.sort(key=lambda x:x["date"],reverse=True)
     return {"team_id":team_id,"all_recent":rows[:10],
         "home_recent":[x for x in rows if x["venue"]=="home"][:5],
