@@ -30,6 +30,27 @@ COUNTRY_NAMES = {
     "Iran": ["Iran", "IR Iran"],
 }
 
+# Preserve requested lower-tier coverage before optional global discovery.
+# The free API budget is tight, so alphabetical ordering is unsafe.
+PRIORITY_COMPETITION_IDS = (
+    "ENG_L1", "ENG_L2", "ITA_SERIE_B", "ITA_SERIE_C_GROUP_A",
+    "ITA_SERIE_C_GROUP_B", "POR_LIGA2", "ESP_SEGUNDA",
+    "ESP_PRIMERA_RFEF_GROUP_1", "ESP_PRIMERA_RFEF_GROUP_2",
+    "FRA_LIGUE2", "FRA_NATIONAL", "TUR_1_LIG",
+    "BRA_SERIE_A", "BRA_SERIE_B", "BRA_SERIE_C", "USA_MLS",
+)
+PRIORITY_RANK = {competition_id: index for index, competition_id in enumerate(PRIORITY_COMPETITION_IDS)}
+
+
+def _queue_sort_key(row: tuple[str, Mapping[str, Any], str, str]) -> tuple[int, int, str, str]:
+    competition_id, _candidate, season_text, _key = row
+    return (
+        PRIORITY_RANK.get(competition_id, len(PRIORITY_RANK)),
+        -(_season_year(season_text) or 0),
+        competition_id,
+        season_text,
+    )
+
 
 def _get(url: str) -> Any:
     headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
@@ -269,7 +290,7 @@ def acquire_batch(
             ):
                 continue
             queue.append((competition_id, candidate, season_text, key))
-    queue.sort(key=lambda row: (row[0], -(_season_year(row[2]) or 0), row[2]))
+    queue.sort(key=_queue_sort_key)
 
     result_budget = min(DAILY_LIMIT - 1, budget, max(0, remaining_today - 1))
     attempted = []
