@@ -16,7 +16,7 @@ on:
       leagues:
         description: "Comma-separated OpenLigaDB shortcuts"
         required: false
-        default: "bl1,bl2"
+        default: "bl1,bl2,pl,ere,öbl"
       seasons:
         description: "Comma-separated season start years for chronological training (default 2021-2026)"
         required: false
@@ -26,7 +26,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: contract58321-openligadb-sync
+  group: contract58321-european-free-api-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
               seasons=[int(os.getenv("SEASON_INPUT") or datetime.now(timezone.utc).year)]
           if any(s < 2000 or s > datetime.now(timezone.utc).year for s in seasons):
               raise SystemExit("Invalid season start year in SEASONS_INPUT")
-          leagues=[x.strip() for x in (os.getenv("LEAGUES_INPUT") or "bl1,bl2").split(",") if x.strip()]
+          leagues=[x.strip() for x in (os.getenv("LEAGUES_INPUT") or "bl1,bl2,pl,ere,öbl").split(",") if x.strip()]
           out=Path("contract58321_build/data/openligadb")
           out.mkdir(parents=True,exist_ok=True)
           status={"provider":"OpenLigaDB","seasons":seasons,"leagues":{},"billing":"FREE_ONLY"}
@@ -75,14 +75,20 @@ jobs:
           if acquired == 0:
               raise SystemExit("No OpenLigaDB league-season snapshot was acquired")
           PY
-      - name: Commit versioned source snapshots
+      - name: Commit versioned source snapshots (race-safe)
         run: |
+          mkdir -p "$RUNNER_TEMP/amd273-openligadb"
+          cp -a contract58321_build/data/openligadb "$RUNNER_TEMP/amd273-openligadb/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contract58321_build/data/openligadb/
+          git fetch origin "$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME"
+          git reset --hard "origin/$GITHUB_REF_NAME"
+          mkdir -p contract58321_build/data/openligadb
+          cp -a "$RUNNER_TEMP/amd273-openligadb/openligadb/." contract58321_build/data/openligadb/
+          git add -A contract58321_build/data/openligadb/
           if git diff --cached --quiet; then
             echo "No source changes."
           else
-            git commit -m "58321: sync free OpenLigaDB league evidence [skip ci]"
-            git push
+            git commit -m "AMD273: sync free European OpenLigaDB top-flight evidence [skip ci]"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
