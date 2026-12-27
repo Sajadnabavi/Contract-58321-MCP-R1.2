@@ -245,6 +245,7 @@ def acquire(
     output_dir.mkdir(parents=True, exist_ok=True)
     report: dict[str, dict[str, Any]] = {}
     source_labels = []
+    source_errors = []
     skipped_due_to_other_source = []
     for path in paths:
         provider_season, filename = path.split("/", 1)
@@ -259,23 +260,26 @@ def acquire(
             })
             continue
         url = f"{RAW_BASE}/{path}"
-        raw = _get_bytes(url)
-        file_sha = hashlib.sha256(raw).hexdigest()
-        payload = json.loads(raw.decode("utf-8"))
-        snapshot = normalize_file(payload, path, competition_id, provider_season, url, file_sha)
-        folder = output_dir / competition_id
-        folder.mkdir(parents=True, exist_ok=True)
-        target = folder / f"{provider_season}.json"
-        target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        report.setdefault(competition_id, {})[provider_season] = {
-            "status": "ACQUIRED",
-            "match_count": snapshot["match_count"],
-            "finished_count": snapshot["finished_count"],
-            "source_file_sha256": file_sha,
-            "source_path": path,
-            "file": str(target),
-        }
-        source_labels.append({"path": path, "competition_id": competition_id})
+        try:
+            raw = _get_bytes(url)
+            file_sha = hashlib.sha256(raw).hexdigest()
+            payload = json.loads(raw.decode("utf-8"))
+            snapshot = normalize_file(payload, path, competition_id, provider_season, url, file_sha)
+            folder = output_dir / competition_id
+            folder.mkdir(parents=True, exist_ok=True)
+            target = folder / f"{provider_season}.json"
+            target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            report.setdefault(competition_id, {})[provider_season] = {
+                "status": "ACQUIRED",
+                "match_count": snapshot["match_count"],
+                "finished_count": snapshot["finished_count"],
+                "source_file_sha256": file_sha,
+                "source_path": path,
+                "file": str(target),
+            }
+            source_labels.append({"path": path, "competition_id": competition_id})
+        except Exception as exc:
+            source_errors.append({"path": path, "competition_id": competition_id, "error": str(exc)})
     return {
         "provider": "OpenFootball football.json",
         "repository": "https://github.com/openfootball/football.json",
@@ -285,6 +289,7 @@ def acquire(
         "season_count": sum(len(seasons) for seasons in report.values()),
         "competitions": report,
         "acquired_paths": source_labels,
+        "source_errors": source_errors,
         "skipped_due_to_other_source": skipped_due_to_other_source,
         "target_competition_ids": sorted(set(FILE_COMPETITIONS.values())),
         "covered_by_other_sources": sorted({row["competition_id"] for row in skipped_due_to_other_source}),
