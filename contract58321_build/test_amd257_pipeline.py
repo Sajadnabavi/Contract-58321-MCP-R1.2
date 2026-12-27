@@ -114,7 +114,8 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
-    assert got["forecast_classes"]["run1_selected_class"] == "1"
+    assert got["forecast_classes"]["diagnostic_run1_selected_class"] == "1"
+    assert got["forecast_classes"]["run1_selected_class"] == "BLOCKED_NOT_CALIBRATED"
     assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
     assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
