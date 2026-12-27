@@ -135,6 +135,28 @@ def main() -> None:
                 if value.endswith("_DOMESTIC_CUP_FAMILY")
             })
         },
+        "continental_club_competition_discovery": {
+            competition_id: {
+                "status": (
+                    "HISTORICAL_RESULTS_ACQUIRED"
+                    if (
+                        competition_id in openfootball_report.get("competitions", {})
+                        or competition_id in openfootball_world_report.get("competitions", {})
+                    )
+                    else "NO_MAPPED_PUBLIC_DOMAIN_DATASET"
+                ),
+                "model_status": "NOT_TRAINED_AS_DOMESTIC_LEAGUE",
+            }
+            for competition_id in sorted(
+                set(openfootball_report.get("target_competition_ids", []))
+                | set(openfootball_world_report.get("target_competition_ids", []))
+            )
+            if competition_id in {
+                "UEFA_CHAMPIONS_LEAGUE", "CONMEBOL_LIBERTADORES",
+                "CAF_CHAMPIONS_LEAGUE", "AFRICAN_FOOTBALL_LEAGUE",
+                "CONCACAF_CHAMPIONS_CUP",
+            }
+        },
         "model_diagnostics": model_diagnostics,
         "run_pair_integrity": pair_counts,
         "global_training_run": result,
