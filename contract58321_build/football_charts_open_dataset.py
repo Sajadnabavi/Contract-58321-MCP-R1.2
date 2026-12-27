@@ -143,10 +143,25 @@ def normalize_rows(rows: list[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
         }
         by_league.setdefault(code.lower(),[]).append(match)
     output={}
-    for code,matches in by_league.items():
+    for code,raw_matches in by_league.items():
+        unique={}
+        conflicts=set()
+        for match in raw_matches:
+            mid=match["match_id"]
+            prior=unique.get(mid)
+            if prior is None:
+                unique[mid]=match
+            elif prior["full_time_score"] != match["full_time_score"]:
+                conflicts.add(mid)
+            elif (match.get("half_time_score") is not None and prior.get("half_time_score") is None) or (
+                len(match.get("goal_minutes") or []) > len(prior.get("goal_minutes") or [])
+            ):
+                unique[mid]=match
+        matches=[m for mid,m in unique.items() if mid not in conflicts]
         matches.sort(key=lambda m:(m["kickoff"],m["match_id"]))
         output[code]={
             "provider":"Football Charts Open Dataset",
+            "duplicate_conflict_rows_excluded":len(conflicts),
             "association_code":code.upper(),
             "retrieved_at_utc":datetime.now(timezone.utc).isoformat(),
             "license":LICENSE,
