@@ -271,8 +271,12 @@ def main() -> None:
     print(json.dumps({
         "status": output["status"],
         "acquired_competitions": len(output["acquired_competition_ids"]),
-        "trained_competitions": sum(
+        "run_outputs_present": sum(
             isinstance(value.get("RUN1"), dict) and isinstance(value.get("RUN2L"), dict)
+            for value in output["model_diagnostics"].values()
+        ),
+        "trained_competitions": sum(
+            value["run_pair_validation"]["both_runs_independently_validated"]
             for value in output["model_diagnostics"].values()
         ),
         "independently_validated_pairs": sum(
