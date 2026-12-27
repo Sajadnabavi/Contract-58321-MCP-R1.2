@@ -43,7 +43,7 @@ def test_wrong_venue_and_missing_samples_fail_closed():
     with pytest.raises(DrawPathwayError):
         build_draw_pathway_audit(
             run1_home_recent=sample("r1h","away"), run1_away_recent=sample("r1a","away"),
-            run2l_home_team_home=sample("r2h","home"), run2l_away_team_away=sample("r2a","away"))
+            run2l_home_team_home=sample("r2h","away"), run2l_away_team_away=sample("r2a","away"))
     with pytest.raises(DrawPathwayError):
         build_draw_pathway_audit(
             run1_home_recent=sample("r1h","home")[:4], run1_away_recent=sample("r1a","away"),
@@ -52,7 +52,6 @@ def test_wrong_venue_and_missing_samples_fail_closed():
 def test_lost_lead_to_defeat_is_counted_at_match_level():
     rows=sample("loss","home",final=(1,1))
     rows[0]["goals_against"]=2
-    rows[0]["events"].append({
     rows[0]["events"].append({
         "event_id":"loss-0-winner","minute":88,"team_id":20,"type":"goal",
         "score_state_before":"level","score_state_after":"trailing"})
