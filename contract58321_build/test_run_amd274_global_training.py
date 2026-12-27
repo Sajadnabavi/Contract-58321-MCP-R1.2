@@ -180,3 +180,14 @@ def test_model_imputation_is_learned_from_training_only_and_reused_for_missing_v
     assert reused == imputation
     assert live_matrix[0, 0] == 2.0
     assert live_matrix[0, 1] == 1.0
+
+
+def test_model_matrix_rejects_boolean_values_as_numeric_evidence():
+    from contract58321_chronological_calibration import _feature_matrix
+    examples = [{"features": {"signal": True}}]
+    try:
+        _feature_matrix(examples, ["signal"])
+    except ValueError as exc:
+        assert "boolean" in str(exc)
+    else:
+        raise AssertionError("boolean input must not be coerced into a numeric model feature")
