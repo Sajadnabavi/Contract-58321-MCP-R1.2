@@ -12,6 +12,10 @@ from typing import Any
 
 BASE = "https://api.openligadb.de"
 
+# Goal timeline fields used by AMD272's score-state audit. These are provider
+# facts; absence or mismatch is retained as UNKNOWN, never imputed.
+GOAL_TIMELINE_FIELDS = ("scoreTeam1", "scoreTeam2", "matchMinute")
+
 class OpenLigaDBError(RuntimeError):
     pass
 
