@@ -135,3 +135,31 @@ def test_unknown_opponent_strength_does_not_abort_five_match_profile():
     assert home["opponent_strength_mean"] is None
     assert home["opponent_strength_coverage"] == 0.0
     assert profile["forecast_status"] == "BLOCKED_NO_CHRONOLOGICALLY_VALIDATED_STRENGTH_DRAW_COEFFICIENTS"
+
+
+def test_opponent_strength_asof_table_deduplicates_match_ids():
+    from contract58321_opponent_strength import asof_team_table
+    matches = [{
+        "match_id": f"M{i}", "kickoff": f"2026-12-{20-i:02d}T12:00:00+00:00",
+        "finished": True, "home_team": {"id": 1}, "away_team": {"id": 2 + i},
+        "full_time_score": {"home": 1, "away": 0},
+    } for i in range(5)]
+    duplicate = dict(matches[0])
+    table = asof_team_table(matches + [duplicate], "2026-12-28T12:00:00+00:00")
+    assert table["ratings"]["1"]["played"] == 5
+    assert table["source_match_ids"] == [f"M{i}" for i in range(5)]
+
+
+def test_opponent_strength_asof_table_excludes_conflicting_duplicate_ids():
+    from contract58321_opponent_strength import asof_team_table
+    matches = [{
+        "match_id": f"M{i}", "kickoff": f"2026-12-{20-i:02d}T12:00:00+00:00",
+        "finished": True, "home_team": {"id": 1}, "away_team": {"id": 2 + i},
+        "full_time_score": {"home": 1, "away": 0},
+    } for i in range(6)]
+    conflict = dict(matches[0])
+    conflict["full_time_score"] = {"home": 0, "away": 1}
+    table = asof_team_table(matches + [conflict], "2026-12-28T12:00:00+00:00")
+    assert table["conflicting_duplicate_match_ids_excluded"] == ["M0"]
+    assert table["ratings"]["1"]["played"] == 5
+    assert "M0" not in table["source_match_ids"]
