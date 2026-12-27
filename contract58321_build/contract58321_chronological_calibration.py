@@ -289,7 +289,7 @@ def _provider_consistent_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[st
         event_complete=m.get("goal_timeline_status")=="COMPLETE"
         has_goal_minutes=isinstance(m.get("goal_minutes"),list) and len(m.get("goal_minutes"))>0
         priority={"FootballChartsAPI":55,"FootballChartsOpenDataset":50,
-                  "Football Charts Open Dataset":50,"OpenFootballJSON":45,
+                  "Football Charts Open Dataset":50,"OpenFootballJSON":45,"OpenFootballWorldTXT":45,
                   "OpenFootballTXT":40,"OpenFootball":30,"OpenLigaDB":20}.get(provider,10)
         return (20 if m.get("finished") else 0)+(100 if event_complete else 0)+(10 if has_goal_minutes else 0)+priority+int(bool(m.get("timezone_verified")))
     def choose(group):
