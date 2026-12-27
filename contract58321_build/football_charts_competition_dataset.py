@@ -129,7 +129,7 @@ def normalize_rows(rows: list[Mapping[str, Any]], source_sha256: str) -> dict[st
             json.dumps(dict(row), ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")
         ).hexdigest()
         match_hash = hashlib.sha256(
-            f"{competition_id}|{season}|{kickoff}|{_slug(home)}|{_slug(away)}|{full_time}".encode("utf-8")
+            f"{competition_id}|{season}|{kickoff}|{_slug(home)}|{_slug(away)}".encode("utf-8")
         ).hexdigest()[:24]
         match = {
             "match_id": f"fc-open:{competition_id.lower()}:{match_hash}",
