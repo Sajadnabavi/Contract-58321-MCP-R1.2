@@ -189,6 +189,7 @@ def acquire_batch(catalog_path: Path,data_dir: Path,progress_path: Path,budget: 
             attempted.append({"association":code,"status":"ERROR","reason":str(exc)})
         time.sleep(3.1)
     progress["completed"]=completed
+    progress["discovery"]=discovery
     progress["updated_at_utc"]=datetime.now(timezone.utc).isoformat()
     progress["pending_count"]=sum(1 for code,entries in discovery["associations"].items()
                                   if entries and code not in completed)
@@ -207,6 +208,7 @@ def main():
     a=p.parse_args()
     result=acquire_batch(Path(a.catalog),Path(a.data_dir),Path(a.progress),a.budget)
     print(json.dumps({"available_league_count":result["discovery"]["available_league_count"],
+                      "matched_associations":[code for code,items in result["discovery"]["associations"].items() if items],
                       "attempted":result["attempted"],"completed_count":result["completed_count"],
                       "pending_count":result["pending_count"]},ensure_ascii=False))
     return 0
