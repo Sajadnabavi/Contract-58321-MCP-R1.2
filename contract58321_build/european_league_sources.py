@@ -92,7 +92,7 @@ def normalize_openfootball(payload: Mapping[str, Any], country_code: str,
             f"{country_code}|{league_slug}|{season}|{pair}".encode("utf-8")
         ).hexdigest()[:24]
         matches.append({
-            "match_id": f"openfootball:{country_code}:{season}:{mid}",
+            "match_id": f"europe:{country_code.lower()}:{season}:{mid}",
             "kickoff": f"{date}T00:00:00Z",
             "kickoff_precision": "DATE_ONLY",
             "timezone_verified": False,
