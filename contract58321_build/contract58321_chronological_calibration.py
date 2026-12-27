@@ -625,7 +625,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
         ),
     }
 
-def train_all(data_dir: Path) -> dict[str, Any]:
+def train_all(data_dir: Path, selected_leagues: set[str] | None = None) -> dict[str, Any]:
     roots=_source_data_dirs(data_dir)
     leagues=set()
     for root in roots:
@@ -645,6 +645,8 @@ def train_all(data_dir: Path) -> dict[str, Any]:
             "billing":"FREE_ONLY","data_window":[2021,2026],
             "data_directories":[str(p) for p in roots],"models":{}}
     for league in sorted(leagues):
+        if selected_leagues is not None and league not in selected_leagues:
+            continue
         matches=_load_matches(data_dir,league)
         if not matches:
             continue
