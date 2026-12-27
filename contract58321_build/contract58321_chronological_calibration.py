@@ -257,9 +257,9 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
         "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] > 0 else None,
         "league_context_coverage": min(1.0, league_state["played"] / 20.0),
     })
-    # Missing values stay explicitly marked. Numeric zero is only the model's
-    # neutral placeholder and is never confused with an observed zero because
-    # each optional feature has a paired missingness indicator.
+    # Missing values remain null in the source feature vector. A paired
+    # missingness indicator lets the training-only imputer distinguish an
+    # unknown value from an observed numeric zero.
     for key in OPTIONAL_FEATURE_KEYS:
         out[f"{key}__missing"] = 1.0 if out.get(key) is None else 0.0
     return out
@@ -726,7 +726,7 @@ def _train(examples: Sequence[Mapping[str, Any]], league: str, run_id: str) -> d
             "future_results_used_for_features":False,
             "historical_diagnostic_only":historical_only,
         },
-        "missingness_policy":"Optional opponent, score-event, denominator-dependent behavior, and season-context values are first represented as null; model matrices use a neutral numeric placeholder only alongside a dedicated per-feature missingness indicator and the corresponding coverage/denominator feature. Missing is never reported as observed zero.",
+        "missingness_policy":"Optional opponent, score-event, denominator-dependent behavior, and season-context values remain null in source feature packages and carry dedicated missingness indicators. The model matrix learns median imputations from the training partition only and freezes them for validation, holdout and live inference; missing is never reported as observed zero.",
         "draw_feature_scope":{
             "consumed":["recent_draw_rate","equalizers_per_match","late_equalizers_per_match",
                         "lead_protection_rate","lead_opportunities_per_match",
