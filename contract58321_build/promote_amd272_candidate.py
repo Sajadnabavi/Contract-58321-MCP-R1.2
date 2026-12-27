@@ -15,6 +15,8 @@ CLASSES=("1","X","2")
 def _eligible(model: Mapping[str, Any]) -> bool:
     if model.get("status") != "ROLLING_ORIGIN_VALIDATED_CANDIDATE":
         return False
+    if model.get("live_identity_verified") is not True:
+        return False
     if not model.get("training_end_utc") or not model.get("validation_end_utc"):
         return False
     if model["training_end_utc"] >= model["validation_end_utc"]:
