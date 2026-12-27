@@ -102,6 +102,7 @@ def main() -> None:
                 "acquired_competition_seasons": api_acquired,
                 "discovery_status": api_progress.get("discovery_status", "DISCOVERY_NOT_RUN"),
                 "source_error": api_progress.get("source_error"),
+                "stop_reason": api_progress.get("stop_reason"),
                 "daily_requests_used_today": api_progress.get("daily_requests_used_today"),
                 "authentication_mode": api_progress.get("authentication_mode", "NO_KEY_OR_NOT_RUN"),
                 "terms": "Personal/research use with attribution; API result payloads are not committed.",
