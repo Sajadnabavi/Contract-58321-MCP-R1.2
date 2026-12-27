@@ -60,7 +60,7 @@ def _slug(value: str) -> str:
 
 
 def _team_id(country_code: str, team: str) -> int:
-    digest=hashlib.sha256(f"{country_code}:{_slug(team)}".encode("utf-8")).hexdigest()
+    digest=hashlib.sha256(f"{country_code.lower()}:{_slug(team)}".encode("utf-8")).hexdigest()
     return int(digest[:15],16)+1
 
 
@@ -74,7 +74,7 @@ def _score(value: str | None) -> dict[str, int] | None:
 
 
 def _match_id(code: str, season: int, date: str, home: str, away: str) -> str:
-    raw=f"{code}|{season}|{date}|{_slug(home)}|{_slug(away)}"
+    raw=f"{code.lower()}|{season}|{date}|{_slug(home)}|{_slug(away)}"
     digest=hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
     return f"europe:{code.lower()}:{season}:{digest}"
 
