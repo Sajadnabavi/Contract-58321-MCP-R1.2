@@ -77,7 +77,7 @@ def test_dna_rejects_duplicate_match_ids_and_short_samples():
         build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
             run1_home=bad,run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
     p=build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
-        run1_home=rows("h",n=4),run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c"))
+        run1_home=rows("h",n=4),run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
     assert p["run1"]["home_all_venue"]["status"]=="UNKNOWN_INSUFFICIENT_SAMPLE"
 
 
