@@ -16,7 +16,7 @@ LICENSE="FREE_PERSONAL_RESEARCH_ATTRIBUTION"
 ALIASES={
 "AL":["Kategoria Superiore"],"AD":["Primera Divisio"],"AM":["Premier League"],
 "AT":["Bundesliga"],"AZ":["Premier League"],"BY":["Premier League"],
-"BE":["Jupiler Pro League"],"BA":["Premier League"],"BG":["Parva liga"],
+"BE":["Jupiler Pro League"],"BA":["Premijer Liga","Premier League of Bosnia and Herzegovina"],"BG":["Parva liga"],
 "HR":["HNL"],"CY":["First Division"],"CZ":["Chance Liga"],"DK":["Superliga"],
 "EN":["Premier League"],"EE":["Meistriliiga"],"FO":["Premier League"],
 "FI":["Veikkausliiga"],"FR":["Ligue 1"],"GE":["Erovnuli Liga"],"DE":["Bundesliga"],
