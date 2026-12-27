@@ -581,13 +581,18 @@ def load_history_matches(data_dir: Path, league: str,
                          current_snapshot: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
     """Merge archived seasons with the just-fetched snapshot; current data wins on duplicate IDs."""
     matches={}
-    for season in range(2021,2027):
-        path=data_dir/f"{league}-{season}.json"
-        if path.exists():
-            payload=json.loads(path.read_text(encoding="utf-8"))
-            for m in payload.get("matches",[]):
-                if m.get("match_id") is not None:
-                    matches[str(m["match_id"])]=m
+    roots=_source_data_dirs(data_dir)
+    for root in roots:
+        for season in range(2021,2027):
+            path=root/f"{league}-{season}.json"
+            if path.exists():
+                payload=json.loads(path.read_text(encoding="utf-8"))
+                for m in payload.get("matches",[]):
+                    if m.get("match_id") is not None:
+                        mid=str(m["match_id"])
+                        old=matches.get(mid)
+                        if old is None or (m.get("timezone_verified") and not old.get("timezone_verified")):
+                            matches[mid]=m
     if current_snapshot:
         for m in current_snapshot.get("matches",[]):
             if m.get("match_id") is not None:
