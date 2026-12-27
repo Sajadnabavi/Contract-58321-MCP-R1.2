@@ -456,8 +456,10 @@ def _fit(x: np.ndarray, y: np.ndarray, reg: float) -> tuple[np.ndarray, np.ndarr
         return loss, grad.ravel()
     result = minimize(objective, np.zeros(3*d), jac=True, method="L-BFGS-B",
                       options={"maxiter":1200,"ftol":1e-11})
-    if not result.success or not np.isfinite(result.fun) or not np.all(np.isfinite(result.x)):
-        raise RuntimeError(f"multinomial logistic optimizer failed: {result.message}")
+    gradient_norm = float(np.max(np.abs(result.jac))) if result.jac is not None and np.all(np.isfinite(result.jac)) else float("inf")
+    if (not np.isfinite(result.fun) or not np.all(np.isfinite(result.x))
+            or (not result.success and gradient_norm > 1e-6)):
+        raise RuntimeError(f"multinomial logistic optimizer failed: {result.message}; gradient_inf_norm={gradient_norm}")
     w = result.x.reshape(3,d)
     # Convert standardized coefficients to raw feature-space coefficients.
     raw = w[:,1:] / sd
@@ -573,10 +575,12 @@ def _select_model(train: Sequence[Mapping[str, Any]],
                 one=np.zeros_like(p);one[np.arange(len(yv)),yv]=1.0
                 grad=np.mean(p-one,axis=0)+0.1*bias
                 return loss,grad
-            fitted=minimize(bias_objective,np.zeros(3),jac=True,method="BFGS",
-                            options={"maxiter":300,"gtol":1e-8})
-            if not fitted.success or not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x)):
-                raise RuntimeError(f"validation calibration optimizer failed: {fitted.message}")
+            fitted=minimize(bias_objective,np.zeros(3),jac=True,method="L-BFGS-B",
+                            options={"maxiter":1000,"ftol":1e-12,"gtol":1e-8,"maxls":50})
+            gradient_norm = float(np.max(np.abs(fitted.jac))) if fitted.jac is not None and np.all(np.isfinite(fitted.jac)) else float("inf")
+            if (not np.isfinite(fitted.fun) or not np.all(np.isfinite(fitted.x))
+                    or (not fitted.success and gradient_norm > 1e-6)):
+                raise RuntimeError(f"validation calibration optimizer failed: {fitted.message}; gradient_inf_norm={gradient_norm}")
             bias=fitted.x
             pv=_softmax(z+bias.reshape(1,3))
             val_loss=_metrics(yv,pv)["log_loss"]
