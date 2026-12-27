@@ -26,7 +26,7 @@ OPTIONAL_FEATURE_KEYS = tuple(
         "lead_loss_events_per_match", "late_equalizer_hazard",
         "season_ppg", "season_goal_difference"
     )
-)
+) + ("league_home_goal_ratio", "league_home_win_rate", "league_draw_rate")
 FEATURE_KEYS = tuple(
     [f"{side}_{key}" for side in ("home", "away") for key in (
         "recent_ppg", "recent_goal_difference", "recent_goals_for",
@@ -252,9 +252,9 @@ def _features(histories: Mapping[str, list[dict[str, Any]]],
     out = {f"home_{k}":v for k,v in hf.items()}
     out.update({f"away_{k}":v for k,v in af.items()})
     out.update({
-        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] else 1.0,
-        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] else 0.0,
-        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] else 0.0,
+        "league_home_goal_ratio": league_state["home_goals"] / league_state["away_goals"] if league_state["away_goals"] > 0 else None,
+        "league_home_win_rate": league_state["home_wins"] / league_state["played"] if league_state["played"] > 0 else None,
+        "league_draw_rate": league_state["draws"] / league_state["played"] if league_state["played"] > 0 else None,
         "league_context_coverage": min(1.0, league_state["played"] / 20.0),
     })
     # Missing values stay explicitly marked. Numeric zero is only the model's
