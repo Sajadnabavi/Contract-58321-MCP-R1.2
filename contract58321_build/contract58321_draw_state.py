@@ -80,6 +80,8 @@ def _one_match(row):
             transitions.append({"minute":float(minute),"before":before,"after":after,"actor":actor})
             state=after
             last_minute=float(minute)
+        # Event timestamps advance exposure even when the score does not change.
+        last_minute=float(minute)
     segments[state]+=duration-last_minute
     if state=="trailing" and duration>75: late_trailing_minutes+=duration-max(last_minute,75.0)
     # A trailing episode that starts at 0-0 is not counted; it starts on the first transition to trailing.
