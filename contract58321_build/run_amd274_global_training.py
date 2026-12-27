@@ -20,6 +20,7 @@ def main() -> None:
     data_dir = root / "data"
     dataset_report = _read_json(data_dir / "football_charts_global_report.json")
     openfootball_report = _read_json(data_dir / "openfootball_global_report.json")
+    openfootball_world_report = _read_json(data_dir / "openfootball_world_report.json")
     api_progress = _read_json(data_dir / "amd274_global_progress.json")
 
     target_ids = {
@@ -29,6 +30,8 @@ def main() -> None:
         "FRA_LIGUE2", "FRA_NATIONAL", "TUR_1_LIG",
         "BRA_SERIE_A", "BRA_SERIE_B", "EGY_PREMIER", "MAR_BOTOLA",
         "ALG_L1", "KSA_PRO", "KSA_DIV1",
+        "CMR_ELITE1", "NGA_PREMIER", "NGA_SECOND", "RSA_PREMIERSHIP",
+        "CRC_PRIMERA", "MEX_LIGA_EXPANSION",
     }
 
     api_completed = api_progress.get("completed", {}) or {}
@@ -46,6 +49,7 @@ def main() -> None:
     acquired_ids = (
         set(dataset_report.get("competitions", {}).keys())
         | set(openfootball_report.get("competitions", {}).keys())
+        | set(openfootball_world_report.get("competitions", {}).keys())
         | {key.partition(":")[0] for key in api_acquired}
     )
 
@@ -92,6 +96,15 @@ def main() -> None:
                 "covered_by_other_sources": openfootball_report.get("covered_by_other_sources", []),
                 "unmapped_target_competition_ids": openfootball_report.get("unmapped_target_competition_ids", []),
                 "source_errors": openfootball_report.get("source_errors", []),
+            },
+            "openfootball_world_public_domain": {
+                "repository": openfootball_world_report.get("repository", "https://github.com/openfootball/world"),
+                "license": openfootball_world_report.get("license", "Public Domain"),
+                "competition_count": openfootball_world_report.get("competition_count", 0),
+                "season_count": openfootball_world_report.get("season_count", 0),
+                "source_errors": openfootball_world_report.get("source_errors", []),
+                "unmapped_target_competition_ids": openfootball_world_report.get("unmapped_target_competition_ids", []),
+                "skipped_due_to_other_source": openfootball_world_report.get("skipped_due_to_other_source", []),
             },
             "football_charts_api_personal_use": {
                 "provider": api_progress.get("discovery", {}).get("provider", "FootballChartsAPI"),
