@@ -29,7 +29,8 @@ class CompetitionCatalogTests(unittest.TestCase):
             "ARG_RESERVA", "UEFA_NATIONAL_TEAMS", "FIFA_NATIONAL_TEAMS",
             "UEFA_CHAMPIONS_LEAGUE", "UEFA_EUROPA_LEAGUE",
             "CONMEBOL_LIBERTADORES", "CONCACAF_CHAMPIONS_CUP",
-            "CAN_PREMIER", "BRA_U20", "ENG_U20",
+            "CAN_PREMIER", "BRA_U20", "ENG_U20", "USA_USL_LEAGUE_ONE",
+            "USA_USL_LEAGUE_TWO", "USA_USL_SYSTEM",
         }
         self.assertTrue(required.issubset({x.competition_id for x in COMPETITIONS}))
 
