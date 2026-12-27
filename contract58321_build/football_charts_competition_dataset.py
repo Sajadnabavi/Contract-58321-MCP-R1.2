@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from historical_evidence_merge import merge_season_snapshot, merge_competition_report, write_json
+
 DATA_URL = "https://zenodo.org/records/23348754/files/football_charts_matches.csv?download=1"
 DATASET_PAGE = "https://www.football-charts.com/dataset"
 DOI = "10.5281/zenodo.23348754"
