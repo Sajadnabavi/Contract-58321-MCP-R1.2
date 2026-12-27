@@ -61,6 +61,16 @@ def main() -> None:
             "acquired_paths": openfootball_report.get("acquired_paths", []),
             "unmapped_target_competition_ids": openfootball_report.get("unmapped_target_competition_ids", []),
         },
+        "domestic_cup_discovery": {
+            competition_id: {
+                "status": "HISTORICAL_RESULTS_ACQUIRED" if competition_id in openfootball_report.get("competitions", {}) else "NO_MAPPED_PUBLIC_DOMAIN_DATASET",
+                "model_status": "NOT_TRAINED_CUP_COMPETITION_SCOPE",
+            }
+            for competition_id in sorted({
+                value for value in openfootball_report.get("target_competition_ids", [])
+                if value.endswith("_DOMESTIC_CUP_FAMILY")
+            })
+        },
         "api_discovery": {
             "provider": api_progress.get("discovery", {}).get("provider"),
             "status_by_competition": {
