@@ -299,11 +299,27 @@ def main() -> None:
     parser.add_argument("--dataset-report", default="contract58321_build/data/football_charts_global_report.json")
     parser.add_argument("--api-progress", default="contract58321_build/data/amd274_global_progress.json")
     args = parser.parse_args()
-    result = acquire(
-        Path(args.output_dir),
-        Path(args.dataset_report) if args.dataset_report else None,
-        Path(args.api_progress) if args.api_progress else None,
-    )
+    try:
+        result = acquire(
+            Path(args.output_dir),
+            Path(args.dataset_report) if args.dataset_report else None,
+            Path(args.api_progress) if args.api_progress else None,
+        )
+    except Exception as exc:
+        result = {
+            "provider": "OpenFootball football.json",
+            "repository": "https://github.com/openfootball/football.json",
+            "license": LICENSE,
+            "competition_count": 0,
+            "season_count": 0,
+            "competitions": {},
+            "acquired_paths": [],
+            "target_competition_ids": sorted(set(FILE_COMPETITIONS.values())),
+            "covered_by_other_sources": [],
+            "unmapped_target_competition_ids": sorted(set(FILE_COMPETITIONS.values())),
+            "source_errors": [{"error": str(exc), "status": "SOURCE_ERROR_RETRY_PENDING"}],
+            "release_authorized": False,
+        }
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
