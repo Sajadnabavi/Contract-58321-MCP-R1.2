@@ -110,6 +110,25 @@ _CUP_COUNTRIES = {
     "Colombia": "COL", "Cameroon": "CMR", "Peru": "PER",
     "South Africa": "RSA", "Nigeria": "NGA", "Canada": "CAN",
 }
+_EUROPEAN_CUP_COUNTRIES = {
+    "Albania": "ALB", "Andorra": "AND", "Armenia": "ARM", "Austria": "AUT",
+    "Azerbaijan": "AZE", "Belarus": "BLR", "Belgium": "BEL",
+    "Bosnia and Herzegovina": "BIH", "Bulgaria": "BUL", "Croatia": "CRO",
+    "Cyprus": "CYP", "Czechia": "CZE", "Denmark": "DEN", "England": "ENG",
+    "Estonia": "EST", "Faroe Islands": "FRO", "Finland": "FIN", "France": "FRA",
+    "Georgia": "GEO", "Germany": "GER", "Gibraltar": "GIB", "Greece": "GRE",
+    "Hungary": "HUN", "Iceland": "ISL", "Israel": "ISR", "Italy": "ITA",
+    "Kazakhstan": "KAZ", "Kosovo": "KOS", "Latvia": "LVA", "Liechtenstein": "LIE",
+    "Lithuania": "LTU", "Luxembourg": "LUX", "Malta": "MLT", "Moldova": "MDA",
+    "Montenegro": "MNE", "Netherlands": "NED", "North Macedonia": "MKD",
+    "Northern Ireland": "NIR", "Norway": "NOR", "Poland": "POL", "Portugal": "POR",
+    "Republic of Ireland": "IRL", "Romania": "ROU", "Russia": "RUS",
+    "San Marino": "SMR", "Scotland": "SCO", "Serbia": "SRB", "Slovakia": "SVK",
+    "Slovenia": "SVN", "Spain": "ESP", "Sweden": "SWE", "Switzerland": "SUI",
+    "Türkiye": "TUR", "Ukraine": "UKR", "Wales": "WAL",
+}
+_CUP_COUNTRIES = {**_EUROPEAN_CUP_COUNTRIES, **_CUP_COUNTRIES}
+
 _CUP_ENTRIES = [
     Competition(
         competition_id=f"{code}_DOMESTIC_CUP_FAMILY",
