@@ -68,5 +68,6 @@ jobs:
             echo "No new CC BY data or diagnostics to commit."
           else
             git commit -m "AMD274 acquire CC BY historical competition evidence"
+            git pull --rebase origin amd272-strength-draw-root-correction
             git push origin HEAD:amd272-strength-draw-root-correction
           fi
