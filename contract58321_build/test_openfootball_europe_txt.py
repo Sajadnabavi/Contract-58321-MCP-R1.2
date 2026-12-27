@@ -89,3 +89,14 @@ Fri Aug 15 20:45 UTC+2 @ Roazhon Park, Rennes, Att: 28360
     assert match["local_kickoff_time"]=="20:45"
     assert match["goal_timeline_status"]=="COMPLETE"
     assert match["goals"]==[{"matchMinute":91,"scoreTeam1":1,"scoreTeam2":0}]
+
+
+
+def test_nil_nil_is_a_complete_draw_state_without_scorer_metadata():
+    source="""= Albania | Super League 2024/25
+Sun Aug 18 2024
+  KF Teuta Durrës v KF Bylis Ballsh 0-0 (0-0)
+"""
+    match=parse_football_txt(source,"AL","2024-25","https://source.example/al1.txt")["matches"][0]
+    assert match["goal_timeline_status"]=="COMPLETE"
+    assert match["goals"]==[]
