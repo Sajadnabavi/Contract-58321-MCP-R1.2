@@ -36,17 +36,29 @@ def _fingerprint(value: Any) -> str:
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
 
 
-def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str) -> dict[str, Any]:
+def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str, kickoff_utc: str) -> dict[str, Any]:
     if len(rows) < 5:
         return {"status": "UNKNOWN_INSUFFICIENT_SAMPLE", "required": 5, "observed": len(rows),
                 "features": {}, "match_ids": []}
     chosen = list(rows[:])
+    kickoff = _dt(kickoff_utc)
     ids = [str(x.get("match_id", "")).strip() for x in chosen]
     if any(not x for x in ids) or len(set(ids)) != len(ids):
         raise DNAEvidenceError(f"{run_id}/{scope}: distinct non-empty match IDs required")
     gf, ga, draws, wins, losses = [], [], 0, 0, 0
     sources = []
+    dates = []
     for row in chosen:
+        when = _dt(row.get("date") or row.get("kickoff"))
+        if when >= kickoff:
+            raise DNAEvidenceError(f"{run_id}/{scope}: post-kickoff match is ineligible")
+        dates.append(when)
+        if scope == "HOME_HOME_ONLY" and str(row.get("venue", "")).lower() != "home":
+            raise DNAEvidenceError("Run2-L home DNA must contain home matches only")
+        if scope == "AWAY_AWAY_ONLY" and str(row.get("venue", "")).lower() != "away":
+            raise DNAEvidenceError("Run2-L away DNA must contain away matches only")
+        if row.get("status") not in ("REAL_PROVIDER_DATA", "VERIFIED", "VERIFIED_DERIVED"):
+            raise DNAEvidenceError(f"{run_id}/{scope}: match evidence status is not eligible")
         try:
             a, b = int(row["goals_for"]), int(row["goals_against"])
         except (KeyError, TypeError, ValueError) as exc:
@@ -58,6 +70,8 @@ def _team_profile(rows: Sequence[Mapping[str, Any]], run_id: str, scope: str) ->
         source = row.get("source_id") or (f"openligadb:{row['match_id']}" if row.get("match_id") is not None else None)
         if source:
             sources.append(str(source))
+    if dates != sorted(dates, reverse=True) or len(set(dates)) != len(dates):
+        raise DNAEvidenceError(f"{run_id}/{scope}: sample must be newest-first with distinct timestamps")
     n = len(chosen)
     metrics = {
         "wins_rate": wins / n, "draw_rate": draws / n, "losses_rate": losses / n,
@@ -125,12 +139,12 @@ def build_dna_package(*, kickoff_utc: str, run1_home: Sequence[Mapping[str, Any]
                       league_matches: Sequence[Mapping[str, Any]] = ()) -> dict[str, Any]:
     _dt(kickoff_utc)
     run1 = {
-        "home_all_venue": _team_profile(run1_home, "RUN1", "HOME_ALL_VENUE"),
-        "away_all_venue": _team_profile(run1_away, "RUN1", "AWAY_ALL_VENUE"),
+        "home_all_venue": _team_profile(run1_home, "RUN1", "HOME_ALL_VENUE", kickoff_utc),
+        "away_all_venue": _team_profile(run1_away, "RUN1", "AWAY_ALL_VENUE", kickoff_utc),
     }
     run2 = {
-        "home_home_only": _team_profile(run2l_home_home, "RUN2L", "HOME_HOME_ONLY"),
-        "away_away_only": _team_profile(run2l_away_away, "RUN2L", "AWAY_AWAY_ONLY"),
+        "home_home_only": _team_profile(run2l_home_home, "RUN2L", "HOME_HOME_ONLY", kickoff_utc),
+        "away_away_only": _team_profile(run2l_away_away, "RUN2L", "AWAY_AWAY_ONLY", kickoff_utc),
     }
     # The same immutable league snapshot is context; team feature/parameter packages remain run-specific.
     league = _league_profile(league_matches, kickoff_utc)
@@ -143,6 +157,9 @@ def build_dna_package(*, kickoff_utc: str, run1_home: Sequence[Mapping[str, Any]
             "run1_match_ids":sorted(set(run1["home_all_venue"]["match_ids"]) | set(run1["away_all_venue"]["match_ids"])),
             "run2l_match_ids":sorted(set(run2["home_home_only"]["match_ids"]) | set(run2["away_away_only"]["match_ids"])),
             "team_feature_packages_separate":True,
+            "overlap_between_run1_and_run2l_match_ids":sorted(
+                (set(run1["home_all_venue"]["match_ids"]) | set(run1["away_all_venue"]["match_ids"])) &
+                (set(run2["home_home_only"]["match_ids"]) | set(run2["away_away_only"]["match_ids"]))),
             "shared_league_context_is_immutable_source_context":True,
         },
         "no_double_counting_policy":"No DNA feature is added to goal rates without a unique dependency group in a validated coefficient registry.",
