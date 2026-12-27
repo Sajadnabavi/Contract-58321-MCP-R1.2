@@ -163,3 +163,20 @@ def test_opponent_strength_asof_table_excludes_conflicting_duplicate_ids():
     assert table["conflicting_duplicate_match_ids_excluded"] == ["M0"]
     assert table["ratings"]["1"]["played"] == 5
     assert "M0" not in table["source_match_ids"]
+
+
+def test_model_imputation_is_learned_from_training_only_and_reused_for_missing_values():
+    from contract58321_chronological_calibration import _feature_matrix
+    train = [
+        {"features": {"signal": 1.0, "signal__missing": 0.0}},
+        {"features": {"signal": None, "signal__missing": 1.0}},
+        {"features": {"signal": 3.0, "signal__missing": 0.0}},
+    ]
+    matrix, imputation = _feature_matrix(train, ["signal", "signal__missing"])
+    assert imputation["signal"] == 2.0
+    assert matrix[:, 0].tolist() == [1.0, 2.0, 3.0]
+    live = [{"features": {"signal": None, "signal__missing": 1.0}}]
+    live_matrix, reused = _feature_matrix(live, ["signal", "signal__missing"], imputation)
+    assert reused == imputation
+    assert live_matrix[0, 0] == 2.0
+    assert live_matrix[0, 1] == 1.0
