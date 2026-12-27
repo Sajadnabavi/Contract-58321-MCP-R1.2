@@ -50,13 +50,14 @@ def test_normalization_does_not_promote_synthetic_identity_or_timezone():
                    "competition_type": "DOMESTIC_LEAGUE"}
     entry = {"league": 17, "name": "Serie B", "url": "https://provider.example/serie-b"}
     payload = {"matches": [
-        {"id": 99, "date": "2025-08-01", "time": "18:30",
+        {"id": 99, "kickoff_utc": "2025-08-01T18:30:00Z",
          "homeTeam": "Club A", "awayTeam": "Club B", "score": "2:1"},
         {"date": "2025-08-02", "time": "18:30", "homeTeam": "Club C",
          "awayTeam": "Club D", "score": "0:0"},
     ]}
     got = _normalize(payload, competition, entry, "2025")
-    assert got["match_count"] == 2
+    assert got["match_count"] == 1
+    assert got["rejected_rows"]["missing_or_invalid_kickoff"] == 1
     first = got["matches"][0]
     assert first["source_match_id"] == "99"
     assert first["team_identity_status"].startswith("NAME_DERIVED")
