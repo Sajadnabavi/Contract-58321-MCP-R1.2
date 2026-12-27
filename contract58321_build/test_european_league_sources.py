@@ -40,3 +40,29 @@ def test_openfootball_normalizer_rejects_bad_rows_without_fabrication():
     assert len(got["matches"]) == 1
     assert got["matches"][0]["finished"] is False
     assert got["matches"][0]["full_time_score"] is None
+
+
+
+def test_training_discovers_every_local_league_and_blocks_openfootball_live_identity(tmp_path, monkeypatch):
+    import contract58321_chronological_calibration as trainer
+
+    root=tmp_path/"data"
+    odb=root/"openligadb"
+    eu=root/"european_leagues"
+    odb.mkdir(parents=True)
+    eu.mkdir(parents=True)
+    def snapshot(provider, mid):
+        return {"provider":provider,"matches":[{
+            "match_id":mid,"kickoff":"2025-08-01T00:00:00Z","season":2025,
+            "finished":True,"full_time_score":{"home":1,"away":0},
+            "home_team":{"id":1,"name":"A"},"away_team":{"id":2,"name":"B"},
+            "goals":[],"source_provider":provider,
+        }]}
+    (odb/"PL-2025.json").write_text(json.dumps(snapshot("OpenLigaDB","pl1")),encoding="utf-8")
+    (eu/"de-2025.json").write_text(json.dumps(snapshot("OpenFootball","de1")),encoding="utf-8")
+    monkeypatch.setattr(trainer,"build_examples",lambda matches,run_id: [])
+    monkeypatch.setattr(trainer,"_train",lambda examples,league,run_id: {"status":"BLOCKED_TEST"})
+    got=trainer.train_all(odb)
+    assert set(got["models"])=={"PL","de"}
+    assert got["models"]["PL"]["RUN1"]["live_identity_verified"] is True
+    assert got["models"]["de"]["RUN1"]["live_identity_verified"] is False
