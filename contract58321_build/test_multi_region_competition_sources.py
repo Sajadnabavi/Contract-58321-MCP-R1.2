@@ -71,7 +71,7 @@ def test_normalization_does_not_promote_synthetic_identity_or_timezone():
     assert first["goal_timeline_status"] == "PARTIAL_FIRST_GOAL_ONLY"
     assert first["source_attribution"] == "Data by football-charts.com"
     assert first["kickoff"].endswith("+00:00")
-    assert got["source_terms_status"].startswith("REQUIRES_REVIEW")
+    assert got["source_terms_status"].startswith("PERSONAL_RESEARCH_ONLY")
 
 
 def test_failed_acquisition_is_retryable_and_daily_limit_persists(tmp_path):
@@ -82,7 +82,7 @@ def test_failed_acquisition_is_retryable_and_daily_limit_persists(tmp_path):
          "competition_type": "DOMESTIC_LEAGUE", "provider_aliases": ["League Two"]},
     ]}), encoding="utf-8")
     payload = {"leagues": [
-        {"league": 1, "name": "League Two", "country": "England", "seasons": [2025]},
+        {"league": 1, "name": "League Two", "country": "England", "seasons": ["2025-2026"]},
     ]}
     with patch("multi_region_competition_sources._get", side_effect=[payload, RuntimeError("offline")]):
         result = acquire_batch(catalog_path, tmp_path, progress_path, budget=1)
