@@ -185,6 +185,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_pre_hard_zero = pair["run2l"]["distribution"]
     run2l_conditional = pair["run2l"]["hard_zero"]["conditional"]
     run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
+    # Independent raw Run2-L pick is distinct from its conditional Hard-Zero survivor.
+    run2l_raw_selected_class = pair["run2l"].get("independent_selected")
     double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
     return {
@@ -222,6 +224,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_pre_hard_zero_vector": run2l_pre_hard_zero,
             "run2l_conditional_vector": run2l_conditional,
             "run2l_selected_class": run2l_selected_class,
+            "run2l_independent_raw_selected_class": run2l_raw_selected_class,
+            "run2l_hard_zero_conditional_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
             "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
