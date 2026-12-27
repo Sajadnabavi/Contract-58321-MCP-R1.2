@@ -93,15 +93,16 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
             continue
         h=m["home_team"]; a=m["away_team"]; s=m["full_time_score"]
         if h["id"]==team_id:
-            venue="home"; gf,ga=s["home"],s["away"]; opponent=a["name"]
+            venue="home"; gf,ga=s["home"],s["away"]; opponent=a["name"]; opponent_id=a["id"]
         elif a["id"]==team_id:
-            venue="away"; gf,ga=s["away"],s["home"]; opponent=h["name"]
+            venue="away"; gf,ga=s["away"],s["home"]; opponent=h["name"]; opponent_id=h["id"]
         else:
             continue
         if gf is None or ga is None: continue
         rows.append({"match_id":m["match_id"],"date":dt.astimezone(timezone.utc).isoformat(),
-            "venue":venue,"opponent":opponent,"goals_for":gf,"goals_against":ga,
-            "result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
+            "venue":venue,"opponent":opponent,"opponent_id":opponent_id,
+            "goals_for":gf,"goals_against":ga,"goal_events":m.get("goals") or [],
+            "source_id":"openligadb:" + str(m["match_id"]),"result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
             "source_url":snapshot["source_url"]})
     rows.sort(key=lambda x:x["date"],reverse=True)
     return {"team_id":team_id,"all_recent":rows[:10],
