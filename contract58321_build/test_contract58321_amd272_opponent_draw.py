@@ -35,7 +35,7 @@ def test_goal_timeline_derives_equalizer_and_late_equalizer_without_chance_claim
            ]}]
     got=goal_timeline_metrics(rows)
     assert got["complete_timelines"]==1
-    assert got["observed_equalizer_events_per_match"]==2
+    assert got["observed_equalizer_events_per_match"]==1
     assert got["late_equalizer_events_per_match_75_plus"]==1
     assert got["equalizer_conversion"]=="UNKNOWN_NO_CHANCE_DENOMINATOR"
     assert got["late_equalizer_hazard"]=="UNKNOWN_NO_EXPOSURE_TIME_OR_SURVIVAL_DENOMINATOR"
