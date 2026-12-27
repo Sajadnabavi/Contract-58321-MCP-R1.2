@@ -3,8 +3,8 @@
   "registry_status": "PAIRED_ROLLING_ORIGIN_RESULTS_ONLY_DIAGNOSTIC",
   "provider": "OpenLigaDB",
   "billing": "FREE_ONLY",
-  "source_commit": "18a28d9fa42bf98066cb32ba4d7ed53255dbc33a",
-  "generated_at_utc": "2026-12-27T21:35:54.315738+00:00",
+  "source_commit": "c3cfc86dd6c26412e2b524203ef4e42390e8b4ec",
+  "generated_at_utc": "2026-12-27T21:36:00.166382+00:00",
   "models": {
     "bl1": {
       "RUN1": {
@@ -294,7 +294,7 @@
         },
         "model_holdout": {
           "n": 713,
-          "brier": 0.6307997357854375,
+          "brier": 0.6307997357854376,
           "log_loss": 1.0485405166972421,
           "accuracy": 0.47124824684431976,
           "classwise_reliability": {
@@ -303,21 +303,21 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 1,
-                "mean_probability": 0.04048083531150488,
+                "mean_probability": 0.0404808353115047,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 17,
-                "mean_probability": 0.1644415439710745,
+                "mean_probability": 0.1644415439710748,
                 "observed_rate": 0.17647058823529413
               },
               {
                 "lower": 0.2,
                 "upper": 0.3,
                 "n": 64,
-                "mean_probability": 0.26023424110962173,
+                "mean_probability": 0.2602342411096216,
                 "observed_rate": 0.28125
               },
               {
@@ -331,28 +331,28 @@
                 "lower": 0.4,
                 "upper": 0.5,
                 "n": 220,
-                "mean_probability": 0.44910514425214265,
+                "mean_probability": 0.4491051442521426,
                 "observed_rate": 0.45
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
                 "n": 147,
-                "mean_probability": 0.5451825635615817,
+                "mean_probability": 0.5451825635615819,
                 "observed_rate": 0.54421768707483
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
                 "n": 60,
-                "mean_probability": 0.6423853817498253,
+                "mean_probability": 0.6423853817498254,
                 "observed_rate": 0.5
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "n": 24,
-                "mean_probability": 0.733227784645185,
+                "mean_probability": 0.7332277846451848,
                 "observed_rate": 0.625
               },
               {
@@ -375,14 +375,14 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 1,
-                "mean_probability": 0.07005495198205183,
+                "mean_probability": 0.07005495198205329,
                 "observed_rate": 1.0
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 94,
-                "mean_probability": 0.1690498974412081,
+                "mean_probability": 0.16904989744120785,
                 "observed_rate": 0.1702127659574468
               },
               {
@@ -396,14 +396,14 @@
                 "lower": 0.3,
                 "upper": 0.4,
                 "n": 44,
-                "mean_probability": 0.3238597134481674,
+                "mean_probability": 0.32385971344816744,
                 "observed_rate": 0.3181818181818182
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "n": 1,
-                "mean_probability": 0.40258685465193517,
+                "mean_probability": 0.4025868546519347,
                 "observed_rate": 0.0
               },
               {
@@ -447,14 +447,14 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 5,
-                "mean_probability": 0.07242657023081124,
+                "mean_probability": 0.07242657023081175,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 108,
-                "mean_probability": 0.15558050725287828,
+                "mean_probability": 0.15558050725287847,
                 "observed_rate": 0.2777777777777778
               },
               {
@@ -482,28 +482,28 @@
                 "lower": 0.5,
                 "upper": 0.6,
                 "n": 39,
-                "mean_probability": 0.5383534781215908,
+                "mean_probability": 0.5383534781215905,
                 "observed_rate": 0.5384615384615384
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
                 "n": 11,
-                "mean_probability": 0.6533387653430437,
+                "mean_probability": 0.6533387653430431,
                 "observed_rate": 0.7272727272727273
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "n": 1,
-                "mean_probability": 0.7794229642640015,
+                "mean_probability": 0.7794229642639977,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.8,
                 "upper": 0.9,
                 "n": 1,
-                "mean_probability": 0.8894642127064432,
+                "mean_probability": 0.8894642127064419,
                 "observed_rate": 0.0
               },
               {
@@ -518,12 +518,12 @@
         },
         "bootstrap_delta": {
           "brier_delta_95pct": [
-            -0.037370539167899446,
-            -0.007700280696980682
+            -0.037370539167899335,
+            -0.007700280696980679
           ],
           "log_loss_delta_95pct": [
-            -0.0506906325680527,
-            -0.008320532894268162
+            -0.050690632568052695,
+            -0.008320532894268156
           ],
           "replicates": 2000,
           "seed": 59034
@@ -544,9 +544,9 @@
             "regularization": 1.0,
             "temperature": 0.6,
             "validation_class_bias": [
-              -0.33451538010603393,
-              0.27574535070026374,
-              0.058770029405770315
+              -0.3345153801060341,
+              0.27574535070026396,
+              0.058770029405770335
             ],
             "baseline": {
               "n": 296,
@@ -790,14 +790,14 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 3,
-                    "mean_probability": 0.1610207239209964,
+                    "mean_probability": 0.1610207239209963,
                     "observed_rate": 0.3333333333333333
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 21,
-                    "mean_probability": 0.26731731773111844,
+                    "mean_probability": 0.2673173177311185,
                     "observed_rate": 0.19047619047619047
                   },
                   {
@@ -862,7 +862,7 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 45,
-                    "mean_probability": 0.16719880502326262,
+                    "mean_probability": 0.1671988050232626,
                     "observed_rate": 0.17777777777777778
                   },
                   {
@@ -876,14 +876,14 @@
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 35,
-                    "mean_probability": 0.3220097059798478,
+                    "mean_probability": 0.32200970597984774,
                     "observed_rate": 0.34285714285714286
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 1,
-                    "mean_probability": 0.40258685465193517,
+                    "mean_probability": 0.4025868546519347,
                     "observed_rate": 0.0
                   },
                   {
@@ -927,14 +927,14 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 2,
-                    "mean_probability": 0.07760609475442216,
+                    "mean_probability": 0.07760609475442212,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 73,
-                    "mean_probability": 0.15994064922810944,
+                    "mean_probability": 0.1599406492281094,
                     "observed_rate": 0.3287671232876712
                   },
                   {
@@ -955,7 +955,7 @@
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 28,
-                    "mean_probability": 0.44697689234182436,
+                    "mean_probability": 0.4469768923418245,
                     "observed_rate": 0.4642857142857143
                   },
                   {
@@ -969,7 +969,7 @@
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 1,
-                    "mean_probability": 0.6714225579029857,
+                    "mean_probability": 0.6714225579029858,
                     "observed_rate": 1.0
                   },
                   {
@@ -1015,8 +1015,8 @@
             "temperature": 1.0,
             "validation_class_bias": [
               -0.193944144300001,
-              0.013076949506588189,
-              0.18086719479341296
+              0.013076949506588186,
+              0.18086719479341293
             ],
             "baseline": {
               "n": 301,
@@ -1260,14 +1260,14 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 5,
-                    "mean_probability": 0.17449964075504618,
+                    "mean_probability": 0.1744996407550462,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 29,
-                    "mean_probability": 0.25669820738529087,
+                    "mean_probability": 0.2566982073852908,
                     "observed_rate": 0.27586206896551724
                   },
                   {
@@ -1302,7 +1302,7 @@
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 3,
-                    "mean_probability": 0.7089189194844648,
+                    "mean_probability": 0.7089189194844646,
                     "observed_rate": 0.3333333333333333
                   },
                   {
@@ -1339,14 +1339,14 @@
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 284,
-                    "mean_probability": 0.2505630738728875,
+                    "mean_probability": 0.25056307387288757,
                     "observed_rate": 0.25
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 2,
-                    "mean_probability": 0.301001466769507,
+                    "mean_probability": 0.30100146676950695,
                     "observed_rate": 0.0
                   },
                   {
@@ -1404,14 +1404,14 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 10,
-                    "mean_probability": 0.16438094919355645,
+                    "mean_probability": 0.16438094919355647,
                     "observed_rate": 0.1
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 104,
-                    "mean_probability": 0.25775141981326516,
+                    "mean_probability": 0.2577514198132651,
                     "observed_rate": 0.19230769230769232
                   },
                   {
@@ -1432,7 +1432,7 @@
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 20,
-                    "mean_probability": 0.5440262543463481,
+                    "mean_probability": 0.544026254346348,
                     "observed_rate": 0.7
                   },
                   {
@@ -1484,9 +1484,9 @@
             "regularization": 0.1,
             "temperature": 0.9,
             "validation_class_bias": [
-              -0.035581865447274146,
-              0.029136381283696697,
-              0.006445484163577405
+              -0.03558186544727282,
+              0.029136381283696777,
+              0.006445484163576004
             ],
             "baseline": {
               "n": 116,
@@ -1714,8 +1714,8 @@
             },
             "model": {
               "n": 116,
-              "brier": 0.6253040538453877,
-              "log_loss": 1.0360178872837775,
+              "brier": 0.6253040538453881,
+              "log_loss": 1.0360178872837782,
               "accuracy": 0.5086206896551724,
               "classwise_reliability": {
                 "1": [
@@ -1723,56 +1723,56 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 1,
-                    "mean_probability": 0.04048083531150488,
+                    "mean_probability": 0.0404808353115047,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 9,
-                    "mean_probability": 0.15999398577444957,
+                    "mean_probability": 0.15999398577445015,
                     "observed_rate": 0.2222222222222222
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 14,
-                    "mean_probability": 0.25693426746349063,
+                    "mean_probability": 0.2569342674634903,
                     "observed_rate": 0.42857142857142855
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 18,
-                    "mean_probability": 0.3581186334490545,
+                    "mean_probability": 0.3581186334490543,
                     "observed_rate": 0.3888888888888889
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 21,
-                    "mean_probability": 0.44833139999503374,
+                    "mean_probability": 0.44833139999503335,
                     "observed_rate": 0.5714285714285714
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 30,
-                    "mean_probability": 0.5481916969334897,
+                    "mean_probability": 0.5481916969334899,
                     "observed_rate": 0.7
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 14,
-                    "mean_probability": 0.6442988787489347,
+                    "mean_probability": 0.6442988787489342,
                     "observed_rate": 0.5
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 9,
-                    "mean_probability": 0.7415773863273205,
+                    "mean_probability": 0.7415773863273203,
                     "observed_rate": 0.4444444444444444
                   },
                   {
@@ -1795,28 +1795,28 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 1,
-                    "mean_probability": 0.07005495198205183,
+                    "mean_probability": 0.07005495198205329,
                     "observed_rate": 1.0
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 34,
-                    "mean_probability": 0.16653055414941761,
+                    "mean_probability": 0.166530554149417,
                     "observed_rate": 0.17647058823529413
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 74,
-                    "mean_probability": 0.24288939079991936,
+                    "mean_probability": 0.24288939079991942,
                     "observed_rate": 0.21621621621621623
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 7,
-                    "mean_probability": 0.3396406784122396,
+                    "mean_probability": 0.33964067841224077,
                     "observed_rate": 0.2857142857142857
                   },
                   {
@@ -1867,63 +1867,63 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 3,
-                    "mean_probability": 0.0689735538817373,
+                    "mean_probability": 0.06897355388173816,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 25,
-                    "mean_probability": 0.1393287159089322,
+                    "mean_probability": 0.13932871590893295,
                     "observed_rate": 0.2
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 35,
-                    "mean_probability": 0.2449445845994461,
+                    "mean_probability": 0.24494458459944657,
                     "observed_rate": 0.14285714285714285
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 21,
-                    "mean_probability": 0.338717512157167,
+                    "mean_probability": 0.33871751215716694,
                     "observed_rate": 0.42857142857142855
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 11,
-                    "mean_probability": 0.4437793875603449,
+                    "mean_probability": 0.4437793875603451,
                     "observed_rate": 0.36363636363636365
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 13,
-                    "mean_probability": 0.5397766244228129,
+                    "mean_probability": 0.5397766244228126,
                     "observed_rate": 0.38461538461538464
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 6,
-                    "mean_probability": 0.649008377398804,
+                    "mean_probability": 0.6490083773988032,
                     "observed_rate": 0.6666666666666666
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 1,
-                    "mean_probability": 0.7794229642640015,
+                    "mean_probability": 0.7794229642639977,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.8,
                     "upper": 0.9,
                     "n": 1,
-                    "mean_probability": 0.8894642127064432,
+                    "mean_probability": 0.8894642127064419,
                     "observed_rate": 0.0
                   },
                   {
@@ -1942,120 +1942,120 @@
         ],
         "coefficients": {
           "1": {
-            "__intercept__": -3.207382341813632,
-            "home_recent_ppg": -0.05250849547878625,
-            "home_recent_goal_difference": 0.04855149938342109,
-            "home_recent_goals_for": 0.22084506303914475,
-            "home_recent_goals_against": 0.13885455080895384,
-            "home_recent_draw_rate": 0.0027159364723765176,
-            "home_recent_opponent_ppg": 0.011138476895739465,
-            "home_opponent_strength_coverage": 0.7138160566159518,
-            "home_equalizers_per_match": -0.13429732554238966,
-            "home_late_equalizers_per_match": 0.11575720519147459,
-            "home_lead_protection_rate": -0.05934503695772405,
-            "home_lead_opportunities_per_match": -0.21218154876554002,
-            "home_score_state_transitions_per_match": -0.14481986860967258,
-            "home_goal_timeline_coverage": 1.0022952349778058,
-            "home_season_ppg": 0.20661374209160854,
-            "home_season_goal_difference": 0.022548323663005864,
-            "home_season_matches": -0.0031266861189120578,
-            "away_recent_ppg": 0.12198206721108949,
-            "away_recent_goal_difference": -0.07780720154302359,
-            "away_recent_goals_for": -0.22171381305361354,
-            "away_recent_goals_against": -0.060999444933558127,
-            "away_recent_draw_rate": -0.21128266456876457,
-            "away_recent_opponent_ppg": -0.18864307465632005,
-            "away_opponent_strength_coverage": -0.4455692803564259,
-            "away_equalizers_per_match": -0.04342856518788289,
-            "away_late_equalizers_per_match": 0.1457291385108762,
-            "away_lead_protection_rate": -0.08059037167866044,
-            "away_lead_opportunities_per_match": 0.13114179138461984,
-            "away_score_state_transitions_per_match": 0.0756601410192825,
-            "away_goal_timeline_coverage": -0.5675791504544117,
-            "away_season_ppg": -0.18230204334776398,
-            "away_season_goal_difference": 0.017701833666805063,
-            "away_season_matches": -0.0014960877262714268,
-            "league_home_goal_ratio": -1.3335600181109013,
-            "league_home_win_rate": 6.442509672761079,
-            "league_draw_rate": 9.196392219835648,
+            "__intercept__": -3.2073823306579725,
+            "home_recent_ppg": -0.0525084952429209,
+            "home_recent_goal_difference": 0.04855149919753243,
+            "home_recent_goals_for": 0.22084506282379737,
+            "home_recent_goals_against": 0.13885455106613262,
+            "home_recent_draw_rate": 0.0027159368591166476,
+            "home_recent_opponent_ppg": 0.01113847706923743,
+            "home_opponent_strength_coverage": 0.7138160560262855,
+            "home_equalizers_per_match": -0.13429732605248682,
+            "home_late_equalizers_per_match": 0.11575720632309956,
+            "home_lead_protection_rate": -0.05934503670454447,
+            "home_lead_opportunities_per_match": -0.21218154819782925,
+            "home_score_state_transitions_per_match": -0.1448198686373576,
+            "home_goal_timeline_coverage": 1.0022952354311263,
+            "home_season_ppg": 0.20661374108853509,
+            "home_season_goal_difference": 0.022548324391229096,
+            "home_season_matches": -0.0031266862459088138,
+            "away_recent_ppg": 0.12198206672525813,
+            "away_recent_goal_difference": -0.07780720148478432,
+            "away_recent_goals_for": -0.22171381294244585,
+            "away_recent_goals_against": -0.06099944495821631,
+            "away_recent_draw_rate": -0.21128266458035494,
+            "away_recent_opponent_ppg": -0.18864307455957655,
+            "away_opponent_strength_coverage": -0.4455692822500206,
+            "away_equalizers_per_match": -0.04342856511550323,
+            "away_late_equalizers_per_match": 0.14572913829289075,
+            "away_lead_protection_rate": -0.0805903712691665,
+            "away_lead_opportunities_per_match": 0.1311417924550162,
+            "away_score_state_transitions_per_match": 0.07566014083695827,
+            "away_goal_timeline_coverage": -0.5675791510576051,
+            "away_season_ppg": -0.18230204266273806,
+            "away_season_goal_difference": 0.017701833304045535,
+            "away_season_matches": -0.00149608760487078,
+            "league_home_goal_ratio": -1.3335600132112293,
+            "league_home_win_rate": 6.442509650670536,
+            "league_draw_rate": 9.196392197765325,
             "league_context_coverage": 0.0
           },
           "X": {
-            "__intercept__": 5.997535520698914,
-            "home_recent_ppg": 0.18999127827988835,
-            "home_recent_goal_difference": -0.05968012412554173,
-            "home_recent_goals_for": -0.19074845597117265,
-            "home_recent_goals_against": -0.06964945311810676,
-            "home_recent_draw_rate": -0.10503343411014285,
-            "home_recent_opponent_ppg": 0.03968242412838193,
-            "home_opponent_strength_coverage": 0.5905234455535356,
-            "home_equalizers_per_match": 0.09952974789092303,
-            "home_late_equalizers_per_match": -0.13504957678188995,
-            "home_lead_protection_rate": 0.015681475610345316,
-            "home_lead_opportunities_per_match": 0.0652843264446853,
-            "home_score_state_transitions_per_match": 0.0796325171099986,
-            "home_goal_timeline_coverage": -0.8455499924197482,
-            "home_season_ppg": 0.006392941161181676,
-            "home_season_goal_difference": -0.02666731943749646,
-            "home_season_matches": 0.000770913259056081,
-            "away_recent_ppg": 0.002210463051604727,
-            "away_recent_goal_difference": 0.06115848092070629,
-            "away_recent_goals_for": 0.2866585888456004,
-            "away_recent_goals_against": 0.19218256945035375,
-            "away_recent_draw_rate": -0.06539082466618859,
-            "away_recent_opponent_ppg": 0.16001434321194186,
-            "away_opponent_strength_coverage": -0.7274932556730843,
-            "away_equalizers_per_match": 0.15591353060471702,
-            "away_late_equalizers_per_match": -0.4449975500072112,
-            "away_lead_protection_rate": -0.05829207106549593,
-            "away_lead_opportunities_per_match": -0.17130845188652796,
-            "away_score_state_transitions_per_match": -0.24659951623152915,
-            "away_goal_timeline_coverage": 1.0527347625430694,
-            "away_season_ppg": 0.06548906679368242,
-            "away_season_goal_difference": -0.12823016350568317,
-            "away_season_matches": 0.0006076229569407296,
-            "league_home_goal_ratio": 2.2443058338969624,
-            "league_home_win_rate": -11.728423547522992,
-            "league_draw_rate": -17.597013738621328,
+            "__intercept__": 5.997535512477949,
+            "home_recent_ppg": 0.1899912784504151,
+            "home_recent_goal_difference": -0.05968012404576811,
+            "home_recent_goals_for": -0.19074845587273478,
+            "home_recent_goals_against": -0.069649453220936,
+            "home_recent_draw_rate": -0.10503343427643072,
+            "home_recent_opponent_ppg": 0.03968242410462646,
+            "home_opponent_strength_coverage": 0.5905234473728259,
+            "home_equalizers_per_match": 0.09952974831251372,
+            "home_late_equalizers_per_match": -0.13504957735868223,
+            "home_lead_protection_rate": 0.015681475206206615,
+            "home_lead_opportunities_per_match": 0.0652843256709385,
+            "home_score_state_transitions_per_match": 0.07963251712906633,
+            "home_goal_timeline_coverage": -0.8455499926134489,
+            "home_season_ppg": 0.006392941670376121,
+            "home_season_goal_difference": -0.02666731990100861,
+            "home_season_matches": 0.0007709132584742778,
+            "away_recent_ppg": 0.0022104639952936485,
+            "away_recent_goal_difference": 0.061158480810674994,
+            "away_recent_goals_for": 0.2866585886671911,
+            "away_recent_goals_against": 0.19218256953751386,
+            "away_recent_draw_rate": -0.0653908252601038,
+            "away_recent_opponent_ppg": 0.1600143420854324,
+            "away_opponent_strength_coverage": -0.7274932495645687,
+            "away_equalizers_per_match": 0.15591353074532377,
+            "away_late_equalizers_per_match": -0.44499755006083336,
+            "away_lead_protection_rate": -0.05829207222864731,
+            "away_lead_opportunities_per_match": -0.17130845346897902,
+            "away_score_state_transitions_per_match": -0.24659951613390865,
+            "away_goal_timeline_coverage": 1.052734762975002,
+            "away_season_ppg": 0.06548906646064247,
+            "away_season_goal_difference": -0.12823016317794986,
+            "away_season_matches": 0.0006076229464016142,
+            "league_home_goal_ratio": 2.244305832592057,
+            "league_home_win_rate": -11.728423541264595,
+            "league_draw_rate": -17.597013733883873,
             "league_context_coverage": 0.0
           },
           "2": {
-            "__intercept__": -2.7901531788851743,
-            "home_recent_ppg": -0.13748278280110182,
-            "home_recent_goal_difference": 0.011128624742120986,
-            "home_recent_goals_for": -0.03009660706797365,
-            "home_recent_goals_against": -0.0692050976908472,
-            "home_recent_draw_rate": 0.10231749763776123,
-            "home_recent_opponent_ppg": -0.050820901024121824,
-            "home_opponent_strength_coverage": -1.3043395021694824,
-            "home_equalizers_per_match": 0.034767577651468005,
-            "home_late_equalizers_per_match": 0.019292371590417436,
-            "home_lead_protection_rate": 0.04366356134737721,
-            "home_lead_opportunities_per_match": 0.14689722232086053,
-            "home_score_state_transitions_per_match": 0.06518735149967333,
-            "home_goal_timeline_coverage": -0.15674524255805486,
-            "home_season_ppg": -0.21300668325278832,
-            "home_season_goal_difference": 0.00411899577448991,
-            "home_season_matches": 0.002355772859856035,
-            "away_recent_ppg": -0.12419253026269436,
-            "away_recent_goal_difference": 0.016648720622318116,
-            "away_recent_goals_for": -0.06494477579198915,
-            "away_recent_goals_against": -0.13118312451679598,
-            "away_recent_draw_rate": 0.2766734892349522,
-            "away_recent_opponent_ppg": 0.02862873144437983,
-            "away_opponent_strength_coverage": 1.1730625360294602,
-            "away_equalizers_per_match": -0.11248496541683276,
-            "away_late_equalizers_per_match": 0.2992684114963325,
-            "away_lead_protection_rate": 0.13888244274415637,
-            "away_lead_opportunities_per_match": 0.04016666050190418,
-            "away_score_state_transitions_per_match": 0.17093937521224575,
-            "away_goal_timeline_coverage": -0.48515561208864805,
-            "away_season_ppg": 0.11681297655408177,
-            "away_season_goal_difference": 0.11052832983887943,
-            "away_season_matches": 0.0008884647693303899,
-            "league_home_goal_ratio": -0.9107458157860636,
-            "league_home_win_rate": 5.28591387476183,
-            "league_draw_rate": 8.400621518785593,
+            "__intercept__": -2.7901531818200973,
+            "home_recent_ppg": -0.13748278320749105,
+            "home_recent_goal_difference": 0.011128624848238258,
+            "home_recent_goals_for": -0.03009660695106117,
+            "home_recent_goals_against": -0.0692050978451984,
+            "home_recent_draw_rate": 0.10231749741731513,
+            "home_recent_opponent_ppg": -0.05082090117386599,
+            "home_opponent_strength_coverage": -1.304339503399065,
+            "home_equalizers_per_match": 0.03476757773996653,
+            "home_late_equalizers_per_match": 0.019292371035577842,
+            "home_lead_protection_rate": 0.043663561498335376,
+            "home_lead_opportunities_per_match": 0.14689722252689208,
+            "home_score_state_transitions_per_match": 0.06518735150829304,
+            "home_goal_timeline_coverage": -0.15674524281767263,
+            "home_season_ppg": -0.2130066827589122,
+            "home_season_goal_difference": 0.004118995509779486,
+            "home_season_matches": 0.0023557729874346223,
+            "away_recent_ppg": -0.1241925307205507,
+            "away_recent_goal_difference": 0.016648720674110006,
+            "away_recent_goals_for": -0.06494477572474595,
+            "away_recent_goals_against": -0.13118312457929615,
+            "away_recent_draw_rate": 0.27667348984044815,
+            "away_recent_opponent_ppg": 0.028628732474147687,
+            "away_opponent_strength_coverage": 1.1730625318145955,
+            "away_equalizers_per_match": -0.11248496562982332,
+            "away_late_equalizers_per_match": 0.2992684117679531,
+            "away_lead_protection_rate": 0.13888244349782122,
+            "away_lead_opportunities_per_match": 0.04016666101396698,
+            "away_score_state_transitions_per_match": 0.17093937529694953,
+            "away_goal_timeline_coverage": -0.48515561191738227,
+            "away_season_ppg": 0.11681297620209434,
+            "away_season_goal_difference": 0.11052832987390503,
+            "away_season_matches": 0.0008884646584693005,
+            "league_home_goal_ratio": -0.9107458193808341,
+            "league_home_win_rate": 5.28591389059409,
+            "league_draw_rate": 8.400621536118694,
             "league_context_coverage": 0.0
           }
         },
@@ -2391,8 +2391,8 @@
         },
         "model_holdout": {
           "n": 688,
-          "brier": 0.6284607314537355,
-          "log_loss": 1.048386132048367,
+          "brier": 0.6284607314555846,
+          "log_loss": 1.0483861320513952,
           "accuracy": 0.47238372093023256,
           "classwise_reliability": {
             "1": [
@@ -2400,63 +2400,63 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 3,
-                "mean_probability": 0.06908741106022054,
+                "mean_probability": 0.06908741106507789,
                 "observed_rate": 0.6666666666666666
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 13,
-                "mean_probability": 0.16674560878117994,
+                "mean_probability": 0.16674560878925496,
                 "observed_rate": 0.07692307692307693
               },
               {
                 "lower": 0.2,
                 "upper": 0.3,
                 "n": 71,
-                "mean_probability": 0.2575696040119452,
+                "mean_probability": 0.25756960401889134,
                 "observed_rate": 0.19718309859154928
               },
               {
                 "lower": 0.3,
                 "upper": 0.4,
                 "n": 159,
-                "mean_probability": 0.3542523225579799,
+                "mean_probability": 0.354252322558571,
                 "observed_rate": 0.3522012578616352
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "n": 189,
-                "mean_probability": 0.4505779763116465,
+                "mean_probability": 0.4505779763114454,
                 "observed_rate": 0.3968253968253968
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
                 "n": 167,
-                "mean_probability": 0.5441942614668196,
+                "mean_probability": 0.5441942614624596,
                 "observed_rate": 0.5508982035928144
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
                 "n": 65,
-                "mean_probability": 0.6415505484487007,
+                "mean_probability": 0.6415505484363365,
                 "observed_rate": 0.6153846153846154
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "n": 19,
-                "mean_probability": 0.7306714109427624,
+                "mean_probability": 0.7306714109306712,
                 "observed_rate": 0.631578947368421
               },
               {
                 "lower": 0.8,
                 "upper": 0.9,
                 "n": 2,
-                "mean_probability": 0.8649208176301322,
+                "mean_probability": 0.8649208175697587,
                 "observed_rate": 0.5
               },
               {
@@ -2472,49 +2472,49 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 3,
-                "mean_probability": 0.08082504007553602,
+                "mean_probability": 0.08082504009061058,
                 "observed_rate": 0.6666666666666666
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 110,
-                "mean_probability": 0.1708302562590143,
+                "mean_probability": 0.17083025625782958,
                 "observed_rate": 0.22727272727272727
               },
               {
                 "lower": 0.2,
                 "upper": 0.3,
                 "n": 478,
-                "mean_probability": 0.24917244838851874,
+                "mean_probability": 0.24917244838786992,
                 "observed_rate": 0.2510460251046025
               },
               {
                 "lower": 0.3,
                 "upper": 0.4,
                 "n": 89,
-                "mean_probability": 0.3314694665415639,
+                "mean_probability": 0.3314694665536551,
                 "observed_rate": 0.21348314606741572
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "n": 5,
-                "mean_probability": 0.44627270233197036,
+                "mean_probability": 0.4462727023515088,
                 "observed_rate": 0.2
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
                 "n": 2,
-                "mean_probability": 0.5841834311314351,
+                "mean_probability": 0.5841834311314325,
                 "observed_rate": 0.0
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
                 "n": 1,
-                "mean_probability": 0.6111653451170593,
+                "mean_probability": 0.6111653451170586,
                 "observed_rate": 0.0
               },
               {
@@ -2544,63 +2544,63 @@
                 "lower": 0.0,
                 "upper": 0.1,
                 "n": 17,
-                "mean_probability": 0.07975772439199806,
+                "mean_probability": 0.0797577243869021,
                 "observed_rate": 0.17647058823529413
               },
               {
                 "lower": 0.1,
                 "upper": 0.2,
                 "n": 126,
-                "mean_probability": 0.16012960423791847,
+                "mean_probability": 0.1601296042352046,
                 "observed_rate": 0.21428571428571427
               },
               {
                 "lower": 0.2,
                 "upper": 0.3,
                 "n": 244,
-                "mean_probability": 0.24825687357959395,
+                "mean_probability": 0.24825687357897488,
                 "observed_rate": 0.2827868852459016
               },
               {
                 "lower": 0.3,
                 "upper": 0.4,
                 "n": 170,
-                "mean_probability": 0.34525325508657595,
+                "mean_probability": 0.3452532550872742,
                 "observed_rate": 0.37058823529411766
               },
               {
                 "lower": 0.4,
                 "upper": 0.5,
                 "n": 79,
-                "mean_probability": 0.44013173500441727,
+                "mean_probability": 0.4401317350077324,
                 "observed_rate": 0.46835443037974683
               },
               {
                 "lower": 0.5,
                 "upper": 0.6,
                 "n": 30,
-                "mean_probability": 0.5304243092192261,
+                "mean_probability": 0.530424309230117,
                 "observed_rate": 0.5333333333333333
               },
               {
                 "lower": 0.6,
                 "upper": 0.7,
                 "n": 18,
-                "mean_probability": 0.6370860564673566,
+                "mean_probability": 0.6370860564721064,
                 "observed_rate": 0.6111111111111112
               },
               {
                 "lower": 0.7,
                 "upper": 0.8,
                 "n": 2,
-                "mean_probability": 0.7058297516120631,
+                "mean_probability": 0.7058297516126354,
                 "observed_rate": 1.0
               },
               {
                 "lower": 0.8,
                 "upper": 0.9,
                 "n": 2,
-                "mean_probability": 0.8231108464434103,
+                "mean_probability": 0.8231108465537325,
                 "observed_rate": 0.0
               },
               {
@@ -2615,12 +2615,12 @@
         },
         "bootstrap_delta": {
           "brier_delta_95pct": [
-            -0.04300128227374191,
-            -0.009750490618169643
+            -0.04300128227079543,
+            -0.009750490615583808
           ],
           "log_loss_delta_95pct": [
-            -0.05562105327923036,
-            -0.006589163122216014
+            -0.0556210532769727,
+            -0.006589163119792674
           ],
           "replicates": 2000,
           "seed": 59009
@@ -2641,9 +2641,9 @@
             "regularization": 1.0,
             "temperature": 0.6,
             "validation_class_bias": [
-              -0.3811415014093105,
-              0.29337122761306395,
-              0.08777027379624654
+              -0.38114150140930997,
+              0.2933712276130661,
+              0.08777027379624393
             ],
             "baseline": {
               "n": 286,
@@ -2871,7 +2871,7 @@
             },
             "model": {
               "n": 286,
-              "brier": 0.6582856699514114,
+              "brier": 0.6582856699514112,
               "log_loss": 1.0873861215987881,
               "accuracy": 0.4230769230769231,
               "classwise_reliability": {
@@ -2887,14 +2887,14 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 3,
-                    "mean_probability": 0.14102970512739268,
+                    "mean_probability": 0.14102970512739366,
                     "observed_rate": 0.3333333333333333
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 27,
-                    "mean_probability": 0.259632363928111,
+                    "mean_probability": 0.2596323639281116,
                     "observed_rate": 0.1111111111111111
                   },
                   {
@@ -2915,21 +2915,21 @@
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 82,
-                    "mean_probability": 0.5448929976191047,
+                    "mean_probability": 0.5448929976191046,
                     "observed_rate": 0.4634146341463415
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 33,
-                    "mean_probability": 0.6384589150548495,
+                    "mean_probability": 0.6384589150548496,
                     "observed_rate": 0.5454545454545454
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 8,
-                    "mean_probability": 0.7360356016921425,
+                    "mean_probability": 0.7360356016921427,
                     "observed_rate": 0.625
                   },
                   {
@@ -2959,42 +2959,42 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 38,
-                    "mean_probability": 0.18031186105740496,
+                    "mean_probability": 0.1803118610574039,
                     "observed_rate": 0.3157894736842105
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 205,
-                    "mean_probability": 0.24769655558498513,
+                    "mean_probability": 0.2476965555849845,
                     "observed_rate": 0.25365853658536586
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 39,
-                    "mean_probability": 0.33055090477267635,
+                    "mean_probability": 0.3305509047726772,
                     "observed_rate": 0.23076923076923078
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 1,
-                    "mean_probability": 0.4942551747198349,
+                    "mean_probability": 0.4942551747198302,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 2,
-                    "mean_probability": 0.5841834311314351,
+                    "mean_probability": 0.5841834311314325,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 1,
-                    "mean_probability": 0.6111653451170593,
+                    "mean_probability": 0.6111653451170586,
                     "observed_rate": 0.0
                   },
                   {
@@ -3024,49 +3024,49 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 3,
-                    "mean_probability": 0.09219826578919181,
+                    "mean_probability": 0.0921982657891915,
                     "observed_rate": 0.3333333333333333
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 60,
-                    "mean_probability": 0.16213708672200539,
+                    "mean_probability": 0.1621370867220056,
                     "observed_rate": 0.25
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 117,
-                    "mean_probability": 0.24455657475921735,
+                    "mean_probability": 0.2445565747592178,
                     "observed_rate": 0.3247863247863248
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 71,
-                    "mean_probability": 0.34090266359340227,
+                    "mean_probability": 0.3409026635934027,
                     "observed_rate": 0.43661971830985913
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 26,
-                    "mean_probability": 0.4315296083872387,
+                    "mean_probability": 0.4315296083872393,
                     "observed_rate": 0.5
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 8,
-                    "mean_probability": 0.5243330191911922,
+                    "mean_probability": 0.524333019191193,
                     "observed_rate": 0.375
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 1,
-                    "mean_probability": 0.6761565879918828,
+                    "mean_probability": 0.6761565879918826,
                     "observed_rate": 1.0
                   },
                   {
@@ -3111,7 +3111,7 @@
             "regularization": 1.0,
             "temperature": 0.75,
             "validation_class_bias": [
-              -0.2631220191296836,
+              -0.26312201912968364,
               0.08578469942992858,
               0.17733731969975505
             ],
@@ -3357,14 +3357,14 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 7,
-                    "mean_probability": 0.1769973604848817,
+                    "mean_probability": 0.17699736048488166,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 28,
-                    "mean_probability": 0.2596378608004008,
+                    "mean_probability": 0.25963786080040074,
                     "observed_rate": 0.21428571428571427
                   },
                   {
@@ -3385,7 +3385,7 @@
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 60,
-                    "mean_probability": 0.545646764336882,
+                    "mean_probability": 0.5456467643368821,
                     "observed_rate": 0.7
                   },
                   {
@@ -3399,7 +3399,7 @@
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 7,
-                    "mean_probability": 0.7232478343209091,
+                    "mean_probability": 0.723247834320909,
                     "observed_rate": 0.5714285714285714
                   },
                   {
@@ -3429,7 +3429,7 @@
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 39,
-                    "mean_probability": 0.1751967591452061,
+                    "mean_probability": 0.17519675914520616,
                     "observed_rate": 0.15384615384615385
                   },
                   {
@@ -3443,7 +3443,7 @@
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 21,
-                    "mean_probability": 0.3143970116888526,
+                    "mean_probability": 0.3143970116888525,
                     "observed_rate": 0.19047619047619047
                   },
                   {
@@ -3494,7 +3494,7 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 4,
-                    "mean_probability": 0.09206698542668607,
+                    "mean_probability": 0.09206698542668601,
                     "observed_rate": 0.25
                   },
                   {
@@ -3515,35 +3515,35 @@
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 82,
-                    "mean_probability": 0.3473702174086722,
+                    "mean_probability": 0.34737021740867213,
                     "observed_rate": 0.3170731707317073
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 44,
-                    "mean_probability": 0.4434223643631612,
+                    "mean_probability": 0.4434223643631613,
                     "observed_rate": 0.45454545454545453
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 15,
-                    "mean_probability": 0.5249356730302983,
+                    "mean_probability": 0.5249356730302982,
                     "observed_rate": 0.6
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 10,
-                    "mean_probability": 0.6369317228271654,
+                    "mean_probability": 0.6369317228271653,
                     "observed_rate": 0.7
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 1,
-                    "mean_probability": 0.7034181433659746,
+                    "mean_probability": 0.7034181433659747,
                     "observed_rate": 1.0
                   },
                   {
@@ -3581,9 +3581,9 @@
             "regularization": 0.001,
             "temperature": 1.15,
             "validation_class_bias": [
-              0.02563405372982466,
-              -0.1775667464102164,
-              0.15193269268039178
+              0.0256340537079077,
+              -0.17756674634469208,
+              0.1519326926367845
             ],
             "baseline": {
               "n": 106,
@@ -3811,8 +3811,8 @@
             },
             "model": {
               "n": 106,
-              "brier": 0.6293433714423294,
-              "log_loss": 1.0650448149026512,
+              "brier": 0.6293433714543313,
+              "log_loss": 1.065044814922307,
               "accuracy": 0.5094339622641509,
               "classwise_reliability": {
                 "1": [
@@ -3820,63 +3820,63 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 3,
-                    "mean_probability": 0.06908741106022054,
+                    "mean_probability": 0.06908741106507789,
                     "observed_rate": 0.6666666666666666
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 3,
-                    "mean_probability": 0.16854075845966307,
+                    "mean_probability": 0.1685407584946539,
                     "observed_rate": 0.0
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 16,
-                    "mean_probability": 0.2504692472736178,
+                    "mean_probability": 0.25046924730444053,
                     "observed_rate": 0.3125
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 18,
-                    "mean_probability": 0.35505311045054966,
+                    "mean_probability": 0.3550531104557704,
                     "observed_rate": 0.3888888888888889
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 20,
-                    "mean_probability": 0.445906891326186,
+                    "mean_probability": 0.44590689132428646,
                     "observed_rate": 0.65
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 25,
-                    "mean_probability": 0.5384163999991752,
+                    "mean_probability": 0.5384163999700504,
                     "observed_rate": 0.48
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 15,
-                    "mean_probability": 0.6567861988042214,
+                    "mean_probability": 0.6567861987506429,
                     "observed_rate": 0.6666666666666666
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 4,
-                    "mean_probability": 0.7329342885322454,
+                    "mean_probability": 0.7329342884748119,
                     "observed_rate": 0.75
                   },
                   {
                     "lower": 0.8,
                     "upper": 0.9,
                     "n": 2,
-                    "mean_probability": 0.8649208176301322,
+                    "mean_probability": 0.8649208175697587,
                     "observed_rate": 0.5
                   },
                   {
@@ -3892,35 +3892,35 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 3,
-                    "mean_probability": 0.08082504007553602,
+                    "mean_probability": 0.08082504009061058,
                     "observed_rate": 0.6666666666666666
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 33,
-                    "mean_probability": 0.15475163217112564,
+                    "mean_probability": 0.15475163216717763,
                     "observed_rate": 0.21212121212121213
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 37,
-                    "mean_probability": 0.25048417480507207,
+                    "mean_probability": 0.2504841747966934,
                     "observed_rate": 0.16216216216216217
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 29,
-                    "mean_probability": 0.3450675858827208,
+                    "mean_probability": 0.34506758591982717,
                     "observed_rate": 0.20689655172413793
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 4,
-                    "mean_probability": 0.4342770842350042,
+                    "mean_probability": 0.4342770842594284,
                     "observed_rate": 0.25
                   },
                   {
@@ -3964,63 +3964,63 @@
                     "lower": 0.0,
                     "upper": 0.1,
                     "n": 10,
-                    "mean_probability": 0.07110185755896474,
+                    "mean_probability": 0.07110185755030171,
                     "observed_rate": 0.1
                   },
                   {
                     "lower": 0.1,
                     "upper": 0.2,
                     "n": 31,
-                    "mean_probability": 0.15362561081595286,
+                    "mean_probability": 0.15362561080492151,
                     "observed_rate": 0.25806451612903225
                   },
                   {
                     "lower": 0.2,
                     "upper": 0.3,
                     "n": 22,
-                    "mean_probability": 0.249855897411312,
+                    "mean_probability": 0.24985589740444392,
                     "observed_rate": 0.18181818181818182
                   },
                   {
                     "lower": 0.3,
                     "upper": 0.4,
                     "n": 17,
-                    "mean_probability": 0.3532121424750137,
+                    "mean_probability": 0.35321214248199473,
                     "observed_rate": 0.35294117647058826
                   },
                   {
                     "lower": 0.4,
                     "upper": 0.5,
                     "n": 9,
-                    "mean_probability": 0.4488948017001837,
+                    "mean_probability": 0.4488948017292827,
                     "observed_rate": 0.4444444444444444
                   },
                   {
                     "lower": 0.5,
                     "upper": 0.6,
                     "n": 7,
-                    "mean_probability": 0.5491471467989671,
+                    "mean_probability": 0.5491471468456418,
                     "observed_rate": 0.5714285714285714
                   },
                   {
                     "lower": 0.6,
                     "upper": 0.7,
                     "n": 7,
-                    "mean_probability": 0.6317250285926975,
+                    "mean_probability": 0.6317250286049114,
                     "observed_rate": 0.42857142857142855
                   },
                   {
                     "lower": 0.7,
                     "upper": 0.8,
                     "n": 1,
-                    "mean_probability": 0.7082413598581516,
+                    "mean_probability": 0.708241359859296,
                     "observed_rate": 1.0
                   },
                   {
                     "lower": 0.8,
                     "upper": 0.9,
                     "n": 2,
-                    "mean_probability": 0.8231108464434103,
+                    "mean_probability": 0.8231108465537325,
                     "observed_rate": 0.0
                   },
                   {
@@ -4039,120 +4039,120 @@
         ],
         "coefficients": {
           "1": {
-            "__intercept__": -0.22510046800291386,
+            "__intercept__": -0.22510046800291356,
             "home_recent_ppg": 0.022905986556701566,
-            "home_recent_goal_difference": 0.02641378596356928,
-            "home_recent_goals_for": 0.042412099416296915,
-            "home_recent_goals_against": -0.021900555601792118,
-            "home_recent_draw_rate": 0.04459920069686221,
-            "home_recent_opponent_ppg": -0.07487783845239324,
-            "home_opponent_strength_coverage": 0.2332802138521798,
-            "home_equalizers_per_match": -0.10638146769434938,
-            "home_late_equalizers_per_match": 0.07956083329108914,
-            "home_lead_protection_rate": -0.03466277423607762,
-            "home_lead_opportunities_per_match": 0.12166989398528753,
-            "home_score_state_transitions_per_match": 0.031649025458242414,
+            "home_recent_goal_difference": 0.026413785963569265,
+            "home_recent_goals_for": 0.04241209941629685,
+            "home_recent_goals_against": -0.021900555601792104,
+            "home_recent_draw_rate": 0.044599200696862185,
+            "home_recent_opponent_ppg": -0.07487783845239315,
+            "home_opponent_strength_coverage": 0.23328021385217992,
+            "home_equalizers_per_match": -0.10638146769434931,
+            "home_late_equalizers_per_match": 0.07956083329108922,
+            "home_lead_protection_rate": -0.03466277423607751,
+            "home_lead_opportunities_per_match": 0.1216698939852875,
+            "home_score_state_transitions_per_match": 0.03164902545824242,
             "home_goal_timeline_coverage": 0.16545190513113672,
-            "home_season_ppg": 0.07169524146437271,
-            "home_season_goal_difference": 0.046765050806099585,
-            "home_season_matches": -0.0015517905075825445,
-            "away_recent_ppg": -0.02974849452655535,
-            "away_recent_goal_difference": -0.017505505500561354,
-            "away_recent_goals_for": -0.03420833368408426,
-            "away_recent_goals_against": 0.00991680068754432,
+            "home_season_ppg": 0.07169524146437276,
+            "home_season_goal_difference": 0.046765050806099606,
+            "home_season_matches": -0.0015517905075825458,
+            "away_recent_ppg": -0.029748494526555314,
+            "away_recent_goal_difference": -0.01750550550056137,
+            "away_recent_goals_for": -0.034208333684084234,
+            "away_recent_goals_against": 0.009916800687544301,
             "away_recent_draw_rate": -0.07776660505463051,
-            "away_recent_opponent_ppg": -0.010013187989958563,
-            "away_opponent_strength_coverage": 0.12925124765369564,
-            "away_equalizers_per_match": -0.046441531309651146,
-            "away_late_equalizers_per_match": 0.05452979836792459,
-            "away_lead_protection_rate": -0.024904156881887806,
-            "away_lead_opportunities_per_match": -0.06113210965320524,
-            "away_score_state_transitions_per_match": -0.019366849854957107,
-            "away_goal_timeline_coverage": -0.08067599231089305,
-            "away_season_ppg": -0.06796300840770567,
-            "away_season_goal_difference": -0.044505818603866716,
-            "away_season_matches": -0.0015422237935474538,
-            "league_home_goal_ratio": -0.040216811270536584,
-            "league_home_win_rate": -0.023413601774244223,
-            "league_draw_rate": 1.4570039679154676,
+            "away_recent_opponent_ppg": -0.010013187989958526,
+            "away_opponent_strength_coverage": 0.12925124765369567,
+            "away_equalizers_per_match": -0.04644153130965115,
+            "away_late_equalizers_per_match": 0.05452979836792461,
+            "away_lead_protection_rate": -0.02490415688188779,
+            "away_lead_opportunities_per_match": -0.06113210965320518,
+            "away_score_state_transitions_per_match": -0.019366849854957097,
+            "away_goal_timeline_coverage": -0.08067599231089306,
+            "away_season_ppg": -0.06796300840770557,
+            "away_season_goal_difference": -0.04450581860386672,
+            "away_season_matches": -0.0015422237935474544,
+            "league_home_goal_ratio": -0.04021681127053649,
+            "league_home_win_rate": -0.02341360177424432,
+            "league_draw_rate": 1.4570039679154654,
             "league_context_coverage": 0.0
           },
           "X": {
-            "__intercept__": 0.12925616898068157,
-            "home_recent_ppg": 0.00829223883898336,
-            "home_recent_goal_difference": -0.00760170325226748,
-            "home_recent_goals_for": -0.01812343620774128,
-            "home_recent_goals_against": -0.0035990679629726787,
+            "__intercept__": 0.12925616898068185,
+            "home_recent_ppg": 0.008292238838983374,
+            "home_recent_goal_difference": -0.007601703252267466,
+            "home_recent_goals_for": -0.01812343620774125,
+            "home_recent_goals_against": -0.0035990679629726774,
             "home_recent_draw_rate": -0.10258211107264985,
-            "home_recent_opponent_ppg": 0.011761659882774486,
-            "home_opponent_strength_coverage": 0.2959654655128566,
-            "home_equalizers_per_match": 0.05230813138462756,
-            "home_late_equalizers_per_match": 0.007644726347749696,
-            "home_lead_protection_rate": 0.05086326875223789,
+            "home_recent_opponent_ppg": 0.011761659882774448,
+            "home_opponent_strength_coverage": 0.2959654655128565,
+            "home_equalizers_per_match": 0.05230813138462743,
+            "home_late_equalizers_per_match": 0.007644726347749602,
+            "home_lead_protection_rate": 0.05086326875223792,
             "home_lead_opportunities_per_match": -0.03144513434945987,
-            "home_score_state_transitions_per_match": -0.017544274809832363,
-            "home_goal_timeline_coverage": -0.10300831273679216,
-            "home_season_ppg": -0.006486418047516754,
-            "home_season_goal_difference": -0.014979758130296757,
-            "home_season_matches": 0.0009715314293938206,
-            "away_recent_ppg": -0.011917076113134114,
-            "away_recent_goal_difference": -0.005326890038360462,
-            "away_recent_goals_for": 0.0005724808550339899,
-            "away_recent_goals_against": 0.014686791564684562,
-            "away_recent_draw_rate": -0.021765208419622106,
-            "away_recent_opponent_ppg": -0.02067084205617153,
-            "away_opponent_strength_coverage": 0.11336401227741758,
-            "away_equalizers_per_match": -0.003956149271514462,
-            "away_late_equalizers_per_match": -0.0962785557695033,
-            "away_lead_protection_rate": -0.027921499176439612,
-            "away_lead_opportunities_per_match": 0.0009943660103124397,
-            "away_score_state_transitions_per_match": 0.016901506197446806,
-            "away_goal_timeline_coverage": 0.2005787719610944,
-            "away_season_ppg": -0.007041055659679159,
-            "away_season_goal_difference": -0.014414620031511529,
-            "away_season_matches": 0.0009678819948353882,
-            "league_home_goal_ratio": -0.05093242866988517,
-            "league_home_win_rate": -0.22617265967058103,
-            "league_draw_rate": -3.0586658852837947,
+            "home_score_state_transitions_per_match": -0.01754427480983237,
+            "home_goal_timeline_coverage": -0.10300831273679205,
+            "home_season_ppg": -0.006486418047516746,
+            "home_season_goal_difference": -0.014979758130296766,
+            "home_season_matches": 0.0009715314293938201,
+            "away_recent_ppg": -0.011917076113134091,
+            "away_recent_goal_difference": -0.0053268900383604675,
+            "away_recent_goals_for": 0.0005724808550339807,
+            "away_recent_goals_against": 0.01468679156468458,
+            "away_recent_draw_rate": -0.02176520841962209,
+            "away_recent_opponent_ppg": -0.020670842056171583,
+            "away_opponent_strength_coverage": 0.11336401227741769,
+            "away_equalizers_per_match": -0.00395614927151446,
+            "away_late_equalizers_per_match": -0.09627855576950324,
+            "away_lead_protection_rate": -0.027921499176439626,
+            "away_lead_opportunities_per_match": 0.0009943660103124226,
+            "away_score_state_transitions_per_match": 0.016901506197446802,
+            "away_goal_timeline_coverage": 0.20057877196109447,
+            "away_season_ppg": -0.00704105565967916,
+            "away_season_goal_difference": -0.014414620031511538,
+            "away_season_matches": 0.0009678819948353872,
+            "league_home_goal_ratio": -0.05093242866988539,
+            "league_home_win_rate": -0.2261726596705803,
+            "league_draw_rate": -3.058665885283795,
             "league_context_coverage": 0.0
           },
           "2": {
-            "__intercept__": 0.09584429902223167,
+            "__intercept__": 0.09584429902223222,
             "home_recent_ppg": -0.031198225395684922,
-            "home_recent_goal_difference": -0.0188120827113018,
-            "home_recent_goals_for": -0.024288663208555612,
-            "home_recent_goals_against": 0.025499623564764786,
-            "home_recent_draw_rate": 0.05798291037578773,
-            "home_recent_opponent_ppg": 0.06311617856961871,
-            "home_opponent_strength_coverage": -0.5292456793650365,
-            "home_equalizers_per_match": 0.05407333630972181,
-            "home_late_equalizers_per_match": -0.08720555963883884,
-            "home_lead_protection_rate": -0.01620049451616028,
-            "home_lead_opportunities_per_match": -0.09022475963582764,
-            "home_score_state_transitions_per_match": -0.01410475064841006,
-            "home_goal_timeline_coverage": -0.062443592394344605,
-            "home_season_ppg": -0.06520882341685597,
-            "home_season_goal_difference": -0.031785292675802816,
-            "home_season_matches": 0.0005802590781887237,
-            "away_recent_ppg": 0.04166557063968946,
+            "home_recent_goal_difference": -0.018812082711301796,
+            "home_recent_goals_for": -0.02428866320855563,
+            "home_recent_goals_against": 0.02549962356476475,
+            "home_recent_draw_rate": 0.057982910375787754,
+            "home_recent_opponent_ppg": 0.06311617856961867,
+            "home_opponent_strength_coverage": -0.5292456793650366,
+            "home_equalizers_per_match": 0.054073336309721796,
+            "home_late_equalizers_per_match": -0.08720555963883883,
+            "home_lead_protection_rate": -0.016200494516160284,
+            "home_lead_opportunities_per_match": -0.09022475963582756,
+            "home_score_state_transitions_per_match": -0.01410475064841005,
+            "home_goal_timeline_coverage": -0.06244359239434462,
+            "home_season_ppg": -0.06520882341685595,
+            "home_season_goal_difference": -0.03178529267580281,
+            "home_season_matches": 0.0005802590781887236,
+            "away_recent_ppg": 0.041665570639689446,
             "away_recent_goal_difference": 0.022832395538921826,
-            "away_recent_goals_for": 0.03363585282905027,
-            "away_recent_goals_against": -0.024603592252228863,
-            "away_recent_draw_rate": 0.09953181347425269,
-            "away_recent_opponent_ppg": 0.03068403004613013,
-            "away_opponent_strength_coverage": -0.24261525993111305,
-            "away_equalizers_per_match": 0.0503976805811656,
-            "away_late_equalizers_per_match": 0.04174875740157865,
+            "away_recent_goals_for": 0.03363585282905026,
+            "away_recent_goals_against": -0.024603592252228895,
+            "away_recent_draw_rate": 0.09953181347425268,
+            "away_recent_opponent_ppg": 0.03068403004613006,
+            "away_opponent_strength_coverage": -0.24261525993111335,
+            "away_equalizers_per_match": 0.050397680581165546,
+            "away_late_equalizers_per_match": 0.041748757401578615,
             "away_lead_protection_rate": 0.052825656058327425,
-            "away_lead_opportunities_per_match": 0.06013774364289276,
-            "away_score_state_transitions_per_match": 0.002465343657510299,
-            "away_goal_timeline_coverage": -0.11990277965020141,
-            "away_season_ppg": 0.07500406406738486,
-            "away_season_goal_difference": 0.058920438635378256,
-            "away_season_matches": 0.0005743417987120648,
-            "league_home_goal_ratio": 0.091149239940422,
-            "league_home_win_rate": 0.24958626144482504,
-            "league_draw_rate": 1.6016619173683284,
+            "away_lead_opportunities_per_match": 0.060137743642892684,
+            "away_score_state_transitions_per_match": 0.002465343657510307,
+            "away_goal_timeline_coverage": -0.11990277965020128,
+            "away_season_ppg": 0.07500406406738477,
+            "away_season_goal_difference": 0.058920438635378214,
+            "away_season_matches": 0.0005743417987120638,
+            "league_home_goal_ratio": 0.09114923994042205,
+            "league_home_win_rate": 0.24958626144482474,
+            "league_draw_rate": 1.6016619173683309,
             "league_context_coverage": 0.0
           }
         },
