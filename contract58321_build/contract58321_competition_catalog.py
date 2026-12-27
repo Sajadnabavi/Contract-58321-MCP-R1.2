@@ -68,6 +68,8 @@ _ENTRIES = [
     _league("CRC_PRIMERA", "Costa Rica Primera División", "Costa Rica", "NORTH_AMERICA", 1, "Liga Promerica", "لیگ کاستاریکا"),
     _league("CHI_PRIMERA", "Chilean Primera División", "Chile", "SOUTH_AMERICA", 1, "Liga de Primera", "لیگ شیلی"),
     _league("MEX_LIGA_MX", "Liga MX", "Mexico", "NORTH_AMERICA", 1, "Primera División de México", "لیگ مکزیک"),
+    _league("MEX_LIGA_EXPANSION", "Liga de Expansión MX", "Mexico", "NORTH_AMERICA", 2, "Ascenso MX", "Mexican second division"),
+
     _league("PAR_PRIMERA", "Paraguayan Primera División", "Paraguay", "SOUTH_AMERICA", 1, "División Profesional", "لیگ پاراگوئه"),
     _league("URU_PRIMERA", "Uruguayan Primera División", "Uruguay", "SOUTH_AMERICA", 1, "Primera División Uruguay", "لیگ اروگوئه"),
     _league("ARG_PRIMERA", "Argentine Primera División", "Argentina", "SOUTH_AMERICA", 1, "Liga Profesional", "Liga Profesional Argentina", "لیگ یک آرژانتین"),
@@ -89,6 +91,8 @@ _ENTRIES = [
     _league("PER_LIGA1", "Peruvian Liga 1", "Peru", "SOUTH_AMERICA", 1, "Liga 1 Perú", "لیگ پرو"),
     _league("RSA_PREMIERSHIP", "South African Premiership", "South Africa", "AFRICA", 1, "Betway Premiership", "لیگ آفریقای جنوبی"),
     _league("NGA_PREMIER", "Nigeria Premier Football League", "Nigeria", "AFRICA", 1, "NPFL", "لیگ نیجریه"),
+    _league("NGA_SECOND", "Nigeria National League", "Nigeria", "AFRICA", 2, "Nigerian second division"),
+
     _league("CAN_PREMIER", "Canadian Premier League", "Canada", "NORTH_AMERICA", 1, "CPL", "لیگ کانادا"),
     Competition("UEFA_NATIONAL_TEAMS", "UEFA member national teams", None, "EUROPE", "NATIONAL_TEAMS", notes="All 55 UEFA associations; individual team and match coverage must be verified per competition and date."),
     Competition("FIFA_NATIONAL_TEAMS", "FIFA member national teams", None, "GLOBAL", "NATIONAL_TEAMS", notes="All FIFA member associations; do not assume every association has equivalent historical coverage."),
@@ -96,6 +100,8 @@ _ENTRIES = [
     Competition("UEFA_EUROPA_LEAGUE", "UEFA Europa League", None, "EUROPE", "CONTINENTAL_CLUB", aliases=("لیگ یوفا",)),
     Competition("UEFA_CONFERENCE_LEAGUE", "UEFA Conference League", None, "EUROPE", "CONTINENTAL_CLUB"),
     Competition("CONMEBOL_LIBERTADORES", "CONMEBOL Libertadores", None, "SOUTH_AMERICA", "CONTINENTAL_CLUB"),
+    Competition("CAF_CHAMPIONS_LEAGUE", "CAF Champions League", None, "AFRICA", "CONTINENTAL_CLUB"),
+    Competition("AFRICAN_FOOTBALL_LEAGUE", "African Football League", None, "AFRICA", "REGIONAL_CLUB"),
     Competition("CONMEBOL_SUDAMERICANA", "CONMEBOL Sudamericana", None, "SOUTH_AMERICA", "CONTINENTAL_CLUB"),
     Competition("LATAM_CLUB_COMPETITIONS", "Other Latin American club competitions", None, "LATIN_AMERICA", "REGIONAL_CLUB", notes="Umbrella discovery scope; resolve into named competitions before ingestion."),
     Competition("CONCACAF_CHAMPIONS_CUP", "CONCACAF Champions Cup", None, "NORTH_AMERICA", "CONTINENTAL_CLUB"),
