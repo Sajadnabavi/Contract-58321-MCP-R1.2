@@ -75,7 +75,7 @@ def test_dna_rejects_duplicate_match_ids_and_short_samples():
     bad=rows("dup"); bad[1]["match_id"]=bad[0]["match_id"]
     with pytest.raises(DNAEvidenceError):
         build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
-            run1_home=bad,run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c"))
+            run1_home=bad,run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
     p=build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
         run1_home=rows("h",n=4),run1_away=rows("a"),run2l_home_home=rows("b"),run2l_away_away=rows("c"))
     assert p["run1"]["home_all_venue"]["status"]=="UNKNOWN_INSUFFICIENT_SAMPLE"
@@ -93,3 +93,16 @@ def test_run2l_rejects_wrong_venue_and_post_kickoff_rows():
         build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
             run1_home=future,run1_away=rows("a","away"),
             run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
+
+
+def test_missing_source_status_is_partial_and_cannot_drive_coefficients():
+    home=rows("h")
+    for row in home:
+        row.pop("status",None)
+        row.pop("source_id",None)
+        row.pop("source_url",None)
+    p=build_dna_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+        run1_home=home,run1_away=rows("a","away"),
+        run2l_home_home=rows("b"),run2l_away_away=rows("c","away"))
+    assert p["run1"]["home_all_venue"]["status"]=="PARTIAL_SOURCE_LINEAGE"
+    assert p["status"]=="DNA_FEATURES_PARTIAL"
