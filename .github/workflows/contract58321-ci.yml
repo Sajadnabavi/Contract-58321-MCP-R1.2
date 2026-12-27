@@ -19,6 +19,16 @@ jobs:
       - run: pip install -r contract58321_build/requirements.txt pytest
       - run: python -m compileall -q contract58321_build
       - run: python -m pytest -q contract58321_build
+      - name: Build AMD272 independent chronological calibration candidates
+        if: success()
+        run: |
+          python contract58321_build/contract58321_chronological_calibration.py --data-dir contract58321_build/data/openligadb --output "$RUNNER_TEMP/contract58321-amd272-calibration-candidate.json"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: contract58321-amd272-calibration-candidate
+          path: ${{ runner.temp }}/contract58321-amd272-calibration-candidate.json
+          retention-days: 7
       - name: Package tested source for in-environment execution
         if: success()
         run: |
