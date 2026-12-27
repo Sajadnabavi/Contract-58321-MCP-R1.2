@@ -472,10 +472,20 @@ def train_all(data_dir: Path) -> dict[str, Any]:
             examples=build_examples(matches,run_id)
             result["models"][league][run_id]=_train(examples,league,run_id)
             result["models"][league][run_id]["examples_total"]=len(examples)
-            result["models"][league][run_id]["source_providers"]=sorted({
+            providers=sorted({
                 str(m.get("source_provider") or m.get("provider") or "OpenLigaDB")
                 for m in matches
             })
+            result["models"][league][run_id]["source_providers"]=providers
+            result["models"][league][run_id]["live_identity_verified"]=(
+                "OpenFootball" not in providers and
+                all(m.get("home_team",{}).get("id") is not None and
+                    m.get("away_team",{}).get("id") is not None for m in matches)
+            )
+            result["models"][league][run_id]["live_fixture_identity_policy"]=(
+                "SAME_PROVIDER_TEAM_IDS" if result["models"][league][run_id]["live_identity_verified"]
+                else "DATE_ONLY_OPENFOOTBALL_NAMESPACED_IDS_NOT_CROSS_PROVIDER_RESOLVED"
+            )
     result["release_authorized"]=False
     result["policy"]="No cross-league transfer. Each league requires its own paired Run1/Run2-L rolling-origin validation, and historical date-only sources cannot satisfy T-10/live-fixture evidence."
     return result
