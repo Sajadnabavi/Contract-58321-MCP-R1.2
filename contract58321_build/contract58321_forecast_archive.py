@@ -257,9 +257,13 @@ def verify_and_settle_forecast(*, forecast_id: str, source_id: str,
     for match in candidates:
         if not isinstance(match, dict):
             continue
-        team1 = " ".join(str((match.get("team1") or {}).get("teamName", "")).casefold().split())
-        team2 = " ".join(str((match.get("team2") or {}).get("teamName", "")).casefold().split())
-        if team1 == home_norm and team2 == away_norm:
+        team1_obj = match.get("team1") or {}
+        team2_obj = match.get("team2") or {}
+        team1 = " ".join(str(team1_obj.get("teamName", "")).casefold().split())
+        team2 = " ".join(str(team2_obj.get("teamName", "")).casefold().split())
+        home_matches = team1 == home_norm or str(team1_obj.get("teamId", "")) == forecast["home_team"]
+        away_matches = team2 == away_norm or str(team2_obj.get("teamId", "")) == forecast["away_team"]
+        if home_matches and away_matches:
             selected = match
             break
     if selected is None:
