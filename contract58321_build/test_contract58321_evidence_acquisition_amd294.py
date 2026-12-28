@@ -197,6 +197,8 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
     assert result["status"] == "EXECUTED"
     assert calls["count"] == 2
     assert result["run_independence"]["fallback_run_snapshots_separate"] is True
+    assert result["league_context"]["rows_used"] == 10
+    assert result["features"]["league_rows_used"] == 10
     assert all(result["windows"][key]["sample_count"] == 5 for key in (
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
