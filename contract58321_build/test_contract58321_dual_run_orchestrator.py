@@ -281,6 +281,22 @@ def test_sample_gate_rejects_match_after_t10_even_if_before_kickoff():
         _sample_gate(b, "RUN1", KICKOFF)
 
 
+def test_sample_gate_accepts_one_to_four_verified_matches_with_partial_quality():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"] = b["samples"]["home_recent"][:4]
+    b["samples"]["away_recent"] = b["samples"]["away_recent"][:2]
+    result = _sample_gate(b, "RUN1", KICKOFF)
+    assert len(result["home_recent"]) == 4
+    assert len(result["away_recent"]) == 2
+
+
+def test_sample_gate_rejects_empty_window_without_zero_fabrication():
+    b = bundle("RUN1")
+    b["samples"]["home_recent"] = []
+    with pytest.raises(DualRunGateError, match="zero verified matches"):
+        _sample_gate(b, "RUN1", KICKOFF)
+
+
 def test_sample_gate_rejects_non_newest_first_sample_order():
     b = bundle("RUN1")
     rows = b["samples"]["home_recent"]
