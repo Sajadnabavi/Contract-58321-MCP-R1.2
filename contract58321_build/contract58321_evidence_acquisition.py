@@ -122,7 +122,7 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
             score[tid] += 1
             goals_seen += 1
         tm = event.get("time") or {}
-        minute = int(tm.get("elapsed") or 0) + int(tm.get("extra") or 0) / 1000
+        minute = int(tm.get("elapsed") or 0) + int(tm.get("extra") or 0)
         out.append({
             "minute": minute, "type": "goal" if is_goal else kind,
             "team_id": tid, "detail": detail,
@@ -132,6 +132,42 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
         score[str(home_id)] == final_home and score[str(away_id)] == final_away
     )
     return out, complete
+
+
+def _player_snapshot(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    players = []
+    for side in payload.get("response") or []:
+        team = side.get("team") or {}
+        for item in side.get("players") or []:
+            player = item.get("player") or {}
+            stats_rows = item.get("statistics") or []
+            stats = stats_rows[0] if stats_rows else {}
+            games = stats.get("games") or {}
+            shots = stats.get("shots") or {}
+            goals = stats.get("goals") or {}
+            passes = stats.get("passes") or {}
+            tackles = stats.get("tackles") or {}
+            duels = stats.get("duels") or {}
+            dribbles = stats.get("dribbles") or {}
+            fouls = stats.get("fouls") or {}
+            cards = stats.get("cards") or {}
+            players.append({
+                "player_id": player.get("id"), "player_name": player.get("name"),
+                "team_id": team.get("id"), "position": games.get("position"),
+                "minutes": games.get("minutes"), "rating": games.get("rating"),
+                "started": games.get("captain") is True or games.get("substitute") is False,
+                "captain": games.get("captain"), "substitute": games.get("substitute"),
+                "shots": shots.get("total"), "shots_on_target": shots.get("on"),
+                "goals": goals.get("total"), "assists": goals.get("assists"),
+                "passes": passes.get("total"), "key_passes": passes.get("key"),
+                "tackles": tackles.get("total"), "interceptions": tackles.get("interceptions"),
+                "blocks": tackles.get("blocks"), "duels": duels.get("total"),
+                "duels_won": duels.get("won"), "dribble_attempts": dribbles.get("attempts"),
+                "dribbles_successful": dribbles.get("success"),
+                "fouls_committed": fouls.get("committed"), "fouls_drawn": fouls.get("drawn"),
+                "yellow_cards": cards.get("yellow"), "red_cards": cards.get("red"),
+            })
+    return players
 
 
 def _lineup_snapshot(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -229,6 +265,13 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
         except (httpx.HTTPError, AcquisitionError) as exc:
             lineup_hash, lineups = "", []
             detail_status["lineups"] = f"UNKNOWN:{exc}"
+        try:
+            player_payload, player_hash = _get(client, base, key, "fixtures/players", {"fixture": fid})
+            player_stats = _player_snapshot(player_payload)
+            detail_status["player_stats"] = "RETRIEVED"
+        except (httpx.HTTPError, AcquisitionError) as exc:
+            player_hash, player_stats = [], []
+            detail_status["player_stats"] = f"UNKNOWN:{exc}"
 
         source = f"api-football:fixture:{fid}"
         evidence = f"{acquisition_id}:fixture:{fid}"
@@ -236,6 +279,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
             ("statistics", "fixtures/statistics", stats_hash),
             ("events", "fixtures/events", events_hash),
             ("lineups", "fixtures/lineups", lineup_hash),
+            ("player_stats", "fixtures/players", player_hash),
         ):
             ledger.append({
                 "source_id": f"{source}:{category}", "provider": "API-Football",
@@ -252,7 +296,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
             "goals_for": row["goals_for"], "goals_against": row["goals_against"],
             "minutes": 90, "team_stats": own_stats, "opponent_stats": opp_stats,
             "events": events, "events_complete": events_complete,
-            "lineups": lineups, "detail_status": detail_status,
+            "lineups": lineups, "player_stats": player_stats, "detail_status": detail_status,
             "event_source_hash": events_hash or None,
             "statistics_source_hash": stats_hash or None,
             "lineup_source_hash": lineup_hash or None,
@@ -336,6 +380,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "match_statistics": "ACQUIRED_WHEN_PROVIDER_RETURNS",
             "event_timelines": "ACQUIRED; completeness checked against 90-minute score",
             "lineups_and_bench": "ACQUIRED_WHEN_PROVIDER_RETURNS",
+            "player_match_minutes_and_contributions": "ACQUIRED_WHEN_PROVIDER_RETURNS",
             "xg_big_chances_pressing_box_entries": "UNKNOWN_IF_NOT_IN_PROVIDER_RESPONSE",
             "player_minutes_fatigue_and_injuries": "NOT_DERIVED_FROM_TEAM_TOTALS",
             "coach_tenure_and_tactical_regime": "UNKNOWN_REQUIRES_DATED_COACH_HISTORY",
