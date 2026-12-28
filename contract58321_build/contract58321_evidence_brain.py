@@ -440,6 +440,57 @@ def _lineup_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _score_state_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    metric_names = (
+        "minutes_leading", "minutes_level", "minutes_trailing",
+        "goals_for_while_level", "goals_for_while_trailing",
+        "goals_conceded_while_leading", "equalizer_goals", "lead_changes",
+        "substitutions_for", "substitutions_against",
+        "late_substitutions_for_75_plus", "late_substitutions_against_75_plus",
+        "red_cards_for", "red_cards_against",
+    )
+    totals = {name: 0.0 for name in metric_names}
+    verified, unknown = 0, 0
+    for row in rows:
+        state = _state_metrics(row)
+        metrics = state.get("metrics")
+        if not metrics:
+            unknown += 1
+            continue
+        verified += 1
+        for name in metric_names:
+            totals[name] += float(metrics.get(name, 0))
+    if not verified:
+        return {"status": "UNKNOWN_NO_COMPLETE_SCORE_STATE_TIMELINES",
+                "matches_with_complete_timeline": 0, "matches_unknown": unknown,
+                "metrics": None}
+    rates = {
+        "goals_conceded_per90_while_leading": (
+            round(totals["goals_conceded_while_leading"] * 90 / totals["minutes_leading"], 5)
+            if totals["minutes_leading"] else None
+        ),
+        "goals_for_per90_while_level": (
+            round(totals["goals_for_while_level"] * 90 / totals["minutes_level"], 5)
+            if totals["minutes_level"] else None
+        ),
+        "goals_for_per90_while_trailing": (
+            round(totals["goals_for_while_trailing"] * 90 / totals["minutes_trailing"], 5)
+            if totals["minutes_trailing"] else None
+        ),
+        "equalizers_per90_while_trailing": (
+            round(totals["equalizer_goals"] * 90 / totals["minutes_trailing"], 5)
+            if totals["minutes_trailing"] else None
+        ),
+    }
+    return {
+        "status": "VERIFIED_DERIVED_FROM_COMPLETE_RECONCILED_EVENT_TIMELINES",
+        "matches_with_complete_timeline": verified, "matches_unknown": unknown,
+        "metrics": {k: round(v, 4) for k, v in totals.items()},
+        "rates_per90_state_exposure": rates,
+        "limitation": "Exposure-normalized descriptive rates only; no intent, causality or calibrated forecast effects.",
+    }
+
+
 def build_evidence_brain(*, fixture: Mapping[str, Any],
                          windows: Mapping[str, Sequence[Mapping[str, Any]]],
                          league_rows: Sequence[Mapping[str, Any]] = (),
@@ -499,6 +550,41 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
             return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
                     "status": "VERIFIED_DERIVED", "n": len(vals)}
+        control_metrics = {
+            "possession_pct": weighted_nested("possession_pct"),
+            "shots_per90_difference": weighted_nested("shots_per90"),
+            "xg_per90": weighted_nested("xg_per90"),
+            "key_passes_per90": weighted_nested("key_passes_per90"),
+        }
+        score_state_summary = _score_state_rollup(ordered)
+        capability_diagnostics = {
+            "score_creation": {
+                "status": "VERIFIED_DERIVED" if weighted_nested("shots_per90")["n"] else "UNKNOWN",
+                "goals_for_per_match": weighted("goals_for"),
+                "shots_per90": weighted_nested("shots_per90"),
+                "xg_per90": weighted_nested("xg_per90"),
+                "big_chances_per90": weighted_nested("big_chances_per90"),
+            },
+            "lead_protection": {
+                "status": score_state_summary["status"],
+                "minutes_leading": (score_state_summary.get("metrics") or {}).get("minutes_leading"),
+                "goals_conceded_while_leading": (score_state_summary.get("metrics") or {}).get("goals_conceded_while_leading"),
+                "goals_conceded_per90_while_leading": (score_state_summary.get("rates_per90_state_exposure") or {}).get("goals_conceded_per90_while_leading"),
+            },
+            "match_control": {
+                "status": "VERIFIED_DERIVED" if control_metrics["possession_pct"]["n"] else "UNKNOWN",
+                "team_process_observations": control_metrics,
+                "limitation": "Overall process indicators only; possession/territory while leading remains UNKNOWN without state-linked tracking.",
+            },
+            "draw_breaking": {
+                "status": score_state_summary["status"],
+                "goals_for_while_level": (score_state_summary.get("metrics") or {}).get("goals_for_while_level"),
+                "goals_for_per90_while_level": (score_state_summary.get("rates_per90_state_exposure") or {}).get("goals_for_per90_while_level"),
+                "equalizer_goals_while_trailing": (score_state_summary.get("metrics") or {}).get("equalizer_goals"),
+                "equalizers_per90_while_trailing": (score_state_summary.get("rates_per90_state_exposure") or {}).get("equalizers_per90_while_trailing"),
+            },
+            "composite_score": "NOT_COMPUTED_NO_CALIBRATED_WEIGHTS",
+        }
         output[key] = {
             "status": "VERIFIED_DERIVED" if count >= minimum_matches else
                       "PARTIAL_LOW_SAMPLE" if count else "UNKNOWN_NO_VERIFIED_MATCHES",
@@ -507,6 +593,8 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
             "matches": analyzed,
             "player_analysis": _player_rollup(ordered, cutoff),
             "lineup_coach_analysis": _lineup_rollup(ordered),
+            "score_state_behavior": score_state_summary,
+            "capability_diagnostics": capability_diagnostics,
             "weighted_summary": {
                 "goals_for": weighted("goals_for"),
                 "goals_against": weighted("goals_against"),
