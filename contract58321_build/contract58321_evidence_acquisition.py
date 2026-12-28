@@ -243,7 +243,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
             "requested_candidate_count": max_candidates, "sample_count": 0,
             "target_count": 5, "sample_target_met": False,
             "status": "UNKNOWN_PROVIDER_HISTORY_UNAVAILABLE", "error": str(exc),
-            "matches": [], "source_ledger": [],
+            "selected_provider": "API-Football", "matches": [], "source_ledger": [],
         }
 
     candidates = []
@@ -348,6 +348,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
     count = len(normalized)
     return {
         "window": window_name, "team_id": team_id, "venue_filter": venue_filter,
+        "selected_provider": "API-Football",
         "acquisition_id": acquisition_id, "requested_candidate_count": max_candidates,
         "sample_count": count, "target_count": 5, "sample_target_met": count == 5,
         "status": "ACQUIRED" if count == 5 else "PARTIAL_LOW_SAMPLE" if count else "UNKNOWN_NO_VERIFIED_MATCHES",
@@ -473,6 +474,8 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
             })
         windows[key] = {
             "window": key, "acquisition_id": acquisition_id,
+            "selected_provider": "OpenLigaDB",
+            "snapshot_cache_status": snapshot.get("cache_status", "LIVE_SOURCE_SNAPSHOT"),
             "sample_count": len(matches), "target_count": 5,
             "sample_target_met": len(matches) >= 5,
             "status": "ACQUIRED_RESULTS_ONLY" if len(matches) >= 5 else
@@ -670,11 +673,33 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         },
         "features": features,
         "run_independence": {
-            "status": "FOUR_SEPARATE_HISTORY_WINDOW_REQUESTS_OR_TWO_RUN_SNAPSHOTS",
+            "status": (
+                "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
+                if all(acquired.get(k, {}).get("selected_provider") == "API-Football"
+                       for k in WINDOWS) and len({acquired.get(k, {}).get("acquisition_id") for k in WINDOWS}) == 4
+                else "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
+                if fallback and len(fallback.get("runs", {})) == 2 and all(
+                    fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
+                    for name in ("RUN1", "RUN2L"))
+                else "CACHED_OR_MIXED_PROVIDER_WINDOWS_NOT_PROVEN_INDEPENDENT"
+            ),
             "acquisition_ids": {key: value.get("acquisition_id") for key, value in acquired.items()},
+            "selected_providers": {key: value.get("selected_provider") for key, value in acquired.items()},
             "run1_run2l_overlap_allowed": True,
-            "run2l_not_derived_from_run1": True,
-            "fallback_run_snapshots_separate": bool(fallback and len(fallback.get("runs", {})) == 2),
+            "run2l_not_derived_from_run1": (
+                all(acquired.get(k, {}).get("selected_provider") == "API-Football"
+                    for k in WINDOWS) and len({acquired.get(k, {}).get("acquisition_id") for k in WINDOWS}) == 4
+            ) or bool(fallback and len(fallback.get("runs", {})) == 2 and all(
+                fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
+                for name in ("RUN1", "RUN2L"))),
+            "fallback_run_snapshots_separate": bool(
+                fallback and len(fallback.get("runs", {})) == 2 and all(
+                    fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
+                    for name in ("RUN1", "RUN2L"))
+            ),
+            "cached_snapshot_replay_used": bool(fallback and any(
+                run.get("cache_status") == "CACHED_HISTORICAL_SNAPSHOT_NOT_T10"
+                for run in fallback.get("runs", {}).values())),
         },
         "coverage": {
             "historical_results": "API_FOOTBALL_AND_OR_OPENLIGADB_WHERE_AVAILABLE",
