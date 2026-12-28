@@ -46,7 +46,7 @@ class FakeClient:
                     {"type": "Shots on Goal", "value": 5},
                     {"type": "Ball Possession", "value": "55%"},
                 ]},
-                {"team": {"id": 20}, "statistics": [
+                {"team": {"id": away_id}, "statistics": [
                     {"type": "Total Shots", "value": 7},
                     {"type": "Shots on Goal", "value": 2},
                     {"type": "Ball Possession", "value": "45%"},
@@ -59,9 +59,9 @@ class FakeClient:
             ], "errors": []})
         if endpoint == "lineups":
             return FakeResponse({"response": [
-                {"team": {"id": 10, "name": "Home"}, "coach": {"id": 1, "name": "Coach H"},
+                {"team": {"id": 10 if fid // 100 == 10 else 30+(fid % 100), "name": "Home"}, "coach": {"id": 1, "name": "Coach H"},
                  "formation": "4-3-3", "startXI": [], "substitutes": []},
-                {"team": {"id": 20, "name": "Away"}, "coach": {"id": 2, "name": "Coach A"},
+                {"team": {"id": 30+(fid % 100) if fid // 100 == 10 else 20, "name": "Away"}, "coach": {"id": 2, "name": "Coach A"},
                  "formation": "4-2-3-1", "startXI": [], "substitutes": []},
             ], "errors": []})
         raise AssertionError(endpoint)
