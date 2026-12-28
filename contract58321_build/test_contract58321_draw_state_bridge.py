@@ -40,13 +40,32 @@ def _rows(prefix, venue):
     return out
 
 
+def _calibration_payload(run):
+    rows = [{
+        "match_id": f"{run}-holdout-{i}",
+        "kickoff_utc": (datetime(2025, 1, 2, tzinfo=timezone.utc) + timedelta(days=i)).isoformat(),
+        "actual_draw": i % 2 == 0,
+        "baseline_probability": 0.2,
+        "model_probability": 0.5,
+    } for i in range(100)]
+    return {
+        "schema": "AMD288_DRAW_CALIBRATION_HOLDOUT_V1",
+        "run_id": run,
+        "validation_id": f"holdout-{run}",
+        "training_end_utc": "2025-01-01T00:00:00+00:00",
+        "holdout_start_utc": rows[0]["kickoff_utc"],
+        "holdout_end_utc": rows[-1]["kickoff_utc"],
+        "rows": rows,
+    }
+
+
 def _registry(run_id):
     base = {
         "run_id": run_id, "feature": "draw_persistence", "coefficient": 0.01,
         "center": 0.5, "scale": 0.1, "model_id": "frozen-state-model",
         "validation_id": f"holdout-{run_id}",
         "validation_artifact_id": f"artifact-{run_id}",
-        "validation_artifact_sha256": "a" * 64,
+        "validation_artifact_sha256": hashlib.sha256(json.dumps(_calibration_payload(run_id), sort_keys=True, separators=(",", ":"), default=str, allow_nan=False).encode()).hexdigest(),
         "training_end_utc": "2025-01-01T00:00:00+00:00",
         "holdout_start_utc": "2025-01-02T00:00:00+00:00",
         "holdout_end_utc": "2025-04-11T00:00:00+00:00",
@@ -79,22 +98,7 @@ def _inputs():
     import hashlib, json
     artifacts = []
     for run in ("RUN1", "RUN2L"):
-        rows = [{
-            "match_id": f"{run}-holdout-{i}",
-            "kickoff_utc": (datetime(2025, 1, 2, tzinfo=timezone.utc) + timedelta(days=i)).isoformat(),
-            "actual_draw": i % 2 == 0,
-            "baseline_probability": 0.2,
-            "model_probability": 0.5,
-        } for i in range(100)]
-        payload = {
-            "schema": "AMD288_DRAW_CALIBRATION_HOLDOUT_V1",
-            "run_id": run,
-            "validation_id": f"holdout-{run}",
-            "training_end_utc": "2025-01-01T00:00:00+00:00",
-            "holdout_start_utc": rows[0]["kickoff_utc"],
-            "holdout_end_utc": rows[-1]["kickoff_utc"],
-            "rows": rows,
-        }
+        payload = _calibration_payload(run)
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False).encode()).hexdigest()
         artifacts.append({"artifact_id": f"artifact-{run}", "payload_sha256": digest,
                           "run_id": run, "immutable": True, "payload": payload})
