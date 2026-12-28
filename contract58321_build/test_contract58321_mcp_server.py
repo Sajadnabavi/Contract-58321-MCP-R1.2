@@ -1,4 +1,5 @@
 import unittest, os
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from contract58321_mcp_server import app, _health, execute_tool
 
