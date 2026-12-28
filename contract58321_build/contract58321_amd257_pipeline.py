@@ -76,7 +76,12 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
     conditional_counts = {key: (int(counts[key]) if key in retained else 0)
                           for key in ("1", "X", "2")}
     conditional = {key: conditional_counts[key] / denominator for key in ("1", "X", "2")}
-    retained_selected = select_survivor(mc["probabilities"], removed_class)["selected"]
+    attempts = sum(int(counts[key]) for key in ("1", "X", "2"))
+    if attempts <= 0:
+        raise ArithmeticError("Run2-L Monte Carlo has no accepted attempts")
+    unconditional_probabilities = mc.get("probabilities") or {
+        key: int(counts[key]) / attempts for key in ("1", "X", "2")}
+    retained_selected = select_survivor(unconditional_probabilities, removed_class)["selected"]
     return {
         "unconditional": mc,
         "hard_zero_removed_class": removed_class,
