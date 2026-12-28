@@ -131,9 +131,21 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             historical_snapshots = [snapshot]
             historical_bundle = {"status": "OVERRIDE_SINGLE_SNAPSHOT", "seasons_acquired": [season], "failures": []}
         else:
-            historical_bundle = fetch_historical_league_seasons(league_shortcut, season, seasons_back=6, fetcher=fetch_league_matches)
-            historical_snapshots = historical_bundle["snapshots"]
-            snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
+            # First attempt: fetch only the current competition-season snapshot.
+            # Older-season acquisition is deliberately deferred until direct
+            # current-window evidence has been measured and found insufficient.
+            snapshot = dict(fetch_league_matches(league_shortcut, season))
+            snapshot.setdefault("season", season)
+            historical_snapshots = [snapshot]
+            historical_bundle = {
+                "provider": "OpenLigaDB",
+                "status": "DIRECT_CURRENT_SEASON_ONLY",
+                "snapshots": historical_snapshots,
+                "failures": [],
+                "seasons_requested": [season],
+                "seasons_acquired": [season],
+                "deferred_historical_fallback": True,
+            }
         if snapshot is None:
             raise ProviderError("OpenLigaDB current-season snapshot unavailable")
         retrieved_values = [datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
@@ -192,6 +204,53 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     }
     if min(len(h1), len(a1), len(h2), len(a2)) < 5:
         if provider == "openligadb":
+            # AMD277 is the final recovery stage: only after the current-season
+            # direct windows have failed the sample target do we request older
+            # seasons. Reuse the already-fetched current snapshot to avoid a
+            # duplicate provider request.
+            if (historical_bundle_override is None
+                    and historical_bundle.get("deferred_historical_fallback")):
+                current_snapshot = snapshot
+                def _reuse_current_season(league_name: str, requested_season: int):
+                    if int(requested_season) == int(season):
+                        return current_snapshot
+                    return fetch_league_matches(league_name, requested_season)
+                historical_bundle = fetch_historical_league_seasons(
+                    league_shortcut, season, seasons_back=6,
+                    fetcher=_reuse_current_season)
+                # A fallback response retrieved after the eligibility cutoff is
+                # excluded. It must not leak post-cutoff evidence into a forecast.
+                eligible_snapshots = []
+                for item in historical_bundle.get("snapshots", []):
+                    stamp = datetime.fromisoformat(
+                        item["retrieved_at_utc"].replace("Z", "+00:00"))
+                    if stamp.tzinfo is None:
+                        continue
+                    if stamp.astimezone(timezone.utc).timestamp() <= cutoff:
+                        eligible_snapshots.append(item)
+                historical_snapshots = eligible_snapshots
+                historical_bundle["snapshots"] = historical_snapshots
+                historical_bundle["seasons_acquired"] = [
+                    x.get("season") for x in historical_snapshots]
+                historical_bundle["late_or_invalid_capture_excluded"] = True
+                if not any(int(x.get("season", -1)) == int(season)
+                           for x in historical_snapshots):
+                    historical_snapshots.append(current_snapshot)
+                    historical_bundle["snapshots"] = historical_snapshots
+                    historical_bundle["seasons_acquired"] = [
+                        x.get("season") for x in historical_snapshots]
+                source_rows = [{
+                    "provider": x.get("provider", "OpenLigaDB"),
+                    "source_url": x["source_url"],
+                    "retrieved_at_utc": x["retrieved_at_utc"],
+                    "season": x.get("season"),
+                } for x in historical_snapshots]
+                eligible_times = [
+                    datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+                    for x in historical_snapshots
+                ]
+                if eligible_times:
+                    retrieved = max(eligible_times).astimezone(timezone.utc)
             amd277_reconstruction = reconstruct_from_historical_snapshots(
                 historical_snapshots, home_team_id=home_team_id,
                 away_team_id=away_team_id, kickoff_utc=kickoff.isoformat())
@@ -372,12 +431,11 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           mc_samples: int = 1_000_000,
                           allow_partial_non_t10: bool = True) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
-    historical_bundle = fetch_historical_league_seasons(
-        league_shortcut, season, seasons_back=6, fetcher=fetch_league_matches)
-    historical_snapshots = historical_bundle["snapshots"]
-    snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
-    if snapshot is None:
-        raise ProviderError("OpenLigaDB current-season snapshot unavailable")
+    # Resolve the fixture from one direct current-season request. Do not
+    # prefetch six seasons here: AMD277 requests those only if the direct
+    # evidence windows later prove insufficient.
+    snapshot = dict(fetch_league_matches(league_shortcut, season))
+    snapshot.setdefault("season", season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
     if kickoff_utc is None or not str(kickoff_utc).strip():
         now = datetime.now(timezone.utc)
@@ -413,7 +471,6 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
         season=season, snapshot_override=snapshot,
-        historical_bundle_override=historical_bundle,
         allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
