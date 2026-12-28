@@ -198,7 +198,10 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
     with patch.object(pipeline, "fetch_league_matches", return_value=snapshot) as direct_fetch, \
-         patch.object(pipeline, "fetch_historical_league_seasons") as historical_fetch, \
+         patch.object(pipeline, "fetch_historical_league_seasons",
+                    return_value={"provider": "OpenLigaDB", "status": "ACQUIRED",
+                                  "snapshots": [snapshot], "failures": [],
+                                  "seasons_acquired": [2026]}) as historical_fetch, \
          patch.object(pipeline, "resolve_team_names", return_value={
              "home_team": {"id": 10, "name": "Home FC"},
              "away_team": {"id": 20, "name": "Away FC"}}), \
@@ -208,7 +211,8 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100)
     assert direct_fetch.call_count == 1
-    historical_fetch.assert_not_called()
+    historical_fetch.assert_called_once()
+    assert got["amd277_historical_reconstruction"]["status"] == "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT"
     assert got["fixture"]["match_id"] == 901
     assert got["fixture"]["competition"] == "Bundesliga"
 
