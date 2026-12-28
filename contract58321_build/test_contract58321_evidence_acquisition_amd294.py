@@ -1,5 +1,4 @@
 import json
-from datetime import datetime, timezone
 
 import contract58321_evidence_acquisition as acquisition
 
@@ -29,19 +28,21 @@ class FakeClient:
             team = int(params["team"])
             rows = []
             for i in range(5):
-                is_home = team == 10
-                home_id, away_id = (10, 30+i) if is_home else (30+i, 20)
+                home_id, away_id = (10, 30+i) if team == 10 else (30+i, 20)
                 rows.append({
                     "fixture": {"id": team*100+i, "date": f"2026-12-{i+1:02d}T18:00:00+00:00",
                                 "status": {"short": "FT"}},
                     "teams": {"home": {"id": home_id}, "away": {"id": away_id}},
                     "goals": {"home": 1, "away": 0},
+                    "score": {"fulltime": {"home": 1, "away": 0}},
                 })
             return FakeResponse({"response": rows, "errors": []})
         fid = int(params["fixture"])
+        idx = fid % 100
+        home_id, away_id = (10, 30+idx) if fid // 100 == 10 else (30+idx, 20)
         if endpoint == "statistics":
             return FakeResponse({"response": [
-                {"team": {"id": 10}, "statistics": [
+                {"team": {"id": home_id}, "statistics": [
                     {"type": "Total Shots", "value": 12},
                     {"type": "Shots on Goal", "value": 5},
                     {"type": "Ball Possession", "value": "55%"},
@@ -54,14 +55,14 @@ class FakeClient:
             ], "errors": []})
         if endpoint == "events":
             return FakeResponse({"response": [
-                {"time": {"elapsed": 30, "extra": None}, "team": {"id": 10},
+                {"time": {"elapsed": 30, "extra": None}, "team": {"id": home_id},
                  "type": "Goal", "detail": "Normal Goal"},
             ], "errors": []})
         if endpoint == "lineups":
             return FakeResponse({"response": [
-                {"team": {"id": 10 if fid // 100 == 10 else 30+(fid % 100), "name": "Home"}, "coach": {"id": 1, "name": "Coach H"},
+                {"team": {"id": home_id, "name": "Home"}, "coach": {"id": 1, "name": "Coach H"},
                  "formation": "4-3-3", "startXI": [], "substitutes": []},
-                {"team": {"id": 30+(fid % 100) if fid // 100 == 10 else 20, "name": "Away"}, "coach": {"id": 2, "name": "Coach A"},
+                {"team": {"id": away_id, "name": "Away"}, "coach": {"id": 2, "name": "Coach A"},
                  "formation": "4-2-3-1", "startXI": [], "substitutes": []},
             ], "errors": []})
         raise AssertionError(endpoint)
@@ -116,3 +117,29 @@ def test_stats_normalizer_preserves_missing_fields_as_missing():
     assert own["possession_pct"] == 52
     assert "xg" not in own
     assert opponent == {}
+
+
+def test_extra_time_fixture_is_excluded_from_90_minute_history():
+    row = {
+        "fixture": {"id": 9, "date": "2026-12-01T18:00:00Z", "status": {"short": "AET"}},
+        "teams": {"home": {"id": 10}, "away": {"id": 20}},
+        "goals": {"home": 2, "away": 1},
+        "score": {"fulltime": {"home": 1, "away": 1}},
+    }
+    assert acquisition._fixture_identity(row) is None
+
+
+def test_provider_history_failure_is_isolated(monkeypatch):
+    class BrokenClient(FakeClient):
+        def get(self, url, headers=None, params=None):
+            if url.endswith("/fixtures"):
+                raise acquisition.httpx.ConnectError("offline")
+            return super().get(url, headers=headers, params=params)
+    monkeypatch.setenv("API_FOOTBALL_KEY", "test-only")
+    monkeypatch.setattr(acquisition.httpx, "Client", BrokenClient)
+    result = acquisition.acquire_professional_evidence(
+        fixture={"fixture_id": "f", "kickoff_utc": "2026-12-28T20:00:00Z",
+                 "home_team_id": 10, "away_team_id": 20}
+    )
+    assert result["status"] == "NO_VERIFIED_HISTORY"
+    assert all(v["sample_count"] == 0 for v in result["windows"].values())
