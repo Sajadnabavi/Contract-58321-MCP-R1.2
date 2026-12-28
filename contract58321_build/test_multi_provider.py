@@ -127,9 +127,6 @@ class MultiProviderTests(unittest.TestCase):
         self.assertFalse(any("api-sports.io" in url for url in fake.calls))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
     def test_api_football_can_be_skipped_after_quota_exhaustion_while_other_sources_continue(self):
         class FakeClient:
@@ -153,3 +150,6 @@ if __name__ == "__main__":
         self.assertEqual(len(result["providers"]["api_football"]["source_ledger"]), 0)
         self.assertEqual(len(result["providers"]["pitchapi"]["source_ledger"]), 6)
         self.assertFalse(any("api-sports.io" in url for url in fake.calls))
+
+if __name__ == "__main__":
+    unittest.main()
