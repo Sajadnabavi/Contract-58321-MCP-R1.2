@@ -230,4 +230,5 @@ def run2l_three_class_then_hard_zero(unconditional: Mapping[str,float], run1_cla
     return {"unconditional_three_class":pre,"removed_class":run1_class,
             "surviving_mass_before_normalization":denom,"conditional_after_hard_zero":conditional,
             "selected":policy["selected"], "selection_policy":policy,
-            "selection_tie_break":"AMD302_INCLUSIVE_2PP_DRAW_RULE"}
+            "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
+        "selection_policy_id":"AMD302_DRAW_SELECTION_2PP_V1"}
