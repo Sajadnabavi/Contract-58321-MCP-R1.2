@@ -466,10 +466,14 @@ async def mcp(request: Request):
                     # five-match windows. OpenLigaDB is a results-only alternative, not a
                     # substitute for event/lineup evidence.
                     history_target_met = _history_windows_target_met(history)
-                    openligadb_fallback = (
-                        {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
-                        if history_target_met else history.get("fallback")
-                    )
+                    embedded_fallback = history.get("fallback")
+                    if (history_target_met and isinstance(embedded_fallback, dict)
+                            and embedded_fallback.get("status") in {"EXECUTED", "EXECUTED_PARTIAL"}):
+                        openligadb_fallback = embedded_fallback
+                    elif history_target_met:
+                        openligadb_fallback = {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
+                    else:
+                        openligadb_fallback = embedded_fallback
                     if not history_target_met and not openligadb_fallback:
                         league_shortcut = args.get("league_shortcut")
                         season_number = (fixture.get("competition") or {}).get("season")
