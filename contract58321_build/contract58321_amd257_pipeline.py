@@ -751,7 +751,8 @@ def _amd302_probabilities(branch: dict) -> dict:
 
 def _amd302_archive_ids(rows) -> list[str]:
     ids = []
-    for row in rows if isinstance(rows, list) else []:
+    iterable = rows if isinstance(rows, list) else []
+    for row in iterable:
         if not isinstance(row, dict):
             continue
         value = row.get("evidence_record_id") or row.get("source_id")
