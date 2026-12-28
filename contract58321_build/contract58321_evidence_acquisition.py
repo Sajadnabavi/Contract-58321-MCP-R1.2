@@ -13,7 +13,8 @@ from typing import Any, Mapping
 
 import httpx
 
-from contract58321_evidence_brain import build_evidence_brain, WINDOWS\nfrom contract58321_openligadb import fetch_league_matches, resolve_team_names, team_form
+from contract58321_evidence_brain import build_evidence_brain, WINDOWS
+from contract58321_openligadb import fetch_league_matches, resolve_team_names, team_form
 
 
 class AcquisitionError(ValueError):
