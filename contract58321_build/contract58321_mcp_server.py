@@ -138,6 +138,20 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
                 raise ValueError(f"stateful intervention source {intervention.source_id} is not bound to the evidence source ledger")
 
 
+def _history_windows_target_met(history: dict) -> bool:
+    """True only when all four independently acquired history windows contain five rows."""
+    windows = history.get("windows") or {}
+    required = ("run1_home_all_venue", "run1_away_all_venue",
+                "run2l_home_home", "run2l_away_away")
+    return all(
+        isinstance(windows.get(key), dict)
+        and isinstance(windows[key].get("count"), int)
+        and not isinstance(windows[key].get("count"), bool)
+        and windows[key]["count"] >= 5
+        for key in required
+    )
+
+
 def _resolve_final_reconstruction_target(args: dict, fixture: dict) -> dict:
     """Resolve only explicit registry mappings or explicit folders; never fuzzy-match leagues."""
     folder = args.get("competition_folder")
@@ -302,6 +316,7 @@ TOOLS=[
      "timeout_seconds":{"type":"number","minimum":1,"maximum":60},
      "competition_folder":{"type":"string","minLength":1},
      "league_code":{"type":"string","minLength":1},
+     "league_shortcut":{"type":"string","minLength":1},
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
@@ -402,15 +417,48 @@ async def mcp(request: Request):
                         away_team_id=int(fixture["away"]["id"]),
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 15)))
-                    # AMD285: the evidence reconstruction is the final fallback, after
-                    # API-Football history and all configured multi-provider attempts above.
-                    # Never infer a competition folder from a fuzzy league name.
+                    # AMD285: attempt sources in order. Open-Matchday reconstruction is
+                    # last and is skipped when an earlier source already supplies all four
+                    # five-match windows. OpenLigaDB is a results-only alternative, not a
+                    # substitute for event/lineup evidence.
+                    history_target_met = _history_windows_target_met(history)
+                    openligadb_fallback = {
+                        "status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"
+                    } if history_target_met else None
+                    if not history_target_met:
+                        league_shortcut = args.get("league_shortcut")
+                        season_number = (fixture.get("competition") or {}).get("season")
+                        if isinstance(season_number, bool) or not isinstance(season_number, int):
+                            season_number = None
+                        if league_shortcut and season_number and season_number >= 2000:
+                            try:
+                                openligadb_fallback = build_openligadb_features(
+                                    args["home_team_name"], args["away_team_name"],
+                                    league_shortcut, season_number, fixture["kickoff_utc"])
+                            except (OpenLigaDBError, ValueError, TimeoutError) as exc:
+                                openligadb_fallback = {
+                                    "status": "UNAVAILABLE_OR_IDENTITY_UNRESOLVED",
+                                    "reason": str(exc),
+                                    "provider": "OpenLigaDB",
+                                }
+                        else:
+                            openligadb_fallback = {
+                                "status": "NOT_REQUESTED_REQUIRED_LEAGUE_SHORTCUT_OR_VERIFIED_SEASON_MISSING",
+                                "provider": "OpenLigaDB",
+                            }
+                    openligadb_target_met = (
+                        (openligadb_fallback or {}).get("sample_quality", {}).get("status") == "TARGET_MET"
+                    )
                     reconstruction = None
                     fallback_target = _resolve_final_reconstruction_target(args, fixture)
                     fallback_resolution = fallback_target["resolution"]
                     competition_folder = fallback_target["competition_folder"]
                     season_code = fallback_target["season_code"]
-                    if competition_folder and season_code:
+                    if history_target_met:
+                        reconstruction = {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
+                    elif openligadb_target_met:
+                        reconstruction = {"status": "NOT_NEEDED_OPENLIGADB_TARGET_MET"}
+                    elif competition_folder and season_code:
                         reconstruction = reconstruct_history_from_open_matchday(
                             competition_folder=competition_folder,
                             season_code=season_code,
@@ -437,6 +485,7 @@ async def mcp(request: Request):
                         "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
+                        "openligadb_results_fallback": openligadb_fallback,
                         "historical_reconstruction_fallback": reconstruction,
                         "historical_reconstruction_resolution": fallback_resolution or {
                             "status": "DIRECT_FOLDER_ACCEPTED" if competition_folder else "EXPLICIT_MAPPING_NOT_SUPPLIED",
