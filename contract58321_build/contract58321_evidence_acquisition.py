@@ -495,6 +495,7 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
     return {
         "run_label": run_label, "acquisition_id": acquisition_id,
         "retrieved_at_utc": snapshot["retrieved_at_utc"],
+        "cache_status": snapshot.get("cache_status", "LIVE_SOURCE_SNAPSHOT"),
         "source_url": snapshot["source_url"], "windows": windows,
         "league_rows": league_rows,
         "team_resolution": resolved,
