@@ -651,6 +651,16 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     all_met = all(acquired.get(key, {}).get("sample_count", 0) >= 5 for key in WINDOWS)
     any_rows = any(acquired.get(key, {}).get("sample_count", 0) for key in WINDOWS)
     ledger = [entry for value in acquired.values() for entry in value.get("source_ledger", [])]
+    api_windows_independent = (
+        all(acquired.get(k, {}).get("selected_provider") == "API-Football" for k in WINDOWS)
+        and len({acquired.get(k, {}).get("acquisition_id") for k in WINDOWS}) == 4
+    )
+    fallback_windows_independent = bool(
+        fallback and len(fallback.get("runs", {})) == 2 and all(
+            fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
+            for name in ("RUN1", "RUN2L"))
+    )
+    independence_verified = api_windows_independent or fallback_windows_independent
     if league_snapshot_meta and league_snapshot_meta.get("source_url"):
         ledger.append({
             "source_id": f"openligadb:league-panel:{fixture.get('league_shortcut')}:{fixture.get('season')}",
@@ -662,7 +672,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     return {
         "contract": "58321", "amendment": "AMD294",
         "module": "FOUR_WINDOW_INDEPENDENT_PROVIDER_ACQUISITION",
-        "status": "EXECUTED" if all_met else "EXECUTED_PARTIAL" if any_rows else "NO_VERIFIED_HISTORY",
+        "status": "EXECUTED" if all_met and independence_verified else "EXECUTED_PARTIAL" if any_rows else "NO_VERIFIED_HISTORY",
         "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "fixture": normalized_fixture, "windows": acquired,
         "source_ledger": ledger, "fallback": fallback,
@@ -676,28 +686,16 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         "run_independence": {
             "status": (
                 "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
-                if all(acquired.get(k, {}).get("selected_provider") == "API-Football"
-                       for k in WINDOWS) and len({acquired.get(k, {}).get("acquisition_id") for k in WINDOWS}) == 4
+                if api_windows_independent
                 else "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
-                if fallback and len(fallback.get("runs", {})) == 2 and all(
-                    fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
-                    for name in ("RUN1", "RUN2L"))
+                if fallback_windows_independent
                 else "CACHED_OR_MIXED_PROVIDER_WINDOWS_NOT_PROVEN_INDEPENDENT"
             ),
             "acquisition_ids": {key: value.get("acquisition_id") for key, value in acquired.items()},
             "selected_providers": {key: value.get("selected_provider") for key, value in acquired.items()},
             "run1_run2l_overlap_allowed": True,
-            "run2l_not_derived_from_run1": (
-                all(acquired.get(k, {}).get("selected_provider") == "API-Football"
-                    for k in WINDOWS) and len({acquired.get(k, {}).get("acquisition_id") for k in WINDOWS}) == 4
-            ) or bool(fallback and len(fallback.get("runs", {})) == 2 and all(
-                fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
-                for name in ("RUN1", "RUN2L"))),
-            "fallback_run_snapshots_separate": bool(
-                fallback and len(fallback.get("runs", {})) == 2 and all(
-                    fallback["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
-                    for name in ("RUN1", "RUN2L"))
-            ),
+            "run2l_not_derived_from_run1": independence_verified,
+            "fallback_run_snapshots_separate": fallback_windows_independent,
             "cached_snapshot_replay_used": bool(fallback and any(
                 run.get("cache_status") == "CACHED_HISTORICAL_SNAPSHOT_NOT_T10"
                 for run in fallback.get("runs", {}).values())),
