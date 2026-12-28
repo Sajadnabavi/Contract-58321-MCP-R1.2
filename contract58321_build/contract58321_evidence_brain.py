@@ -455,7 +455,7 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 "process_per90": {metric: weighted_nested(f"{metric}_per90") for metric in COUNT_METRICS + FLOAT_METRICS},
             },
             "missingness": {
-                metric: sum(r["team_stats_per90_or_rates"].get(f"{metric}_per90" if metric in COUNT_METRICS else metric) is None for r in analyzed)
+                metric: sum(r["team_stats_per90_or_rates"].get(f"{metric}_per90" if metric in COUNT_METRICS + FLOAT_METRICS else metric) is None for r in analyzed)
                 for metric in COUNT_METRICS + FLOAT_METRICS + RATE_METRICS
             },
             "source_ids": sorted({r["source_id"] for r in analyzed}),
