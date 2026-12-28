@@ -428,8 +428,8 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
     if not isinstance(home_name, str) or not home_name.strip() or not isinstance(away_name, str) or not away_name.strip():
         raise AcquisitionError("OpenLigaDB fallback requires exact home_team_name and away_team_name")
     kickoff = _utc(fixture.get("kickoff_utc"))
-    # Each call obtains a fresh provider snapshot; Run2-L is not filtered from Run1 memory.
-    snapshot = fetch_league_matches(league, season)
+    # Each call obtains a fresh provider snapshot when live; verified cache replay is explicitly non-independent.
+    snapshot = _fetch_openligadb_snapshot(league, season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
     home_form = team_form(snapshot, resolved["home_team"]["id"], kickoff.isoformat())
     away_form = team_form(snapshot, resolved["away_team"]["id"], kickoff.isoformat())
