@@ -279,6 +279,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             # A late current-season response is not usable. Try previously
             # captured historical snapshots and retain only those acquired by T-10.
             late_capture = retrieved.isoformat()
+            if snapshot_override is not None:
+                raise ProviderError(
+                    "OpenLigaDB response completed after the T-10 eligibility cutoff; "
+                    "post-cutoff evidence is ineligible even for a partial forecast"
+                )
             historical_fallback_attempted = True
             fallback_bundle = fetch_historical_league_seasons(
                 league_shortcut, season, seasons_back=6, current_snapshot=None)
