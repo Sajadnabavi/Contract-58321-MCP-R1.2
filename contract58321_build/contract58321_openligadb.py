@@ -8,9 +8,15 @@ import json
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
+from threading import RLock
 from typing import Any
 
 BASE = "https://api.openligadb.de"
+
+# Process-local cache is only for historical calibration/reconstruction snapshots.
+# Fixture Run1/Run2-L direct acquisitions remain separate and are never served here.
+_HISTORICAL_SNAPSHOT_CACHE: dict[tuple[str, int], tuple[datetime, dict[str, Any]]] = {}
+_HISTORICAL_SNAPSHOT_CACHE_LOCK = RLock()
 
 class OpenLigaDBError(RuntimeError):
     pass
@@ -148,29 +154,86 @@ def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str)
 
 
 
-def fetch_historical_league_seasons(league: str, current_season: int, *, seasons_back: int = 6, fetcher=None) -> dict[str, Any]:
-    """Acquire multiple free historical seasons; retain per-season source lineage."""
+def fetch_historical_league_seasons(
+    league: str,
+    current_season: int,
+    *,
+    seasons_back: int = 6,
+    fetcher=None,
+    current_snapshot: dict[str, Any] | None = None,
+    cache_ttl_seconds: int = 21600,
+) -> dict[str, Any]:
+    """Acquire historical seasons with provenance-preserving process cache.
+
+    The current fixture snapshot may be supplied by the direct acquisition path.
+    Older seasons are cached for six hours by default to avoid re-downloading the
+    same calibration data for every fixture in a daily batch. Cached snapshots
+    retain their original retrieval timestamp and are still cutoff-filtered by
+    the caller. A custom fetcher bypasses the cache for deterministic tests.
+    """
     if not isinstance(seasons_back, int) or not 1 <= seasons_back <= 12:
         raise ValueError("seasons_back must be between 1 and 12")
+    if not isinstance(cache_ttl_seconds, int) or cache_ttl_seconds < 1:
+        raise ValueError("cache_ttl_seconds must be a positive integer")
     snapshots = []
     failures = []
+    cache_hits = []
+    cache_misses = []
+    requested = list(range(current_season - seasons_back + 1, current_season + 1))
     acquire = fetcher or fetch_league_matches
-    for season in range(current_season - seasons_back + 1, current_season + 1):
+
+    for season in requested:
         try:
-            # Test doubles and older cached snapshots may omit the requested
-            # season field. Bind the request's season to a copy of the payload;
-            # never mutate provider-owned objects or infer it from another row.
-            snapshot = dict(acquire(league, season))
+            if current_snapshot is not None and season == current_season:
+                snapshot = dict(current_snapshot)
+                snapshot.setdefault("season", season)
+                snapshot_source = "DIRECT_CURRENT_SNAPSHOT"
+            elif fetcher is None:
+                key = (league.strip(), season)
+                now = datetime.now(timezone.utc)
+                cached = None
+                with _HISTORICAL_SNAPSHOT_CACHE_LOCK:
+                    cached = _HISTORICAL_SNAPSHOT_CACHE.get(key)
+                if cached is not None:
+                    cached_at, cached_snapshot = cached
+                    age = (now - cached_at).total_seconds()
+                    if 0 <= age <= cache_ttl_seconds:
+                        snapshot = dict(cached_snapshot)
+                        cache_hits.append(season)
+                        snapshot_source = "PROCESS_CACHE"
+                    else:
+                        cached = None
+                if cached is None:
+                    snapshot = dict(acquire(league, season))
+                    snapshot.setdefault("season", season)
+                    stored_at = datetime.now(timezone.utc)
+                    with _HISTORICAL_SNAPSHOT_CACHE_LOCK:
+                        _HISTORICAL_SNAPSHOT_CACHE[key] = (stored_at, dict(snapshot))
+                    cache_misses.append(season)
+                    snapshot_source = "LIVE_PROVIDER_FETCH"
+            else:
+                snapshot = dict(acquire(league, season))
+                snapshot.setdefault("season", season)
+                snapshot_source = "CUSTOM_FETCHER"
+
             snapshot.setdefault("season", season)
             snapshots.append(snapshot)
         except (OpenLigaDBError, ValueError) as exc:
             failures.append({"season": season, "status": "UNAVAILABLE", "reason": str(exc)})
+
     return {
         "provider": "OpenLigaDB",
         "status": "ACQUIRED" if snapshots else "NOT_ACQUIRED",
         "snapshots": snapshots,
         "failures": failures,
-        "seasons_requested": list(range(current_season - seasons_back + 1, current_season + 1)),
+        "seasons_requested": requested,
         "seasons_acquired": [x["season"] for x in snapshots],
         "dependency_policy": "All seasons share OpenLigaDB dependency group; they are not independent providers.",
+        "cache_audit": {
+            "enabled": fetcher is None,
+            "ttl_seconds": cache_ttl_seconds,
+            "cache_hits": cache_hits,
+            "cache_misses": cache_misses,
+            "current_season_reused_from_direct_capture": current_snapshot is not None,
+        },
     }
