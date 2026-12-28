@@ -15,6 +15,9 @@ OPEN_MATCHDAY_FOLDERS = {
     "eng_championship": "ENG_2_championship",
     "eng_league_one": "ENG_3_league-one",
     "eng_league_two": "ENG_4_league-two",
+    "eng_third_tier": "ENG_3_league-one",
+    "eng_fourth_tier": "ENG_4_league-two",
+    "eng_fifth_tier": "ENG_5_national-league",
     "eng_national_league": "ENG_5_national-league",
     # Spain
     "esp_la_liga": "ESP_1_la-liga",
