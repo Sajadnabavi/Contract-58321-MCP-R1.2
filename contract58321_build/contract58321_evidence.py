@@ -14,9 +14,13 @@ REQUIRED_CONSUMERS = {
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
 }
-REQUIRED_FIELDS = {
-    "fixture_identity", "team_form", "lineups_availability",
-    "player_roles_minutes", "coach_tactics", "match_state_pathways",
+# Core identity/form are mandatory. Player, lineup, coach and event-state
+# evidence are optional inputs: if absent they remain UNKNOWN and must not
+# become synthetic zeroes or prevent an otherwise valid partial forecast.
+REQUIRED_FIELDS = {"fixture_identity", "team_form"}
+OPTIONAL_FIELDS = {
+    "lineups_availability", "player_roles_minutes",
+    "coach_tactics", "match_state_pathways",
 }
 
 class EvidenceGateError(ValueError):
@@ -116,8 +120,10 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     samples = manifest.get("recent_matches") or {}
 
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
-        if not isinstance(entries, list) or len(entries) < 5:
-            raise EvidenceGateError(f"{name}: at least five recent match records are required")
+        if not isinstance(entries, list) or not entries:
+            raise EvidenceGateError(
+                f"{name}: zero verified matches; keep this window UNKNOWN and do not fabricate a forecast input"
+            )
         ids, dates = [], []
         for index, entry in enumerate(entries):
             if not isinstance(entry, dict):
@@ -141,8 +147,9 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if dates != sorted(dates, reverse=True):
             raise EvidenceGateError(f"{name}: records must be ordered newest-first")
 
-    # Run1 uses at least five immediately preceding matches for each side,
-    # regardless of venue. Run2-L independently uses venue-specific samples.
+    # Five is the target for each window. One to four real records are
+    # permitted only as PARTIAL evidence with elevated uncertainty; zero
+    # records remain UNKNOWN and fail closed. Run2-L is venue-specific.
     validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
     validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
     validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
@@ -194,8 +201,24 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(ids, list) or not ids or not set(ids).issubset(record_ids):
             raise EvidenceGateError(f"{consumer}: must reference valid evidence record_ids")
 
+    sample_counts = {
+        "run1_home_all_venue": len(samples.get("home_team_all_venue", [])),
+        "run1_away_all_venue": len(samples.get("away_team_all_venue", [])),
+        "run2l_home_home": len(samples.get("home_team_home", [])),
+        "run2l_away_away": len(samples.get("away_team_away", [])),
+    }
+    sample_target_met = all(count >= 5 for count in sample_counts.values())
+    missing_optional_fields = sorted(OPTIONAL_FIELDS - seen_fields)
     return {
-        "status": "EVIDENCE_METADATA_GATE_PASSED",
+        "status": "EVIDENCE_METADATA_GATE_PASSED" if sample_target_met else "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE",
+        "sample_quality": {
+            "target_per_window": 5,
+            "actual_counts": sample_counts,
+            "status": "TARGET_MET" if sample_target_met else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+        },
+        "missing_optional_fields": missing_optional_fields,
+        "optional_missing_policy": "UNKNOWN_NOT_ZERO; missing player/lineup/coach/event-state data do not block baseline execution but cannot be consumed as numeric effects.",
         "fixture": fixture,
         "kickoff_utc": kickoff.isoformat(),
         "t10_cutoff_utc": cutoff.isoformat(),

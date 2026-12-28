@@ -93,6 +93,16 @@ def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
     hashes = snapshot.get("payload_sha256")
     if not isinstance(hashes, list) or not hashes or any(not HASH_RE.fullmatch(str(x)) for x in hashes):
         raise DualRunGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    source_ids = snapshot.get("source_ids")
+    ledger = bundle.get("source_ledger")
+    if not isinstance(source_ids, list) or not source_ids or len(source_ids) != len(set(source_ids)):
+        raise DualRunGateError("T-10 snapshot must bind one or more unique source IDs")
+    source_map = {str(x.get("source_id")): x for x in ledger if isinstance(x, Mapping)}
+    if not set(source_ids).issubset(source_map):
+        raise DualRunGateError("T-10 snapshot references a source absent from its source ledger")
+    expected_hashes = sorted({str(source_map[sid].get("payload_sha256", "")) for sid in source_ids})
+    if sorted(set(hashes)) != expected_hashes:
+        raise DualRunGateError("T-10 snapshot payload hashes do not match its bound source-ledger payloads")
     return {"snapshot_id": snapshot_id, "captured_at": captured.isoformat(),
             "captured_at_local": str(local_text), "stadium_timezone": timezone_name,
             "payload_sha256": sorted(set(hashes))}
@@ -173,8 +183,10 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
     cutoff = kickoff - timedelta(minutes=10)
     for key, expected_side in required:
         rows = samples.get(key)
-        if not isinstance(rows, list) or len(rows) < 5:
-            raise DualRunGateError(f"{label}: {key} requires at least five distinct identified matches")
+        if not isinstance(rows, list) or not rows:
+            raise DualRunGateError(
+                f"{label}: {key} has zero verified matches; status must remain UNKNOWN and no forecast may be fabricated"
+            )
         if any(not isinstance(x, Mapping) for x in rows):
             raise DualRunGateError(f"{label}: {key} contains a malformed match record")
         ids = [str(x.get("match_id", "")).strip() for x in rows]
@@ -206,7 +218,7 @@ def _validate_analysis(analysis: Mapping[str, Any], label: str, sample_ids: Mapp
     used = set(str(x) for x in analysis.get("used_match_ids", []))
     required_ids = {x for group in sample_ids.values() for x in group}
     if not required_ids.issubset(used):
-        raise DualRunGateError(f"{label}: analysis did not consume every required five-match record")
+        raise DualRunGateError(f"{label}: analysis did not consume every verified sample record")
     feature_ids = [str(x) for x in analysis.get("derived_feature_ids", [])]
     if not feature_ids or len(feature_ids) != len(set(feature_ids)):
         raise DualRunGateError(f"{label}: unique derived_feature_ids required")
@@ -478,7 +490,7 @@ def execute_dual_run_pipeline(
     _aware_utc(kickoff, "fixture.kickoff_utc")
     events = []
 
-    # Run1: acquisition -> five-match analysis -> engineering -> server simulation.
+    # Run1: acquisition -> available-sample analysis (target 5) -> engineering -> server simulation.
     r1_bundle = acquire("RUN1", fixture)
     r1_meta = _validate_bundle(r1_bundle, "RUN1", kickoff)
     r1_samples = _sample_gate(r1_bundle, "RUN1", kickoff)
@@ -490,7 +502,7 @@ def execute_dual_run_pipeline(
         str(x["feature_id"]) for x in r1_tactical.get("features", [])
     ]
     r1_analysis_meta = _validate_analysis(r1_analysis, "RUN1", r1_samples)
-    events.append("RUN1_FIVE_MATCH_ANALYSIS")
+    events.append("RUN1_AVAILABLE_SAMPLE_ANALYSIS")
     r1_payload = build_payload("RUN1", r1_bundle, r1_analysis)
     r1_hash, r1_params, r1_model = _validate_payload(r1_payload, "RUN1", set(r1_meta["evidence_record_ids"]))
     r1_tactical_consumption = _validate_tactical_consumption(r1_payload, r1_tactical, r1_bundle, "RUN1")
@@ -553,7 +565,7 @@ def execute_dual_run_pipeline(
         raise DualRunGateError("Run2-L must have a new independent analysis ID")
     if set(r2_analysis_meta["derived_feature_ids"]) & set(r1_analysis_meta["derived_feature_ids"]):
         raise DualRunGateError("Run2-L cannot reuse Run1 derived feature IDs")
-    events.append("RUN2L_INDEPENDENT_FIVE_MATCH_ANALYSIS")
+    events.append("RUN2L_INDEPENDENT_AVAILABLE_SAMPLE_ANALYSIS")
     if set(r2_meta["evidence_record_ids"]) & set(r1_meta["evidence_record_ids"]):
         raise DualRunGateError("Run2-L must independently reconstruct its evidence record IDs")
     r2_payload = build_payload("RUN2L", r2_bundle, r2_analysis)
@@ -630,6 +642,20 @@ def execute_dual_run_pipeline(
         "status": release_status,
         "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
                     "match_scope": "90_MINUTES_PLUS_STOPPAGE"},
+        "sample_quality": {
+            "target_per_window": 5,
+            "actual_counts": {
+                "run1_home": len(r1_samples.get("home_recent", [])),
+                "run1_away": len(r1_samples.get("away_recent", [])),
+                "run2l_home_home": len(r2_samples.get("home_team_home", [])),
+                "run2l_away_away": len(r2_samples.get("away_team_away", [])),
+            },
+            "status": "TARGET_MET" if all(len(v) >= 5 for v in (
+                r1_samples.get("home_recent", []), r1_samples.get("away_recent", []),
+                r2_samples.get("home_team_home", []), r2_samples.get("away_team_away", [])
+            )) else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+        },
         "run1": {"status": "SERVER_CONSUMPTION_VERIFIED", "probabilities": r1_probs,
                  "tactical_analysis": r1_tactical,
                  "tactical_feature_ids_derived": [str(x["feature_id"]) for x in r1_tactical.get("features", [])],
