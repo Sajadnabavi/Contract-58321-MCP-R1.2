@@ -140,6 +140,9 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
     lead_minutes = level_minutes = trailing_minutes = 0.0
     goals_for_level = goals_for_trailing = goals_against_leading = 0
     equalizer_events = lead_changes = 0
+    substitutions_for = substitutions_against = 0
+    late_substitutions_for = late_substitutions_against = 0
+    red_cards_for = red_cards_against = 0
     last_minute = 0.0
     ordered = sorted(events, key=lambda e: float(e.get("minute", -1)))
     for event in ordered:
@@ -159,8 +162,24 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
             trailing_minutes += duration
         else:
             level_minutes += duration
-        if str(event.get("type", "")).lower() == "goal":
-            scorer = str(event.get("team_id"))
+        event_type = str(event.get("type", "")).lower()
+        event_team = str(event.get("team_id"))
+        if event_type in {"subst", "substitution"}:
+            if event_team == str(row["team_id"]):
+                substitutions_for += 1
+                if minute >= 75:
+                    late_substitutions_for += 1
+            elif event_team == str(row["opponent_id"]):
+                substitutions_against += 1
+                if minute >= 75:
+                    late_substitutions_against += 1
+        if event_type == "card" and ("red" in str(event.get("detail", "")).lower() or "second yellow" in str(event.get("detail", "")).lower()):
+            if event_team == str(row["team_id"]):
+                red_cards_for += 1
+            elif event_team == str(row["opponent_id"]):
+                red_cards_against += 1
+        if event_type == "goal":
+            scorer = event_team
             prior_own, prior_opp = prev
             if scorer == str(row["team_id"]):
                 if prior_own < prior_opp:
@@ -193,6 +212,12 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
             "goals_conceded_while_leading": goals_against_leading,
             "equalizer_goals": equalizer_events,
             "lead_changes": lead_changes,
+            "substitutions_for": substitutions_for,
+            "substitutions_against": substitutions_against,
+            "late_substitutions_for_75_plus": late_substitutions_for,
+            "late_substitutions_against_75_plus": late_substitutions_against,
+            "red_cards_for": red_cards_for,
+            "red_cards_against": red_cards_against,
         },
         "event_count": len(events),
         "timeline_hash": _digest(events),
