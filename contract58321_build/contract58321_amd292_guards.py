@@ -208,6 +208,43 @@ def _evidenced_rate(metric: Mapping[str, Any], label: str) -> float:
     return value
 
 
+LEAD_CONTROL_WEIGHTS = {
+    "lead_possession_retention": 0.25,
+    "lead_territory_control": 0.25,
+    "lead_tempo_control": 0.25,
+    "lead_opponent_chance_suppression": 0.25,
+}
+
+
+def _evidenced_lead_control_metric(metric: Mapping[str, Any], label: str) -> dict[str, Any]:
+    """Validate a lead-state metric with sample, uncertainty and temporal context."""
+    if not isinstance(metric, Mapping):
+        raise AMD292ValidationError(f"{label} evidence is missing")
+    value = _number(metric.get("value"), f"{label}.value")
+    if value > 1:
+        raise AMD292ValidationError(f"{label}.value must be in [0,1]")
+    source = metric.get("source_id")
+    observed_at = metric.get("observed_at")
+    sample_size = metric.get("sample_size")
+    state_context = metric.get("state_context")
+    standard_error = _number(metric.get("standard_error"), f"{label}.standard_error")
+    if standard_error > 1:
+        raise AMD292ValidationError(f"{label}.standard_error must be in [0,1]")
+    if not isinstance(source, str) or not source.strip():
+        raise AMD292ValidationError(f"{label}.source_id is required")
+    if not isinstance(observed_at, str) or not observed_at.strip():
+        raise AMD292ValidationError(f"{label}.observed_at is required")
+    if metric.get("pre_match") is not True:
+        raise AMD292ValidationError(f"{label} must be pre-match evidence")
+    if isinstance(sample_size, bool) or not isinstance(sample_size, int) or sample_size < 1:
+        raise AMD292ValidationError(f"{label}.sample_size must be a positive integer")
+    if state_context != "while_leading":
+        raise AMD292ValidationError(f"{label}.state_context must be while_leading")
+    return {"value": value, "sample_size": sample_size,
+            "standard_error": standard_error, "source_id": source,
+            "observed_at": observed_at, "state_context": state_context}
+
+
 def late_draw_behavior_audit(
     run: Mapping[str, Any], *,
     draw_probability_threshold: float = 0.30,
@@ -238,18 +275,36 @@ def late_draw_behavior_audit(
             record = teams[side]
             if not isinstance(record, Mapping):
                 raise AMD292ValidationError(f"{side} team behavior is missing")
+            behavior_keys = ("draw_acceptance", "late_win_intent",
+                             "late_goal_creation_hazard", "late_goal_concession_hazard")
+            control_keys = ("lead_possession_retention", "lead_territory_control",
+                            "lead_tempo_control", "lead_opponent_chance_suppression")
             parsed[side] = {
                 key: _evidenced_rate(record.get(key), f"{side}.{key}")
-                for key in ("draw_acceptance", "late_win_intent",
-                            "late_goal_creation_hazard", "late_goal_concession_hazard",
-                            "lead_possession_retention", "lead_territory_control",
-                            "lead_tempo_control", "lead_opponent_chance_suppression")
+                for key in behavior_keys
             }
+            lead_metrics = {
+                key: _evidenced_lead_control_metric(record.get(key), f"{side}.{key}")
+                for key in control_keys
+            }
+            parsed[side].update({key: item["value"] for key, item in lead_metrics.items()})
             lineage[side] = {
-                key: str(record[key]["source_id"])
-                for key in ("draw_acceptance", "late_win_intent",
-                            "late_goal_creation_hazard", "late_goal_concession_hazard")
+                key: {
+                    "source_id": str(record[key]["source_id"]),
+                    "observed_at": str(record[key]["observed_at"]),
+                    "sample_size": record[key]["sample_size"],
+                    "state_context": record[key]["state_context"],
+                    "standard_error": record[key]["standard_error"],
+                    "consumed_by": "lead_control_index",
+                }
+                for key in control_keys
             }
+            lineage[side].update({
+                key: {"source_id": str(record[key]["source_id"]),
+                      "observed_at": str(record[key]["observed_at"]),
+                      "consumed_by": "late_draw_behavior_audit"}
+                for key in behavior_keys
+            })
     except (AMD292ValidationError, TypeError, KeyError) as exc:
         return {"status": "BLOCKED_MISSING_OR_INVALID_LATE_DRAW_EVIDENCE",
                 "release_team_win_as_secondary": False, "reason": str(exc),
@@ -260,10 +315,28 @@ def late_draw_behavior_audit(
     away_break = away["late_win_intent"] * away["late_goal_creation_hazard"] * home["late_goal_concession_hazard"]
     late_break_pressure = min(1.0, max(home_break, away_break))
     mutual_draw_acceptance = min(home["draw_acceptance"], away["draw_acceptance"])
-    control_keys = ("lead_possession_retention", "lead_territory_control",
-                    "lead_tempo_control", "lead_opponent_chance_suppression")
-    home_lead_control = sum(home[key] for key in control_keys) / len(control_keys)
-    away_lead_control = sum(away[key] for key in control_keys) / len(control_keys)
+    control_keys = tuple(LEAD_CONTROL_WEIGHTS)
+    home_lead_control = sum(home[key] * LEAD_CONTROL_WEIGHTS[key] for key in control_keys)
+    away_lead_control = sum(away[key] * LEAD_CONTROL_WEIGHTS[key] for key in control_keys)
+    home_control_uncertainty_bound = sum(
+        LEAD_CONTROL_WEIGHTS[key] * teams["home"][key]["standard_error"] for key in control_keys)
+    away_control_uncertainty_bound = sum(
+        LEAD_CONTROL_WEIGHTS[key] * teams["away"][key]["standard_error"] for key in control_keys)
+    lead_control_sample_sizes = {
+        side: {key: teams[side][key]["sample_size"] for key in control_keys}
+        for side in ("home", "away")
+    }
+    lead_control_formula = "LCI = 0.25*possession_retention + 0.25*territory_control + 0.25*tempo_control + 0.25*opponent_chance_suppression"
+    lead_control_consumption = {
+        "weights": dict(LEAD_CONTROL_WEIGHTS),
+        "formula": lead_control_formula,
+        "home": {"value": home_lead_control, "uncertainty_upper_bound": home_control_uncertainty_bound,
+                 "components_consumed": list(control_keys), "sample_sizes": lead_control_sample_sizes["home"]},
+        "away": {"value": away_lead_control, "uncertainty_upper_bound": away_control_uncertainty_bound,
+                 "components_consumed": list(control_keys), "sample_sizes": lead_control_sample_sizes["away"]},
+        "uncertainty_method": "conservative weighted sum of component standard errors; no independence assumption",
+        "status": "CONSUMED_WITH_COMPLETE_LINEAGE",
+    }
     protects_draw = (
         p_draw >= draw_probability_threshold
         and mutual_draw_acceptance >= draw_acceptance_threshold
@@ -280,6 +353,9 @@ def late_draw_behavior_audit(
         "home_lead_control_index": home_lead_control,
         "away_lead_control_index": away_lead_control,
         "lead_control_components": list(control_keys),
+        "lead_control_index": lead_control_consumption,
+        "lead_control_weights": dict(LEAD_CONTROL_WEIGHTS),
+        "lead_control_formula": lead_control_formula,
         "release_team_win_as_secondary": False,
         "selection_guard": "PRESERVE_DRAW_AS_SECONDARY" if protects_draw
                           else "REQUIRE_LATE_WIN_PATHWAY_RECONCILIATION",
