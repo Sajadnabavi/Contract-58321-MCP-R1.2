@@ -271,9 +271,11 @@ def late_draw_behavior_audit(
         "home_late_break_pressure": home_break,
         "away_late_break_pressure": away_break,
         "late_break_pressure": late_break_pressure,
-        "release_team_win_as_secondary": not protects_draw,
+        "release_team_win_as_secondary": False,
         "selection_guard": "PRESERVE_DRAW_AS_SECONDARY" if protects_draw
-                          else "DO_NOT_AUTO_SELECT_TEAM_WIN",
+                          else "REQUIRE_LATE_WIN_PATHWAY_RECONCILIATION",
+        "late_break_pathway_detected": late_break_pressure > late_break_pressure_threshold,
+        "team_win_requires_reconciliation": True,
         "evidence_lineage": lineage,
         "attacking_strength_used_as_late_win_intent": False,
         "calibrated_probability_claim": False,
@@ -294,11 +296,7 @@ def audit_late_draw_behavior_two_runs(
         "Run2-L": second,
         "runs_independent": True,
         "probabilities_averaged": False,
-        "team_win_secondary_release_allowed": (
-            first.get("release_team_win_as_secondary") is True
-            and second.get("release_team_win_as_secondary") is True
-            and first.get("status") == "LATE_BREAK_PATHWAY_REQUIRES_SEPARATE_RECONCILIATION"
-            and second.get("status") == "LATE_BREAK_PATHWAY_REQUIRES_SEPARATE_RECONCILIATION"
-        ),
+        "team_win_secondary_release_allowed": False,
+        "team_win_requires_reconciliation": True,
         "policy": "A team win is never selected merely because both teams have attacking strength.",
     }
