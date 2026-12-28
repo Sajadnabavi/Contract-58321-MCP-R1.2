@@ -247,6 +247,8 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         for player in player_rows:
             if not isinstance(player, Mapping):
                 raise EvidenceBrainError("player_stats entries must be objects")
+            if str(player.get("team_id")) != str(row["team_id"]):
+                continue
             pid = player.get("player_id")
             if pid is None or str(pid).strip() == "":
                 continue
