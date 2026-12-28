@@ -358,7 +358,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         away_run2l = team_form(r2a_snapshot, away_team_id, kickoff.isoformat()) if r2a_snapshot else _empty_form(away_team_id)
         independent_snapshots = [r1h_snapshot, r1a_snapshot, r2h_snapshot, r2a_snapshot]
         for item in independent_snapshots:
-            if item.get("source_url") and item.get("retrieved_at_utc"):
+            if item is not None and item.get("source_url") and item.get("retrieved_at_utc"):
                 historical_snapshots.append(item)
         # Report the latest actual capture across the four independent requests.
         captured_times = [
