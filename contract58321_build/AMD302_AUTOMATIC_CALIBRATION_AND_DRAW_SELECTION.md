@@ -42,7 +42,7 @@ The archive schema, source verification, duplicate-settlement guard, and fail-cl
 
 ## Verification record
 
-- GitHub CI run `52407058531`: container build and full pytest suite passed.
-- AMD302 archive workflow run `52407058570`: compileall, archive/regression tests, and archive schema smoke test passed.
-- The later branch-head commit `5693d386f054131b62b84846b2c70e7e936e1944` changes only the dedicated workflow test command to pytest; its rerun is tracked separately.
+- GitHub CI run `52407525234`: container build and full pytest suite passed after automatic overdue settlement was added.
+- AMD302 archive workflow run `52407525235`: compileall, complete test suite, archive/regression tests, and archive schema smoke test passed.
+- Tested source commit: `7032c762b8977c7e6c0f41da855878b7c05158a8`. Subsequent changes only clarify the automatic settlement trigger and update this documentation.
 - The PR remains open and unmerged. Render deployment and durable storage are not yet verified.
