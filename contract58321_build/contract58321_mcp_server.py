@@ -138,6 +138,28 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
                 raise ValueError(f"stateful intervention source {intervention.source_id} is not bound to the evidence source ledger")
 
 
+def _resolve_final_reconstruction_target(args: dict, fixture: dict) -> dict:
+    """Resolve only explicit registry mappings or explicit folders; never fuzzy-match leagues."""
+    folder = args.get("competition_folder")
+    resolution = None
+    if not folder and args.get("league_code"):
+        resolution = resolve_open_matchday_folder(args["league_code"])
+        folder = resolution.get("competition_folder")
+    season_code = args.get("season_code")
+    if not season_code:
+        season = (fixture.get("competition") or {}).get("season")
+        if isinstance(season, int) and not isinstance(season, bool) and 2000 <= season <= 2100:
+            season_code = str(season)
+    return {
+        "competition_folder": folder,
+        "season_code": season_code,
+        "resolution": resolution or {
+            "status": "DIRECT_FOLDER_ACCEPTED" if folder else "EXPLICIT_MAPPING_NOT_SUPPLIED",
+            "competition_folder": folder,
+        },
+    }
+
+
 def execute_analyst_packages(args: dict) -> dict:
     """Validate ChatGPT-authored independent evidence packages, bind their features
     to exact engine payload fields, then execute the existing four-engine boundary.
@@ -384,16 +406,10 @@ async def mcp(request: Request):
                     # API-Football history and all configured multi-provider attempts above.
                     # Never infer a competition folder from a fuzzy league name.
                     reconstruction = None
-                    fallback_resolution = None
-                    competition_folder = args.get("competition_folder")
-                    season_code = args.get("season_code")
-                    if not competition_folder and args.get("league_code"):
-                        fallback_resolution = resolve_open_matchday_folder(args["league_code"])
-                        competition_folder = fallback_resolution.get("competition_folder")
-                    if not season_code:
-                        verified_season = (fixture.get("competition") or {}).get("season")
-                        if isinstance(verified_season, int) and 2000 <= verified_season <= 2100:
-                            season_code = str(verified_season)
+                    fallback_target = _resolve_final_reconstruction_target(args, fixture)
+                    fallback_resolution = fallback_target["resolution"]
+                    competition_folder = fallback_target["competition_folder"]
+                    season_code = fallback_target["season_code"]
                     if competition_folder and season_code:
                         reconstruction = reconstruct_history_from_open_matchday(
                             competition_folder=competition_folder,
