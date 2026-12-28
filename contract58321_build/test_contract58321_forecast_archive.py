@@ -122,6 +122,30 @@ class ForecastArchiveTests(unittest.TestCase):
             with self.assertRaises(Exception):
                 verify_and_settle_forecast(**args)
 
+    def test_archives_active_amd257_results_only_route(self):
+        manifest = {
+            "execution_identity": "AMD257-TEST",
+            "run1_evidence_record_ids": ["openligadb-run1-source"],
+            "run2l_evidence_record_ids": ["openligadb-run2l-source"],
+        }
+        execution = {
+            "evidence_manifest_sha256": digest("amd257-manifest"),
+            "engines": {
+                "amd257_results_only": {
+                    "run1": {"probabilities": {"1": .5, "X": .25, "2": .25}},
+                    "run2l": {"probabilities": {"1": .2, "X": .3, "2": .5}},
+                }
+            },
+        }
+        rows = record_forecasts(
+            fixture={"home_team_id": 10, "away_team_id": 20,
+                     "kickoff_utc": "2026-12-29T19:30:00Z"},
+            manifest=manifest, execution=execution,
+            engine_names=("amd257_results_only",), db_path=self.db)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({row["engine"] for row in rows}, {"amd257_results_only"})
+        self.assertEqual({row["run"] for row in rows}, {"RUN1", "RUN2L"})
+
     def test_rejects_untrusted_settlement_endpoint(self):
         with self.assertRaises(ArchiveError):
             verify_and_settle_forecast(
