@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
+import re
+from pathlib import Path
 from typing import Any, Mapping
 
 import httpx
@@ -354,6 +356,37 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
     }
 
 
+def _fetch_openligadb_snapshot(league: str, season: int) -> dict[str, Any]:
+    """Prefer a live OpenLigaDB snapshot; use only a verified committed cache on network failure."""
+    try:
+        snapshot = _fetch_openligadb_snapshot(league, season)
+        snapshot = dict(snapshot)
+        snapshot["cache_status"] = "LIVE_SOURCE_SNAPSHOT"
+        return snapshot
+    except Exception as live_error:
+        slug = league.strip().lower()
+        if not re.fullmatch(r"[a-z0-9_-]+", slug):
+            raise AcquisitionError("INVALID_OPENLIGADB_LEAGUE_SHORTCUT") from live_error
+        path = Path(__file__).parent / "data" / "openligadb" / f"{slug}-{season}.json"
+        if not path.is_file():
+            raise AcquisitionError(f"OPENLIGADB_UNAVAILABLE_NO_VERIFIED_CACHE:{live_error}") from live_error
+        try:
+            snapshot = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise AcquisitionError("OPENLIGADB_CACHE_READ_OR_JSON_ERROR") from exc
+        if (not isinstance(snapshot, dict) or snapshot.get("provider") != "OpenLigaDB"
+                or str(snapshot.get("league_shortcut", "")).lower() != slug
+                or snapshot.get("season") != season
+                or not isinstance(snapshot.get("matches"), list)
+                or snapshot.get("match_count") != len(snapshot["matches"])
+                or not str(snapshot.get("source_url", "")).startswith("https://api.openligadb.de/")):
+            raise AcquisitionError("OPENLIGADB_CACHE_PROVENANCE_OR_SCHEMA_MISMATCH")
+        snapshot["cache_status"] = "CACHED_HISTORICAL_SNAPSHOT_NOT_T10"
+        snapshot["live_fetch_error"] = str(live_error)
+        snapshot["cache_path"] = str(path.name)
+        return snapshot
+
+
 def _openligadb_league_rows(snapshot: Mapping[str, Any], cutoff: datetime) -> list[dict[str, Any]]:
     """Build a pre-cutoff results-only opponent panel from one league-season snapshot."""
     rows = []
@@ -594,7 +627,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             }
     if not league_rows and isinstance(fixture.get("league_shortcut"), str) and isinstance(fixture.get("season"), int):
         try:
-            league_snapshot = fetch_league_matches(fixture["league_shortcut"], fixture["season"])
+            league_snapshot = _fetch_openligadb_snapshot(fixture["league_shortcut"], fixture["season"])
             league_rows = _openligadb_league_rows(league_snapshot, kickoff)
             league_snapshot_meta = {
                 "provider": "OpenLigaDB", "source_url": league_snapshot["source_url"],
