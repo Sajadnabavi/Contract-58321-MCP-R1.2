@@ -229,6 +229,128 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
         "opponent_strength_pre_match": dict(opponent) if opponent else None,
         "opponent_strength_status": "VERIFIED_DERIVED" if opponent else "UNKNOWN_NO_LEAGUE_ROWS",
         "score_state": _state_metrics(row),
+        "lineups": row.get("lineups"),
+        "player_stats": row.get("player_stats"),
+        "detail_status": row.get("detail_status"),
+    }
+
+
+def _player_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    totals: dict[str, dict[str, Any]] = {}
+    seen_rows = 0
+    for row in rows:
+        player_rows = row.get("player_stats")
+        if player_rows is None:
+            continue
+        if not isinstance(player_rows, list):
+            raise EvidenceBrainError("player_stats must be a list or null")
+        for player in player_rows:
+            if not isinstance(player, Mapping):
+                raise EvidenceBrainError("player_stats entries must be objects")
+            pid = player.get("player_id")
+            if pid is None or str(pid).strip() == "":
+                continue
+            key = str(pid)
+            item = totals.setdefault(key, {
+                "player_id": key, "player_name": player.get("player_name"),
+                "appearances": 0, "minutes_total": 0.0, "minutes_samples": 0,
+                "starts": 0, "substitute_appearances": 0,
+                "goals": 0, "assists": 0, "shots": 0, "shots_on_target": 0,
+                "rating_sum": 0.0, "rating_samples": 0, "positions": {},
+                "match_ids": [], "evidence_record_ids": [],
+            })
+            item["appearances"] += 1
+            item["match_ids"].append(str(row["match_id"]))
+            item["evidence_record_ids"].append(str(row["evidence_record_id"]))
+            if player.get("minutes") is not None:
+                minutes = _number(player.get("minutes"), "player.minutes", high=130)
+                item["minutes_total"] += minutes
+                item["minutes_samples"] += 1
+            if player.get("started") is True:
+                item["starts"] += 1
+            elif player.get("substitute") is True:
+                item["substitute_appearances"] += 1
+            for metric in ("goals", "assists", "shots", "shots_on_target"):
+                value = player.get(metric)
+                if value is not None:
+                    parsed = _number(value, f"player.{metric}")
+                    item[metric] += parsed
+            rating = player.get("rating")
+            if rating is not None:
+                try:
+                    parsed_rating = float(rating)
+                except (TypeError, ValueError):
+                    parsed_rating = None
+                if parsed_rating is not None and math.isfinite(parsed_rating) and 0 <= parsed_rating <= 10:
+                    item["rating_sum"] += parsed_rating
+                    item["rating_samples"] += 1
+            position = player.get("position")
+            if position:
+                item["positions"][str(position)] = item["positions"].get(str(position), 0) + 1
+            seen_rows += 1
+    if not totals:
+        return {"status": "UNKNOWN_NO_PLAYER_MATCH_STATISTICS", "players": [],
+                "player_records": 0, "limitations": "Player match statistics were not supplied."}
+    players = []
+    for item in totals.values():
+        nmin, nrating = item.pop("minutes_samples"), item.pop("rating_samples")
+        item["average_minutes_per_appearance"] = round(item["minutes_total"] / nmin, 3) if nmin else None
+        item["average_rating"] = round(item["rating_sum"] / nrating, 3) if nrating else None
+        item["shot_accuracy_pct"] = round(100 * item["shots_on_target"] / item["shots"], 3) if item["shots"] else None
+        item["minutes_total"] = round(item["minutes_total"], 3)
+        players.append(item)
+    players.sort(key=lambda x: (x["minutes_total"], x["appearances"]), reverse=True)
+    return {
+        "status": "VERIFIED_DERIVED_FROM_PLAYER_MATCH_ROWS",
+        "players": players, "unique_players": len(players), "player_records": seen_rows,
+        "limitations": "Appearance samples are limited to supplied matches; no injury, fatigue, role suitability or causal impact is inferred.",
+    }
+
+
+def _lineup_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    formations, coaches, lineups = {}, {}, []
+    for row in rows:
+        sides = row.get("lineups")
+        if sides is None:
+            continue
+        if not isinstance(sides, list):
+            raise EvidenceBrainError("lineups must be a list or null")
+        side = next((x for x in sides if str(x.get("team_id")) == str(row["team_id"])), None)
+        if side is None:
+            continue
+        formation = side.get("formation")
+        coach = side.get("coach") or {}
+        coach_id = coach.get("id")
+        if formation:
+            formations[str(formation)] = formations.get(str(formation), 0) + 1
+        if coach_id is not None:
+            coaches[str(coach_id)] = coaches.get(str(coach_id), 0) + 1
+        starters = []
+        for entry in side.get("startXI") or []:
+            player = entry.get("player") or {}
+            if player.get("id") is not None:
+                starters.append(str(player["id"]))
+        lineups.append({
+            "match_id": str(row["match_id"]), "formation": formation,
+            "coach_id": str(coach_id) if coach_id is not None else None,
+            "coach_name": coach.get("name"), "starter_ids": sorted(set(starters)),
+            "evidence_record_id": str(row["evidence_record_id"]),
+        })
+    if not lineups:
+        return {"status": "UNKNOWN_NO_VERIFIED_LINEUPS", "matches": []}
+    overlaps = []
+    for newer, older in zip(lineups, lineups[1:]):
+        a, b = set(newer["starter_ids"]), set(older["starter_ids"])
+        if a or b:
+            overlaps.append(len(a & b) / len(a | b) if a | b else None)
+    coach_ids = [x["coach_id"] for x in lineups if x["coach_id"] is not None]
+    return {
+        "status": "VERIFIED_DERIVED_FROM_LINEUP_RESPONSES",
+        "formation_counts": formations, "coach_appearance_counts": coaches,
+        "observed_coach_identity_changes": sum(a != b for a, b in zip(coach_ids, coach_ids[1:])),
+        "adjacent_starting_xi_jaccard": round(sum(overlaps) / len(overlaps), 4) if overlaps else None,
+        "matches": lineups,
+        "limitations": "No coach tenure, tactical intent, injury status or causality is inferred; absent starter IDs remain unknown.",
     }
 
 
@@ -291,6 +413,8 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
             "sample_count": count, "minimum_target": minimum_matches,
             "sample_target_met": count >= minimum_matches,
             "matches": analyzed,
+            "player_analysis": _player_rollup(ordered),
+            "lineup_coach_analysis": _lineup_rollup(ordered),
             "weighted_summary": {
                 "goals_for": weighted("goals_for"),
                 "goals_against": weighted("goals_against"),
