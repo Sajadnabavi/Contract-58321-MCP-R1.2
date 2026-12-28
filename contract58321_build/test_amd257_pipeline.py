@@ -213,6 +213,76 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
     assert got["fixture"]["competition"] == "Bundesliga"
 
 
+def test_historical_calibration_fetch_runs_after_direct_samples_and_does_not_replace_them():
+    from datetime import datetime, timedelta, timezone
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = (now + timedelta(minutes=20)).isoformat()
+    snapshot = {
+        "provider": "OpenLigaDB", "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": now.isoformat(), "season": 2026, "matches": [],
+    }
+    older = dict(snapshot, season=2025,
+                 source_url="https://api.openligadb.de/getmatchdata/bl1/2025")
+    events = []
+
+    def form(team_id, venue):
+        events.append("direct_form")
+        rows = [{
+            "goals_for": 2 if venue == "home" else 1,
+            "goals_against": 1 if venue == "home" else 2,
+            "venue": venue, "match_id": f"{team_id}-{i}",
+            "date": (now - timedelta(days=i)).isoformat(),
+            "opponent": f"Opponent {i}", "result": "W", "status": "REAL_PROVIDER_DATA",
+        } for i in range(1, 7)]
+        return {"team_id": team_id, "all_recent": rows,
+                "home_recent": rows if venue == "home" else [],
+                "away_recent": rows if venue == "away" else [],
+                "source": {"provider": "OpenLigaDB", "url": snapshot["source_url"],
+                           "retrieved_at_utc": snapshot["retrieved_at_utc"]}}
+
+    def fetch_history(*args, **kwargs):
+        events.append("historical_training_fetch")
+        return {"provider": "OpenLigaDB", "status": "ACQUIRED",
+                "snapshots": [snapshot, older], "failures": [],
+                "seasons_acquired": [2026, 2025]}
+
+    fake_pair = {
+        "run1": {"selected": "1"},
+        "run2l": {"distribution": {"p1": .45, "px": .35, "p2": .20},
+                  "hard_zero": {"selected": "X",
+                                "conditional": {"1": 0.0, "X": .6363636364, "2": .3636363636}}},
+    }
+    fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
+               "accepted": 100, "rejected": 0, "seed": 58321,
+               "rng": "python.random.MT19937"}
+    with patch.object(pipeline, "fetch_historical_league_seasons", side_effect=fetch_history), \
+         patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid == 10 else "away")), \
+         patch.object(pipeline, "normalize_openligadb_matches", return_value=[]), \
+         patch.object(pipeline, "build_training_rows", return_value={"RUN1": [], "RUN2L": []}), \
+         patch.object(pipeline, "train_both", return_value={
+             "run1": {"status": "BLOCKED_INSUFFICIENT_CHRONOLOGICAL_DATA", "registry": []},
+             "run2l": {"status": "BLOCKED_INSUFFICIENT_CHRONOLOGICAL_DATA", "registry": []}}), \
+         patch.object(pipeline, "execute_pair", return_value=fake_pair), \
+         patch.object(pipeline, "monte_carlo", return_value=fake_mc):
+        result = pipeline.run_pipeline(
+            10, 20, kickoff, mc_samples=100, provider="openligadb",
+            league_shortcut="bl1", season=2026, snapshot_override=snapshot,
+            historical_training_fetch=True,
+        )
+
+    assert events == ["direct_form", "direct_form", "historical_training_fetch"]
+    assert result["amd277_historical_reconstruction"]["status"] == "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT"
+    assert result["amd271_training_acquisition"]["purpose"] == "CALIBRATION_TRAINING_ONLY_NOT_FIXTURE_SAMPLE_RECONSTRUCTION"
+    assert result["amd271_training_acquisition"]["seasons_acquired"] == [2026, 2025]
+    assert len(result["samples"]["run1_home_recent"]) == 5
+    assert len(result["samples"]["run1_away_recent"]) == 5
+    assert len(result["samples"]["run2l_home_home"]) == 5
+    assert len(result["samples"]["run2l_away_away"]) == 5
+
+
 def test_supplied_kickoff_must_match_exact_fixture_identity():
     from datetime import datetime, timedelta, timezone
     from unittest.mock import patch
