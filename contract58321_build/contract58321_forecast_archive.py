@@ -158,6 +158,7 @@ def initialize_archive(db_path: str | None = None) -> dict:
 def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
                      execution: Mapping[str, Any], engine_names: tuple[str, ...] = ENGINES[:4],
                      db_path: str | None = None) -> list[dict]:
+    initialize_archive(db_path)
     engines = execution.get("engines")
     if not isinstance(engines, Mapping):
         raise ArchiveError("execution result has no engine outputs")
@@ -324,6 +325,7 @@ def verify_and_settle_forecast(*, forecast_id: str, source_id: str,
 
 def get_settled_forecast_records(*, engine: str | None = None, run: str | None = None,
                                  limit: int = 5000, db_path: str | None = None) -> list[dict]:
+    initialize_archive(db_path)
     if limit < 1 or limit > 50000:
         raise ArchiveError("limit must be in [1,50000]")
     clauses, params = [], []
