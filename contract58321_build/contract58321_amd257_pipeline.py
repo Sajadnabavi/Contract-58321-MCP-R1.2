@@ -577,11 +577,32 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     # provider path has no complete event-state/late-intent observations, so this
     # gate deliberately blocks team-win secondary release rather than inventing
     # draw acceptance or late winning intent. Each run is audited independently.
+    def _amd292_late_draw_audit(run_key: str) -> dict[str, Any]:
+        run_output = pair.get(run_key, {})
+        distribution = run_output.get("distribution", {}) if isinstance(run_output, dict) else {}
+        draw_probability = distribution.get("px") if isinstance(distribution, dict) else None
+        if draw_probability is None:
+            return {
+                "status": "BLOCKED_DRAW_PROBABILITY_UNAVAILABLE",
+                "release_team_win_as_secondary": False,
+                "draw_probability": None,
+                "calibrated_probability_claim": False,
+            }
+        return late_draw_behavior_audit({"draw_probability": draw_probability, "teams": {}})
+
+    run1_draw_probability = (
+        pair.get("run1", {}).get("distribution", {}).get("px")
+        if isinstance(pair.get("run1"), dict) and isinstance(pair.get("run1", {}).get("distribution"), dict)
+        else None
+    )
+    run2l_draw_probability = (
+        pair.get("run2l", {}).get("distribution", {}).get("px")
+        if isinstance(pair.get("run2l"), dict) and isinstance(pair.get("run2l", {}).get("distribution"), dict)
+        else None
+    )
     amd292_late_draw_behavior = {
-        "Run1": late_draw_behavior_audit({
-            "draw_probability": pair["run1"]["distribution"]["px"], "teams": {}}),
-        "Run2-L": late_draw_behavior_audit({
-            "draw_probability": pair["run2l"]["distribution"]["px"], "teams": {}}),
+        "Run1": _amd292_late_draw_audit("run1"),
+        "Run2-L": _amd292_late_draw_audit("run2l"),
         "runs_independent": True,
         "probabilities_averaged": False,
         "team_win_secondary_release_allowed": False,
@@ -592,8 +613,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "late_goal_creation_hazard", "late_goal_concession_hazard",
             "score_state_transitions", "substitution_effects",
         ],
-        "run1_draw_probability": pair["run1"]["distribution"]["px"],
-        "run2l_draw_probability": pair["run2l"]["distribution"]["px"],
+        "run1_draw_probability": run1_draw_probability,
+        "run2l_draw_probability": run2l_draw_probability,
         "consumer": "AMD292 late_draw_behavior_audit; final secondary-selection release guard",
     }
 
