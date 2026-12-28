@@ -11,6 +11,7 @@ from math import exp, factorial, isfinite, sqrt
 from scipy.stats import poisson, skellam
 from typing import Dict, Iterable, Mapping, Optional, Tuple
 import hashlib, json, random
+from contract58321_selection_policy import select_primary, select_survivor
 
 CLASSES = ("1", "X", "2")
 
