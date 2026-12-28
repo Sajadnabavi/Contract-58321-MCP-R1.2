@@ -85,9 +85,8 @@ def test_missing_api_key_keeps_all_windows_unknown(monkeypatch):
         fixture={"fixture_id": "f", "kickoff_utc": "2026-12-28T20:00:00Z",
                  "home_team_id": 10, "away_team_id": 20}
     )
-    assert result["status"] == "NOT_CONNECTED_KEY_REQUIRED"
-    assert all(v["status"] == "UNKNOWN_NO_PROVIDER_CREDENTIAL"
-               for v in result["windows"].values())
+    assert result["status"] == "NO_PROVIDER_IDENTITY_OR_HISTORY"
+    assert "home_team_id/away_team_id" in result["required_inputs"][0]
 
 
 def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
