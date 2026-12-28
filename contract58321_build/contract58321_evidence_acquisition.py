@@ -514,8 +514,14 @@ def _openligadb_fallback(*, fixture: Mapping[str, Any]) -> dict[str, Any]:
             results["windows"].update(run["windows"])
         except Exception as exc:
             results["errors"].append({"run_label": run_label, "reason": str(exc)})
-    results["status"] = "EXECUTED" if len(results["windows"]) == 4 else (
-        "EXECUTED_PARTIAL" if results["windows"] else "UNAVAILABLE")
+    live_run_snapshots = len(results["runs"]) == 2 and all(
+        results["runs"][name].get("cache_status") == "LIVE_SOURCE_SNAPSHOT"
+        for name in ("RUN1", "RUN2L"))
+    results["status"] = (
+        "EXECUTED" if len(results["windows"]) == 4 and live_run_snapshots else
+        "EXECUTED_CACHED_NOT_INDEPENDENT" if len(results["windows"]) == 4 else
+        "EXECUTED_PARTIAL" if results["windows"] else "UNAVAILABLE"
+    )
     results["league_rows"] = (
         results["runs"].get("RUN1", {}).get("league_rows") or
         results["runs"].get("RUN2L", {}).get("league_rows") or []
