@@ -3,6 +3,7 @@ name: AMD302 Forecast Archive and Calibration Tests
 on:
   push:
     branches:
+      - main
       - amd302-auto-calibration-draw-selection
   pull_request:
     branches:
