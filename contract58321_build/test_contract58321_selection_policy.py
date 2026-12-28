@@ -1,5 +1,5 @@
 import unittest
-from contract58321_selection_policy import select_primary, select_survivor, calibration_readiness
+from contract58321_selection_policy import select_primary, select_survivor, calibration_readiness, calibrate_current_vector
 
 
 class AMD302SelectionPolicyTests(unittest.TestCase):
@@ -29,6 +29,13 @@ class AMD302SelectionPolicyTests(unittest.TestCase):
 
     def test_no_holdout_is_explicitly_not_calibrated(self):
         self.assertEqual(calibration_readiness({})["status"], "NOT_STATISTICALLY_CALIBRATED")
+
+    def test_insufficient_settled_forecasts_preserve_raw_probabilities(self):
+        raw = {"1": .40, "X": .30, "2": .30}
+        result = calibrate_current_vector(raw, [])
+        self.assertEqual(result["status"], "NOT_STATISTICALLY_CALIBRATED")
+        self.assertEqual(result["probabilities"], raw)
+        self.assertTrue(result["raw_probabilities_preserved"])
 
 
 if __name__ == "__main__":
