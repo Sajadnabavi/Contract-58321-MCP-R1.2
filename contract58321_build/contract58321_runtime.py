@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from math import exp, isfinite, log, sqrt
 from typing import Mapping, Sequence, Optional
 import hashlib, json, random
+from contract58321_selection_policy import select_primary, select_survivor
 
 CLASSES = ("1", "X", "2")
 TEAMS = ("HOME", "AWAY")
@@ -253,9 +254,7 @@ def select_run1_class(probabilities: Mapping[str, float], tie_band: float = 0.03
     vals={c:float(probabilities[c]) for c in CLASSES}
     if any(not isfinite(v) or v < 0 for v in vals.values()) or abs(sum(vals.values())-1)>1e-6:
         raise ValueError("probabilities must be finite, nonnegative and sum to one")
-    if max(vals.values())-min(vals.values()) <= tie_band:
-        return "X"
-    return max(CLASSES,key=lambda c:vals[c])
+    return select_primary(vals, draw_band=min(float(tie_band), 0.02))["selected"]
 
 
 def execute_event_run2l(run1_model: EventModel, run2_model: EventModel) -> dict:
@@ -270,6 +269,7 @@ def execute_event_run2l(run1_model: EventModel, run2_model: EventModel) -> dict:
     if denom <= 0:
         raise ValueError("Run2-L has zero surviving probability mass after Hard-Zero")
     cond={c:(raw[c]/denom if c in retained else 0.0) for c in CLASSES}
+    survivor_policy = select_survivor(raw, removed)
     def model_evidence(m):
         rows=[]
         for p in (m.home,m.away): rows.extend((p.access_per90,p.chance_quality,p.conversion_multiplier,p.prevention))
@@ -281,8 +281,9 @@ def execute_event_run2l(run1_model: EventModel, run2_model: EventModel) -> dict:
     source_overlap=sorted(r1_sources & r2_sources); dependency_overlap=sorted(r1_deps & r2_deps)
     return {"run1":{**r1,"selected":removed},"run2l":{**r2,"pre_hard_zero":raw,
         "removed_run1_class":removed,"conditional_after_hard_zero":cond,
-        "selected_survivor":max(retained,key=lambda c:(cond[c], c == "X")),
-        "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
+        "selected_survivor":survivor_policy["selected"],
+        "selection_policy":survivor_policy,
+        "selection_tie_break":"AMD302_INCLUSIVE_2PP_DRAW_RULE",
         "survivor_reviews":{c:{"unconditional_probability":raw[c],"conditional_probability":cond[c],
             "pathway_profile":r2["input_profile"],"state_path_rates":r2["state_path_rates"]} for c in retained}},
         "independence_audit":{"fingerprint_differs":independent,"overlapping_source_ids":source_overlap,
