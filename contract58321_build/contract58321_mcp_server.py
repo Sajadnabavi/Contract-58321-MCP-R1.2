@@ -35,7 +35,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.6"
+APP_VERSION = "58321-MCP-0.3.7"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -271,7 +271,7 @@ def execute_tool(args: dict) -> dict:
 
 TOOLS=[
  { "name":"contract58321_discover_and_acquire_match",
-   "description":"Resolve an upcoming fixture, acquire four independent API-Football history windows, and optionally run a keyless Open-Matchday historical reconstruction fallback when competition_folder and season_code are supplied. Reconstruction derives only scoreline/W-D-L features from real published rows; it does not invent events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
+   "description":"Resolve an upcoming fixture, acquire independent API-Football history windows and multi-provider match evidence, then attempt the final keyless Open-Matchday results reconstruction when an explicit competition_folder or registered league_code is supplied. The fallback runs after the primary and multi-provider acquisition attempts; it derives only scoreline/W-D-L features from real published rows and never invents events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
    "inputSchema":{"type":"object","properties":{
      "home_team_name":{"type":"string","minLength":3},
      "away_team_name":{"type":"string","minLength":3},
@@ -279,6 +279,7 @@ TOOLS=[
      "days_ahead":{"type":"integer","minimum":1,"maximum":120},
      "timeout_seconds":{"type":"number","minimum":1,"maximum":60},
      "competition_folder":{"type":"string","minLength":1},
+     "league_code":{"type":"string","minLength":1},
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
@@ -379,24 +380,51 @@ async def mcp(request: Request):
                         away_team_id=int(fixture["away"]["id"]),
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    # AMD285: the evidence reconstruction is the final fallback, after
+                    # API-Football history and all configured multi-provider attempts above.
+                    # Never infer a competition folder from a fuzzy league name.
                     reconstruction = None
-                    if args.get("competition_folder") and args.get("season_code"):
+                    fallback_resolution = None
+                    competition_folder = args.get("competition_folder")
+                    season_code = args.get("season_code")
+                    if not competition_folder and args.get("league_code"):
+                        fallback_resolution = resolve_open_matchday_folder(args["league_code"])
+                        competition_folder = fallback_resolution.get("competition_folder")
+                    if not season_code:
+                        verified_season = (fixture.get("competition") or {}).get("season")
+                        if isinstance(verified_season, int) and 2000 <= verified_season <= 2100:
+                            season_code = str(verified_season)
+                    if competition_folder and season_code:
                         reconstruction = reconstruct_history_from_open_matchday(
-                            competition_folder=args["competition_folder"],
-                            season_code=args["season_code"],
+                            competition_folder=competition_folder,
+                            season_code=season_code,
                             home_team_name=args["home_team_name"],
                             away_team_name=args["away_team_name"],
                             kickoff_utc=fixture["kickoff_utc"],
                             home_team_id=int(fixture["home"]["id"]),
                             away_team_id=int(fixture["away"]["id"]),
                             timeout_seconds=float(args.get("timeout_seconds", 20)))
+                    elif fallback_resolution and fallback_resolution.get("status") == "NOT_COVERED_BY_PROVIDER":
+                        reconstruction = {
+                            "status": "FINAL_FALLBACK_PROVIDER_COVERAGE_GAP",
+                            "resolution": fallback_resolution,
+                            "reconstruction": "NOT_POSSIBLE_FROM_THIS_PROVIDER; retain other source evidence and explicit UNKNOWNs",
+                        }
+                    else:
+                        reconstruction = {
+                            "status": "FINAL_FALLBACK_NOT_RUN_EXPLICIT_COMPETITION_MAPPING_REQUIRED",
+                            "resolution": fallback_resolution,
+                            "required_input": "competition_folder or registered league_code",
+                            "season_code": season_code or "NOT_AVAILABLE_FROM_VERIFIED_FIXTURE_METADATA",
+                        }
                     payload = {
                         "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
-                        "historical_reconstruction_fallback": reconstruction or {
-                            "status": "NOT_REQUESTED",
-                            "reason": "Supply competition_folder and season_code to activate the keyless historical reconstruction fallback."},
+                        "historical_reconstruction_fallback": reconstruction,
+                        "historical_reconstruction_resolution": fallback_resolution or {
+                            "status": "DIRECT_FOLDER_ACCEPTED" if competition_folder else "EXPLICIT_MAPPING_NOT_SUPPLIED",
+                            "competition_folder": competition_folder},
                         "match_evidence": acquisition,
                         "four_engine_execution": "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
                         "t_minus_10_capture": "NOT_CAPTURED",
