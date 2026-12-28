@@ -310,6 +310,92 @@ def execute_tool(args: dict) -> dict:
       stateful_run1=state1,stateful_run2l=state2)
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
+
+def _build_acquired_tactical_diagnostics(history: dict) -> dict:
+    """Automatically derive tactical/behavioral diagnostics from acquired windows.
+
+    This is deliberately descriptive-only: incomplete event timelines remain
+    partial, and no uncalibrated feature is promoted into forecast engine inputs.
+    """
+    windows = history.get("windows") if isinstance(history, dict) else None
+    if not isinstance(windows, dict):
+        return {"status": "UNKNOWN_NO_ACQUIRED_WINDOWS", "forecast_effect_status": "NOT_CONSUMED"}
+    keys = ("run1_home_all_venue", "run1_away_all_venue",
+            "run2l_home_home", "run2l_away_away")
+    normalized = {}
+    counts = {}
+    for key in keys:
+        window = windows.get(key) or {}
+        rows = window.get("matches", []) if isinstance(window, dict) else []
+        if not isinstance(rows, list):
+            rows = []
+        counts[key] = len(rows)
+        normalized[key] = []
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            item = dict(row)
+            if item.get("opponent_team_id") is None:
+                item["opponent_team_id"] = item.get("opponent_id")
+            # Provider IDs can be JSON integers in event rows and strings in
+            # normalized match rows. Canonicalize identity types before joins.
+            if item.get("team_id") is not None:
+                item["team_id"] = str(item["team_id"])
+            if item.get("opponent_team_id") is not None:
+                item["opponent_team_id"] = str(item["opponent_team_id"])
+            if isinstance(item.get("events"), list):
+                item["events"] = [
+                    ({**event, "team_id": str(event["team_id"])}
+                     if isinstance(event, dict) and event.get("team_id") is not None
+                     else event)
+                    for event in item["events"]
+                ]
+            normalized[key].append(item)
+    if any(counts[key] < 5 for key in keys):
+        return {
+            "status": "PARTIAL_INSUFFICIENT_FIVE_MATCH_WINDOWS",
+            "window_counts": counts,
+            "run1": {"status": "NOT_EXECUTED_INSUFFICIENT_WINDOWS"},
+            "run2l": {"status": "NOT_EXECUTED_INSUFFICIENT_WINDOWS"},
+            "run2l_behavior": {"status": "NOT_EXECUTED_INSUFFICIENT_WINDOWS"},
+            "forecast_effect_status": "NOT_CONSUMED",
+            "unknown_policy": "No padding, zero-fill, or cross-run borrowing; preserve acquired rows and UNKNOWN fields.",
+        }
+    run1_samples = {
+        "home_recent": normalized["run1_home_all_venue"][:5],
+        "away_recent": normalized["run1_away_all_venue"][:5],
+    }
+    run2l_samples = {
+        "home_team_home": normalized["run2l_home_home"][:5],
+        "away_team_away": normalized["run2l_away_away"][:5],
+    }
+    try:
+        run1 = build_tactical_features("RUN1", run1_samples)
+        run2l = build_tactical_features("RUN2L", run2l_samples)
+        behavior = build_run2l_behavior_features(
+            run2l_samples["home_team_home"], run2l_samples["away_team_away"])
+    except (ValueError, TypeError, KeyError) as exc:
+        return {
+            "status": "PARTIAL_TACTICAL_DERIVATION_REJECTED",
+            "window_counts": counts,
+            "reason": f"{type(exc).__name__}: {str(exc)[:300]}",
+            "forecast_effect_status": "NOT_CONSUMED",
+        }
+    complete = all(x.get("status") == "VERIFIED_DERIVED"
+                   for x in (run1, run2l, behavior))
+    return {
+        "status": "BOTH_RUNS_AND_RUN2L_BEHAVIOR_DERIVED" if complete
+                  else "PARTIAL_EVENT_OR_SCORE_STATE_COVERAGE",
+        "window_counts": counts,
+        "run1": run1,
+        "run2l": run2l,
+        "run2l_behavior": behavior,
+        "forecast_effect_status": "DESCRIPTIVE_ONLY_NOT_NUMERICALLY_CONSUMED",
+        "release_eligible": False,
+        "unknown_policy": "Missing event, player, lineup, coach, and score-state observations remain UNKNOWN; no imputation.",
+    }
+
+
 TOOLS=[
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture, acquire independent API-Football history windows and multi-provider match evidence, then attempt the final keyless Open-Matchday results reconstruction when an explicit competition_folder or registered league_code is supplied. The fallback runs after the primary and multi-provider acquisition attempts; it derives only scoreline/W-D-L features from real published rows and never invents events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
@@ -457,6 +543,7 @@ async def mcp(request: Request):
                         },
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 20)))
+                    automated_tactical_diagnostics = _build_acquired_tactical_diagnostics(history)
                     acquisition = acquire_multi_provider_match_evidence(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
@@ -546,6 +633,7 @@ async def mcp(request: Request):
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
                         "professional_evidence_brain": history.get("features"),
+                        "automated_tactical_diagnostics": automated_tactical_diagnostics,
                         "openligadb_results_fallback": openligadb_fallback,
                         "historical_reconstruction_fallback": reconstruction,
                         "historical_reconstruction_resolution": fallback_resolution or {
