@@ -86,6 +86,7 @@ def test_missing_api_key_keeps_all_windows_unknown(monkeypatch):
                  "home_team_id": 10, "away_team_id": 20}
     )
     assert result["status"] == "NO_VERIFIED_HISTORY"
+    assert result["api_football_requests_made"] == 0
     assert result["release_eligible"] is False
     assert result["features"]["windows"]["run1_home_all_venue"]["status"] == "UNKNOWN_NO_VERIFIED_MATCHES"
 
