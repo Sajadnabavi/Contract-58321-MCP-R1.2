@@ -185,7 +185,19 @@ def calibrate_current_vector(vector: Mapping[str, float], records,
 
 
 def calibration_readiness(manifest: Mapping | None) -> dict:
-    """Audit whether chronological calibration evidence exists; never fake it."""
+    """Audit automatic calibration inputs; the engine fits only on settled chronological records."""
+    records = (manifest or {}).get("settled_forecast_records") if isinstance(manifest, Mapping) else None
+    if isinstance(records, list) and records:
+        return {
+            "status": "HISTORICAL_CALIBRATION_FIT_ATTEMPTED_PER_ENGINE_AND_RUN",
+            "settled_forecast_record_count": len(records),
+            "minimum_training_n": 30,
+            "minimum_holdout_n": 10,
+            "method": "MULTICLASS_TEMPERATURE_SCALING_WITH_CHRONOLOGICAL_HOLDOUT",
+            "acceptance_rule": "Brier AND Log Loss must both improve on later holdout",
+            "per_engine_run_results": "SEE selection_policy_audit",
+            "no_synthetic_outcomes": True,
+        }
     record = (manifest or {}).get("probability_calibration") if isinstance(manifest, Mapping) else None
     if not isinstance(record, Mapping):
         return {
