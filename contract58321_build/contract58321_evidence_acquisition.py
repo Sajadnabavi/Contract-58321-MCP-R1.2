@@ -465,28 +465,18 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             fallback = _openligadb_fallback(fixture=fixture)
             for key, fallback_window in fallback["windows"].items():
                 current = acquired.get(key)
-                current_rows = current.get("matches", []) if current else []
-                combined = {str(row["match_id"]): row for row in current_rows}
-                for row in fallback_window.get("matches", []):
-                    combined.setdefault(str(row["match_id"]), row)
-                merged = sorted(combined.values(), key=lambda row: row["match_utc"], reverse=True)[:5]
-                if current is None:
-                    current = dict(fallback_window)
-                    acquired[key] = current
-                else:
-                    current["matches"] = merged
-                    current["sample_count"] = len(merged)
-                    current["sample_target_met"] = len(merged) >= 5
-                    current["status"] = "ACQUIRED_MIXED_PROVIDER_FALLBACK" if len(merged) >= 5 else (
-                        "PARTIAL_LOW_SAMPLE" if merged else "UNKNOWN_NO_VERIFIED_MATCHES")
-                    current["fallback_acquisition_id"] = fallback_window.get("acquisition_id")
-                    current["source_ledger"] = current.get("source_ledger", []) + fallback_window.get("source_ledger", [])
-                current["matches"] = merged
-                current["sample_count"] = len(merged)
-                current["sample_target_met"] = len(merged) >= 5
-                current["source_ledger"] = current.get("source_ledger", []) + (
-                    [] if current is fallback_window else []
-                )
+                current_count = current.get("sample_count", 0) if current else 0
+                fallback_count = fallback_window.get("sample_count", 0)
+                # Never blend duplicate/ambiguous match IDs across providers. Choose
+                # the provider window with the larger verified sample; API-Football
+                # wins ties because it may carry richer event/player enrichment.
+                if current is None or fallback_count > current_count:
+                    chosen = dict(fallback_window)
+                    chosen["fallback_replaced_api_window"] = current is not None
+                    acquired[key] = chosen
+                elif current is not None and current_count < 5:
+                    current["fallback_alternative_sample_count"] = fallback_count
+                    current["fallback_alternative_acquisition_id"] = fallback_window.get("acquisition_id")
         except Exception as exc:
             fallback = {"status": "UNAVAILABLE", "errors": [{"reason": str(exc)}], "windows": {}}
 
