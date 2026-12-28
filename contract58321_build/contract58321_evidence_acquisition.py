@@ -13,7 +13,7 @@ from typing import Any, Mapping
 
 import httpx
 
-from contract58321_evidence_brain import build_evidence_brain, WINDOWS
+from contract58321_evidence_brain import build_evidence_brain, WINDOWS\nfrom contract58321_openligadb import fetch_league_matches, resolve_team_names, team_form
 
 
 class AcquisitionError(ValueError):
@@ -311,6 +311,100 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
         "matches": normalized, "source_ledger": ledger,
         "fixture_list_payload_sha256": digest,
     }
+
+
+def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, Any]:
+    league = fixture.get("league_shortcut")
+    season = fixture.get("season")
+    home_name, away_name = fixture.get("home_team_name"), fixture.get("away_team_name")
+    if not isinstance(league, str) or not league.strip() or not isinstance(season, int):
+        raise AcquisitionError("OpenLigaDB fallback requires league_shortcut and season")
+    if not isinstance(home_name, str) or not home_name.strip() or not isinstance(away_name, str) or not away_name.strip():
+        raise AcquisitionError("OpenLigaDB fallback requires exact home_team_name and away_team_name")
+    kickoff = _utc(fixture.get("kickoff_utc"))
+    # Each call obtains a fresh provider snapshot; Run2-L is not filtered from Run1 memory.
+    snapshot = fetch_league_matches(league, season)
+    resolved = resolve_team_names(snapshot, home_name, away_name)
+    home_form = team_form(snapshot, resolved["home_team"]["id"], kickoff.isoformat())
+    away_form = team_form(snapshot, resolved["away_team"]["id"], kickoff.isoformat())
+    acquisition_id = _hash({
+        "run": run_label, "source_url": snapshot["source_url"],
+        "retrieved_at_utc": snapshot["retrieved_at_utc"],
+    })
+    selection = {
+        "run1_home_all_venue": home_form["all_recent"][:5],
+        "run1_away_all_venue": away_form["all_recent"][:5],
+        "run2l_home_home": home_form["home_recent"][:5],
+        "run2l_away_away": away_form["away_recent"][:5],
+    }
+    selected_keys = ("run1_home_all_venue", "run1_away_all_venue") if run_label == "RUN1" else (
+        "run2l_home_home", "run2l_away_away")
+    windows: dict[str, Any] = {}
+    team_for_key = {
+        "run1_home_all_venue": resolved["home_team"]["id"],
+        "run1_away_all_venue": resolved["away_team"]["id"],
+        "run2l_home_home": resolved["home_team"]["id"],
+        "run2l_away_away": resolved["away_team"]["id"],
+    }
+    for key in selected_keys:
+        matches = []
+        for row in selection[key]:
+            if row.get("goals_for") is None or row.get("goals_against") is None or not row.get("opponent_id"):
+                continue
+            mid = str(row["match_id"])
+            matches.append({
+                "match_id": mid, "match_utc": row["date"],
+                "team_id": str(team_for_key[key]), "opponent_id": str(row["opponent_id"]),
+                "venue": row["venue"], "team_is_home": row["venue"] == "home",
+                "source_id": f"openligadb:{league}:{season}:match:{mid}",
+                "evidence_record_id": f"{acquisition_id}:match:{mid}",
+                "goals_for": int(row["goals_for"]), "goals_against": int(row["goals_against"]),
+                "minutes": None, "team_stats": {}, "opponent_stats": {},
+                "events": None, "events_complete": False,
+                "lineups": None, "player_stats": None,
+                "detail_status": {"statistics": "UNKNOWN_NOT_IN_OPENLIGADB",
+                                  "events": "UNKNOWN_NOT_IN_OPENLIGADB",
+                                  "lineups": "UNKNOWN_NOT_IN_OPENLIGADB",
+                                  "player_stats": "UNKNOWN_NOT_IN_OPENLIGADB"},
+            })
+        windows[key] = {
+            "window": key, "acquisition_id": acquisition_id,
+            "sample_count": len(matches), "target_count": 5,
+            "sample_target_met": len(matches) >= 5,
+            "status": "ACQUIRED_RESULTS_ONLY" if len(matches) >= 5 else
+                      "PARTIAL_LOW_SAMPLE" if matches else "UNKNOWN_NO_VERIFIED_MATCHES",
+            "matches": matches,
+            "source_ledger": [{
+                "source_id": f"openligadb:{run_label.lower()}:{league}:{season}",
+                "provider": "OpenLigaDB", "url": snapshot["source_url"],
+                "retrieved_at_utc": snapshot["retrieved_at_utc"],
+                "evidence_class": "REAL_COMMUNITY_MAINTAINED_RESULTS",
+                "license": snapshot.get("license", "ODbL"),
+                "authentication": "NONE",
+                "capture_eligibility": "NOT_EXACT_T10",
+                "evidence_record_id": f"{acquisition_id}:snapshot",
+            }],
+        }
+    return {
+        "run_label": run_label, "acquisition_id": acquisition_id,
+        "retrieved_at_utc": snapshot["retrieved_at_utc"],
+        "source_url": snapshot["source_url"], "windows": windows,
+        "team_resolution": resolved,
+    }
+
+
+def _openligadb_fallback(*, fixture: Mapping[str, Any]) -> dict[str, Any]:
+    results: dict[str, Any] = {"status": "PARTIAL", "runs": {}, "windows": {}, "errors": []}
+    for run_label in ("RUN1", "RUN2L"):
+        try:
+            run = _openligadb_run(fixture=fixture, run_label=run_label)
+            results["runs"][run_label] = run
+            results["windows"].update(run["windows"])
+        except Exception as exc:
+            results["errors"].append({"run_label": run_label, "reason": str(exc)})
+    results["status"] = "EXECUTED" if len(results["windows"]) == 4 else (
+        "EXECUTED_PARTIAL" if results["windows"] else "UNAVAILABLE")
+    return results
 
 
 def acquire_professional_evidence(*, fixture: Mapping[str, Any],
