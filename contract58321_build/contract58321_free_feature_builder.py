@@ -11,6 +11,7 @@ from typing import Any
 from contract58321_openligadb import (
     fetch_league_matches, resolve_team_names, team_form,
 )
+from contract58321_advanced_math import posterior_predictive_team_diagnostic
 
 
 class FeatureBuildError(ValueError):
@@ -76,6 +77,15 @@ def _metrics(rows: list[dict[str, Any]], *, minimum: int = 5) -> dict[str, Any]:
     }
 
 
+def _posterior_pair(home_rows: list[dict[str, Any]], away_rows: list[dict[str, Any]], seed: int) -> dict[str, Any]:
+    if not home_rows or not away_rows:
+        return {"status": "UNKNOWN_INSUFFICIENT_VERIFIED_SCORING_ROWS", "forecast_release_eligible": False}
+    return posterior_predictive_team_diagnostic(
+        [int(r["goals_for"]) for r in home_rows[:5]],
+        [int(r["goals_for"]) for r in away_rows[:5]],
+        simulations=50000, seed=seed)
+
+
 def build_openligadb_features(home_name: str, away_name: str, league_shortcut: str,
                               season: int, kickoff_utc: str) -> dict[str, Any]:
     kickoff = _utc(kickoff_utc)
@@ -136,6 +146,8 @@ def build_openligadb_features(home_name: str, away_name: str, league_shortcut: s
             "run1_away": _metrics(away_all),
             "run2l_home_home": _metrics(home_home),
             "run2l_away_away": _metrics(away_away),
+            "run1_results_only_posterior_predictive": _posterior_pair(home_all, away_all, 583211),
+            "run2l_results_only_posterior_predictive": _posterior_pair(home_home, away_away, 583212),
         },
         "engine_consumption": {
             "results_baseline_builder": "EXECUTED" if all(len(x) >= 5 for x in
