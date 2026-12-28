@@ -2,9 +2,10 @@ import hashlib
 import os
 import tempfile
 import unittest
+from unittest.mock import patch, Mock
 
 from contract58321_forecast_archive import (
-    ArchiveError, initialize_archive, record_forecasts, settle_forecast,
+    ArchiveError, initialize_archive, record_forecasts, verify_and_settle_forecast,
     get_settled_forecast_records, archive_summary, _connect,
 )
 
@@ -72,14 +73,25 @@ class ForecastArchiveTests(unittest.TestCase):
         self.assertEqual(len(records), 8)
         self.assertEqual(get_settled_forecast_records(db_path=self.db), [])
         chosen = records[0]["forecast_id"]
-        settled = settle_forecast(
-            forecast_id=chosen, actual="1",
-            settled_at_utc="2026-12-30T12:00:00Z",
-            source_id="official-results-001",
-            source_url="https://example.org/results/fixture-test-001",
-            evidence_sha256=digest("verified-source"),
-            db_path=self.db)
-        self.assertEqual(settled["status"], "SETTLEMENT_ARCHIVED")
+        payload = {
+            "matchDateTimeUTC": "2026-12-29T19:30:00Z",
+            "team1": {"teamName": "Home FC"},
+            "team2": {"teamName": "Away FC"},
+            "matchResults": [{"resultTypeID": 2, "resultName": "Endergebnis",
+                              "pointsTeam1": 2, "pointsTeam2": 1, "resultOrderID": 1}],
+        }
+        raw = __import__("json").dumps(payload).encode()
+        response = Mock()
+        response.content = raw
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = payload
+        response.raise_for_status.return_value = None
+        with patch("contract58321_forecast_archive.httpx.get", return_value=response):
+            settled = verify_and_settle_forecast(
+                forecast_id=chosen, source_id="openligadb-123",
+                source_url="https://api.openligadb.de/getmatchdata/123",
+                db_path=self.db)
+        self.assertEqual(settled["status"], "SETTLEMENT_VERIFIED_AND_ARCHIVED")
         rows = get_settled_forecast_records(db_path=self.db)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["forecast_id"], chosen)
@@ -93,24 +105,29 @@ class ForecastArchiveTests(unittest.TestCase):
         records = record_forecasts(
             fixture=self.fixture, manifest=self.manifest,
             execution=self.execution, db_path=self.db)
-        args = dict(
-            forecast_id=records[0]["forecast_id"], actual="X",
-            settled_at_utc="2026-12-30T12:00:00Z",
-            source_id="official-results-002",
-            source_url="https://example.org/results/fixture-test-001",
-            evidence_sha256=digest("source"),
-            db_path=self.db)
-        settle_forecast(**args)
-        with self.assertRaises(Exception):
-            settle_forecast(**args)
+        payload = {
+            "matchDateTimeUTC": "2026-12-29T19:30:00Z",
+            "team1": {"teamName": "Home FC"}, "team2": {"teamName": "Away FC"},
+            "matchResults": [{"resultTypeID": 2, "pointsTeam1": 0, "pointsTeam2": 0}],
+        }
+        response = Mock()
+        response.content = __import__("json").dumps(payload).encode()
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = payload
+        response.raise_for_status.return_value = None
+        args = dict(forecast_id=records[0]["forecast_id"], source_id="openligadb-124",
+                    source_url="https://api.openligadb.de/getmatchdata/124", db_path=self.db)
+        with patch("contract58321_forecast_archive.httpx.get", return_value=response):
+            verify_and_settle_forecast(**args)
+            with self.assertRaises(Exception):
+                verify_and_settle_forecast(**args)
 
-    def test_rejects_unverified_settlement(self):
+    def test_rejects_untrusted_settlement_endpoint(self):
         with self.assertRaises(ArchiveError):
-            settle_forecast(
-                forecast_id="missing", actual="1",
-                settled_at_utc="2026-12-30T12:00:00Z",
-                source_id="", source_url="http://insecure.example",
-                evidence_sha256="bad", db_path=self.db)
+            verify_and_settle_forecast(
+                forecast_id="missing", source_id="source",
+                source_url="http://insecure.example/results",
+                db_path=self.db)
 
     def test_forecast_rows_are_append_only(self):
         records = record_forecasts(
