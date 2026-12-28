@@ -98,6 +98,7 @@ def test_opponent_strength_uses_only_pre_cutoff_rows():
 
 def test_score_state_requires_explicit_complete_event_scores():
     rows = payload()
+    rows["run1_home_all_venue"][0]["events_complete"] = True
     rows["run1_home_all_venue"][0]["events"] = [
         {"minute": 30, "type": "goal", "team_id": "H", "score_home": 1}
     ]
@@ -107,6 +108,9 @@ def test_score_state_requires_explicit_complete_event_scores():
 
 def test_event_timeline_derives_goal_while_trailing_and_equalizer():
     rows = payload()
+    rows["run1_home_all_venue"][0]["goals_for"] = 1
+    rows["run1_home_all_venue"][0]["goals_against"] = 1
+    rows["run1_home_all_venue"][0]["events_complete"] = True
     rows["run1_home_all_venue"][0]["events"] = [
         {"minute": 20, "type": "goal", "team_id": "O1", "score_home": 0, "score_away": 1},
         {"minute": 70, "type": "goal", "team_id": "H", "score_home": 1, "score_away": 1},
