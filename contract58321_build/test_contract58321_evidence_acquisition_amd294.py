@@ -101,6 +101,8 @@ def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
     assert all(v["sample_count"] == 5 for v in result["features"]["windows"].values())
     assert len(set(result["run_independence"]["acquisition_ids"].values())) == 4
     assert result["run_independence"]["run2l_not_derived_from_run1"] is True
+    assert result["api_football_requests_made"] == 84
+    assert result["api_football_request_cost_status"] == "HIGH_COST_NEAR_FREE_DAILY_LIMIT"
     assert result["features"]["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"
     assert result["windows"]["run1_home_all_venue"]["matches"][0]["player_stats"][0]["minutes"] == 90
 
