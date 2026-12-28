@@ -185,6 +185,7 @@ def acquire_multi_provider_match_evidence(
     season: int, pitchapi_match_id: str | None = None,
     statsbomb_competition_id: int | None = None, statsbomb_season_id: int | None = None,
     statsbomb_match_id: int | None = None, timeout_seconds: float = 15.0,
+    api_football_enabled: bool = True,
 ) -> dict[str, Any]:
     if min(api_football_fixture_id, home_team_id, away_team_id, season) <= 0:
         raise ValueError("fixture, team and season IDs must be positive integers")
@@ -197,7 +198,12 @@ def acquire_multi_provider_match_evidence(
         raise ValueError("timeout_seconds must be between 1 and 60")
     started = _now()
     with httpx.Client(timeout=timeout_seconds, follow_redirects=False) as client:
-        api = _api_football(client, api_football_fixture_id, home_team_id, away_team_id, season)
+        api = (_api_football(client, api_football_fixture_id, home_team_id, away_team_id, season)
+               if api_football_enabled else {
+                   "status": "SKIPPED_AFTER_API_FOOTBALL_RATE_LIMIT",
+                   "provider": "API-Football", "data": {}, "field_status": {},
+                   "source_ledger": [],
+               })
         pitch = _pitchapi(client, pitchapi_match_id) if pitchapi_match_id else {
             "status": "NOT_REQUESTED_MATCH_ID_MISSING", "provider": "PitchAPI", "data": {}}
         statsbomb = _statsbomb_open_data(client, statsbomb_competition_id, statsbomb_season_id, statsbomb_match_id) if all(sb_ids) else {
