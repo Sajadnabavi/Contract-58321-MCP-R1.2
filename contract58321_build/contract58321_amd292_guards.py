@@ -187,3 +187,118 @@ def build_forecast_manifest(*, fixture_id: str, kickoff_utc: str, cutoff_utc: st
     }
     digest = sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
     return {**payload, "sha256": digest, "immutability": "CONTENT_ADDRESSED; persist append-only"}
+
+
+
+def _evidenced_rate(metric: Mapping[str, Any], label: str) -> float:
+    """Read a [0,1] pre-match behavioral rate with explicit provenance."""
+    if not isinstance(metric, Mapping):
+        raise AMD292ValidationError(f"{label} evidence is missing")
+    value = _number(metric.get("value"), f"{label}.value")
+    if value > 1:
+        raise AMD292ValidationError(f"{label}.value must be in [0,1]")
+    source = metric.get("source_id")
+    observed_at = metric.get("observed_at")
+    if not isinstance(source, str) or not source.strip():
+        raise AMD292ValidationError(f"{label}.source_id is required")
+    if not isinstance(observed_at, str) or not observed_at.strip():
+        raise AMD292ValidationError(f"{label}.observed_at is required")
+    if metric.get("pre_match") is not True:
+        raise AMD292ValidationError(f"{label} must be pre-match evidence")
+    return value
+
+
+def late_draw_behavior_audit(
+    run: Mapping[str, Any], *,
+    draw_probability_threshold: float = 0.30,
+    draw_acceptance_threshold: float = 0.60,
+    late_break_pressure_threshold: float = 0.20,
+) -> dict[str, Any]:
+    """Audit whether a high-probability draw is likely to be protected late.
+
+    Each team must provide separately sourced pre-match rates:
+    draw_acceptance, late_win_intent, late_goal_creation_hazard and
+    late_goal_concession_hazard. Attacking capacity is deliberately not used
+    as a proxy for late willingness to pursue a win. This is a conservative
+    decision guard, not a calibrated probability model.
+    """
+    p_draw = _number(run.get("draw_probability"), "draw_probability")
+    if p_draw > 1:
+        raise AMD292ValidationError("draw_probability must be in [0,1]")
+    teams = run.get("teams")
+    if not isinstance(teams, Mapping) or set(teams) != {"home", "away"}:
+        return {"status": "BLOCKED_MISSING_LATE_DRAW_EVIDENCE",
+                "release_team_win_as_secondary": False,
+                "reason": "BOTH_HOME_AND_AWAY_BEHAVIOR_REQUIRED",
+                "calibrated_probability_claim": False}
+    parsed: dict[str, dict[str, float]] = {}
+    lineage: dict[str, dict[str, str]] = {}
+    try:
+        for side in ("home", "away"):
+            record = teams[side]
+            if not isinstance(record, Mapping):
+                raise AMD292ValidationError(f"{side} team behavior is missing")
+            parsed[side] = {
+                key: _evidenced_rate(record.get(key), f"{side}.{key}")
+                for key in ("draw_acceptance", "late_win_intent",
+                            "late_goal_creation_hazard", "late_goal_concession_hazard")
+            }
+            lineage[side] = {
+                key: str(record[key]["source_id"])
+                for key in ("draw_acceptance", "late_win_intent",
+                            "late_goal_creation_hazard", "late_goal_concession_hazard")
+            }
+    except (AMD292ValidationError, TypeError, KeyError) as exc:
+        return {"status": "BLOCKED_MISSING_OR_INVALID_LATE_DRAW_EVIDENCE",
+                "release_team_win_as_secondary": False, "reason": str(exc),
+                "calibrated_probability_claim": False}
+
+    home, away = parsed["home"], parsed["away"]
+    home_break = home["late_win_intent"] * home["late_goal_creation_hazard"] * away["late_goal_concession_hazard"]
+    away_break = away["late_win_intent"] * away["late_goal_creation_hazard"] * home["late_goal_concession_hazard"]
+    late_break_pressure = min(1.0, max(home_break, away_break))
+    mutual_draw_acceptance = min(home["draw_acceptance"], away["draw_acceptance"])
+    protects_draw = (
+        p_draw >= draw_probability_threshold
+        and mutual_draw_acceptance >= draw_acceptance_threshold
+        and late_break_pressure <= late_break_pressure_threshold
+    )
+    return {
+        "status": "DRAW_PROTECTED_AGAINST_UNSUPPORTED_TEAM_WIN" if protects_draw
+                  else "LATE_BREAK_PATHWAY_REQUIRES_SEPARATE_RECONCILIATION",
+        "draw_probability_input": p_draw,
+        "mutual_draw_acceptance": mutual_draw_acceptance,
+        "home_late_break_pressure": home_break,
+        "away_late_break_pressure": away_break,
+        "late_break_pressure": late_break_pressure,
+        "release_team_win_as_secondary": not protects_draw,
+        "selection_guard": "PRESERVE_DRAW_AS_SECONDARY" if protects_draw
+                          else "DO_NOT_AUTO_SELECT_TEAM_WIN",
+        "evidence_lineage": lineage,
+        "attacking_strength_used_as_late_win_intent": False,
+        "calibrated_probability_claim": False,
+        "limitations": ["behavioral rates require independently verified historical pre-match features",
+                        "thresholds are conservative guard thresholds, not fitted coefficients",
+                        "Run1 and Run2-L must be audited independently"],
+    }
+
+
+def audit_late_draw_behavior_two_runs(
+    run1: Mapping[str, Any], run2l: Mapping[str, Any], **thresholds: Any
+) -> dict[str, Any]:
+    """Apply late-draw guard independently; never transfer or average run evidence."""
+    first = late_draw_behavior_audit(run1, **thresholds)
+    second = late_draw_behavior_audit(run2l, **thresholds)
+    return {
+        "Run1": first,
+        "Run2-L": second,
+        "runs_independent": True,
+        "probabilities_averaged": False,
+        "team_win_secondary_release_allowed": (
+            first.get("release_team_win_as_secondary") is True
+            and second.get("release_team_win_as_secondary") is True
+            and first.get("status") == "LATE_BREAK_PATHWAY_REQUIRES_SEPARATE_RECONCILIATION"
+            and second.get("status") == "LATE_BREAK_PATHWAY_REQUIRES_SEPARATE_RECONCILIATION"
+        ),
+        "policy": "A team win is never selected merely because both teams have attacking strength.",
+    }
