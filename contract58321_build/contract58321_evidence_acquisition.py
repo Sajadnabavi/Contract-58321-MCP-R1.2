@@ -329,6 +329,35 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
     }
 
 
+def _openligadb_league_rows(snapshot: Mapping[str, Any], cutoff: datetime) -> list[dict[str, Any]]:
+    """Build a pre-cutoff results-only opponent panel from one league-season snapshot."""
+    rows = []
+    for match in snapshot.get("matches", []):
+        if not match.get("finished") or not match.get("full_time_score") or not match.get("kickoff"):
+            continue
+        try:
+            played = _utc(match["kickoff"])
+        except AcquisitionError:
+            continue
+        if played >= cutoff:
+            continue
+        home, away = match.get("home_team") or {}, match.get("away_team") or {}
+        score = match.get("full_time_score") or {}
+        hg, ag = score.get("home"), score.get("away")
+        if home.get("id") is None or away.get("id") is None:
+            continue
+        if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (hg, ag)):
+            continue
+        mid = str(match.get("match_id"))
+        rows.append({
+            "match_utc": played.isoformat(),
+            "home_team_id": str(home["id"]), "away_team_id": str(away["id"]),
+            "home_goals": hg, "away_goals": ag,
+            "source_id": f"openligadb:league-panel:{snapshot.get('league_shortcut')}:{snapshot.get('season')}:{mid}",
+        })
+    return rows
+
+
 def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, Any]:
     league = fixture.get("league_shortcut")
     season = fixture.get("season")
@@ -347,6 +376,7 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
         "run": run_label, "source_url": snapshot["source_url"],
         "retrieved_at_utc": snapshot["retrieved_at_utc"],
     })
+    league_rows = _openligadb_league_rows(snapshot, kickoff)
     selection = {
         "run1_home_all_venue": home_form["all_recent"][:5],
         "run1_away_all_venue": away_form["all_recent"][:5],
@@ -405,6 +435,7 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
         "run_label": run_label, "acquisition_id": acquisition_id,
         "retrieved_at_utc": snapshot["retrieved_at_utc"],
         "source_url": snapshot["source_url"], "windows": windows,
+        "league_rows": league_rows,
         "team_resolution": resolved,
     }
 
@@ -420,6 +451,10 @@ def _openligadb_fallback(*, fixture: Mapping[str, Any]) -> dict[str, Any]:
             results["errors"].append({"run_label": run_label, "reason": str(exc)})
     results["status"] = "EXECUTED" if len(results["windows"]) == 4 else (
         "EXECUTED_PARTIAL" if results["windows"] else "UNAVAILABLE")
+    results["league_rows"] = (
+        results["runs"].get("RUN1", {}).get("league_rows") or
+        results["runs"].get("RUN2L", {}).get("league_rows") or []
+    )
     return results
 
 
