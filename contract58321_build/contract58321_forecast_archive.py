@@ -105,6 +105,7 @@ def initialize_archive(db_path: str | None = None) -> dict:
             engine_output_sha256 TEXT NOT NULL,
             model_revision TEXT NOT NULL,
             evidence_record_ids_json TEXT NOT NULL,
+            settlement_lookup_url TEXT,
             created_at_utc TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_forecast_engine_run_time
@@ -139,6 +140,9 @@ def initialize_archive(db_path: str | None = None) -> dict:
                 SELECT RAISE(ABORT, 'settlements are append-only');
             END;
         """)
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(forecast_records)").fetchall()}
+        if "settlement_lookup_url" not in columns:
+            conn.execute("ALTER TABLE forecast_records ADD COLUMN settlement_lookup_url TEXT")
         count = conn.execute("SELECT COUNT(*) FROM forecast_records").fetchone()[0]
         settled = conn.execute("SELECT COUNT(*) FROM forecast_settlements").fetchone()[0]
     return {
@@ -184,6 +188,13 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     if not re.fullmatch(r"[a-fA-F0-9]{64}", evidence_hash):
         raise ArchiveError("execution must include a SHA-256 evidence manifest fingerprint")
     revision = str(manifest.get("execution_identity") or manifest.get("model_revision") or "UNSPECIFIED")
+    lookup_url = manifest.get("settlement_lookup_url")
+    if not lookup_url:
+        for source in manifest.get("sources", []) if isinstance(manifest.get("sources", []), list) else []:
+            candidate = source.get("url") or source.get("source_url") if isinstance(source, Mapping) else None
+            if isinstance(candidate, str) and candidate.startswith("https://api.openligadb.de/getmatchdata/"):
+                lookup_url = candidate
+                break
     rows = []
     for engine in engine_names:
         output = engines.get(engine)
@@ -215,15 +226,15 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
             rows.append((
                 record_id, created, fixture_id, home, away, kickoff, engine, run,
                 json.dumps(probs, sort_keys=True), evidence_hash, output_hash, revision,
-                json.dumps(sorted(set(str(x) for x in evidence_ids))), created,
+                json.dumps(sorted(set(str(x) for x in evidence_ids))), lookup_url, created,
             ))
     with _db(db_path) as conn:
         conn.executemany("""
             INSERT INTO forecast_records (
                 forecast_id,issued_at_utc,fixture_id,home_team,away_team,kickoff_utc,
                 engine,run,probabilities_json,evidence_manifest_sha256,
-                engine_output_sha256,model_revision,evidence_record_ids_json,created_at_utc
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                engine_output_sha256,model_revision,evidence_record_ids_json,settlement_lookup_url,created_at_utc
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, rows)
     return [{"forecast_id": row[0], "engine": row[6], "run": row[7]} for row in rows]
 
