@@ -102,6 +102,31 @@ class MultiProviderTests(unittest.TestCase):
                 api_football_fixture_id=0, home_team_id=1, away_team_id=2, season=2026)
 
 
+
+    def test_api_football_can_be_skipped_after_quota_exhaustion_while_other_sources_continue(self):
+        class FakeClient:
+            def __init__(self, *args, **kwargs): self.calls = []
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def get(self, url, headers=None, params=None):
+                self.calls.append(url)
+                request = httpx.Request("GET", url)
+                return httpx.Response(200, json={"response": []}, request=request)
+        fake = FakeClient()
+        with patch.dict(os.environ, {"API_FOOTBALL_KEY":"fake-api-key",
+                                     "PITCHAPI_API_KEY":"fake-pitch-key"}, clear=True):
+            with patch("contract58321_multi_provider.httpx.Client", return_value=fake):
+                result = acquire_multi_provider_match_evidence(
+                    api_football_fixture_id=123, home_team_id=1, away_team_id=2,
+                    season=2026, pitchapi_match_id="m_abcdef",
+                    api_football_enabled=False)
+        self.assertEqual(result["providers"]["api_football"]["status"],
+                         "SKIPPED_AFTER_API_FOOTBALL_RATE_LIMIT")
+        self.assertEqual(len(result["providers"]["api_football"]["source_ledger"]), 0)
+        self.assertEqual(len(result["providers"]["pitchapi"]["source_ledger"]), 6)
+        self.assertFalse(any("api-sports.io" in url for url in fake.calls))
+
+
 if __name__ == "__main__":
     unittest.main()
 
