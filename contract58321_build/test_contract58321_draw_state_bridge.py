@@ -111,7 +111,7 @@ def test_bridge_rejects_missing_or_mismatched_evidence_lineage():
 
 def test_bridge_fails_closed_when_either_run_lacks_a_full_registry():
     groups, manifest = _inputs()
-    with pytest.raises(DrawStateError, match="RUN2L draw registry"):
+    with pytest.raises(DrawStateError, match="RUN2L requires its own"):
         build_dual_run_draw_configs(
             kickoff_utc="2026-12-28T20:00:00+00:00", evidence_manifest=manifest,
             run1_registry=_registry("RUN1"), run2l_registry=None,
