@@ -41,7 +41,7 @@ from contract58321_forecast_archive import (
     record_forecasts, verify_and_settle_forecast, ArchiveError,
 )
 
-APP_VERSION = "58321-MCP-0.4.1"
+APP_VERSION = "58321-MCP-0.4.2-AMD302"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
