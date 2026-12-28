@@ -54,6 +54,10 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('contract58321_build_free_match_features', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_multi_provider_match_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_open_matchday_features', [x['name'] for x in r.json()['result']['tools']])
+        matchday_tool = next(x for x in r.json()['result']['tools']
+                             if x['name'] == 'contract58321_acquire_open_matchday_features')
+        self.assertIn('league_code', matchday_tool['inputSchema']['properties'])
+        self.assertIn('anyOf', matchday_tool['inputSchema'])
         self.assertIn('contract58321_analyze_run2l_behavior', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_dual_run_tactical_features', [x['name'] for x in r.json()['result']['tools']])
     def test_health_tool_call(self):
