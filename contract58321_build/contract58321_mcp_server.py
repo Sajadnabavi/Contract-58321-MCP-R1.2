@@ -442,6 +442,44 @@ def _build_acquired_tactical_diagnostics(history: dict) -> dict:
 
 
 
+
+def _safe_professional_acquisition(*, fixture: dict, season: int | None,
+                                   timeout_seconds: float) -> dict:
+    """Convert provider failures into explicit partial evidence, not a global stop."""
+    try:
+        return acquire_professional_evidence(
+            fixture=fixture, season=season, timeout_seconds=timeout_seconds)
+    except Exception as exc:
+        reason = str(exc)[:500]
+        lowered = reason.casefold()
+        rate_limited = any(token in lowered for token in (
+            "429", "rate limit", "request limit", "too many requests", "quota"))
+        return {
+            "contract": "58321", "amendment": "AMD294",
+            "status": "PROFESSIONAL_ACQUISITION_FAILED",
+            "windows": {}, "features": {"status": "UNKNOWN_ACQUISITION_FAILED"},
+            "api_football_rate_limit_detected": rate_limited,
+            "acquisition_error": {
+                "type": type(exc).__name__, "reason": reason,
+            },
+            "release_eligible": False,
+        }
+
+
+def _safe_multi_provider_acquisition(**kwargs) -> dict:
+    """Keep optional match enrichment isolated from historical acquisition."""
+    try:
+        return acquire_multi_provider_match_evidence(**kwargs)
+    except Exception as exc:
+        return {
+            "status": "MULTI_PROVIDER_ENRICHMENT_FAILED",
+            "provider_errors": [{
+                "type": type(exc).__name__, "reason": str(exc)[:500],
+            }],
+            "release_eligible": False,
+        }
+
+
 def _attach_acquired_evidence_diagnostics(history: dict, *, home_team_id: int,
                                           away_team_id: int, kickoff_utc: str,
                                           timezone_name: str = "Europe/Amsterdam",
@@ -623,7 +661,7 @@ async def mcp(request: Request):
                     fixture = discovery["fixture"]
                     season = int((fixture.get("competition") or {}).get("season")
                                  or fixture["kickoff_utc"][:4])
-                    history = acquire_professional_evidence(
+                    history = _safe_professional_acquisition(
                         fixture={
                             "fixture_id": str(fixture["fixture_id"]),
                             "kickoff_utc": fixture["kickoff_utc"],
@@ -649,7 +687,7 @@ async def mcp(request: Request):
                     legacy_history_error = recovery["legacy_independent_history_error"]
                     automated_tactical_diagnostics = recovery["automated_tactical_diagnostics"]
                     history_window_selection = recovery["history_window_selection"]
-                    acquisition = acquire_multi_provider_match_evidence(
+                    acquisition = _safe_multi_provider_acquisition(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
                         away_team_id=int(fixture["away"]["id"]),
@@ -755,7 +793,7 @@ async def mcp(request: Request):
                     }
 
             elif name=="contract58321_acquire_professional_evidence":
-                payload=acquire_professional_evidence(
+                payload=_safe_professional_acquisition(
                     fixture={key: args.get(key) for key in (
                         "fixture_id","kickoff_utc","home_team_id","away_team_id",
                         "home_team_name","away_team_name","league_shortcut","season")},
