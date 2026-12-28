@@ -252,8 +252,15 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 }
             except Exception as primary_error:
                 historical_fallback_attempted = True
-                historical_bundle = fetch_historical_league_seasons(
-                    league_shortcut, season, seasons_back=6, current_snapshot=None)
+                try:
+                    historical_bundle = fetch_historical_league_seasons(
+                        league_shortcut, season, seasons_back=6, current_snapshot=None)
+                except Exception as history_error:
+                    historical_bundle = {"status": "HISTORICAL_ROUTE_FAILED",
+                                          "snapshots": [], "failures": [{
+                                              "type": type(history_error).__name__,
+                                              "reason": str(history_error)[:300]}],
+                                          "seasons_acquired": []}
                 eligible_fallbacks = [x for x in historical_bundle.get("snapshots", [])
                                       if _eligible_snapshot(x, cutoff)]
                 historical_snapshots = eligible_fallbacks
@@ -279,7 +286,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         # snapshot. Even a coincidental timestamp exactly at kickoff-10m is
         # insufficient: it does not attest the stadium timezone, raw snapshot
         # identity, or immutable payload. Never promote it to T-10.
-        t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
+        t10_delta_seconds = abs(retrieved.timestamp() - cutoff) if retrieved is not None else None
         if retrieved is not None and retrieved.timestamp() > cutoff:
             # A late current-season response is not usable. Try previously
             # captured historical snapshots and retain only those acquired by T-10.
@@ -290,8 +297,13 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                     "post-cutoff evidence is ineligible even for a partial forecast"
                 )
             historical_fallback_attempted = True
-            fallback_bundle = fetch_historical_league_seasons(
-                league_shortcut, season, seasons_back=6, current_snapshot=None)
+            try:
+                fallback_bundle = fetch_historical_league_seasons(
+                    league_shortcut, season, seasons_back=6, current_snapshot=None)
+            except Exception as history_error:
+                fallback_bundle = {"status": "HISTORICAL_ROUTE_FAILED", "snapshots": [],
+                                   "failures": [{"type": type(history_error).__name__,
+                                                 "reason": str(history_error)[:300]}]}
             eligible_cached = [x for x in fallback_bundle.get("snapshots", [])
                                if _eligible_snapshot(x, cutoff)]
             if not eligible_cached:
@@ -409,9 +421,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                     and historical_bundle.get("deferred_historical_fallback")):
                 current_snapshot = snapshot
                 historical_fallback_attempted = True
-                historical_bundle = fetch_historical_league_seasons(
-                    league_shortcut, season, seasons_back=6,
-                    current_snapshot=current_snapshot)
+                try:
+                    historical_bundle = fetch_historical_league_seasons(
+                        league_shortcut, season, seasons_back=6,
+                        current_snapshot=current_snapshot)
+                except Exception as history_error:
+                    historical_bundle = {"status": "HISTORICAL_ROUTE_FAILED",
+                                          "snapshots": [], "failures": [{
+                                              "type": type(history_error).__name__,
+                                              "reason": str(history_error)[:300]}],
+                                          "seasons_acquired": []}
                 # A fallback response retrieved after the eligibility cutoff is
                 # excluded. It must not leak post-cutoff evidence into a forecast.
                 eligible_snapshots = []
