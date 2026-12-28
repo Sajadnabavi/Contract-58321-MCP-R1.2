@@ -21,3 +21,19 @@ Selection returns policy ID, normalized vector, absolute gaps, inclusive boundar
 
 ## Acceptance boundary
 Source changes are not production acceptance. Required: unit tests, full existing suite, CI, real evidence packages for both runs, four-engine consumption, chronological calibration fitting/validation, and live runtime verification. Do not claim the prediction is statistically calibrated merely because the selection rule ran.
+
+
+## AMD302 forecast archive
+
+The service now maintains an append-only SQLite archive:
+- Every accepted four-engine execution writes eight probability records: four engines × RUN1/RUN2L.
+- The active AMD257 results-only route writes two records: RUN1 and RUN2L. Each record stores the exact issued probability vector, fixture key, kickoff, model revision, evidence-manifest fingerprint, engine-output fingerprint, and run-specific evidence IDs.
+- The next prediction loads only records with a separately verified settlement, then attempts temperature calibration independently for each engine/run. A minimum of 30 chronological training records plus 10 later holdout records is required per engine/run; both Brier and Log Loss must improve on holdout.
+- Settlements are not caller-entered scores. The settlement tool fetches the JSON directly from an OpenLigaDB `getmatchdata` endpoint, verifies home/away identity and kickoff, requires an explicit final-result record, computes the response SHA-256, and appends the derived 1/X/2 result. Duplicate settlement is rejected.
+- MCP tools: `contract58321_forecast_archive_status` and `contract58321_settle_forecast_result`.
+
+Database path: `/var/data/contract58321_forecast_archive.sqlite3`.
+
+**Important durability boundary:** the Render service is currently on the free plan and no persistent disk is declared here. The archive is operational within the running container but can be lost on restart/redeploy. Do not set `CONTRACT58321_ARCHIVE_DURABLE=1` or claim durable production archiving until a persistent disk or managed database is explicitly provisioned and verified. This patch does not change the service plan or incur storage charges.
+
+The archive schema, source verification, duplicate-settlement guard, and fail-closed calibration feed are covered by `test_contract58321_forecast_archive.py`.
