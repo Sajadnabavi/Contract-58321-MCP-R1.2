@@ -503,7 +503,7 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
     """Build four strictly separate windows; never silently fill absent features."""
     if not isinstance(fixture, Mapping):
         raise EvidenceBrainError("fixture must be an object")
-    cutoff = _dt(fixture.get("kickoff_utc"))
+    cutoff = _dt(fixture.get("evidence_cutoff_utc") or fixture.get("kickoff_utc"))
     if not fixture.get("fixture_id") or not fixture.get("home_team_id") or not fixture.get("away_team_id"):
         raise EvidenceBrainError("fixture identity and both team IDs are required")
     if fixture["home_team_id"] == fixture["away_team_id"]:
