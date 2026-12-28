@@ -288,37 +288,13 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         # identity, or immutable payload. Never promote it to T-10.
         t10_delta_seconds = abs(retrieved.timestamp() - cutoff) if retrieved is not None else None
         if retrieved is not None and retrieved.timestamp() > cutoff:
-            # A late current-season response is not usable. Try previously
-            # captured historical snapshots and retain only those acquired by T-10.
-            late_capture = retrieved.isoformat()
-            if snapshot_override is not None:
-                raise ProviderError(
-                    "OpenLigaDB response completed after the T-10 eligibility cutoff; "
-                    "post-cutoff evidence is ineligible even for a partial forecast"
-                )
-            historical_fallback_attempted = True
-            try:
-                fallback_bundle = fetch_historical_league_seasons(
-                    league_shortcut, season, seasons_back=6, current_snapshot=None)
-            except Exception as history_error:
-                fallback_bundle = {"status": "HISTORICAL_ROUTE_FAILED", "snapshots": [],
-                                   "failures": [{"type": type(history_error).__name__,
-                                                 "reason": str(history_error)[:300]}]}
-            eligible_cached = [x for x in fallback_bundle.get("snapshots", [])
-                               if _eligible_snapshot(x, cutoff)]
-            if not eligible_cached:
-                raise ProviderError(
-                    "OpenLigaDB response completed after the T-10 eligibility cutoff; "
-                    "post-cutoff evidence is ineligible even for a partial forecast"
-                )
-            historical_bundle = fallback_bundle
-            historical_snapshots = eligible_cached
-            historical_bundle["snapshots"] = eligible_cached
-            historical_bundle["status"] = "POST_CUTOFF_DIRECT_REJECTED_HISTORICAL_CACHE_USED"
-            snapshot = next((x for x in eligible_cached
-                             if int(x.get("season", -1)) == int(season)), eligible_cached[-1])
-            retrieved = max(datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
-                            for x in eligible_cached).astimezone(timezone.utc)
+            # A new historical HTTP fetch after T-10 cannot become pre-cutoff
+            # evidence. Reject this capture immediately; only an already stored
+            # immutable pre-cutoff snapshot could be used as cache fallback.
+            raise ProviderError(
+                "OpenLigaDB response completed after the T-10 eligibility cutoff; "
+                "post-cutoff evidence is ineligible even for a partial forecast"
+            )
         if retrieved is not None and not allow_partial_non_t10:
             raise ProviderError(
                 f"OpenLigaDB strict capture window cannot prove an exact stadium-local T-10 snapshot "
