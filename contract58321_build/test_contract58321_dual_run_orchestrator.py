@@ -59,7 +59,9 @@ def bundle(label, run2=False, count=5):
         "evidence_record_ids": record_ids,
         "t10_snapshot": {"snapshot_id": "t10-1", "captured_at": T10,
                          "captured_at_local": "2026-12-26T17:20:00+00:00",
-                         "stadium_timezone": "Europe/London", "payload_sha256": [h("t10")]},
+                         "stadium_timezone": "Europe/London",
+                         "source_ids": [f"src-{label}"],
+                         "payload_sha256": [h(f"raw-{label}")]},
         "samples": {home_key: rows("h", home_venue), away_key: rows("a", away_venue)},
     }
 
@@ -328,6 +330,13 @@ def test_sample_gate_rejects_match_at_or_after_fixture_kickoff():
     b["samples"]["home_recent"][0]["match_utc"] = KICKOFF
     with pytest.raises(DualRunGateError, match="T-10 eligibility cutoff"):
         _sample_gate(b, "RUN1", KICKOFF)
+
+
+def test_t10_snapshot_hashes_must_match_bound_source_payloads():
+    b = bundle("RUN1")
+    b["t10_snapshot"]["payload_sha256"] = [h("unrelated-payload")]
+    with pytest.raises(DualRunGateError, match="do not match"):
+        _validate_t10(b, KICKOFF)
 
 
 def test_t10_requires_correct_stadium_local_offset():
