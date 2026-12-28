@@ -248,7 +248,7 @@ def simulate_event_pathway(model: EventModel) -> dict:
         "qualification":"SOURCED_INPUTS_REQUIRED; NOT_EMPIRICALLY_CALIBRATED"}
 
 
-def select_run1_class(probabilities: Mapping[str, float], tie_band: float = 0.03) -> str:
+def select_run1_class(probabilities: Mapping[str, float], tie_band: float = 0.02) -> str:
     if set(probabilities) != set(CLASSES):
         raise ValueError("complete 1/X/2 vector required")
     vals={c:float(probabilities[c]) for c in CLASSES}
