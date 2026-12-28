@@ -37,7 +37,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.4.0"
+APP_VERSION = "58321-MCP-0.4.1"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -483,7 +483,7 @@ TOOLS=[
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
  { "name":"contract58321_acquire_professional_evidence",
-   "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, score-state/substitution/red-card observations and explicit UNKNOWNs. This tool does not execute the four forecast engines, calibrate coefficients or release predictions.",
+   "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, automatically derived Run1/Run2-L tactical and Run2-L behavioral diagnostics, explicit UNKNOWNs, and an isolated AMD283 recovery path if the professional acquisition misses its four-window target. Does not execute the four forecast engines, calibrate coefficients or release predictions.",
    "inputSchema":{"type":"object","properties":{
      "fixture_id":{"type":"string"},
      "kickoff_utc":{"type":"string"},
@@ -540,10 +540,10 @@ def _health():
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"VALIDATOR_ONLY; AUTOMATED_EXACT_STADIUM_LOCAL_CAPTURE_NOT_IMPLEMENTED",
             "amd288_draw_state_engine_bridge":"REGISTERED; DUAL_RUN; EXACT_MATCH_SOURCE_AND_EVIDENCE_RECORD_LINEAGE; BOTH_CHRONOLOGICAL_REGISTRIES_REQUIRED; NO_RELEASE_AUTHORIZATION",
-            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
+            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED; NOT_NUMERICALLY_BOUND_TO_FORECAST_ENGINE_INPUTS","run2l_behavior_engine":"AUTO_DIAGNOSTIC_ON_ACQUIRED_RUN2L_WINDOWS; DESCRIPTIVE_ONLY_NOT_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"AUTOMATICALLY_INVOKED_AFTER_EVIDENCE_ACQUISITION; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_NUMERIC_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
-            "professional_evidence_brain":"AMD293_DIAGNOSTIC_FEATURE_BUILDER_PLUS_AMD294_PROVIDER_ACQUISITION; FOUR_WINDOWS; API_FOOTBALL_PLUS_OPENLIGADB_FALLBACK; FOUR_ENGINE_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "professional_evidence_brain":"AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS_AND_AMD283_ISOLATED_LAST_RESORT_RECOVERY; FOUR_WINDOWS; NO_WINDOW_BLENDING; FOUR_ENGINE_NUMERIC_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
