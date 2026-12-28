@@ -533,16 +533,38 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "windows": acquired, "fallback": fallback, "release_eligible": False,
         }
 
+    league_rows = fallback.get("league_rows", []) if fallback else []
+    league_snapshot_meta = None
+    if not league_rows and isinstance(fixture.get("league_shortcut"), str) and isinstance(fixture.get("season"), int):
+        try:
+            league_snapshot = fetch_league_matches(fixture["league_shortcut"], fixture["season"])
+            league_rows = _openligadb_league_rows(league_snapshot, kickoff)
+            league_snapshot_meta = {
+                "provider": "OpenLigaDB", "source_url": league_snapshot["source_url"],
+                "retrieved_at_utc": league_snapshot["retrieved_at_utc"],
+                "payload_sha256": _hash(league_snapshot.get("matches", [])),
+                "license": league_snapshot.get("license", "ODbL"),
+            }
+        except Exception as exc:
+            league_snapshot_meta = {"status": "UNAVAILABLE", "reason": str(exc)}
     windows = {key: value.get("matches", []) for key, value in acquired.items()}
     normalized_fixture = {
         "fixture_id": str(fixture.get("fixture_id") or f"{home_resolved}-{away_resolved}-{kickoff.isoformat()}"),
         "kickoff_utc": kickoff.isoformat(),
         "home_team_id": str(home_resolved), "away_team_id": str(away_resolved),
     }
-    features = build_evidence_brain(fixture=normalized_fixture, windows=windows, league_rows=[])
+    features = build_evidence_brain(fixture=normalized_fixture, windows=windows, league_rows=league_rows)
     all_met = all(acquired.get(key, {}).get("sample_count", 0) >= 5 for key in WINDOWS)
     any_rows = any(acquired.get(key, {}).get("sample_count", 0) for key in WINDOWS)
     ledger = [entry for value in acquired.values() for entry in value.get("source_ledger", [])]
+    if league_snapshot_meta and league_snapshot_meta.get("source_url"):
+        ledger.append({
+            "source_id": f"openligadb:league-panel:{fixture.get('league_shortcut')}:{fixture.get('season')}",
+            "provider": "OpenLigaDB", "url": league_snapshot_meta["source_url"],
+            "retrieved_at_utc": league_snapshot_meta["retrieved_at_utc"],
+            "payload_sha256": league_snapshot_meta["payload_sha256"],
+            "license": league_snapshot_meta["license"],
+        })
     return {
         "contract": "58321", "amendment": "AMD294",
         "module": "FOUR_WINDOW_INDEPENDENT_PROVIDER_ACQUISITION",
@@ -550,6 +572,11 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "fixture": normalized_fixture, "windows": acquired,
         "source_ledger": ledger, "fallback": fallback,
+        "league_context": {
+            "status": "VERIFIED_DERIVED_PRE_CUTOFF_RESULTS_PANEL" if league_rows else "UNKNOWN_NO_LEAGUE_PANEL",
+            "rows_used": len(league_rows), "snapshot": league_snapshot_meta,
+            "method": "Current league-season pre-kickoff points-per-match and goal-difference-per-match; descriptive proxy only.",
+        },
         "features": features,
         "run_independence": {
             "status": "FOUR_SEPARATE_HISTORY_WINDOW_REQUESTS_OR_TWO_RUN_SNAPSHOTS",
