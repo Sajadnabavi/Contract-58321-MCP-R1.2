@@ -241,7 +241,9 @@ def late_draw_behavior_audit(
             parsed[side] = {
                 key: _evidenced_rate(record.get(key), f"{side}.{key}")
                 for key in ("draw_acceptance", "late_win_intent",
-                            "late_goal_creation_hazard", "late_goal_concession_hazard")
+                            "late_goal_creation_hazard", "late_goal_concession_hazard",
+                            "lead_possession_retention", "lead_territory_control",
+                            "lead_tempo_control", "lead_opponent_chance_suppression")
             }
             lineage[side] = {
                 key: str(record[key]["source_id"])
@@ -258,6 +260,10 @@ def late_draw_behavior_audit(
     away_break = away["late_win_intent"] * away["late_goal_creation_hazard"] * home["late_goal_concession_hazard"]
     late_break_pressure = min(1.0, max(home_break, away_break))
     mutual_draw_acceptance = min(home["draw_acceptance"], away["draw_acceptance"])
+    control_keys = ("lead_possession_retention", "lead_territory_control",
+                    "lead_tempo_control", "lead_opponent_chance_suppression")
+    home_lead_control = sum(home[key] for key in control_keys) / len(control_keys)
+    away_lead_control = sum(away[key] for key in control_keys) / len(control_keys)
     protects_draw = (
         p_draw >= draw_probability_threshold
         and mutual_draw_acceptance >= draw_acceptance_threshold
@@ -271,6 +277,9 @@ def late_draw_behavior_audit(
         "home_late_break_pressure": home_break,
         "away_late_break_pressure": away_break,
         "late_break_pressure": late_break_pressure,
+        "home_lead_control_index": home_lead_control,
+        "away_lead_control_index": away_lead_control,
+        "lead_control_components": list(control_keys),
         "release_team_win_as_secondary": False,
         "selection_guard": "PRESERVE_DRAW_AS_SECONDARY" if protects_draw
                           else "REQUIRE_LATE_WIN_PATHWAY_RECONCILIATION",
@@ -298,5 +307,5 @@ def audit_late_draw_behavior_two_runs(
         "probabilities_averaged": False,
         "team_win_secondary_release_allowed": False,
         "team_win_requires_reconciliation": True,
-        "policy": "A team win is never selected merely because both teams have attacking strength.",
+        "policy": "A team win is never selected merely because both teams have attacking strength; lead-state control and result management must also be evidenced.",
     }
