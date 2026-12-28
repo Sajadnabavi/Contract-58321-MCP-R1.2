@@ -446,8 +446,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 historical_bundle["seasons_acquired"] = [
                     x.get("season") for x in historical_snapshots]
                 historical_bundle["late_or_invalid_capture_excluded"] = True
-                if not any(int(x.get("season", -1)) == int(season)
-                           for x in historical_snapshots):
+                if current_snapshot is not None and not any(
+                        int(x.get("season", -1)) == int(season)
+                        for x in historical_snapshots):
                     historical_snapshots.append(current_snapshot)
                     historical_bundle["snapshots"] = historical_snapshots
                     historical_bundle["seasons_acquired"] = [
@@ -481,6 +482,18 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "direct_window_counts": {"run1_home": len(h1), "run1_away": len(a1),
                                          "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
             }
+
+    if retrieved is None and provider == "openligadb" and historical_snapshots:
+        eligible_retrievals = []
+        for item in historical_snapshots:
+            try:
+                stamp = datetime.fromisoformat(item["retrieved_at_utc"].replace("Z", "+00:00"))
+                if stamp.tzinfo is not None and stamp.astimezone(timezone.utc).timestamp() <= cutoff:
+                    eligible_retrievals.append(stamp.astimezone(timezone.utc))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if eligible_retrievals:
+            retrieved = max(eligible_retrievals)
 
     if not all((h1, a1, h2, a2)):
         return _unresolved_acquisition_result(
