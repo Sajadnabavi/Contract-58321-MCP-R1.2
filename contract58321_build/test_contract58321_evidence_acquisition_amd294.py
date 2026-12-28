@@ -243,3 +243,42 @@ def test_rate_limit_opens_circuit_and_stops_additional_provider_calls():
     except acquisition.AcquisitionError as exc:
         assert "CIRCUIT_OPEN" in str(exc)
     assert inner.calls == 1
+
+
+def test_captured_openligadb_dataset_runs_real_four_window_pipeline(monkeypatch):
+    from pathlib import Path
+    snapshot_path = Path(__file__).parent / "data" / "openligadb" / "bl1-2026.json"
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    retrievals = {"count": 0}
+
+    def captured_snapshot(league, season):
+        retrievals["count"] += 1
+        copied = dict(snapshot)
+        copied["retrieved_at_utc"] = f"2026-12-28T20:30:{retrievals['count']:02d}+00:00"
+        return copied
+
+    monkeypatch.setenv("API_FOOTBALL_KEY", "")
+    monkeypatch.setattr(acquisition, "fetch_league_matches", captured_snapshot)
+    result = acquisition.acquire_professional_evidence(
+        fixture={
+            "fixture_id": "openligadb-real-snapshot-83282",
+            "kickoff_utc": "2027-01-08T19:30:00Z",
+            "home_team_name": "Borussia Dortmund",
+            "away_team_name": "1. FSV Mainz 05",
+            "league_shortcut": "bl1", "season": 2026,
+        }
+    )
+    assert result["status"] == "EXECUTED"
+    assert retrievals["count"] == 2
+    assert result["run_independence"]["fallback_run_snapshots_separate"] is True
+    assert all(result["windows"][key]["sample_count"] == 5 for key in (
+        "run1_home_all_venue", "run1_away_all_venue",
+        "run2l_home_home", "run2l_away_away",
+    ))
+    assert result["league_context"]["rows_used"] == 126
+    assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["source_id"].startswith(
+        "openligadb:bl1:2026:match:"
+    )
+    assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith(
+        "UNKNOWN"
+    )
