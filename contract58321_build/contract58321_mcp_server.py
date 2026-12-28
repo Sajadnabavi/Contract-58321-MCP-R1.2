@@ -141,10 +141,25 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
 
 
 def _history_windows_target_met(history: dict) -> bool:
-    """True only when all four independent history windows contain five rows."""
+    """Accept only four complete windows with explicit four-acquisition independence."""
+    if not isinstance(history, dict):
+        return False
     windows = history.get("windows") or {}
     independence = history.get("run_independence") or {}
-    if independence.get("run2l_not_derived_from_run1") is not True:
+    modern_proof = isinstance(independence, dict) and (
+        independence.get("run2l_not_derived_from_run1") is True)
+    legacy_ids = {
+        windows.get(key, {}).get("acquisition_id")
+        for key in ("run1_home_all_venue", "run1_away_all_venue",
+                    "run2l_home_home", "run2l_away_away")
+        if isinstance(windows.get(key), dict)
+    }
+    legacy_proof = (
+        history.get("run1_run2l_independence")
+        == "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED"
+        and len(legacy_ids) == 4 and None not in legacy_ids
+    )
+    if not (modern_proof or legacy_proof):
         return False
     required = ("run1_home_all_venue", "run1_away_all_venue",
                 "run2l_home_home", "run2l_away_away")
@@ -337,6 +352,14 @@ def _build_acquired_tactical_diagnostics(history: dict) -> dict:
             item = dict(row)
             if item.get("opponent_team_id") is None:
                 item["opponent_team_id"] = item.get("opponent_id")
+            if item.get("evidence_record_id") is None and item.get("source_id") and item.get("match_id"):
+                # Deterministic record locator derived from the provider source
+                # and match identity; it does not imply missing events exist.
+                item["evidence_record_id"] = f"{item['source_id']}:{item['match_id']}"
+            if item.get("events") is None:
+                item["events"] = []
+            if item.get("events_complete") is not True:
+                item["events_complete"] = False
             # Provider IDs can be JSON integers in event rows and strings in
             # normalized match rows. Canonicalize identity types before joins.
             if item.get("team_id") is not None:
@@ -543,7 +566,33 @@ async def mcp(request: Request):
                         },
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 20)))
-                    automated_tactical_diagnostics = _build_acquired_tactical_diagnostics(history)
+                    history_target_met = _history_windows_target_met(history)
+                    legacy_history_fallback = None
+                    legacy_history_error = None
+                    # Preserve AMD283's original independent acquisition path as
+                    # a non-blended recovery route when the professional brain
+                    # cannot supply four complete windows. Never retry after a
+                    # detected API-Football quota/rate-limit response.
+                    if not history_target_met and not history.get("api_football_rate_limit_detected", False):
+                        try:
+                            legacy_history_fallback = acquire_independent_recent_windows(
+                                home_team_id=int(fixture["home"]["id"]),
+                                away_team_id=int(fixture["away"]["id"]),
+                                kickoff_utc=fixture["kickoff_utc"],
+                                timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                                timeout_seconds=float(args.get("timeout_seconds", 15)))
+                        except Exception as exc:
+                            legacy_history_error = {
+                                "status": "LEGACY_RECOVERY_FAILED",
+                                "error_type": type(exc).__name__,
+                                "reason": str(exc)[:300],
+                            }
+                    legacy_history_target_met = _history_windows_target_met(
+                        legacy_history_fallback or {})
+                    tactical_history = (history if history_target_met
+                                        else legacy_history_fallback
+                                        if legacy_history_target_met else history)
+                    automated_tactical_diagnostics = _build_acquired_tactical_diagnostics(tactical_history)
                     acquisition = acquire_multi_provider_match_evidence(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
@@ -555,7 +604,6 @@ async def mcp(request: Request):
                     # last and is skipped when an earlier source already supplies all four
                     # five-match windows. OpenLigaDB is a results-only alternative, not a
                     # substitute for event/lineup evidence.
-                    history_target_met = _history_windows_target_met(history)
                     embedded_fallback = history.get("fallback")
                     if (history_target_met and isinstance(embedded_fallback, dict)
                             and embedded_fallback.get("status") in {"EXECUTED", "EXECUTED_PARTIAL", "EXECUTED_CACHED_NOT_INDEPENDENT"}):
@@ -633,6 +681,17 @@ async def mcp(request: Request):
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
                         "professional_evidence_brain": history.get("features"),
+                        "legacy_independent_history_fallback": legacy_history_fallback,
+                        "legacy_independent_history_error": legacy_history_error,
+                        "history_window_selection": {
+                            "selected_for_tactical_diagnostics": (
+                                "AMD294_PROFESSIONAL_EVIDENCE" if history_target_met
+                                else "AMD283_LEGACY_INDEPENDENT_RECOVERY" if legacy_history_target_met
+                                else "NO_COMPLETE_FOUR_WINDOW_SOURCE"),
+                            "windows_blended": False,
+                            "professional_windows_retained": True,
+                            "legacy_windows_retained_separately": legacy_history_fallback is not None,
+                        },
                         "automated_tactical_diagnostics": automated_tactical_diagnostics,
                         "openligadb_results_fallback": openligadb_fallback,
                         "historical_reconstruction_fallback": reconstruction,

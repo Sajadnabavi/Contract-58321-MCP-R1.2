@@ -137,6 +137,41 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(result["forecast_effect_status"], "NOT_CONSUMED")
 
 
+    def test_legacy_history_fallback_requires_four_distinct_acquisition_ids(self):
+        keys = ("run1_home_all_venue", "run1_away_all_venue",
+                "run2l_home_home", "run2l_away_away")
+        windows = {key: {"count": 5, "acquisition_id": f"acq-{i}", "matches": []}
+                   for i, key in enumerate(keys)}
+        package = {
+            "windows": windows,
+            "run1_run2l_independence": "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED",
+        }
+        self.assertTrue(_history_windows_target_met(package))
+        windows["run2l_away_away"]["acquisition_id"] = "acq-0"
+        self.assertFalse(_history_windows_target_met(package))
+
+    def test_legacy_score_only_fallback_keeps_tactical_features_partial(self):
+        keys = ("run1_home_all_venue", "run1_away_all_venue",
+                "run2l_home_home", "run2l_away_away")
+        windows = {}
+        for index, key in enumerate(keys):
+            venue = "home" if key in ("run1_home_all_venue", "run2l_home_home") else "away"
+            rows = [{
+                "match_id": f"{key}-{n}",
+                "match_utc": f"2026-12-{20-n:02d}T12:00:00+00:00",
+                "team_id": str(index + 1), "opponent_id": str(index + 10),
+                "venue": venue, "source_id": f"source-{key}",
+                "goals_for": 1, "goals_against": 0,
+            } for n in range(5)]
+            windows[key] = {"count": 5, "matches": rows}
+        package = {"windows": windows,
+                   "run1_run2l_independence": "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED"}
+        result = _build_acquired_tactical_diagnostics(package)
+        self.assertEqual(result["status"], "PARTIAL_EVENT_OR_SCORE_STATE_COVERAGE")
+        self.assertEqual(result["forecast_effect_status"],
+                         "DESCRIPTIVE_ONLY_NOT_NUMERICALLY_CONSUMED")
+        self.assertFalse(result["release_eligible"])
+
     def test_history_target_requires_independent_run2l(self):
         history = {"windows": {
             "run1_home_all_venue": {"sample_count": 5},
