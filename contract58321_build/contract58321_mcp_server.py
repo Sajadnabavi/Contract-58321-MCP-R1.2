@@ -143,6 +143,9 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
 def _history_windows_target_met(history: dict) -> bool:
     """True only when all four independent history windows contain five rows."""
     windows = history.get("windows") or {}
+    independence = history.get("run_independence") or {}
+    if independence.get("run2l_not_derived_from_run1") is not True:
+        return False
     required = ("run1_home_all_venue", "run1_away_all_venue",
                 "run2l_home_home", "run2l_away_away")
     def count(window):
