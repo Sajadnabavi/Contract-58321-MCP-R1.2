@@ -65,6 +65,17 @@ class FakeClient:
                 {"team": {"id": away_id, "name": "Away"}, "coach": {"id": 2, "name": "Coach A"},
                  "formation": "4-2-3-1", "startXI": [], "substitutes": []},
             ], "errors": []})
+        if endpoint == "players":
+            return FakeResponse({"response": [
+                {"team": {"id": home_id}, "players": [
+                    {"player": {"id": 501, "name": "Forward"},
+                     "statistics": [{"games": {"minutes": 90, "position": "F", "rating": "7.4",
+                                                   "captain": False, "substitute": False},
+                                     "shots": {"total": 3, "on": 2},
+                                     "goals": {"total": 1, "assists": 0}}]}
+                ]},
+                {"team": {"id": away_id}, "players": []},
+            ], "errors": []})
         raise AssertionError(endpoint)
 
 
@@ -90,7 +101,7 @@ def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
     assert all(v["sample_count"] == 5 for v in result["features"]["windows"].values())
     assert len(set(result["run_independence"]["acquisition_ids"].values())) == 4
     assert result["run_independence"]["run2l_not_derived_from_run1"] is True
-    assert result["features"]["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"
+    assert result["features"]["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"\n    assert result["windows"]["run1_home_all_venue"]["matches"][0]["player_stats"][0]["minutes"] == 90
 
 
 def test_event_timeline_requires_goal_score_reconciliation():
