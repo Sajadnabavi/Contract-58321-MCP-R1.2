@@ -3,6 +3,9 @@ from contract58321_open_matchday_registry import resolve_open_matchday_folder
 
 def test_requested_lower_league_aliases_resolve_to_published_competition_folders():
     expected = {
+        "eng_third_tier": "ENG_3_league-one",
+        "eng_fourth_tier": "ENG_4_league-two",
+        "eng_fifth_tier": "ENG_5_national-league",
         "ita_serie_c_group_a": "ITA_3_serie-c-group-a",
         "ita_serie_c_group_b": "ITA_3_serie-c-group-b",
         "ita_serie_c_group_c": "ITA_3_serie-c-group-c",
