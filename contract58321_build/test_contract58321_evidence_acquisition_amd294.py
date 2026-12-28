@@ -282,3 +282,32 @@ def test_captured_openligadb_dataset_runs_real_four_window_pipeline(monkeypatch)
     assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith(
         "UNKNOWN"
     )
+
+
+def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeypatch):
+    from pathlib import Path
+    snapshot_path = Path(__file__).parent / "data" / "openligadb" / "bl1-2026.json"
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+
+    def unavailable_live_source(league, season):
+        raise acquisition.httpx.ConnectError("OpenLigaDB offline")
+
+    monkeypatch.setenv("API_FOOTBALL_KEY", "")
+    monkeypatch.setattr(acquisition, "fetch_league_matches", unavailable_live_source)
+    result = acquisition.acquire_professional_evidence(
+        fixture={
+            "fixture_id": "cached-openliga-83282",
+            "kickoff_utc": "2027-01-08T19:30:00Z",
+            "home_team_name": "Borussia Dortmund",
+            "away_team_name": "1. FSV Mainz 05",
+            "league_shortcut": "bl1", "season": 2026,
+        }
+    )
+    assert result["status"] == "EXECUTED_PARTIAL"
+    assert result["run_independence"]["cached_snapshot_replay_used"] is True
+    assert result["run_independence"]["fallback_run_snapshots_separate"] is False
+    assert result["run_independence"]["run2l_not_derived_from_run1"] is False
+    assert all(result["windows"][key]["sample_count"] == 5 for key in (
+        "run1_home_all_venue", "run1_away_all_venue",
+        "run2l_home_home", "run2l_away_away",
+    ))
