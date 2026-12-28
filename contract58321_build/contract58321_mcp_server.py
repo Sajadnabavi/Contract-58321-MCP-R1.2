@@ -146,8 +146,30 @@ def _history_windows_target_met(history: dict) -> bool:
         return False
     windows = history.get("windows") or {}
     independence = history.get("run_independence") or {}
-    modern_proof = isinstance(independence, dict) and (
-        independence.get("run2l_not_derived_from_run1") is True)
+    acquisition_ids = independence.get("acquisition_ids") if isinstance(independence, dict) else {}
+    acquisition_ids = acquisition_ids if isinstance(acquisition_ids, dict) else {}
+    keys = ("run1_home_all_venue", "run1_away_all_venue",
+            "run2l_home_home", "run2l_away_away")
+    run1_ids = {acquisition_ids.get(key) for key in keys[:2]}
+    run2_ids = {acquisition_ids.get(key) for key in keys[2:]}
+    all_ids = run1_ids | run2_ids
+    independence_status = independence.get("status") if isinstance(independence, dict) else None
+    api_four_request_proof = (
+        independence_status == "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
+        and len(all_ids) == 4 and None not in all_ids
+    )
+    fresh_two_run_snapshot_proof = (
+        independence_status == "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
+        and independence.get("fallback_run_snapshots_separate") is True
+        and independence.get("cached_snapshot_replay_used") is False
+        and len(run1_ids) == 1 and len(run2_ids) == 1
+        and None not in all_ids and run1_ids.isdisjoint(run2_ids)
+    )
+    modern_proof = (
+        isinstance(independence, dict)
+        and independence.get("run2l_not_derived_from_run1") is True
+        and (api_four_request_proof or fresh_two_run_snapshot_proof)
+    )
     legacy_ids = {
         windows.get(key, {}).get("acquisition_id")
         for key in ("run1_home_all_venue", "run1_away_all_venue",
