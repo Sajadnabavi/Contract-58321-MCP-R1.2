@@ -189,7 +189,8 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
 
     return {
         "contract": "58321", "module": "OPEN_MATCHDAY_KEYLESS_EVIDENCE_AND_FEATURES",
-        "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5 else "EXECUTED_PARTIAL",
+        "status": "EXECUTED" if all(x >= 5 for x in (len(h10), len(a10), len(h5), len(a5)))
+                  else "EXECUTED_PARTIAL_LOW_SAMPLE",
         "source": "Open-Matchday public daily CSV",
         "source_id": source_id, "source_url": url, "retrieved_at_utc": retrieved,
         "payload_sha256": payload_sha256,
