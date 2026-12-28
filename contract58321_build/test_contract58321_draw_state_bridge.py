@@ -49,7 +49,7 @@ def _registry(run_id):
         "validation_artifact_sha256": "a" * 64,
         "training_end_utc": "2025-01-01T00:00:00+00:00",
         "holdout_start_utc": "2025-01-02T00:00:00+00:00",
-        "holdout_end_utc": "2026-12-01T00:00:00+00:00",
+        "holdout_end_utc": "2025-04-11T00:00:00+00:00",
         "holdout_n": 100, "baseline_brier": 0.34, "model_brier": 0.25,
         "baseline_logloss": 0.916290731874155, "model_logloss": 0.6931471805599453,
     }
