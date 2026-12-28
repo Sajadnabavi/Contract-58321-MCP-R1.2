@@ -84,6 +84,8 @@ def _validate_match(row: Mapping[str, Any], cutoff: datetime) -> None:
     for side_stats in (stats or {}, opp_stats or {}):
         for metric in COUNT_METRICS:
             _number(side_stats.get(metric), metric)
+        if side_stats.get("shots") is not None and side_stats.get("shots_on_target") is not None and side_stats["shots_on_target"] > side_stats["shots"]:
+            raise EvidenceBrainError("shots_on_target cannot exceed shots")
         for metric in RATE_METRICS:
             _number(side_stats.get(metric), metric, high=100)
 
@@ -192,14 +194,15 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
 
 def _row_features(row: Mapping[str, Any], cutoff: datetime,
                   opponent: Mapping[str, float] | None) -> dict[str, Any]:
-    minutes = float(row.get("minutes") or 90)
+    minutes_raw = row.get("minutes")
+    minutes = float(minutes_raw) if isinstance(minutes_raw, (int, float)) and not isinstance(minutes_raw, bool) and minutes_raw > 0 else None
     days = max(0.0, (cutoff - _dt(row["match_utc"])).total_seconds() / 86400)
     weight = math.exp(-math.log(2) * days / 45.0)
     stats, opp_stats = row.get("team_stats") or {}, row.get("opponent_stats") or {}
     rates: dict[str, Any] = {}
     for metric in COUNT_METRICS:
         value = stats.get(metric)
-        rates[f"{metric}_per90"] = None if value is None else round(float(value) * 90 / minutes, 5)
+        rates[f"{metric}_per90"] = None if value is None or minutes is None else round(float(value) * 90 / minutes, 5)
     for metric in RATE_METRICS:
         rates[metric] = _number(stats.get(metric), metric, high=100)
     shots = stats.get("shots")
@@ -220,7 +223,7 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
         "recency_weight_half_life_45d": round(weight, 8),
         "result": "W" if row["goals_for"] > row["goals_against"] else
                   "D" if row["goals_for"] == row["goals_against"] else "L",
-        "goals_for": row["goals_for"], "goals_against": row["goals_against"],
+        "goals_for": row["goals_for"], "goals_against": row["goals_against"], "minutes": minutes,
         "goal_difference": row["goals_for"] - row["goals_against"],
         "team_stats_per90_or_rates": rates,
         "opponent_strength_pre_match": dict(opponent) if opponent else None,
