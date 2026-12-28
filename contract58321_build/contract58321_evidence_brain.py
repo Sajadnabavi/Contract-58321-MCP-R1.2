@@ -1,0 +1,327 @@
+"""AMD293 evidence brain: provenance-first football match analysis.
+
+This module transforms normalized, source-backed match rows into auditable
+process, opponent-context, venue, recency and score-state diagnostics.
+It is deliberately diagnostic-only until chronological calibration qualifies
+coefficients and explicit downstream engine consumers.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import math
+from statistics import mean
+from typing import Any, Mapping, Sequence
+
+WINDOWS = ("run1_home_all_venue", "run1_away_all_venue",
+           "run2l_home_home", "run2l_away_away")
+COUNT_METRICS = (
+    "shots", "shots_on_target", "big_chances", "box_entries",
+    "touches_box", "key_passes", "crosses", "progressive_passes",
+    "pressures", "high_turnovers", "tackles", "interceptions",
+    "blocks", "clearances", "recoveries", "set_piece_shots",
+    "counterattacks", "offsides", "fouls", "corners",
+)
+RATE_METRICS = ("possession_pct", "pass_accuracy_pct", "duel_win_pct")
+
+
+class EvidenceBrainError(ValueError):
+    pass
+
+
+def _dt(value: Any) -> datetime:
+    if not isinstance(value, str):
+        raise EvidenceBrainError("match_utc must be timezone-aware ISO-8601")
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise EvidenceBrainError("invalid match_utc") from exc
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise EvidenceBrainError("naive timestamps are prohibited")
+    return dt.astimezone(timezone.utc)
+
+
+def _digest(value: Any) -> str:
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    return sha256(raw.encode()).hexdigest()
+
+
+def _number(value: Any, name: str, *, low: float = 0,
+            high: float | None = None) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise EvidenceBrainError(f"{name} must be numeric or null")
+    value = float(value)
+    if not math.isfinite(value) or value < low or (high is not None and value > high):
+        raise EvidenceBrainError(f"{name} outside valid range")
+    return value
+
+
+def _validate_match(row: Mapping[str, Any], cutoff: datetime) -> None:
+    required = ("match_id", "match_utc", "team_id", "opponent_id",
+                "source_id", "evidence_record_id", "goals_for", "goals_against")
+    missing = [k for k in required if row.get(k) is None or row.get(k) == ""]
+    if missing:
+        raise EvidenceBrainError(f"missing required match fields: {','.join(missing)}")
+    if _dt(row["match_utc"]) >= cutoff:
+        raise EvidenceBrainError("post-cutoff or kickoff-time match leakage")
+    if row["team_id"] == row["opponent_id"]:
+        raise EvidenceBrainError("team_id and opponent_id must differ")
+    for key in ("goals_for", "goals_against"):
+        value = row[key]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise EvidenceBrainError(f"{key} must be a non-negative integer")
+    if row.get("minutes") is not None:
+        _number(row["minutes"], "minutes", low=1, high=130)
+    stats = row.get("team_stats")
+    opp_stats = row.get("opponent_stats")
+    if stats is not None and not isinstance(stats, Mapping):
+        raise EvidenceBrainError("team_stats must be an object or null")
+    if opp_stats is not None and not isinstance(opp_stats, Mapping):
+        raise EvidenceBrainError("opponent_stats must be an object or null")
+    for side_stats in (stats or {}, opp_stats or {}):
+        for metric in COUNT_METRICS:
+            _number(side_stats.get(metric), metric)
+        for metric in RATE_METRICS:
+            _number(side_stats.get(metric), metric, high=100)
+
+
+def _opponent_strength(league_rows: Sequence[Mapping[str, Any]],
+                       cutoff: datetime) -> dict[str, dict[str, float]]:
+    """Pre-cutoff points-per-match and goal-difference rates; no future leakage."""
+    table: dict[str, dict[str, float]] = {}
+    for row in league_rows:
+        if not isinstance(row, Mapping):
+            raise EvidenceBrainError("league_rows must contain objects")
+        if _dt(row["match_utc"]) >= cutoff:
+            continue
+        hid, aid = str(row["home_team_id"]), str(row["away_team_id"])
+        hg, ag = row.get("home_goals"), row.get("away_goals")
+        if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (hg, ag)):
+            raise EvidenceBrainError("league score rows must contain verified integer goals")
+        for tid in (hid, aid):
+            table.setdefault(tid, {"matches": 0.0, "points": 0.0, "gd": 0.0})
+        table[hid]["matches"] += 1
+        table[aid]["matches"] += 1
+        table[hid]["gd"] += hg - ag
+        table[aid]["gd"] += ag - hg
+        if hg > ag:
+            table[hid]["points"] += 3
+        elif ag > hg:
+            table[aid]["points"] += 3
+        else:
+            table[hid]["points"] += 1
+            table[aid]["points"] += 1
+    return {tid: {"matches": v["matches"],
+                  "points_per_match": v["points"] / v["matches"],
+                  "goal_difference_per_match": v["gd"] / v["matches"]}
+            for tid, v in table.items() if v["matches"]}
+
+
+def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
+    events = row.get("events")
+    if events is None:
+        return {"status": "UNKNOWN_NO_EVENT_TIMELINE", "metrics": None}
+    if not isinstance(events, list):
+        raise EvidenceBrainError("events must be list or null")
+    prev = (0, 0)
+    lead_minutes = 0.0
+    level_minutes = 0.0
+    trailing_minutes = 0.0
+    goals_for_level = goals_for_trailing = goals_against_leading = 0
+    last_minute = 0.0
+    equalizer_events = 0
+    lead_changes = 0
+    for event in sorted(events, key=lambda e: float(e.get("minute", -1))):
+        minute = _number(event.get("minute"), "event.minute", high=130)
+        if minute is None or minute < last_minute:
+            raise EvidenceBrainError("event minutes must be present and nondecreasing")
+        h, a = event.get("score_home"), event.get("score_away")
+        if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a)):
+            raise EvidenceBrainError("each event needs explicit score_home/score_away")
+        duration = minute - last_minute
+        own, opp = (h, a) if row.get("team_is_home", True) else (a, h)
+        if prev[0] > prev[1]:
+            lead_minutes += duration
+        elif prev[0] < prev[1]:
+            trailing_minutes += duration
+        else:
+            level_minutes += duration
+        event_type = str(event.get("type", "")).lower()
+        prior_own, prior_opp = prev
+        if event_type == "goal":
+            scorer = event.get("team_id")
+            if scorer == row["team_id"]:
+                if prior_own < prior_opp:
+                    goals_for_trailing += 1
+                    if own == opp:
+                        equalizer_events += 1
+                elif prior_own == prior_opp:
+                    goals_for_level += 1
+            elif scorer == row["opponent_id"] and prior_own > prior_opp:
+                goals_against_leading += 1
+            if (prior_own - prior_opp) * (own - opp) < 0:
+                lead_changes += 1
+        prev, last_minute = (own, opp), minute
+    if prev[0] > prev[1]:
+        lead_minutes += max(0.0, 90.0 - last_minute)
+    elif prev[0] < prev[1]:
+        trailing_minutes += max(0.0, 90.0 - last_minute)
+    else:
+        level_minutes += max(0.0, 90.0 - last_minute)
+    return {
+        "status": "VERIFIED_DERIVED_FROM_SOURCE_EVENT_TIMELINE",
+        "metrics": {
+            "minutes_leading": round(lead_minutes, 3),
+            "minutes_level": round(level_minutes, 3),
+            "minutes_trailing": round(trailing_minutes, 3),
+            "goals_for_while_level": goals_for_level,
+            "goals_for_while_trailing": goals_for_trailing,
+            "goals_conceded_while_leading": goals_against_leading,
+            "equalizer_goals": equalizer_events,
+            "lead_changes": lead_changes,
+        },
+        "event_count": len(events),
+        "timeline_hash": _digest(events),
+        "limitation": "Score-state exposure is descriptive; intent and causal effects are not inferred.",
+    }
+
+
+def _row_features(row: Mapping[str, Any], cutoff: datetime,
+                  opponent: Mapping[str, float] | None) -> dict[str, Any]:
+    minutes = float(row.get("minutes") or 90)
+    days = max(0.0, (cutoff - _dt(row["match_utc"])).total_seconds() / 86400)
+    weight = math.exp(-math.log(2) * days / 45.0)
+    stats, opp_stats = row.get("team_stats") or {}, row.get("opponent_stats") or {}
+    rates: dict[str, Any] = {}
+    for metric in COUNT_METRICS:
+        value = stats.get(metric)
+        rates[f"{metric}_per90"] = None if value is None else round(float(value) * 90 / minutes, 5)
+    for metric in RATE_METRICS:
+        rates[metric] = _number(stats.get(metric), metric, high=100)
+    shots = stats.get("shots")
+    sot = stats.get("shots_on_target")
+    rates["shot_accuracy_pct"] = (None if shots in (None, 0) or sot is None
+                                  else round(100 * float(sot) / float(shots), 4))
+    rates["shots_per_possession_pct"] = (
+        None if stats.get("possession_pct") in (None, 0) or shots is None else
+        round(float(shots) / (float(stats["possession_pct"]) / 100), 5))
+    return {
+        "match_id": str(row["match_id"]),
+        "match_utc": _dt(row["match_utc"]).isoformat(),
+        "opponent_id": str(row["opponent_id"]),
+        "source_id": str(row["source_id"]),
+        "evidence_record_id": str(row["evidence_record_id"]),
+        "evidence_hash": _digest(row),
+        "recency_days": round(days, 3),
+        "recency_weight_half_life_45d": round(weight, 8),
+        "result": "W" if row["goals_for"] > row["goals_against"] else
+                  "D" if row["goals_for"] == row["goals_against"] else "L",
+        "goals_for": row["goals_for"], "goals_against": row["goals_against"],
+        "goal_difference": row["goals_for"] - row["goals_against"],
+        "team_stats_per90_or_rates": rates,
+        "opponent_strength_pre_match": dict(opponent) if opponent else None,
+        "opponent_strength_status": "VERIFIED_DERIVED" if opponent else "UNKNOWN_NO_LEAGUE_ROWS",
+        "score_state": _state_metrics(row),
+    }
+
+
+def build_evidence_brain(*, fixture: Mapping[str, Any],
+                         windows: Mapping[str, Sequence[Mapping[str, Any]]],
+                         league_rows: Sequence[Mapping[str, Any]] = (),
+                         minimum_matches: int = 5) -> dict[str, Any]:
+    """Build four strictly separate windows; never silently fill absent features."""
+    if not isinstance(fixture, Mapping):
+        raise EvidenceBrainError("fixture must be an object")
+    cutoff = _dt(fixture.get("kickoff_utc"))
+    if not fixture.get("fixture_id") or not fixture.get("home_team_id") or not fixture.get("away_team_id"):
+        raise EvidenceBrainError("fixture identity and both team IDs are required")
+    if fixture["home_team_id"] == fixture["away_team_id"]:
+        raise EvidenceBrainError("home and away IDs must differ")
+    if minimum_matches < 5:
+        raise EvidenceBrainError("minimum_matches cannot be below five")
+    strengths = _opponent_strength(league_rows, cutoff)
+    output: dict[str, Any] = {}
+    for key in WINDOWS:
+        rows = windows.get(key)
+        if rows is None:
+            rows = []
+        if not isinstance(rows, (list, tuple)):
+            raise EvidenceBrainError(f"{key} must be a list")
+        ordered = list(rows)
+        ids = [str(r.get("match_id")) for r in ordered]
+        if len(ids) != len(set(ids)):
+            raise EvidenceBrainError(f"{key} contains duplicate match IDs")
+        for row in ordered:
+            _validate_match(row, cutoff)
+        if ordered != sorted(ordered, key=lambda r: _dt(r["match_utc"]), reverse=True):
+            raise EvidenceBrainError(f"{key} must be newest-first")
+        expected_venue = "home" if key == "run2l_home_home" else "away" if key == "run2l_away_away" else None
+        if expected_venue:
+            wrong = [r for r in ordered if str(r.get("venue", "")).lower() != expected_venue]
+            if wrong:
+                raise EvidenceBrainError(f"{key} contains rows outside {expected_venue} venue")
+        analyzed = []
+        for row in ordered:
+            analyzed.append(_row_features(row, cutoff, strengths.get(str(row["opponent_id"]))))
+        count = len(analyzed)
+        def weighted(metric: str) -> dict[str, Any]:
+            vals = [(r[metric], r["recency_weight_half_life_45d"]) for r in analyzed
+                    if r.get(metric) is not None]
+            if not vals:
+                return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
+            return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
+                    "status": "VERIFIED_DERIVED", "n": len(vals)}
+        output[key] = {
+            "status": "VERIFIED_DERIVED" if count >= minimum_matches else
+                      "PARTIAL_LOW_SAMPLE" if count else "UNKNOWN_NO_VERIFIED_MATCHES",
+            "sample_count": count, "minimum_target": minimum_matches,
+            "sample_target_met": count >= minimum_matches,
+            "matches": analyzed,
+            "weighted_summary": {
+                "goals_for": weighted("goals_for"),
+                "goals_against": weighted("goals_against"),
+                "goal_difference": weighted("goal_difference"),
+            },
+            "missingness": {
+                metric: sum(r["team_stats_per90_or_rates"].get(metric) is None for r in analyzed)
+                for metric in COUNT_METRICS + RATE_METRICS
+            },
+            "source_ids": sorted({r["source_id"] for r in analyzed}),
+            "evidence_record_ids": [r["evidence_record_id"] for r in analyzed],
+            "window_hash": _digest([r["evidence_hash"] for r in analyzed]),
+        }
+    # Distinct windows may legitimately overlap in matches, but the two runs are never merged.
+    return {
+        "contract": "58321", "amendment": "AMD293",
+        "module": "PROVENANCE_FIRST_FOOTBALL_EVIDENCE_BRAIN",
+        "status": "EXECUTED_DIAGNOSTIC_ONLY",
+        "fixture": dict(fixture),
+        "cutoff_utc": cutoff.isoformat(),
+        "opponent_strength_method": "Pre-cutoff league points-per-match and goal-difference-per-match; descriptive proxy, not a fitted rating.",
+        "league_rows_used": sum(_dt(r["match_utc"]) < cutoff for r in league_rows),
+        "windows": output,
+        "run_independence": {
+            "status": "SEPARATE_WINDOW_PAYLOADS_PRESERVED",
+            "warning": "Acquisition independence must be asserted by upstream evidence manifests; this feature builder cannot prove separate retrieval.",
+        },
+        "analysis_boundaries": {
+            "xg_and_chance_quality": "Only present when supplied in source fields; absent values remain null.",
+            "player_role_minutes_fatigue_and_absence": "Requires separate player/lineup evidence; not inferred from team totals.",
+            "coach_tenure_and_tactical_regime": "Requires dated verified coach/formation sources.",
+            "possession_and_pressing": "Derived only when provider supplies corresponding metrics.",
+            "score_state_behavior": "Derived only from complete, source-backed event timelines.",
+            "causal_or_forecast_coefficients": "NOT_FITTED",
+        },
+        "consumer_contract": {
+            "raw_evidence_to_features": "EXECUTED",
+            "source_lineage_and_hashes": "EXECUTED",
+            "four_engine_numeric_consumption": "NOT_EXECUTED",
+            "forecast_effects": "BLOCKED_PENDING_CHRONOLOGICAL_CALIBRATION",
+            "double_chance": "UNCHANGED_FAIL_CLOSED",
+        },
+        "release_eligible": False,
+        "input_hash": _digest({"fixture": fixture, "windows": windows, "league_rows": league_rows}),
+    }
