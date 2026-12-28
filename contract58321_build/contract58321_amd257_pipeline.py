@@ -223,14 +223,10 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             if (historical_bundle_override is None
                     and historical_bundle.get("deferred_historical_fallback")):
                 current_snapshot = snapshot
-                def _reuse_current_season(league_name: str, requested_season: int):
-                    if int(requested_season) == int(season):
-                        return current_snapshot
-                    return fetch_league_matches(league_name, requested_season)
                 historical_fallback_attempted = True
                 historical_bundle = fetch_historical_league_seasons(
                     league_shortcut, season, seasons_back=6,
-                    fetcher=_reuse_current_season)
+                    current_snapshot=current_snapshot)
                 # A fallback response retrieved after the eligibility cutoff is
                 # excluded. It must not leak post-cutoff evidence into a forecast.
                 eligible_snapshots = []
@@ -291,13 +287,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         training_snapshots = list(historical_snapshots)
         if historical_training_fetch and not historical_fallback_attempted:
             current_snapshot = snapshot
-            def _reuse_training_current(league_name: str, requested_season: int):
-                if int(requested_season) == int(season):
-                    return current_snapshot
-                return fetch_league_matches(league_name, requested_season)
             training_bundle = fetch_historical_league_seasons(
                 league_shortcut, season, seasons_back=6,
-                fetcher=_reuse_training_current)
+                current_snapshot=current_snapshot)
             eligible_training_snapshots = []
             for item in training_bundle.get("snapshots", []):
                 stamp = datetime.fromisoformat(item["retrieved_at_utc"].replace("Z", "+00:00"))
@@ -406,6 +398,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "status": (training_bundle or {}).get("status", "NOT_AVAILABLE"),
             "seasons_acquired": (training_bundle or {}).get("seasons_acquired", []),
             "seasons_failed": (training_bundle or {}).get("failures", []),
+            "cache_audit": (training_bundle or {}).get("cache_audit", {}),
             "purpose": "CALIBRATION_TRAINING_ONLY_NOT_FIXTURE_SAMPLE_RECONSTRUCTION",
         },
         "amd269_dna": {
