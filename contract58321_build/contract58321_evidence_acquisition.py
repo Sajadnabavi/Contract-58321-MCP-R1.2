@@ -62,7 +62,7 @@ def _fixture_identity(item: Mapping[str, Any]) -> tuple[str, str, str, str, str,
     goals = item.get("goals") or {}
     home, away = teams.get("home") or {}, teams.get("away") or {}
     status = (fixture.get("status") or {}).get("short")
-    if status not in {"FT", "AET", "PEN"}:
+    if status != "FT":
         return None
     if not fixture.get("id") or not fixture.get("date") or not home.get("id") or not away.get("id"):
         return None
