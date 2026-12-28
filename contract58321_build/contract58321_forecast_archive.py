@@ -403,7 +403,7 @@ def settle_due_forecasts(*, limit: int = 1000, db_path: str | None = None) -> di
         "fixtures_unresolved": len(unresolved),
         "unresolved": unresolved[:50],
         "provider_scope": "OPENLIGADB_ONLY",
-        "trigger": "ON_NEXT_PREDICTION_OR_EXPLICIT_ARCHIVE_CHECK",
+        "trigger": "ON_NEXT_PREDICTION",
     }
 
 
