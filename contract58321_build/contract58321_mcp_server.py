@@ -25,6 +25,7 @@ from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
+from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
 from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_open_matchday_registry import resolve_open_matchday_folder
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
@@ -34,7 +35,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.5"
+APP_VERSION = "58321-MCP-0.3.6"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -270,13 +271,15 @@ def execute_tool(args: dict) -> dict:
 
 TOOLS=[
  { "name":"contract58321_discover_and_acquire_match",
-   "description":"Resolve an upcoming fixture from exact home/away team names using API-Football team search and two independent team-fixture queries, then acquire available fixture, lineup, event, statistics, injury, player and coach evidence. Returns source hashes and field-level UNKNOWN statuses. Requires API_FOOTBALL_KEY and provider coverage. This acquisition tool does NOT execute the four engines, does NOT capture exact T-10, and does NOT release a forecast.",
+   "description":"Resolve an upcoming fixture, acquire four independent API-Football history windows, and optionally run a keyless Open-Matchday historical reconstruction fallback when competition_folder and season_code are supplied. Reconstruction derives only scoreline/W-D-L features from real published rows; it does not invent events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
    "inputSchema":{"type":"object","properties":{
      "home_team_name":{"type":"string","minLength":3},
      "away_team_name":{"type":"string","minLength":3},
      "timezone_name":{"type":"string","default":"Europe/Amsterdam"},
      "days_ahead":{"type":"integer","minimum":1,"maximum":120},
-     "timeout_seconds":{"type":"number","minimum":1,"maximum":60}
+     "timeout_seconds":{"type":"number","minimum":1,"maximum":60},
+     "competition_folder":{"type":"string","minLength":1},
+     "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
  { "name":"contract58321_execute_analyst_packages",
@@ -376,10 +379,24 @@ async def mcp(request: Request):
                         away_team_id=int(fixture["away"]["id"]),
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    reconstruction = None
+                    if args.get("competition_folder") and args.get("season_code"):
+                        reconstruction = reconstruct_history_from_open_matchday(
+                            competition_folder=args["competition_folder"],
+                            season_code=args["season_code"],
+                            home_team_name=args["home_team_name"],
+                            away_team_name=args["away_team_name"],
+                            kickoff_utc=fixture["kickoff_utc"],
+                            home_team_id=int(fixture["home"]["id"]),
+                            away_team_id=int(fixture["away"]["id"]),
+                            timeout_seconds=float(args.get("timeout_seconds", 20)))
                     payload = {
-                        "status": "FIXTURE_DISCOVERED_HISTORY_AND_MATCH_EVIDENCE_ACQUISITION_RETURNED",
+                        "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
+                        "historical_reconstruction_fallback": reconstruction or {
+                            "status": "NOT_REQUESTED",
+                            "reason": "Supply competition_folder and season_code to activate the keyless historical reconstruction fallback."},
                         "match_evidence": acquisition,
                         "four_engine_execution": "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
                         "t_minus_10_capture": "NOT_CAPTURED",
