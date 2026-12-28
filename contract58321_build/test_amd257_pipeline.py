@@ -210,7 +210,7 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100)
-    assert direct_fetch.call_count == 5  # name resolution plus four independent run/team captures
+    assert direct_fetch.call_count == 1  # name resolution snapshot is passed into the isolated run
     historical_fetch.assert_called_once()
     assert got["amd277_historical_reconstruction"]["status"] == "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT"
     assert got["fixture"]["match_id"] == 901
