@@ -154,20 +154,19 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
         h, a = event.get("score_home"), event.get("score_away")
         if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a)):
             raise EvidenceBrainError("each event needs explicit score_home/score_away")
-        delta_home, delta_away = h - prev[0], a - prev[1]
+        is_home = row.get("team_is_home", str(row.get("venue", "")).lower() == "home")
+        own, opp = (h, a) if is_home else (a, h)
+        delta_own, delta_opp = own - prev[0], opp - prev[1]
         event_type_check = str(event.get("type", "")).lower()
-        if delta_home < 0 or delta_away < 0 or delta_home + delta_away > 1:
+        if delta_own < 0 or delta_opp < 0 or delta_own + delta_opp > 1:
             raise EvidenceBrainError("event score progression must be monotonic and increment by at most one goal")
-        if event_type_check == "goal" and delta_home + delta_away != 1:
+        if event_type_check == "goal" and delta_own + delta_opp != 1:
             raise EvidenceBrainError("goal event must increment exactly one team's score")
-        if event_type_check != "goal" and delta_home + delta_away != 0:
+        if event_type_check != "goal" and delta_own + delta_opp != 0:
             raise EvidenceBrainError("non-goal event cannot change the score")
         scorer = str(event.get("team_id"))
         if event_type_check == "goal":
-            expected_scorer = str(row["team_id"]) if (
-                (row.get("team_is_home", str(row.get("venue", "")).lower() == "home") and delta_home == 1) or
-                (not row.get("team_is_home", str(row.get("venue", "")).lower() == "home") and delta_away == 1)
-            ) else str(row["opponent_id"])
+            expected_scorer = str(row["team_id"]) if delta_own == 1 else str(row["opponent_id"])
             if scorer != expected_scorer:
                 raise EvidenceBrainError("goal event team identity does not match score progression")
         duration = minute - last_minute
