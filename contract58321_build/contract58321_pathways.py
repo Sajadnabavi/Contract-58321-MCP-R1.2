@@ -261,4 +261,5 @@ def run2_hard_zero_from_vector(vector: Mapping[str, float], removed_class: str) 
     return {"pre_hard_zero": normalized, "removed_class": removed_class,
             "denominator": denominator, "conditional": conditional,
             "selected": policy["selected"], "selection_policy": policy,
-            "selection_tie_break": "AMD302_INCLUSIVE_2PP_DRAW_RULE"}
+            "selection_tie_break": "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
+            "selection_policy_id": "AMD302_DRAW_SELECTION_2PP_V1"}
