@@ -93,6 +93,16 @@ def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
     hashes = snapshot.get("payload_sha256")
     if not isinstance(hashes, list) or not hashes or any(not HASH_RE.fullmatch(str(x)) for x in hashes):
         raise DualRunGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    source_ids = snapshot.get("source_ids")
+    ledger = bundle.get("source_ledger")
+    if not isinstance(source_ids, list) or not source_ids or len(source_ids) != len(set(source_ids)):
+        raise DualRunGateError("T-10 snapshot must bind one or more unique source IDs")
+    source_map = {str(x.get("source_id")): x for x in ledger if isinstance(x, Mapping)}
+    if not set(source_ids).issubset(source_map):
+        raise DualRunGateError("T-10 snapshot references a source absent from its source ledger")
+    expected_hashes = sorted({str(source_map[sid].get("payload_sha256", "")) for sid in source_ids})
+    if sorted(set(hashes)) != expected_hashes:
+        raise DualRunGateError("T-10 snapshot payload hashes do not match its bound source-ledger payloads")
     return {"snapshot_id": snapshot_id, "captured_at": captured.isoformat(),
             "captured_at_local": str(local_text), "stadium_timezone": timezone_name,
             "payload_sha256": sorted(set(hashes))}
