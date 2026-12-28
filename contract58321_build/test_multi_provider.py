@@ -37,9 +37,31 @@ class MultiProviderTests(unittest.TestCase):
         self.assertEqual(len(result["providers"]["pitchapi"]["source_ledger"]), 6)
         self.assertEqual(len(result["source_ledger"]), 15)
         self.assertTrue(all(x["evidence_class"] == "REAL_PROVIDER_RESPONSE" for x in result["source_ledger"]))
+        self.assertTrue(all(len(x.get("payload_sha256", "")) == 64 for x in result["source_ledger"]))
         self.assertEqual(result["consumer_status"]["four_engine_numeric_consumption"], "NOT_EXECUTED")
         self.assertNotIn("fake-test-key", str(result))
         self.assertNotIn("fake-pitch-key", str(result))
+
+    def test_api_error_envelope_is_not_mislabeled_as_retrieved(self):
+        class ErrorClient:
+            def __init__(self, *args, **kwargs): pass
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def get(self, url, headers=None, params=None):
+                request = httpx.Request("GET", url)
+                if url.endswith("/fixtures"):
+                    return httpx.Response(200, json={"errors": {"token": "invalid"}}, request=request)
+                return httpx.Response(200, json={"response": []}, request=request)
+        with patch.dict(os.environ, {"API_FOOTBALL_KEY":"fake-test-key"}, clear=True):
+            with patch("contract58321_multi_provider.httpx.Client", return_value=ErrorClient()):
+                result = acquire_multi_provider_match_evidence(
+                    api_football_fixture_id=123, home_team_id=1, away_team_id=2,
+                    season=2026)
+        api = result["providers"]["api_football"]
+        self.assertEqual(api["field_status"]["fixture"], "UNAVAILABLE_OR_ERROR")
+        self.assertEqual(api["data"]["fixture"]["reason"], "PROVIDER_RESPONSE_REPORTED_ERRORS")
+        self.assertFalse(any(x["source_id"] == "api-football:fixture:123"
+                             for x in api["source_ledger"]))
 
     def test_statsbomb_open_data_checks_competition_season_identity(self):
         class FakeClient:
