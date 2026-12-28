@@ -276,6 +276,11 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
         else:
             opponent_differential[f"{metric}_per90_difference"] = round(
                 (float(own_value) - float(opponent_value)) * 90 / minutes, 5)
+    own_possession, opponent_possession = stats.get("possession_pct"), opp_stats.get("possession_pct")
+    opponent_differential["possession_pct_difference"] = (
+        round(float(own_possession) - float(opponent_possession), 4)
+        if own_possession is not None and opponent_possession is not None else None
+    )
     return {
         "match_id": str(row["match_id"]),
         "match_utc": _dt(row["match_utc"]).isoformat(),
@@ -550,16 +555,23 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
             return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
                     "status": "VERIFIED_DERIVED", "n": len(vals)}
+        def weighted_differential(metric: str) -> dict[str, Any]:
+            vals = [(r["opponent_process_differential_per90"].get(metric), r["recency_weight_half_life_45d"])
+                    for r in analyzed if r["opponent_process_differential_per90"].get(metric) is not None]
+            if not vals:
+                return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
+            return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
+                    "status": "VERIFIED_DERIVED", "n": len(vals)}
         control_metrics = {
             "possession_pct": weighted_nested("possession_pct"),
-            "shots_per90_difference": weighted_nested("shots_per90"),
-            "xg_per90": weighted_nested("xg_per90"),
-            "key_passes_per90": weighted_nested("key_passes_per90"),
+            "shots_per90_difference": weighted_differential("shots_per90_difference"),
+            "xg_per90_difference": weighted_differential("xg_per90_difference"),
+            "key_passes_per90_difference": weighted_differential("key_passes_per90_difference"),
         }
         score_state_summary = _score_state_rollup(ordered)
         capability_diagnostics = {
             "score_creation": {
-                "status": "VERIFIED_DERIVED" if weighted_nested("shots_per90")["n"] else "UNKNOWN",
+                "status": "VERIFIED_DERIVED" if any(weighted_nested(m)["n"] for m in ("shots_per90", "xg_per90", "big_chances_per90")) else "UNKNOWN",
                 "goals_for_per_match": weighted("goals_for"),
                 "shots_per90": weighted_nested("shots_per90"),
                 "xg_per90": weighted_nested("xg_per90"),
@@ -572,7 +584,7 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 "goals_conceded_per90_while_leading": (score_state_summary.get("rates_per90_state_exposure") or {}).get("goals_conceded_per90_while_leading"),
             },
             "match_control": {
-                "status": "VERIFIED_DERIVED" if control_metrics["possession_pct"]["n"] else "UNKNOWN",
+                "status": "VERIFIED_DERIVED" if any(v["n"] for v in control_metrics.values()) else "UNKNOWN",
                 "team_process_observations": control_metrics,
                 "limitation": "Overall process indicators only; possession/territory while leading remains UNKNOWN without state-linked tracking.",
             },
