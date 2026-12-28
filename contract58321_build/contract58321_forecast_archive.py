@@ -1,0 +1,294 @@
+"""Append-only forecast/result archive for AMD302 chronological calibration.
+
+The archive stores immutable forecast snapshots and separately verified settlements.
+SQLite is used to keep the runtime dependency-free. Durability depends on the DB path
+being backed by persistent storage (Render disk or an external durable volume).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Mapping
+
+CLASSES = ("1", "X", "2")
+ENGINES = (
+    "native_score_core",
+    "scoring_conceding_pathways",
+    "event_player_coach_bench_runtime",
+    "stateful_tactical_mc",
+)
+
+
+class ArchiveError(ValueError):
+    pass
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _aware(value: str, field: str) -> datetime:
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise ArchiveError(f"{field} must be ISO-8601") from exc
+    if dt.tzinfo is None:
+        raise ArchiveError(f"{field} must include timezone")
+    return dt.astimezone(timezone.utc)
+
+
+def _vector(value: Mapping[str, Any]) -> dict[str, float]:
+    if not isinstance(value, Mapping) or set(value) != set(CLASSES):
+        raise ArchiveError("probabilities must contain exactly 1, X, 2")
+    result = {key: float(value[key]) for key in CLASSES}
+    if any(not (0.0 <= item <= 1.0) for item in result.values()):
+        raise ArchiveError("probabilities must be finite values in [0,1]")
+    if any(item != item or item in (float("inf"), float("-inf")) for item in result.values()):
+        raise ArchiveError("probabilities must be finite")
+    if abs(sum(result.values()) - 1.0) > 1e-6:
+        raise ArchiveError("probabilities must sum to one")
+    return result
+
+
+def _connect(db_path: str | None = None) -> sqlite3.Connection:
+    path = db_path or os.getenv(
+        "CONTRACT58321_ARCHIVE_DB_PATH",
+        "/var/data/contract58321_forecast_archive.sqlite3",
+    )
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(target), timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA synchronous=FULL")
+    return conn
+
+
+def initialize_archive(db_path: str | None = None) -> dict:
+    with _connect(db_path) as conn:
+        conn.executescript("""
+        CREATE TABLE IF NOT EXISTS forecast_records (
+            forecast_id TEXT PRIMARY KEY,
+            issued_at_utc TEXT NOT NULL,
+            fixture_id TEXT NOT NULL,
+            home_team TEXT NOT NULL,
+            away_team TEXT NOT NULL,
+            kickoff_utc TEXT NOT NULL,
+            engine TEXT NOT NULL,
+            run TEXT NOT NULL CHECK(run IN ('RUN1','RUN2L')),
+            probabilities_json TEXT NOT NULL,
+            evidence_manifest_sha256 TEXT NOT NULL,
+            engine_output_sha256 TEXT NOT NULL,
+            model_revision TEXT NOT NULL,
+            evidence_record_ids_json TEXT NOT NULL,
+            created_at_utc TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_forecast_engine_run_time
+            ON forecast_records(engine, run, issued_at_utc);
+        CREATE TABLE IF NOT EXISTS forecast_settlements (
+            settlement_id TEXT PRIMARY KEY,
+            forecast_id TEXT NOT NULL UNIQUE REFERENCES forecast_records(forecast_id),
+            actual TEXT NOT NULL CHECK(actual IN ('1','X','2')),
+            settled_at_utc TEXT NOT NULL,
+            source_id TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            evidence_sha256 TEXT NOT NULL,
+            verification_status TEXT NOT NULL CHECK(verification_status='VERIFIED'),
+            created_at_utc TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_settlement_forecast
+            ON forecast_settlements(forecast_id);
+        CREATE TRIGGER IF NOT EXISTS forecast_records_no_update
+            BEFORE UPDATE ON forecast_records BEGIN
+                SELECT RAISE(ABORT, 'forecast records are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS forecast_records_no_delete
+            BEFORE DELETE ON forecast_records BEGIN
+                SELECT RAISE(ABORT, 'forecast records are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS settlements_no_update
+            BEFORE UPDATE ON forecast_settlements BEGIN
+                SELECT RAISE(ABORT, 'settlements are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS settlements_no_delete
+            BEFORE DELETE ON forecast_settlements BEGIN
+                SELECT RAISE(ABORT, 'settlements are append-only');
+            END;
+        """)
+        count = conn.execute("SELECT COUNT(*) FROM forecast_records").fetchone()[0]
+        settled = conn.execute("SELECT COUNT(*) FROM forecast_settlements").fetchone()[0]
+    return {
+        "status": "ARCHIVE_SCHEMA_READY",
+        "forecast_records": count,
+        "verified_settlements": settled,
+        "backend": "SQLITE_APPEND_ONLY",
+        "durability": (
+            "PERSISTENT_STORAGE_DECLARED_BY_OPERATOR"
+            if os.getenv("CONTRACT58321_ARCHIVE_DURABLE") == "1"
+            else "NOT_GUARANTEED_UNTIL_DB_PATH_IS_ON_PERSISTENT_STORAGE"
+        ),
+        "db_path_configured": bool(db_path or os.getenv("CONTRACT58321_ARCHIVE_DB_PATH")),
+    }
+
+
+def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
+                     execution: Mapping[str, Any], db_path: str | None = None) -> list[dict]:
+    engines = execution.get("engines")
+    if not isinstance(engines, Mapping):
+        raise ArchiveError("execution result has no engine outputs")
+    fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or "")
+    home = str(fixture.get("home") or "")
+    away = str(fixture.get("away") or "")
+    kickoff = str(fixture.get("kickoff_utc") or "")
+    if not all((fixture_id, home, away, kickoff)):
+        raise ArchiveError("fixture_id, home, away and kickoff_utc are required for archival")
+    _aware(kickoff, "kickoff_utc")
+    evidence_hash = str(execution.get("evidence_manifest_sha256") or "")
+    if not re.fullmatch(r"[a-fA-F0-9]{64}", evidence_hash):
+        raise ArchiveError("execution must include a SHA-256 evidence manifest fingerprint")
+    revision = str(manifest.get("execution_identity") or manifest.get("model_revision") or "UNSPECIFIED")
+    created = utc_now()
+    rows = []
+    for engine in ENGINES:
+        output = engines.get(engine)
+        if not isinstance(output, Mapping):
+            raise ArchiveError(f"missing engine output: {engine}")
+        for run, key in (("RUN1", "run1"), ("RUN2L", "run2l")):
+            branch = output.get(key)
+            if not isinstance(branch, Mapping):
+                raise ArchiveError(f"{engine} missing {run} output")
+            if engine == "native_score_core":
+                d = branch.get("distribution", {})
+                vector = {"1": d.get("p1"), "X": d.get("px"), "2": d.get("p2")}
+            elif engine == "scoring_conceding_pathways":
+                vector = branch.get("vector")
+            else:
+                vector = branch.get("probabilities")
+            probs = _vector(vector)
+            record_id = str(uuid.uuid4())
+            output_hash = hashlib.sha256(json.dumps(
+                branch, sort_keys=True, separators=(",", ":"), default=str,
+                allow_nan=False).encode("utf-8")).hexdigest()
+            binding = (manifest.get("engine_input_bindings") or {}).get(engine, {})
+            id_key = "run1_evidence_record_ids" if run == "RUN1" else "run2l_evidence_record_ids"
+            evidence_ids = binding.get(id_key, [])
+            if not isinstance(evidence_ids, list) or not evidence_ids:
+                raise ArchiveError(f"{engine} {run} missing evidence record IDs")
+            rows.append((
+                record_id, created, fixture_id, home, away, kickoff, engine, run,
+                json.dumps(probs, sort_keys=True), evidence_hash, output_hash, revision,
+                json.dumps(sorted(set(str(x) for x in evidence_ids))), created,
+            ))
+    with _connect(db_path) as conn:
+        conn.executemany("""
+            INSERT INTO forecast_records (
+                forecast_id,issued_at_utc,fixture_id,home_team,away_team,kickoff_utc,
+                engine,run,probabilities_json,evidence_manifest_sha256,
+                engine_output_sha256,model_revision,evidence_record_ids_json,created_at_utc
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, rows)
+    return [{"forecast_id": row[0], "engine": row[6], "run": row[7]} for row in rows]
+
+
+def settle_forecast(*, forecast_id: str, actual: str, settled_at_utc: str,
+                    source_id: str, source_url: str, evidence_sha256: str,
+                    db_path: str | None = None) -> dict:
+    if actual not in CLASSES:
+        raise ArchiveError("actual must be 1, X, or 2")
+    _aware(settled_at_utc, "settled_at_utc")
+    if not source_id or not source_url.startswith("https://"):
+        raise ArchiveError("verified settlement requires source_id and HTTPS source_url")
+    if not re.fullmatch(r"[a-fA-F0-9]{64}", str(evidence_sha256)):
+        raise ArchiveError("evidence_sha256 must be a SHA-256 digest")
+    settlement_id = str(uuid.uuid4())
+    now = utc_now()
+    with _connect(db_path) as conn:
+        exists = conn.execute(
+            "SELECT forecast_id FROM forecast_records WHERE forecast_id=?",
+            (forecast_id,),
+        ).fetchone()
+        if not exists:
+            raise ArchiveError("unknown forecast_id")
+        conn.execute("""
+            INSERT INTO forecast_settlements (
+                settlement_id,forecast_id,actual,settled_at_utc,source_id,
+                source_url,evidence_sha256,verification_status,created_at_utc
+            ) VALUES (?,?,?,?,?,?,?,'VERIFIED',?)
+        """, (settlement_id, forecast_id, actual, settled_at_utc, source_id,
+              source_url, evidence_sha256, now))
+    return {"status": "SETTLEMENT_ARCHIVED", "settlement_id": settlement_id,
+            "forecast_id": forecast_id, "actual": actual, "verification_status": "VERIFIED"}
+
+
+def get_settled_forecast_records(*, engine: str | None = None, run: str | None = None,
+                                 limit: int = 5000, db_path: str | None = None) -> list[dict]:
+    if limit < 1 or limit > 50000:
+        raise ArchiveError("limit must be in [1,50000]")
+    clauses, params = [], []
+    if engine is not None:
+        if engine not in ENGINES:
+            raise ArchiveError("unknown engine")
+        clauses.append("f.engine=?"); params.append(engine)
+    if run is not None:
+        normalized = run.upper().replace("-", "")
+        if normalized not in ("RUN1", "RUN2L"):
+            raise ArchiveError("run must be RUN1 or RUN2L")
+        clauses.append("f.run=?"); params.append(normalized)
+    where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+    query = f"""
+        SELECT f.forecast_id,f.issued_at_utc,f.engine,f.run,f.probabilities_json,
+               s.actual,s.settled_at_utc,s.source_id,s.source_url,s.evidence_sha256
+        FROM forecast_records f
+        JOIN forecast_settlements s ON s.forecast_id=f.forecast_id
+        {where}
+        ORDER BY f.issued_at_utc ASC LIMIT ?
+    """
+    params.append(limit)
+    with _connect(db_path) as conn:
+        rows = conn.execute(query, params).fetchall()
+    return [{
+        "forecast_id": row["forecast_id"],
+        "issued_at_utc": row["issued_at_utc"],
+        "engine": row["engine"],
+        "run": row["run"],
+        "probabilities": json.loads(row["probabilities_json"]),
+        "actual": row["actual"],
+        "settled_at_utc": row["settled_at_utc"],
+        "settlement_source_id": row["source_id"],
+        "settlement_source_url": row["source_url"],
+        "settlement_evidence_sha256": row["evidence_sha256"],
+    } for row in rows]
+
+
+def archive_summary(db_path: str | None = None) -> dict:
+    initialize_archive(db_path)
+    with _connect(db_path) as conn:
+        forecasts = conn.execute("SELECT COUNT(*) FROM forecast_records").fetchone()[0]
+        settled = conn.execute("SELECT COUNT(*) FROM forecast_settlements").fetchone()[0]
+        per_group = conn.execute("""
+            SELECT f.engine,f.run,COUNT(*) AS forecasts,COUNT(s.forecast_id) AS settled
+            FROM forecast_records f LEFT JOIN forecast_settlements s
+              ON s.forecast_id=f.forecast_id
+            GROUP BY f.engine,f.run ORDER BY f.engine,f.run
+        """).fetchall()
+    return {
+        "status": "ARCHIVE_READY",
+        "forecast_records": forecasts,
+        "verified_settlements": settled,
+        "unsettled_forecasts": forecasts - settled,
+        "groups": [dict(row) for row in per_group],
+        "minimum_per_engine_run_for_calibration": {"training": 30, "holdout": 10},
+        "calibration_ready_groups": sum(1 for row in per_group if row["settled"] >= 40),
+        "durability": (
+            "PERSISTENT_STORAGE_DECLARED_BY_OPERATOR"
+            if os.getenv("CONTRACT58321_ARCHIVE_DURABLE") == "1"
+            else "NOT_GUARANTEED_UNTIL_DB_PATH_IS_ON_PERSISTENT_STORAGE"
+        ),
+    }
