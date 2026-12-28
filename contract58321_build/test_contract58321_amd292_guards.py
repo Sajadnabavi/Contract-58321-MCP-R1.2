@@ -68,6 +68,13 @@ class AMD292GuardTests(unittest.TestCase):
         return {"value": value, "source_id": source,
                 "observed_at": "2026-12-01T12:00:00Z", "pre_match": True}
 
+    @staticmethod
+    def _lead_behavior(value, source):
+        return {"value": value, "source_id": source,
+                "observed_at": "2026-12-01T12:00:00Z", "pre_match": True,
+                "sample_size": 6, "state_context": "while_leading",
+                "standard_error": 0.05}
+
     def _late_draw_run(self, draw_probability=0.42, intent=0.20):
         teams = {}
         for side in ("home", "away"):
@@ -76,10 +83,10 @@ class AMD292GuardTests(unittest.TestCase):
                 "late_win_intent": self._behavior(intent, side + "-intent"),
                 "late_goal_creation_hazard": self._behavior(0.40, side + "-create"),
                 "late_goal_concession_hazard": self._behavior(0.35, side + "-concede"),
-                "lead_possession_retention": self._behavior(0.80, side + "-possession"),
-                "lead_territory_control": self._behavior(0.75, side + "-territory"),
-                "lead_tempo_control": self._behavior(0.70, side + "-tempo"),
-                "lead_opponent_chance_suppression": self._behavior(0.85, side + "-suppression"),
+                "lead_possession_retention": self._lead_behavior(0.80, side + "-possession"),
+                "lead_territory_control": self._lead_behavior(0.75, side + "-territory"),
+                "lead_tempo_control": self._lead_behavior(0.70, side + "-tempo"),
+                "lead_opponent_chance_suppression": self._lead_behavior(0.85, side + "-suppression"),
             }
         return {"draw_probability": draw_probability, "teams": teams}
 
@@ -125,10 +132,29 @@ class AMD292GuardTests(unittest.TestCase):
         result = late_draw_behavior_audit(self._late_draw_run())
         self.assertAlmostEqual(result["home_lead_control_index"], 0.775)
         self.assertAlmostEqual(result["away_lead_control_index"], 0.775)
-        self.assertIn("lead_possession_retention",
-                      result["evidence_lineage"]["home"])
-        self.assertIn("lead_territory_control",
-                      result["evidence_lineage"]["away"])
+        self.assertEqual(result["evidence_lineage"]["home"]["lead_possession_retention"]["source_id"],
+                         "home-possession")
+        self.assertEqual(result["evidence_lineage"]["away"]["lead_territory_control"]["state_context"],
+                         "while_leading")
+        self.assertEqual(result["lead_control_index"]["weights"]["lead_tempo_control"], 0.25)
+        self.assertAlmostEqual(result["lead_control_index"]["home"]["uncertainty_upper_bound"], 0.05)
+        self.assertEqual(result["lead_control_index"]["status"], "CONSUMED_WITH_COMPLETE_LINEAGE")
+
+    def test_missing_lead_control_metadata_blocks_release(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        run = self._late_draw_run()
+        del run["teams"]["away"]["lead_tempo_control"]["sample_size"]
+        result = late_draw_behavior_audit(run)
+        self.assertFalse(result["release_team_win_as_secondary"])
+        self.assertEqual(result["status"], "BLOCKED_MISSING_OR_INVALID_LATE_DRAW_EVIDENCE")
+
+    def test_lead_control_requires_leading_state_context(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        run = self._late_draw_run()
+        run["teams"]["home"]["lead_territory_control"]["state_context"] = "level"
+        result = late_draw_behavior_audit(run)
+        self.assertFalse(result["release_team_win_as_secondary"])
+        self.assertEqual(result["status"], "BLOCKED_MISSING_OR_INVALID_LATE_DRAW_EVIDENCE")
 
     def test_missing_lead_control_blocks_release(self):
         from contract58321_amd292_guards import late_draw_behavior_audit
