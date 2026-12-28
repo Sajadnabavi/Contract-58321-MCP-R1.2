@@ -9,7 +9,10 @@ from contract58321_amd292_guards import (
 class AMD292GuardTests(unittest.TestCase):
     def test_full_space_probabilities_and_coverages(self):
         p = {"1": 0.42, "X": 0.31, "2": 0.27}
-        self.assertEqual(coverage_probabilities(p), {"1X": 0.73, "X2": 0.58, "12": 0.69})
+        coverage = coverage_probabilities(p)
+        self.assertAlmostEqual(coverage["1X"], 0.73)
+        self.assertAlmostEqual(coverage["X2"], 0.58)
+        self.assertAlmostEqual(coverage["12"], 0.69)
         with self.assertRaises(AMD292ValidationError):
             validate_1x2({"1": 0.5, "X": 0.2, "2": 0.2})
 
@@ -58,6 +61,55 @@ class AMD292GuardTests(unittest.TestCase):
         args["evidence_ids"] = {"Run1": ["a", "b"], "Run2-L": ["c", "d"]}
         first, second = build_forecast_manifest(**args), build_forecast_manifest(**args)
         self.assertEqual(first["sha256"], second["sha256"])
+
+
+    @staticmethod
+    def _behavior(value, source):
+        return {"value": value, "source_id": source,
+                "observed_at": "2026-12-01T12:00:00Z", "pre_match": True}
+
+    def _late_draw_run(self, draw_probability=0.42, intent=0.20):
+        teams = {}
+        for side in ("home", "away"):
+            teams[side] = {
+                "draw_acceptance": self._behavior(0.82, side + "-accept"),
+                "late_win_intent": self._behavior(intent, side + "-intent"),
+                "late_goal_creation_hazard": self._behavior(0.40, side + "-create"),
+                "late_goal_concession_hazard": self._behavior(0.35, side + "-concede"),
+            }
+        return {"draw_probability": draw_probability, "teams": teams}
+
+    def test_high_draw_and_mutual_late_acceptance_protects_draw(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        result = late_draw_behavior_audit(self._late_draw_run())
+        self.assertEqual(result["status"], "DRAW_PROTECTED_AGAINST_UNSUPPORTED_TEAM_WIN")
+        self.assertFalse(result["release_team_win_as_secondary"])
+        self.assertEqual(result["selection_guard"], "PRESERVE_DRAW_AS_SECONDARY")
+
+    def test_attacking_capacity_does_not_substitute_for_late_win_intent(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        run = self._late_draw_run(intent=0.10)
+        # Even with strong generic attacking capacity elsewhere, this guard
+        # only consumes the explicitly evidenced late-state variables.
+        result = late_draw_behavior_audit(run)
+        self.assertFalse(result["release_team_win_as_secondary"])
+        self.assertFalse(result["attacking_strength_used_as_late_win_intent"])
+
+    def test_missing_late_behavior_evidence_blocks_team_win_secondary(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        result = late_draw_behavior_audit({"draw_probability": 0.42, "teams": {}})
+        self.assertEqual(result["status"], "BLOCKED_MISSING_LATE_DRAW_EVIDENCE")
+        self.assertFalse(result["release_team_win_as_secondary"])
+
+    def test_run1_and_run2l_late_draw_audited_independently(self):
+        from contract58321_amd292_guards import audit_late_draw_behavior_two_runs
+        run1 = self._late_draw_run()
+        run2 = self._late_draw_run(intent=0.95)
+        result = audit_late_draw_behavior_two_runs(run1, run2)
+        self.assertTrue(result["runs_independent"])
+        self.assertFalse(result["probabilities_averaged"])
+        self.assertEqual(result["Run1"]["status"], "DRAW_PROTECTED_AGAINST_UNSUPPORTED_TEAM_WIN")
+        self.assertNotEqual(result["Run1"]["status"], result["Run2-L"]["status"])
 
 
 if __name__ == "__main__":
