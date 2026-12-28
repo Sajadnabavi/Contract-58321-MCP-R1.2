@@ -19,6 +19,7 @@ from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
+from contract58321_amd292_guards import late_draw_behavior_audit
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -571,6 +572,31 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
     double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
+    # AMD292: a high draw mass must not be discarded in favour of a team win
+    # merely because both teams have attacking capacity. The current results-only
+    # provider path has no complete event-state/late-intent observations, so this
+    # gate deliberately blocks team-win secondary release rather than inventing
+    # draw acceptance or late winning intent. Each run is audited independently.
+    amd292_late_draw_behavior = {
+        "Run1": late_draw_behavior_audit({
+            "draw_probability": pair["run1"]["distribution"]["px"], "teams": {}}),
+        "Run2-L": late_draw_behavior_audit({
+            "draw_probability": pair["run2l"]["distribution"]["px"], "teams": {}}),
+        "runs_independent": True,
+        "probabilities_averaged": False,
+        "team_win_secondary_release_allowed": False,
+        "status": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_ACCEPTANCE_EVIDENCE",
+        "policy": "No team-win secondary is authorized from attacking strength alone; require both teams' independently sourced late-state behavior for each run.",
+        "required_features": [
+            "draw_acceptance", "late_win_intent",
+            "late_goal_creation_hazard", "late_goal_concession_hazard",
+            "score_state_transitions", "substitution_effects",
+        ],
+        "run1_draw_probability": pair["run1"]["distribution"]["px"],
+        "run2l_draw_probability": pair["run2l"]["distribution"]["px"],
+        "consumer": "AMD292 late_draw_behavior_audit; final secondary-selection release guard",
+    }
+
     return {
         "contract": "58321",
         "amendment": "AMD257",
@@ -636,6 +662,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
             "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+            "amd292_late_draw_behavior": amd292_late_draw_behavior,
+            "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_ACCEPTANCE_EVIDENCE",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
         },
         "contract_release_gate": {
