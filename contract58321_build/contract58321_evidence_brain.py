@@ -22,7 +22,13 @@ COUNT_METRICS = (
     "pressures", "high_turnovers", "tackles", "interceptions",
     "blocks", "clearances", "recoveries", "set_piece_shots",
     "counterattacks", "offsides", "fouls", "corners",
+    "shots_inside_box", "shots_outside_box", "big_chances_created",
+    "saves", "passes", "accurate_passes", "accurate_crosses",
+    "dribbles", "dribbles_successful", "duels", "duels_won",
+    "aerial_duels_won", "ground_duels_won", "long_balls",
+    "accurate_long_balls", "through_balls", "passes_final_third",
 )
+FLOAT_METRICS = ("xg",)
 RATE_METRICS = ("possession_pct", "pass_accuracy_pct", "duel_win_pct")
 
 
@@ -86,6 +92,8 @@ def _validate_match(row: Mapping[str, Any], cutoff: datetime) -> None:
             _number(side_stats.get(metric), metric)
         if side_stats.get("shots") is not None and side_stats.get("shots_on_target") is not None and side_stats["shots_on_target"] > side_stats["shots"]:
             raise EvidenceBrainError("shots_on_target cannot exceed shots")
+        for metric in FLOAT_METRICS:
+            _number(side_stats.get(metric), metric)
         for metric in RATE_METRICS:
             _number(side_stats.get(metric), metric, high=100)
 
@@ -203,6 +211,9 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
     for metric in COUNT_METRICS:
         value = stats.get(metric)
         rates[f"{metric}_per90"] = None if value is None or minutes is None else round(float(value) * 90 / minutes, 5)
+    for metric in FLOAT_METRICS:
+        value = stats.get(metric)
+        rates[f"{metric}_per90"] = None if value is None or minutes is None else round(float(value) * 90 / minutes, 5)
     for metric in RATE_METRICS:
         rates[metric] = _number(stats.get(metric), metric, high=100)
     shots = stats.get("shots")
@@ -212,6 +223,14 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
     rates["shots_per_possession_pct"] = (
         None if stats.get("possession_pct") in (None, 0) or shots is None else
         round(float(shots) / (float(stats["possession_pct"]) / 100), 5))
+    opponent_differential = {}
+    for metric in COUNT_METRICS + FLOAT_METRICS:
+        own_value, opponent_value = stats.get(metric), opp_stats.get(metric)
+        if own_value is None or opponent_value is None or minutes is None:
+            opponent_differential[f"{metric}_per90_difference"] = None
+        else:
+            opponent_differential[f"{metric}_per90_difference"] = round(
+                (float(own_value) - float(opponent_value)) * 90 / minutes, 5)
     return {
         "match_id": str(row["match_id"]),
         "match_utc": _dt(row["match_utc"]).isoformat(),
@@ -226,6 +245,7 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
         "goals_for": row["goals_for"], "goals_against": row["goals_against"], "minutes": minutes,
         "goal_difference": row["goals_for"] - row["goals_against"],
         "team_stats_per90_or_rates": rates,
+        "opponent_process_differential_per90": opponent_differential,
         "opponent_strength_pre_match": dict(opponent) if opponent else None,
         "opponent_strength_status": "VERIFIED_DERIVED" if opponent else "UNKNOWN_NO_LEAGUE_ROWS",
         "score_state": _state_metrics(row),
@@ -432,11 +452,11 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 "goals_for": weighted("goals_for"),
                 "goals_against": weighted("goals_against"),
                 "goal_difference": weighted("goal_difference"),
-                "process_per90": {metric: weighted_nested(f"{metric}_per90") for metric in COUNT_METRICS},
+                "process_per90": {metric: weighted_nested(f"{metric}_per90") for metric in COUNT_METRICS + FLOAT_METRICS},
             },
             "missingness": {
                 metric: sum(r["team_stats_per90_or_rates"].get(f"{metric}_per90" if metric in COUNT_METRICS else metric) is None for r in analyzed)
-                for metric in COUNT_METRICS + RATE_METRICS
+                for metric in COUNT_METRICS + FLOAT_METRICS + RATE_METRICS
             },
             "source_ids": sorted({r["source_id"] for r in analyzed}),
             "evidence_record_ids": [r["evidence_record_id"] for r in analyzed],
