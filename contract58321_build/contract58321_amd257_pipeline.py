@@ -129,7 +129,12 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             snapshot = dict(snapshot_override)
             snapshot.setdefault("season", season)
             historical_snapshots = [snapshot]
-            historical_bundle = {"status": "OVERRIDE_SINGLE_SNAPSHOT", "seasons_acquired": [season], "failures": []}
+            historical_bundle = {
+                "status": "OVERRIDE_SINGLE_SNAPSHOT",
+                "seasons_acquired": [season],
+                "failures": [],
+                "deferred_historical_fallback": True,
+            }
         else:
             # First attempt: fetch only the current competition-season snapshot.
             # Older-season acquisition is deliberately deferred until direct
