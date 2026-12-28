@@ -345,7 +345,8 @@ async def mcp(request: Request):
         elif method=="tools/call":
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
-            elif name=="contract58321_execute_match": payload=execute_tool(args)\n            elif name=="contract58321_discover_and_acquire_match":
+            elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_discover_and_acquire_match":
                 discovery = discover_fixture_by_names(
                     args["home_team_name"], args["away_team_name"],
                     timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
