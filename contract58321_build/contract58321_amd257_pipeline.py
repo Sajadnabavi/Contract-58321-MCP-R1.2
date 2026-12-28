@@ -742,11 +742,19 @@ import hashlib as _amd302_hashlib
 import json as _amd302_json
 
 
-def _amd302_probabilities(branch: dict) -> dict:
+def _amd302_probabilities(branch: dict) -> dict | None:
     distribution = branch.get("distribution", {})
-    return {"1": float(distribution["p1"]),
-            "X": float(distribution["px"]),
-            "2": float(distribution["p2"])}
+    if not isinstance(distribution, dict) or not all(k in distribution for k in ("p1", "px", "p2")):
+        return None
+    try:
+        vector = {"1": float(distribution["p1"]),
+                  "X": float(distribution["px"]),
+                  "2": float(distribution["p2"])}
+    except (TypeError, ValueError):
+        return None
+    if any(not (0.0 <= value <= 1.0) for value in vector.values()) or abs(sum(vector.values()) - 1.0) > 1e-6:
+        return None
+    return vector
 
 
 def _amd302_archive_ids(rows) -> list[str]:
@@ -772,6 +780,14 @@ def run_pipeline(*args, **kwargs):
 
     raw1 = _amd302_probabilities(pair["run1"])
     raw2 = _amd302_probabilities(pair["run2l"])
+    if raw1 is None or raw2 is None:
+        result["amd302_calibration"] = {
+            "status": "NOT_APPLICABLE_NO_COMPLETE_THREE_CLASS_VECTORS",
+            "calibration_attempted": False,
+            "forecast_archive": "NOT_WRITTEN",
+            "reason": "The execution returned no complete 1/X/2 probability vectors.",
+        }
+        return result
     calibration1 = {"status": "NOT_STATISTICALLY_CALIBRATED",
                     "probabilities": raw1, "raw_probabilities_preserved": True}
     calibration2 = {"status": "NOT_STATISTICALLY_CALIBRATED",
