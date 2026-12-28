@@ -19,6 +19,7 @@ from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
+from contract58321_amd292_guards import late_draw_behavior_audit
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -571,6 +572,54 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
     double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
+    # AMD292: a high draw mass must not be discarded in favour of a team win
+    # merely because both teams have attacking capacity. The current results-only
+    # provider path has no complete event-state/late-intent observations, so this
+    # gate deliberately blocks team-win secondary release rather than inventing
+    # draw acceptance or late winning intent. Each run is audited independently.
+    def _amd292_late_draw_audit(run_key: str) -> dict[str, Any]:
+        run_output = pair.get(run_key, {})
+        distribution = run_output.get("distribution", {}) if isinstance(run_output, dict) else {}
+        draw_probability = distribution.get("px") if isinstance(distribution, dict) else None
+        if draw_probability is None:
+            return {
+                "status": "BLOCKED_DRAW_PROBABILITY_UNAVAILABLE",
+                "release_team_win_as_secondary": False,
+                "draw_probability": None,
+                "calibrated_probability_claim": False,
+            }
+        return late_draw_behavior_audit({"draw_probability": draw_probability, "teams": {}})
+
+    run1_draw_probability = (
+        pair.get("run1", {}).get("distribution", {}).get("px")
+        if isinstance(pair.get("run1"), dict) and isinstance(pair.get("run1", {}).get("distribution"), dict)
+        else None
+    )
+    run2l_draw_probability = (
+        pair.get("run2l", {}).get("distribution", {}).get("px")
+        if isinstance(pair.get("run2l"), dict) and isinstance(pair.get("run2l", {}).get("distribution"), dict)
+        else None
+    )
+    amd292_late_draw_behavior = {
+        "Run1": _amd292_late_draw_audit("run1"),
+        "Run2-L": _amd292_late_draw_audit("run2l"),
+        "runs_independent": True,
+        "probabilities_averaged": False,
+        "team_win_secondary_release_allowed": False,
+        "status": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_AND_LEAD_CONTROL_EVIDENCE",
+        "policy": "No team-win secondary is authorized from attacking strength alone; require both teams' independently sourced late-state behavior for each run.",
+        "required_features": [
+            "draw_acceptance", "late_win_intent",
+            "late_goal_creation_hazard", "late_goal_concession_hazard",
+            "lead_possession_retention", "lead_territory_control",
+            "lead_tempo_control", "lead_opponent_chance_suppression",
+            "score_state_transitions", "substitution_effects",
+        ],
+        "run1_draw_probability": run1_draw_probability,
+        "run2l_draw_probability": run2l_draw_probability,
+        "consumer": "AMD292 late_draw_behavior_audit; final secondary-selection release guard",
+    }
+
     return {
         "contract": "58321",
         "amendment": "AMD257",
@@ -636,6 +685,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
             "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+            "amd292_late_draw_behavior": amd292_late_draw_behavior,
+            "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_AND_LEAD_CONTROL_EVIDENCE",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
         },
         "contract_release_gate": {
