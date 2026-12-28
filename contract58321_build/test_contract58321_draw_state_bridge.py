@@ -95,6 +95,8 @@ def test_bridge_builds_two_independent_configs_only_after_validated_registries()
         got["run1"]["registry_fingerprint"] != got["run2l"]["registry_fingerprint"])
     assert got["run1"]["numeric_effect_applied"] is True
     assert got["run2l"]["numeric_effect_applied"] is True
+    assert got["independence_audit"]["team_feature_packages_separate"] is True
+    assert got["independence_audit"]["run2l_venue_scopes_verified"] == {"home": True, "away": True}
 
 
 def test_bridge_rejects_missing_or_mismatched_evidence_lineage():
