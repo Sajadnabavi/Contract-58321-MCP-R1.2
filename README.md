@@ -94,3 +94,17 @@ The existing Render handoff workflow has also been changed so the native OpenLig
 The normative additive contract is registered at `contract58321_build/AMD271_DRAW_CLASS_WEIGHTING_AND_DUAL_RUN_PATHWAY.md`. Every future fixture prediction MUST independently reconstruct and numerically consume the full draw pathways in Run1 and clean-room Run2-L: draw persistence, equalizer access and conversion, lead protection, draw recovery, late equalizer hazard, score-state transitions, and the complete k-k draw-score distribution. Run2-L must rebuild its evidence, features, parameters, priors, RNG and execution identity after Run1 Freeze; it cannot inherit Run1 draw weights or intermediate state. No arbitrary draw multiplier or forced draw is permitted. Evidence, sample size, uncertainty, source lineage, engine consumption, sensitivity, and chronological calibration must be reported. Existing AMD249 and all earlier/later gates remain mandatory; missing evidence/calibration means NOT EXECUTED / UNKNOWN and no qualified Double Chance release.
 
 **Status: NORMATIVE AMENDMENT REGISTERED; RUNTIME IMPLEMENTATION / NUMERICAL CONSUMPTION / CALIBRATION NOT YET VERIFIED.** Registration does not claim that production code or a real fixture has passed AMD271.
+
+
+## AMD302 — Automatic chronological calibration and inclusive 2pp draw selection
+
+The additive contract is registered at `contract58321_build/AMD302_AUTOMATIC_CALIBRATION_AND_DRAW_SELECTION.md`.
+
+- All four engine branches now audit Run1 and Run2-L with the same automatic selection policy.
+- If `abs(P(1)-P(X)) <= 0.02` OR `abs(P(2)-P(X)) <= 0.02`, X is selected; the boundary is inclusive.
+- If `abs(P(1)-P(2)) <= 0.02`, X is selected only when a separately evidenced draw-pathway support flag is supplied.
+- Run2-L reapplies the X-vs-surviving-win gate after Run1 Hard-Zero. A removed class cannot be restored.
+- Statistical probability calibration uses only settled historical forecast records passed in `evidence_manifest.settled_forecast_records`. Records must include `forecast_id`, `issued_at_utc`, `engine`, `run` (RUN1 or RUN2L), `probabilities`, and `actual`. At least 30 earlier training records and 10 later holdout records are required per engine/run. Temperature scaling is fit on the earlier records and accepted only if BOTH multiclass Brier score and Log Loss improve on the later chronological holdout.
+- Missing/insufficient records, invalid records, or failed holdout tests preserve raw probabilities and report NOT_STATISTICALLY_CALIBRATED / REJECTED. Match results alone are not prior forecast records and cannot be substituted for them.
+
+**Status: SOURCE IMPLEMENTED ON AMD302 BRANCH; CI, full-suite, and live Runtime acceptance pending.** AMD257 remains a results-only partial route and explicitly reports when no settled forecast archive is available.
