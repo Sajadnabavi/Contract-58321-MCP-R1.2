@@ -19,7 +19,9 @@ accepted; AET/PEN are excluded, and 90-minute full-time score is preferred.
 If API-Football is not configured or a window has fewer than five matches, the
 adapter can make two separate OpenLigaDB season-snapshot acquisitions: one for
 Run1 and one fresh acquisition for Run2-L. The two runs are filtered from their
-own respective snapshots. OpenLigaDB is a community-maintained, results-only
+own respective snapshots. If OpenLigaDB is offline, a provenance-checked committed
+snapshot may be replayed for results resilience; that replay is explicitly marked
+CACHED and cannot qualify Run1/Run2-L independence or a complete execution. OpenLigaDB is a community-maintained, results-only
 fallback, not an independent event/statistics provider. When provider windows
 compete, one source is selected for the five-match model window by verified
 sample count (API-Football wins ties); the non-selected provider payload and
