@@ -136,9 +136,13 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
             goals_seen += 1
         tm = event.get("time") or {}
         minute = int(tm.get("elapsed") or 0) + int(tm.get("extra") or 0)
+        player = event.get("player") or {}
+        assist = event.get("assist") or {}
         out.append({
             "minute": minute, "type": "goal" if is_goal else kind,
             "team_id": tid, "detail": detail,
+            "player_id": player.get("id"), "player_name": player.get("name"),
+            "assist_id": assist.get("id"), "assist_name": assist.get("name"),
             "score_home": score[str(home_id)], "score_away": score[str(away_id)],
         })
     complete = goals_seen == final_home + final_away and (
