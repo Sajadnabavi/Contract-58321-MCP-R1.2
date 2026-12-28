@@ -65,6 +65,9 @@ is performed. The API key is read from `API_FOOTBALL_KEY`; never commit it.
 - CI uses mocked HTTP responses; it does not prove live provider access or
   coverage for an arbitrary league/fixture.
 - Free API quotas and season coverage may prevent full enrichment.
+- A pre-cutoff OpenLigaDB league-season panel supplies a descriptive opponent-
+  strength proxy (points per match and goal difference per match) when available.
+  It is not a fitted Elo/SPI model and remains limited by community coverage.
 - API-Football and OpenLigaDB do not guarantee xG, pressure, territory, box
   entries, fatigue, injuries or coach tenure for every competition.
 - OpenLigaDB supplies results/fixtures, not event timelines or player stats.
