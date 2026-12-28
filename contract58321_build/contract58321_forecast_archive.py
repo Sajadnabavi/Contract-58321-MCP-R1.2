@@ -190,8 +190,11 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     revision = str(manifest.get("execution_identity") or manifest.get("model_revision") or "UNSPECIFIED")
     lookup_url = manifest.get("settlement_lookup_url")
     if not lookup_url:
-        for source in manifest.get("sources", []) if isinstance(manifest.get("sources", []), list) else []:
-            candidate = source.get("url") or source.get("source_url") if isinstance(source, Mapping) else None
+        source_rows = manifest.get("sources", [])
+        if not isinstance(source_rows, list):
+            source_rows = []
+        for source in source_rows:
+            candidate = (source.get("url") or source.get("source_url")) if isinstance(source, Mapping) else None
             if isinstance(candidate, str) and candidate.startswith("https://api.openligadb.de/getmatchdata/"):
                 lookup_url = candidate
                 break
@@ -333,6 +336,74 @@ def verify_and_settle_forecast(*, forecast_id: str, source_id: str,
         "provider": "OpenLigaDB",
         "source_url": source_url,
         "evidence_sha256": evidence_sha256,
+    }
+
+
+def settle_due_forecasts(*, limit: int = 1000, db_path: str | None = None) -> dict:
+    """Automatically settle overdue archived fixtures from their captured OpenLigaDB source URL.
+
+    One provider response is fetched per fixture and reused for every engine/run
+    record belonging to that same fixture. Unsupported providers remain pending.
+    """
+    initialize_archive(db_path)
+    if limit < 1 or limit > 10000:
+        raise ArchiveError("limit must be in [1,10000]")
+    now = utc_now()
+    with _db(db_path) as conn:
+        rows = conn.execute("""
+            SELECT f.forecast_id,f.fixture_id,f.home_team,f.away_team,
+                   f.kickoff_utc,f.settlement_lookup_url
+            FROM forecast_records f
+            LEFT JOIN forecast_settlements s ON s.forecast_id=f.forecast_id
+            WHERE s.forecast_id IS NULL
+              AND f.kickoff_utc < ?
+              AND f.settlement_lookup_url LIKE 'https://api.openligadb.de/getmatchdata/%'
+            ORDER BY f.kickoff_utc ASC,f.issued_at_utc ASC
+            LIMIT ?
+        """, (now, limit)).fetchall()
+    groups = {}
+    for row in rows:
+        key = (row["fixture_id"], row["settlement_lookup_url"])
+        groups.setdefault(key, []).append(row)
+    settled_records = 0
+    unresolved = []
+    for (fixture_id, source_url), fixture_rows in groups.items():
+        first = fixture_rows[0]
+        source_id = "auto-openligadb:" + hashlib.sha256(source_url.encode("utf-8")).hexdigest()[:20]
+        try:
+            verified = verify_and_settle_forecast(
+                forecast_id=first["forecast_id"], source_id=source_id,
+                source_url=source_url, db_path=db_path)
+            settled_records += 1
+            if len(fixture_rows) > 1:
+                settled_at = verified.get("settled_at_utc") or utc_now()
+                with _db(db_path) as conn:
+                    for row in fixture_rows[1:]:
+                        conn.execute("""
+                            INSERT INTO forecast_settlements (
+                                settlement_id,forecast_id,actual,settled_at_utc,source_id,
+                                source_url,evidence_sha256,verification_status,created_at_utc
+                            ) VALUES (?,?,?,?,?,?,?,'VERIFIED',?)
+                        """, (str(uuid.uuid4()), row["forecast_id"], verified["actual"],
+                              settled_at, source_id, source_url, verified["evidence_sha256"],
+                              settled_at))
+                settled_records += len(fixture_rows) - 1
+        except Exception as exc:
+            unresolved.append({
+                "fixture_id": fixture_id,
+                "source_url": source_url,
+                "forecast_records_pending": len(fixture_rows),
+                "reason": type(exc).__name__,
+            })
+    return {
+        "status": "AUTO_SETTLEMENT_ATTEMPTED",
+        "overdue_records_scanned": len(rows),
+        "fixtures_checked": len(groups),
+        "forecast_records_settled": settled_records,
+        "fixtures_unresolved": len(unresolved),
+        "unresolved": unresolved[:50],
+        "provider_scope": "OPENLIGADB_ONLY",
+        "trigger": "ON_NEXT_PREDICTION_OR_EXPLICIT_ARCHIVE_CHECK",
     }
 
 
