@@ -1,7 +1,7 @@
 import unittest, os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
-from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met
+from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics
 
 class MCPBridgeTests(unittest.TestCase):
     def setUp(self):
@@ -99,6 +99,43 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertFalse(result["release_eligible"])
         self.assertEqual(result["features"]["windows"]["run1_home_all_venue"]["status"],
                          "UNKNOWN_NO_VERIFIED_MATCHES")
+
+
+    def test_acquired_results_only_windows_do_not_fabricate_tactical_or_behavioral_features(self):
+        def rows(prefix, team, opponent, venue):
+            return [{
+                "match_id": f"{prefix}-{i}",
+                "match_utc": f"2026-12-{20-i:02d}T12:00:00Z",
+                "team_id": str(team), "opponent_id": str(opponent),
+                "venue": venue, "source_id": f"src-{prefix}-{i}",
+                "evidence_record_id": f"ev-{prefix}-{i}",
+                "events": None, "events_complete": False,
+            } for i in range(5)]
+        history = {"windows": {
+            "run1_home_all_venue": {"matches": rows("r1h", 1, 2, "away")},
+            "run1_away_all_venue": {"matches": rows("r1a", 2, 1, "home")},
+            "run2l_home_home": {"matches": rows("r2h", 1, 2, "home")},
+            "run2l_away_away": {"matches": rows("r2a", 2, 1, "away")},
+        }}
+        result = _build_acquired_tactical_diagnostics(history)
+        self.assertEqual(result["status"], "PARTIAL_EVENT_OR_SCORE_STATE_COVERAGE")
+        self.assertEqual(result["window_counts"]["run2l_home_home"], 5)
+        self.assertEqual(result["forecast_effect_status"],
+                         "DESCRIPTIVE_ONLY_NOT_NUMERICALLY_CONSUMED")
+        self.assertFalse(result["release_eligible"])
+        self.assertEqual(result["run2l_behavior"]["status"], "PARTIAL_EVENT_COVERAGE")
+
+    def test_acquired_tactical_diagnostics_rejects_missing_windows_without_padding(self):
+        result = _build_acquired_tactical_diagnostics({"windows": {
+            "run1_home_all_venue": {"matches": []},
+            "run1_away_all_venue": {"matches": []},
+            "run2l_home_home": {"matches": []},
+            "run2l_away_away": {"matches": []},
+        }})
+        self.assertEqual(result["status"], "PARTIAL_INSUFFICIENT_FIVE_MATCH_WINDOWS")
+        self.assertEqual(result["window_counts"]["run1_home_all_venue"], 0)
+        self.assertEqual(result["forecast_effect_status"], "NOT_CONSUMED")
+
 
     def test_history_target_requires_independent_run2l(self):
         history = {"windows": {
