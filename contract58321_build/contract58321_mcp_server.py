@@ -36,6 +36,10 @@ from contract58321_draw_state_bridge import build_dual_run_draw_configs
 from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
+from contract58321_forecast_archive import (
+    initialize_archive, archive_summary, get_settled_forecast_records,
+    record_forecasts, settle_forecast, ArchiveError,
+)
 
 APP_VERSION = "58321-MCP-0.4.1"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
@@ -335,7 +339,21 @@ def execute_tool(args: dict) -> dict:
       "scoring_conceding_pathways":{"run1":{"config":path1,"signals":sig1},"run2l":{"config":path2,"signals":sig2}},
       "event_player_coach_bench_runtime":{"run1":event1,"run2l":event2},
       "stateful_tactical_mc":{"run1":state1,"run2l":state2}}
-    manifest=args["evidence_manifest"]
+    manifest=dict(args["evidence_manifest"])
+    archive_preflight = {}
+    try:
+        archive_preflight = initialize_archive()
+        # Only server-archived, source-verified settled records may calibrate.
+        # Caller-supplied rows are deliberately discarded to prevent forged outcomes.
+        manifest["settled_forecast_records"] = get_settled_forecast_records(limit=50000)
+        archive_preflight["settled_records_loaded"] = len(manifest["settled_forecast_records"])
+    except Exception as archive_exc:
+        manifest["settled_forecast_records"] = []
+        archive_preflight = {
+            "status": "ARCHIVE_UNAVAILABLE",
+            "error_type": type(archive_exc).__name__,
+            "calibration_records_loaded": 0,
+        }
     _validate_input_bindings(manifest,payloads)
     _validate_model_source_links(manifest,[*sig1,*sig2],[event1,event2],[state1,state2])
     result=execute_integrated_engines(
@@ -345,6 +363,31 @@ def execute_tool(args: dict) -> dict:
       pathway_run2l=path2,pathway_run2l_signals=sig2,
       event_run1=event1,event_run2l=event2,
       stateful_run1=state1,stateful_run2l=state2)
+    archive_write = {"status": "NOT_ATTEMPTED"}
+    try:
+        archived = record_forecasts(
+            fixture=manifest.get("fixture") or {},
+            manifest=manifest,
+            execution=result,
+        )
+        archive_write = {
+            "status": "FORECASTS_ARCHIVED",
+            "records_written": len(archived),
+            "records": archived,
+            "calibration_source": "SERVER_SIDE_VERIFIED_SETTLEMENT_ARCHIVE_ONLY",
+        }
+    except Exception as archive_exc:
+        archive_write = {
+            "status": "ARCHIVE_WRITE_FAILED",
+            "error_type": type(archive_exc).__name__,
+            "prediction_must_not_be_labelled_archived": True,
+        }
+    result["forecast_archive"] = {
+        "preflight": archive_preflight,
+        "write": archive_write,
+    }
+    if archive_write["status"] != "FORECASTS_ARCHIVED":
+        result["prediction_release_status"] = "FOUR_ENGINE_EXECUTED_BUT_FORECAST_ARCHIVE_WRITE_FAILED"
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
 
@@ -588,12 +631,18 @@ TOOLS=[
  {"name":"contract58321_acquire_open_matchday_features","description":"Acquire keyless daily CSV results and available team/match stats from Open-Matchday. Supply either an exact competition_folder or a known league_code alias (e.g. ita_serie_c_group_a, por_liga_3, esp_primera_federacion_group_1, tur_1_lig, bra_serie_a, usa_mls). Five matches per window is the target; one to four real records are returned as PARTIAL with elevated uncertainty, while empty windows remain UNKNOWN. Daily historical data only; same-day rows excluded conservatively; no exact stadium-local T-10, no live feed, and player/coach/event coverage varies by competition. Free for informational/research non-commercial use under upstream terms.","inputSchema":{"type":"object","properties":{"competition_folder":{"type":"string","pattern":"^[A-Za-z0-9_-]+$"},"league_code":{"type":"string","minLength":1},"season_code":{"type":"string","pattern":"^\\d{4}$"},"home_team":{"type":"string","minLength":1},"away_team":{"type":"string","minLength":1},"kickoff_utc":{"type":"string"},"timeout_seconds":{"type":"number","minimum":1,"maximum":60}},"required":["season_code","home_team","away_team","kickoff_utc"],"anyOf":[{"required":["competition_folder"]},{"required":["league_code"]}],"additionalProperties":False}},
  {"name":"contract58321_acquire_multi_provider_match_evidence","description":"Acquire match evidence from free-tier API-Football (fixture, lineups, events/substitutions, statistics, injuries, player stats and coaches) and optional PitchAPI (lineups, shot-level xG, events, player stats and advanced metrics) plus no-key historical StatsBomb Open Data (events and lineups for selected published competitions). Requires API provider keys in Render secret environment variables; never returns keys. Missing credentials and coverage gaps remain UNKNOWN. Does not execute predictions or assert exact T-10.","inputSchema":{"type":"object","properties":{"api_football_fixture_id":{"type":"integer","minimum":1},"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"season":{"type":"integer","minimum":2000},"pitchapi_match_id":{"type":"string","minLength":1},"statsbomb_competition_id":{"type":"integer","minimum":1},"statsbomb_season_id":{"type":"integer","minimum":1},"statsbomb_match_id":{"type":"integer","minimum":1},"timeout_seconds":{"type":"number","minimum":1,"maximum":60}},"required":["api_football_fixture_id","home_team_id","away_team_id","season"],"additionalProperties":False}} ,
  {"name":"contract58321_analyze_run2l_behavior","description":"Derive auditable Run2-L behavioral features from five recent home-team home matches and five recent away-team away matches. Each match must include match_id, venue, team_id, evidence_record_id, events_complete=true and complete events with minute, team_id, type, score_home and score_away. Explicit goal score_state_before/after, xG and attacking change_direction are used only when present. Possession alone is never treated as intent. Incomplete event timelines return PARTIAL without zero-filling.","inputSchema":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},
- {"name":"contract58321_build_dual_run_tactical_features","description":"Mandatory two-team tactical evidence analysis for both Run1 (five recent all-venue matches per team) and independent Run2-L (five recent home-team home matches plus five recent away-team away matches). Derives attack mechanisms, opponent concessions, score-state response/protection, tactical substitutions/formation changes, attack-vulnerability interactions, and optional direct head-to-head mechanisms. Numeric features remain descriptive until chronological coefficients are independently validated and consumed; this tool does not run the four prediction engines.","inputSchema":{"type":"object","properties":{"run1_samples":{"type":"object","properties":{"home_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"away_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_recent","away_recent"],"additionalProperties":False},"run2l_samples":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},"required":["run1_samples","run2l_samples"],"additionalProperties":False}}
+ {"name":"contract58321_build_dual_run_tactical_features","description":"Mandatory two-team tactical evidence analysis for both Run1 (five recent all-venue matches per team) and independent Run2-L (five recent home-team home matches plus five recent away-team away matches). Derives attack mechanisms, opponent concessions, score-state response/protection, tactical substitutions/formation changes, attack-vulnerability interactions, and optional direct head-to-head mechanisms. Numeric features remain descriptive until chronological coefficients are independently validated and consumed; this tool does not run the four prediction engines.","inputSchema":{"type":"object","properties":{"run1_samples":{"type":"object","properties":{"home_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"away_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_recent","away_recent"],"additionalProperties":False},"run2l_samples":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},"required":["run1_samples","run2l_samples"],"additionalProperties":False}},
+ {"name":"contract58321_forecast_archive_status","description":"Read-only summary of the append-only forecast archive, including forecasts, source-verified settlements, and per-engine/run calibration sample counts. Durability is explicitly reported and requires persistent storage.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
+ {"name":"contract58321_settle_forecast_result","description":"Append one verified final 1/X/2 result to an archived forecast. Requires an existing forecast_id, source_id, HTTPS source_url, SHA-256 evidence hash and timezone-aware settlement time. Duplicate or conflicting settlements are rejected; settlement rows are append-only.","inputSchema":{"type":"object","properties":{"forecast_id":{"type":"string","minLength":1},"actual":{"type":"string","enum":["1","X","2"]},"settled_at_utc":{"type":"string"},"source_id":{"type":"string","minLength":1},"source_url":{"type":"string","pattern":"^https://"},"evidence_sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"}},"required":["forecast_id","actual","settled_at_utc","source_id","source_url","evidence_sha256"],"additionalProperties":False}}
 ]
 
 
 def _health():
     auth_configured = len(os.getenv("CONTRACT58321_MCP_BEARER_TOKEN", "")) >= 32
+    try:
+        archive_health = archive_summary()
+    except Exception as archive_exc:
+        archive_health = {"status": "ARCHIVE_UNAVAILABLE", "error_type": type(archive_exc).__name__}
     return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","daily_fixture_capacity_target":30,"daily_fixture_capacity_validation":"SYNTHETIC_30_SEQUENTIAL_FIXTURES_PASS; LIVE_PROVIDER_AND_DEPLOYMENT_LOAD_NOT_VERIFIED","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Open-Matchday_KEYLESS_DAILY_MULTI_LEAGUE_RESULTS_AND_AVAILABLE_MATCH_STATS; StatsBomb_HISTORICAL_OPEN_DATA; API_FOOTBALL_AND_PITCHAPI_OPTIONAL_FREE_TIER_ADAPTERS",
             "api_football_key":"CONFIGURED" if os.getenv("API_FOOTBALL_KEY") else "MISSING",
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
@@ -603,7 +652,8 @@ def _health():
             "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED; NOT_NUMERICALLY_BOUND_TO_FORECAST_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; AUTO_DIAGNOSTIC_ON_ACQUIRED_RUN2L_WINDOWS; DESCRIPTIVE_ONLY_NOT_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"AUTOMATICALLY_INVOKED_AFTER_EVIDENCE_ACQUISITION; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_NUMERIC_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
-            "professional_evidence_brain":"AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS_AND_AMD283_ISOLATED_LAST_RESORT_RECOVERY; FOUR_WINDOWS; NO_WINDOW_BLENDING; FOUR_ENGINE_NUMERIC_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "professional_evidence_brain":"AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS_AND_AMD283_ISOLATED_LAST_RESORT_RECOVERY; FOUR_WINDOWS; NO_WINDOW_BLENDING; FOUR_ENGINE_NUMERIC_CONSUMPTION_NOT_YET_QUALIFIED","forecast_archive":archive_health,
+            "deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"AUTOMATIC_FROM_SERVER_ARCHIVE_WHEN_40_SETTLED_RECORDS_PER_ENGINE_RUN; OTHERWISE_NOT_STATISTICALLY_CALIBRATED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
@@ -643,6 +693,8 @@ async def mcp(request: Request):
         elif method=="tools/call":
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
+            elif name=="contract58321_forecast_archive_status": payload=archive_summary()
+            elif name=="contract58321_settle_forecast_result": payload=settle_forecast(**args)
             elif name=="contract58321_execute_match": payload=execute_tool(args)
             elif name=="contract58321_discover_and_acquire_match":
                 discovery = discover_fixture_by_names(
