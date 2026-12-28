@@ -564,6 +564,7 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                     "status": "VERIFIED_DERIVED", "n": len(vals)}
         control_metrics = {
             "possession_pct": weighted_nested("possession_pct"),
+            "possession_pct_difference": weighted_differential("possession_pct_difference"),
             "shots_per90_difference": weighted_differential("shots_per90_difference"),
             "xg_per90_difference": weighted_differential("xg_per90_difference"),
             "key_passes_per90_difference": weighted_differential("key_passes_per90_difference"),
