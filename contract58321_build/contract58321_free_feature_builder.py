@@ -76,7 +76,7 @@ def _metrics(rows: list[dict[str, Any]], *, minimum: int = 5) -> dict[str, Any]:
     }
 
 
-def build_openligadb_features(home_name: str, away_name: str, league_shortcut: str,
+def _posterior_pair(home_rows: list[dict[str, Any]], away_rows: list[dict[str, Any]], seed: int) -> dict[str, Any]:\n    if not home_rows or not away_rows:\n        return {\"status\": \"UNKNOWN_INSUFFICIENT_VERIFIED_SCORING_ROWS\", \"forecast_release_eligible\": False}\n    return posterior_predictive_team_diagnostic(\n        [int(r[\"goals_for\"]) for r in home_rows[:5]],\n        [int(r[\"goals_for\"]) for r in away_rows[:5]],\n        simulations=50000, seed=seed)\n\n\ndef build_openligadb_features(home_name: str, away_name: str, league_shortcut: str,
                               season: int, kickoff_utc: str) -> dict[str, Any]:
     kickoff = _utc(kickoff_utc)
     snapshot = fetch_league_matches(league_shortcut, season)
