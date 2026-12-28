@@ -756,6 +756,9 @@ def _amd302_archive_ids(rows) -> list[str]:
         if not isinstance(row, dict):
             continue
         value = row.get("evidence_record_id") or row.get("source_id")
+        if not value and row.get("source_url") and row.get("match_id") is not None:
+            stable = str(row["source_url"]) + "|" + str(row["match_id"])
+            value = "source-sample:" + _amd302_hashlib.sha256(stable.encode("utf-8")).hexdigest()
         if value:
             ids.append(str(value))
     return sorted(set(ids))
