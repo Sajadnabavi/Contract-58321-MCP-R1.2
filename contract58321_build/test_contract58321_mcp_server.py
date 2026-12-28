@@ -36,7 +36,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('RESULTS_ONLY',d['live_data_adapter'])
         self.assertTrue(d['fail_closed'])
         self.assertIn('ISOLATED_ANALYZER_ONLY', d['run2l_behavior_engine'])
-        self.assertEqual(d['amd263_dual_run_orchestrator'],'MODULE_PRESENT_BUT_NOT_REGISTERED_AS_EXECUTION_TOOL; SERVER_SIMULATION_ADAPTER_NOT_IMPLEMENTED')
+        self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; AUTOMATED_SOURCE_TO_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
     def test_initialize_and_tool_discovery(self):
@@ -45,6 +45,7 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
         self.assertEqual(len(r.json()['result']['tools']),12)
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
+        self.assertIn('contract58321_execute_analyst_packages', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_prediction', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_by_team_names', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_free_match_features', [x['name'] for x in r.json()['result']['tools']])
