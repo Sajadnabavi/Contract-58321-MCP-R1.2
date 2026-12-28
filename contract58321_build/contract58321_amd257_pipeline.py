@@ -285,15 +285,10 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             eligible_cached = [x for x in fallback_bundle.get("snapshots", [])
                                if _eligible_snapshot(x, cutoff)]
             if not eligible_cached:
-                return _unresolved_acquisition_result(
-                    home_team_id=home_team_id, away_team_id=away_team_id,
-                    kickoff_utc=kickoff.isoformat(), provider=provider,
-                    reason=("current response completed after T-10 and no previously captured "
-                            "eligible historical snapshot exists"),
-                    route_ledger=[{"route": "OpenLigaDB_current_season", "status": "POST_CUTOFF_REJECTED",
-                                   "retrieved_at_utc": late_capture},
-                                  {"route": "OpenLigaDB_historical_cache", "status": "NO_ELIGIBLE_SNAPSHOT",
-                                   "failures": fallback_bundle.get("failures", [])}])
+                raise ProviderError(
+                    "OpenLigaDB response completed after the T-10 eligibility cutoff; "
+                    "post-cutoff evidence is ineligible even for a partial forecast"
+                )
             historical_bundle = fallback_bundle
             historical_snapshots = eligible_cached
             historical_bundle["snapshots"] = eligible_cached
@@ -732,13 +727,10 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                 if dt.tzinfo is not None and abs((dt.astimezone(timezone.utc) - kickoff_dt).total_seconds()) <= 60:
                     matching.append(match)
         if len(matching) != 1:
-            return _unresolved_acquisition_result(
-                home_team_id=resolved["home_team"]["id"], away_team_id=resolved["away_team"]["id"],
-                kickoff_utc=kickoff_dt.isoformat(), provider="openligadb",
-                reason="team names resolved from historical evidence but the exact fixture identity/kickoff could not be verified in an eligible snapshot",
-                route_ledger=[{"route": "fixture_identity_validation", "status": "FAILED",
-                               "candidate_count": len(matching),
-                               "name_resolution_acquisition": name_resolution_acquisition}])
+            raise ProviderError(
+                "Supplied kickoff does not uniquely match the exact home/away fixture "
+                "in the selected league-season snapshot"
+            )
         fixture = matching[0]
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
