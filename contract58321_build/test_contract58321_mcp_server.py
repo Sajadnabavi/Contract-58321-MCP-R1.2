@@ -43,7 +43,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
-        self.assertEqual(d['version'], '58321-MCP-0.3.9')
+        self.assertEqual(d['version'], '58321-MCP-0.4.0')\n        self.assertIn('AMD293_DIAGNOSTIC_FEATURE_BUILDER_PLUS_AMD294_PROVIDER_ACQUISITION', d['professional_evidence_brain'])
         self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
         self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
         self.assertIn('AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE', d['history_reconstruction_fallback'])
@@ -51,8 +51,8 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),14)
-        self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])
+        self.assertEqual(len(r.json()['result']['tools']),15)
+        self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])\n        self.assertIn('contract58321_acquire_professional_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_analyst_packages', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_prediction', [x['name'] for x in r.json()['result']['tools']])
@@ -83,6 +83,19 @@ class MCPBridgeTests(unittest.TestCase):
             competition_folder="ITA_3_serie-c-group-a", season_code="2627",
             home_team="Team A", away_team="Team B",
             kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
+
+    def test_professional_evidence_tool_keeps_missing_sources_unknown(self):
+        r = self.post({"jsonrpc":"2.0","id":31,"method":"tools/call","params":{
+            "name":"contract58321_acquire_professional_evidence",
+            "arguments":{"fixture_id":"fixture-1","kickoff_utc":"2026-12-30T20:00:00Z",
+                         "home_team_id":10,"away_team_id":20}
+        }})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"], "NO_VERIFIED_HISTORY")
+        self.assertFalse(result["release_eligible"])
+        self.assertEqual(result["features"]["windows"]["run1_home_all_venue"]["status"],
+                         "UNKNOWN_NO_VERIFIED_MATCHES")
 
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
