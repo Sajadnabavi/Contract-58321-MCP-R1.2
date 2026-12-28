@@ -44,7 +44,8 @@ def _registry(run_id):
     base = {
         "run_id": run_id, "feature": "draw_persistence", "coefficient": 0.01,
         "center": 0.5, "scale": 0.1, "model_id": "frozen-state-model",
-        "validation_id": f"holdout-{run_id}",\n        "validation_artifact_id": f"artifact-{run_id}",\n        "validation_artifact_sha256": "a" * 64,
+        "validation_id": f"holdout-{run_id}",
+        "validation_artifact_id": f"artifact-{run_id}",\n        "validation_artifact_sha256": "a" * 64,
         "training_end_utc": "2025-01-01T00:00:00+00:00",
         "holdout_start_utc": "2025-01-02T00:00:00+00:00",
         "holdout_end_utc": "2026-12-01T00:00:00+00:00",
@@ -75,7 +76,8 @@ def _inputs():
             sources.append({"source_id": row["source_id"], "url": row["source_url"]})
             records.append({"record_id": row["evidence_record_id"], "source_id": row["source_id"], "match_id": row["match_id"]})
     return groups, {"fixture": {"kickoff_utc": "2026-12-28T20:00:00+00:00"},
-                    "sources": sources, "evidence_records": records,\n                    "calibration_artifacts": [{"artifact_id": f"artifact-{run}", "payload_sha256": "a" * 64, "run_id": run, "immutable": True} for run in ("RUN1", "RUN2L")]}
+                    "sources": sources, "evidence_records": records,
+                    "calibration_artifacts": [{"artifact_id": f"artifact-{run}", "payload_sha256": "a" * 64, "run_id": run, "immutable": True} for run in ("RUN1", "RUN2L")]}
 
 
 def test_bridge_builds_two_independent_configs_only_after_validated_registries():
