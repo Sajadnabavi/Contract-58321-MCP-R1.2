@@ -43,28 +43,41 @@ def _valid_estimate(value: Any) -> bool:
 
 def _run_one(run_id: str, routes: Sequence[tuple[str, Callable[[], Any]]], validator: Callable[[Any], bool], estimator: Callable[[str, tuple[RouteEvent, ...]], Any] | None, events: list[RouteEvent]) -> RunOutcome:
     errors: list[str] = []
+    run_events: list[RouteEvent] = []
     for name, acquire in routes:
         try:
             candidate = acquire()
             if candidate is not None and validator(candidate):
-                events.append(RouteEvent(run_id, name, "VALID_EVIDENCE", "validator_passed"))
+                event = RouteEvent(run_id, name, "VALID_EVIDENCE", "validator_passed")
+                events.append(event)
+                run_events.append(event)
                 return RunOutcome(run_id, "REAL_EVIDENCE", evidence=candidate, errors=tuple(errors))
-            events.append(RouteEvent(run_id, name, "UNRESOLVED", "absent_or_invalid_payload"))
+            event = RouteEvent(run_id, name, "UNRESOLVED", "absent_or_invalid_payload")
+            events.append(event)
+            run_events.append(event)
         except Exception as exc:
             msg = f"{type(exc).__name__}: {exc}"
             errors.append(f"{name}: {msg}")
-            events.append(RouteEvent(run_id, name, "ROUTE_ERROR", msg))
+            event = RouteEvent(run_id, name, "ROUTE_ERROR", msg)
+            events.append(event)
+            run_events.append(event)
     if estimator is not None:
         try:
-            estimate = estimator(run_id, tuple(events))
+            estimate = estimator(run_id, tuple(run_events))
             if _valid_estimate(estimate):
-                events.append(RouteEvent(run_id, "evidence_reconstruction", "VALID_ESTIMATE", "lineage_sample_uncertainty_and_qc_present"))
+                event = RouteEvent(run_id, "evidence_reconstruction", "VALID_ESTIMATE", "lineage_sample_uncertainty_and_qc_present")
+                events.append(event)
+                run_events.append(event)
                 return RunOutcome(run_id, "EVIDENCE_BASED_ESTIMATE", estimate=estimate, uncertainty=estimate["uncertainty"], errors=tuple(errors))
-            events.append(RouteEvent(run_id, "evidence_reconstruction", "REJECTED", "estimate_did_not_meet_evidence_contract"))
+            event = RouteEvent(run_id, "evidence_reconstruction", "REJECTED", "estimate_did_not_meet_evidence_contract")
+            events.append(event)
+            run_events.append(event)
         except Exception as exc:
             msg = f"{type(exc).__name__}: {exc}"
             errors.append(f"evidence_reconstruction: {msg}")
-            events.append(RouteEvent(run_id, "evidence_reconstruction", "ROUTE_ERROR", msg))
+            event = RouteEvent(run_id, "evidence_reconstruction", "ROUTE_ERROR", msg)
+            events.append(event)
+            run_events.append(event)
     return RunOutcome(run_id, "UNRESOLVED", errors=tuple(errors))
 
 def execute_resilient_dual_run(*, run1_routes: Sequence[tuple[str, Callable[[], Any]]], run2l_routes: Sequence[tuple[str, Callable[[], Any]]], validator: Callable[[Any], bool], estimator: Callable[[str, tuple[RouteEvent, ...]], Any] | None = None, consistency_check: Callable[[RunOutcome, RunOutcome], Mapping[str, Any]] | None = None) -> ResilienceResult:
