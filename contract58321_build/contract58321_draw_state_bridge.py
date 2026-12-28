@@ -194,6 +194,11 @@ def build_dual_run_draw_configs(
     for run_id, registry in (("RUN1", run1_registry), ("RUN2L", run2l_registry)):
         if not registry:
             raise DrawStateError(f"{run_id} requires its own non-empty chronological coefficient registry")
+        artifact_refs = {(str(x.get("validation_artifact_id", "")).strip(),
+                          str(x.get("validation_artifact_sha256", "")).strip())
+                         for x in registry}
+        if len(artifact_refs) != 1 or not next(iter(artifact_refs))[0] or not next(iter(artifact_refs))[1]:
+            raise DrawStateError(f"{run_id} coefficients must share exactly one immutable holdout artifact reference")
         for record in registry:
             artifact_id = str(record.get("validation_artifact_id", "")).strip()
             artifact_hash = str(record.get("validation_artifact_sha256", "")).strip()
