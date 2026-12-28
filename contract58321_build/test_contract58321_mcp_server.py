@@ -213,10 +213,19 @@ class MCPBridgeTests(unittest.TestCase):
             "run1_away_all_venue": {"sample_count": 5},
             "run2l_home_home": {"sample_count": 5},
             "run2l_away_away": {"sample_count": 5},
-        }, "run_independence": {"run2l_not_derived_from_run1": False}}
+        }, "run_independence": {
+            "status": "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED",
+            "run2l_not_derived_from_run1": False,
+            "acquisition_ids": {
+                "run1_home_all_venue": "r1-home", "run1_away_all_venue": "r1-away",
+                "run2l_home_home": "r2-home", "run2l_away_away": "r2-away",
+            },
+        }}
         self.assertFalse(_history_windows_target_met(history))
         history["run_independence"]["run2l_not_derived_from_run1"] = True
         self.assertTrue(_history_windows_target_met(history))
+        history["run_independence"]["acquisition_ids"]["run2l_away_away"] = "r1-home"
+        self.assertFalse(_history_windows_target_met(history))
 
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
@@ -298,7 +307,14 @@ class MCPBridgeTests(unittest.TestCase):
                 "run2l_away_away": {"sample_count": 5},
             },
             "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
-            "run_independence": {"run2l_not_derived_from_run1": True},
+            "run_independence": {
+                "status": "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED",
+                "run2l_not_derived_from_run1": True,
+                "acquisition_ids": {
+                    "run1_home_all_venue": "r1-home", "run1_away_all_venue": "r1-away",
+                    "run2l_home_home": "r2-home", "run2l_away_away": "r2-away",
+                },
+            },
             "api_football_rate_limit_detected": True,
             "fallback": {"status": "EXECUTED", "windows": {
                 "run1_home_all_venue": {"sample_count": 5},
