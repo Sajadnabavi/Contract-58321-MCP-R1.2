@@ -100,7 +100,8 @@ def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
     assert all(v["sample_count"] == 5 for v in result["features"]["windows"].values())
     assert len(set(result["run_independence"]["acquisition_ids"].values())) == 4
     assert result["run_independence"]["run2l_not_derived_from_run1"] is True
-    assert result["features"]["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"\n    assert result["windows"]["run1_home_all_venue"]["matches"][0]["player_stats"][0]["minutes"] == 90
+    assert result["features"]["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"
+    assert result["windows"]["run1_home_all_venue"]["matches"][0]["player_stats"][0]["minutes"] == 90
 
 
 def test_event_timeline_requires_goal_score_reconciliation():
