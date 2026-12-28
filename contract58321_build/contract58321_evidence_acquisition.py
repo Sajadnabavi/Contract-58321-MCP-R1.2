@@ -28,10 +28,12 @@ class _RateLimitClient:
     def __init__(self, client: Any):
         self.client = client
         self.rate_limited = False
+        self.requests_made = 0
 
     def get(self, *args, **kwargs):
         if self.rate_limited:
             raise AcquisitionError("API_FOOTBALL_RATE_LIMIT_CIRCUIT_OPEN")
+        self.requests_made += 1
         response = self.client.get(*args, **kwargs)
         if getattr(response, "status_code", 200) == 429:
             self.rate_limited = True
@@ -548,6 +550,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     acquired: dict[str, Any] = {}
     fallback: dict[str, Any] | None = None
     api_rate_limited = False
+    api_requests_made = 0
 
     if api_key and ids_valid:
         base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
@@ -566,6 +569,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                 client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
                 venue_filter="away", window_name="run2l_away_away", season=season)
             api_rate_limited = client.rate_limited
+            api_requests_made = client.requests_made
 
     needs_fallback = not acquired or any(v.get("sample_count", 0) < 5 for v in acquired.values())
     if needs_fallback:
@@ -695,6 +699,8 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         "fixture": normalized_fixture, "windows": acquired,
         "source_ledger": ledger, "fallback": fallback,
         "api_football_rate_limit_detected": api_rate_limited,
+        "api_football_requests_made": api_requests_made,
+        "api_football_request_cost_status": "HIGH_COST_NEAR_FREE_DAILY_LIMIT" if api_requests_made >= 80 else "WITHIN_CONFIGURED_DEEP_PASS_RANGE",
         "league_context": {
             "status": "VERIFIED_DERIVED_PRE_CUTOFF_RESULTS_PANEL" if league_rows else "UNKNOWN_NO_LEAGUE_PANEL",
             "rows_used": len(league_rows), "snapshot": league_snapshot_meta,
