@@ -120,6 +120,12 @@ def test_event_timeline_derives_goal_while_trailing_and_equalizer():
     metrics = result["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["metrics"]
     assert metrics["goals_for_while_trailing"] == 1
     assert metrics["equalizer_goals"] == 1
+    window = result["windows"]["run1_home_all_venue"]
+    assert window["score_state_behavior"]["matches_with_complete_timeline"] == 1
+    assert window["capability_diagnostics"]["score_creation"]["status"] == "VERIFIED_DERIVED"
+    assert window["capability_diagnostics"]["lead_protection"]["status"].startswith("VERIFIED")
+    assert window["capability_diagnostics"]["draw_breaking"]["goals_for_while_level"] == 0
+    assert window["capability_diagnostics"]["match_control"]["status"] == "VERIFIED_DERIVED"
 
 
 def test_player_rollup_uses_team_only_and_recent_minute_windows():
