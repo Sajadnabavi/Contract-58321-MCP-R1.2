@@ -76,6 +76,10 @@ class AMD292GuardTests(unittest.TestCase):
                 "late_win_intent": self._behavior(intent, side + "-intent"),
                 "late_goal_creation_hazard": self._behavior(0.40, side + "-create"),
                 "late_goal_concession_hazard": self._behavior(0.35, side + "-concede"),
+                "lead_possession_retention": self._behavior(0.80, side + "-possession"),
+                "lead_territory_control": self._behavior(0.75, side + "-territory"),
+                "lead_tempo_control": self._behavior(0.70, side + "-tempo"),
+                "lead_opponent_chance_suppression": self._behavior(0.85, side + "-suppression"),
             }
         return {"draw_probability": draw_probability, "teams": teams}
 
@@ -114,6 +118,25 @@ class AMD292GuardTests(unittest.TestCase):
         self.assertEqual(result["Run1"]["status"], "DRAW_PROTECTED_AGAINST_UNSUPPORTED_TEAM_WIN")
         self.assertNotEqual(result["Run1"]["status"], result["Run2-L"]["status"])
         self.assertFalse(result["team_win_secondary_release_allowed"])
+
+
+    def test_lead_control_metrics_are_consumed_and_lineaged(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        result = late_draw_behavior_audit(self._late_draw_run())
+        self.assertAlmostEqual(result["home_lead_control_index"], 0.775)
+        self.assertAlmostEqual(result["away_lead_control_index"], 0.775)
+        self.assertIn("lead_possession_retention",
+                      result["evidence_lineage"]["home"])
+        self.assertIn("lead_territory_control",
+                      result["evidence_lineage"]["away"])
+
+    def test_missing_lead_control_blocks_release(self):
+        from contract58321_amd292_guards import late_draw_behavior_audit
+        run = self._late_draw_run()
+        del run["teams"]["home"]["lead_possession_retention"]
+        result = late_draw_behavior_audit(run)
+        self.assertFalse(result["release_team_win_as_secondary"])
+        self.assertEqual(result["status"], "BLOCKED_MISSING_OR_INVALID_LATE_DRAW_EVIDENCE")
 
 
 if __name__ == "__main__":
