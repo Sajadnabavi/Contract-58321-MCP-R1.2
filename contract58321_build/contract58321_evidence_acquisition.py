@@ -21,6 +21,21 @@ class AcquisitionError(ValueError):
     pass
 
 
+class _RateLimitClient:
+    """Stop sending API-Football requests after the provider reports quota exhaustion."""
+    def __init__(self, client: Any):
+        self.client = client
+        self.rate_limited = False
+
+    def get(self, *args, **kwargs):
+        if self.rate_limited:
+            raise AcquisitionError("API_FOOTBALL_RATE_LIMIT_CIRCUIT_OPEN")
+        response = self.client.get(*args, **kwargs)
+        if getattr(response, "status_code", 200) == 429:
+            self.rate_limited = True
+        return response
+
+
 def _hash(value: Any) -> str:
     raw = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
     return sha256(raw.encode()).hexdigest()
@@ -38,6 +53,8 @@ def _utc(value: str) -> datetime:
 
 def _get(client: httpx.Client, base: str, key: str, endpoint: str,
          params: Mapping[str, Any]) -> tuple[dict[str, Any], str]:
+    if getattr(client, "rate_limited", False):
+        raise AcquisitionError("API_FOOTBALL_RATE_LIMIT_CIRCUIT_OPEN")
     response = client.get(
         base.rstrip("/") + "/" + endpoint.lstrip("/"),
         headers={"x-apisports-key": key}, params=dict(params),
@@ -47,7 +64,15 @@ def _get(client: httpx.Client, base: str, key: str, endpoint: str,
         payload = response.json()
     except ValueError as exc:
         raise AcquisitionError(f"INVALID_JSON:{endpoint}") from exc
-    if not isinstance(payload, dict) or payload.get("errors"):
+    if not isinstance(payload, dict):
+        raise AcquisitionError(f"PROVIDER_ERROR:{endpoint}")
+    if payload.get("errors"):
+        errors = str(payload.get("errors")).lower()
+        if any(token in errors for token in ("rate limit", "request limit", "too many requests", "quota")):
+            try:
+                client.rate_limited = True
+            except Exception:
+                pass
         raise AcquisitionError(f"PROVIDER_ERROR:{endpoint}")
     if not isinstance(payload.get("response"), list):
         raise AcquisitionError(f"INVALID_RESPONSE_SHAPE:{endpoint}")
@@ -476,10 +501,12 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     started = datetime.now(timezone.utc).isoformat()
     acquired: dict[str, Any] = {}
     fallback: dict[str, Any] | None = None
+    api_rate_limited = False
 
     if api_key and ids_valid:
         base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
-        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as raw_client:
+            client = _RateLimitClient(raw_client)
             acquired["run1_home_all_venue"] = _acquire_window(
                 client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
                 venue_filter=None, window_name="run1_home_all_venue", season=season)
@@ -492,6 +519,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             acquired["run2l_away_away"] = _acquire_window(
                 client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
                 venue_filter="away", window_name="run2l_away_away", season=season)
+            api_rate_limited = client.rate_limited
 
     needs_fallback = not acquired or any(v.get("sample_count", 0) < 5 for v in acquired.values())
     if needs_fallback:
@@ -581,6 +609,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "fixture": normalized_fixture, "windows": acquired,
         "source_ledger": ledger, "fallback": fallback,
+        "api_football_rate_limit_detected": api_rate_limited,
         "league_context": {
             "status": "VERIFIED_DERIVED_PRE_CUTOFF_RESULTS_PANEL" if league_rows else "UNKNOWN_NO_LEAGUE_PANEL",
             "rows_used": len(league_rows), "snapshot": league_snapshot_meta,
