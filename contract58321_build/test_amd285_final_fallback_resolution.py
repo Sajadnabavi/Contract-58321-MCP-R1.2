@@ -36,3 +36,24 @@ def test_missing_mapping_and_season_are_explicit():
     assert target["competition_folder"] is None
     assert target["season_code"] is None
     assert target["resolution"]["status"] == "EXPLICIT_MAPPING_NOT_SUPPLIED"
+
+from contract58321_mcp_server import _history_windows_target_met
+
+
+def test_primary_history_only_skips_fallback_when_all_four_windows_have_five_rows():
+    keys = ("run1_home_all_venue", "run1_away_all_venue",
+            "run2l_home_home", "run2l_away_away")
+    complete = {"windows": {key: {"count": 5} for key in keys}}
+    assert _history_windows_target_met(complete) is True
+    complete["windows"]["run2l_away_away"]["count"] = 4
+    assert _history_windows_target_met(complete) is False
+
+
+def test_unknown_or_missing_history_windows_do_not_satisfy_target():
+    assert _history_windows_target_met({}) is False
+    assert _history_windows_target_met({"windows": {
+        "run1_home_all_venue": {"count": 5},
+        "run1_away_all_venue": {"count": 5},
+        "run2l_home_home": {"count": 5},
+        "run2l_away_away": {"count": None},
+    }}) is False
