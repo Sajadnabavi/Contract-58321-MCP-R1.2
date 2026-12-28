@@ -215,3 +215,31 @@ def test_missed_penalty_does_not_increment_verified_score():
     assert complete is True
     assert events[0]["type"] == "non_goal_attempt"
     assert events[0]["score_home"] == 0
+
+
+def test_rate_limit_opens_circuit_and_stops_additional_provider_calls():
+    class RateLimitResponse:
+        status_code = 429
+        def raise_for_status(self):
+            request = acquisition.httpx.Request("GET", "https://provider.test/fixtures")
+            response = acquisition.httpx.Response(429, request=request)
+            raise acquisition.httpx.HTTPStatusError("rate limited", request=request, response=response)
+    class Inner:
+        def __init__(self):
+            self.calls = 0
+        def get(self, *args, **kwargs):
+            self.calls += 1
+            return RateLimitResponse()
+    inner = Inner()
+    client = acquisition._RateLimitClient(inner)
+    try:
+        client.get("https://provider.test/fixtures")
+    except acquisition.httpx.HTTPStatusError:
+        pass
+    assert client.rate_limited is True
+    try:
+        client.get("https://provider.test/fixtures")
+        assert False, "circuit should prevent a second outbound request"
+    except acquisition.AcquisitionError as exc:
+        assert "CIRCUIT_OPEN" in str(exc)
+    assert inner.calls == 1
