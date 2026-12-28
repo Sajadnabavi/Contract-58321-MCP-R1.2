@@ -306,7 +306,7 @@ def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeyp
             "league_shortcut": "bl1", "season": 2026,
         }
     )
-    assert result["status"] == "EXECUTED_PARTIAL"
+    assert result["status"] == "EXECUTED_PARTIAL", result.get("fallback")
     assert result["fallback"]["status"] == "EXECUTED_CACHED_NOT_INDEPENDENT"
     assert result["run_independence"]["cached_snapshot_replay_used"] is True
     assert result["run_independence"]["fallback_run_snapshots_separate"] is False
