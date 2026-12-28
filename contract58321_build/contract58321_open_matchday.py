@@ -7,7 +7,9 @@ and no guarantee every competition has every enrichment column.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
 import re
 import unicodedata
 from datetime import datetime, timezone
@@ -17,6 +19,16 @@ import httpx
 
 BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data"
 FOLDER_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def _row_id(row: dict[str, str], competition_folder: str, season_code: str) -> str:
+    identity = {
+        "competition_folder": competition_folder, "season_code": season_code,
+        "date": row.get("date"), "home": row.get("home"), "away": row.get("away"),
+        "ft_home": row.get("ft_home"), "ft_away": row.get("ft_away"),
+    }
+    encoded = json.dumps(identity, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return "derived:open-matchday:" + hashlib.sha256(encoded).hexdigest()
 
 
 def _norm(value: str) -> str:
@@ -77,7 +89,7 @@ def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
             if v else {"mean": None, "n": 0, "status": "UNKNOWN_MISSING_IN_SOURCE"}
             for k, v in totals.items()}
 
-def _summarize_team(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
+def _summarize_team(rows: list[dict[str, str]], team: str, *, competition_folder: str, season_code: str, source_id: str, source_url: str) -> dict[str, Any]:
     played = []
     for row in rows:
         is_home = _norm(row.get("home", "")) == _norm(team)
@@ -86,7 +98,13 @@ def _summarize_team(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
         if gf is None or ga is None:
             continue
         result = "W" if gf > ga else "D" if gf == ga else "L"
-        played.append({**row, "team_venue": side, "goals_for": int(gf), "goals_against": int(ga), "result": result})
+        played.append({
+            **row, "team_venue": side, "goals_for": int(gf), "goals_against": int(ga),
+            "result": result, "match_id": _row_id(row, competition_folder, season_code),
+            "match_id_type": "DERIVED_FROM_SOURCE_ROW_FIELDS",
+            "source_id": source_id, "source_url": source_url,
+            "status": "REAL_PROVIDER_DATA", "date_precision": "DAY_ONLY",
+        })
     n = len(played)
     points = sum(3 if x["result"] == "W" else 1 if x["result"] == "D" else 0 for x in played)
     return {
@@ -124,6 +142,7 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
             return {"status": "NOT_AVAILABLE_FOR_COMPETITION_SEASON", "source_url": url,
                     "retrieved_at_utc": retrieved, "field_coverage": "UNKNOWN_NO_CSV"}
         response.raise_for_status()
+        payload_sha256 = hashlib.sha256(response.content).hexdigest()
         rows = list(csv.DictReader(io.StringIO(response.text)))
 
     # Date-only conservative cutoff prevents same-day post-kickoff leakage because
@@ -140,13 +159,27 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
                 or _norm(r.get("away", "")) == _norm(away_team)]
     h5, a5 = home_rows[:5], away_rows[:5]
     h10, a10 = home_all[:10], away_all[:10]
-    home_form = _summarize_team(h10, home_team)
-    away_form = _summarize_team(a10, away_team)
+    source_id = f"open-matchday:{competition_folder}:{season_code}:{payload_sha256[:16]}"
+    home_form = _summarize_team(
+        h10, home_team, competition_folder=competition_folder,
+        season_code=season_code, source_id=source_id, source_url=url)
+    away_form = _summarize_team(
+        a10, away_team, competition_folder=competition_folder,
+        season_code=season_code, source_id=source_id, source_url=url)
 
     def pack(row: dict[str, str], team: str) -> dict[str, Any]:
         side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
-        return {"date": row.get("date"), "time_source_raw": row.get("time"),
+        gf = _num(row, f"ft_{side}")
+        ga = _num(row, "ft_away" if side == "home" else "ft_home")
+        result = "W" if gf > ga else "D" if gf == ga else "L"
+        return {"date": row.get("date"), "date_precision": "DAY_ONLY",
+                "time_source_raw": row.get("time"),
                 "home": row.get("home"), "away": row.get("away"),
+                "match_id": _row_id(row, competition_folder, season_code),
+                "match_id_type": "DERIVED_FROM_SOURCE_ROW_FIELDS",
+                "source_id": source_id, "source_url": url,
+                "status": "REAL_PROVIDER_DATA",
+                "goals_for": int(gf), "goals_against": int(ga), "result": result,
                 "score": f'{row.get("ft_home")}-{row.get("ft_away")}',
                 "venue_for_team": side, "result_for_team":
                     "W" if (_num(row, f"ft_{side}") or 0) > (_num(row, "ft_away" if side == "home" else "ft_home") or 0)
@@ -156,9 +189,11 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
 
     return {
         "contract": "58321", "module": "OPEN_MATCHDAY_KEYLESS_EVIDENCE_AND_FEATURES",
-        "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5 else "EXECUTED_PARTIAL",
+        "status": "EXECUTED" if all(x >= 5 for x in (len(h10), len(a10), len(h5), len(a5)))
+                  else "EXECUTED_PARTIAL_LOW_SAMPLE",
         "source": "Open-Matchday public daily CSV",
-        "source_url": url, "retrieved_at_utc": retrieved,
+        "source_id": source_id, "source_url": url, "retrieved_at_utc": retrieved,
+        "payload_sha256": payload_sha256,
         "source_refresh_claim": "DAILY_00_00_UTC_UPSTREAM_README",
         "publication_timestamp_for_this_file": "UNKNOWN_NOT_EMBEDDED_IN_CSV",
         "license_scope": "FREE_INFORMATIONAL_RESEARCH_NON_COMMERCIAL; VERIFY_UPSTREAM_TERMS",
@@ -174,7 +209,16 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
         "run2_l": {"home_last_5_home": [pack(r, home_team) for r in h5],
                    "away_last_5_away": [pack(r, away_team) for r in a5],
                    "home_sample_count": len(h5), "away_sample_count": len(a5),
-                   "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5 else "INSUFFICIENT_SAMPLE"},
+                   "status": "EXECUTED" if len(h5) >= 5 and len(a5) >= 5
+                             else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY"},
+        "sample_quality": {
+            "target_per_window": 5,
+            "actual_counts": {"run1_home_all": len(h10), "run1_away_all": len(a10),
+                              "run2l_home_home": len(h5), "run2l_away_away": len(a5)},
+            "status": "TARGET_MET" if all(x >= 5 for x in (len(h10), len(a10), len(h5), len(a5)))
+                      else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+        },
         "data_quality": {
             "missing_stats_are_null_not_zero": True,
             "opponent_quality_adjustment": "NOT_COMPUTED",
@@ -182,8 +226,9 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
             "exact_stadium_t10": "NOT_CAPTURED_DAILY_DATA_ONLY",
             "four_engine_numeric_consumption": "NOT_EXECUTED",
         },
-        "source_ledger": [{"provider": "Open-Matchday", "url": url,
-                           "retrieved_at_utc": retrieved, "http_status": response.status_code,
+        "source_ledger": [{"provider": "Open-Matchday", "source_id": source_id, "url": url,
+                           "retrieved_at_utc": retrieved, "payload_sha256": payload_sha256,
+                           "http_status": response.status_code,
                            "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
                            "source_row_count": len(rows), "eligible_pre_kickoff_row_count": len(eligible)}],
     }

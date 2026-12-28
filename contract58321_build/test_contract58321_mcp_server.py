@@ -1,4 +1,5 @@
 import unittest, os
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from contract58321_mcp_server import app, _health, execute_tool
 
@@ -54,8 +55,30 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('contract58321_build_free_match_features', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_multi_provider_match_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_open_matchday_features', [x['name'] for x in r.json()['result']['tools']])
+        matchday_tool = next(x for x in r.json()['result']['tools']
+                             if x['name'] == 'contract58321_acquire_open_matchday_features')
+        self.assertIn('league_code', matchday_tool['inputSchema']['properties'])
+        self.assertIn('anyOf', matchday_tool['inputSchema'])
         self.assertIn('contract58321_analyze_run2l_behavior', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_dual_run_tactical_features', [x['name'] for x in r.json()['result']['tools']])
+    def test_open_matchday_tool_resolves_league_code_alias(self):
+        with patch("contract58321_mcp_server.acquire_open_matchday_features",
+                   return_value={"status": "EXECUTED_PARTIAL_LOW_SAMPLE"}) as acquire:
+            r = self.post({"jsonrpc":"2.0","id":13,"method":"tools/call","params":{
+                "name":"contract58321_acquire_open_matchday_features",
+                "arguments":{"league_code":"ita_serie_c_group_a","season_code":"2627",
+                             "home_team":"Team A","away_team":"Team B",
+                             "kickoff_utc":"2026-12-30T20:00:00Z"}
+            }})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["competition_resolution"]["competition_folder"],
+                         "ITA_3_serie-c-group-a")
+        acquire.assert_called_once_with(
+            competition_folder="ITA_3_serie-c-group-a", season_code="2627",
+            home_team="Team A", away_team="Team B",
+            kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
+
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
