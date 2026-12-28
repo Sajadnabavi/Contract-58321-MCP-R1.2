@@ -22,7 +22,7 @@ from contract58321_stateful import Effect, Intervention, MatchConfig
 from contract58321_football_data_adapter import acquire_run2l_samples, ProviderError
 from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
-from contract58321_multi_provider import acquire_multi_provider_match_evidence
+from contract58321_multi_provider import acquire_multi_provider_match_evidence\nfrom contract58321_evidence_acquisition import acquire_professional_evidence
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
@@ -36,7 +36,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.9"
+APP_VERSION = "58321-MCP-0.4.0"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -140,17 +140,17 @@ def _validate_model_source_links(manifest, pathway_signals, event_models, statef
 
 
 def _history_windows_target_met(history: dict) -> bool:
-    """True only when all four independently acquired history windows contain five rows."""
+    """True only when all four independent history windows contain five rows."""
     windows = history.get("windows") or {}
     required = ("run1_home_all_venue", "run1_away_all_venue",
                 "run2l_home_home", "run2l_away_away")
-    return all(
-        isinstance(windows.get(key), dict)
-        and isinstance(windows[key].get("count"), int)
-        and not isinstance(windows[key].get("count"), bool)
-        and windows[key]["count"] >= 5
-        for key in required
-    )
+    def count(window):
+        if not isinstance(window, dict):
+            return None
+        value = window.get("count", window.get("sample_count"))
+        return value if isinstance(value, int) and not isinstance(value, bool) else None
+    return all(count(windows.get(key)) is not None and count(windows.get(key)) >= 5
+               for key in required)
 
 
 def _resolve_final_reconstruction_target(args: dict, fixture: dict) -> dict:
@@ -427,12 +427,19 @@ async def mcp(request: Request):
                     fixture = discovery["fixture"]
                     season = int((fixture.get("competition") or {}).get("season")
                                  or fixture["kickoff_utc"][:4])
-                    history = acquire_independent_recent_windows(
-                        home_team_id=int(fixture["home"]["id"]),
-                        away_team_id=int(fixture["away"]["id"]),
-                        kickoff_utc=fixture["kickoff_utc"],
-                        timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
-                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    history = acquire_professional_evidence(
+                        fixture={
+                            "fixture_id": str(fixture["fixture_id"]),
+                            "kickoff_utc": fixture["kickoff_utc"],
+                            "home_team_id": int(fixture["home"]["id"]),
+                            "away_team_id": int(fixture["away"]["id"]),
+                            "home_team_name": args["home_team_name"],
+                            "away_team_name": args["away_team_name"],
+                            "league_shortcut": args.get("league_shortcut"),
+                            "season": season,
+                        },
+                        season=season,
+                        timeout_seconds=float(args.get("timeout_seconds", 20)))
                     acquisition = acquire_multi_provider_match_evidence(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
@@ -444,10 +451,11 @@ async def mcp(request: Request):
                     # five-match windows. OpenLigaDB is a results-only alternative, not a
                     # substitute for event/lineup evidence.
                     history_target_met = _history_windows_target_met(history)
-                    openligadb_fallback = {
-                        "status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"
-                    } if history_target_met else None
-                    if not history_target_met:
+                    openligadb_fallback = (
+                        {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
+                        if history_target_met else history.get("fallback")
+                    )
+                    if not history_target_met and not openligadb_fallback:
                         league_shortcut = args.get("league_shortcut")
                         season_number = (fixture.get("competition") or {}).get("season")
                         if isinstance(season_number, bool) or not isinstance(season_number, int):
@@ -468,8 +476,13 @@ async def mcp(request: Request):
                                 "status": "NOT_REQUESTED_REQUIRED_LEAGUE_SHORTCUT_OR_VERIFIED_SEASON_MISSING",
                                 "provider": "OpenLigaDB",
                             }
+                    openligadb_windows = (openligadb_fallback or {}).get("windows") or {}
                     openligadb_target_met = (
                         (openligadb_fallback or {}).get("sample_quality", {}).get("status") == "TARGET_MET"
+                        or all(isinstance(openligadb_windows.get(k), dict)
+                               and openligadb_windows[k].get("sample_count", 0) >= 5
+                               for k in ("run1_home_all_venue", "run1_away_all_venue",
+                                         "run2l_home_home", "run2l_away_away"))
                     )
                     reconstruction = None
                     fallback_target = _resolve_final_reconstruction_target(args, fixture)
@@ -507,6 +520,7 @@ async def mcp(request: Request):
                         "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
                         "independent_recent_history": history,
+                        "professional_evidence_brain": history.get("features"),
                         "openligadb_results_fallback": openligadb_fallback,
                         "historical_reconstruction_fallback": reconstruction,
                         "historical_reconstruction_resolution": fallback_resolution or {
