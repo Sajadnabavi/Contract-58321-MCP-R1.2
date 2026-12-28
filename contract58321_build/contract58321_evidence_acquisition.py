@@ -130,7 +130,7 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
         tid = str(team.get("id"))
         detail = str(event.get("detail") or "").lower()
         kind = str(event.get("type") or "").lower()
-        is_goal = kind == "goal" or "goal" in detail
+        is_goal = kind == "goal" and not any(token in detail for token in ("missed", "cancelled", "disallowed", "overturned"))
         if is_goal and tid in score:
             score[tid] += 1
             goals_seen += 1
