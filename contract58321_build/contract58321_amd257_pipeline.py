@@ -556,7 +556,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "amd277_historical_reconstruction": amd277_reconstruction,
         "amd290_connection_resilience": {
             "status": ("ALL_FOUR_LIVE_ACQUISITIONS_SUCCEEDED"
-                       if provider == "openligadb" and len(amd290_route_ledger) == 4
+                       if len(amd290_route_ledger) == 4
                        and all(x.get("status") == "SUCCEEDED" for x in amd290_route_ledger)
                        else "PARTIAL_USING_REVALIDATED_EVIDENCE_OR_PROVIDER_FALLBACK"),
             "route_ledger": amd290_route_ledger,
