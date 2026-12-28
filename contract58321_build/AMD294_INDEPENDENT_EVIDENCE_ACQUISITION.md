@@ -44,6 +44,22 @@ coach identities and adjacent starting-XI overlap when provider data supports it
 These are descriptive observations; they do not infer fatigue, injury, tactical
 intent, coach tenure or causal player impact.
 
+## Four distinct match capabilities
+The feature builder emits separate, non-composited diagnostics for:
+1. Score creation: goals per match plus shots, xG and big-chance rates when present.
+2. Lead protection: minutes leading, goals conceded while leading and an
+   exposure-normalized concession rate from complete reconciled event timelines.
+3. Match control: possession and same-match opponent differentials for shots,
+   xG and key passes when both teams' source fields exist. These are overall
+   match indicators; possession/territory specifically while leading remains
+   UNKNOWN without state-linked tracking.
+4. Draw breaking: goals while level, goals/equalizers while trailing and
+   exposure-normalized state rates from verified event timelines.
+
+No composite capability score or forecast weight is produced. Missing state
+timelines keep the related diagnostics UNKNOWN; a high attack metric cannot
+substitute for lead protection, control or draw-breaking evidence.
+
 ## Expanded team process metrics
 The normalizer maps provider fields when present, including shots, shots on
 target, xG, big chances, shots inside/outside the box, possession, pass accuracy,
