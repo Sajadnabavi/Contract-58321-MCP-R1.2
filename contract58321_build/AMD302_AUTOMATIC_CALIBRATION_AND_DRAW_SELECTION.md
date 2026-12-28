@@ -29,7 +29,8 @@ The service now maintains an append-only SQLite archive:
 - Every accepted four-engine execution writes eight probability records: four engines × RUN1/RUN2L.
 - The active AMD257 results-only route writes two records: RUN1 and RUN2L. Each record stores the exact issued probability vector, fixture key, kickoff, model revision, evidence-manifest fingerprint, engine-output fingerprint, and run-specific evidence IDs.
 - The next prediction loads only records with a separately verified settlement, then attempts temperature calibration independently for each engine/run. A minimum of 30 chronological training records plus 10 later holdout records is required per engine/run; both Brier and Log Loss must improve on holdout.
-- Settlements are not caller-entered scores. The settlement tool fetches the JSON directly from an OpenLigaDB `getmatchdata` endpoint, verifies home/away identity and kickoff, requires an explicit final-result record, computes the response SHA-256, and appends the derived 1/X/2 result. Duplicate settlement is rejected.
+- Settlements are not caller-entered scores. On the next prediction execution, the service automatically checks overdue forecasts with an archived OpenLigaDB `getmatchdata` lookup URL, verifies home/away identity and kickoff, requires an explicit final-result record, computes the response SHA-256, and appends the derived 1/X/2 result. One result response is reused for every engine/run record for the same fixture. Duplicate settlement is rejected.
+- The explicit settlement MCP tool remains available for a one-off verification. Automatic settlement currently supports OpenLigaDB only; other provider sources remain pending rather than being guessed.
 - MCP tools: `contract58321_forecast_archive_status` and `contract58321_settle_forecast_result`.
 
 Database path: `/var/data/contract58321_forecast_archive.sqlite3`.
