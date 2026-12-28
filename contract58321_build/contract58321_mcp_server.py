@@ -38,7 +38,7 @@ from contract58321_chatgpt_evidence import (
 )
 from contract58321_forecast_archive import (
     initialize_archive, archive_summary, get_settled_forecast_records,
-    record_forecasts, settle_forecast, ArchiveError,
+    record_forecasts, verify_and_settle_forecast, ArchiveError,
 )
 
 APP_VERSION = "58321-MCP-0.4.1"
@@ -633,7 +633,7 @@ TOOLS=[
  {"name":"contract58321_analyze_run2l_behavior","description":"Derive auditable Run2-L behavioral features from five recent home-team home matches and five recent away-team away matches. Each match must include match_id, venue, team_id, evidence_record_id, events_complete=true and complete events with minute, team_id, type, score_home and score_away. Explicit goal score_state_before/after, xG and attacking change_direction are used only when present. Possession alone is never treated as intent. Incomplete event timelines return PARTIAL without zero-filling.","inputSchema":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},
  {"name":"contract58321_build_dual_run_tactical_features","description":"Mandatory two-team tactical evidence analysis for both Run1 (five recent all-venue matches per team) and independent Run2-L (five recent home-team home matches plus five recent away-team away matches). Derives attack mechanisms, opponent concessions, score-state response/protection, tactical substitutions/formation changes, attack-vulnerability interactions, and optional direct head-to-head mechanisms. Numeric features remain descriptive until chronological coefficients are independently validated and consumed; this tool does not run the four prediction engines.","inputSchema":{"type":"object","properties":{"run1_samples":{"type":"object","properties":{"home_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"away_recent":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_recent","away_recent"],"additionalProperties":False},"run2l_samples":{"type":"object","properties":{"home_team_home":{"type":"array","minItems":5,"items":{"type":"object"}},"away_team_away":{"type":"array","minItems":5,"items":{"type":"object"}},"head_to_head":{"type":"array","minItems":1,"items":{"type":"object"}}},"required":["home_team_home","away_team_away"],"additionalProperties":False}},"required":["run1_samples","run2l_samples"],"additionalProperties":False}},
  {"name":"contract58321_forecast_archive_status","description":"Read-only summary of the append-only forecast archive, including forecasts, source-verified settlements, and per-engine/run calibration sample counts. Durability is explicitly reported and requires persistent storage.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
- {"name":"contract58321_settle_forecast_result","description":"Append one verified final 1/X/2 result to an archived forecast. Requires an existing forecast_id, source_id, HTTPS source_url, SHA-256 evidence hash and timezone-aware settlement time. Duplicate or conflicting settlements are rejected; settlement rows are append-only.","inputSchema":{"type":"object","properties":{"forecast_id":{"type":"string","minLength":1},"actual":{"type":"string","enum":["1","X","2"]},"settled_at_utc":{"type":"string"},"source_id":{"type":"string","minLength":1},"source_url":{"type":"string","pattern":"^https://"},"evidence_sha256":{"type":"string","pattern":"^[a-fA-F0-9]{64}$"}},"required":["forecast_id","actual","settled_at_utc","source_id","source_url","evidence_sha256"],"additionalProperties":False}}
+ {"name":"contract58321_settle_forecast_result","description":"Verify and append the final 1/X/2 outcome for an archived forecast by fetching the result directly from OpenLigaDB. The service validates exact home/away teams, kickoff date and explicit final score, computes SHA-256 over the fetched response, and stores an immutable VERIFIED settlement. Only direct HTTPS api.openligadb.de/getmatchdata endpoints are currently supported; caller-supplied scores are not accepted.","inputSchema":{"type":"object","properties":{"forecast_id":{"type":"string","minLength":1},"source_id":{"type":"string","minLength":1},"source_url":{"type":"string","pattern":"^https://api\\.openligadb\\.de/getmatchdata/"}},"required":["forecast_id","source_id","source_url"],"additionalProperties":False}}
 ]
 
 
@@ -694,7 +694,7 @@ async def mcp(request: Request):
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
             elif name=="contract58321_forecast_archive_status": payload=archive_summary()
-            elif name=="contract58321_settle_forecast_result": payload=settle_forecast(**args)
+            elif name=="contract58321_settle_forecast_result": payload=verify_and_settle_forecast(**args)
             elif name=="contract58321_execute_match": payload=execute_tool(args)
             elif name=="contract58321_discover_and_acquire_match":
                 discovery = discover_fixture_by_names(
