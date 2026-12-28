@@ -90,6 +90,103 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
     }
 
 
+
+
+def _unresolved_acquisition_result(*, home_team_id: int | None, away_team_id: int | None,
+                                   kickoff_utc: str, provider: str, reason: str,
+                                   route_ledger: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Return an honest partial artifact when no eligible evidence can be recovered."""
+    return {
+        "contract": "58321", "amendment": "AMD290",
+        "status": "PARTIAL_EVIDENCE_UNRESOLVED",
+        "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
+                    "kickoff_utc": kickoff_utc},
+        "provider": provider,
+        "amd290_connection_resilience": {
+            "status": "NO_ELIGIBLE_EVIDENCE",
+            "route_ledger": list(route_ledger or []),
+            "reason": reason,
+            "policy": "Continue audit/reporting; do not fabricate inputs, rates, probabilities, or picks.",
+        },
+        "native_execution": {"status": "NOT_EXECUTED_MISSING_VERIFIED_INPUTS"},
+        "monte_carlo": {"status": "NOT_EXECUTED_MISSING_VERIFIED_INPUTS"},
+        "forecast_classes": {"authorization": "BLOCKED_NO_VERIFIED_EVIDENCE"},
+        "contract_release_gate": {
+            "status": "BLOCKED",
+            "blocking_reasons": ["No eligible, provenance-validated match evidence is available for both independent runs."],
+        },
+        "not_observed": {"missing_evidence": "UNKNOWN", "probabilities": "NOT_COMPUTED"},
+        "warning": "Partial diagnostic artifact only; no forecast has been fabricated.",
+    }
+
+
+def _fetch_football_data_independently(run_id: str, team_id: int, kickoff_utc: str,
+                                       token: str | None, ledger: list[dict[str, Any]],
+                                       attempts: int = 3) -> dict[str, Any] | None:
+    """Retry each run/team acquisition independently; preserve errors and no cross-run reuse."""
+    for attempt in range(1, attempts + 1):
+        try:
+            value = fetch_team_matches(team_id, kickoff_utc, token=token)
+            ledger.append({"run_id": run_id, "team_id": team_id, "attempt": attempt,
+                           "route": "football-data.org_team_matches", "status": "SUCCEEDED",
+                           "source": value.get("source")})
+            return value
+        except Exception as exc:
+            ledger.append({"run_id": run_id, "team_id": team_id, "attempt": attempt,
+                           "route": "football-data.org_team_matches", "status": "FAILED",
+                           "error_type": type(exc).__name__, "reason": str(exc)[:300]})
+    return None
+
+def _eligible_snapshot(snapshot: dict[str, Any], cutoff_epoch: float) -> bool:
+    """Only accept provenance-bearing, timezone-aware captures completed by T-10."""
+    try:
+        stamp = datetime.fromisoformat(snapshot["retrieved_at_utc"].replace("Z", "+00:00"))
+        return stamp.tzinfo is not None and stamp.timestamp() <= cutoff_epoch and isinstance(snapshot.get("matches"), list)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
+def _acquire_independent_openligadb_snapshot(
+    *, run_id: str, team_id: int, league_shortcut: str, season: int,
+    cutoff_epoch: float, fallback_snapshot: dict[str, Any] | None,
+    route_ledger: list[dict[str, Any]],
+    prefer_cached_only: bool = False,
+) -> dict[str, Any] | None:
+    """Attempt a fresh source request per run/team; isolate failure and revalidate cache."""
+    if prefer_cached_only:
+        if fallback_snapshot is None or not _eligible_snapshot(fallback_snapshot, cutoff_epoch):
+            raise ProviderError(f"{run_id} caller-supplied snapshot is absent or fails T-10 eligibility")
+        route_ledger.append({"run_id": run_id, "team_id": team_id,
+            "route": "caller_supplied_snapshot_revalidation",
+            "status": "VERIFIED_INPUT_NOT_INDEPENDENT_LIVE_CAPTURE",
+            "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
+        return dict(fallback_snapshot)
+    try:
+        candidate = dict(fetch_league_matches(league_shortcut, season))
+        candidate.setdefault("season", season)
+        if not _eligible_snapshot(candidate, cutoff_epoch):
+            raise ProviderError("fresh capture is invalid, timezone-naive, or later than T-10")
+        route_ledger.append({"run_id": run_id, "team_id": team_id,
+            "route": "OpenLigaDB_fresh_independent_request", "status": "SUCCEEDED",
+            "retrieved_at_utc": candidate["retrieved_at_utc"]})
+        return candidate
+    except Exception as exc:
+        route_ledger.append({"run_id": run_id, "team_id": team_id,
+            "route": "OpenLigaDB_fresh_independent_request", "status": "FAILED",
+            "error_type": type(exc).__name__, "reason": str(exc)[:300]})
+    if fallback_snapshot is not None and _eligible_snapshot(fallback_snapshot, cutoff_epoch):
+        # Shared immutable source data is permitted only as an explicitly degraded,
+        # independently revalidated fallback. It is never labelled a fresh capture.
+        route_ledger.append({"run_id": run_id, "team_id": team_id,
+            "route": "previously_acquired_snapshot_revalidation",
+            "status": "VERIFIED_CACHED_REUSE_NOT_INDEPENDENT_LIVE_CAPTURE",
+            "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
+        return dict(fallback_snapshot)
+    route_ledger.append({"run_id": run_id, "team_id": team_id,
+        "route": "all_run_local_acquisition_routes_exhausted",
+        "status": "UNRESOLVED_NO_ELIGIBLE_EVIDENCE"})
+    return None
+
 def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  token: str | None = None, mc_samples: int = 1_000_000,
                  provider: str = "football-data", league_shortcut: str | None = None,
@@ -106,6 +203,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     historical_fallback_attempted = historical_bundle_override is not None
     training_bundle = None
     training_snapshots = []
+    amd290_route_ledger: list[dict[str, Any]] = []
     if provider == "openligadb":
         if not league_shortcut or season is None:
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
@@ -140,54 +238,130 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "deferred_historical_fallback": True,
             }
         else:
-            # First attempt: fetch only the current competition-season snapshot.
-            # Older-season acquisition is deliberately deferred until direct
-            # current-window evidence has been measured and found insufficient.
-            snapshot = dict(fetch_league_matches(league_shortcut, season))
-            snapshot.setdefault("season", season)
-            historical_snapshots = [snapshot]
-            historical_bundle = {
-                "provider": "OpenLigaDB",
-                "status": "DIRECT_CURRENT_SEASON_ONLY",
-                "snapshots": historical_snapshots,
-                "failures": [],
-                "seasons_requested": [season],
-                "seasons_acquired": [season],
-                "deferred_historical_fallback": True,
-            }
-        if snapshot is None:
-            raise ProviderError("OpenLigaDB current-season snapshot unavailable")
-        retrieved_values = [datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
-                            for x in historical_snapshots]
-        if any(x.tzinfo is None for x in retrieved_values):
-            raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
-        retrieved = max(retrieved_values).astimezone(timezone.utc)
+            # First attempt: direct current-season acquisition. If it fails, do
+            # not globally stop: exhaust the historical/cache acquisition route.
+            try:
+                snapshot = dict(fetch_league_matches(league_shortcut, season))
+                snapshot.setdefault("season", season)
+                historical_snapshots = [snapshot]
+                historical_bundle = {
+                    "provider": "OpenLigaDB", "status": "DIRECT_CURRENT_SEASON_ONLY",
+                    "snapshots": historical_snapshots, "failures": [],
+                    "seasons_requested": [season], "seasons_acquired": [season],
+                    "deferred_historical_fallback": True,
+                }
+            except Exception as primary_error:
+                historical_fallback_attempted = True
+                try:
+                    historical_bundle = fetch_historical_league_seasons(
+                        league_shortcut, season, seasons_back=6, current_snapshot=None)
+                except Exception as history_error:
+                    historical_bundle = {"status": "HISTORICAL_ROUTE_FAILED",
+                                          "snapshots": [], "failures": [{
+                                              "type": type(history_error).__name__,
+                                              "reason": str(history_error)[:300]}],
+                                          "seasons_acquired": []}
+                eligible_fallbacks = [x for x in historical_bundle.get("snapshots", [])
+                                      if _eligible_snapshot(x, cutoff)]
+                historical_snapshots = eligible_fallbacks
+                historical_bundle["snapshots"] = eligible_fallbacks
+                historical_bundle["status"] = ("FALLBACK_HISTORICAL_SNAPSHOTS_AFTER_DIRECT_FAILURE"
+                                               if eligible_fallbacks else "DIRECT_AND_HISTORICAL_UNAVAILABLE")
+                historical_bundle["deferred_historical_fallback"] = True
+                historical_bundle["primary_failure"] = {
+                    "type": type(primary_error).__name__, "reason": str(primary_error)[:300]}
+                snapshot = next((x for x in eligible_fallbacks
+                                 if int(x.get("season", -1)) == int(season)),
+                                eligible_fallbacks[-1] if eligible_fallbacks else None)
+        if snapshot is not None:
+            retrieved_values = [datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+                                for x in historical_snapshots]
+            if any(x.tzinfo is None for x in retrieved_values):
+                raise ProviderError("OpenLigaDB retrieval timestamp is not timezone-aware")
+            retrieved = max(retrieved_values).astimezone(timezone.utc) if retrieved_values else None
+        else:
+            retrieved = None
         # OpenLigaDB's own adapter contract says retrieved_at_utc is the
         # completed HTTP-response time, NOT a stadium-local immutable T-10
         # snapshot. Even a coincidental timestamp exactly at kickoff-10m is
         # insufficient: it does not attest the stadium timezone, raw snapshot
         # identity, or immutable payload. Never promote it to T-10.
-        t10_delta_seconds = abs(retrieved.timestamp() - cutoff)
-        if retrieved.timestamp() > cutoff:
+        t10_delta_seconds = abs(retrieved.timestamp() - cutoff) if retrieved is not None else None
+        if retrieved is not None and retrieved.timestamp() > cutoff:
+            # A new historical HTTP fetch after T-10 cannot become pre-cutoff
+            # evidence. Reject this capture immediately; only an already stored
+            # immutable pre-cutoff snapshot could be used as cache fallback.
             raise ProviderError(
                 "OpenLigaDB response completed after the T-10 eligibility cutoff; "
                 "post-cutoff evidence is ineligible even for a partial forecast"
             )
-        if not allow_partial_non_t10:
+        if retrieved is not None and not allow_partial_non_t10:
             raise ProviderError(
                 f"OpenLigaDB strict capture window cannot prove an exact stadium-local T-10 snapshot "
                 f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
             )
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
-        home = team_form(snapshot, home_team_id, kickoff.isoformat())
-        away = team_form(snapshot, away_team_id, kickoff.isoformat())
+        # Four independently attempted captures: Run1 home/away and Run2-L
+        # home-home/away-away. Each failure is isolated and can use only a
+        # previously acquired snapshot that independently passes T-10 validation.
+        r1h_snapshot = _acquire_independent_openligadb_snapshot(
+            run_id="RUN1", team_id=home_team_id, league_shortcut=league_shortcut,
+            season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
+        r1a_snapshot = _acquire_independent_openligadb_snapshot(
+            run_id="RUN1", team_id=away_team_id, league_shortcut=league_shortcut,
+            season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
+        r2h_snapshot = _acquire_independent_openligadb_snapshot(
+            run_id="RUN2L", team_id=home_team_id, league_shortcut=league_shortcut,
+            season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
+        r2a_snapshot = _acquire_independent_openligadb_snapshot(
+            run_id="RUN2L", team_id=away_team_id, league_shortcut=league_shortcut,
+            season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
+        def _empty_form(team_id: int) -> dict[str, Any]:
+            return {"team_id": team_id, "all_recent": [], "home_recent": [],
+                    "away_recent": [], "source": {"provider": "UNKNOWN",
+                    "status": "NO_ELIGIBLE_ACQUISITION"}}
+        home = team_form(r1h_snapshot, home_team_id, kickoff.isoformat()) if r1h_snapshot else _empty_form(home_team_id)
+        away = team_form(r1a_snapshot, away_team_id, kickoff.isoformat()) if r1a_snapshot else _empty_form(away_team_id)
+        home_run2l = team_form(r2h_snapshot, home_team_id, kickoff.isoformat()) if r2h_snapshot else _empty_form(home_team_id)
+        away_run2l = team_form(r2a_snapshot, away_team_id, kickoff.isoformat()) if r2a_snapshot else _empty_form(away_team_id)
+        independent_snapshots = [r1h_snapshot, r1a_snapshot, r2h_snapshot, r2a_snapshot]
+        for item in independent_snapshots:
+            if item is not None and item.get("source_url") and item.get("retrieved_at_utc"):
+                historical_snapshots.append(item)
+        # Report the latest actual capture across the four independent requests.
+        captured_times = [
+            datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+            for x in independent_snapshots
+            if x is not None and x.get("retrieved_at_utc")
+        ]
+        retrieved = max(captured_times).astimezone(timezone.utc) if captured_times else retrieved
+        # Keep a deduplicated source ledger without merging run payloads.
         source_rows = [{"provider": x.get("provider", "OpenLigaDB"), "source_url": x["source_url"],
                         "retrieved_at_utc": x["retrieved_at_utc"], "season": x.get("season")}
-                       for x in historical_snapshots]
+                       for x in historical_snapshots
+                       if x is not None and x.get("source_url") and x.get("retrieved_at_utc")]
     elif provider == "football-data":
-        home = fetch_team_matches(home_team_id, kickoff.isoformat(), token=token)
-        away = fetch_team_matches(away_team_id, kickoff.isoformat(), token=token)
-        source_rows = [home["source"], away["source"]]
+        # Each run gets separate bounded retries; a failed request never cancels
+        # the other three acquisitions and no Run1 response is reused for Run2-L.
+        home = _fetch_football_data_independently("RUN1", home_team_id, kickoff.isoformat(), token, amd290_route_ledger)
+        away = _fetch_football_data_independently("RUN1", away_team_id, kickoff.isoformat(), token, amd290_route_ledger)
+        home_run2l = _fetch_football_data_independently("RUN2L", home_team_id, kickoff.isoformat(), token, amd290_route_ledger)
+        away_run2l = _fetch_football_data_independently("RUN2L", away_team_id, kickoff.isoformat(), token, amd290_route_ledger)
+        if any(x is None for x in (home, away, home_run2l, away_run2l)):
+            return _unresolved_acquisition_result(
+                home_team_id=home_team_id, away_team_id=away_team_id,
+                kickoff_utc=kickoff.isoformat(), provider=provider,
+                reason="one or more independent football-data acquisition routes exhausted retries; missing windows remain UNKNOWN",
+                route_ledger=amd290_route_ledger)
+        source_rows = [home["source"], away["source"], home_run2l["source"], away_run2l["source"]]
         # football-data.org enforces the T-10 cutoff in its adapter, but it does
         # not provide an exact stadium-local T-10 snapshot. Keep that distinction
         # explicit and avoid the former unbound-variable crash in result assembly.
@@ -208,7 +382,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     # all-venue matches per team; Run2-L independently consumes five venue-only
     # matches. Additional older rows remain available for audits, not this window.
     h1, a1 = home["all_recent"][:5], away["all_recent"][:5]
-    h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
+    h2, a2 = home_run2l["home_recent"][:5], away_run2l["away_recent"][:5]
     amd277_reconstruction = {
         "status": "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT",
         "direct_window_counts": {"run1_home": len(h1), "run1_away": len(a1),
@@ -224,9 +398,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                     and historical_bundle.get("deferred_historical_fallback")):
                 current_snapshot = snapshot
                 historical_fallback_attempted = True
-                historical_bundle = fetch_historical_league_seasons(
-                    league_shortcut, season, seasons_back=6,
-                    current_snapshot=current_snapshot)
+                try:
+                    historical_bundle = fetch_historical_league_seasons(
+                        league_shortcut, season, seasons_back=6,
+                        current_snapshot=current_snapshot)
+                except Exception as history_error:
+                    historical_bundle = {"status": "HISTORICAL_ROUTE_FAILED",
+                                          "snapshots": [], "failures": [{
+                                              "type": type(history_error).__name__,
+                                              "reason": str(history_error)[:300]}],
+                                          "seasons_acquired": []}
                 # A fallback response retrieved after the eligibility cutoff is
                 # excluded. It must not leak post-cutoff evidence into a forecast.
                 eligible_snapshots = []
@@ -242,8 +423,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 historical_bundle["seasons_acquired"] = [
                     x.get("season") for x in historical_snapshots]
                 historical_bundle["late_or_invalid_capture_excluded"] = True
-                if not any(int(x.get("season", -1)) == int(season)
-                           for x in historical_snapshots):
+                if current_snapshot is not None and not any(
+                        int(x.get("season", -1)) == int(season)
+                        for x in historical_snapshots):
                     historical_snapshots.append(current_snapshot)
                     historical_bundle["snapshots"] = historical_snapshots
                     historical_bundle["seasons_acquired"] = [
@@ -278,6 +460,25 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                                          "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
             }
 
+    if retrieved is None and provider == "openligadb" and historical_snapshots:
+        eligible_retrievals = []
+        for item in historical_snapshots:
+            try:
+                stamp = datetime.fromisoformat(item["retrieved_at_utc"].replace("Z", "+00:00"))
+                if stamp.tzinfo is not None and stamp.astimezone(timezone.utc).timestamp() <= cutoff:
+                    eligible_retrievals.append(stamp.astimezone(timezone.utc))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if eligible_retrievals:
+            retrieved = max(eligible_retrievals)
+
+    if not all((h1, a1, h2, a2)):
+        return _unresolved_acquisition_result(
+            home_team_id=home_team_id, away_team_id=away_team_id,
+            kickoff_utc=kickoff.isoformat(), provider=provider,
+            reason="historical reconstruction completed but one or more independent five-match windows remain empty; rates and forecasts are not computed",
+            route_ledger=amd290_route_ledger)
+
     # Historical coefficient training is a separate calibration task, not
     # fixture-window reconstruction. It runs only after direct fixture windows
     # have been acquired; it never replaces or expands the frozen five-match
@@ -309,7 +510,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 
     # AMD269: derive league/team DNA separately for each run. No forecast effect
     # is allowed unless a frozen chronological coefficient registry is supplied.
-    league_matches = snapshot.get("matches", []) if provider == "openligadb" else []
+    league_matches = snapshot.get("matches", []) if provider == "openligadb" and snapshot is not None else []
     dna_package = build_dna_package(
         kickoff_utc=kickoff.isoformat(),
         run1_home=h1, run1_away=a1,
@@ -382,6 +583,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "amd277_historical_reconstruction": amd277_reconstruction,
+        "amd290_connection_resilience": {
+            "status": ("ALL_FOUR_LIVE_ACQUISITIONS_SUCCEEDED"
+                       if len(amd290_route_ledger) == 4
+                       and all(x.get("status") == "SUCCEEDED" for x in amd290_route_ledger)
+                       else "PARTIAL_USING_REVALIDATED_EVIDENCE_OR_PROVIDER_FALLBACK"),
+            "route_ledger": amd290_route_ledger,
+            "run1_and_run2l_reacquisition_attempted_separately": True,
+            "run2l_never_consumes_run1_derived_parameters": True,
+            "shared_snapshot_fallback_is_not_mislabelled_independent_live_capture": True,
+            "unresolved_data_policy": "UNKNOWN_NOT_ZERO_NO_SILENT_DEFAULT",
+        },
         "sample_quality": {
             "minimum_target_per_window": 5,
             "actual_counts": {"run1_home": len(h1), "run1_away": len(a1),
@@ -469,11 +681,66 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           mc_samples: int = 1_000_000,
                           allow_partial_non_t10: bool = True) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
-    # Resolve the fixture from one direct current-season request. Do not
-    # prefetch six seasons here: AMD277 requests those only if the direct
-    # evidence windows later prove insufficient.
-    snapshot = dict(fetch_league_matches(league_shortcut, season))
-    snapshot.setdefault("season", season)
+    # Resolve from the direct current-season source first. If that connection
+    # fails, attempt historical/cache acquisition before declaring identity unknown.
+    try:
+        snapshot = dict(fetch_league_matches(league_shortcut, season))
+        snapshot.setdefault("season", season)
+        name_resolution_acquisition = {"status": "DIRECT_CURRENT_SEASON", "failures": []}
+    except Exception as primary_error:
+        try:
+            fallback_bundle = fetch_historical_league_seasons(
+                league_shortcut, season, seasons_back=6, current_snapshot=None)
+        except Exception as history_error:
+            return _unresolved_acquisition_result(
+                home_team_id=None, away_team_id=None,
+                kickoff_utc=str(kickoff_utc or "UNKNOWN"), provider="openligadb",
+                reason=("fixture-name direct and historical resolution routes failed; "
+                        f"direct={type(primary_error).__name__}: {primary_error}; "
+                        f"historical={type(history_error).__name__}: {history_error}"),
+                route_ledger=[
+                    {"route": "OpenLigaDB_fixture_resolution", "status": "FAILED",
+                     "error_type": type(primary_error).__name__, "reason": str(primary_error)[:300]},
+                    {"route": "OpenLigaDB_historical_resolution", "status": "FAILED",
+                     "error_type": type(history_error).__name__, "reason": str(history_error)[:300]},
+                ])
+        fallback_rows = list(fallback_bundle.get("snapshots", []))
+        if kickoff_utc:
+            kickoff_check = datetime.fromisoformat(str(kickoff_utc).replace("Z", "+00:00"))
+            if kickoff_check.tzinfo is None:
+                raise ValueError("kickoff_utc must be timezone-aware")
+            cutoff_check = kickoff_check.timestamp() - 600
+            fallback_rows = [x for x in fallback_rows if _eligible_snapshot(x, cutoff_check)]
+        if not fallback_rows:
+            return _unresolved_acquisition_result(
+                home_team_id=None, away_team_id=None,
+                kickoff_utc=str(kickoff_utc or "UNKNOWN"), provider="openligadb",
+                reason=("fixture-name resolution source failed and no eligible historical "
+                        f"snapshot could be recovered; primary={type(primary_error).__name__}: {primary_error}"),
+                route_ledger=[{"route": "OpenLigaDB_fixture_resolution", "status": "FAILED",
+                               "error_type": type(primary_error).__name__, "reason": str(primary_error)[:300]},
+                              {"route": "OpenLigaDB_historical_resolution", "status": "NO_ELIGIBLE_SNAPSHOT",
+                               "failures": fallback_bundle.get("failures", [])}])
+        # Merge immutable historical rows only for exact team-name resolution;
+        # fixture identity is still separately checked below before execution.
+        merged_matches = []
+        seen = set()
+        for item in fallback_rows:
+            for match in item.get("matches", []):
+                key = str(match.get("match_id"))
+                if key not in seen:
+                    seen.add(key)
+                    merged_matches.append(match)
+        snapshot = dict(fallback_rows[-1])
+        snapshot["matches"] = merged_matches
+        snapshot["source_url"] = "MULTI_SEASON_HISTORICAL_RESOLUTION"
+        snapshot["retrieved_at_utc"] = max(x["retrieved_at_utc"] for x in fallback_rows)
+        name_resolution_acquisition = {
+            "status": "HISTORICAL_FALLBACK_AFTER_DIRECT_FAILURE",
+            "primary_failure": f"{type(primary_error).__name__}: {primary_error}",
+            "seasons_acquired": fallback_bundle.get("seasons_acquired", []),
+            "failures": fallback_bundle.get("failures", []),
+        }
     resolved = resolve_team_names(snapshot, home_name, away_name)
     if kickoff_utc is None or not str(kickoff_utc).strip():
         now = datetime.now(timezone.utc)
@@ -503,7 +770,10 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                 if dt.tzinfo is not None and abs((dt.astimezone(timezone.utc) - kickoff_dt).total_seconds()) <= 60:
                     matching.append(match)
         if len(matching) != 1:
-            raise ProviderError("Supplied kickoff does not uniquely match the exact home/away fixture in the selected league-season snapshot")
+            raise ProviderError(
+                "Supplied kickoff does not uniquely match the exact home/away fixture "
+                "in the selected league-season snapshot"
+            )
         fixture = matching[0]
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
@@ -518,6 +788,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         result["fixture"]["competition"] = fixture.get("league")
         result["fixture"]["stadium_timezone_id"] = fixture.get("timezone_id")
     result["team_name_resolution"] = resolved
+    result["name_resolution_acquisition"] = name_resolution_acquisition
     return result
 
 
