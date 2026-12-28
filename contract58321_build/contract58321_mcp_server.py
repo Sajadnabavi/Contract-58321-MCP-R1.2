@@ -23,6 +23,7 @@ from contract58321_football_data_adapter import acquire_run2l_samples, ProviderE
 from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
+from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_open_matchday_registry import resolve_open_matchday_folder
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
@@ -32,7 +33,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.3"
+APP_VERSION = "58321-MCP-0.3.4"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -267,6 +268,16 @@ def execute_tool(args: dict) -> dict:
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
 TOOLS=[
+ { "name":"contract58321_discover_and_acquire_match",
+   "description":"Resolve an upcoming fixture from exact home/away team names using API-Football team search and two independent team-fixture queries, then acquire available fixture, lineup, event, statistics, injury, player and coach evidence. Returns source hashes and field-level UNKNOWN statuses. Requires API_FOOTBALL_KEY and provider coverage. This acquisition tool does NOT execute the four engines, does NOT capture exact T-10, and does NOT release a forecast.",
+   "inputSchema":{"type":"object","properties":{
+     "home_team_name":{"type":"string","minLength":3},
+     "away_team_name":{"type":"string","minLength":3},
+     "timezone_name":{"type":"string","default":"Europe/Amsterdam"},
+     "days_ahead":{"type":"integer","minimum":1,"maximum":120},
+     "timeout_seconds":{"type":"number","minimum":1,"maximum":60}
+   },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
+
  { "name":"contract58321_execute_analyst_packages",
    "description":"Validate two independently ChatGPT-authored Contract 58321 evidence packages, verify numerical bindings and source lineage, then execute all four engines. Each window targets five verified matches; one to four real records are explicitly PARTIAL with elevated uncertainty, while an empty window remains UNKNOWN and is rejected. Missing player/lineup/coach/event data remain UNKNOWN, never zero or fabricated.",
    "inputSchema":{"type":"object","properties":{
@@ -293,8 +304,8 @@ def _health():
             "api_football_key":"CONFIGURED" if os.getenv("API_FOOTBALL_KEY") else "MISSING",
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
-            "t_minus_10_capture":"NOT_IMPLEMENTED",
-            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; AUTOMATED_SOURCE_TO_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"HASH_AND_RECORD_BINDINGS_ONLY; FEATURE_DERIVATION_NOT_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "t_minus_10_capture":"VALIDATOR_ONLY; AUTOMATED_EXACT_STADIUM_LOCAL_CAPTURE_NOT_IMPLEMENTED",
+            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"HASH_AND_RECORD_BINDINGS_ONLY; FEATURE_DERIVATION_NOT_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
@@ -335,6 +346,40 @@ async def mcp(request: Request):
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
             elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_discover_and_acquire_match":
+                discovery = discover_fixture_by_names(
+                    args["home_team_name"], args["away_team_name"],
+                    timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                    days_ahead=int(args.get("days_ahead", 45)),
+                    timeout_seconds=float(args.get("timeout_seconds", 15)))
+                if discovery.get("status") != "FIXTURE_DISCOVERED":
+                    payload = {
+                        "status": discovery.get("status", "UNKNOWN"),
+                        "fixture_discovery": discovery,
+                        "four_engine_execution": "NOT_EXECUTED",
+                        "prediction_release": "BLOCKED_NO_UNIQUE_VERIFIED_FIXTURE",
+                    }
+                else:
+                    fixture = discovery["fixture"]
+                    season = int((fixture.get("competition") or {}).get("season")
+                                 or fixture["kickoff_utc"][:4])
+                    acquisition = acquire_multi_provider_match_evidence(
+                        api_football_fixture_id=int(fixture["fixture_id"]),
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        season=season,
+                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    payload = {
+                        "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
+                        "fixture_discovery": discovery,
+                        "match_evidence": acquisition,
+                        "four_engine_execution": "NOT_EXECUTED_AUTOMATED_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
+                        "t_minus_10_capture": "NOT_CAPTURED",
+                        "draw_calibration": "NOT_VALIDATED",
+                        "double_chance": "BLOCKED_NOT_CALIBRATED",
+                        "prediction_release": "BLOCKED_UNTIL_INDEPENDENT_RUN_PACKAGES_AND_ALL_ENGINE_INPUTS_ARE_VALIDATED",
+                    }
+
             elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
