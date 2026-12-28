@@ -18,11 +18,12 @@ from contract58321_openligadb import fetch_league_matches, fetch_historical_leag
 from contract58321_native import RunConfig, execute_pair, monte_carlo
 from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
+from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
-    if len(goals) < 5:
-        raise ValueError("at least five matches are required for an estimated rate")
+    if not goals:
+        raise ValueError("no verified match records are available for this rate")
     # Gamma-Poisson shrinkage: Gamma(shape=0.5, rate=0.5), prior mean 1 goal/match.
     # Posterior mean = (observed goals + 0.5) / (matches + 0.5).
     n = len(goals)
@@ -32,6 +33,10 @@ def _rate(goals: list[int]) -> dict[str, Any]:
         "value": round(estimate, 8),
         "status": "ESTIMATED",
         "sample_size": n,
+        "minimum_sample_target": 5,
+        "sample_target_met": n >= 5,
+        "low_sample_warning": ("fewer than five verified matches; uncertainty is elevated"
+                               if n < 5 else None),
         "observed_goals": total,
         "raw_goals_per_match": round(total / n, 8),
         "method": "Gamma-Poisson posterior mean; prior Gamma(shape=0.5, rate=0.5)",
@@ -124,11 +129,28 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             snapshot = dict(snapshot_override)
             snapshot.setdefault("season", season)
             historical_snapshots = [snapshot]
-            historical_bundle = {"status": "OVERRIDE_SINGLE_SNAPSHOT", "seasons_acquired": [season], "failures": []}
+            historical_bundle = {
+                "status": "OVERRIDE_SINGLE_SNAPSHOT",
+                "seasons_acquired": [season],
+                "failures": [],
+                "deferred_historical_fallback": True,
+            }
         else:
-            historical_bundle = fetch_historical_league_seasons(league_shortcut, season, seasons_back=6, fetcher=fetch_league_matches)
-            historical_snapshots = historical_bundle["snapshots"]
-            snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
+            # First attempt: fetch only the current competition-season snapshot.
+            # Older-season acquisition is deliberately deferred until direct
+            # current-window evidence has been measured and found insufficient.
+            snapshot = dict(fetch_league_matches(league_shortcut, season))
+            snapshot.setdefault("season", season)
+            historical_snapshots = [snapshot]
+            historical_bundle = {
+                "provider": "OpenLigaDB",
+                "status": "DIRECT_CURRENT_SEASON_ONLY",
+                "snapshots": historical_snapshots,
+                "failures": [],
+                "seasons_requested": [season],
+                "seasons_acquired": [season],
+                "deferred_historical_fallback": True,
+            }
         if snapshot is None:
             raise ProviderError("OpenLigaDB current-season snapshot unavailable")
         retrieved_values = [datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
@@ -175,15 +197,88 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
-    # Run1 uses independent all-venue recent form; Run2-L uses venue-specific samples.
-    h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
+    # Normal provider acquisition has completed. Only now invoke AMD277's
+    # last-resort reconstruction when the directly acquired current windows
+    # cannot meet the five-match evidence target.
+    # Contract 58321 Run1 consumes exactly the five most recent eligible
+    # all-venue matches per team; Run2-L independently consumes five venue-only
+    # matches. Additional older rows remain available for audits, not this window.
+    h1, a1 = home["all_recent"][:5], away["all_recent"][:5]
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
+    amd277_reconstruction = {
+        "status": "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT",
+        "direct_window_counts": {"run1_home": len(h1), "run1_away": len(a1),
+                                 "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
+    }
     if min(len(h1), len(a1), len(h2), len(a2)) < 5:
-        raise ProviderError(
-            f"insufficient eligible sample: R1 home={len(h1)} away={len(a1)}; "
-            f"R2-L home-home={len(h2)} away-away={len(a2)}"
-        )
+        if provider == "openligadb":
+            # AMD277 is the final recovery stage: only after the current-season
+            # direct windows have failed the sample target do we request older
+            # seasons. Reuse the already-fetched current snapshot to avoid a
+            # duplicate provider request.
+            if (historical_bundle_override is None
+                    and historical_bundle.get("deferred_historical_fallback")):
+                current_snapshot = snapshot
+                def _reuse_current_season(league_name: str, requested_season: int):
+                    if int(requested_season) == int(season):
+                        return current_snapshot
+                    return fetch_league_matches(league_name, requested_season)
+                historical_bundle = fetch_historical_league_seasons(
+                    league_shortcut, season, seasons_back=6,
+                    fetcher=_reuse_current_season)
+                # A fallback response retrieved after the eligibility cutoff is
+                # excluded. It must not leak post-cutoff evidence into a forecast.
+                eligible_snapshots = []
+                for item in historical_bundle.get("snapshots", []):
+                    stamp = datetime.fromisoformat(
+                        item["retrieved_at_utc"].replace("Z", "+00:00"))
+                    if stamp.tzinfo is None:
+                        continue
+                    if stamp.astimezone(timezone.utc).timestamp() <= cutoff:
+                        eligible_snapshots.append(item)
+                historical_snapshots = eligible_snapshots
+                historical_bundle["snapshots"] = historical_snapshots
+                historical_bundle["seasons_acquired"] = [
+                    x.get("season") for x in historical_snapshots]
+                historical_bundle["late_or_invalid_capture_excluded"] = True
+                if not any(int(x.get("season", -1)) == int(season)
+                           for x in historical_snapshots):
+                    historical_snapshots.append(current_snapshot)
+                    historical_bundle["snapshots"] = historical_snapshots
+                    historical_bundle["seasons_acquired"] = [
+                        x.get("season") for x in historical_snapshots]
+                source_rows = [{
+                    "provider": x.get("provider", "OpenLigaDB"),
+                    "source_url": x["source_url"],
+                    "retrieved_at_utc": x["retrieved_at_utc"],
+                    "season": x.get("season"),
+                } for x in historical_snapshots]
+                eligible_times = [
+                    datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+                    for x in historical_snapshots
+                ]
+                if eligible_times:
+                    retrieved = max(eligible_times).astimezone(timezone.utc)
+            amd277_reconstruction = reconstruct_from_historical_snapshots(
+                historical_snapshots, home_team_id=home_team_id,
+                away_team_id=away_team_id, kickoff_utc=kickoff.isoformat())
+            if amd277_reconstruction.get("status") == "EXECUTED_HISTORICAL_RECONSTRUCTION":
+                rebuilt = amd277_reconstruction
+                # Independent copies/windows: Run1 all-venue and Run2-L venue-only.
+                h1 = rebuilt["run1"]["home"][:10] or h1
+                a1 = rebuilt["run1"]["away"][:10] or a1
+                h2 = rebuilt["run2l"]["home_home"][:5] or h2
+                a2 = rebuilt["run2l"]["away_away"][:5] or a2
+        else:
+            amd277_reconstruction = {
+                "status": "NOT_AVAILABLE_FOR_SELECTED_PROVIDER",
+                "reason": "selected provider adapter returned no multi-season raw match bundle",
+                "direct_window_counts": {"run1_home": len(h1), "run1_away": len(a1),
+                                         "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
+            }
 
+    # Small verified samples remain usable with explicit low-sample uncertainty.
+    # No records are padded, and a truly empty team window remains UNKNOWN/error.
     r1_home = _expected_goals(h1, a1)
     r1_away = _expected_goals(a1, h1)
     r2_home = _expected_goals(h2, a2)
@@ -263,6 +358,14 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "sources": source_rows,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
+        "amd277_historical_reconstruction": amd277_reconstruction,
+        "sample_quality": {
+            "minimum_target_per_window": 5,
+            "actual_counts": {"run1_home": len(h1), "run1_away": len(a1),
+                              "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
+            "below_five_is_not_padded": True,
+            "low_sample_uncertainty": "posterior variance and sample count are retained in rate components",
+        },
         "estimated_parameters": {
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
@@ -336,12 +439,11 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           mc_samples: int = 1_000_000,
                           allow_partial_non_t10: bool = True) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
-    historical_bundle = fetch_historical_league_seasons(
-        league_shortcut, season, seasons_back=6, fetcher=fetch_league_matches)
-    historical_snapshots = historical_bundle["snapshots"]
-    snapshot = next((x for x in historical_snapshots if int(x.get("season", season)) == season), None)
-    if snapshot is None:
-        raise ProviderError("OpenLigaDB current-season snapshot unavailable")
+    # Resolve the fixture from one direct current-season request. Do not
+    # prefetch six seasons here: AMD277 requests those only if the direct
+    # evidence windows later prove insufficient.
+    snapshot = dict(fetch_league_matches(league_shortcut, season))
+    snapshot.setdefault("season", season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
     if kickoff_utc is None or not str(kickoff_utc).strip():
         now = datetime.now(timezone.utc)
@@ -377,7 +479,6 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
         season=season, snapshot_override=snapshot,
-        historical_bundle_override=historical_bundle,
         allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]

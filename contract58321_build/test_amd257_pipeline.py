@@ -22,13 +22,23 @@ def test_expected_goals_combines_attack_and_concession():
     assert got["attack_component"]["sample_size"] == 5
 
 
-def test_rate_requires_five_matches():
+def test_rate_accepts_four_verified_matches_with_explicit_uncertainty():
+    got = _rate([1, 0, 1, 2])
+    assert got["status"] == "ESTIMATED"
+    assert got["sample_size"] == 4
+    assert got["minimum_sample_target"] == 5
+    assert got["sample_target_met"] is False
+    assert got["low_sample_warning"]
+    assert got["posterior_variance"] > 0
+
+
+def test_rate_rejects_empty_sample_instead_of_fabricating_zero():
     try:
-        _rate([1, 0, 1, 2])
+        _rate([])
     except ValueError as exc:
-        assert "five" in str(exc)
+        assert "no verified match records" in str(exc)
     else:
-        raise AssertionError("four matches must not be accepted")
+        raise AssertionError("an empty evidence sample must remain UNKNOWN/error")
 
 
 
@@ -111,6 +121,8 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["double_chance_union"] == "BLOCKED_NOT_CALIBRATED"
     assert got["forecast_classes"]["candidate_union_diagnostic"] in (["1", "X"], ["1", "2"], ["X", "2"])
     assert got["sources"][0]["provider"] == "OpenLigaDB"
+    assert len(got["samples"]["run1_home_recent"]) == 5
+    assert len(got["samples"]["run1_away_recent"]) == 5
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
@@ -185,7 +197,8 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
     fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
-    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot) as direct_fetch, \
+         patch.object(pipeline, "fetch_historical_league_seasons") as historical_fetch, \
          patch.object(pipeline, "resolve_team_names", return_value={
              "home_team": {"id": 10, "name": "Home FC"},
              "away_team": {"id": 20, "name": "Away FC"}}), \
@@ -194,6 +207,8 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100)
+    assert direct_fetch.call_count == 1
+    historical_fetch.assert_not_called()
     assert got["fixture"]["match_id"] == 901
     assert got["fixture"]["competition"] == "Bundesliga"
 
