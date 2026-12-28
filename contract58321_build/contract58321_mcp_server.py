@@ -37,7 +37,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.4.0"
+APP_VERSION = "58321-MCP-0.4.1"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -146,8 +146,30 @@ def _history_windows_target_met(history: dict) -> bool:
         return False
     windows = history.get("windows") or {}
     independence = history.get("run_independence") or {}
-    modern_proof = isinstance(independence, dict) and (
-        independence.get("run2l_not_derived_from_run1") is True)
+    acquisition_ids = independence.get("acquisition_ids") if isinstance(independence, dict) else {}
+    acquisition_ids = acquisition_ids if isinstance(acquisition_ids, dict) else {}
+    keys = ("run1_home_all_venue", "run1_away_all_venue",
+            "run2l_home_home", "run2l_away_away")
+    run1_ids = {acquisition_ids.get(key) for key in keys[:2]}
+    run2_ids = {acquisition_ids.get(key) for key in keys[2:]}
+    all_ids = run1_ids | run2_ids
+    independence_status = independence.get("status") if isinstance(independence, dict) else None
+    api_four_request_proof = (
+        independence_status == "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
+        and len(all_ids) == 4 and None not in all_ids
+    )
+    fresh_two_run_snapshot_proof = (
+        independence_status == "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
+        and independence.get("fallback_run_snapshots_separate") is True
+        and independence.get("cached_snapshot_replay_used") is False
+        and len(run1_ids) == 1 and len(run2_ids) == 1
+        and None not in all_ids and run1_ids.isdisjoint(run2_ids)
+    )
+    modern_proof = (
+        isinstance(independence, dict)
+        and independence.get("run2l_not_derived_from_run1") is True
+        and (api_four_request_proof or fresh_two_run_snapshot_proof)
+    )
     legacy_ids = {
         windows.get(key, {}).get("acquisition_id")
         for key in ("run1_home_all_venue", "run1_away_all_venue",
@@ -419,6 +441,92 @@ def _build_acquired_tactical_diagnostics(history: dict) -> dict:
     }
 
 
+
+
+def _safe_professional_acquisition(*, fixture: dict, season: int | None,
+                                   timeout_seconds: float) -> dict:
+    """Convert provider failures into explicit partial evidence, not a global stop."""
+    try:
+        return acquire_professional_evidence(
+            fixture=fixture, season=season, timeout_seconds=timeout_seconds)
+    except Exception as exc:
+        reason = str(exc)[:500]
+        lowered = reason.casefold()
+        rate_limited = any(token in lowered for token in (
+            "429", "rate limit", "request limit", "too many requests", "quota"))
+        return {
+            "contract": "58321", "amendment": "AMD294",
+            "status": "PROFESSIONAL_ACQUISITION_FAILED",
+            "windows": {}, "features": {"status": "UNKNOWN_ACQUISITION_FAILED"},
+            "api_football_rate_limit_detected": rate_limited,
+            "acquisition_error": {
+                "type": type(exc).__name__, "reason": reason,
+            },
+            "release_eligible": False,
+        }
+
+
+def _safe_multi_provider_acquisition(**kwargs) -> dict:
+    """Keep optional match enrichment isolated from historical acquisition."""
+    try:
+        return acquire_multi_provider_match_evidence(**kwargs)
+    except Exception as exc:
+        return {
+            "status": "MULTI_PROVIDER_ENRICHMENT_FAILED",
+            "provider_errors": [{
+                "type": type(exc).__name__, "reason": str(exc)[:500],
+            }],
+            "release_eligible": False,
+        }
+
+
+def _attach_acquired_evidence_diagnostics(history: dict, *, home_team_id: int,
+                                          away_team_id: int, kickoff_utc: str,
+                                          timezone_name: str = "Europe/Amsterdam",
+                                          timeout_seconds: float = 15.0) -> dict:
+    """Select one complete independent evidence package and derive diagnostics.
+
+    The professional and legacy packages are never blended. The legacy route
+    runs only when the professional windows miss the four-window target and no
+    API-Football quota/rate-limit response has already been observed.
+    """
+    professional_target_met = _history_windows_target_met(history)
+    legacy_history = None
+    legacy_error = None
+    if not professional_target_met and not history.get("api_football_rate_limit_detected", False):
+        try:
+            legacy_history = acquire_independent_recent_windows(
+                home_team_id=int(home_team_id), away_team_id=int(away_team_id),
+                kickoff_utc=kickoff_utc, timezone_name=timezone_name,
+                timeout_seconds=float(timeout_seconds))
+        except Exception as exc:
+            legacy_error = {
+                "status": "LEGACY_RECOVERY_FAILED",
+                "error_type": type(exc).__name__,
+                "reason": str(exc)[:300],
+            }
+    legacy_target_met = _history_windows_target_met(legacy_history or {})
+    selected = (history if professional_target_met else
+                legacy_history if legacy_target_met else history)
+    diagnostics = _build_acquired_tactical_diagnostics(selected)
+    return {
+        "professional_target_met": professional_target_met,
+        "legacy_target_met": legacy_target_met,
+        "legacy_independent_history_fallback": legacy_history,
+        "legacy_independent_history_error": legacy_error,
+        "automated_tactical_diagnostics": diagnostics,
+        "history_window_selection": {
+            "selected_for_tactical_diagnostics": (
+                "AMD294_PROFESSIONAL_EVIDENCE" if professional_target_met
+                else "AMD283_LEGACY_INDEPENDENT_RECOVERY" if legacy_target_met
+                else "NO_COMPLETE_FOUR_WINDOW_SOURCE"),
+            "windows_blended": False,
+            "professional_windows_retained": True,
+            "legacy_windows_retained_separately": legacy_history is not None,
+        },
+    }
+
+
 TOOLS=[
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture, acquire independent API-Football history windows and multi-provider match evidence, then attempt the final keyless Open-Matchday results reconstruction when an explicit competition_folder or registered league_code is supplied. The fallback runs after the primary and multi-provider acquisition attempts; it derives only scoreline/W-D-L features from real published rows and never invents events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
@@ -435,7 +543,7 @@ TOOLS=[
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
  { "name":"contract58321_acquire_professional_evidence",
-   "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, score-state/substitution/red-card observations and explicit UNKNOWNs. This tool does not execute the four forecast engines, calibrate coefficients or release predictions.",
+   "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, automatically derived Run1/Run2-L tactical and Run2-L behavioral diagnostics, explicit UNKNOWNs, and an isolated AMD283 recovery path if the professional acquisition misses its four-window target. Does not execute the four forecast engines, calibrate coefficients or release predictions.",
    "inputSchema":{"type":"object","properties":{
      "fixture_id":{"type":"string"},
      "kickoff_utc":{"type":"string"},
@@ -492,10 +600,10 @@ def _health():
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"VALIDATOR_ONLY; AUTOMATED_EXACT_STADIUM_LOCAL_CAPTURE_NOT_IMPLEMENTED",
             "amd288_draw_state_engine_bridge":"REGISTERED; DUAL_RUN; EXACT_MATCH_SOURCE_AND_EVIDENCE_RECORD_LINEAGE; BOTH_CHRONOLOGICAL_REGISTRIES_REQUIRED; NO_RELEASE_AUTHORIZATION",
-            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
+            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED; NOT_NUMERICALLY_BOUND_TO_FORECAST_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; AUTO_DIAGNOSTIC_ON_ACQUIRED_RUN2L_WINDOWS; DESCRIPTIVE_ONLY_NOT_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"AUTOMATICALLY_INVOKED_AFTER_EVIDENCE_ACQUISITION; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_NUMERIC_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
-            "professional_evidence_brain":"AMD293_DIAGNOSTIC_FEATURE_BUILDER_PLUS_AMD294_PROVIDER_ACQUISITION; FOUR_WINDOWS; API_FOOTBALL_PLUS_OPENLIGADB_FALLBACK; FOUR_ENGINE_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "professional_evidence_brain":"AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS_AND_AMD283_ISOLATED_LAST_RESORT_RECOVERY; FOUR_WINDOWS; NO_WINDOW_BLENDING; FOUR_ENGINE_NUMERIC_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
@@ -553,7 +661,7 @@ async def mcp(request: Request):
                     fixture = discovery["fixture"]
                     season = int((fixture.get("competition") or {}).get("season")
                                  or fixture["kickoff_utc"][:4])
-                    history = acquire_professional_evidence(
+                    history = _safe_professional_acquisition(
                         fixture={
                             "fixture_id": str(fixture["fixture_id"]),
                             "kickoff_utc": fixture["kickoff_utc"],
@@ -566,34 +674,20 @@ async def mcp(request: Request):
                         },
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 20)))
-                    history_target_met = _history_windows_target_met(history)
-                    legacy_history_fallback = None
-                    legacy_history_error = None
-                    # Preserve AMD283's original independent acquisition path as
-                    # a non-blended recovery route when the professional brain
-                    # cannot supply four complete windows. Never retry after a
-                    # detected API-Football quota/rate-limit response.
-                    if not history_target_met and not history.get("api_football_rate_limit_detected", False):
-                        try:
-                            legacy_history_fallback = acquire_independent_recent_windows(
-                                home_team_id=int(fixture["home"]["id"]),
-                                away_team_id=int(fixture["away"]["id"]),
-                                kickoff_utc=fixture["kickoff_utc"],
-                                timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
-                                timeout_seconds=float(args.get("timeout_seconds", 15)))
-                        except Exception as exc:
-                            legacy_history_error = {
-                                "status": "LEGACY_RECOVERY_FAILED",
-                                "error_type": type(exc).__name__,
-                                "reason": str(exc)[:300],
-                            }
-                    legacy_history_target_met = _history_windows_target_met(
-                        legacy_history_fallback or {})
-                    tactical_history = (history if history_target_met
-                                        else legacy_history_fallback
-                                        if legacy_history_target_met else history)
-                    automated_tactical_diagnostics = _build_acquired_tactical_diagnostics(tactical_history)
-                    acquisition = acquire_multi_provider_match_evidence(
+                    recovery = _attach_acquired_evidence_diagnostics(
+                        history,
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        kickoff_utc=fixture["kickoff_utc"],
+                        timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    history_target_met = recovery["professional_target_met"]
+                    legacy_history_target_met = recovery["legacy_target_met"]
+                    legacy_history_fallback = recovery["legacy_independent_history_fallback"]
+                    legacy_history_error = recovery["legacy_independent_history_error"]
+                    automated_tactical_diagnostics = recovery["automated_tactical_diagnostics"]
+                    history_window_selection = recovery["history_window_selection"]
+                    acquisition = _safe_multi_provider_acquisition(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
                         away_team_id=int(fixture["away"]["id"]),
@@ -683,15 +777,7 @@ async def mcp(request: Request):
                         "professional_evidence_brain": history.get("features"),
                         "legacy_independent_history_fallback": legacy_history_fallback,
                         "legacy_independent_history_error": legacy_history_error,
-                        "history_window_selection": {
-                            "selected_for_tactical_diagnostics": (
-                                "AMD294_PROFESSIONAL_EVIDENCE" if history_target_met
-                                else "AMD283_LEGACY_INDEPENDENT_RECOVERY" if legacy_history_target_met
-                                else "NO_COMPLETE_FOUR_WINDOW_SOURCE"),
-                            "windows_blended": False,
-                            "professional_windows_retained": True,
-                            "legacy_windows_retained_separately": legacy_history_fallback is not None,
-                        },
+                        "history_window_selection": history_window_selection,
                         "automated_tactical_diagnostics": automated_tactical_diagnostics,
                         "openligadb_results_fallback": openligadb_fallback,
                         "historical_reconstruction_fallback": reconstruction,
@@ -707,12 +793,26 @@ async def mcp(request: Request):
                     }
 
             elif name=="contract58321_acquire_professional_evidence":
-                payload=acquire_professional_evidence(
+                payload=_safe_professional_acquisition(
                     fixture={key: args.get(key) for key in (
                         "fixture_id","kickoff_utc","home_team_id","away_team_id",
                         "home_team_name","away_team_name","league_shortcut","season")},
                     season=args.get("season"),
                     timeout_seconds=float(args.get("timeout_seconds",20)))
+                if isinstance(args.get("home_team_id"), int) and isinstance(args.get("away_team_id"), int):
+                    recovery = _attach_acquired_evidence_diagnostics(
+                        payload, home_team_id=args["home_team_id"],
+                        away_team_id=args["away_team_id"], kickoff_utc=args["kickoff_utc"],
+                        timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                        timeout_seconds=float(args.get("timeout_seconds",15)))
+                    payload.update({
+                        "legacy_independent_history_fallback": recovery["legacy_independent_history_fallback"],
+                        "legacy_independent_history_error": recovery["legacy_independent_history_error"],
+                        "history_window_selection": recovery["history_window_selection"],
+                        "automated_tactical_diagnostics": recovery["automated_tactical_diagnostics"],
+                    })
+                else:
+                    payload["automated_tactical_diagnostics"] = _build_acquired_tactical_diagnostics(payload)
             elif name=="contract58321_build_dual_run_draw_state_configs": payload=build_dual_run_draw_configs(**args)
             elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])

@@ -43,7 +43,17 @@ from contract58321_mcp_server import _history_windows_target_met
 def test_primary_history_only_skips_fallback_when_all_four_windows_have_five_rows():
     keys = ("run1_home_all_venue", "run1_away_all_venue",
             "run2l_home_home", "run2l_away_away")
-    complete = {"windows": {key: {"count": 5} for key in keys}, "run_independence": {"run2l_not_derived_from_run1": True}}
+    complete = {
+        "windows": {key: {"count": 5} for key in keys},
+        "run_independence": {
+            "status": "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED",
+            "run2l_not_derived_from_run1": True,
+            "acquisition_ids": {
+                "run1_home_all_venue": "r1-home", "run1_away_all_venue": "r1-away",
+                "run2l_home_home": "r2-home", "run2l_away_away": "r2-away",
+            },
+        },
+    }
     assert _history_windows_target_met(complete) is True
     complete["windows"]["run2l_away_away"]["count"] = 4
     assert _history_windows_target_met(complete) is False
