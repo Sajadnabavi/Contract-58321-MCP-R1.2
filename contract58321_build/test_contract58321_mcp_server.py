@@ -43,6 +43,10 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
+        self.assertEqual(d['version'], '58321-MCP-0.3.8')
+        self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
+        self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
+        self.assertIn('AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE', d['history_reconstruction_fallback'])
     def test_initialize_and_tool_discovery(self):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
