@@ -200,7 +200,10 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     # Normal provider acquisition has completed. Only now invoke AMD277's
     # last-resort reconstruction when the directly acquired current windows
     # cannot meet the five-match evidence target.
-    h1, a1 = home["all_recent"][:10], away["all_recent"][:10]
+    # Contract 58321 Run1 consumes exactly the five most recent eligible
+    # all-venue matches per team; Run2-L independently consumes five venue-only
+    # matches. Additional older rows remain available for audits, not this window.
+    h1, a1 = home["all_recent"][:5], away["all_recent"][:5]
     h2, a2 = home["home_recent"][:5], away["away_recent"][:5]
     amd277_reconstruction = {
         "status": "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT",
