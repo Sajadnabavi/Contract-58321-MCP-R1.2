@@ -121,6 +121,8 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["forecast_classes"]["double_chance_union"] == "BLOCKED_NOT_CALIBRATED"
     assert got["forecast_classes"]["candidate_union_diagnostic"] in (["1", "X"], ["1", "2"], ["X", "2"])
     assert got["sources"][0]["provider"] == "OpenLigaDB"
+    assert len(got["samples"]["run1_home_recent"]) == 5
+    assert len(got["samples"]["run1_away_recent"]) == 5
     assert len(got["samples"]["run2l_home_home"]) == 5
     assert len(got["samples"]["run2l_away_away"]) == 5
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
