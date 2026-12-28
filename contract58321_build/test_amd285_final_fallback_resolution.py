@@ -1,0 +1,38 @@
+from contract58321_mcp_server import _resolve_final_reconstruction_target
+
+
+def test_final_fallback_resolves_registered_league_and_verified_season():
+    target = _resolve_final_reconstruction_target(
+        {"league_code": "ita_serie_c_group_a"},
+        {"competition": {"season": 2026}},
+    )
+    assert target["competition_folder"] == "ITA_3_serie-c-group-a"
+    assert target["season_code"] == "2026"
+    assert target["resolution"]["status"] == "RESOLVED"
+
+
+def test_final_fallback_accepts_explicit_folder_without_fuzzy_guessing():
+    target = _resolve_final_reconstruction_target(
+        {"competition_folder": "ENG_2_championship"},
+        {"competition": {"season": 2025}},
+    )
+    assert target["competition_folder"] == "ENG_2_championship"
+    assert target["season_code"] == "2025"
+    assert target["resolution"]["status"] == "DIRECT_FOLDER_ACCEPTED"
+
+
+def test_unmapped_league_stays_unavailable_instead_of_guessing():
+    target = _resolve_final_reconstruction_target(
+        {"league_code": "bra_serie_c"},
+        {"competition": {"season": 2026}},
+    )
+    assert target["competition_folder"] is None
+    assert target["season_code"] == "2026"
+    assert target["resolution"]["status"] == "NOT_COVERED_BY_PROVIDER"
+
+
+def test_missing_mapping_and_season_are_explicit():
+    target = _resolve_final_reconstruction_target({}, {})
+    assert target["competition_folder"] is None
+    assert target["season_code"] is None
+    assert target["resolution"]["status"] == "EXPLICIT_MAPPING_NOT_SUPPLIED"
