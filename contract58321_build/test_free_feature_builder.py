@@ -18,9 +18,20 @@ def test_metrics_are_derived_and_estimates_labelled():
     assert result["estimated_conceding_rate"]["method"].startswith("Gamma-Poisson")
 
 
-def test_metrics_reject_short_sample():
-    with pytest.raises(FeatureBuildError):
-        _metrics(sample_rows(4))
+def test_metrics_accept_short_real_sample_as_partial_with_uncertainty():
+    result = _metrics(sample_rows(4))
+    assert result["sample_size"] == 4
+    assert result["status"] == "ESTIMATED_PARTIAL_LOW_SAMPLE"
+    assert result["sample_target_met"] is False
+    assert result["low_sample_warning"]
+    assert result["posterior_variance"]["scoring"] > 0
+
+
+def test_metrics_keep_empty_sample_unknown_not_zero():
+    result = _metrics([])
+    assert result["status"] == "UNKNOWN_NO_VERIFIED_MATCHES"
+    assert result["sample_size"] == 0
+    assert result["metrics"] is None
 
 
 def test_kickoff_requires_timezone():
