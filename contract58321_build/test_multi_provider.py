@@ -128,7 +128,7 @@ class MultiProviderTests(unittest.TestCase):
 
 
 
-    def test_api_football_can_be_skipped_after_quota_exhaustion_while_other_sources_continue(self):
+    def test_quota_exhaustion_keeps_non_api_football_provider_path_available(self):
         class FakeClient:
             def __init__(self, *args, **kwargs): self.calls = []
             def __enter__(self): return self
