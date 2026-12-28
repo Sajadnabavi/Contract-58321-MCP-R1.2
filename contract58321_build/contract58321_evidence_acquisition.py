@@ -535,6 +535,15 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
 
     league_rows = fallback.get("league_rows", []) if fallback else []
     league_snapshot_meta = None
+    if fallback and fallback.get("runs"):
+        run_snapshot = fallback["runs"].get("RUN1") or fallback["runs"].get("RUN2L") or {}
+        if run_snapshot.get("source_url"):
+            league_snapshot_meta = {
+                "provider": "OpenLigaDB", "source_url": run_snapshot["source_url"],
+                "retrieved_at_utc": run_snapshot["retrieved_at_utc"],
+                "payload_sha256": _hash(league_rows),
+                "license": "ODbL",
+            }
     if not league_rows and isinstance(fixture.get("league_shortcut"), str) and isinstance(fixture.get("season"), int):
         try:
             league_snapshot = fetch_league_matches(fixture["league_shortcut"], fixture["season"])
