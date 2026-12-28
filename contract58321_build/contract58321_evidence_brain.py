@@ -142,7 +142,7 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
         if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a)):
             raise EvidenceBrainError("each event needs explicit score_home/score_away")
         duration = minute - last_minute
-        own, opp = (h, a) if row.get("team_is_home", True) else (a, h)
+        own, opp = (h, a) if row.get("team_is_home", str(row.get("venue", "")).lower() == "home") else (a, h)
         if prev[0] > prev[1]:
             lead_minutes += duration
         elif prev[0] < prev[1]:
