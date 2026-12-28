@@ -99,6 +99,7 @@ def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
                  "home_team_id": 10, "away_team_id": 20}
     )
     assert result["status"] == "EXECUTED"
+    assert result["features"]["cutoff_utc"] == "2026-12-28T19:50:00+00:00"
     assert all(v["sample_count"] == 5 for v in result["features"]["windows"].values())
     assert len(set(result["run_independence"]["acquisition_ids"].values())) == 4
     assert result["run_independence"]["run2l_not_derived_from_run1"] is True
