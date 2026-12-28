@@ -270,7 +270,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
             player_stats = _player_snapshot(player_payload)
             detail_status["player_stats"] = "RETRIEVED"
         except (httpx.HTTPError, AcquisitionError) as exc:
-            player_hash, player_stats = [], []
+            player_hash, player_stats = "", []
             detail_status["player_stats"] = f"UNKNOWN:{exc}"
 
         source = f"api-football:fixture:{fid}"
