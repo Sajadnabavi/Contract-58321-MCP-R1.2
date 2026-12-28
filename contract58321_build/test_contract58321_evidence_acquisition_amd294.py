@@ -85,8 +85,9 @@ def test_missing_api_key_keeps_all_windows_unknown(monkeypatch):
         fixture={"fixture_id": "f", "kickoff_utc": "2026-12-28T20:00:00Z",
                  "home_team_id": 10, "away_team_id": 20}
     )
-    assert result["status"] == "NO_PROVIDER_IDENTITY_OR_HISTORY"
-    assert "home_team_id/away_team_id" in result["required_inputs"][0]
+    assert result["status"] == "NO_VERIFIED_HISTORY"
+    assert result["release_eligible"] is False
+    assert result["features"]["windows"]["run1_home_all_venue"]["status"] == "UNKNOWN_NO_VERIFIED_MATCHES"
 
 
 def test_four_independent_windows_normalize_to_evidence_brain(monkeypatch):
@@ -161,21 +162,19 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
     matches = []
     for i in range(5):
         matches.append({
-            "matchID": 100+i, "matchDateTimeUTC": f"2026-12-{i+1:02d}T18:00:00Z",
-            "matchIsFinished": True,
-            "team1": {"teamId": 10, "teamName": "Home FC"},
-            "team2": {"teamId": 30+i, "teamName": f"Opponent H{i}"},
-            "matchResults": [{"resultTypeID": 2, "resultOrderID": 1,
-                              "pointsTeam1": 1, "pointsTeam2": 0}],
+            "match_id": 100+i, "kickoff": f"2026-12-{i+1:02d}T18:00:00Z",
+            "finished": True,
+            "home_team": {"id": 10, "name": "Home FC"},
+            "away_team": {"id": 30+i, "name": f"Opponent H{i}"},
+            "full_time_score": {"home": 1, "away": 0},
         })
     for i in range(5):
         matches.append({
-            "matchID": 200+i, "matchDateTimeUTC": f"2026-12-{i+6:02d}T18:00:00Z",
-            "matchIsFinished": True,
-            "team1": {"teamId": 40+i, "teamName": f"Opponent A{i}"},
-            "team2": {"teamId": 20, "teamName": "Away FC"},
-            "matchResults": [{"resultTypeID": 2, "resultOrderID": 1,
-                              "pointsTeam1": 0, "pointsTeam2": 1}],
+            "match_id": 200+i, "kickoff": f"2026-12-{i+6:02d}T18:00:00Z",
+            "finished": True,
+            "home_team": {"id": 40+i, "name": f"Opponent A{i}"},
+            "away_team": {"id": 20, "name": "Away FC"},
+            "full_time_score": {"home": 0, "away": 1},
         })
 
     def fake_fetch(league, season):
