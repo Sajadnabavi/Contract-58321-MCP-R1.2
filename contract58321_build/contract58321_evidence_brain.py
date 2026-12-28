@@ -235,7 +235,7 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
     }
 
 
-def _player_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[str, Any]:
     totals: dict[str, dict[str, Any]] = {}
     seen_rows = 0
     for row in rows:
@@ -259,15 +259,24 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
                 "starts": 0, "substitute_appearances": 0,
                 "goals": 0, "assists": 0, "shots": 0, "shots_on_target": 0,
                 "rating_sum": 0.0, "rating_samples": 0, "positions": {},
+                "minutes_last_7d": 0.0, "minutes_last_14d": 0.0,
+                "appearances_last_7d": 0, "appearances_last_14d": 0,
                 "match_ids": [], "evidence_record_ids": [],
             })
             item["appearances"] += 1
             item["match_ids"].append(str(row["match_id"]))
             item["evidence_record_ids"].append(str(row["evidence_record_id"]))
+            days_ago = max(0.0, (cutoff - _dt(row["match_utc"])).total_seconds() / 86400)
             if player.get("minutes") is not None:
                 minutes = _number(player.get("minutes"), "player.minutes", high=130)
                 item["minutes_total"] += minutes
                 item["minutes_samples"] += 1
+                if days_ago <= 7:
+                    item["minutes_last_7d"] += minutes
+                    item["appearances_last_7d"] += 1
+                if days_ago <= 14:
+                    item["minutes_last_14d"] += minutes
+                    item["appearances_last_14d"] += 1
             if player.get("started") is True:
                 item["starts"] += 1
             elif player.get("substitute") is True:
@@ -300,6 +309,8 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         item["average_rating"] = round(item["rating_sum"] / nrating, 3) if nrating else None
         item["shot_accuracy_pct"] = round(100 * item["shots_on_target"] / item["shots"], 3) if item["shots"] else None
         item["minutes_total"] = round(item["minutes_total"], 3)
+        item["minutes_last_7d"] = round(item["minutes_last_7d"], 3)
+        item["minutes_last_14d"] = round(item["minutes_last_14d"], 3)
         players.append(item)
     players.sort(key=lambda x: (x["minutes_total"], x["appearances"]), reverse=True)
     return {
@@ -415,7 +426,7 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
             "sample_count": count, "minimum_target": minimum_matches,
             "sample_target_met": count >= minimum_matches,
             "matches": analyzed,
-            "player_analysis": _player_rollup(ordered),
+            "player_analysis": _player_rollup(ordered, cutoff),
             "lineup_coach_analysis": _lineup_rollup(ordered),
             "weighted_summary": {
                 "goals_for": weighted("goals_for"),
