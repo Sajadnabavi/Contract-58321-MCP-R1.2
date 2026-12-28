@@ -1,7 +1,7 @@
 import unittest, os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
-from contract58321_mcp_server import app, _health, execute_tool
+from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met
 
 class MCPBridgeTests(unittest.TestCase):
     def setUp(self):
@@ -43,7 +43,8 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
-        self.assertEqual(d['version'], '58321-MCP-0.3.9')
+        self.assertEqual(d['version'], '58321-MCP-0.4.0')
+        self.assertIn('AMD293_DIAGNOSTIC_FEATURE_BUILDER_PLUS_AMD294_PROVIDER_ACQUISITION', d['professional_evidence_brain'])
         self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
         self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
         self.assertIn('AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE', d['history_reconstruction_fallback'])
@@ -51,8 +52,9 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),14)
+        self.assertEqual(len(r.json()['result']['tools']),15)
         self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])
+        self.assertIn('contract58321_acquire_professional_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_analyst_packages', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_execute_amd257_prediction', [x['name'] for x in r.json()['result']['tools']])
@@ -83,6 +85,31 @@ class MCPBridgeTests(unittest.TestCase):
             competition_folder="ITA_3_serie-c-group-a", season_code="2627",
             home_team="Team A", away_team="Team B",
             kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
+
+    def test_professional_evidence_tool_keeps_missing_sources_unknown(self):
+        with patch.dict(os.environ, {"API_FOOTBALL_KEY": ""}):
+            r = self.post({"jsonrpc":"2.0","id":31,"method":"tools/call","params":{
+                "name":"contract58321_acquire_professional_evidence",
+                "arguments":{"fixture_id":"fixture-1","kickoff_utc":"2026-12-30T20:00:00Z",
+                             "home_team_id":10,"away_team_id":20}
+            }})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"], "NO_VERIFIED_HISTORY")
+        self.assertFalse(result["release_eligible"])
+        self.assertEqual(result["features"]["windows"]["run1_home_all_venue"]["status"],
+                         "UNKNOWN_NO_VERIFIED_MATCHES")
+
+    def test_history_target_requires_independent_run2l(self):
+        history = {"windows": {
+            "run1_home_all_venue": {"sample_count": 5},
+            "run1_away_all_venue": {"sample_count": 5},
+            "run2l_home_home": {"sample_count": 5},
+            "run2l_away_away": {"sample_count": 5},
+        }, "run_independence": {"run2l_not_derived_from_run1": False}}
+        self.assertFalse(_history_windows_target_met(history))
+        history["run_independence"]["run2l_not_derived_from_run1"] = True
+        self.assertTrue(_history_windows_target_met(history))
 
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
@@ -155,14 +182,27 @@ class MCPBridgeTests(unittest.TestCase):
             "away": {"id": 20, "name": "Away FC"},
             "competition": {"season": 2026},
         }
-        history = {"status":"EXECUTED_TARGET_MET",
-                   "run1_run2l_independence":"FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED",
-                   "sample_counts":{"run1_home_all_venue":5,"run1_away_all_venue":5,
-                                    "run2l_home_home":5,"run2l_away_away":5},
-                   "consumer_status":{"four_engine_numeric_consumption":"NOT_EXECUTED"}}
+        history = {
+            "status": "EXECUTED", "run1_run2l_independence": "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_OR_TWO_RUN_SNAPSHOTS",
+            "windows": {
+                "run1_home_all_venue": {"sample_count": 5},
+                "run1_away_all_venue": {"sample_count": 5},
+                "run2l_home_home": {"sample_count": 5},
+                "run2l_away_away": {"sample_count": 5},
+            },
+            "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
+            "run_independence": {"run2l_not_derived_from_run1": True},
+            "api_football_rate_limit_detected": True,
+            "fallback": {"status": "EXECUTED", "windows": {
+                "run1_home_all_venue": {"sample_count": 5},
+                "run1_away_all_venue": {"sample_count": 5},
+                "run2l_home_home": {"sample_count": 5},
+                "run2l_away_away": {"sample_count": 5},
+            }},
+        }
         with patch("contract58321_mcp_server.discover_fixture_by_names",
                    return_value={"status":"FIXTURE_DISCOVERED","fixture":fixture}), \
-             patch("contract58321_mcp_server.acquire_independent_recent_windows",
+             patch("contract58321_mcp_server.acquire_professional_evidence",
                    return_value=history) as acquire_history, \
              patch("contract58321_mcp_server.acquire_multi_provider_match_evidence",
                    return_value={"status":"EXECUTED_PARTIAL"}) as acquire_match:
@@ -174,12 +214,20 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertFalse(response.json()["result"]["isError"])
         result = response.json()["result"]["structuredContent"]
         self.assertEqual(result["independent_recent_history"]["run1_run2l_independence"],
-                         "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED")
+                         "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_OR_TWO_RUN_SNAPSHOTS")
         self.assertEqual(result["four_engine_execution"],
                          "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED")
+        self.assertEqual(result["openligadb_results_fallback"]["status"], "EXECUTED")
         acquire_history.assert_called_once_with(
-            home_team_id=10, away_team_id=20, kickoff_utc="2027-01-05T20:00:00Z",
-            timezone_name="Europe/Amsterdam", timeout_seconds=12.0)
-        acquire_match.assert_called_once()
+            fixture={
+                "fixture_id": "1234", "kickoff_utc": "2027-01-05T20:00:00Z",
+                "home_team_id": 10, "away_team_id": 20,
+                "home_team_name": "Home FC", "away_team_name": "Away FC",
+                "league_shortcut": None, "season": 2026,
+            },
+            season=2026, timeout_seconds=12.0)
+        acquire_match.assert_called_once_with(
+            api_football_fixture_id=1234, home_team_id=10, away_team_id=20,
+            season=2026, timeout_seconds=12.0, api_football_enabled=False)
 
 if __name__=='__main__': unittest.main()
