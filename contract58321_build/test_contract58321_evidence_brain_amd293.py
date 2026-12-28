@@ -177,3 +177,14 @@ def test_event_state_captures_late_substitution_and_red_card_context():
     metrics = result["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["metrics"]
     assert metrics["late_substitutions_for_75_plus"] == 1
     assert metrics["red_cards_against"] == 1
+
+
+
+def test_explicit_t10_cutoff_rejects_matches_after_cutoff_but_before_kickoff():
+    rows = payload()
+    rows["run1_home_all_venue"][0]["match_utc"] = "2026-12-28T19:55:00Z"
+    rows["run1_home_all_venue"].sort(key=lambda row: row["match_utc"], reverse=True)
+    fx = fixture()
+    fx["evidence_cutoff_utc"] = "2026-12-28T19:50:00Z"
+    with pytest.raises(EvidenceBrainError, match="post-cutoff"):
+        build_evidence_brain(fixture=fx, windows=rows)
