@@ -16,6 +16,7 @@ def _rows(prefix, venue):
             "match_id": mid,
             "match_utc": (now - timedelta(days=i + 1)).isoformat(),
             "source_id": f"src-{mid}",
+            "source_url": f"https://provider.test/{mid}",
             "evidence_record_id": f"rec-{mid}",
             "team_id": team,
             "opponent_team_id": opponent,
@@ -71,8 +72,8 @@ def _inputs():
     sources, records = [], []
     for rows in groups.values():
         for row in rows:
-            sources.append({"source_id": row["source_id"], "url": f"https://provider.test/{row['match_id']}"})
-            records.append({"record_id": row["evidence_record_id"], "source_id": row["source_id"]})
+            sources.append({"source_id": row["source_id"], "url": row["source_url"]})
+            records.append({"record_id": row["evidence_record_id"], "source_id": row["source_id"], "match_id": row["match_id"]})
     return groups, {"fixture": {"kickoff_utc": "2026-12-28T20:00:00+00:00"},
                     "sources": sources, "evidence_records": records}
 
