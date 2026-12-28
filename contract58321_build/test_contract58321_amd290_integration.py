@@ -61,6 +61,18 @@ class AMD290PipelineIntegrationTests(unittest.TestCase):
         self.assertTrue(all(x["run_id"] == "RUN2L" for x in ledger))
         self.assertTrue(all(x["status"] == "FAILED" for x in ledger))
 
+
+    def test_one_run_route_exhaustion_returns_none_without_throwing_global_stop(self):
+        ledger = []
+        with patch.object(pipeline, "fetch_league_matches", side_effect=TimeoutError("offline")):
+            out = pipeline._acquire_independent_openligadb_snapshot(
+                run_id="RUN1", team_id=5, league_shortcut="bl1", season=2026,
+                cutoff_epoch=self.cutoff, fallback_snapshot=None,
+                route_ledger=ledger)
+        self.assertIsNone(out)
+        self.assertEqual(ledger[-1]["status"], "UNRESOLVED_NO_ELIGIBLE_EVIDENCE")
+        # Caller can still proceed to invoke the other three independent routes.
+
     def test_unresolved_artifact_never_releases_forecast(self):
         out = pipeline._unresolved_acquisition_result(
             home_team_id=1, away_team_id=2, kickoff_utc="2027-01-02T15:00:00+00:00",
