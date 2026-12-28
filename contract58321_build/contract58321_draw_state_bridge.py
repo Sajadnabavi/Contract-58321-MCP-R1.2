@@ -78,7 +78,8 @@ def build_dual_run_draw_configs(
         package["run1"]["home"], package["run1"]["away"],
         package["run2l"]["home"], package["run2l"]["away"],
     )
-    for profile in all_profiles:
+    for profile, rows in zip(all_profiles, (run1_home, run1_away, run2l_home_home, run2l_away_away)):
+        rows_by_id = {str(row.get("match_id")): row for row in rows}
         for source_id in profile["source_ids"]:
             if source_id not in source_map:
                 raise DrawStateError(f"event source {source_id} is absent from evidence manifest")
@@ -86,8 +87,15 @@ def build_dual_run_draw_configs(
             if record_id not in record_map:
                 raise DrawStateError(f"event record {record_id} is absent from evidence manifest")
             record = record_map[record_id]
+            match_id = str(record.get("match_id", ""))
+            row = rows_by_id.get(match_id)
             if record.get("source_id") not in profile["source_ids"]:
                 raise DrawStateError(f"event record {record_id} source does not match its profile")
+            if row is None or record.get("source_id") != row.get("source_id"):
+                raise DrawStateError(f"event record {record_id} does not bind to its exact match/source")
+            source = source_map[record["source_id"]]
+            if not row.get("source_url") or source.get("url") != row.get("source_url"):
+                raise DrawStateError(f"event match {match_id} source URL does not match the evidence ledger")
         if len(profile["match_ids"]) != 5:
             raise DrawStateError("each profile must contain exactly five distinct matches")
 
