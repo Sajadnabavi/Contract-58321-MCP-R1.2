@@ -459,7 +459,8 @@ async def mcp(request: Request):
                         home_team_id=int(fixture["home"]["id"]),
                         away_team_id=int(fixture["away"]["id"]),
                         season=season,
-                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                        timeout_seconds=float(args.get("timeout_seconds", 15)),
+                        api_football_enabled=not history.get("api_football_rate_limit_detected", False))
                     # AMD285: attempt sources in order. Open-Matchday reconstruction is
                     # last and is skipped when an earlier source already supplies all four
                     # five-match windows. OpenLigaDB is a results-only alternative, not a
