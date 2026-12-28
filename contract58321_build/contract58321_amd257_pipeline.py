@@ -335,6 +335,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         for item in independent_snapshots:
             if item.get("source_url") and item.get("retrieved_at_utc"):
                 historical_snapshots.append(item)
+        # Report the latest actual capture across the four independent requests.
+        retrieved = max(
+            datetime.fromisoformat(x["retrieved_at_utc"].replace("Z", "+00:00"))
+            for x in independent_snapshots
+        ).astimezone(timezone.utc)
         # Keep a deduplicated source ledger without merging run payloads.
         source_rows = [{"provider": x.get("provider", "OpenLigaDB"), "source_url": x["source_url"],
                         "retrieved_at_utc": x["retrieved_at_utc"], "season": x.get("season")}
