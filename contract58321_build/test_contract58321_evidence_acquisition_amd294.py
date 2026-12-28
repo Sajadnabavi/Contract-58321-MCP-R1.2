@@ -153,3 +153,52 @@ def test_provider_history_failure_is_isolated(monkeypatch):
     )
     assert result["status"] == "NO_VERIFIED_HISTORY"
     assert all(v["sample_count"] == 0 for v in result["windows"].values())
+
+
+def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
+    calls = {"count": 0}
+    matches = []
+    for i in range(5):
+        matches.append({
+            "matchID": 100+i, "matchDateTimeUTC": f"2026-12-{i+1:02d}T18:00:00Z",
+            "matchIsFinished": True,
+            "team1": {"teamId": 10, "teamName": "Home FC"},
+            "team2": {"teamId": 30+i, "teamName": f"Opponent H{i}"},
+            "matchResults": [{"resultTypeID": 2, "resultOrderID": 1,
+                              "pointsTeam1": 1, "pointsTeam2": 0}],
+        })
+    for i in range(5):
+        matches.append({
+            "matchID": 200+i, "matchDateTimeUTC": f"2026-12-{i+6:02d}T18:00:00Z",
+            "matchIsFinished": True,
+            "team1": {"teamId": 40+i, "teamName": f"Opponent A{i}"},
+            "team2": {"teamId": 20, "teamName": "Away FC"},
+            "matchResults": [{"resultTypeID": 2, "resultOrderID": 1,
+                              "pointsTeam1": 0, "pointsTeam2": 1}],
+        })
+
+    def fake_fetch(league, season):
+        calls["count"] += 1
+        return {
+            "provider": "OpenLigaDB", "source_url": f"https://example.org/{league}/{season}",
+            "retrieved_at_utc": f"2026-12-28T19:0{calls['count']}:00+00:00",
+            "license": "ODbL", "matches": matches,
+        }
+
+    monkeypatch.delenv("API_FOOTBALL_KEY", raising=False)
+    monkeypatch.setattr(acquisition, "fetch_league_matches", fake_fetch)
+    result = acquisition.acquire_professional_evidence(
+        fixture={
+            "fixture_id": "openliga-fallback", "kickoff_utc": "2026-12-28T20:00:00Z",
+            "home_team_name": "Home FC", "away_team_name": "Away FC",
+            "league_shortcut": "BL1", "season": 2026,
+        }
+    )
+    assert result["status"] == "EXECUTED"
+    assert calls["count"] == 2
+    assert result["run_independence"]["fallback_run_snapshots_separate"] is True
+    assert all(result["windows"][key]["sample_count"] == 5 for key in (
+        "run1_home_all_venue", "run1_away_all_venue",
+        "run2l_home_home", "run2l_away_away",
+    ))
+    assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith("UNKNOWN")
