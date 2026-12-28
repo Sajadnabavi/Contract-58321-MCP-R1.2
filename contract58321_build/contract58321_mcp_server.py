@@ -38,7 +38,7 @@ from contract58321_chatgpt_evidence import (
 )
 from contract58321_forecast_archive import (
     initialize_archive, archive_summary, get_settled_forecast_records,
-    record_forecasts, verify_and_settle_forecast, ArchiveError,
+    record_forecasts, verify_and_settle_forecast, settle_due_forecasts, ArchiveError,
 )
 
 APP_VERSION = "58321-MCP-0.4.2-AMD302"
@@ -343,6 +343,7 @@ def execute_tool(args: dict) -> dict:
     archive_preflight = {}
     try:
         archive_preflight = initialize_archive()
+        archive_preflight["automatic_settlement"] = settle_due_forecasts()
         # Only server-archived, source-verified settled records may calibrate.
         # Caller-supplied rows are deliberately discarded to prevent forged outcomes.
         manifest["settled_forecast_records"] = get_settled_forecast_records(limit=50000)
