@@ -359,7 +359,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
 def _fetch_openligadb_snapshot(league: str, season: int) -> dict[str, Any]:
     """Prefer a live OpenLigaDB snapshot; use only a verified committed cache on network failure."""
     try:
-        snapshot = _fetch_openligadb_snapshot(league, season)
+        snapshot = fetch_league_matches(league, season)
         snapshot = dict(snapshot)
         snapshot["cache_status"] = "LIVE_SOURCE_SNAPSHOT"
         return snapshot
