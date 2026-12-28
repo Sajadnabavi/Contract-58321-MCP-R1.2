@@ -332,10 +332,13 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[
                 minutes = _number(player.get("minutes"), "player.minutes", high=130)
                 item["minutes_total"] += minutes
                 item["minutes_samples"] += 1
-            positive_activity = any(
-                player.get(metric) is not None and float(player.get(metric)) > 0
-                for metric in ("goals", "assists", "shots", "shots_on_target")
-            )
+            positive_activity = False
+            for metric in ("goals", "assists", "shots", "shots_on_target"):
+                value = player.get(metric)
+                if value is not None:
+                    parsed = _number(value, f"player.{metric}")
+                    item[metric] += parsed
+                    positive_activity = positive_activity or parsed > 0
             played = (minutes is not None and minutes > 0) or positive_activity
             if played:
                 item["appearances"] += 1
@@ -351,11 +354,6 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[
                 item["starts"] += 1
             elif played and player.get("substitute") is True:
                 item["substitute_appearances"] += 1
-            for metric in ("goals", "assists", "shots", "shots_on_target"):
-                value = player.get(metric)
-                if value is not None:
-                    parsed = _number(value, f"player.{metric}")
-                    item[metric] += parsed
             rating = player.get("rating")
             if rating is not None:
                 try:
