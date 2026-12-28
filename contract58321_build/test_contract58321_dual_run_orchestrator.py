@@ -15,7 +15,7 @@ ENGINES = (
 def h(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
-def bundle(label, run2=False):
+def bundle(label, run2=False, count=5):
     if run2:
         home_key, away_key = "home_team_home", "away_team_away"
         home_venue, away_venue = "home", "away"
@@ -37,7 +37,7 @@ def bundle(label, run2=False):
                          {"event_id": f"{label}-{prefix}-{i}-late-sub", "minute": 80,
                           "team_id": 100 if venue == "home" else 200, "type": "substitution",
                           "change_direction": "attacking", "score_home": 0, "score_away": 0},
-                     ]} if run2 else {})} for i in range(5)]
+                     ]} if run2 else {})} for i in range(count)]
     sources = [{"source_id": f"src-{label}", "url": "https://data.example.org/matches",
                 "provider": "Example historical provider", "scope": "finished match results",
                 "retrieved_at_utc": "2026-12-26T17:19:00Z",
@@ -115,11 +115,11 @@ def payload(label, seed, analysis_artifact=None):
         "parameter_lineage": parameter_lineage,
     }
 
-def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10=False):
+def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10=False, sample_counts=None):
     calls = []
     def acquire(label, fixture):
         calls.append(f"acquire:{label}")
-        b = bundle(label, run2=(label == "RUN2L"))
+        b = bundle(label, run2=(label == "RUN2L"), count=(sample_counts or {}).get(label, 5))
         if missing_t10:
             b.pop("t10_snapshot", None)
         if mistimed_t10:
@@ -169,6 +169,17 @@ def test_full_order_and_independent_server_consumption():
     assert result["run2l"]["conditional_probabilities"] == pytest.approx({"1": .0, "X": .625, "2": .375})
     assert result["run2l"]["removed_class"] == "1"
     assert result["double_chance_union"] == ["1", "X"]
+
+def test_dual_run_executes_with_partial_real_windows_and_reports_uncertainty():
+    result, calls = run_pipeline(sample_counts={"RUN1": 4, "RUN2L": 2})
+    assert "simulate:RUN1" in calls and "simulate:RUN2L" in calls
+    assert result["sample_quality"]["status"] == "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY"
+    assert result["sample_quality"]["actual_counts"] == {
+        "run1_home": 4, "run1_away": 4,
+        "run2l_home_home": 2, "run2l_away_away": 2,
+    }
+    assert result["audit"]["server_acknowledgement_and_consumption_verified"] is True
+
 
 def test_behavior_feature_cannot_be_passed_through_as_an_uncalibrated_effect():
     from contract58321_dual_run_orchestrator import _validate_behavioral_transform
