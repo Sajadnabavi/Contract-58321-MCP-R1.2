@@ -50,6 +50,8 @@ def _verify_calibration_artifact(artifact: Mapping[str, Any], run_id: str,
         raise DrawStateError(f"{run_id} calibration artifact is not a frozen AMD288 holdout artifact")
     if payload.get("run_id") != run_id:
         raise DrawStateError(f"{run_id} calibration artifact run identity mismatch")
+    if not payload.get("validation_id"):
+        raise DrawStateError(f"{run_id} calibration artifact requires a validation identity")
     training_end = _utc(payload.get("training_end_utc"))
     holdout_start = _utc(payload.get("holdout_start_utc"))
     holdout_end = _utc(payload.get("holdout_end_utc"))
@@ -94,7 +96,8 @@ def _verify_calibration_artifact(artifact: Mapping[str, Any], run_id: str,
             and metrics["model_logloss"] < metrics["baseline_logloss"]):
         raise DrawStateError(f"{run_id} draw model failed recomputed chronological holdout metrics")
     for record in registry:
-        if (record.get("holdout_n") != len(rows)
+        if (record.get("validation_id") != payload.get("validation_id")
+                or record.get("holdout_n") != len(rows)
                 or _utc(record.get("training_end_utc")) != training_end
                 or _utc(record.get("holdout_start_utc")) != holdout_start
                 or _utc(record.get("holdout_end_utc")) != holdout_end):
