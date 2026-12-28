@@ -7,7 +7,7 @@ the prediction remains explicitly uncalibrated.
 """
 from __future__ import annotations
 from datetime import datetime
-from math import isfinite
+from math import isfinite, log, exp
 from typing import Mapping
 
 CLASSES = ("1", "X", "2")
@@ -93,6 +93,94 @@ def select_survivor(vector: Mapping[str, float], removed_class: str, *,
         "selected": selected,
         "selection_reason": reason,
         "policy_id": "AMD302_DRAW_SELECTION_2PP_V1",
+    }
+
+
+
+
+def _score_records(records, temperature: float) -> tuple[float, float]:
+    brier = 0.0
+    logloss = 0.0
+    for row in records:
+        p = _normalized(row["probabilities"])
+        logits = {c: log(max(p[c], 1e-15)) / temperature for c in CLASSES}
+        peak = max(logits.values())
+        weights = {c: exp(logits[c] - peak) for c in CLASSES}
+        total = sum(weights.values())
+        q = {c: weights[c] / total for c in CLASSES}
+        actual = row["actual"]
+        brier += sum((q[c] - (1.0 if c == actual else 0.0)) ** 2 for c in CLASSES)
+        logloss -= log(max(q[actual], 1e-15))
+    n = len(records)
+    return brier / n, logloss / n
+
+
+def calibrate_current_vector(vector: Mapping[str, float], records,
+                             *, min_train: int = 30, min_holdout: int = 10) -> dict:
+    """Fit temperature on earlier settled forecasts; accept only on later holdout.
+
+    Each record must contain forecast_id, issued_at_utc, probabilities, and actual.
+    The latest chronological slice is never used for fitting.
+    """
+    raw = _normalized(vector)
+    rows = list(records or [])
+    required = ("forecast_id", "issued_at_utc", "probabilities", "actual")
+    if any(not isinstance(row, Mapping) or any(k not in row for k in required) for row in rows):
+        return {"status": "CALIBRATION_RECORDS_INVALID", "probabilities": raw,
+                "raw_probabilities_preserved": True}
+    try:
+        for row in rows:
+            if row["actual"] not in CLASSES:
+                raise ValueError("invalid actual class")
+            _normalized(row["probabilities"])
+            dt = datetime.fromisoformat(str(row["issued_at_utc"]).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                raise ValueError("forecast timestamps must include timezone")
+        ids = [str(row["forecast_id"]) for row in rows]
+        if len(set(ids)) != len(ids):
+            raise ValueError("duplicate forecast_id")
+        rows.sort(key=lambda row: datetime.fromisoformat(
+            str(row["issued_at_utc"]).replace("Z", "+00:00")))
+    except (TypeError, ValueError, KeyError):
+        return {"status": "CALIBRATION_RECORDS_INVALID", "probabilities": raw,
+                "raw_probabilities_preserved": True}
+    holdout_n = max(min_holdout, int(round(len(rows) * 0.2)))
+    split = len(rows) - holdout_n
+    if split < min_train:
+        return {"status": "NOT_STATISTICALLY_CALIBRATED",
+                "reason": "INSUFFICIENT_CHRONOLOGICAL_SETTLED_FORECASTS",
+                "records_n": len(rows), "required_minimum": min_train + min_holdout,
+                "probabilities": raw, "raw_probabilities_preserved": True}
+    train, holdout = rows[:split], rows[split:]
+    baseline_brier, baseline_logloss = _score_records(holdout, 1.0)
+    candidates = [0.50 + i * 0.01 for i in range(251)]
+    temperature = min(candidates, key=lambda t: _score_records(train, t)[1])
+    calibrated_brier, calibrated_logloss = _score_records(holdout, temperature)
+    accepted = calibrated_brier < baseline_brier and calibrated_logloss < baseline_logloss
+    if not accepted:
+        return {
+            "status": "CALIBRATOR_REJECTED_HOLDOUT_NOT_BETTER",
+            "temperature_candidate": temperature,
+            "holdout_n": len(holdout),
+            "baseline_brier": baseline_brier, "calibrated_brier": calibrated_brier,
+            "baseline_logloss": baseline_logloss, "calibrated_logloss": calibrated_logloss,
+            "probabilities": raw, "raw_probabilities_preserved": True,
+        }
+    logits = {c: log(max(raw[c], 1e-15)) / temperature for c in CLASSES}
+    peak = max(logits.values())
+    weights = {c: exp(logits[c] - peak) for c in CLASSES}
+    total = sum(weights.values())
+    calibrated = {c: weights[c] / total for c in CLASSES}
+    return {
+        "status": "CHRONOLOGICAL_TEMPERATURE_CALIBRATION_ACCEPTED",
+        "temperature": temperature, "training_n": len(train), "holdout_n": len(holdout),
+        "training_end_utc": train[-1]["issued_at_utc"],
+        "holdout_start_utc": holdout[0]["issued_at_utc"],
+        "baseline_brier": baseline_brier, "calibrated_brier": calibrated_brier,
+        "baseline_logloss": baseline_logloss, "calibrated_logloss": calibrated_logloss,
+        "probabilities": calibrated, "raw_probabilities": raw,
+        "raw_probabilities_preserved": False,
+        "calibration_method": "MULTICLASS_TEMPERATURE_SCALING",
     }
 
 
