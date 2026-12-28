@@ -43,12 +43,13 @@ class AMD290PipelineIntegrationTests(unittest.TestCase):
         ledger = []
         late = dict(self.cached, retrieved_at_utc="2026-12-31T00:00:00+00:00")
         with patch.object(pipeline, "fetch_league_matches", side_effect=ConnectionError("offline")):
-            with self.assertRaises(pipeline.ProviderError):
-                pipeline._acquire_independent_openligadb_snapshot(
-                    run_id="RUN2L", team_id=4, league_shortcut="bl1", season=2026,
-                    cutoff_epoch=self.cutoff, fallback_snapshot=late,
-                    route_ledger=ledger)
+            out = pipeline._acquire_independent_openligadb_snapshot(
+                run_id="RUN2L", team_id=4, league_shortcut="bl1", season=2026,
+                cutoff_epoch=self.cutoff, fallback_snapshot=late,
+                route_ledger=ledger)
+        self.assertIsNone(out)
         self.assertEqual(ledger[0]["status"], "FAILED")
+        self.assertEqual(ledger[-1]["status"], "UNRESOLVED_NO_ELIGIBLE_EVIDENCE")
 
     def test_football_data_retry_failure_is_scoped_to_one_run_and_team(self):
         ledger = []
