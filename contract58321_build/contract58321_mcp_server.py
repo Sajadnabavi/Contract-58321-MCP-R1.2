@@ -337,6 +337,19 @@ def _build_acquired_tactical_diagnostics(history: dict) -> dict:
             item = dict(row)
             if item.get("opponent_team_id") is None:
                 item["opponent_team_id"] = item.get("opponent_id")
+            # Provider IDs can be JSON integers in event rows and strings in
+            # normalized match rows. Canonicalize identity types before joins.
+            if item.get("team_id") is not None:
+                item["team_id"] = str(item["team_id"])
+            if item.get("opponent_team_id") is not None:
+                item["opponent_team_id"] = str(item["opponent_team_id"])
+            if isinstance(item.get("events"), list):
+                item["events"] = [
+                    ({**event, "team_id": str(event["team_id"])}
+                     if isinstance(event, dict) and event.get("team_id") is not None
+                     else event)
+                    for event in item["events"]
+                ]
             normalized[key].append(item)
     if any(counts[key] < 5 for key in keys):
         return {
