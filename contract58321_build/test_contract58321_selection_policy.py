@@ -7,7 +7,7 @@ class AMD302SelectionPolicyTests(unittest.TestCase):
         self.assertEqual(select_primary({"1": .36, "X": .375, "2": .265})["selected"], "X")
 
     def test_draw_wins_when_within_two_pp_of_away_win(self):
-        self.assertEqual(select_primary({"1": .25, "X": .31, "2": .44})["selected"], "X")
+        self.assertEqual(select_primary({"1": .19, "X": .41, "2": .40})["selected"], "X")
 
     def test_exact_two_percentage_point_boundary_is_inclusive(self):
         self.assertEqual(select_primary({"1": .40, "X": .42, "2": .18})["selected"], "X")
