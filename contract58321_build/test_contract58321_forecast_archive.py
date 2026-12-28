@@ -6,7 +6,7 @@ from unittest.mock import patch, Mock
 
 from contract58321_forecast_archive import (
     ArchiveError, initialize_archive, record_forecasts, verify_and_settle_forecast,
-    get_settled_forecast_records, archive_summary, _connect,
+    get_settled_forecast_records, archive_summary, settle_due_forecasts, _connect,
 )
 
 
@@ -145,6 +145,40 @@ class ForecastArchiveTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual({row["engine"] for row in rows}, {"amd257_results_only"})
         self.assertEqual({row["run"] for row in rows}, {"RUN1", "RUN2L"})
+
+    def test_automatic_settlement_runs_on_next_prediction_and_groups_engine_records(self):
+        fixture = {
+            "fixture_id": "fixture-past-001", "home": "Home FC", "away": "Away FC",
+            "kickoff_utc": "2020-01-01T19:30:00Z",
+        }
+        manifest = {
+            "execution_identity": "AMD302-AUTO-SETTLE-TEST",
+            "sources": [{"url": "https://api.openligadb.de/getmatchdata/bl1/2020"}],
+            "engine_input_bindings": self.manifest["engine_input_bindings"],
+        }
+        with patch("contract58321_forecast_archive.utc_now",
+                   return_value="2019-12-31T12:00:00Z"):
+            records = record_forecasts(
+                fixture=fixture, manifest=manifest,
+                execution=self.execution, db_path=self.db)
+        payload = {
+            "matchDateTimeUTC": "2020-01-01T19:30:00Z",
+            "team1": {"teamName": "Home FC"}, "team2": {"teamName": "Away FC"},
+            "matchResults": [{"resultTypeID": 2, "pointsTeam1": 0, "pointsTeam2": 1}],
+        }
+        response = Mock()
+        response.content = __import__("json").dumps(payload).encode()
+        response.headers = {"content-type": "application/json"}
+        response.json.return_value = payload
+        response.raise_for_status.return_value = None
+        with patch("contract58321_forecast_archive.httpx.get", return_value=response) as get:
+            result = settle_due_forecasts(db_path=self.db)
+        self.assertEqual(result["status"], "AUTO_SETTLEMENT_ATTEMPTED")
+        self.assertEqual(result["forecast_records_settled"], 8)
+        self.assertEqual(get.call_count, 1)
+        settled = get_settled_forecast_records(db_path=self.db)
+        self.assertEqual(len(settled), 8)
+        self.assertTrue(all(row["actual"] == "2" for row in settled))
 
     def test_rejects_untrusted_settlement_endpoint(self):
         with self.assertRaises(ArchiveError):
