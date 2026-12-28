@@ -154,6 +154,22 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
         h, a = event.get("score_home"), event.get("score_away")
         if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a)):
             raise EvidenceBrainError("each event needs explicit score_home/score_away")
+        delta_home, delta_away = h - prev[0], a - prev[1]
+        event_type_check = str(event.get("type", "")).lower()
+        if delta_home < 0 or delta_away < 0 or delta_home + delta_away > 1:
+            raise EvidenceBrainError("event score progression must be monotonic and increment by at most one goal")
+        if event_type_check == "goal" and delta_home + delta_away != 1:
+            raise EvidenceBrainError("goal event must increment exactly one team's score")
+        if event_type_check != "goal" and delta_home + delta_away != 0:
+            raise EvidenceBrainError("non-goal event cannot change the score")
+        scorer = str(event.get("team_id"))
+        if event_type_check == "goal":
+            expected_scorer = str(row["team_id"]) if (
+                (row.get("team_is_home", str(row.get("venue", "")).lower() == "home") and delta_home == 1) or
+                (not row.get("team_is_home", str(row.get("venue", "")).lower() == "home") and delta_away == 1)
+            ) else str(row["opponent_id"])
+            if scorer != expected_scorer:
+                raise EvidenceBrainError("goal event team identity does not match score progression")
         duration = minute - last_minute
         own, opp = (h, a) if row.get("team_is_home", str(row.get("venue", "")).lower() == "home") else (a, h)
         if prev[0] > prev[1]:
@@ -438,8 +454,14 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
         ids = [str(r.get("match_id")) for r in ordered]
         if len(ids) != len(set(ids)):
             raise EvidenceBrainError(f"{key} contains duplicate match IDs")
+        record_ids = [str(r.get("evidence_record_id", "")) for r in ordered]
+        if len(record_ids) != len(set(record_ids)):
+            raise EvidenceBrainError(f"{key} contains duplicate evidence record IDs")
+        expected_team = str(fixture["home_team_id"] if key in ("run1_home_all_venue", "run2l_home_home") else fixture["away_team_id"])
         for row in ordered:
             _validate_match(row, cutoff)
+            if str(row["team_id"]) != expected_team:
+                raise EvidenceBrainError(f"{key} contains a match row for the wrong team identity")
         if ordered != sorted(ordered, key=lambda r: _dt(r["match_utc"]), reverse=True):
             raise EvidenceBrainError(f"{key} must be newest-first")
         expected_venue = "home" if key == "run2l_home_home" else "away" if key == "run2l_away_away" else None
