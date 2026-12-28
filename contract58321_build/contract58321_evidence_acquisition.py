@@ -5,7 +5,7 @@ feature builder. Provider failures are isolated by window and endpoint.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
@@ -427,7 +427,8 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
         raise AcquisitionError("OpenLigaDB fallback requires league_shortcut and season")
     if not isinstance(home_name, str) or not home_name.strip() or not isinstance(away_name, str) or not away_name.strip():
         raise AcquisitionError("OpenLigaDB fallback requires exact home_team_name and away_team_name")
-    kickoff = _utc(fixture.get("kickoff_utc"))
+    kickoff = _utc(fixture.get("kickoff_utc")) - timedelta(minutes=10)
+    # Apply the same kickoff-minus-10 UTC instant to both result selection and league context.
     # Each call obtains a fresh provider snapshot when live; verified cache replay is explicitly non-independent.
     snapshot = _fetch_openligadb_snapshot(league, season)
     resolved = resolve_team_names(snapshot, home_name, away_name)
@@ -538,6 +539,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     if not isinstance(fixture, Mapping):
         raise AcquisitionError("fixture must be a mapping")
     kickoff = _utc(fixture.get("kickoff_utc"))
+    evidence_cutoff = kickoff - timedelta(minutes=10)
     home_id, away_id = fixture.get("home_team_id"), fixture.get("away_team_id")
     ids_valid = (
         isinstance(home_id, int) and not isinstance(home_id, bool) and home_id > 0 and
@@ -557,16 +559,16 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as raw_client:
             client = _RateLimitClient(raw_client)
             acquired["run1_home_all_venue"] = _acquire_window(
-                client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
+                client, key=api_key, base=base, team_id=home_id, cutoff=evidence_cutoff,
                 venue_filter=None, window_name="run1_home_all_venue", season=season)
             acquired["run1_away_all_venue"] = _acquire_window(
-                client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
+                client, key=api_key, base=base, team_id=away_id, cutoff=evidence_cutoff,
                 venue_filter=None, window_name="run1_away_all_venue", season=season)
             acquired["run2l_home_home"] = _acquire_window(
-                client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
+                client, key=api_key, base=base, team_id=home_id, cutoff=evidence_cutoff,
                 venue_filter="home", window_name="run2l_home_home", season=season)
             acquired["run2l_away_away"] = _acquire_window(
-                client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
+                client, key=api_key, base=base, team_id=away_id, cutoff=evidence_cutoff,
                 venue_filter="away", window_name="run2l_away_away", season=season)
             api_rate_limited = client.rate_limited
             api_requests_made = client.requests_made
@@ -664,6 +666,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     normalized_fixture = {
         "fixture_id": str(fixture.get("fixture_id") or f"{home_resolved}-{away_resolved}-{kickoff.isoformat()}"),
         "kickoff_utc": kickoff.isoformat(),
+        "evidence_cutoff_utc": evidence_cutoff.isoformat(),
         "home_team_id": str(home_resolved), "away_team_id": str(away_resolved),
     }
     features = build_evidence_brain(fixture=normalized_fixture, windows=windows, league_rows=league_rows)
@@ -733,7 +736,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "xg_big_chances_pressing_box_entries": "UNKNOWN_IF_NOT_IN_PROVIDER_RESPONSE",
             "player_minutes_fatigue_and_injuries": "MATCH_PLAYER_MINUTES_ONLY; FATIGUE_AND_INJURIES_NOT_INFERRED",
             "coach_tenure_and_tactical_regime": "UNKNOWN_REQUIRES_DATED_COACH_HISTORY",
-            "league_strength_and_opponent_quality": "NOT_COMPUTED_NO_FULL_PREMATCH_LEAGUE_PANEL",
+            "league_strength_and_opponent_quality": "PRE_CUTOFF_OPENLIGADB_PPM_AND_GOAL_DIFFERENCE_PROXY_WHEN_AVAILABLE; NOT_FITTED_ELO_OR_SPI",
             "stadium_local_t10": "NOT_CAPTURED",
         },
         "consumer_contract": {
