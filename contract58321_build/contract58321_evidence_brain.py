@@ -315,7 +315,7 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[
             key = str(pid)
             item = totals.setdefault(key, {
                 "player_id": key, "player_name": player.get("player_name"),
-                "appearances": 0, "minutes_total": 0.0, "minutes_samples": 0,
+                "appearances": 0, "match_records": 0, "minutes_total": 0.0, "minutes_samples": 0,
                 "starts": 0, "substitute_appearances": 0,
                 "goals": 0, "assists": 0, "shots": 0, "shots_on_target": 0,
                 "rating_sum": 0.0, "rating_samples": 0, "positions": {},
@@ -323,23 +323,33 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[
                 "appearances_last_7d": 0, "appearances_last_14d": 0,
                 "match_ids": [], "evidence_record_ids": [],
             })
-            item["appearances"] += 1
+            item["match_records"] += 1
             item["match_ids"].append(str(row["match_id"]))
             item["evidence_record_ids"].append(str(row["evidence_record_id"]))
             days_ago = max(0.0, (cutoff - _dt(row["match_utc"])).total_seconds() / 86400)
+            minutes = None
             if player.get("minutes") is not None:
                 minutes = _number(player.get("minutes"), "player.minutes", high=130)
                 item["minutes_total"] += minutes
                 item["minutes_samples"] += 1
+            positive_activity = any(
+                player.get(metric) is not None and float(player.get(metric)) > 0
+                for metric in ("goals", "assists", "shots", "shots_on_target")
+            )
+            played = (minutes is not None and minutes > 0) or positive_activity
+            if played:
+                item["appearances"] += 1
                 if days_ago <= 7:
-                    item["minutes_last_7d"] += minutes
                     item["appearances_last_7d"] += 1
                 if days_ago <= 14:
-                    item["minutes_last_14d"] += minutes
                     item["appearances_last_14d"] += 1
-            if player.get("started") is True:
+            if minutes is not None and days_ago <= 7:
+                item["minutes_last_7d"] += minutes
+            if minutes is not None and days_ago <= 14:
+                item["minutes_last_14d"] += minutes
+            if played and player.get("started") is True:
                 item["starts"] += 1
-            elif player.get("substitute") is True:
+            elif played and player.get("substitute") is True:
                 item["substitute_appearances"] += 1
             for metric in ("goals", "assists", "shots", "shots_on_target"):
                 value = player.get(metric)
@@ -365,7 +375,7 @@ def _player_rollup(rows: Sequence[Mapping[str, Any]], cutoff: datetime) -> dict[
     players = []
     for item in totals.values():
         nmin, nrating = item.pop("minutes_samples"), item.pop("rating_samples")
-        item["average_minutes_per_appearance"] = round(item["minutes_total"] / nmin, 3) if nmin else None
+        item["average_minutes_per_record"] = round(item["minutes_total"] / nmin, 3) if nmin else None
         item["average_rating"] = round(item["rating_sum"] / nrating, 3) if nrating else None
         item["shot_accuracy_pct"] = round(100 * item["shots_on_target"] / item["shots"], 3) if item["shots"] else None
         item["minutes_total"] = round(item["minutes_total"], 3)
