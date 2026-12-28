@@ -13,6 +13,8 @@ import re
 import sqlite3
 import uuid
 from contextlib import contextmanager
+from urllib.parse import urlparse
+import httpx
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
@@ -215,34 +217,97 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     return [{"forecast_id": row[0], "engine": row[6], "run": row[7]} for row in rows]
 
 
-def settle_forecast(*, forecast_id: str, actual: str, settled_at_utc: str,
-                    source_id: str, source_url: str, evidence_sha256: str,
-                    db_path: str | None = None) -> dict:
-    if actual not in CLASSES:
-        raise ArchiveError("actual must be 1, X, or 2")
-    _aware(settled_at_utc, "settled_at_utc")
-    if not source_id or not source_url.startswith("https://"):
-        raise ArchiveError("verified settlement requires source_id and HTTPS source_url")
-    if not re.fullmatch(r"[a-fA-F0-9]{64}", str(evidence_sha256)):
-        raise ArchiveError("evidence_sha256 must be a SHA-256 digest")
-    settlement_id = str(uuid.uuid4())
-    now = utc_now()
-    with _connect(db_path) as conn:
-        exists = conn.execute(
-            "SELECT forecast_id FROM forecast_records WHERE forecast_id=?",
-            (forecast_id,),
+def verify_and_settle_forecast(*, forecast_id: str, source_id: str,
+                                source_url: str, db_path: str | None = None) -> dict:
+    """Fetch an OpenLigaDB result directly, verify fixture identity and final score,
+    hash the exact response bytes, then append a verified settlement.
+    """
+    parsed = urlparse(source_url)
+    if parsed.scheme != "https" or parsed.hostname != "api.openligadb.de":
+        raise ArchiveError("only direct HTTPS api.openligadb.de result endpoints are currently supported")
+    if not parsed.path.startswith("/getmatchdata/"):
+        raise ArchiveError("source_url must be an OpenLigaDB getmatchdata endpoint")
+    if not source_id:
+        raise ArchiveError("source_id is required")
+    with _db(db_path) as conn:
+        forecast = conn.execute(
+            "SELECT * FROM forecast_records WHERE forecast_id=?", (forecast_id,)
         ).fetchone()
-        if not exists:
-            raise ArchiveError("unknown forecast_id")
+    if not forecast:
+        raise ArchiveError("unknown forecast_id")
+    try:
+        response = httpx.get(source_url, timeout=15.0, follow_redirects=False,
+                             headers={"Accept": "application/json"})
+        response.raise_for_status()
+        if len(response.content) > 2 * 1024 * 1024:
+            raise ArchiveError("source response exceeds 2 MiB")
+        content_type = response.headers.get("content-type", "").lower()
+        if "json" not in content_type:
+            raise ArchiveError("source endpoint did not return JSON")
+        payload = response.json()
+    except ArchiveError:
+        raise
+    except Exception as exc:
+        raise ArchiveError(f"OpenLigaDB source fetch failed: {type(exc).__name__}") from exc
+    candidates = payload if isinstance(payload, list) else [payload]
+    home_norm = " ".join(forecast["home_team"].casefold().split())
+    away_norm = " ".join(forecast["away_team"].casefold().split())
+    selected = None
+    for match in candidates:
+        if not isinstance(match, dict):
+            continue
+        team1 = " ".join(str((match.get("team1") or {}).get("teamName", "")).casefold().split())
+        team2 = " ".join(str((match.get("team2") or {}).get("teamName", "")).casefold().split())
+        if team1 == home_norm and team2 == away_norm:
+            selected = match
+            break
+    if selected is None:
+        raise ArchiveError("source response teams do not match the archived home/away fixture")
+    try:
+        source_kickoff = _aware(selected["matchDateTimeUTC"], "source matchDateTimeUTC")
+        fixture_kickoff = _aware(forecast["kickoff_utc"], "archived kickoff_utc")
+        if abs((source_kickoff - fixture_kickoff).total_seconds()) > 36 * 3600:
+            raise ArchiveError("source match date does not match archived fixture")
+    except (KeyError, TypeError) as exc:
+        raise ArchiveError("source response has no valid matchDateTimeUTC") from exc
+    results = selected.get("matchResults")
+    if not isinstance(results, list):
+        raise ArchiveError("source response has no matchResults list")
+    finals = [row for row in results if isinstance(row, dict)
+              and (row.get("resultTypeID") == 2
+                   or str(row.get("resultName", "")).strip().casefold() in
+                      ("endergebnis", "final result", "full time"))]
+    if not finals:
+        raise ArchiveError("source response has no explicit final-result record")
+    final = max(finals, key=lambda row: int(row.get("resultOrderID", 0) or 0))
+    try:
+        home_goals = int(final["pointsTeam1"])
+        away_goals = int(final["pointsTeam2"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ArchiveError("final score is missing or invalid") from exc
+    actual = "1" if home_goals > away_goals else "2" if away_goals > home_goals else "X"
+    evidence_sha256 = hashlib.sha256(response.content).hexdigest()
+    settled_at = utc_now()
+    settlement_id = str(uuid.uuid4())
+    with _db(db_path) as conn:
         conn.execute("""
             INSERT INTO forecast_settlements (
                 settlement_id,forecast_id,actual,settled_at_utc,source_id,
                 source_url,evidence_sha256,verification_status,created_at_utc
             ) VALUES (?,?,?,?,?,?,?,'VERIFIED',?)
-        """, (settlement_id, forecast_id, actual, settled_at_utc, source_id,
-              source_url, evidence_sha256, now))
-    return {"status": "SETTLEMENT_ARCHIVED", "settlement_id": settlement_id,
-            "forecast_id": forecast_id, "actual": actual, "verification_status": "VERIFIED"}
+        """, (settlement_id, forecast_id, actual, settled_at, source_id,
+              source_url, evidence_sha256, settled_at))
+    return {
+        "status": "SETTLEMENT_VERIFIED_AND_ARCHIVED",
+        "settlement_id": settlement_id,
+        "forecast_id": forecast_id,
+        "actual": actual,
+        "score": {"home": home_goals, "away": away_goals},
+        "verification_status": "VERIFIED",
+        "provider": "OpenLigaDB",
+        "source_url": source_url,
+        "evidence_sha256": evidence_sha256,
+    }
 
 
 def get_settled_forecast_records(*, engine: str | None = None, run: str | None = None,
