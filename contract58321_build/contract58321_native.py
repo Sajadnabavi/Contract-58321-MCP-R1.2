@@ -11,6 +11,7 @@ from math import exp, factorial, isfinite, sqrt
 from scipy.stats import poisson, skellam
 from typing import Dict, Iterable, Mapping, Optional, Tuple
 import hashlib, json, random
+from contract58321_selection_policy import select_primary, select_survivor
 
 CLASSES = ("1", "X", "2")
 
@@ -119,13 +120,7 @@ def select_run1(dist: Distribution, tie_tolerance: float = 1e-12, tail_tolerance
     v = dist.vector()
     if any((not isfinite(x) or x < 0) for x in v.values()) or abs(sum(v.values()) - 1.0) > 1e-10:
         raise ArithmeticError("invalid full-space 1X2 probability vector")
-    m = max(v.values())
-    tied = [k for k, x in v.items() if abs(x-m) <= tie_tolerance]
-    # Contract tie rule: X preference only when max-min <= 3 percentage points.
-    if max(v.values()) - min(v.values()) <= 0.03 + tie_tolerance:
-        return "X"
-    if len(tied) == 1: return tied[0]
-    return "X" if "X" in tied else tied[0]
+    return select_primary(v)["selected"]
 
 
 def run2_hard_zero(independent: Distribution, removed_class: str) -> dict:
@@ -135,10 +130,10 @@ def run2_hard_zero(independent: Distribution, removed_class: str) -> dict:
     denom = sum(raw[c] for c in retained)
     if denom <= 0: raise ValueError("zero retained mass; cannot normalize")
     cond = {c: (raw[c] / denom if c in retained else 0.0) for c in CLASSES}
-    # Resolve exact survivor ties consistently in favour of draw when X remains.
-    chosen = max(retained, key=lambda c: (cond[c], c == "X"))
+    policy = select_survivor(raw, removed_class)
     return {"pre_hard_zero": raw, "removed_class": removed_class,
-            "denominator": denom, "conditional": cond, "selected": chosen}
+            "denominator": denom, "conditional": cond, "selected": policy["selected"],
+            "selection_policy": policy}
 
 
 def monte_carlo(config: RunConfig) -> dict:

@@ -20,6 +20,7 @@ from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 from contract58321_amd292_guards import late_draw_behavior_audit
+from contract58321_selection_policy import select_survivor
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -75,11 +76,17 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
     conditional_counts = {key: (int(counts[key]) if key in retained else 0)
                           for key in ("1", "X", "2")}
     conditional = {key: conditional_counts[key] / denominator for key in ("1", "X", "2")}
-    retained_selected = max(retained, key=lambda key: (conditional[key], key == "X"))
+    attempts = sum(int(counts[key]) for key in ("1", "X", "2"))
+    if attempts <= 0:
+        raise ArithmeticError("Run2-L Monte Carlo has no accepted attempts")
+    unconditional_probabilities = mc.get("probabilities") or {
+        key: int(counts[key]) / attempts for key in ("1", "X", "2")}
+    retained_selected = select_survivor(unconditional_probabilities, removed_class)["selected"]
     return {
         "unconditional": mc,
         "hard_zero_removed_class": removed_class,
         "conditional_selected_class": retained_selected,
+        "selection_policy": "AMD302_INCLUSIVE_2PP_DRAW_RULE",
         "retained_attempts": denominator,
         "conditional_counts": conditional_counts,
         "conditional_probabilities": conditional,
@@ -684,7 +691,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_conditional_vector": run2l_conditional,
             "run2l_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
-            "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+            "selection_basis": "Run1 full-space vector with AMD302 inclusive <=2pp draw-vs-either-win override; Run2-L independent full-space vector, frozen Run1 Hard-Zero, then same draw-aware conditional selection",
             "amd292_late_draw_behavior": amd292_late_draw_behavior,
             "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_AND_LEAD_CONTROL_EVIDENCE",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
@@ -710,6 +717,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": "NOT_ESTABLISHED",
+            "automatic_calibration_status": "NOT_STATISTICALLY_CALIBRATED_NO_SETTLED_FORECAST_ARCHIVE",
         },
         "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
         "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
@@ -724,8 +732,167 @@ from contract58321_draw_release_gate import apply_draw_release_gate as _apply_am
 
 _unrestricted_amd257_run_pipeline = run_pipeline
 
+from contract58321_forecast_archive import (
+    get_settled_forecast_records, record_forecasts, settle_due_forecasts,
+)
+from contract58321_selection_policy import (
+    calibrate_current_vector, select_primary, select_survivor,
+)
+import hashlib as _amd302_hashlib
+import json as _amd302_json
+
+
+def _amd302_probabilities(branch: dict) -> dict | None:
+    distribution = branch.get("distribution", {})
+    if not isinstance(distribution, dict) or not all(k in distribution for k in ("p1", "px", "p2")):
+        return None
+    try:
+        vector = {"1": float(distribution["p1"]),
+                  "X": float(distribution["px"]),
+                  "2": float(distribution["p2"])}
+    except (TypeError, ValueError):
+        return None
+    if any(not (0.0 <= value <= 1.0) for value in vector.values()) or abs(sum(vector.values()) - 1.0) > 1e-6:
+        return None
+    return vector
+
+
+def _amd302_archive_ids(rows) -> list[str]:
+    ids = []
+    iterable = rows if isinstance(rows, list) else []
+    for row in iterable:
+        if not isinstance(row, dict):
+            continue
+        value = row.get("evidence_record_id") or row.get("source_id")
+        if not value and row.get("source_url") and row.get("match_id") is not None:
+            stable = str(row["source_url"]) + "|" + str(row["match_id"])
+            value = "source-sample:" + _amd302_hashlib.sha256(stable.encode("utf-8")).hexdigest()
+        if value:
+            ids.append(str(value))
+    return sorted(set(ids))
+
+
 def run_pipeline(*args, **kwargs):
-    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    result = _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    pair = result.get("native_execution") if isinstance(result, dict) else None
+    if not isinstance(pair, dict) or not isinstance(pair.get("run1"), dict) or not isinstance(pair.get("run2l"), dict):
+        return result
+
+    raw1 = _amd302_probabilities(pair["run1"])
+    raw2 = _amd302_probabilities(pair["run2l"])
+    if raw1 is None or raw2 is None:
+        result["amd302_calibration"] = {
+            "status": "NOT_APPLICABLE_NO_COMPLETE_THREE_CLASS_VECTORS",
+            "calibration_attempted": False,
+            "forecast_archive": "NOT_WRITTEN",
+            "reason": "The execution returned no complete 1/X/2 probability vectors.",
+        }
+        return result
+    calibration1 = {"status": "NOT_STATISTICALLY_CALIBRATED",
+                    "probabilities": raw1, "raw_probabilities_preserved": True}
+    calibration2 = {"status": "NOT_STATISTICALLY_CALIBRATED",
+                    "probabilities": raw2, "raw_probabilities_preserved": True}
+    automatic_settlement = {}
+    archive_preflight = {}
+    try:
+        automatic_settlement = settle_due_forecasts()
+        archive_preflight = get_settled_forecast_records(
+            engine="amd257_results_only", run="RUN1", limit=50000)
+        calibration1 = calibrate_current_vector(raw1, archive_preflight)
+        archive_run2 = get_settled_forecast_records(
+            engine="amd257_results_only", run="RUN2L", limit=50000)
+        calibration2 = calibrate_current_vector(raw2, archive_run2)
+    except Exception as exc:
+        archive_run2 = []
+        calibration1["archive_error_type"] = type(exc).__name__
+        calibration2["archive_error_type"] = type(exc).__name__
+
+    selected1 = select_primary(calibration1["probabilities"])["selected"]
+    selected2 = select_survivor(calibration2["probabilities"], selected1)
+    forecast_classes = result.setdefault("forecast_classes", {})
+    forecast_classes["run1_selected_class"] = selected1
+    forecast_classes["run2l_pre_hard_zero_vector"] = calibration2["probabilities"]
+    forecast_classes["run2l_conditional_vector"] = selected2["conditional"]
+    forecast_classes["run2l_selected_class"] = selected2["selected"]
+    forecast_classes["double_chance_union"] = list(dict.fromkeys([selected1, selected2["selected"]]))
+    forecast_classes["selection_basis"] = "AMD302 calibrated-if-validated Run1; AMD302 independently calibrated-if-validated Run2-L then Run1 Hard-Zero and draw-aware conditional selector"
+    result["amd302_calibration"] = {
+        "engine": "amd257_results_only",
+        "automatic_settlement": automatic_settlement,
+        "run1": calibration1,
+        "run2l": calibration2,
+        "archive_records_loaded": {
+            "run1": len(archive_preflight) if isinstance(archive_preflight, list) else 0,
+            "run2l": len(archive_run2) if isinstance(archive_run2, list) else 0,
+        },
+        "no_historical_forecast_records_means_raw_probabilities": True,
+    }
+
+    try:
+        samples = result.get("samples", {})
+        run1_ids = sorted(set(
+            _amd302_archive_ids(samples.get("run1_home_recent", []))
+            + _amd302_archive_ids(samples.get("run1_away_recent", []))))
+        run2_ids = sorted(set(
+            _amd302_archive_ids(samples.get("run2l_home_home", []))
+            + _amd302_archive_ids(samples.get("run2l_away_away", []))))
+        if not run1_ids or not run2_ids:
+            raise ValueError("source-linked evidence IDs missing from one or both independent runs")
+        fixture = result.get("fixture", {})
+        source_fingerprint_payload = {
+            "fixture": fixture, "sources": result.get("sources", []),
+            "samples": samples,
+        }
+        fingerprint = _amd302_hashlib.sha256(_amd302_json.dumps(
+            source_fingerprint_payload, sort_keys=True, separators=(",", ":"),
+            default=str, allow_nan=False).encode("utf-8")).hexdigest()
+        manifest = {
+            "execution_identity": "AMD257_RESULTS_ONLY_AMD302_ARCHIVE",
+            "sources": result.get("sources", []),
+            "settlement_lookup_url": next((row.get("source_url") for row in result.get("sources", [])
+                if isinstance(row, dict) and str(row.get("source_url", "")).startswith(
+                    "https://api.openligadb.de/getmatchdata/")), None),
+            "engine_input_bindings": {
+                "amd257_results_only": {
+                    "run1_evidence_record_ids": run1_ids,
+                    "run2l_evidence_record_ids": run2_ids,
+                }
+            },
+        }
+        archived_execution = {
+            "evidence_manifest_sha256": fingerprint,
+            "engines": {
+                "amd257_results_only": {
+                    "run1": {"probabilities": calibration1["probabilities"],
+                             "raw_probabilities": raw1, "calibration": calibration1},
+                    "run2l": {"probabilities": calibration2["probabilities"],
+                              "raw_probabilities": raw2, "calibration": calibration2},
+                }
+            },
+        }
+        archive_fixture = {
+            "fixture_id": fixture.get("match_id"),
+            "home": fixture.get("home_team_name") or fixture.get("home_team_id"),
+            "away": fixture.get("away_team_name") or fixture.get("away_team_id"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+        }
+        archived = record_forecasts(
+            fixture=archive_fixture, manifest=manifest,
+            execution=archived_execution,
+            engine_names=("amd257_results_only",))
+        result["forecast_archive"] = {
+            "status": "FORECASTS_ARCHIVED",
+            "records_written": len(archived),
+            "records": archived,
+            "durability": "REQUIRES_PERSISTENT_STORAGE_CONFIGURATION",
+        }
+    except Exception as exc:
+        result["forecast_archive"] = {
+            "status": "ARCHIVE_WRITE_FAILED",
+            "error_type": type(exc).__name__,
+            "prediction_must_not_be_labelled_archived": True,
+        }
+    return result
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,

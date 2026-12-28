@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from math import exp, isfinite, sqrt
 from typing import Dict, List, Mapping, Optional, Tuple
 import random
+from contract58321_selection_policy import select_survivor
 
 CLASSES = ("1", "X", "2")
 
@@ -225,7 +226,9 @@ def run2l_three_class_then_hard_zero(unconditional: Mapping[str,float], run1_cla
     denom = sum(pre[k] for k in survivors)
     if denom <= 0: raise ValueError("zero surviving mass")
     conditional = {k:(pre[k]/denom if k in survivors else 0.0) for k in CLASSES}
+    policy = select_survivor(pre, run1_class)
     return {"unconditional_three_class":pre,"removed_class":run1_class,
             "surviving_mass_before_normalization":denom,"conditional_after_hard_zero":conditional,
-            "selected":max(survivors,key=lambda k:(conditional[k], k == "X")),
-            "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED"}
+            "selected":policy["selected"], "selection_policy":policy,
+            "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
+        "selection_policy_id":"AMD302_DRAW_SELECTION_2PP_V1"}

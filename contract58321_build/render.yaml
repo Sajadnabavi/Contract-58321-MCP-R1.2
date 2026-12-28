@@ -11,3 +11,7 @@ services:
         generateValue: true
       - key: FOOTBALL_DATA_TOKEN
         sync: false
+      - key: CONTRACT58321_ARCHIVE_DB_PATH
+        value: /var/data/contract58321_forecast_archive.sqlite3
+      - key: CONTRACT58321_ARCHIVE_DURABLE
+        value: "0"
