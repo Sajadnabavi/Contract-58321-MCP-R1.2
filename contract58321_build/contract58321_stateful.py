@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from math import exp, isfinite, sqrt
 from typing import Dict, List, Mapping, Optional, Tuple
 import random
+from contract58321_selection_policy import select_survivor
 
 CLASSES = ("1", "X", "2")
 
