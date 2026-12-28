@@ -732,8 +732,140 @@ from contract58321_draw_release_gate import apply_draw_release_gate as _apply_am
 
 _unrestricted_amd257_run_pipeline = run_pipeline
 
+from contract58321_forecast_archive import (
+    get_settled_forecast_records, record_forecasts,
+)
+from contract58321_selection_policy import (
+    calibrate_current_vector, select_primary, select_survivor,
+)
+import hashlib as _amd302_hashlib
+import json as _amd302_json
+
+
+def _amd302_probabilities(branch: dict) -> dict:
+    distribution = branch.get("distribution", {})
+    return {"1": float(distribution["p1"]),
+            "X": float(distribution["px"]),
+            "2": float(distribution["p2"])}
+
+
+def _amd302_archive_ids(rows) -> list[str]:
+    ids = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        value = row.get("evidence_record_id") or row.get("source_id")
+        if value:
+            ids.append(str(value))
+    return sorted(set(ids))
+
+
 def run_pipeline(*args, **kwargs):
-    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    result = _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    pair = result.get("native_execution") if isinstance(result, dict) else None
+    if not isinstance(pair, dict) or not isinstance(pair.get("run1"), dict) or not isinstance(pair.get("run2l"), dict):
+        return result
+
+    raw1 = _amd302_probabilities(pair["run1"])
+    raw2 = _amd302_probabilities(pair["run2l"])
+    calibration1 = {"status": "NOT_STATISTICALLY_CALIBRATED",
+                    "probabilities": raw1, "raw_probabilities_preserved": True}
+    calibration2 = {"status": "NOT_STATISTICALLY_CALIBRATED",
+                    "probabilities": raw2, "raw_probabilities_preserved": True}
+    archive_preflight = {}
+    try:
+        archive_preflight = get_settled_forecast_records(
+            engine="amd257_results_only", run="RUN1", limit=50000)
+        calibration1 = calibrate_current_vector(raw1, archive_preflight)
+        archive_run2 = get_settled_forecast_records(
+            engine="amd257_results_only", run="RUN2L", limit=50000)
+        calibration2 = calibrate_current_vector(raw2, archive_run2)
+    except Exception as exc:
+        archive_run2 = []
+        calibration1["archive_error_type"] = type(exc).__name__
+        calibration2["archive_error_type"] = type(exc).__name__
+
+    selected1 = select_primary(calibration1["probabilities"])["selected"]
+    selected2 = select_survivor(calibration2["probabilities"], selected1)
+    forecast_classes = result.setdefault("forecast_classes", {})
+    forecast_classes["run1_selected_class"] = selected1
+    forecast_classes["run2l_pre_hard_zero_vector"] = calibration2["probabilities"]
+    forecast_classes["run2l_conditional_vector"] = selected2["conditional"]
+    forecast_classes["run2l_selected_class"] = selected2["selected"]
+    forecast_classes["double_chance_union"] = list(dict.fromkeys([selected1, selected2["selected"]]))
+    forecast_classes["selection_basis"] = "AMD302 calibrated-if-validated Run1; AMD302 independently calibrated-if-validated Run2-L then Run1 Hard-Zero and draw-aware conditional selector"
+    result["amd302_calibration"] = {
+        "engine": "amd257_results_only",
+        "run1": calibration1,
+        "run2l": calibration2,
+        "archive_records_loaded": {
+            "run1": len(archive_preflight) if isinstance(archive_preflight, list) else 0,
+            "run2l": len(archive_run2) if isinstance(archive_run2, list) else 0,
+        },
+        "no_historical_forecast_records_means_raw_probabilities": True,
+    }
+
+    try:
+        samples = result.get("samples", {})
+        run1_ids = sorted(set(
+            _amd302_archive_ids(samples.get("run1_home_recent", []))
+            + _amd302_archive_ids(samples.get("run1_away_recent", []))))
+        run2_ids = sorted(set(
+            _amd302_archive_ids(samples.get("run2l_home_home", []))
+            + _amd302_archive_ids(samples.get("run2l_away_away", []))))
+        if not run1_ids or not run2_ids:
+            raise ValueError("source-linked evidence IDs missing from one or both independent runs")
+        fixture = result.get("fixture", {})
+        source_fingerprint_payload = {
+            "fixture": fixture, "sources": result.get("sources", []),
+            "samples": samples,
+        }
+        fingerprint = _amd302_hashlib.sha256(_amd302_json.dumps(
+            source_fingerprint_payload, sort_keys=True, separators=(",", ":"),
+            default=str, allow_nan=False).encode("utf-8")).hexdigest()
+        manifest = {
+            "execution_identity": "AMD257_RESULTS_ONLY_AMD302_ARCHIVE",
+            "engine_input_bindings": {
+                "amd257_results_only": {
+                    "run1_evidence_record_ids": run1_ids,
+                    "run2l_evidence_record_ids": run2_ids,
+                }
+            },
+        }
+        archived_execution = {
+            "evidence_manifest_sha256": fingerprint,
+            "engines": {
+                "amd257_results_only": {
+                    "run1": {"probabilities": calibration1["probabilities"],
+                             "raw_probabilities": raw1, "calibration": calibration1},
+                    "run2l": {"probabilities": calibration2["probabilities"],
+                              "raw_probabilities": raw2, "calibration": calibration2},
+                }
+            },
+        }
+        archive_fixture = {
+            "fixture_id": fixture.get("match_id"),
+            "home": fixture.get("home_team_name") or fixture.get("home_team_id"),
+            "away": fixture.get("away_team_name") or fixture.get("away_team_id"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+        }
+        archived = record_forecasts(
+            fixture=archive_fixture, manifest=manifest,
+            execution=archived_execution,
+            engine_names=("amd257_results_only",))
+        result["forecast_archive"] = {
+            "status": "FORECASTS_ARCHIVED",
+            "records_written": len(archived),
+            "records": archived,
+            "durability": "REQUIRES_PERSISTENT_STORAGE_CONFIGURATION",
+        }
+    except Exception as exc:
+        result["forecast_archive"] = {
+            "status": "ARCHIVE_WRITE_FAILED",
+            "error_type": type(exc).__name__,
+            "prediction_must_not_be_labelled_archived": True,
+        }
+    return result
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
