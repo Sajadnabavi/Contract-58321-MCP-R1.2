@@ -79,7 +79,19 @@ def _team_stats(payload: Mapping[str, Any], team_id: int) -> tuple[dict[str, Any
         "Duels %": "duel_win_pct", "Corners": "corners", "Fouls": "fouls",
         "Offsides": "offsides", "Total Tackles": "tackles",
         "Interceptions": "interceptions", "Blocked Shots": "blocks",
-        "Clearances": "clearances",
+        "Clearances": "clearances", "Expected Goals": "xg", "expected_goals": "xg",
+        "Big Chances": "big_chances", "Big Chances Created": "big_chances_created",
+        "Shots insidebox": "shots_inside_box", "Shots Insidebox": "shots_inside_box",
+        "Shots outsidebox": "shots_outside_box", "Shots Outsidebox": "shots_outside_box",
+        "Goalkeeper Saves": "saves", "Total Passes": "passes",
+        "Accurate Passes": "accurate_passes", "Total Crosses": "crosses",
+        "Accurate Crosses": "accurate_crosses", "Key Passes": "key_passes",
+        "Ball Recoveries": "recoveries", "Dribbles": "dribbles",
+        "Successful Dribbles": "dribbles_successful", "Total Duels": "duels",
+        "Duels Won": "duels_won", "Aerial Duels Won": "aerial_duels_won",
+        "Ground Duels Won": "ground_duels_won", "Long Balls": "long_balls",
+        "Accurate Long Balls": "accurate_long_balls", "Through Balls": "through_balls",
+        "Passes into final third": "passes_final_third",
     }
     by_id: dict[str, dict[str, Any]] = {}
     for side in payload.get("response") or []:
