@@ -12,6 +12,7 @@ import os
 import re
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
@@ -71,8 +72,21 @@ def _connect(db_path: str | None = None) -> sqlite3.Connection:
     return conn
 
 
+@contextmanager
+def _db(db_path: str | None = None):
+    conn = _connect(db_path)
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
 def initialize_archive(db_path: str | None = None) -> dict:
-    with _connect(db_path) as conn:
+    with _db(db_path) as conn:
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS forecast_records (
             forecast_id TEXT PRIMARY KEY,
@@ -143,7 +157,11 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     engines = execution.get("engines")
     if not isinstance(engines, Mapping):
         raise ArchiveError("execution result has no engine outputs")
-    fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or "")
+    fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or
+                     "internal:" + hashlib.sha256(json.dumps(
+                         {"home": fixture.get("home"), "away": fixture.get("away"),
+                          "kickoff_utc": fixture.get("kickoff_utc")},
+                         sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:20])
     home = str(fixture.get("home") or "")
     away = str(fixture.get("away") or "")
     kickoff = str(fixture.get("kickoff_utc") or "")
@@ -186,7 +204,7 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
                 json.dumps(probs, sort_keys=True), evidence_hash, output_hash, revision,
                 json.dumps(sorted(set(str(x) for x in evidence_ids))), created,
             ))
-    with _connect(db_path) as conn:
+    with _db(db_path) as conn:
         conn.executemany("""
             INSERT INTO forecast_records (
                 forecast_id,issued_at_utc,fixture_id,home_team,away_team,kickoff_utc,
