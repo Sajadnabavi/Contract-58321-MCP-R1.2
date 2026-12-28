@@ -105,11 +105,15 @@ class AMD292GuardTests(unittest.TestCase):
         from contract58321_amd292_guards import audit_late_draw_behavior_two_runs
         run1 = self._late_draw_run()
         run2 = self._late_draw_run(intent=0.95)
+        for side in ("home", "away"):
+            run2["teams"][side]["late_goal_creation_hazard"]["value"] = 1.0
+            run2["teams"][side]["late_goal_concession_hazard"]["value"] = 1.0
         result = audit_late_draw_behavior_two_runs(run1, run2)
         self.assertTrue(result["runs_independent"])
         self.assertFalse(result["probabilities_averaged"])
         self.assertEqual(result["Run1"]["status"], "DRAW_PROTECTED_AGAINST_UNSUPPORTED_TEAM_WIN")
         self.assertNotEqual(result["Run1"]["status"], result["Run2-L"]["status"])
+        self.assertFalse(result["team_win_secondary_release_allowed"])
 
 
 if __name__ == "__main__":
