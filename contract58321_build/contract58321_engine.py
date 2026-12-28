@@ -13,6 +13,7 @@ from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
 from contract58321_runtime import EventModel, execute_event_run2l, select_run1_class
 from contract58321_stateful import MatchConfig, run_stateful_mc, run2l_three_class_then_hard_zero
+from contract58321_selection_policy import select_primary, select_survivor, calibration_readiness
 
 
 ENGINE_NAMES = (
@@ -41,6 +42,33 @@ def _engine_payloads(*, native_run1, native_run2l, pathway_run1,
         "event_player_coach_bench_runtime": {"run1": event_run1, "run2l": event_run2l},
         "stateful_tactical_mc": {"run1": stateful_run1, "run2l": stateful_run2l},
     }
+
+
+def _selection_policy_audit(engines: dict) -> dict:
+    """Audit the mandatory AMD302 primary and post-Hard-Zero decisions per engine."""
+    vectors = {
+        "native_score_core": (
+            {k: engines["native_score_core"]["run1"]["distribution"][field]
+             for k, field in (("1", "p1"), ("X", "px"), ("2", "p2"))},
+            {k: engines["native_score_core"]["run2l"]["distribution"][field]
+             for k, field in (("1", "p1"), ("X", "px"), ("2", "p2"))}),
+        "scoring_conceding_pathways": (
+            engines["scoring_conceding_pathways"]["run1"]["vector"],
+            engines["scoring_conceding_pathways"]["run2l"]["vector"]),
+        "event_player_coach_bench_runtime": (
+            engines["event_player_coach_bench_runtime"]["run1"]["probabilities"],
+            engines["event_player_coach_bench_runtime"]["run2l"]["probabilities"]),
+        "stateful_tactical_mc": (
+            engines["stateful_tactical_mc"]["run1"]["probabilities"],
+            engines["stateful_tactical_mc"]["run2l"]["probabilities"]),
+    }
+    audit = {}
+    for name, (run1_vector, run2_vector) in vectors.items():
+        first = select_primary(run1_vector)
+        second = select_survivor(run2_vector, first["selected"])
+        audit[name] = {"run1": first, "run2l_after_run1_hard_zero": second}
+    return {"policy_id": "AMD302_DRAW_SELECTION_2PP_V1",
+            "all_four_engine_branches_audited": True, "engines": audit}
 
 
 def _validate_engine_input_bindings(manifest: dict, payloads: dict) -> dict:
@@ -206,6 +234,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["engine_input_binding_qc"] = binding_qc
     out["evidence_manifest_sha256"] = fingerprint
     out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
+    out["selection_policy_audit"] = _selection_policy_audit(out["engines"])
+    out["calibration_readiness"] = calibration_readiness(evidence_manifest)
     return out
 
 def execute_verified_match(*, evidence_manifest: dict, **engine_inputs) -> dict:
