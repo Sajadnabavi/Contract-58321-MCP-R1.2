@@ -20,7 +20,10 @@ If API-Football is not configured or a window has fewer than five matches, the
 adapter can make two separate OpenLigaDB season-snapshot acquisitions: one for
 Run1 and one fresh acquisition for Run2-L. The two runs are filtered from their
 own respective snapshots. OpenLigaDB is a community-maintained, results-only
-fallback, not an independent event/statistics provider. If both sources are
+fallback, not an independent event/statistics provider. When provider windows
+compete, one source is selected for the five-match model window by verified
+sample count (API-Football wins ties); the non-selected provider payload and
+ledger are retained as alternate evidence rather than blended or discarded. If both sources are
 incomplete, each window reports its actual count and uncertainty.
 
 ## Match enrichment
