@@ -177,7 +177,7 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     revision = str(manifest.get("execution_identity") or manifest.get("model_revision") or "UNSPECIFIED")
     created = utc_now()
     rows = []
-    for engine in ENGINES:
+    for engine in engine_names:
         output = engines.get(engine)
         if not isinstance(output, Mapping):
             raise ArchiveError(f"missing engine output: {engine}")
@@ -200,6 +200,8 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
             binding = (manifest.get("engine_input_bindings") or {}).get(engine, {})
             id_key = "run1_evidence_record_ids" if run == "RUN1" else "run2l_evidence_record_ids"
             evidence_ids = binding.get(id_key, [])
+            if not evidence_ids:
+                evidence_ids = manifest.get(id_key, [])
             if not isinstance(evidence_ids, list) or not evidence_ids:
                 raise ArchiveError(f"{engine} {run} missing evidence record IDs")
             rows.append((
