@@ -62,7 +62,8 @@ def test_historical_reconstruction_is_requested_only_after_direct_windows_are_sh
                "rng": "python.random.MT19937"}
 
     with patch.object(pipeline, "team_form",
-                      side_effect=[direct_short, direct_away_short]), \
+                      side_effect=[direct_short, direct_away_short,
+                                   direct_short, direct_away_short]), \
          patch.object(pipeline, "fetch_historical_league_seasons",
                       return_value={"provider": "OpenLigaDB", "status": "ACQUIRED",
                                     "snapshots": [snapshot, historical],
