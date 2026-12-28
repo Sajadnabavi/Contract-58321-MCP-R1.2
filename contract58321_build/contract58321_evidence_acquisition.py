@@ -410,73 +410,121 @@ def _openligadb_fallback(*, fixture: Mapping[str, Any]) -> dict[str, Any]:
 def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                                   season: int | None = None,
                                   timeout_seconds: float = 20.0) -> dict[str, Any]:
-    """Acquire four independent recent-match windows and build AMD293 features."""
+    """Acquire independent API-Football windows, falling back to two fresh OpenLigaDB snapshots."""
     if not isinstance(fixture, Mapping):
         raise AcquisitionError("fixture must be a mapping")
     kickoff = _utc(fixture.get("kickoff_utc"))
     home_id, away_id = fixture.get("home_team_id"), fixture.get("away_team_id")
-    if (not isinstance(home_id, int) or isinstance(home_id, bool) or
-        not isinstance(away_id, int) or isinstance(away_id, bool) or
-        home_id <= 0 or away_id <= 0 or home_id == away_id):
-        raise AcquisitionError("positive distinct numeric home_team_id and away_team_id are required")
+    ids_valid = (
+        isinstance(home_id, int) and not isinstance(home_id, bool) and home_id > 0 and
+        isinstance(away_id, int) and not isinstance(away_id, bool) and away_id > 0 and home_id != away_id
+    )
     if not 1 <= timeout_seconds <= 60:
         raise AcquisitionError("timeout_seconds must be between 1 and 60")
     api_key = os.getenv("API_FOOTBALL_KEY", "").strip()
-    if not api_key:
-        return {
-            "contract": "58321", "amendment": "AMD294",
-            "status": "NOT_CONNECTED_KEY_REQUIRED", "required_secret": "API_FOOTBALL_KEY",
-            "windows": {name: {"status": "UNKNOWN_NO_PROVIDER_CREDENTIAL", "matches": []} for name in WINDOWS},
-            "feature_build": "NOT_EXECUTED", "release_eligible": False,
-        }
-    base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
     started = datetime.now(timezone.utc).isoformat()
     acquired: dict[str, Any] = {}
-    # Do not reuse Run1 rows or results to construct either Run2-L window.
-    with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
-        acquired["run1_home_all_venue"] = _acquire_window(
-            client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
-            venue_filter=None, window_name="run1_home_all_venue", season=season)
-        acquired["run1_away_all_venue"] = _acquire_window(
-            client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
-            venue_filter=None, window_name="run1_away_all_venue", season=season)
-        acquired["run2l_home_home"] = _acquire_window(
-            client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
-            venue_filter="home", window_name="run2l_home_home", season=season)
-        acquired["run2l_away_away"] = _acquire_window(
-            client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
-            venue_filter="away", window_name="run2l_away_away", season=season)
-    windows = {key: value["matches"] for key, value in acquired.items()}
+    fallback: dict[str, Any] | None = None
+
+    if api_key and ids_valid:
+        base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+            acquired["run1_home_all_venue"] = _acquire_window(
+                client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
+                venue_filter=None, window_name="run1_home_all_venue", season=season)
+            acquired["run1_away_all_venue"] = _acquire_window(
+                client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
+                venue_filter=None, window_name="run1_away_all_venue", season=season)
+            acquired["run2l_home_home"] = _acquire_window(
+                client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
+                venue_filter="home", window_name="run2l_home_home", season=season)
+            acquired["run2l_away_away"] = _acquire_window(
+                client, key=api_key, base=base, team_id=away_id, cutoff=kickoff,
+                venue_filter="away", window_name="run2l_away_away", season=season)
+
+    needs_fallback = not acquired or any(v.get("sample_count", 0) < 5 for v in acquired.values())
+    if needs_fallback:
+        try:
+            fallback = _openligadb_fallback(fixture=fixture)
+            for key, fallback_window in fallback["windows"].items():
+                current = acquired.get(key)
+                current_rows = current.get("matches", []) if current else []
+                combined = {str(row["match_id"]): row for row in current_rows}
+                for row in fallback_window.get("matches", []):
+                    combined.setdefault(str(row["match_id"]), row)
+                merged = sorted(combined.values(), key=lambda row: row["match_utc"], reverse=True)[:5]
+                if current is None:
+                    current = dict(fallback_window)
+                    acquired[key] = current
+                else:
+                    current["matches"] = merged
+                    current["sample_count"] = len(merged)
+                    current["sample_target_met"] = len(merged) >= 5
+                    current["status"] = "ACQUIRED_MIXED_PROVIDER_FALLBACK" if len(merged) >= 5 else (
+                        "PARTIAL_LOW_SAMPLE" if merged else "UNKNOWN_NO_VERIFIED_MATCHES")
+                    current["fallback_acquisition_id"] = fallback_window.get("acquisition_id")
+                    current["source_ledger"] = current.get("source_ledger", []) + fallback_window.get("source_ledger", [])
+                current["matches"] = merged
+                current["sample_count"] = len(merged)
+                current["sample_target_met"] = len(merged) >= 5
+                current["source_ledger"] = current.get("source_ledger", []) + (
+                    [] if current is fallback_window else []
+                )
+        except Exception as exc:
+            fallback = {"status": "UNAVAILABLE", "errors": [{"reason": str(exc)}], "windows": {}}
+
+    # Team identities are provider-native. For a results-only fallback, resolve them from
+    # the league snapshot that was independently acquired for each run.
+    home_resolved = next((w.get("team_id") for k, w in acquired.items()
+                          if k in {"run1_home_all_venue", "run2l_home_home"} and w.get("team_id") is not None), home_id)
+    away_resolved = next((w.get("team_id") for k, w in acquired.items()
+                          if k in {"run1_away_all_venue", "run2l_away_away"} and w.get("team_id") is not None), away_id)
+    if fallback and fallback.get("runs"):
+        for run in fallback["runs"].values():
+            resolution = run.get("team_resolution") or {}
+            home_resolved = (resolution.get("home_team") or {}).get("id", home_resolved)
+            away_resolved = (resolution.get("away_team") or {}).get("id", away_resolved)
+    if home_resolved is None or away_resolved is None:
+        return {
+            "contract": "58321", "amendment": "AMD294",
+            "status": "NO_PROVIDER_IDENTITY_OR_HISTORY",
+            "required_inputs": ["home_team_id/away_team_id for API-Football or exact team names + league_shortcut + season for OpenLigaDB"],
+            "windows": acquired, "fallback": fallback, "release_eligible": False,
+        }
+
+    windows = {key: value.get("matches", []) for key, value in acquired.items()}
     normalized_fixture = {
-        "fixture_id": str(fixture.get("fixture_id") or f"{home_id}-{away_id}-{kickoff.isoformat()}"),
+        "fixture_id": str(fixture.get("fixture_id") or f"{home_resolved}-{away_resolved}-{kickoff.isoformat()}"),
         "kickoff_utc": kickoff.isoformat(),
-        "home_team_id": str(home_id), "away_team_id": str(away_id),
+        "home_team_id": str(home_resolved), "away_team_id": str(away_resolved),
     }
-    # Team-only histories are not a full league panel; opponent ratings remain UNKNOWN.
     features = build_evidence_brain(fixture=normalized_fixture, windows=windows, league_rows=[])
-    all_met = all(v["sample_target_met"] for v in acquired.values())
-    any_rows = any(v["sample_count"] for v in acquired.values())
+    all_met = all(acquired.get(key, {}).get("sample_count", 0) >= 5 for key in WINDOWS)
+    any_rows = any(acquired.get(key, {}).get("sample_count", 0) for key in WINDOWS)
+    ledger = [entry for value in acquired.values() for entry in value.get("source_ledger", [])]
     return {
         "contract": "58321", "amendment": "AMD294",
         "module": "FOUR_WINDOW_INDEPENDENT_PROVIDER_ACQUISITION",
         "status": "EXECUTED" if all_met else "EXECUTED_PARTIAL" if any_rows else "NO_VERIFIED_HISTORY",
         "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "fixture": normalized_fixture, "windows": acquired,
-        "source_ledger": [entry for value in acquired.values() for entry in value["source_ledger"]],
+        "source_ledger": ledger, "fallback": fallback,
         "features": features,
         "run_independence": {
-            "status": "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_EXECUTED",
-            "acquisition_ids": {key: value["acquisition_id"] for key, value in acquired.items()},
-            "run1_run2l_overlap_allowed": True, "run2l_not_derived_from_run1": True,
+            "status": "FOUR_SEPARATE_HISTORY_WINDOW_REQUESTS_OR_TWO_RUN_SNAPSHOTS",
+            "acquisition_ids": {key: value.get("acquisition_id") for key, value in acquired.items()},
+            "run1_run2l_overlap_allowed": True,
+            "run2l_not_derived_from_run1": True,
+            "fallback_run_snapshots_separate": bool(fallback and len(fallback.get("runs", {})) == 2),
         },
         "coverage": {
-            "historical_results": "ACQUIRED_PER_WINDOW",
-            "match_statistics": "ACQUIRED_WHEN_PROVIDER_RETURNS",
-            "event_timelines": "ACQUIRED; completeness checked against 90-minute score",
-            "lineups_and_bench": "ACQUIRED_WHEN_PROVIDER_RETURNS",
-            "player_match_minutes_and_contributions": "ACQUIRED_WHEN_PROVIDER_RETURNS",
+            "historical_results": "API_FOOTBALL_AND_OR_OPENLIGADB_WHERE_AVAILABLE",
+            "match_statistics": "API_FOOTBALL_WHERE_RETURNED; OPENLIGADB_RESULTS_ONLY",
+            "event_timelines": "API_FOOTBALL_WHERE_GOAL_SEQUENCE_RECONCILES",
+            "lineups_and_bench": "API_FOOTBALL_WHERE_RETURNED",
+            "player_match_minutes_and_contributions": "API_FOOTBALL_WHERE_RETURNED",
             "xg_big_chances_pressing_box_entries": "UNKNOWN_IF_NOT_IN_PROVIDER_RESPONSE",
-            "player_minutes_fatigue_and_injuries": "NOT_DERIVED_FROM_TEAM_TOTALS",
+            "player_minutes_fatigue_and_injuries": "MATCH_PLAYER_MINUTES_ONLY; FATIGUE_AND_INJURIES_NOT_INFERRED",
             "coach_tenure_and_tactical_regime": "UNKNOWN_REQUIRES_DATED_COACH_HISTORY",
             "league_strength_and_opponent_quality": "NOT_COMPUTED_NO_FULL_PREMATCH_LEAGUE_PANEL",
             "stadium_local_t10": "NOT_CAPTURED",
@@ -487,6 +535,6 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "chronological_calibration": "NOT_EXECUTED",
             "prediction_release": "BLOCKED_PENDING_CONSUMER_AND_CALIBRATION",
         },
-        "provider_policy": "API_FOOTBALL_KEY_REQUIRED; free-plan quotas are respected; unavailable fields remain UNKNOWN.",
+        "provider_policy": "API_FOOTBALL_KEY_OPTIONAL_IF_OPENLIGADB_IDENTITIES_ARE_PROVIDED; FREE_PUBLIC_FALLBACK; QUOTAS_RESPECTED; MISSING_FIELDS_UNKNOWN",
         "release_eligible": False,
     }
