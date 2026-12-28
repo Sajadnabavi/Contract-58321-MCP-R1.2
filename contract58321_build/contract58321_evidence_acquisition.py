@@ -1,14 +1,11 @@
-"""AMD293/294 provider-to-feature acquisition bridge.
+"""AMD294 provider-to-feature acquisition bridge.
 
-Performs four separate API-Football history acquisitions (Run1 all-venue and
-Run2-L venue-specific), enriches selected historical fixtures with statistics,
-events and lineups, normalizes source payloads for the evidence brain, and
-preserves provider-level lineage. Requires API_FOOTBALL_KEY; it never invents
-or silently substitutes unavailable observations.
+Four separate API-Football history requests feed the provenance-first AMD293
+feature builder. Provider failures are isolated by window and endpoint.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
@@ -24,7 +21,8 @@ class AcquisitionError(ValueError):
 
 
 def _hash(value: Any) -> str:
-    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    return sha256(raw.encode()).hexdigest()
 
 
 def _utc(value: str) -> datetime:
@@ -41,8 +39,7 @@ def _get(client: httpx.Client, base: str, key: str, endpoint: str,
          params: Mapping[str, Any]) -> tuple[dict[str, Any], str]:
     response = client.get(
         base.rstrip("/") + "/" + endpoint.lstrip("/"),
-        headers={"x-apisports-key": key},
-        params=dict(params),
+        headers={"x-apisports-key": key}, params=dict(params),
     )
     response.raise_for_status()
     try:
@@ -56,26 +53,25 @@ def _get(client: httpx.Client, base: str, key: str, endpoint: str,
     return payload, sha256(response.content).hexdigest()
 
 
-def _fixture_identity(item: Mapping[str, Any]) -> tuple[str, str, str, str, str, int, int] | None:
+def _fixture_identity(item: Mapping[str, Any]):
     fixture = item.get("fixture") or {}
     teams = item.get("teams") or {}
-    goals = item.get("goals") or {}
     home, away = teams.get("home") or {}, teams.get("away") or {}
     status = (fixture.get("status") or {}).get("short")
-    if status != "FT":
+    # Strict 90-minute historical scope: exclude extra-time and shootout matches.
+    if status != "FT" or not fixture.get("id") or not fixture.get("date") or not home.get("id") or not away.get("id"):
         return None
-    if not fixture.get("id") or not fixture.get("date") or not home.get("id") or not away.get("id"):
-        return None
-    hg, ag = goals.get("home"), goals.get("away")
-    if not isinstance(hg, int) or not isinstance(ag, int):
+    goals = item.get("goals") or {}
+    fulltime = (item.get("score") or {}).get("fulltime") or {}
+    hg = fulltime.get("home") if isinstance(fulltime.get("home"), int) else goals.get("home")
+    ag = fulltime.get("away") if isinstance(fulltime.get("away"), int) else goals.get("away")
+    if not isinstance(hg, int) or isinstance(hg, bool) or not isinstance(ag, int) or isinstance(ag, bool):
         return None
     return (str(fixture["id"]), str(fixture["date"]), str(home["id"]),
-            str(away["id"]), status, hg, ag)
+            str(away["id"]), hg, ag)
 
 
 def _team_stats(payload: Mapping[str, Any], team_id: int) -> tuple[dict[str, Any], dict[str, Any]]:
-    response = payload.get("response") or []
-    by_id: dict[str, dict[str, Any]] = {}
     aliases = {
         "Total Shots": "shots", "Shots on Goal": "shots_on_target",
         "Ball Possession": "possession_pct", "Passes %": "pass_accuracy_pct",
@@ -84,22 +80,23 @@ def _team_stats(payload: Mapping[str, Any], team_id: int) -> tuple[dict[str, Any
         "Interceptions": "interceptions", "Blocked Shots": "blocks",
         "Clearances": "clearances",
     }
-    for side in response:
+    by_id: dict[str, dict[str, Any]] = {}
+    for side in payload.get("response") or []:
         tid = str((side.get("team") or {}).get("id"))
         stats: dict[str, Any] = {}
         for stat in side.get("statistics") or []:
-            name, value = stat.get("type"), stat.get("value")
-            key = aliases.get(name)
+            key, value = aliases.get(stat.get("type")), stat.get("value")
             if not key or value is None:
                 continue
             if isinstance(value, str) and value.endswith("%"):
                 value = value[:-1]
             try:
-                stats[key] = float(value)
-                if stats[key].is_integer() and key not in {"possession_pct", "pass_accuracy_pct", "duel_win_pct"}:
-                    stats[key] = int(stats[key])
+                number = float(value)
             except (TypeError, ValueError):
                 continue
+            stats[key] = int(number) if number.is_integer() and key not in {
+                "possession_pct", "pass_accuracy_pct", "duel_win_pct"
+            } else number
         by_id[tid] = stats
     own = by_id.get(str(team_id), {})
     opponent = next((v for k, v in by_id.items() if k != str(team_id)), {})
@@ -114,19 +111,18 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
         int((e.get("time") or {}).get("extra") or 0),
     ))
     score = {str(home_id): 0, str(away_id): 0}
-    out: list[dict[str, Any]] = []
-    goals_seen = 0
+    out, goals_seen = [], 0
     for event in ordered:
         team = event.get("team") or {}
         tid = str(team.get("id"))
-        detail = str((event.get("detail") or "")).lower()
+        detail = str(event.get("detail") or "").lower()
         kind = str(event.get("type") or "").lower()
         is_goal = kind == "goal" or "goal" in detail
         if is_goal and tid in score:
             score[tid] += 1
             goals_seen += 1
         tm = event.get("time") or {}
-        minute = int(tm.get("elapsed") or 0) + (int(tm.get("extra") or 0) / 1000)
+        minute = int(tm.get("elapsed") or 0) + int(tm.get("extra") or 0) / 1000
         out.append({
             "minute": minute, "type": "goal" if is_goal else kind,
             "team_id": tid, "detail": detail,
@@ -139,113 +135,135 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
 
 
 def _lineup_snapshot(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
-    result = []
-    for side in payload.get("response") or []:
-        team = side.get("team") or {}
-        coach = side.get("coach") or {}
-        result.append({
-            "team_id": team.get("id"), "team_name": team.get("name"),
-            "formation": side.get("formation"),
-            "coach": {"id": coach.get("id"), "name": coach.get("name")},
-            "startXI": side.get("startXI") or [],
-            "substitutes": side.get("substitutes") or [],
-        })
-    return result
+    return [{
+        "team_id": (side.get("team") or {}).get("id"),
+        "team_name": (side.get("team") or {}).get("name"),
+        "formation": side.get("formation"),
+        "coach": {"id": (side.get("coach") or {}).get("id"),
+                  "name": (side.get("coach") or {}).get("name")},
+        "startXI": side.get("startXI") or [],
+        "substitutes": side.get("substitutes") or [],
+    } for side in payload.get("response") or []]
 
 
 def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
                     cutoff: datetime, venue_filter: str | None,
                     window_name: str, season: int | None,
                     max_candidates: int = 20) -> dict[str, Any]:
-    # Separate calls are made for every window, including repeated team IDs in Run1/Run2-L.
-    params: dict[str, Any] = {
-        "team": team_id, "last": max_candidates,
-        "to": cutoff.date().isoformat(),
-    }
+    params: dict[str, Any] = {"team": team_id, "last": max_candidates,
+                              "to": cutoff.date().isoformat()}
     if season is not None:
         params["season"] = season
-    payload, digest = _get(client, base, key, "fixtures", params)
-    records = []
+    try:
+        payload, digest = _get(client, base, key, "fixtures", params)
+    except (httpx.HTTPError, AcquisitionError) as exc:
+        return {
+            "window": window_name, "team_id": team_id, "venue_filter": venue_filter,
+            "acquisition_id": _hash({"window": window_name, "team": team_id,
+                                     "cutoff": cutoff.isoformat(), "error": str(exc)}),
+            "requested_candidate_count": max_candidates, "sample_count": 0,
+            "target_count": 5, "sample_target_met": False,
+            "status": "UNKNOWN_PROVIDER_HISTORY_UNAVAILABLE", "error": str(exc),
+            "matches": [], "source_ledger": [],
+        }
+
+    candidates = []
     for item in payload["response"]:
         ident = _fixture_identity(item)
         if ident is None:
             continue
-        match_id, date, home_id, away_id, status, hg, ag = ident
+        mid, date, home_id, away_id, hg, ag = ident
         match_time = _utc(date)
-        if match_time >= cutoff:
-            continue
-        if str(team_id) not in {home_id, away_id}:
+        if match_time >= cutoff or str(team_id) not in {home_id, away_id}:
             continue
         venue = "home" if home_id == str(team_id) else "away"
         if venue_filter and venue != venue_filter:
             continue
-        records.append({
-            "match_id": match_id, "match_utc": match_time.isoformat(),
+        candidates.append({
+            "match_id": mid, "match_utc": match_time.isoformat(),
             "home_id": int(home_id), "away_id": int(away_id),
             "venue": venue, "goals_home": hg, "goals_away": ag,
             "goals_for": hg if venue == "home" else ag,
             "goals_against": ag if venue == "home" else hg,
-            "status": status, "fixture_payload": item,
+            "fixture_payload": item,
         })
-    records.sort(key=lambda x: x["match_utc"], reverse=True)
-    records = records[:5]
+    candidates.sort(key=lambda x: x["match_utc"], reverse=True)
+    candidates = candidates[:5]
     acquisition_id = _hash({
         "window": window_name, "team": team_id, "cutoff": cutoff.isoformat(),
         "retrieved_payload": digest,
     })
+    now = datetime.now(timezone.utc).isoformat()
     ledger = [{
         "source_id": f"api-football:{window_name}:team:{team_id}",
         "provider": "API-Football", "endpoint": "fixtures",
-        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-        "payload_sha256": digest, "request_parameters": params,
+        "retrieved_at_utc": now, "payload_sha256": digest,
+        "request_parameters": params,
         "evidence_record_id": f"{acquisition_id}:fixture-list",
     }]
     normalized = []
-    for row in records:
+    for row in candidates:
         fid = int(row["match_id"])
-        stats_payload, stats_hash = _get(client, base, key, "fixtures/statistics", {"fixture": fid})
-        events_payload, events_hash = _get(client, base, key, "fixtures/events", {"fixture": fid})
-        lineup_payload, lineup_hash = _get(client, base, key, "fixtures/lineups", {"fixture": fid})
-        own_stats, opp_stats = _team_stats(stats_payload, team_id)
-        events, events_complete = _event_timeline(
-            events_payload, row["home_id"], row["away_id"],
-            row["goals_home"], row["goals_away"],
-        )
-        match_source_id = f"api-football:fixture:{fid}"
-        evidence_id = f"{acquisition_id}:fixture:{fid}"
-        ledger.extend([
-            {"source_id": f"{match_source_id}:statistics", "provider": "API-Football",
-             "endpoint": "fixtures/statistics", "payload_sha256": stats_hash,
-             "evidence_record_id": f"{evidence_id}:statistics"},
-            {"source_id": f"{match_source_id}:events", "provider": "API-Football",
-             "endpoint": "fixtures/events", "payload_sha256": events_hash,
-             "evidence_record_id": f"{evidence_id}:events"},
-            {"source_id": f"{match_source_id}:lineups", "provider": "API-Football",
-             "endpoint": "fixtures/lineups", "payload_sha256": lineup_hash,
-             "evidence_record_id": f"{evidence_id}:lineups"},
-        ])
+        detail_status: dict[str, str] = {}
+        try:
+            stats_payload, stats_hash = _get(client, base, key, "fixtures/statistics", {"fixture": fid})
+            own_stats, opp_stats = _team_stats(stats_payload, team_id)
+            detail_status["statistics"] = "RETRIEVED"
+        except (httpx.HTTPError, AcquisitionError) as exc:
+            stats_hash, own_stats, opp_stats = "", {}, {}
+            detail_status["statistics"] = f"UNKNOWN:{exc}"
+        try:
+            events_payload, events_hash = _get(client, base, key, "fixtures/events", {"fixture": fid})
+            events, events_complete = _event_timeline(
+                events_payload, row["home_id"], row["away_id"],
+                row["goals_home"], row["goals_away"],
+            )
+            detail_status["events"] = "RETRIEVED_COMPLETE" if events_complete else "RETRIEVED_NOT_RECONCILED"
+        except (httpx.HTTPError, AcquisitionError) as exc:
+            events_hash, events, events_complete = "", [], False
+            detail_status["events"] = f"UNKNOWN:{exc}"
+        try:
+            lineup_payload, lineup_hash = _get(client, base, key, "fixtures/lineups", {"fixture": fid})
+            lineups = _lineup_snapshot(lineup_payload)
+            detail_status["lineups"] = "RETRIEVED"
+        except (httpx.HTTPError, AcquisitionError) as exc:
+            lineup_hash, lineups = "", []
+            detail_status["lineups"] = f"UNKNOWN:{exc}"
+
+        source = f"api-football:fixture:{fid}"
+        evidence = f"{acquisition_id}:fixture:{fid}"
+        for category, endpoint, digest_value in (
+            ("statistics", "fixtures/statistics", stats_hash),
+            ("events", "fixtures/events", events_hash),
+            ("lineups", "fixtures/lineups", lineup_hash),
+        ):
+            ledger.append({
+                "source_id": f"{source}:{category}", "provider": "API-Football",
+                "endpoint": endpoint, "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+                "payload_sha256": digest_value or None, "status": detail_status[category],
+                "evidence_record_id": f"{evidence}:{category}",
+            })
         normalized.append({
             "match_id": str(fid), "match_utc": row["match_utc"],
             "team_id": str(team_id),
             "opponent_id": str(row["away_id"] if row["venue"] == "home" else row["home_id"]),
             "venue": row["venue"], "team_is_home": row["venue"] == "home",
-            "source_id": match_source_id, "evidence_record_id": evidence_id,
+            "source_id": source, "evidence_record_id": evidence,
             "goals_for": row["goals_for"], "goals_against": row["goals_against"],
             "minutes": 90, "team_stats": own_stats, "opponent_stats": opp_stats,
             "events": events, "events_complete": events_complete,
             "lineups": lineups, "detail_status": detail_status,
-            "event_source_hash": events_hash, "statistics_source_hash": stats_hash,
-            "lineup_source_hash": lineup_hash,
+            "event_source_hash": events_hash or None,
+            "statistics_source_hash": stats_hash or None,
+            "lineup_source_hash": lineup_hash or None,
             "raw_fixture_hash": _hash(row["fixture_payload"]),
         })
+    count = len(normalized)
     return {
-        "window": window_name, "team_id": team_id,
-        "venue_filter": venue_filter, "acquisition_id": acquisition_id,
-        "requested_candidate_count": max_candidates,
-        "sample_count": len(normalized), "target_count": 5,
-        "sample_target_met": len(normalized) == 5,
-        "status": "ACQUIRED" if len(normalized) == 5 else
-                  "PARTIAL_LOW_SAMPLE" if normalized else "UNKNOWN_NO_VERIFIED_MATCHES",
+        "window": window_name, "team_id": team_id, "venue_filter": venue_filter,
+        "acquisition_id": acquisition_id, "requested_candidate_count": max_candidates,
+        "sample_count": count, "target_count": 5, "sample_target_met": count == 5,
+        "status": "ACQUIRED" if count == 5 else "PARTIAL_LOW_SAMPLE" if count else "UNKNOWN_NO_VERIFIED_MATCHES",
         "matches": normalized, "source_ledger": ledger,
         "fixture_list_payload_sha256": digest,
     }
@@ -259,7 +277,9 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         raise AcquisitionError("fixture must be a mapping")
     kickoff = _utc(fixture.get("kickoff_utc"))
     home_id, away_id = fixture.get("home_team_id"), fixture.get("away_team_id")
-    if not isinstance(home_id, int) or not isinstance(away_id, int) or home_id <= 0 or away_id <= 0 or home_id == away_id:
+    if (not isinstance(home_id, int) or isinstance(home_id, bool) or
+        not isinstance(away_id, int) or isinstance(away_id, bool) or
+        home_id <= 0 or away_id <= 0 or home_id == away_id):
         raise AcquisitionError("positive distinct numeric home_team_id and away_team_id are required")
     if not 1 <= timeout_seconds <= 60:
         raise AcquisitionError("timeout_seconds must be between 1 and 60")
@@ -267,16 +287,14 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     if not api_key:
         return {
             "contract": "58321", "amendment": "AMD294",
-            "status": "NOT_CONNECTED_KEY_REQUIRED",
-            "required_secret": "API_FOOTBALL_KEY",
+            "status": "NOT_CONNECTED_KEY_REQUIRED", "required_secret": "API_FOOTBALL_KEY",
             "windows": {name: {"status": "UNKNOWN_NO_PROVIDER_CREDENTIAL", "matches": []} for name in WINDOWS},
-            "feature_build": "NOT_EXECUTED",
-            "release_eligible": False,
+            "feature_build": "NOT_EXECUTED", "release_eligible": False,
         }
     base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
-    start = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(timezone.utc).isoformat()
     acquired: dict[str, Any] = {}
-    # Four separate provider acquisitions; Run2-L is not filtered from Run1's in-memory payload.
+    # Do not reuse Run1 rows or results to construct either Run2-L window.
     with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
         acquired["run1_home_all_venue"] = _acquire_window(
             client, key=api_key, base=base, team_id=home_id, cutoff=kickoff,
@@ -296,28 +314,27 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
         "kickoff_utc": kickoff.isoformat(),
         "home_team_id": str(home_id), "away_team_id": str(away_id),
     }
-    # League table is intentionally not fabricated from team-only queries.
+    # Team-only histories are not a full league panel; opponent ratings remain UNKNOWN.
     features = build_evidence_brain(fixture=normalized_fixture, windows=windows, league_rows=[])
-    ledgers = {key: value["source_ledger"] for key, value in acquired.items()}
+    all_met = all(v["sample_target_met"] for v in acquired.values())
+    any_rows = any(v["sample_count"] for v in acquired.values())
     return {
         "contract": "58321", "amendment": "AMD294",
         "module": "FOUR_WINDOW_INDEPENDENT_PROVIDER_ACQUISITION",
-        "status": "EXECUTED" if all(v["sample_target_met"] for v in acquired.values()) else "EXECUTED_PARTIAL",
-        "started_at_utc": start, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
-        "fixture": normalized_fixture,
-        "windows": acquired,
-        "source_ledger": [entry for rows in ledgers.values() for entry in rows],
+        "status": "EXECUTED" if all_met else "EXECUTED_PARTIAL" if any_rows else "NO_VERIFIED_HISTORY",
+        "started_at_utc": started, "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "fixture": normalized_fixture, "windows": acquired,
+        "source_ledger": [entry for value in acquired.values() for entry in value["source_ledger"]],
         "features": features,
         "run_independence": {
             "status": "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_EXECUTED",
             "acquisition_ids": {key: value["acquisition_id"] for key, value in acquired.items()},
-            "run1_run2l_overlap_allowed": True,
-            "run2l_not_derived_from_run1": True,
+            "run1_run2l_overlap_allowed": True, "run2l_not_derived_from_run1": True,
         },
         "coverage": {
             "historical_results": "ACQUIRED_PER_WINDOW",
             "match_statistics": "ACQUIRED_WHEN_PROVIDER_RETURNS",
-            "event_timelines": "ACQUIRED; completeness verified by goal-score reconciliation",
+            "event_timelines": "ACQUIRED; completeness checked against 90-minute score",
             "lineups_and_bench": "ACQUIRED_WHEN_PROVIDER_RETURNS",
             "xg_big_chances_pressing_box_entries": "UNKNOWN_IF_NOT_IN_PROVIDER_RESPONSE",
             "player_minutes_fatigue_and_injuries": "NOT_DERIVED_FROM_TEAM_TOTALS",
@@ -331,6 +348,6 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "chronological_calibration": "NOT_EXECUTED",
             "prediction_release": "BLOCKED_PENDING_CONSUMER_AND_CALIBRATION",
         },
-        "provider_policy": "API_FOOTBALL_KEY_REQUIRED; free-plan quotas are not bypassed; provider errors and missing fields remain explicit.",
+        "provider_policy": "API_FOOTBALL_KEY_REQUIRED; free-plan quotas are respected; unavailable fields remain UNKNOWN.",
         "release_eligible": False,
     }
