@@ -143,4 +143,39 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':5,'method':'not-a-method','params':{}})
         self.assertEqual(r.json()['error']['code'],-32601)
 
+
+    def test_discover_and_acquire_runs_four_independent_history_requests(self):
+        fixture = {
+            "fixture_id": 1234, "kickoff_utc": "2027-01-05T20:00:00Z",
+            "home": {"id": 10, "name": "Home FC"},
+            "away": {"id": 20, "name": "Away FC"},
+            "competition": {"season": 2026},
+        }
+        history = {"status":"EXECUTED_TARGET_MET",
+                   "run1_run2l_independence":"FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED",
+                   "sample_counts":{"run1_home_all_venue":5,"run1_away_all_venue":5,
+                                    "run2l_home_home":5,"run2l_away_away":5},
+                   "consumer_status":{"four_engine_numeric_consumption":"NOT_EXECUTED"}}
+        with patch("contract58321_mcp_server.discover_fixture_by_names",
+                   return_value={"status":"FIXTURE_DISCOVERED","fixture":fixture}), \
+             patch("contract58321_mcp_server.acquire_independent_recent_windows",
+                   return_value=history) as acquire_history, \
+             patch("contract58321_mcp_server.acquire_multi_provider_match_evidence",
+                   return_value={"status":"EXECUTED_PARTIAL"}) as acquire_match:
+            response = self.post({"jsonrpc":"2.0","id":22,"method":"tools/call","params":{
+                "name":"contract58321_discover_and_acquire_match",
+                "arguments":{"home_team_name":"Home FC","away_team_name":"Away FC",
+                             "timezone_name":"Europe/Amsterdam","timeout_seconds":12}
+            }})
+        self.assertFalse(response.json()["result"]["isError"])
+        result = response.json()["result"]["structuredContent"]
+        self.assertEqual(result["independent_recent_history"]["run1_run2l_independence"],
+                         "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED")
+        self.assertEqual(result["four_engine_execution"],
+                         "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED")
+        acquire_history.assert_called_once_with(
+            home_team_id=10, away_team_id=20, kickoff_utc="2027-01-05T20:00:00Z",
+            timezone_name="Europe/Amsterdam", timeout_seconds=12.0)
+        acquire_match.assert_called_once()
+
 if __name__=='__main__': unittest.main()
