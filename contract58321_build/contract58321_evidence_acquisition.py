@@ -202,11 +202,9 @@ def _lineup_snapshot(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
 def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
                     cutoff: datetime, venue_filter: str | None,
                     window_name: str, season: int | None,
-                    max_candidates: int = 20) -> dict[str, Any]:
+                    max_candidates: int = 50) -> dict[str, Any]:
     params: dict[str, Any] = {"team": team_id, "last": max_candidates,
                               "to": cutoff.date().isoformat()}
-    if season is not None:
-        params["season"] = season
     try:
         payload, digest = _get(client, base, key, "fixtures", params)
     except (httpx.HTTPError, AcquisitionError) as exc:
