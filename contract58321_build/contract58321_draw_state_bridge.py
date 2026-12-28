@@ -23,6 +23,91 @@ def _fingerprint(value: Any) -> str:
     return sha256(raw.encode("utf-8")).hexdigest()
 
 
+def _utc(value: Any):
+    if not isinstance(value, str):
+        raise DrawStateError("calibration timestamp must be ISO-8601")
+    try:
+        from datetime import datetime, timezone
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise DrawStateError("invalid calibration timestamp") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise DrawStateError("calibration timestamp must be timezone-aware")
+    return parsed.astimezone(timezone.utc)
+
+
+def _verify_calibration_artifact(artifact: Mapping[str, Any], run_id: str,
+                                 registry: Sequence[Mapping[str, Any]],
+                                 kickoff_utc: str) -> None:
+    """Recompute draw Brier/LogLoss from immutable, row-level chronological holdout data."""
+    payload = artifact.get("payload")
+    if not isinstance(payload, Mapping):
+        raise DrawStateError(f"{run_id} calibration artifact must include its actual holdout payload")
+    digest = _fingerprint(payload)
+    if artifact.get("payload_sha256") != digest:
+        raise DrawStateError(f"{run_id} calibration artifact payload SHA-256 mismatch")
+    if artifact.get("immutable") is not True or payload.get("schema") != "AMD288_DRAW_CALIBRATION_HOLDOUT_V1":
+        raise DrawStateError(f"{run_id} calibration artifact is not a frozen AMD288 holdout artifact")
+    if payload.get("run_id") != run_id:
+        raise DrawStateError(f"{run_id} calibration artifact run identity mismatch")
+    if not payload.get("validation_id"):
+        raise DrawStateError(f"{run_id} calibration artifact requires a validation identity")
+    training_end = _utc(payload.get("training_end_utc"))
+    holdout_start = _utc(payload.get("holdout_start_utc"))
+    holdout_end = _utc(payload.get("holdout_end_utc"))
+    kickoff = _utc(kickoff_utc)
+    if not training_end < holdout_start <= holdout_end < kickoff:
+        raise DrawStateError(f"{run_id} calibration artifact is not strictly chronological and pre-kickoff")
+    rows = payload.get("rows")
+    if not isinstance(rows, list) or len(rows) < 100:
+        raise DrawStateError(f"{run_id} calibration artifact requires at least 100 actual holdout rows")
+    ids, dates, baseline_brier, model_brier, baseline_logloss, model_logloss = set(), [], [], [], [], []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise DrawStateError(f"{run_id} holdout row is malformed")
+        mid = str(row.get("match_id", "")).strip()
+        if not mid or mid in ids:
+            raise DrawStateError(f"{run_id} holdout match IDs must be non-empty and unique")
+        ids.add(mid)
+        when = _utc(row.get("kickoff_utc"))
+        if not holdout_start <= when <= holdout_end or when >= kickoff:
+            raise DrawStateError(f"{run_id} holdout row lies outside its declared chronological window")
+        dates.append(when)
+        outcome = row.get("actual_draw")
+        if not isinstance(outcome, bool):
+            raise DrawStateError(f"{run_id} holdout actual_draw must be boolean")
+        probs = (row.get("baseline_probability"), row.get("model_probability"))
+        if any(isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p) or not 0 < p < 1 for p in probs):
+            raise DrawStateError(f"{run_id} holdout probabilities must be finite and strictly between zero and one")
+        target = 1.0 if outcome else 0.0
+        for p, brier, logloss in ((float(probs[0]), baseline_brier, baseline_logloss),
+                                  (float(probs[1]), model_brier, model_logloss)):
+            brier.append((p - target) ** 2)
+            logloss.append(-(target * math.log(p) + (1.0-target) * math.log1p(-p)))
+    if dates != sorted(dates):
+        raise DrawStateError(f"{run_id} holdout rows must be chronological")
+    metrics = {
+        "baseline_brier": sum(baseline_brier) / len(rows),
+        "model_brier": sum(model_brier) / len(rows),
+        "baseline_logloss": sum(baseline_logloss) / len(rows),
+        "model_logloss": sum(model_logloss) / len(rows),
+    }
+    if not (metrics["model_brier"] < metrics["baseline_brier"]
+            and metrics["model_logloss"] < metrics["baseline_logloss"]):
+        raise DrawStateError(f"{run_id} draw model failed recomputed chronological holdout metrics")
+    for record in registry:
+        if (record.get("validation_id") != payload.get("validation_id")
+                or record.get("holdout_n") != len(rows)
+                or _utc(record.get("training_end_utc")) != training_end
+                or _utc(record.get("holdout_start_utc")) != holdout_start
+                or _utc(record.get("holdout_end_utc")) != holdout_end):
+            raise DrawStateError(f"{run_id} coefficient chronology/sample does not match its holdout artifact")
+        for key, actual in metrics.items():
+            supplied = record.get(key)
+            if isinstance(supplied, bool) or not isinstance(supplied, (int, float)) or not math.isclose(float(supplied), actual, rel_tol=1e-9, abs_tol=1e-12):
+                raise DrawStateError(f"{run_id} coefficient {key} does not match recomputed holdout rows")
+
+
 def build_dual_run_draw_configs(
     *,
     kickoff_utc: str,
@@ -109,14 +194,25 @@ def build_dual_run_draw_configs(
     for run_id, registry in (("RUN1", run1_registry), ("RUN2L", run2l_registry)):
         if not registry:
             raise DrawStateError(f"{run_id} requires its own non-empty chronological coefficient registry")
+        artifact_refs = {(str(x.get("validation_artifact_id", "")).strip(),
+                          str(x.get("validation_artifact_sha256", "")).strip())
+                         for x in registry}
+        if len(artifact_refs) != 1 or not next(iter(artifact_refs))[0] or not next(iter(artifact_refs))[1]:
+            raise DrawStateError(f"{run_id} coefficients must share exactly one immutable holdout artifact reference")
         for record in registry:
             artifact_id = str(record.get("validation_artifact_id", "")).strip()
             artifact_hash = str(record.get("validation_artifact_sha256", "")).strip()
             artifact = calibration_ledger.get(artifact_id)
             if (not artifact or not artifact_hash or artifact.get("payload_sha256") != artifact_hash
                     or artifact.get("run_id") != run_id
-                    or not artifact.get("immutable") is True):
+                    or artifact.get("immutable") is not True):
                 raise DrawStateError(f"{run_id} coefficient lacks a matching immutable holdout artifact in the evidence manifest")
+        _verify_calibration_artifact(
+            next((x for x in evidence_manifest.get("calibration_artifacts", [])
+                  if isinstance(x, Mapping) and str(x.get("artifact_id")) ==
+                  str(registry[0].get("validation_artifact_id", "")).strip()), {}),
+            run_id, registry, kickoff_utc,
+        )
 
     configs = {}
     for run_id, registry, home_lam, away_lam, seed in (

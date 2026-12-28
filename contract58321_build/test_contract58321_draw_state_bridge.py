@@ -1,4 +1,6 @@
 from datetime import datetime, timedelta, timezone
+import hashlib
+import json
 
 import pytest
 
@@ -40,18 +42,37 @@ def _rows(prefix, venue):
     return out
 
 
+def _calibration_payload(run):
+    rows = [{
+        "match_id": f"{run}-holdout-{i}",
+        "kickoff_utc": (datetime(2025, 1, 2, tzinfo=timezone.utc) + timedelta(days=i)).isoformat(),
+        "actual_draw": i % 2 == 0,
+        "baseline_probability": 0.2,
+        "model_probability": 0.5,
+    } for i in range(100)]
+    return {
+        "schema": "AMD288_DRAW_CALIBRATION_HOLDOUT_V1",
+        "run_id": run,
+        "validation_id": f"holdout-{run}",
+        "training_end_utc": "2025-01-01T00:00:00+00:00",
+        "holdout_start_utc": rows[0]["kickoff_utc"],
+        "holdout_end_utc": rows[-1]["kickoff_utc"],
+        "rows": rows,
+    }
+
+
 def _registry(run_id):
     base = {
         "run_id": run_id, "feature": "draw_persistence", "coefficient": 0.01,
         "center": 0.5, "scale": 0.1, "model_id": "frozen-state-model",
         "validation_id": f"holdout-{run_id}",
         "validation_artifact_id": f"artifact-{run_id}",
-        "validation_artifact_sha256": "a" * 64,
+        "validation_artifact_sha256": hashlib.sha256(json.dumps(_calibration_payload(run_id), sort_keys=True, separators=(",", ":"), default=str, allow_nan=False).encode()).hexdigest(),
         "training_end_utc": "2025-01-01T00:00:00+00:00",
         "holdout_start_utc": "2025-01-02T00:00:00+00:00",
-        "holdout_end_utc": "2026-12-01T00:00:00+00:00",
-        "holdout_n": 500, "baseline_brier": 0.22, "model_brier": 0.20,
-        "baseline_logloss": 1.05, "model_logloss": 0.98,
+        "holdout_end_utc": "2025-04-11T00:00:00+00:00",
+        "holdout_n": 100, "baseline_brier": 0.34, "model_brier": 0.25,
+        "baseline_logloss": 0.916290731874155, "model_logloss": 0.6931471805599453,
     }
     parameters = (
         "home_leading.home", "home_leading.away", "home_trailing.home",
@@ -76,9 +97,16 @@ def _inputs():
         for row in rows:
             sources.append({"source_id": row["source_id"], "url": row["source_url"]})
             records.append({"record_id": row["evidence_record_id"], "source_id": row["source_id"], "match_id": row["match_id"]})
+    import hashlib, json
+    artifacts = []
+    for run in ("RUN1", "RUN2L"):
+        payload = _calibration_payload(run)
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False).encode()).hexdigest()
+        artifacts.append({"artifact_id": f"artifact-{run}", "payload_sha256": digest,
+                          "run_id": run, "immutable": True, "payload": payload})
     return groups, {"fixture": {"kickoff_utc": "2026-12-28T20:00:00+00:00"},
                     "sources": sources, "evidence_records": records,
-                    "calibration_artifacts": [{"artifact_id": f"artifact-{run}", "payload_sha256": "a" * 64, "run_id": run, "immutable": True} for run in ("RUN1", "RUN2L")]}
+                    "calibration_artifacts": artifacts}
 
 
 def test_bridge_builds_two_independent_configs_only_after_validated_registries():
@@ -132,3 +160,28 @@ def test_bridge_rejects_manifest_fixture_mismatch():
             run1_home_lambda=1.4, run1_away_lambda=1.1,
             run2l_home_lambda=1.3, run2l_away_lambda=1.2, simulations=1000, **groups,
         )
+
+def test_bridge_recomputes_holdout_metrics_and_rejects_forged_registry_values():
+    groups, manifest = _inputs()
+    forged = _registry("RUN1")
+    forged[0]["model_brier"] = 0.01
+    with pytest.raises(DrawStateError, match="does not match recomputed holdout rows"):
+        build_dual_run_draw_configs(
+            kickoff_utc="2026-12-28T20:00:00+00:00", evidence_manifest=manifest,
+            run1_registry=forged, run2l_registry=_registry("RUN2L"),
+            run1_home_lambda=1.4, run1_away_lambda=1.1,
+            run2l_home_lambda=1.3, run2l_away_lambda=1.2, simulations=1000, **groups,
+        )
+
+
+def test_bridge_rejects_tampered_calibration_payload_even_when_registry_hash_matches_ledger():
+    groups, manifest = _inputs()
+    manifest["calibration_artifacts"][0]["payload"]["rows"][0]["model_probability"] = 0.01
+    with pytest.raises(DrawStateError, match="payload SHA-256 mismatch"):
+        build_dual_run_draw_configs(
+            kickoff_utc="2026-12-28T20:00:00+00:00", evidence_manifest=manifest,
+            run1_registry=_registry("RUN1"), run2l_registry=_registry("RUN2L"),
+            run1_home_lambda=1.4, run1_away_lambda=1.1,
+            run2l_home_lambda=1.3, run2l_away_lambda=1.2, simulations=1000, **groups,
+        )
+
