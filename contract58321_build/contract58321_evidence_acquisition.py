@@ -273,7 +273,7 @@ def _acquire_window(client: httpx.Client, *, key: str, base: str, team_id: int,
             player_hash, player_stats = "", []
             detail_status["player_stats"] = f"UNKNOWN:{exc}"
 
-        source = f"api-football:fixture:{fid}"
+        source = f"api-football:{window_name}:fixture:{fid}"
         evidence = f"{acquisition_id}:fixture:{fid}"
         for category, endpoint, digest_value in (
             ("statistics", "fixtures/statistics", stats_hash),
