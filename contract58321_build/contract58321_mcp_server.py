@@ -322,6 +322,19 @@ TOOLS=[
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
+ { "name":"contract58321_acquire_professional_evidence",
+   "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, score-state/substitution/red-card observations and explicit UNKNOWNs. This tool does not execute the four forecast engines, calibrate coefficients or release predictions.",
+   "inputSchema":{"type":"object","properties":{
+     "fixture_id":{"type":"string"},
+     "kickoff_utc":{"type":"string"},
+     "home_team_id":{"type":"integer","minimum":1},
+     "away_team_id":{"type":"integer","minimum":1},
+     "home_team_name":{"type":"string","minLength":1},
+     "away_team_name":{"type":"string","minLength":1},
+     "league_shortcut":{"type":"string","minLength":1},
+     "season":{"type":"integer","minimum":2000},
+     "timeout_seconds":{"type":"number","minimum":1,"maximum":60}
+   },"required":["kickoff_utc"],"additionalProperties":False}},
  { "name":"contract58321_build_dual_run_draw_state_configs",
    "description":"AMD288 bridge: derive AMD270 draw-state features from five complete, source-linked event timelines for each of RUN1 home/away and independent RUN2-L home-home/away-away. Requires exact match/source/evidence-record linkage plus separate six-parameter chronological coefficient registries for BOTH runs. Returns stateful MatchConfig inputs only when both registries beat baseline Brier and LogLoss on chronological holdouts. Never fabricates event timelines or coefficients and never authorizes final 1X2/Double Chance release.",
    "inputSchema":{"type":"object","properties":{
@@ -370,7 +383,7 @@ def _health():
             "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
-            "deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
+            "professional_evidence_brain":"AMD293_DIAGNOSTIC_FEATURE_BUILDER_PLUS_AMD294_PROVIDER_ACQUISITION; FOUR_WINDOWS; API_FOOTBALL_PLUS_OPENLIGADB_FALLBACK; FOUR_ENGINE_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","calibration":"NOT_ESTABLISHED","fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
 def mobile_panel():
@@ -535,6 +548,13 @@ async def mcp(request: Request):
                         "prediction_release": "BLOCKED_UNTIL_INDEPENDENT_RUN_PACKAGES_AND_ALL_ENGINE_INPUTS_ARE_VALIDATED",
                     }
 
+            elif name=="contract58321_acquire_professional_evidence":
+                payload=acquire_professional_evidence(
+                    fixture={key: args.get(key) for key in (
+                        "fixture_id","kickoff_utc","home_team_id","away_team_id",
+                        "home_team_name","away_team_name","league_shortcut","season")},
+                    season=args.get("season"),
+                    timeout_seconds=float(args.get("timeout_seconds",20)))
             elif name=="contract58321_build_dual_run_draw_state_configs": payload=build_dual_run_draw_configs(**args)
             elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
