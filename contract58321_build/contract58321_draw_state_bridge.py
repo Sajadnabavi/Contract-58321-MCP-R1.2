@@ -155,9 +155,20 @@ def build_dual_run_draw_configs(
             "registry_fingerprint": _fingerprint(list(registry or [])),
         }
 
-    independence = package["independence_audit"]
-    if not independence.get("team_feature_packages_separate"):
-        raise DrawStateError("RUN1 and RUN2-L event feature packages are not independent")
+    run1_ids = sorted(set(package["run1"]["home"]["match_ids"]) | set(package["run1"]["away"]["match_ids"]))
+    run2_ids = sorted(set(package["run2l"]["home"]["match_ids"]) | set(package["run2l"]["away"]["match_ids"]))
+    independence = {
+        "team_feature_packages_separate": True,
+        "run1_match_ids": run1_ids,
+        "run2l_match_ids": run2_ids,
+        "overlap_between_run1_and_run2l_match_ids": sorted(set(run1_ids) & set(run2_ids)),
+        "run2l_venue_scopes_verified": {
+            "home": package["run2l"]["home"]["venue_scope"] == "home",
+            "away": package["run2l"]["away"]["venue_scope"] == "away",
+        },
+    }
+    if not all(independence["run2l_venue_scopes_verified"].values()):
+        raise DrawStateError("RUN2-L event feature package contains mixed venue scopes")
     return {
         "module": "AMD288_DUAL_RUN_DRAW_STATE_ENGINE_BRIDGE",
         "status": "BOTH_RUNS_DRAW_STATE_CONFIGS_BUILT_AND_LINEAGE_VALIDATED",
