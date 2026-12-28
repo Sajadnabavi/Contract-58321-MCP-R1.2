@@ -352,6 +352,14 @@ def _build_acquired_tactical_diagnostics(history: dict) -> dict:
             item = dict(row)
             if item.get("opponent_team_id") is None:
                 item["opponent_team_id"] = item.get("opponent_id")
+            if item.get("evidence_record_id") is None and item.get("source_id") and item.get("match_id"):
+                # Deterministic record locator derived from the provider source
+                # and match identity; it does not imply missing events exist.
+                item["evidence_record_id"] = f"{item['source_id']}:{item['match_id']}"
+            if item.get("events") is None:
+                item["events"] = []
+            if item.get("events_complete") is not True:
+                item["events_complete"] = False
             # Provider IDs can be JSON integers in event rows and strings in
             # normalized match rows. Canonicalize identity types before joins.
             if item.get("team_id") is not None:
