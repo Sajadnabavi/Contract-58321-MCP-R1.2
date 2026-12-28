@@ -156,7 +156,7 @@ def initialize_archive(db_path: str | None = None) -> dict:
 
 
 def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
-                     execution: Mapping[str, Any], engine_names: tuple[str, ...] = ENGINES,\n                     db_path: str | None = None) -> list[dict]:
+                     execution: Mapping[str, Any], engine_names: tuple[str, ...] = ENGINES[:4],\n                     db_path: str | None = None) -> list[dict]:
     engines = execution.get("engines")
     if not isinstance(engines, Mapping):
         raise ArchiveError("execution result has no engine outputs")
