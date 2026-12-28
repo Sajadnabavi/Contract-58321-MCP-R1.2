@@ -150,8 +150,17 @@ def _acquire_independent_openligadb_snapshot(
     *, run_id: str, team_id: int, league_shortcut: str, season: int,
     cutoff_epoch: float, fallback_snapshot: dict[str, Any] | None,
     route_ledger: list[dict[str, Any]],
+    prefer_cached_only: bool = False,
 ) -> dict[str, Any]:
     """Attempt a fresh source request per run/team; isolate failure and revalidate cache."""
+    if prefer_cached_only:
+        if fallback_snapshot is None or not _eligible_snapshot(fallback_snapshot, cutoff_epoch):
+            raise ProviderError(f"{run_id} caller-supplied snapshot is absent or fails T-10 eligibility")
+        route_ledger.append({"run_id": run_id, "team_id": team_id,
+            "route": "caller_supplied_snapshot_revalidation",
+            "status": "VERIFIED_INPUT_NOT_INDEPENDENT_LIVE_CAPTURE",
+            "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
+        return dict(fallback_snapshot)
     try:
         candidate = dict(fetch_league_matches(league_shortcut, season))
         candidate.setdefault("season", season)
@@ -314,19 +323,23 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         r1h_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN1", team_id=home_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
-            route_ledger=amd290_route_ledger)
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
         r1a_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN1", team_id=away_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
-            route_ledger=amd290_route_ledger)
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
         r2h_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN2L", team_id=home_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
-            route_ledger=amd290_route_ledger)
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
         r2a_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN2L", team_id=away_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
-            route_ledger=amd290_route_ledger)
+            route_ledger=amd290_route_ledger,
+            prefer_cached_only=snapshot_override is not None)
         home = team_form(r1h_snapshot, home_team_id, kickoff.isoformat())
         away = team_form(r1a_snapshot, away_team_id, kickoff.isoformat())
         home_run2l = team_form(r2h_snapshot, home_team_id, kickoff.isoformat())
