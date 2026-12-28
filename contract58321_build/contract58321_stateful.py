@@ -225,7 +225,8 @@ def run2l_three_class_then_hard_zero(unconditional: Mapping[str,float], run1_cla
     denom = sum(pre[k] for k in survivors)
     if denom <= 0: raise ValueError("zero surviving mass")
     conditional = {k:(pre[k]/denom if k in survivors else 0.0) for k in CLASSES}
+    policy = select_survivor(pre, run1_class)
     return {"unconditional_three_class":pre,"removed_class":run1_class,
             "surviving_mass_before_normalization":denom,"conditional_after_hard_zero":conditional,
-            "selected":max(survivors,key=lambda k:(conditional[k], k == "X")),
-            "selection_tie_break":"EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED"}
+            "selected":policy["selected"], "selection_policy":policy,
+            "selection_tie_break":"AMD302_INCLUSIVE_2PP_DRAW_RULE"}
