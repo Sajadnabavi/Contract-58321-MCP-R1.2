@@ -1,4 +1,5 @@
 import pytest
+from datetime import datetime, timezone
 
 from contract58321_evidence_brain import (
     EvidenceBrainError, build_evidence_brain, WINDOWS,
@@ -119,3 +120,54 @@ def test_event_timeline_derives_goal_while_trailing_and_equalizer():
     metrics = result["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["metrics"]
     assert metrics["goals_for_while_trailing"] == 1
     assert metrics["equalizer_goals"] == 1
+
+
+def test_player_rollup_uses_team_only_and_recent_minute_windows():
+    row = match("p-1", 27, "H", "O1", venue="home", gf=1, ga=0)
+    row["player_stats"] = [
+        {"player_id": 11, "player_name": "Home Player", "team_id": "H",
+         "minutes": 80, "started": True, "goals": 1, "assists": 0,
+         "shots": 3, "shots_on_target": 2, "rating": "7.5", "position": "F"},
+        {"player_id": 22, "player_name": "Opponent Player", "team_id": "O1",
+         "minutes": 90, "started": True, "goals": 0, "assists": 0},
+    ]
+    result = __import__("contract58321_evidence_brain")._player_rollup(
+        [row], datetime(2026, 12, 28, 20, tzinfo=timezone.utc))
+    assert result["unique_players"] == 1
+    player = result["players"][0]
+    assert player["player_id"] == "11"
+    assert player["minutes_last_7d"] == 80
+    assert player["minutes_last_14d"] == 80
+    assert player["goals"] == 1
+
+
+def test_lineup_rollup_reports_observed_formation_and_coach_only():
+    row = match("l-1", 27, "H", "O1", venue="home")
+    row["lineups"] = [{
+        "team_id": "H", "formation": "4-3-3",
+        "coach": {"id": 7, "name": "Coach"},
+        "startXI": [{"player": {"id": i}} for i in range(1, 12)],
+    }]
+    result = __import__("contract58321_evidence_brain")._lineup_rollup([row])
+    assert result["formation_counts"] == {"4-3-3": 1}
+    assert result["coach_appearance_counts"] == {"7": 1}
+    assert result["status"] == "VERIFIED_DERIVED_FROM_LINEUP_RESPONSES"
+
+
+def test_event_state_captures_late_substitution_and_red_card_context():
+    rows = payload()
+    row = rows["run1_home_all_venue"][0]
+    row["goals_for"] = 1
+    row["goals_against"] = 1
+    row["events_complete"] = True
+    row["events"] = [
+        {"minute": 20, "type": "goal", "team_id": "O1", "score_home": 0, "score_away": 1},
+        {"minute": 70, "type": "goal", "team_id": "H", "score_home": 1, "score_away": 1},
+        {"minute": 80, "type": "subst", "team_id": "H", "score_home": 1, "score_away": 1},
+        {"minute": 85, "type": "card", "detail": "Red Card", "team_id": "O1",
+         "score_home": 1, "score_away": 1},
+    ]
+    result = build_evidence_brain(fixture=fixture(), windows=rows)
+    metrics = result["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["metrics"]
+    assert metrics["late_substitutions_for_75_plus"] == 1
+    assert metrics["red_cards_against"] == 1
