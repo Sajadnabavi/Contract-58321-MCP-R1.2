@@ -25,6 +25,7 @@ ENGINES = (
     "scoring_conceding_pathways",
     "event_player_coach_bench_runtime",
     "stateful_tactical_mc",
+    "amd257_results_only",
 )
 
 
@@ -155,11 +156,11 @@ def initialize_archive(db_path: str | None = None) -> dict:
 
 
 def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
-                     execution: Mapping[str, Any], db_path: str | None = None) -> list[dict]:
+                     execution: Mapping[str, Any], engine_names: tuple[str, ...] = ENGINES,\n                     db_path: str | None = None) -> list[dict]:
     engines = execution.get("engines")
     if not isinstance(engines, Mapping):
         raise ArchiveError("execution result has no engine outputs")
-    fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or
+    home_value = fixture.get("home") or fixture.get("home_team_name") or fixture.get("home_team_id")\n    away_value = fixture.get("away") or fixture.get("away_team_name") or fixture.get("away_team_id")\n    if isinstance(home_value, Mapping): home_value = home_value.get("name") or home_value.get("id")\n    if isinstance(away_value, Mapping): away_value = away_value.get("name") or away_value.get("id")\n    fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or fixture.get("match_id") or
                      "internal:" + hashlib.sha256(json.dumps(
                          {"home": fixture.get("home"), "away": fixture.get("away"),
                           "kickoff_utc": fixture.get("kickoff_utc")},
