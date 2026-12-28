@@ -468,7 +468,7 @@ async def mcp(request: Request):
                     history_target_met = _history_windows_target_met(history)
                     embedded_fallback = history.get("fallback")
                     if (history_target_met and isinstance(embedded_fallback, dict)
-                            and embedded_fallback.get("status") in {"EXECUTED", "EXECUTED_PARTIAL"}):
+                            and embedded_fallback.get("status") in {"EXECUTED", "EXECUTED_PARTIAL", "EXECUTED_CACHED_NOT_INDEPENDENT"}):
                         openligadb_fallback = embedded_fallback
                     elif history_target_met:
                         openligadb_fallback = {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
