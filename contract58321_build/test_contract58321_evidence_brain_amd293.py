@@ -1,0 +1,117 @@
+import pytest
+
+from contract58321_evidence_brain import (
+    EvidenceBrainError, build_evidence_brain, WINDOWS,
+)
+
+
+def match(mid, day, team, opponent, venue="home", gf=2, ga=1, events=None):
+    return {
+        "match_id": mid, "match_utc": f"2026-12-{day:02d}T18:00:00Z",
+        "team_id": team, "opponent_id": opponent, "venue": venue,
+        "source_id": f"provider:{mid}", "evidence_record_id": f"record:{mid}",
+        "goals_for": gf, "goals_against": ga, "minutes": 90,
+        "team_stats": {"shots": 12, "shots_on_target": 5, "possession_pct": 55,
+                       "box_entries": 20, "big_chances": 2},
+        "opponent_stats": {"shots": 7, "shots_on_target": 2},
+        "events": events,
+    }
+
+
+def fixture():
+    return {"fixture_id": "future-1", "kickoff_utc": "2026-12-28T20:00:00Z",
+            "home_team_id": "H", "away_team_id": "A"}
+
+
+def five(team, opp, venue="home"):
+    return [match(f"{team}-{i}", 27-i, team, opp, venue=venue) for i in range(5)]
+
+
+def payload():
+    return {
+        "run1_home_all_venue": five("H", "O1"),
+        "run1_away_all_venue": five("A", "O2", "away"),
+        "run2l_home_home": five("H", "O3", "home"),
+        "run2l_away_away": five("A", "O4", "away"),
+    }
+
+
+def test_all_four_windows_preserved_and_diagnostic_only():
+    result = build_evidence_brain(fixture=fixture(), windows=payload())
+    assert result["status"] == "EXECUTED_DIAGNOSTIC_ONLY"
+    assert set(result["windows"]) == set(WINDOWS)
+    assert all(result["windows"][key]["sample_count"] == 5 for key in WINDOWS)
+    assert result["release_eligible"] is False
+    assert result["consumer_contract"]["four_engine_numeric_consumption"] == "NOT_EXECUTED"
+
+
+def test_missing_windows_remain_unknown_not_zero():
+    result = build_evidence_brain(fixture=fixture(), windows={})
+    item = result["windows"]["run1_home_all_venue"]
+    assert item["status"] == "UNKNOWN_NO_VERIFIED_MATCHES"
+    assert item["sample_count"] == 0
+    assert item["weighted_summary"]["goals_for"]["value"] is None
+
+
+def test_rejects_post_kickoff_leakage():
+    rows = payload()
+    rows["run1_home_all_venue"][0]["match_utc"] = "2026-12-29T18:00:00Z"
+    with pytest.raises(EvidenceBrainError, match="post-cutoff"):
+        build_evidence_brain(fixture=fixture(), windows=rows)
+
+
+def test_rejects_duplicate_match_ids():
+    rows = payload()
+    rows["run1_home_all_venue"][1]["match_id"] = rows["run1_home_all_venue"][0]["match_id"]
+    with pytest.raises(EvidenceBrainError, match="duplicate"):
+        build_evidence_brain(fixture=fixture(), windows=rows)
+
+
+def test_run2l_enforces_home_away_split():
+    rows = payload()
+    rows["run2l_home_home"][0]["venue"] = "away"
+    with pytest.raises(EvidenceBrainError, match="outside home"):
+        build_evidence_brain(fixture=fixture(), windows=rows)
+
+
+def test_missing_provider_stats_stay_null_and_counted():
+    rows = payload()
+    rows["run1_home_all_venue"][0]["team_stats"] = {}
+    result = build_evidence_brain(fixture=fixture(), windows=rows)
+    item = result["windows"]["run1_home_all_venue"]
+    assert item["matches"][0]["team_stats_per90_or_rates"]["shots_per90"] is None
+    assert item["missingness"]["shots"] == 1
+
+
+def test_opponent_strength_uses_only_pre_cutoff_rows():
+    league = [
+        {"match_utc": "2026-12-20T12:00:00Z", "home_team_id": "O1",
+         "away_team_id": "O2", "home_goals": 2, "away_goals": 0},
+        {"match_utc": "2026-12-30T12:00:00Z", "home_team_id": "O1",
+         "away_team_id": "O3", "home_goals": 0, "away_goals": 5},
+    ]
+    result = build_evidence_brain(fixture=fixture(), windows=payload(), league_rows=league)
+    row = result["windows"]["run1_home_all_venue"]["matches"][0]
+    assert row["opponent_strength_pre_match"]["matches"] == 1
+    assert result["league_rows_used"] == 1
+
+
+def test_score_state_requires_explicit_complete_event_scores():
+    rows = payload()
+    rows["run1_home_all_venue"][0]["events"] = [
+        {"minute": 30, "type": "goal", "team_id": "H", "score_home": 1}
+    ]
+    with pytest.raises(EvidenceBrainError, match="score_home/score_away"):
+        build_evidence_brain(fixture=fixture(), windows=rows)
+
+
+def test_event_timeline_derives_goal_while_trailing_and_equalizer():
+    rows = payload()
+    rows["run1_home_all_venue"][0]["events"] = [
+        {"minute": 20, "type": "goal", "team_id": "O1", "score_home": 0, "score_away": 1},
+        {"minute": 70, "type": "goal", "team_id": "H", "score_home": 1, "score_away": 1},
+    ]
+    result = build_evidence_brain(fixture=fixture(), windows=rows)
+    metrics = result["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["metrics"]
+    assert metrics["goals_for_while_trailing"] == 1
+    assert metrics["equalizer_goals"] == 1
