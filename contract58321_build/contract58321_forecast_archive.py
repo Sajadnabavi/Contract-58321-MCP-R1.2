@@ -340,12 +340,23 @@ def get_settled_forecast_records(*, engine: str | None = None, run: str | None =
         clauses.append("f.run=?"); params.append(normalized)
     where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
     query = f"""
-        SELECT f.forecast_id,f.issued_at_utc,f.engine,f.run,f.probabilities_json,
-               s.actual,s.settled_at_utc,s.source_id,s.source_url,s.evidence_sha256
-        FROM forecast_records f
-        JOIN forecast_settlements s ON s.forecast_id=f.forecast_id
-        {where}
-        ORDER BY f.issued_at_utc ASC LIMIT ?
+        WITH settled_ranked AS (
+            SELECT f.forecast_id,f.fixture_id,f.issued_at_utc,f.engine,f.run,
+                   f.probabilities_json,s.actual,s.settled_at_utc,s.source_id,
+                   s.source_url,s.evidence_sha256,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY f.fixture_id,f.engine,f.run
+                       ORDER BY f.issued_at_utc DESC,f.forecast_id DESC
+                   ) AS fixture_revision_rank
+            FROM forecast_records f
+            JOIN forecast_settlements s ON s.forecast_id=f.forecast_id
+            {where}
+        )
+        SELECT forecast_id,issued_at_utc,engine,run,probabilities_json,
+               actual,settled_at_utc,source_id,source_url,evidence_sha256
+        FROM settled_ranked
+        WHERE fixture_revision_rank=1
+        ORDER BY issued_at_utc ASC LIMIT ?
     """
     params.append(limit)
     with _connect(db_path) as conn:
@@ -370,7 +381,7 @@ def archive_summary(db_path: str | None = None) -> dict:
         forecasts = conn.execute("SELECT COUNT(*) FROM forecast_records").fetchone()[0]
         settled = conn.execute("SELECT COUNT(*) FROM forecast_settlements").fetchone()[0]
         per_group = conn.execute("""
-            SELECT f.engine,f.run,COUNT(*) AS forecasts,COUNT(s.forecast_id) AS settled
+            SELECT f.engine,f.run,COUNT(*) AS forecasts,COUNT(DISTINCT CASE WHEN s.forecast_id IS NOT NULL THEN f.fixture_id END) AS settled
             FROM forecast_records f LEFT JOIN forecast_settlements s
               ON s.forecast_id=f.forecast_id
             GROUP BY f.engine,f.run ORDER BY f.engine,f.run
