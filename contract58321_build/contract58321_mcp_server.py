@@ -371,13 +371,14 @@ async def mcp(request: Request):
                 payload=run_amd257_prediction_by_names(
                     args["home_team_name"], args["away_team_name"], args["league_shortcut"],
                     args["season"], kickoff_utc=args.get("kickoff_utc"),
-                    mc_samples=int(args.get("mc_samples", 1_000_000)))
+                    mc_samples=int(args.get("mc_samples", 1_000_000)),
+                    historical_training_fetch=True)
             elif name=="contract58321_execute_amd257_prediction":
                 payload=run_amd257_prediction(
                     args["home_team_id"], args["away_team_id"], args["kickoff_utc"],
                     mc_samples=int(args.get("mc_samples", 1_000_000)),
                     provider="openligadb", league_shortcut=args["league_shortcut"],
-                    season=args["season"])
+                    season=args["season"], historical_training_fetch=True)
             else: return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32602,"message":"Unknown tool"}})
             result={"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],"structuredContent":payload,"isError":False}
         else:

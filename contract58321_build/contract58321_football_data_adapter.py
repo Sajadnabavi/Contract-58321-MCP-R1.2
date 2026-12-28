@@ -67,9 +67,21 @@ def fetch_team_matches(team_id: int, kickoff_utc: str, *, token: str|None=None, 
       "limitations":["No player/lineup/injury/coach/tactical-event/xG data","Does not create an exact T-10 snapshot","Coverage depends on competition and provider plan"]}
 
 def acquire_run2l_samples(home_team_id:int, away_team_id:int, kickoff_utc:str, token:str|None=None):
+    """Acquire independent venue-specific windows; low samples are partial, never padded."""
     h=fetch_team_matches(home_team_id,kickoff_utc,token=token)
     a=fetch_team_matches(away_team_id,kickoff_utc,token=token)
-    if len(h['home_recent'])<5: raise ProviderError(f"home team has only {len(h['home_recent'])} eligible home matches; need 5")
-    if len(a['away_recent'])<5: raise ProviderError(f"away team has only {len(a['away_recent'])} eligible away matches; need 5")
-    return {"status":"PARTIAL_FORM_DATA_ACQUIRED","home_team_home":h['home_recent'],"away_team_away":a['away_recent'],
-      "sources":[h['source'],a['source']],"limitations":h['limitations']}
+    home_rows=list(h.get('home_recent') or [])
+    away_rows=list(a.get('away_recent') or [])
+    counts={"home_team_home":len(home_rows),"away_team_away":len(away_rows)}
+    target_met=all(v>=5 for v in counts.values())
+    any_rows=any(v>0 for v in counts.values())
+    return {
+      "status":"EXECUTED" if target_met else ("PARTIAL_LOW_SAMPLE" if any_rows else "UNKNOWN_NO_ELIGIBLE_MATCHES"),
+      "home_team_home":home_rows,"away_team_away":away_rows,
+      "sample_quality":{"target_per_window":5,"actual_counts":counts,
+                        "status":"TARGET_MET" if target_met else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+                        "zero_sample_policy":"UNKNOWN_NO_FORECAST"},
+      "sources":[h['source'],a['source']],
+      "limitations":h['limitations'],
+      "policy":"No match rows are padded; 1–4 real matches remain PARTIAL and empty windows remain UNKNOWN."
+    }

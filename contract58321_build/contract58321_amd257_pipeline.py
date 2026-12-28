@@ -96,12 +96,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  season: int | None = None,
                  snapshot_override: dict[str, Any] | None = None,
                  historical_bundle_override: dict[str, Any] | None = None,
-                 allow_partial_non_t10: bool = True) -> dict[str, Any]:
+                 allow_partial_non_t10: bool = True,
+                 historical_training_fetch: bool = False) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
     kickoff = kickoff.astimezone(timezone.utc)
     cutoff = kickoff.timestamp() - 600
+    historical_fallback_attempted = historical_bundle_override is not None
+    training_bundle = None
+    training_snapshots = []
     if provider == "openligadb":
         if not league_shortcut or season is None:
             raise ValueError("OpenLigaDB requires --league-shortcut and --season")
@@ -223,6 +227,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                     if int(requested_season) == int(season):
                         return current_snapshot
                     return fetch_league_matches(league_name, requested_season)
+                historical_fallback_attempted = True
                 historical_bundle = fetch_historical_league_seasons(
                     league_shortcut, season, seasons_back=6,
                     fetcher=_reuse_current_season)
@@ -277,6 +282,32 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                                          "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
             }
 
+    # Historical coefficient training is a separate calibration task, not
+    # fixture-window reconstruction. It runs only after direct fixture windows
+    # have been acquired; it never replaces or expands the frozen five-match
+    # Run1/Run2-L samples. The reconstruction fallback above remains last-resort.
+    if provider == "openligadb":
+        training_bundle = historical_bundle
+        training_snapshots = list(historical_snapshots)
+        if historical_training_fetch and not historical_fallback_attempted:
+            current_snapshot = snapshot
+            def _reuse_training_current(league_name: str, requested_season: int):
+                if int(requested_season) == int(season):
+                    return current_snapshot
+                return fetch_league_matches(league_name, requested_season)
+            training_bundle = fetch_historical_league_seasons(
+                league_shortcut, season, seasons_back=6,
+                fetcher=_reuse_training_current)
+            eligible_training_snapshots = []
+            for item in training_bundle.get("snapshots", []):
+                stamp = datetime.fromisoformat(item["retrieved_at_utc"].replace("Z", "+00:00"))
+                if stamp.tzinfo is not None and stamp.astimezone(timezone.utc).timestamp() <= cutoff:
+                    eligible_training_snapshots.append(item)
+            training_snapshots = eligible_training_snapshots
+            training_bundle["snapshots"] = training_snapshots
+            training_bundle["seasons_acquired"] = [x.get("season") for x in training_snapshots]
+            training_bundle["late_or_invalid_capture_excluded"] = True
+
     # Small verified samples remain usable with explicit low-sample uncertainty.
     # No records are padded, and a truly empty team window remains UNKNOWN/error.
     r1_home = _expected_goals(h1, a1)
@@ -299,7 +330,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     if provider == "openligadb":
         try:
             canonical = []
-            for historical in historical_snapshots:
+            for historical in training_snapshots:
                 canonical.extend(normalize_openligadb_matches(
                     historical, source_url=historical["source_url"],
                     retrieved_at_utc=historical["retrieved_at_utc"],
@@ -308,8 +339,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             training_rows = build_training_rows(canonical)
             amd271_training = train_both(training_rows, kickoff_utc=kickoff.isoformat())
             amd271_training["source_audit"] = {
-                "provider": "OpenLigaDB", "seasons_acquired": historical_bundle.get("seasons_acquired", []),
-                "seasons_failed": historical_bundle.get("failures", []),
+                "provider": "OpenLigaDB", "seasons_acquired": (training_bundle or {}).get("seasons_acquired", []),
+                "seasons_failed": (training_bundle or {}).get("failures", []),
                 "canonical_match_count": len(canonical),
                 "data_fingerprint": __import__("hashlib").sha256(
                     json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
@@ -371,6 +402,12 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
         },
         "amd271_historical_training": amd271_training,
+        "amd271_training_acquisition": {
+            "status": (training_bundle or {}).get("status", "NOT_AVAILABLE"),
+            "seasons_acquired": (training_bundle or {}).get("seasons_acquired", []),
+            "seasons_failed": (training_bundle or {}).get("failures", []),
+            "purpose": "CALIBRATION_TRAINING_ONLY_NOT_FIXTURE_SAMPLE_RECONSTRUCTION",
+        },
         "amd269_dna": {
             "feature_package": dna_package,
             "run1_numeric_mapping": dna_run1,
@@ -479,6 +516,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
         season=season, snapshot_override=snapshot,
+        historical_training_fetch=True,
         allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
