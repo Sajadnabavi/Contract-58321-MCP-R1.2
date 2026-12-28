@@ -63,6 +63,9 @@ def _selection_policy_audit(engines: dict, evidence_manifest: dict) -> dict:
             engines["stateful_tactical_mc"]["run2l"]["probabilities"]),
     }
     audit = {}
+    draw_support = evidence_manifest.get("draw_pathway_support", {})
+    if not isinstance(draw_support, dict):
+        draw_support = {}
     settled = evidence_manifest.get("settled_forecast_records", [])
     if not isinstance(settled, list):
         settled = []
@@ -73,7 +76,11 @@ def _selection_policy_audit(engines: dict, evidence_manifest: dict) -> dict:
                         and r.get("engine") == name and str(r.get("run", "")).upper() in ("RUN2L", "RUN2-L")]
         calibrated1 = calibrate_current_vector(run1_vector, run1_records)
         calibrated2 = calibrate_current_vector(run2_vector, run2_records)
-        first = select_primary(calibrated1["probabilities"])
+        support1 = draw_support.get("RUN1", {})
+        support1_ok = (isinstance(support1, dict)
+                       and support1.get("status") == "VERIFIED"
+                       and bool(support1.get("evidence_record_ids")))
+        first = select_primary(calibrated1["probabilities"], draw_pathway_supported=support1_ok)
         second = select_survivor(calibrated2["probabilities"], first["selected"])
         audit[name] = {
             "run1": {**first, "calibration": calibrated1},
@@ -83,6 +90,7 @@ def _selection_policy_audit(engines: dict, evidence_manifest: dict) -> dict:
             "automatic_recalibration_attempted": True,
             "all_four_engine_branches_audited": True,
             "historical_records_required_per_engine_and_run": True,
+            "draw_support_source": "evidence_manifest.draw_pathway_support.RUN1 with VERIFIED status and non-empty evidence_record_ids",
             "engines": audit}
 
 
