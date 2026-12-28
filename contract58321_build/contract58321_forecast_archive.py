@@ -165,13 +165,13 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     away_value = fixture.get("away") or fixture.get("away_team_name") or fixture.get("away_team_id")
     if isinstance(home_value, Mapping): home_value = home_value.get("name") or home_value.get("id")
     if isinstance(away_value, Mapping): away_value = away_value.get("name") or away_value.get("id")
+    home = str(home_value or "")
+    away = str(away_value or "")
     fixture_id = str(fixture.get("fixture_id") or fixture.get("id") or fixture.get("match_id") or
                      "internal:" + hashlib.sha256(json.dumps(
                          {"home": home, "away": away,
                           "kickoff_utc": fixture.get("kickoff_utc")},
                          sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:20])
-    home = str(home_value or "")
-    away = str(away_value or "")
     kickoff = str(fixture.get("kickoff_utc") or "")
     if not all((fixture_id, home, away, kickoff)):
         raise ArchiveError("fixture_id, home, away and kickoff_utc are required for archival")
