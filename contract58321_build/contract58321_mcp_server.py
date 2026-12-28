@@ -498,10 +498,13 @@ async def mcp(request: Request):
                     openligadb_windows = (openligadb_fallback or {}).get("windows") or {}
                     openligadb_target_met = (
                         (openligadb_fallback or {}).get("sample_quality", {}).get("status") == "TARGET_MET"
-                        or all(isinstance(openligadb_windows.get(k), dict)
-                               and openligadb_windows[k].get("sample_count", 0) >= 5
-                               for k in ("run1_home_all_venue", "run1_away_all_venue",
-                                         "run2l_home_home", "run2l_away_away"))
+                        or (
+                            (openligadb_fallback or {}).get("status") in {"EXECUTED", "EXECUTED_PARTIAL"}
+                            and all(isinstance(openligadb_windows.get(k), dict)
+                                    and openligadb_windows[k].get("sample_count", 0) >= 5
+                                    for k in ("run1_home_all_venue", "run1_away_all_venue",
+                                              "run2l_home_home", "run2l_away_away"))
+                        )
                     )
                     reconstruction = None
                     fallback_target = _resolve_final_reconstruction_target(args, fixture)
