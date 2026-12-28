@@ -202,3 +202,14 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
         "run2l_home_home", "run2l_away_away",
     ))
     assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith("UNKNOWN")
+
+
+def test_missed_penalty_does_not_increment_verified_score():
+    payload = {"response": [
+        {"time": {"elapsed": 40, "extra": None}, "team": {"id": 10},
+         "type": "Goal", "detail": "Missed Penalty"},
+    ]}
+    events, complete = acquisition._event_timeline(payload, 10, 20, 0, 0)
+    assert complete is True
+    assert events[0]["type"] == "non_goal_attempt"
+    assert events[0]["score_home"] == 0
