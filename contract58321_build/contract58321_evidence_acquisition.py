@@ -138,8 +138,9 @@ def _event_timeline(payload: Mapping[str, Any], home_id: int, away_id: int,
         minute = int(tm.get("elapsed") or 0) + int(tm.get("extra") or 0)
         player = event.get("player") or {}
         assist = event.get("assist") or {}
+        normalized_kind = "goal" if is_goal else "non_goal_attempt" if kind == "goal" else kind
         out.append({
-            "minute": minute, "type": "goal" if is_goal else kind,
+            "minute": minute, "type": normalized_kind,
             "team_id": tid, "detail": detail,
             "player_id": player.get("id"), "player_name": player.get("name"),
             "assist_id": assist.get("id"), "assist_name": assist.get("name"),
