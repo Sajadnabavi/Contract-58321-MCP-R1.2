@@ -122,19 +122,19 @@ def _opponent_strength(league_rows: Sequence[Mapping[str, Any]],
 
 def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
     events = row.get("events")
-    if events is None:
-        return {"status": "UNKNOWN_NO_EVENT_TIMELINE", "metrics": None}
+    if row.get("events_complete") is not True:
+        return {"status": "UNKNOWN_EVENT_TIMELINE_NOT_VERIFIED_COMPLETE", "metrics": None}
     if not isinstance(events, list):
-        raise EvidenceBrainError("events must be list or null")
+        raise EvidenceBrainError("events_complete requires an event list")
     prev = (0, 0)
-    lead_minutes = 0.0
-    level_minutes = 0.0
-    trailing_minutes = 0.0
+    lead_minutes = level_minutes = trailing_minutes = 0.0
     goals_for_level = goals_for_trailing = goals_against_leading = 0
+    equalizer_events = lead_changes = 0
     last_minute = 0.0
-    equalizer_events = 0
-    lead_changes = 0
-    for event in sorted(events, key=lambda e: float(e.get("minute", -1))):
+    ordered = sorted(events, key=lambda e: float(e.get("minute", -1)))
+    for event in ordered:
+        if not isinstance(event, Mapping):
+            raise EvidenceBrainError("event entries must be objects")
         minute = _number(event.get("minute"), "event.minute", high=130)
         if minute is None or minute < last_minute:
             raise EvidenceBrainError("event minutes must be present and nondecreasing")
@@ -149,22 +149,23 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
             trailing_minutes += duration
         else:
             level_minutes += duration
-        event_type = str(event.get("type", "")).lower()
-        prior_own, prior_opp = prev
-        if event_type == "goal":
-            scorer = event.get("team_id")
-            if scorer == row["team_id"]:
+        if str(event.get("type", "")).lower() == "goal":
+            scorer = str(event.get("team_id"))
+            prior_own, prior_opp = prev
+            if scorer == str(row["team_id"]):
                 if prior_own < prior_opp:
                     goals_for_trailing += 1
                     if own == opp:
                         equalizer_events += 1
                 elif prior_own == prior_opp:
                     goals_for_level += 1
-            elif scorer == row["opponent_id"] and prior_own > prior_opp:
+            elif scorer == str(row["opponent_id"]) and prior_own > prior_opp:
                 goals_against_leading += 1
             if (prior_own - prior_opp) * (own - opp) < 0:
                 lead_changes += 1
         prev, last_minute = (own, opp), minute
+    if prev != (row["goals_for"], row["goals_against"]):
+        raise EvidenceBrainError("event timeline final score does not reconcile to verified match score")
     if prev[0] > prev[1]:
         lead_minutes += max(0.0, 90.0 - last_minute)
     elif prev[0] < prev[1]:
@@ -172,7 +173,7 @@ def _state_metrics(row: Mapping[str, Any]) -> dict[str, Any]:
     else:
         level_minutes += max(0.0, 90.0 - last_minute)
     return {
-        "status": "VERIFIED_DERIVED_FROM_SOURCE_EVENT_TIMELINE",
+        "status": "VERIFIED_DERIVED_FROM_COMPLETE_RECONCILED_EVENT_TIMELINE",
         "metrics": {
             "minutes_leading": round(lead_minutes, 3),
             "minutes_level": round(level_minutes, 3),
