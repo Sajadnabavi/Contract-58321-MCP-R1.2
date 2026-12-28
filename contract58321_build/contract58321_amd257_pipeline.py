@@ -711,8 +711,22 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         snapshot.setdefault("season", season)
         name_resolution_acquisition = {"status": "DIRECT_CURRENT_SEASON", "failures": []}
     except Exception as primary_error:
-        fallback_bundle = fetch_historical_league_seasons(
-            league_shortcut, season, seasons_back=6, current_snapshot=None)
+        try:
+            fallback_bundle = fetch_historical_league_seasons(
+                league_shortcut, season, seasons_back=6, current_snapshot=None)
+        except Exception as history_error:
+            return _unresolved_acquisition_result(
+                home_team_id=None, away_team_id=None,
+                kickoff_utc=str(kickoff_utc or "UNKNOWN"), provider="openligadb",
+                reason=("fixture-name direct and historical resolution routes failed; "
+                        f"direct={type(primary_error).__name__}: {primary_error}; "
+                        f"historical={type(history_error).__name__}: {history_error}"),
+                route_ledger=[
+                    {"route": "OpenLigaDB_fixture_resolution", "status": "FAILED",
+                     "error_type": type(primary_error).__name__, "reason": str(primary_error)[:300]},
+                    {"route": "OpenLigaDB_historical_resolution", "status": "FAILED",
+                     "error_type": type(history_error).__name__, "reason": str(history_error)[:300]},
+                ])
         fallback_rows = list(fallback_bundle.get("snapshots", []))
         if kickoff_utc:
             kickoff_check = datetime.fromisoformat(str(kickoff_utc).replace("Z", "+00:00"))
