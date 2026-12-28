@@ -22,13 +22,23 @@ def test_expected_goals_combines_attack_and_concession():
     assert got["attack_component"]["sample_size"] == 5
 
 
-def test_rate_requires_five_matches():
+def test_rate_accepts_four_verified_matches_with_explicit_uncertainty():
+    got = _rate([1, 0, 1, 2])
+    assert got["status"] == "ESTIMATED"
+    assert got["sample_size"] == 4
+    assert got["minimum_sample_target"] == 5
+    assert got["sample_target_met"] is False
+    assert got["low_sample_warning"]
+    assert got["posterior_variance"] > 0
+
+
+def test_rate_rejects_empty_sample_instead_of_fabricating_zero():
     try:
-        _rate([1, 0, 1, 2])
+        _rate([])
     except ValueError as exc:
-        assert "five" in str(exc)
+        assert "no verified match records" in str(exc)
     else:
-        raise AssertionError("four matches must not be accepted")
+        raise AssertionError("an empty evidence sample must remain UNKNOWN/error")
 
 
 
