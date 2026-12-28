@@ -628,6 +628,9 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                 "retrieved_at_utc": run_snapshot["retrieved_at_utc"],
                 "payload_sha256": _hash(league_rows),
                 "license": "ODbL",
+                "cache_status": run_snapshot.get("cache_status"),
+                "cache_path": run_snapshot.get("cache_path"),
+                "live_fetch_error": run_snapshot.get("live_fetch_error"),
             }
     if not league_rows and isinstance(fixture.get("league_shortcut"), str) and isinstance(fixture.get("season"), int):
         try:
@@ -638,6 +641,9 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                 "retrieved_at_utc": league_snapshot["retrieved_at_utc"],
                 "payload_sha256": _hash(league_snapshot.get("matches", [])),
                 "license": league_snapshot.get("license", "ODbL"),
+                "cache_status": league_snapshot.get("cache_status"),
+                "cache_path": league_snapshot.get("cache_path"),
+                "live_fetch_error": league_snapshot.get("live_fetch_error"),
             }
         except Exception as exc:
             league_snapshot_meta = {"status": "UNAVAILABLE", "reason": str(exc)}
@@ -668,6 +674,9 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             "retrieved_at_utc": league_snapshot_meta["retrieved_at_utc"],
             "payload_sha256": league_snapshot_meta["payload_sha256"],
             "license": league_snapshot_meta["license"],
+            "cache_status": league_snapshot_meta.get("cache_status"),
+            "cache_path": league_snapshot_meta.get("cache_path"),
+            "live_fetch_error": league_snapshot_meta.get("live_fetch_error"),
         })
     return {
         "contract": "58321", "amendment": "AMD294",
