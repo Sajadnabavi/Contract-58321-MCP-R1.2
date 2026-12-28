@@ -733,7 +733,7 @@ from contract58321_draw_release_gate import apply_draw_release_gate as _apply_am
 _unrestricted_amd257_run_pipeline = run_pipeline
 
 from contract58321_forecast_archive import (
-    get_settled_forecast_records, record_forecasts,
+    get_settled_forecast_records, record_forecasts, settle_due_forecasts,
 )
 from contract58321_selection_policy import (
     calibrate_current_vector, select_primary, select_survivor,
@@ -792,8 +792,10 @@ def run_pipeline(*args, **kwargs):
                     "probabilities": raw1, "raw_probabilities_preserved": True}
     calibration2 = {"status": "NOT_STATISTICALLY_CALIBRATED",
                     "probabilities": raw2, "raw_probabilities_preserved": True}
+    automatic_settlement = {}
     archive_preflight = {}
     try:
+        automatic_settlement = settle_due_forecasts()
         archive_preflight = get_settled_forecast_records(
             engine="amd257_results_only", run="RUN1", limit=50000)
         calibration1 = calibrate_current_vector(raw1, archive_preflight)
@@ -816,6 +818,7 @@ def run_pipeline(*args, **kwargs):
     forecast_classes["selection_basis"] = "AMD302 calibrated-if-validated Run1; AMD302 independently calibrated-if-validated Run2-L then Run1 Hard-Zero and draw-aware conditional selector"
     result["amd302_calibration"] = {
         "engine": "amd257_results_only",
+        "automatic_settlement": automatic_settlement,
         "run1": calibration1,
         "run2l": calibration2,
         "archive_records_loaded": {
@@ -845,6 +848,10 @@ def run_pipeline(*args, **kwargs):
             default=str, allow_nan=False).encode("utf-8")).hexdigest()
         manifest = {
             "execution_identity": "AMD257_RESULTS_ONLY_AMD302_ARCHIVE",
+            "sources": result.get("sources", []),
+            "settlement_lookup_url": next((row.get("source_url") for row in result.get("sources", [])
+                if isinstance(row, dict) and str(row.get("source_url", "")).startswith(
+                    "https://api.openligadb.de/getmatchdata/")), None),
             "engine_input_bindings": {
                 "amd257_results_only": {
                     "run1_evidence_record_ids": run1_ids,
