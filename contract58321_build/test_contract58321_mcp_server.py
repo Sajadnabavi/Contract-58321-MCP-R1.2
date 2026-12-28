@@ -192,6 +192,7 @@ class MCPBridgeTests(unittest.TestCase):
             },
             "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
             "run_independence": {"run2l_not_derived_from_run1": True},
+            "api_football_rate_limit_detected": True,
             "fallback": {"status": "EXECUTED", "windows": {
                 "run1_home_all_venue": {"sample_count": 5},
                 "run1_away_all_venue": {"sample_count": 5},
@@ -225,6 +226,8 @@ class MCPBridgeTests(unittest.TestCase):
                 "league_shortcut": None, "season": 2026,
             },
             season=2026, timeout_seconds=12.0)
-        acquire_match.assert_called_once()
+        acquire_match.assert_called_once_with(
+            api_football_fixture_id=1234, home_team_id=10, away_team_id=20,
+            season=2026, timeout_seconds=12.0, api_football_enabled=False)
 
 if __name__=='__main__': unittest.main()
