@@ -24,6 +24,7 @@ from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_fixture_discovery import discover_fixture_by_names
+from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_open_matchday_registry import resolve_open_matchday_folder
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
@@ -33,7 +34,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.4"
+APP_VERSION = "58321-MCP-0.3.5"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -363,6 +364,12 @@ async def mcp(request: Request):
                     fixture = discovery["fixture"]
                     season = int((fixture.get("competition") or {}).get("season")
                                  or fixture["kickoff_utc"][:4])
+                    history = acquire_independent_recent_windows(
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        kickoff_utc=fixture["kickoff_utc"],
+                        timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                        timeout_seconds=float(args.get("timeout_seconds", 15)))
                     acquisition = acquire_multi_provider_match_evidence(
                         api_football_fixture_id=int(fixture["fixture_id"]),
                         home_team_id=int(fixture["home"]["id"]),
@@ -370,10 +377,11 @@ async def mcp(request: Request):
                         season=season,
                         timeout_seconds=float(args.get("timeout_seconds", 15)))
                     payload = {
-                        "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
+                        "status": "FIXTURE_DISCOVERED_HISTORY_AND_MATCH_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
+                        "independent_recent_history": history,
                         "match_evidence": acquisition,
-                        "four_engine_execution": "NOT_EXECUTED_AUTOMATED_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
+                        "four_engine_execution": "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
                         "t_minus_10_capture": "NOT_CAPTURED",
                         "draw_calibration": "NOT_VALIDATED",
                         "double_chance": "BLOCKED_NOT_CALIBRATED",
