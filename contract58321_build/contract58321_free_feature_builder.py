@@ -28,8 +28,13 @@ def _utc(value: str) -> datetime:
 
 
 def _metrics(rows: list[dict[str, Any]], *, minimum: int = 5) -> dict[str, Any]:
-    if len(rows) < minimum:
-        raise FeatureBuildError(f"minimum sample not met: {len(rows)}/{minimum}")
+    if not rows:
+        return {
+            "status": "UNKNOWN_NO_VERIFIED_MATCHES",
+            "sample_size": 0, "minimum_sample_target": minimum,
+            "sample_target_met": False, "metrics": None,
+            "uncertainty": "UNKNOWN_NO_SAMPLE; no zero/default/average is substituted",
+        }
     n = len(rows)
     wins = sum(r["result"] == "W" for r in rows)
     draws = sum(r["result"] == "D" for r in rows)
@@ -58,7 +63,14 @@ def _metrics(rows: list[dict[str, Any]], *, minimum: int = 5) -> dict[str, Any]:
             "method": "Gamma-Poisson posterior mean; prior Gamma(0.5, 0.5)",
             "posterior_variance": round((ga + 0.5) / ((n + 0.5) ** 2), 8),
         },
-        "status": "VERIFIED_DERIVED_FROM_REAL_PROVIDER_RESULTS",
+        "status": "VERIFIED_DERIVED_FROM_REAL_PROVIDER_RESULTS" if n >= minimum else "ESTIMATED_PARTIAL_LOW_SAMPLE",
+        "minimum_sample_target": minimum,
+        "sample_target_met": n >= minimum,
+        "low_sample_warning": None if n >= minimum else f"Only {n}/{minimum} verified matches; uncertainty is elevated.",
+        "posterior_variance": {
+            "scoring": round((gf + 0.5) / ((n + 0.5) ** 2), 8),
+            "conceding": round((ga + 0.5) / ((n + 0.5) ** 2), 8),
+        },
         "limitations": ["no opponent-strength adjustment", "no xG or chance-quality data",
                         "no lineups, player minutes, injuries, coach or tactical observations"],
     }
@@ -77,15 +89,6 @@ def build_openligadb_features(home_name: str, away_name: str, league_shortcut: s
     away_away = [r for r in away["away_recent"] if _utc(r["date"]) < kickoff][:5]
     home_all = [r for r in home["all_recent"] if _utc(r["date"]) < kickoff][:10]
     away_all = [r for r in away["all_recent"] if _utc(r["date"]) < kickoff][:10]
-    if len(home_home) < 5 or len(away_away) < 5:
-        raise FeatureBuildError(
-            f"Run2-L sample incomplete: home-home={len(home_home)}/5, away-away={len(away_away)}/5"
-        )
-    if len(home_all) < 5 or len(away_all) < 5:
-        raise FeatureBuildError(
-            f"Run1 sample incomplete: home-all-venue={len(home_all)}/5, away-all-venue={len(away_all)}/5"
-        )
-
     def rows_for_engine(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [{**r, "status": "REAL_PROVIDER_DATA",
                  "source_id": f"openligadb:{r['match_id']}",
@@ -94,7 +97,19 @@ def build_openligadb_features(home_name: str, away_name: str, league_shortcut: s
     return {
         "contract": "58321",
         "module": "FREE_OPENLIGADB_FEATURE_BUILDER",
-        "status": "EXECUTED_PARTIAL_RESULTS_ONLY",
+        "status": "EXECUTED_PARTIAL_RESULTS_ONLY" if all(len(x) >= 5 for x in
+                   (home_all, away_all, home_home, away_away)) else "EXECUTED_PARTIAL_LOW_SAMPLE",
+        "sample_quality": {
+            "target_per_window": 5,
+            "actual_counts": {
+                "run1_home_all_venue": len(home_all), "run1_away_all_venue": len(away_all),
+                "run2l_home_home": len(home_home), "run2l_away_away": len(away_away),
+            },
+            "status": "TARGET_MET" if all(len(x) >= 5 for x in
+                      (home_all, away_all, home_home, away_away))
+                      else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+        },
         "fixture": {
             "home_team": resolved["home_team"],
             "away_team": resolved["away_team"],
@@ -123,7 +138,8 @@ def build_openligadb_features(home_name: str, away_name: str, league_shortcut: s
             "run2l_away_away": _metrics(away_away),
         },
         "engine_consumption": {
-            "results_baseline_builder": "EXECUTED",
+            "results_baseline_builder": "EXECUTED" if all(len(x) >= 5 for x in
+                (home_all, away_all, home_home, away_away)) else "EXECUTED_PARTIAL_LOW_SAMPLE",
             "native_score_engine": "NOT_EXECUTED_BY_THIS_TOOL",
             "scoring_conceding_pathways": "NOT_EXECUTED_BY_THIS_TOOL",
             "event_player_coach_bench_runtime": "NOT_EXECUTED_MISSING_PLAYER_COACH_EVENT_DATA",
