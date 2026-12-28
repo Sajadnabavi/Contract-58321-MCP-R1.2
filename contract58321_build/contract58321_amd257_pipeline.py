@@ -20,6 +20,7 @@ from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 from contract58321_amd292_guards import late_draw_behavior_audit
+from contract58321_selection_policy import select_survivor
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -75,11 +76,12 @@ def _hard_zero_mc(mc: dict[str, Any], removed_class: str) -> dict[str, Any]:
     conditional_counts = {key: (int(counts[key]) if key in retained else 0)
                           for key in ("1", "X", "2")}
     conditional = {key: conditional_counts[key] / denominator for key in ("1", "X", "2")}
-    retained_selected = max(retained, key=lambda key: (conditional[key], key == "X"))
+    retained_selected = select_survivor(mc["probabilities"], removed_class)["selected"]
     return {
         "unconditional": mc,
         "hard_zero_removed_class": removed_class,
         "conditional_selected_class": retained_selected,
+        "selection_policy": "AMD302_INCLUSIVE_2PP_DRAW_RULE",
         "retained_attempts": denominator,
         "conditional_counts": conditional_counts,
         "conditional_probabilities": conditional,
@@ -684,7 +686,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_conditional_vector": run2l_conditional,
             "run2l_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
-            "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+            "selection_basis": "Run1 full-space vector with AMD302 inclusive <=2pp draw-vs-either-win override; Run2-L independent full-space vector, frozen Run1 Hard-Zero, then same draw-aware conditional selection",
             "amd292_late_draw_behavior": amd292_late_draw_behavior,
             "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_AND_LEAD_CONTROL_EVIDENCE",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
@@ -710,6 +712,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
             "empirical_calibration": "NOT_ESTABLISHED",
+            "automatic_calibration_status": "NOT_STATISTICALLY_CALIBRATED_NO_SETTLED_FORECAST_ARCHIVE",
         },
         "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
         "warning": "Executable score-based baseline with estimated goal rates; not a calibrated or full tactical prediction.",
