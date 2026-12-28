@@ -534,11 +534,31 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                 # wins ties because it may carry richer event/player enrichment.
                 if current is None or fallback_count > current_count:
                     chosen = dict(fallback_window)
-                    chosen["fallback_replaced_api_window"] = current is not None
+                    chosen["selected_provider"] = "OpenLigaDB"
+                    chosen["selection_reason"] = "LARGER_VERIFIED_SAMPLE"
+                    if current is not None:
+                        chosen["alternate_provider_evidence"] = {
+                            "provider": "API-Football",
+                            "sample_count": current_count,
+                            "acquisition_id": current.get("acquisition_id"),
+                            "matches": current.get("matches", []),
+                            "source_ledger": current.get("source_ledger", []),
+                            "status": current.get("status"),
+                        }
                     acquired[key] = chosen
                 elif current is not None and current_count < 5:
                     current["fallback_alternative_sample_count"] = fallback_count
                     current["fallback_alternative_acquisition_id"] = fallback_window.get("acquisition_id")
+                    current["alternate_provider_evidence"] = {
+                        "provider": "OpenLigaDB",
+                        "sample_count": fallback_count,
+                        "acquisition_id": fallback_window.get("acquisition_id"),
+                        "matches": fallback_window.get("matches", []),
+                        "source_ledger": fallback_window.get("source_ledger", []),
+                        "status": fallback_window.get("status"),
+                    }
+                    current["selected_provider"] = "API-Football"
+                    current["selection_reason"] = "RICHER_OR_EQUAL_PROVIDER_WINDOW"
         except Exception as exc:
             fallback = {"status": "UNAVAILABLE", "errors": [{"reason": str(exc)}], "windows": {}}
 
