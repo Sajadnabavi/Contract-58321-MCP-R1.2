@@ -315,3 +315,34 @@ def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeyp
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
     ))
+
+
+
+def test_openligadb_run_uses_kickoff_minus_ten_cutoff(monkeypatch):
+    captured = {}
+    snapshot = {
+        "provider": "OpenLigaDB", "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "retrieved_at_utc": "2026-12-28T17:00:00+00:00",
+        "league_shortcut": "bl1", "season": 2026, "matches": [],
+    }
+    monkeypatch.setattr(acquisition, "_fetch_openligadb_snapshot",
+                        lambda league, season: snapshot)
+    monkeypatch.setattr(acquisition, "resolve_team_names", lambda snap, home, away: {
+        "home_team": {"id": 10, "name": home},
+        "away_team": {"id": 20, "name": away},
+    })
+
+    def fake_team_form(snap, team_id, kickoff_utc):
+        captured[team_id] = kickoff_utc
+        return {"all_recent": [], "home_recent": [], "away_recent": []}
+
+    monkeypatch.setattr(acquisition, "team_form", fake_team_form)
+    acquisition._openligadb_run(fixture={
+        "kickoff_utc": "2026-12-28T20:00:00+02:00",
+        "home_team_name": "Home FC", "away_team_name": "Away FC",
+        "league_shortcut": "bl1", "season": 2026,
+    }, run_label="RUN1")
+    assert captured == {
+        10: "2026-12-28T17:50:00+00:00",
+        20: "2026-12-28T17:50:00+00:00",
+    }
