@@ -132,7 +132,7 @@ def build_dual_run_draw_configs(
             "status": result["status"],
             "numeric_consumer": result["numeric_consumer"],
             "numeric_effect_applied": result["numeric_effect_applied"],
-            "validated_parameters": result["gate"]["validated_parameters"],
+            "validated_parameters": sorted(result["consumed_state_effects"]),
             "registry_fingerprint": _fingerprint(list(registry or [])),
         }
 
