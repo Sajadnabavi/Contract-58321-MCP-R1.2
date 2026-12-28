@@ -109,8 +109,10 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
     normalized_samples: dict[str, list[dict[str, Any]]] = {}
     for key in required:
         rows = samples.get(key)
-        if not isinstance(rows, list) or len(rows) < 5:
-            raise AnalystPackageError(f"{key} requires at least five recent matches")
+        if not isinstance(rows, list) or not rows:
+            raise AnalystPackageError(
+                f"{key} has zero verified matches; keep the window UNKNOWN and do not fabricate a package"
+            )
         seen: set[str] = set()
         normalized: list[dict[str, Any]] = []
         previous: datetime | None = None
@@ -211,8 +213,16 @@ def validate_analyst_package(package: Mapping[str, Any], expected_run: str,
                     raise AnalystPackageError(f"{pid}: engine bound_value must be finite numeric")
         elif bindings:
             raise AnalystPackageError(f"{pid}: non-engine-consumed parameters cannot carry engine_bindings")
+    sample_counts = {key: len(rows) for key, rows in normalized_samples.items()}
+    sample_target_met = all(count >= 5 for count in sample_counts.values())
     return {
-        "status": "ANALYST_PACKAGE_VALIDATED",
+        "status": "ANALYST_PACKAGE_VALIDATED" if sample_target_met else "ANALYST_PACKAGE_VALIDATED_PARTIAL_SAMPLE",
+        "sample_quality": {
+            "target_per_window": 5,
+            "actual_counts": sample_counts,
+            "status": "TARGET_MET" if sample_target_met else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            "policy": "One to four verified records may be used only as explicitly partial estimates; zero records remain UNKNOWN and are rejected.",
+        },
         "package_id": package["package_id"],
         "acquisition_id": package["acquisition_id"],
         "analysis_id": package["analysis_id"],
@@ -287,5 +297,9 @@ def validate_independent_pair(run1: Mapping[str, Any], run2l: Mapping[str, Any],
         raise AnalystPackageError("Run2-L must use a fresh analysis chain")
     if set(r1["evidence_record_ids"]) & set(r2["evidence_record_ids"]):
         raise AnalystPackageError("Run1 and Run2-L evidence record IDs must be independently reconstructed")
-    return {"status": "BOTH_ANALYST_PACKAGES_VALIDATED", "run1": r1, "run2l": r2,
+    partial = (r1["status"] == "ANALYST_PACKAGE_VALIDATED_PARTIAL_SAMPLE"
+               or r2["status"] == "ANALYST_PACKAGE_VALIDATED_PARTIAL_SAMPLE")
+    return {"status": "BOTH_ANALYST_PACKAGES_VALIDATED_PARTIAL_SAMPLE" if partial
+            else "BOTH_ANALYST_PACKAGES_VALIDATED", "run1": r1, "run2l": r2,
+            "sample_quality": {"run1": r1["sample_quality"], "run2l": r2["sample_quality"]},
             "server_consumption": "NOT_YET_PROVEN"}
