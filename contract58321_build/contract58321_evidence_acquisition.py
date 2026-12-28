@@ -376,7 +376,7 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                       "PARTIAL_LOW_SAMPLE" if matches else "UNKNOWN_NO_VERIFIED_MATCHES",
             "matches": matches,
             "source_ledger": [{
-                "source_id": f"openligadb:{run_label.lower()}:{league}:{season}",
+                "source_id": f"openligadb:{run_label.lower()}:{key}:{league}:{season}",
                 "provider": "OpenLigaDB", "url": snapshot["source_url"],
                 "retrieved_at_utc": snapshot["retrieved_at_utc"],
                 "evidence_class": "REAL_COMMUNITY_MAINTAINED_RESULTS",
