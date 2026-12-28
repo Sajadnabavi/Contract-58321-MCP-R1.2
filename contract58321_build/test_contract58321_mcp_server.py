@@ -1,7 +1,7 @@
 import unittest, os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
-from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics
+from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics, _attach_acquired_evidence_diagnostics
 
 class MCPBridgeTests(unittest.TestCase):
     def setUp(self):
@@ -136,6 +136,41 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(result["window_counts"]["run1_home_all_venue"], 0)
         self.assertEqual(result["forecast_effect_status"], "NOT_CONSUMED")
 
+
+    def test_unified_recovery_selects_legacy_without_blending_when_professional_windows_incomplete(self):
+        keys = ("run1_home_all_venue", "run1_away_all_venue",
+                "run2l_home_home", "run2l_away_away")
+        legacy = {"windows": {
+            key: {"count": 5, "acquisition_id": f"legacy-{i}", "matches": [{
+                "match_id": f"{key}-{n}", "match_utc": f"2026-12-{20-n:02d}T12:00:00+00:00",
+                "team_id": str(i+1), "venue": "home" if key in
+                ("run1_home_all_venue", "run2l_home_home") else "away",
+                "source_id": f"source-{key}", "goals_for": 1, "goals_against": 0,
+            } for n in range(5)]}
+            for i, key in enumerate(keys)},
+            "run1_run2l_independence": "FOUR_SEPARATE_PROVIDER_ACQUISITIONS_VERIFIED"}
+        with patch("contract58321_mcp_server.acquire_independent_recent_windows",
+                   return_value=legacy) as acquire:
+            result = _attach_acquired_evidence_diagnostics(
+                {"windows": {}, "api_football_rate_limit_detected": False},
+                home_team_id=10, away_team_id=20,
+                kickoff_utc="2026-12-29T18:00:00+00:00")
+        acquire.assert_called_once()
+        self.assertEqual(result["history_window_selection"]["selected_for_tactical_diagnostics"],
+                         "AMD283_LEGACY_INDEPENDENT_RECOVERY")
+        self.assertFalse(result["history_window_selection"]["windows_blended"])
+        self.assertEqual(result["automated_tactical_diagnostics"]["status"],
+                         "PARTIAL_EVENT_OR_SCORE_STATE_COVERAGE")
+
+    def test_unified_recovery_never_retries_legacy_after_quota_exhaustion(self):
+        with patch("contract58321_mcp_server.acquire_independent_recent_windows") as acquire:
+            result = _attach_acquired_evidence_diagnostics(
+                {"windows": {}, "api_football_rate_limit_detected": True},
+                home_team_id=10, away_team_id=20,
+                kickoff_utc="2026-12-29T18:00:00+00:00")
+        acquire.assert_not_called()
+        self.assertEqual(result["history_window_selection"]["selected_for_tactical_diagnostics"],
+                         "NO_COMPLETE_FOUR_WINDOW_SOURCE")
 
     def test_legacy_history_fallback_requires_four_distinct_acquisition_ids(self):
         keys = ("run1_home_all_venue", "run1_away_all_venue",
