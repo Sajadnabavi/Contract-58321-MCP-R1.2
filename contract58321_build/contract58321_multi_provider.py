@@ -8,6 +8,7 @@ are inferred in this module.
 from __future__ import annotations
 
 import os
+import hashlib
 from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import urlencode
@@ -24,7 +25,7 @@ def _now() -> str:
 
 
 def _get_json(client: httpx.Client, base: str, path: str, *,
-              headers: dict[str, str], params: dict[str, Any] | None = None) -> tuple[Any, str]:
+              headers: dict[str, str], params: dict[str, Any] | None = None) -> tuple[Any, str, str]:
     url = base.rstrip("/") + "/" + path.lstrip("/")
     response = client.get(url, headers=headers, params=params)
     retrieved = _now()
@@ -39,7 +40,10 @@ def _get_json(client: httpx.Client, base: str, path: str, *,
         payload = response.json()
     except ValueError as exc:
         raise EvidenceProviderError("INVALID_JSON_RESPONSE") from exc
-    return payload, retrieved
+    if isinstance(payload, dict) and payload.get("errors"):
+        raise EvidenceProviderError("PROVIDER_RESPONSE_REPORTED_ERRORS")
+    digest = hashlib.sha256(response.content).hexdigest()
+    return payload, retrieved, digest
 
 
 def _api_football(client: httpx.Client, fixture_id: int,
@@ -64,7 +68,7 @@ def _api_football(client: httpx.Client, fixture_id: int,
     data, ledger, statuses = {}, [], {}
     for field, (path, params) in requests.items():
         try:
-            payload, retrieved = _get_json(client, base, path, headers=headers, params=params)
+            payload, retrieved, digest = _get_json(client, base, path, headers=headers, params=params)
             data[field] = payload
             ledger.append({
                 "source_id": f"api-football:{field}:{fixture_id}",
@@ -73,6 +77,7 @@ def _api_football(client: httpx.Client, fixture_id: int,
                 "retrieved_at_utc": retrieved,
                 "evidence_class": "REAL_PROVIDER_RESPONSE",
                 "http_status": 200,
+                "payload_sha256": digest,
                 "request_parameters": params,
             })
             statuses[field] = "RETRIEVED"
@@ -102,7 +107,7 @@ def _pitchapi(client: httpx.Client, match_id: str) -> dict[str, Any]:
     data, ledger, statuses = {}, [], {}
     for field, path in paths.items():
         try:
-            payload, retrieved = _get_json(client, base, path, headers=headers)
+            payload, retrieved, digest = _get_json(client, base, path, headers=headers)
             data[field] = payload
             ledger.append({
                 "source_id": f"pitchapi:{field}:{match_id}",
@@ -111,6 +116,7 @@ def _pitchapi(client: httpx.Client, match_id: str) -> dict[str, Any]:
                 "retrieved_at_utc": retrieved,
                 "evidence_class": "REAL_PROVIDER_RESPONSE",
                 "http_status": 200,
+                "payload_sha256": digest,
             })
             statuses[field] = "RETRIEVED"
         except (httpx.HTTPError, EvidenceProviderError) as exc:
@@ -135,7 +141,7 @@ def _statsbomb_open_data(client: httpx.Client, competition_id: int,
     data, ledger, statuses = {}, [], {}
     for field, path in paths.items():
         try:
-            payload, retrieved = _get_json(client, base, path, headers={})
+            payload, retrieved, digest = _get_json(client, base, path, headers={})
             data[field] = payload
             ledger.append({
                 "source_id": f"statsbomb-open-data:{field}:{match_id}",
@@ -144,6 +150,7 @@ def _statsbomb_open_data(client: httpx.Client, competition_id: int,
                 "retrieved_at_utc": retrieved,
                 "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA",
                 "http_status": 200,
+                "payload_sha256": digest,
                 "license_note": "Public research dataset; attribute StatsBomb and follow repository terms.",
             })
             statuses[field] = "RETRIEVED"
