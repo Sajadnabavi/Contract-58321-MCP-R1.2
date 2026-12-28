@@ -31,11 +31,12 @@ from contract58321_open_matchday_registry import resolve_open_matchday_folder
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
 from contract58321_run2l_behavior import build_run2l_behavior_features
 from contract58321_tactical_features import build_tactical_features
+from contract58321_draw_state_bridge import build_dual_run_draw_configs
 from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.8"
+APP_VERSION = "58321-MCP-0.3.9"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -320,6 +321,23 @@ TOOLS=[
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
+ { "name":"contract58321_build_dual_run_draw_state_configs",
+   "description":"AMD288 bridge: derive AMD270 draw-state features from five complete, source-linked event timelines for each of RUN1 home/away and independent RUN2-L home-home/away-away. Requires exact match/source/evidence-record linkage plus separate six-parameter chronological coefficient registries for BOTH runs. Returns stateful MatchConfig inputs only when both registries beat baseline Brier and LogLoss on chronological holdouts. Never fabricates event timelines or coefficients and never authorizes final 1X2/Double Chance release.",
+   "inputSchema":{"type":"object","properties":{
+     "kickoff_utc":{"type":"string"},
+     "run1_home":{"type":"array","minItems":5,"items":{"type":"object"}},
+     "run1_away":{"type":"array","minItems":5,"items":{"type":"object"}},
+     "run2l_home_home":{"type":"array","minItems":5,"items":{"type":"object"}},
+     "run2l_away_away":{"type":"array","minItems":5,"items":{"type":"object"}},
+     "evidence_manifest":{"type":"object"},
+     "run1_registry":{"type":"array","items":{"type":"object"}},
+     "run2l_registry":{"type":"array","items":{"type":"object"}},
+     "run1_home_lambda":{"type":"number","exclusiveMinimum":0},
+     "run1_away_lambda":{"type":"number","exclusiveMinimum":0},
+     "run2l_home_lambda":{"type":"number","exclusiveMinimum":0},
+     "run2l_away_lambda":{"type":"number","exclusiveMinimum":0},
+     "simulations":{"type":"integer","minimum":1,"maximum":1000000}
+   },"required":["kickoff_utc","run1_home","run1_away","run2l_home_home","run2l_away_away","evidence_manifest","run1_registry","run2l_registry","run1_home_lambda","run1_away_lambda","run2l_home_lambda","run2l_away_lambda"],"additionalProperties":False}},
  { "name":"contract58321_execute_analyst_packages",
    "description":"Validate two independently ChatGPT-authored Contract 58321 evidence packages, verify numerical bindings and source lineage, then execute all four engines. Each window targets five verified matches; one to four real records are explicitly PARTIAL with elevated uncertainty, while an empty window remains UNKNOWN and is rejected. Missing player/lineup/coach/event data remain UNKNOWN, never zero or fabricated.",
    "inputSchema":{"type":"object","properties":{
@@ -347,6 +365,7 @@ def _health():
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"VALIDATOR_ONLY; AUTOMATED_EXACT_STADIUM_LOCAL_CAPTURE_NOT_IMPLEMENTED",
+            "amd288_draw_state_engine_bridge":"REGISTERED; DUAL_RUN; EXACT_MATCH_SOURCE_AND_EVIDENCE_RECORD_LINEAGE; BOTH_CHRONOLOGICAL_REGISTRIES_REQUIRED; NO_RELEASE_AUTHORIZATION",
             "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; DUAL_RUN_TACTICAL_FEATURE_BUILDER_REGISTERED_BUT_NOT_YET_BOUND_TO_NUMERICAL_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; NOT_YET_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"REGISTERED; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_ENGINE_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
@@ -501,6 +520,7 @@ async def mcp(request: Request):
                         "prediction_release": "BLOCKED_UNTIL_INDEPENDENT_RUN_PACKAGES_AND_ALL_ENGINE_INPUTS_ARE_VALIDATED",
                     }
 
+            elif name=="contract58321_build_dual_run_draw_state_configs": payload=build_dual_run_draw_configs(**args)
             elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
