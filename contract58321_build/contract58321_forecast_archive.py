@@ -176,12 +176,14 @@ def record_forecasts(*, fixture: Mapping[str, Any], manifest: Mapping[str, Any],
     kickoff = str(fixture.get("kickoff_utc") or "")
     if not all((fixture_id, home, away, kickoff)):
         raise ArchiveError("fixture_id, home, away and kickoff_utc are required for archival")
-    _aware(kickoff, "kickoff_utc")
+    kickoff_dt = _aware(kickoff, "kickoff_utc")
+    created = utc_now()
+    if _aware(created, "issued_at_utc") >= kickoff_dt:
+        raise ArchiveError("post-kickoff outputs cannot enter the pre-match calibration archive")
     evidence_hash = str(execution.get("evidence_manifest_sha256") or "")
     if not re.fullmatch(r"[a-fA-F0-9]{64}", evidence_hash):
         raise ArchiveError("execution must include a SHA-256 evidence manifest fingerprint")
     revision = str(manifest.get("execution_identity") or manifest.get("model_revision") or "UNSPECIFIED")
-    created = utc_now()
     rows = []
     for engine in engine_names:
         output = engines.get(engine)
