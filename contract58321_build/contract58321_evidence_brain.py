@@ -112,7 +112,11 @@ def _opponent_strength(league_rows: Sequence[Mapping[str, Any]],
         if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (hg, ag)):
             raise EvidenceBrainError("league score rows must contain verified integer goals")
         for tid in (hid, aid):
-            table.setdefault(tid, {"matches": 0.0, "points": 0.0, "gd": 0.0})
+            table.setdefault(tid, {"matches": 0.0, "points": 0.0, "gd": 0.0, "source_ids": []})
+        source_id = row.get("source_id")
+        if source_id:
+            table[hid]["source_ids"].append(str(source_id))
+            table[aid]["source_ids"].append(str(source_id))
         table[hid]["matches"] += 1
         table[aid]["matches"] += 1
         table[hid]["gd"] += hg - ag
@@ -126,7 +130,8 @@ def _opponent_strength(league_rows: Sequence[Mapping[str, Any]],
             table[aid]["points"] += 1
     return {tid: {"matches": v["matches"],
                   "points_per_match": v["points"] / v["matches"],
-                  "goal_difference_per_match": v["gd"] / v["matches"]}
+                  "goal_difference_per_match": v["gd"] / v["matches"],
+                  "source_ids": sorted(set(v["source_ids"]))}
             for tid, v in table.items() if v["matches"]}
 
 
