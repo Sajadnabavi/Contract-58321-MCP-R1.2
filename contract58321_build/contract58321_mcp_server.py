@@ -288,7 +288,7 @@ TOOLS=[
 
 def _health():
     auth_configured = len(os.getenv("CONTRACT58321_MCP_BEARER_TOKEN", "")) >= 32
-    return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Open-Matchday_KEYLESS_DAILY_MULTI_LEAGUE_RESULTS_AND_AVAILABLE_MATCH_STATS; StatsBomb_HISTORICAL_OPEN_DATA; API_FOOTBALL_AND_PITCHAPI_OPTIONAL_FREE_TIER_ADAPTERS",
+    return {"service":"contract58321","version":APP_VERSION,"mcp_authentication":"CONFIGURED" if auth_configured else "BLOCKED_SECRET_MISSING_OR_TOO_SHORT","transport":"MCP Streamable HTTP JSON-RPC POST","engines":["native_score_core","scoring_conceding_pathways","event_player_coach_bench_runtime","stateful_tactical_mc"],"execution":"available_when_complete_inputs_supplied","daily_fixture_capacity_target":30,"daily_fixture_capacity_validation":"SYNTHETIC_30_SEQUENTIAL_FIXTURES_PASS; LIVE_PROVIDER_AND_DEPLOYMENT_LOAD_NOT_VERIFIED","live_data_adapter":"OpenLigaDB_FREE_PUBLIC_RESULTS_ONLY_FIXTURES; Open-Matchday_KEYLESS_DAILY_MULTI_LEAGUE_RESULTS_AND_AVAILABLE_MATCH_STATS; StatsBomb_HISTORICAL_OPEN_DATA; API_FOOTBALL_AND_PITCHAPI_OPTIONAL_FREE_TIER_ADAPTERS",
             "api_football_key":"CONFIGURED" if os.getenv("API_FOOTBALL_KEY") else "MISSING",
             "pitchapi_key":"CONFIGURED" if os.getenv("PITCHAPI_API_KEY") else "MISSING",
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
