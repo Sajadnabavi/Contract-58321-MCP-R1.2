@@ -23,7 +23,7 @@ def test_free_openligadb_builder_returns_partial_real_samples_not_exception():
         "away_recent": [_match("aa1", "away", 21), _match("aa2", "away", 15)],
     }
     snapshot = {"source_url": "https://api.openligadb.de/getmatchdata/test/2026",
-                "retrieved_at_utc": "2026-12-27T10:00:00Z"}
+                "retrieved_at_utc": "2026-12-27T10:00:00Z", "license": "ODbL"}
     with patch.object(free_builder, "fetch_league_matches", return_value=snapshot), \
          patch.object(free_builder, "resolve_team_names", return_value={
              "home_team": {"id": 1, "name": "Home FC"},
