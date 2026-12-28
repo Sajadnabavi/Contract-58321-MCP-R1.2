@@ -9,15 +9,15 @@ FIXTURE = {"home": "Home FC", "away": "Away FC", "kickoff_utc": "2027-01-01T20:0
 HASH = "a" * 64
 
 
-def package(run, prefix):
+def package(run, prefix, sample_count=5):
     keys = ("home_recent", "away_recent") if run == "RUN1" else ("home_team_home", "away_team_away")
-    records = [f"{prefix}-e{i}" for i in range(10)]
+    records = [f"{prefix}-e{i}" for i in range(sample_count * 2)]
     samples = {}
     idx = 0
     for key in keys:
         venue = "home" if key in ("home_recent", "home_team_home") else "away"
         rows = []
-        for n in range(5):
+        for n in range(sample_count):
             rows.append({
                 "match_id": f"{prefix}-{key}-{n}",
                 "match_utc": f"2026-12-{20-n:02d}T12:00:00Z",
@@ -38,7 +38,7 @@ def package(run, prefix):
                      "derived_feature_ids": [f"{prefix}-feature"]},
         "parameters": [{"parameter_id": f"{prefix}-param", "feature_id": f"{prefix}-feature",
                         "status": "ESTIMATED", "value": 1.25, "method": "documented test estimate",
-                        "consumption": "DESCRIPTIVE_ONLY", "sample_size": 5, "uncertainty": {"range": [1.0, 1.5]},
+                        "consumption": "DESCRIPTIVE_ONLY", "sample_size": sample_count, "uncertainty": {"range": [1.0, 1.5]},
                         "evidence_record_ids": records[:5]}],
     }
 
@@ -71,6 +71,23 @@ class AnalystPackageTests(unittest.TestCase):
         p = package("RUN1", "r1")
         p["parameters"][0].update(status="UNKNOWN", value=0)
         with self.assertRaises(AnalystPackageError):
+            validate_analyst_package(p, "RUN1", FIXTURE)
+
+
+    def test_partial_one_to_four_real_matches_are_explicit_not_padded(self):
+        r1 = package("RUN1", "r1-partial", sample_count=4)
+        r2 = package("RUN2L", "r2-partial", sample_count=2)
+        result = validate_independent_pair(r1, r2, FIXTURE)
+        self.assertEqual(result["status"], "BOTH_ANALYST_PACKAGES_VALIDATED_PARTIAL_SAMPLE")
+        self.assertEqual(result["sample_quality"]["run1"]["actual_counts"],
+                         {"home_recent": 4, "away_recent": 4})
+        self.assertEqual(result["sample_quality"]["run2l"]["actual_counts"],
+                         {"home_team_home": 2, "away_team_away": 2})
+        self.assertFalse(result["sample_quality"]["run1"]["status"] == "TARGET_MET")
+
+    def test_empty_analyst_sample_remains_unknown_and_is_rejected(self):
+        p = package("RUN1", "r1-empty", sample_count=0)
+        with self.assertRaises(AnalystPackageError, msg="empty sample must not be padded"):
             validate_analyst_package(p, "RUN1", FIXTURE)
 
     def test_run2l_wrong_venue_rejected(self):
