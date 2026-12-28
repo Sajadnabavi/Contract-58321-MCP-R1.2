@@ -1,7 +1,7 @@
 import unittest, os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
-from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics, _attach_acquired_evidence_diagnostics
+from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics, _attach_acquired_evidence_diagnostics, _safe_professional_acquisition, _safe_multi_provider_acquisition
 
 class MCPBridgeTests(unittest.TestCase):
     def setUp(self):
@@ -136,6 +136,23 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(result["window_counts"]["run1_home_all_venue"], 0)
         self.assertEqual(result["forecast_effect_status"], "NOT_CONSUMED")
 
+
+    def test_provider_exception_becomes_explicit_partial_result_and_detects_quota(self):
+        with patch("contract58321_mcp_server.acquire_professional_evidence",
+                   side_effect=RuntimeError("HTTP 429: API request quota exceeded")):
+            result = _safe_professional_acquisition(
+                fixture={"kickoff_utc": "2026-12-29T18:00:00+00:00"},
+                season=2026, timeout_seconds=5)
+        self.assertEqual(result["status"], "PROFESSIONAL_ACQUISITION_FAILED")
+        self.assertTrue(result["api_football_rate_limit_detected"])
+        self.assertFalse(result["release_eligible"])
+
+    def test_optional_multi_provider_exception_does_not_abort_history(self):
+        with patch("contract58321_mcp_server.acquire_multi_provider_match_evidence",
+                   side_effect=RuntimeError("provider unavailable")):
+            result = _safe_multi_provider_acquisition(home_team_id=1, away_team_id=2)
+        self.assertEqual(result["status"], "MULTI_PROVIDER_ENRICHMENT_FAILED")
+        self.assertFalse(result["release_eligible"])
 
     def test_unified_recovery_selects_legacy_without_blending_when_professional_windows_incomplete(self):
         keys = ("run1_home_all_venue", "run1_away_all_venue",
