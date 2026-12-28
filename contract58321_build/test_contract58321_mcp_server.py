@@ -1,7 +1,7 @@
 import unittest, os
 from unittest.mock import patch
 from fastapi.testclient import TestClient
-from contract58321_mcp_server import app, _health, execute_tool
+from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met
 
 class MCPBridgeTests(unittest.TestCase):
     def setUp(self):
@@ -100,6 +100,17 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(result["features"]["windows"]["run1_home_all_venue"]["status"],
                          "UNKNOWN_NO_VERIFIED_MATCHES")
 
+    def test_history_target_requires_independent_run2l(self):
+        history = {"windows": {
+            "run1_home_all_venue": {"sample_count": 5},
+            "run1_away_all_venue": {"sample_count": 5},
+            "run2l_home_home": {"sample_count": 5},
+            "run2l_away_away": {"sample_count": 5},
+        }, "run_independence": {"run2l_not_derived_from_run1": False}}
+        self.assertFalse(_history_windows_target_met(history))
+        history["run_independence"]["run2l_not_derived_from_run1"] = True
+        self.assertTrue(_history_windows_target_met(history))
+
     def test_health_tool_call(self):
         r=self.post({'jsonrpc':'2.0','id':3,'method':'tools/call','params':{'name':'contract58321_health','arguments':{}}})
         self.assertFalse(r.json()['result']['isError'])
@@ -180,6 +191,7 @@ class MCPBridgeTests(unittest.TestCase):
                 "run2l_away_away": {"sample_count": 5},
             },
             "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
+            "run_independence": {"run2l_not_derived_from_run1": True},
             "fallback": {"status": "EXECUTED", "windows": {
                 "run1_home_all_venue": {"sample_count": 5},
                 "run1_away_all_venue": {"sample_count": 5},
