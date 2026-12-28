@@ -87,11 +87,12 @@ class MCPBridgeTests(unittest.TestCase):
             kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
 
     def test_professional_evidence_tool_keeps_missing_sources_unknown(self):
-        r = self.post({"jsonrpc":"2.0","id":31,"method":"tools/call","params":{
-            "name":"contract58321_acquire_professional_evidence",
-            "arguments":{"fixture_id":"fixture-1","kickoff_utc":"2026-12-30T20:00:00Z",
-                         "home_team_id":10,"away_team_id":20}
-        }})
+        with patch.dict(os.environ, {"API_FOOTBALL_KEY": ""}):
+            r = self.post({"jsonrpc":"2.0","id":31,"method":"tools/call","params":{
+                "name":"contract58321_acquire_professional_evidence",
+                "arguments":{"fixture_id":"fixture-1","kickoff_utc":"2026-12-30T20:00:00Z",
+                             "home_team_id":10,"away_team_id":20}
+            }})
         self.assertFalse(r.json()["result"]["isError"])
         result = r.json()["result"]["structuredContent"]
         self.assertEqual(result["status"], "NO_VERIFIED_HISTORY")
