@@ -180,6 +180,12 @@ class MCPBridgeTests(unittest.TestCase):
                 "run2l_away_away": {"sample_count": 5},
             },
             "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
+            "fallback": {"status": "EXECUTED", "windows": {
+                "run1_home_all_venue": {"sample_count": 5},
+                "run1_away_all_venue": {"sample_count": 5},
+                "run2l_home_home": {"sample_count": 5},
+                "run2l_away_away": {"sample_count": 5},
+            }},
         }
         with patch("contract58321_mcp_server.discover_fixture_by_names",
                    return_value={"status":"FIXTURE_DISCOVERED","fixture":fixture}), \
@@ -198,6 +204,7 @@ class MCPBridgeTests(unittest.TestCase):
                          "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_OR_TWO_RUN_SNAPSHOTS")
         self.assertEqual(result["four_engine_execution"],
                          "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED")
+        self.assertEqual(result["openligadb_results_fallback"]["status"], "EXECUTED")
         acquire_history.assert_called_once_with(
             fixture={
                 "fixture_id": "1234", "kickoff_utc": "2027-01-05T20:00:00Z",
