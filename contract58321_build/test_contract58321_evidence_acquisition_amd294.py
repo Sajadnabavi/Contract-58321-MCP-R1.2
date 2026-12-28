@@ -304,6 +304,7 @@ def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeyp
         }
     )
     assert result["status"] == "EXECUTED_PARTIAL"
+    assert result["fallback"]["status"] == "EXECUTED_CACHED_NOT_INDEPENDENT"
     assert result["run_independence"]["cached_snapshot_replay_used"] is True
     assert result["run_independence"]["fallback_run_snapshots_separate"] is False
     assert result["run_independence"]["run2l_not_derived_from_run1"] is False
