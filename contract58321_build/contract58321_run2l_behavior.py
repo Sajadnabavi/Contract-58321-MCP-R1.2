@@ -251,6 +251,20 @@ def _side_features(rows: Sequence[Mapping[str, Any]], side: str, venue: str) -> 
 def build_run2l_behavior_features(home_team_home: Sequence[Mapping[str, Any]],
                                  away_team_away: Sequence[Mapping[str, Any]]) -> dict:
     """Build independent venue-specific behavioral features for Run2-L only."""
+    home_count = len(home_team_home) if isinstance(home_team_home, (list, tuple)) else 0
+    away_count = len(away_team_away) if isinstance(away_team_away, (list, tuple)) else 0
+    if home_count < 5 or away_count < 5:
+        return {
+            "status": "PARTIAL_LOW_SAMPLE",
+            "features": [],
+            "sample_quality": {
+                "target_per_window": 5,
+                "actual_counts": {"home_team_home": home_count, "away_team_away": away_count},
+                "status": "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
+            },
+            "missing_event_match_ids": {},
+            "policy": "Behavioral coefficients are not inferred from fewer than five venue-specific match timelines; retain observed results separately and keep behavioral effects UNKNOWN.",
+        }
     home, home_missing = _complete_sample(home_team_home, "home", "home_team")
     away, away_missing = _complete_sample(away_team_away, "away", "away_team")
     if home_missing or away_missing:
