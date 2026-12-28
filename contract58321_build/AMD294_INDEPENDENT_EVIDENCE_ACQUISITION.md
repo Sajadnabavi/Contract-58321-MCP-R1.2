@@ -79,6 +79,9 @@ is performed. The API key is read from `API_FOOTBALL_KEY`; never commit it.
 ## Acceptance
 Tests cover no-key behavior, four independent provider windows, fresh separate
 Run1/Run2-L OpenLigaDB snapshots, event-score reconciliation, 90-minute-only
-fixture selection, player evidence normalization, statistics missingness and
-provider failure isolation. Synthetic tests validate code paths only, not
-real-match predictive validity.
+fixture selection, player evidence normalization, statistics missingness,
+provider failure isolation and API quota circuit breaking. A captured real
+OpenLigaDB Bundesliga 2026 season snapshot is also passed through the full
+four-window acquisition/feature pipeline for Borussia Dortmund–Mainz (future
+fixture in that snapshot); this validates real results-only ingestion and
+cutoff handling, not predictive accuracy or live provider connectivity.
