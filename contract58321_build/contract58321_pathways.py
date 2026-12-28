@@ -11,6 +11,7 @@ from typing import Dict, Iterable, Mapping, Sequence
 from math import isfinite, sqrt, exp
 from datetime import datetime, timedelta, timezone
 import hashlib, json
+from contract58321_selection_policy import select_survivor
 
 from contract58321_native import RunConfig, score_distribution, select_run1, run2_hard_zero, validate_distribution
 
@@ -256,7 +257,8 @@ def run2_hard_zero_from_vector(vector: Mapping[str, float], removed_class: str) 
     if denominator <= 0:
         raise ValueError("zero retained mass")
     conditional = {c: (normalized[c] / denominator if c in retained else 0.0) for c in CLASSES}
+    policy = select_survivor(normalized, removed_class)
     return {"pre_hard_zero": normalized, "removed_class": removed_class,
             "denominator": denominator, "conditional": conditional,
-            "selected": max(retained, key=lambda c: (conditional[c], c == "X")),
-            "selection_tie_break": "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED"}
+            "selected": policy["selected"], "selection_policy": policy,
+            "selection_tie_break": "AMD302_INCLUSIVE_2PP_DRAW_RULE"}
