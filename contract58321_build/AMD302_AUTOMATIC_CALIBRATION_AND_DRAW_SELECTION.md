@@ -1,6 +1,6 @@
 # AMD302 — Mandatory automatic recalibration audit and draw-aware selection
 
-Status: IMPLEMENTED IN SOURCE / PENDING CI AND LIVE ACCEPTANCE
+Status: SOURCE IMPLEMENTED / CI AND FULL PYTEST PASSED ON 610f4239c88a771a161c53270d62228ec86673ef / MERGE, LIVE DEPLOYMENT AND PERSISTENT STORAGE PENDING
 
 ## Scope
 This amendment is additive. It does not delete or weaken prior AMD requirements, engine gates, evidence lineage, Run1/Run2-L independence, or the Double Chance lock.
@@ -37,3 +37,11 @@ Database path: `/var/data/contract58321_forecast_archive.sqlite3`.
 **Important durability boundary:** the Render service is currently on the free plan and no persistent disk is declared here. The archive is operational within the running container but can be lost on restart/redeploy. Do not set `CONTRACT58321_ARCHIVE_DURABLE=1` or claim durable production archiving until a persistent disk or managed database is explicitly provisioned and verified. This patch does not change the service plan or incur storage charges.
 
 The archive schema, source verification, duplicate-settlement guard, and fail-closed calibration feed are covered by `test_contract58321_forecast_archive.py`.
+
+
+## Verification record
+
+- GitHub CI run `52407058531`: container build and full pytest suite passed.
+- AMD302 archive workflow run `52407058570`: compileall, archive/regression tests, and archive schema smoke test passed.
+- The later branch-head commit `5693d386f054131b62b84846b2c70e7e936e1944` changes only the dedicated workflow test command to pytest; its rerun is tracked separately.
+- The PR remains open and unmerged. Render deployment and durable storage are not yet verified.
