@@ -23,7 +23,7 @@ class ForecastArchiveTests(unittest.TestCase):
             "fixture_id": "fixture-test-001",
             "home": "Home FC",
             "away": "Away FC",
-            "kickoff_utc": "2026-12-29T19:30:00Z",
+            "kickoff_utc": "2099-12-29T19:30:00Z",
         }
         self.manifest = {
             "execution_identity": "AMD302-TEST",
@@ -74,7 +74,7 @@ class ForecastArchiveTests(unittest.TestCase):
         self.assertEqual(get_settled_forecast_records(db_path=self.db), [])
         chosen = records[0]["forecast_id"]
         payload = {
-            "matchDateTimeUTC": "2026-12-29T19:30:00Z",
+            "matchDateTimeUTC": "2099-12-29T19:30:00Z",
             "team1": {"teamName": "Home FC"},
             "team2": {"teamName": "Away FC"},
             "matchResults": [{"resultTypeID": 2, "resultName": "Endergebnis",
@@ -106,7 +106,7 @@ class ForecastArchiveTests(unittest.TestCase):
             fixture=self.fixture, manifest=self.manifest,
             execution=self.execution, db_path=self.db)
         payload = {
-            "matchDateTimeUTC": "2026-12-29T19:30:00Z",
+            "matchDateTimeUTC": "2099-12-29T19:30:00Z",
             "team1": {"teamName": "Home FC"}, "team2": {"teamName": "Away FC"},
             "matchResults": [{"resultTypeID": 2, "pointsTeam1": 0, "pointsTeam2": 0}],
         }
@@ -139,7 +139,7 @@ class ForecastArchiveTests(unittest.TestCase):
         }
         rows = record_forecasts(
             fixture={"home_team_id": 10, "away_team_id": 20,
-                     "kickoff_utc": "2026-12-29T19:30:00Z"},
+                     "kickoff_utc": "2099-12-29T19:30:00Z"},
             manifest=manifest, execution=execution,
             engine_names=("amd257_results_only",), db_path=self.db)
         self.assertEqual(len(rows), 2)
