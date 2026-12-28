@@ -99,6 +99,25 @@ def build_dual_run_draw_configs(
         if len(profile["match_ids"]) != 5:
             raise DrawStateError("each profile must contain exactly five distinct matches")
 
+    calibration_ledger = {
+        str(x.get("artifact_id")): x
+        for x in evidence_manifest.get("calibration_artifacts", [])
+        if isinstance(x, Mapping) and x.get("artifact_id")
+    }
+    if not calibration_ledger:
+        raise DrawStateError("manifest must contain a calibration_artifacts ledger with frozen holdout artifacts")
+    for run_id, registry in (("RUN1", run1_registry), ("RUN2L", run2l_registry)):
+        if not registry:
+            raise DrawStateError(f"{run_id} requires its own non-empty chronological coefficient registry")
+        for record in registry:
+            artifact_id = str(record.get("validation_artifact_id", "")).strip()
+            artifact_hash = str(record.get("validation_artifact_sha256", "")).strip()
+            artifact = calibration_ledger.get(artifact_id)
+            if (not artifact or not artifact_hash or artifact.get("payload_sha256") != artifact_hash
+                    or artifact.get("run_id") != run_id
+                    or not artifact.get("immutable") is True):
+                raise DrawStateError(f"{run_id} coefficient lacks a matching immutable holdout artifact in the evidence manifest")
+
     configs = {}
     for run_id, registry, home_lam, away_lam, seed in (
         ("RUN1", run1_registry, run1_home_lambda, run1_away_lambda, 58321),
@@ -146,6 +165,7 @@ def build_dual_run_draw_configs(
         "run2l": configs["RUN2L"],
         "draw_feature_package_fingerprint": _fingerprint(package),
         "evidence_manifest_fingerprint": _fingerprint(evidence_manifest),
+        "calibration_artifact_ids": sorted(calibration_ledger),
         "independence_audit": independence,
         "numeric_consumer": "contract58321_stateful.MatchConfig.state_effects",
         "probability_override": False,
