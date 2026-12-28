@@ -274,6 +274,13 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
             return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
                     "status": "VERIFIED_DERIVED", "n": len(vals)}
+        def weighted_nested(metric: str) -> dict[str, Any]:
+            vals = [(r["team_stats_per90_or_rates"].get(metric), r["recency_weight_half_life_45d"])
+                    for r in analyzed if r["team_stats_per90_or_rates"].get(metric) is not None]
+            if not vals:
+                return {"value": None, "status": "UNKNOWN_NO_VALID_VALUES", "n": 0}
+            return {"value": round(sum(v*w for v,w in vals) / sum(w for _,w in vals), 6),
+                    "status": "VERIFIED_DERIVED", "n": len(vals)}
         output[key] = {
             "status": "VERIFIED_DERIVED" if count >= minimum_matches else
                       "PARTIAL_LOW_SAMPLE" if count else "UNKNOWN_NO_VERIFIED_MATCHES",
@@ -284,9 +291,10 @@ def build_evidence_brain(*, fixture: Mapping[str, Any],
                 "goals_for": weighted("goals_for"),
                 "goals_against": weighted("goals_against"),
                 "goal_difference": weighted("goal_difference"),
+                "process_per90": {metric: weighted_nested(f"{metric}_per90") for metric in COUNT_METRICS},
             },
             "missingness": {
-                metric: sum(r["team_stats_per90_or_rates"].get(metric) is None for r in analyzed)
+                metric: sum(r["team_stats_per90_or_rates"].get(f"{metric}_per90" if metric in COUNT_METRICS else metric) is None for r in analyzed)
                 for metric in COUNT_METRICS + RATE_METRICS
             },
             "source_ids": sorted({r["source_id"] for r in analyzed}),
