@@ -12,8 +12,8 @@ With API-Football credentials, the bridge performs four distinct history calls:
 - Run2-L away team: independently reacquired away-only matches.
 
 Each has its own acquisition ID, raw fixture-list hash, evidence IDs and provider
-request. Run2-L is not filtered from Run1's in-memory payload. Up to 20
-candidates are queried to find five venue-specific matches. Only FT results are
+request. Run2-L is not filtered from Run1's in-memory payload. Up to 50
+candidates across season boundaries are queried to find five venue-specific matches. Only FT results are
 accepted; AET/PEN are excluded, and 90-minute full-time score is preferred.
 
 If API-Football is not configured or a window has fewer than five matches, the
