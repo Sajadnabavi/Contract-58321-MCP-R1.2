@@ -370,7 +370,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         # Keep a deduplicated source ledger without merging run payloads.
         source_rows = [{"provider": x.get("provider", "OpenLigaDB"), "source_url": x["source_url"],
                         "retrieved_at_utc": x["retrieved_at_utc"], "season": x.get("season")}
-                       for x in historical_snapshots]
+                       for x in historical_snapshots
+                       if x is not None and x.get("source_url") and x.get("retrieved_at_utc")]
     elif provider == "football-data":
         # Each run gets separate bounded retries; a failed request never cancels
         # the other three acquisitions and no Run1 response is reused for Run2-L.
