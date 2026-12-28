@@ -23,6 +23,7 @@ from contract58321_football_data_adapter import acquire_run2l_samples, ProviderE
 from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
+from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_open_matchday import acquire_open_matchday_features
 from contract58321_open_matchday_registry import resolve_open_matchday_folder
 from contract58321_amd257_pipeline import run_pipeline as run_amd257_prediction, run_pipeline_by_names as run_amd257_prediction_by_names
@@ -32,7 +33,7 @@ from contract58321_chatgpt_evidence import (
     validate_independent_pair, validate_package_engine_bindings, AnalystPackageError
 )
 
-APP_VERSION = "58321-MCP-0.3.3"
+APP_VERSION = "58321-MCP-0.3.4"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -334,7 +335,40 @@ async def mcp(request: Request):
         elif method=="tools/call":
             name=params.get("name"); args=params.get("arguments") or {}
             if name=="contract58321_health": payload=_health()
-            elif name=="contract58321_execute_match": payload=execute_tool(args)
+            elif name=="contract58321_execute_match": payload=execute_tool(args)\n            elif name=="contract58321_discover_and_acquire_match":
+                discovery = discover_fixture_by_names(
+                    args["home_team_name"], args["away_team_name"],
+                    timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                    days_ahead=int(args.get("days_ahead", 45)),
+                    timeout_seconds=float(args.get("timeout_seconds", 15)))
+                if discovery.get("status") != "FIXTURE_DISCOVERED":
+                    payload = {
+                        "status": discovery.get("status", "UNKNOWN"),
+                        "fixture_discovery": discovery,
+                        "four_engine_execution": "NOT_EXECUTED",
+                        "prediction_release": "BLOCKED_NO_UNIQUE_VERIFIED_FIXTURE",
+                    }
+                else:
+                    fixture = discovery["fixture"]
+                    season = int((fixture.get("competition") or {}).get("season")
+                                 or fixture["kickoff_utc"][:4])
+                    acquisition = acquire_multi_provider_match_evidence(
+                        api_football_fixture_id=int(fixture["fixture_id"]),
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        season=season,
+                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    payload = {
+                        "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
+                        "fixture_discovery": discovery,
+                        "match_evidence": acquisition,
+                        "four_engine_execution": "NOT_EXECUTED_AUTOMATED_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
+                        "t_minus_10_capture": "NOT_CAPTURED",
+                        "draw_calibration": "NOT_VALIDATED",
+                        "double_chance": "BLOCKED_NOT_CALIBRATED",
+                        "prediction_release": "BLOCKED_UNTIL_INDEPENDENT_RUN_PACKAGES_AND_ALL_ENGINE_INPUTS_ARE_VALIDATED",
+                    }
+
             elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
