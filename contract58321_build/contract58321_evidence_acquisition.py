@@ -650,7 +650,7 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
     if not league_rows and isinstance(fixture.get("league_shortcut"), str) and isinstance(fixture.get("season"), int):
         try:
             league_snapshot = _fetch_openligadb_snapshot(fixture["league_shortcut"], fixture["season"])
-            league_rows = _openligadb_league_rows(league_snapshot, kickoff)
+            league_rows = _openligadb_league_rows(league_snapshot, evidence_cutoff)
             league_snapshot_meta = {
                 "provider": "OpenLigaDB", "source_url": league_snapshot["source_url"],
                 "retrieved_at_utc": league_snapshot["retrieved_at_utc"],
