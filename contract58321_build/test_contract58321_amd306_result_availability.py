@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import httpx
 
-from contract58321_amd306_result_availability import verify_match_result_availability
+from contract58321_amd306_result_availability import ResultAvailabilityError, verify_match_result_availability
 
 
 def _client(history, snapshot, history_status=200, snapshot_status=200):
@@ -52,10 +52,14 @@ def test_http_failure_does_not_substitute_retrieval_time():
 
 def test_rejects_boolean_score_and_invalid_identifiers():
     with _client([], []) as client:
-        result = verify_match_result_availability(
-            client, competition_id=11, season_id=22, match_id=42,
-            expected_home_score=True, expected_away_score=1)
-    assert result["status"] == "UNKNOWN_PUBLICATION_PROOF_UNAVAILABLE"
+        try:
+            verify_match_result_availability(
+                client, competition_id=11, season_id=22, match_id=42,
+                expected_home_score=True, expected_away_score=1)
+        except ResultAvailabilityError:
+            pass
+        else:
+            raise AssertionError("boolean score must be rejected")
     with _client([], []) as client:
         result = verify_match_result_availability(
             client, competition_id=0, season_id=22, match_id=42,
