@@ -40,11 +40,17 @@ class HistoricalCollectorTests(unittest.TestCase):
              "competition_name": "Test League", "season_name": "2025"},
         ]
         matches = []
-        for i in range(1, 13):
+        event_teams = {}
+        for i in range(1, 11):
+            if i <= 5:
+                home_name, away_name = "Home FC", f"Opponent {i}"
+            else:
+                home_name, away_name = f"Opponent {i}", "Away FC"
+            event_teams[i] = (home_name, away_name)
             matches.append({
-                "match_id": i, "match_date": f"2025-0{(i%9)+1}-01",
-                "home_team":{"home_team_name":"Home FC"},
-                "away_team":{"away_team_name":"Away FC"},
+                "match_id": i, "match_date": f"2025-{(i-1)//5+1:02d}-{i:02d}",
+                "home_team":{"home_team_name":home_name},
+                "away_team":{"away_team_name":away_name},
                 "home_score":1, "away_score":0,
             })
         def handler(request):
@@ -56,9 +62,11 @@ class HistoricalCollectorTests(unittest.TestCase):
             elif request.url.path.endswith("matches/11/22.json"):
                 payload = matches
             elif "/events/" in request.url.path:
+                match_id = int(request.url.path.rsplit("/", 1)[-1].removesuffix(".json"))
+                home_name, away_name = event_teams[match_id]
                 payload = [
-                    {"type":{"name":"Shot"},"team":{"name":"Home FC"},"shot":{"statsbomb_xg":0.2}},
-                    {"type":{"name":"Shot"},"team":{"name":"Away FC"},"shot":{"statsbomb_xg":0.1}},
+                    {"type":{"name":"Shot"},"team":{"name":home_name},"shot":{"statsbomb_xg":0.2}},
+                    {"type":{"name":"Shot"},"team":{"name":away_name},"shot":{"statsbomb_xg":0.1}},
                 ]
             else:
                 return httpx.Response(404, json={"error":"not found"})
@@ -85,9 +93,15 @@ class HistoricalCollectorTests(unittest.TestCase):
         self.assertTrue(result["independence_audit"]["separate_catalogue_fetches"])
         self.assertEqual(calls.count("/hudl/open-data/master/data/competitions.json"), 2)
         self.assertEqual(result["run1"]["windows"]["run1_home_all_venue"]["sample_count"], 5)
+        self.assertEqual(result["run1"]["windows"]["run1_away_all_venue"]["sample_count"], 5)
         self.assertEqual(result["run2l"]["windows"]["run2l_home_home"]["sample_count"], 5)
+        self.assertEqual(result["run2l"]["windows"]["run2l_away_away"]["sample_count"], 5)
+        self.assertTrue(all(x["opponent_name"] != "Away FC"
+                            for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
+        self.assertTrue(all(x["opponent_name"] != "Home FC"
+                            for x in result["run1"]["windows"]["run1_away_all_venue"]["matches"]))
         self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
-        self.assertTrue(all(x["xg_for"] == 0.1 for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
+        self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
         self.assertTrue(all(x["xg_available_at_utc"] == "2024-12-01T00:00:00+00:00"
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["available_at_utc"] is None
