@@ -4,6 +4,7 @@ Scope is limited to leagues exposed by OpenLigaDB. Community-maintained results
 are labelled REAL_PROVIDER_DATA, never treated as official or as T-10 captures.
 """
 from __future__ import annotations
+import hashlib
 import json
 import urllib.request
 import urllib.error
@@ -37,6 +38,8 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
             # Timestamp the completed response capture, not the pre-request moment.
             retrieved = datetime.now(timezone.utc).isoformat()
             payload = json.loads(raw.decode("utf-8"))
+            payload_sha256 = hashlib.sha256(raw).hexdigest()
+            payload_size_bytes = len(raw)
     except urllib.error.HTTPError as exc:
         raise OpenLigaDBError(f"OpenLigaDB HTTP {exc.code}") from exc
     except urllib.error.URLError as exc:
@@ -71,6 +74,9 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         "provider":"OpenLigaDB",
         "source_url":url,
         "retrieved_at_utc":retrieved,
+        "payload_sha256":payload_sha256,
+        "payload_size_bytes":payload_size_bytes,
+        "payload_hash_basis":"RAW_HTTP_RESPONSE_BYTES",
         "license":"ODbL",
         "auth":"NONE",
         "season":season,
