@@ -139,6 +139,10 @@ jobs:
 
           if rows == 0:
               raise RuntimeError("xG archive returned zero rows")
+          report["team_name_candidates"] = sorted(
+              name for name in teams
+              if "mainz" in name.casefold() or "dortmund" in name.casefold()
+          )
           report["xg_archive_audit"] = {
               "row_count": rows,
               "unique_match_id_count": len(seen) - duplicate_ids,
@@ -322,7 +326,8 @@ jobs:
               report["league_prior_audit"] = {
                   "row_count": len(benchmark_rows),
                   "columns": list(benchmark_rows[0].keys()) if benchmark_rows else [],
-                  "sample": benchmark_rows[:3]
+                  "sample": benchmark_rows[:3],
+                  "bundesliga": [row for row in benchmark_rows if (row.get("league_name") or "").casefold() == "bundesliga"]
               }
           except Exception as exc:
               report["league_prior_audit"] = {
@@ -351,6 +356,8 @@ jobs:
               "retrieved_at_utc": report["retrieved_at_utc"],
               "dataset_declarations": report["dataset_declarations"],
               "xg_archive_audit": report["xg_archive_audit"],
+              "team_name_candidates": report.get("team_name_candidates"),
+              "fixture_xg_windows": report.get("fixture_xg_windows"),
               "league_prior_audit": report.get("league_prior_audit"),
               "acceptance": report["acceptance"]
           }, ensure_ascii=False))
