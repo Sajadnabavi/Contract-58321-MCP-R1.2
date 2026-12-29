@@ -7,9 +7,9 @@ import contract58321_open_matchday as adapter
 
 
 INDEX = """# League index
-| Folder | League | Country | Sources |
-| --- | --- | --- | --- |
-| `GER_1_bundesliga` | Bundesliga | Germany | OpenLigaDB + ESPN |
+Folder | League | Country | Sources
+--- | --- | --- | ---
+`GER_1_bundesliga` | Bundesliga | Germany | OpenLigaDB + ESPN
 """
 
 
