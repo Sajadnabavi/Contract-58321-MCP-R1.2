@@ -169,7 +169,7 @@ jobs:
           except Exception as e:
               report["sources"]["open_matchday_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
 
-                    af=os.getenv("API_FOOTBALL_KEY","").strip()
+          af=os.getenv("API_FOOTBALL_KEY","").strip()
           if af:
               p=get("api_football_status","https://v3.football.api-sports.io/status",{"x-apisports-key":af})
               d=obj(obj(p).get("response"))
