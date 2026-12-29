@@ -274,7 +274,7 @@ def _competition_has_extra_time_risk(folder: str) -> bool:
 def _canonical_competition_key(value: str) -> str:
     raw = _norm_competition(value)
     tokens = [token for token in raw.split()
-              if not re.fullmatch(r"20\\d{2}", token)]
+              if not re.fullmatch(r"20\d{2}", token)]
     if "bundesliga" in tokens:
         if "austrian" in tokens:
             return "austrian bundesliga"
