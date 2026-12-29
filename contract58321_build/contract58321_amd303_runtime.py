@@ -49,8 +49,11 @@ def predict_xg_rates(registry: Sequence[Mapping[str, Any]], run_id: str,
         if not isinstance(source_ids,list) or len(source_ids)!=proof["training_n"]+proof["holdout_n"] or any(not str(x) for x in source_ids):
             raise XGTrainingError(f"{target}: missing source record lineage")
         try:
-            ts=[datetime.fromisoformat(proof[k].replace("Z","+00:00")).astimezone(timezone.utc)
+            parsed=[datetime.fromisoformat(proof[k].replace("Z","+00:00"))
                 for k in ("training_start_utc","training_end_utc","holdout_start_utc","holdout_end_utc")]
+            if any(x.tzinfo is None or x.utcoffset() is None for x in parsed):
+                raise ValueError("timezone-aware timestamps required")
+            ts=[x.astimezone(timezone.utc) for x in parsed]
         except Exception as exc:
             raise XGTrainingError("invalid chronological proof timestamps") from exc
         if not (ts[0]<=ts[1]<ts[2]<=ts[3]):
