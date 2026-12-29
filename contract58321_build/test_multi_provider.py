@@ -151,10 +151,9 @@ class MultiProviderTests(unittest.TestCase):
         self.assertEqual(len(result["providers"]["pitchapi"]["source_ledger"]), 6)
         self.assertFalse(any("api-sports.io" in url for url in fake.calls))
 
-if __name__ == "__main__":
-    unittest.main()
 
 
+class PitchAPIStandaloneTests(unittest.TestCase):
     def test_pitchapi_runs_without_api_football_and_keeps_missing_key_explicit(self):
         from contract58321_multi_provider import acquire_pitchapi_match_evidence
         with patch.dict(os.environ, {}, clear=True):
@@ -185,3 +184,6 @@ if __name__ == "__main__":
         self.assertNotIn("fake-pitch-key", str(result))
         self.assertEqual(result["forecast_effect"], "NONE_DIAGNOSTIC_ONLY")
 
+
+if __name__ == "__main__":
+    unittest.main()
