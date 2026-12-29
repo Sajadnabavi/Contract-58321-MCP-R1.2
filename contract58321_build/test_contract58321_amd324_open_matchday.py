@@ -160,15 +160,20 @@ def test_team_identity_normalization_handles_common_provider_name_variants():
 
 
 def test_collector_matches_provider_team_suffix_variants_without_fuzzy_guessing(monkeypatch):
+    epl_index = """# League index
+Folder | League | Country | Sources
+--- | --- | --- | ---
+`ENG_1_premier-league` | Premier League | England | ESPN + fd.co.uk
+"""
     payload = _csv_payload().replace(b"Home FC", b"Everton").replace(
         b"Away FC", b"Manchester City")
     _Client.responses = [
-        _Response(INDEX.encode("utf-8")), _Response(payload),
-        _Response(INDEX.encode("utf-8")), _Response(payload),
+        _Response(epl_index.encode("utf-8")), _Response(payload),
+        _Response(epl_index.encode("utf-8")), _Response(payload),
     ]
     monkeypatch.setattr(adapter.httpx, "Client", _Client)
     result = adapter.collect_open_matchday_independent_runs(
-        competition_name="Bundesliga", season_start_year=2026,
+        competition_name="Premier League", season_start_year=2026,
         home_team="Everton FC", away_team="Manchester City FC",
         kickoff_utc="2027-01-05T20:00:00Z",
     )
