@@ -362,42 +362,67 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
     runs: dict[str, dict[str, Any]] = {}
     acquisition_ids = {}
     for run_id in ("RUN1", "RUN2L"):
-        # A fresh index request and a fresh CSV acquisition are made for each run.
-        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
-            index_response = client.get(LEAGUE_INDEX_URL)
-            index_response.raise_for_status()
-            index_raw = index_response.content
-            index_text = index_raw.decode("utf-8-sig")
-            index_hash = hashlib.sha256(index_raw).hexdigest()
-            index_retrieved = datetime.now(timezone.utc).isoformat()
-        folder = _resolve_competition_folder(index_text, competition_name)
-        if _competition_has_extra_time_risk(folder):
-            acquisition_id = f"open-matchday:{run_id}:scope-excluded:{index_hash[:16]}"
+        # A failed Run1 source cannot suppress the independent Run2-L attempt.
+        index_hash = None
+        index_retrieved = None
+        index_ledger = []
+        results_csv_request_attempted = False
+        try:
+            with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+                index_response = client.get(LEAGUE_INDEX_URL)
+                index_response.raise_for_status()
+                index_raw = index_response.content
+                index_text = index_raw.decode("utf-8-sig")
+                index_hash = hashlib.sha256(index_raw).hexdigest()
+                index_retrieved = datetime.now(timezone.utc).isoformat()
+            folder = _resolve_competition_folder(index_text, competition_name)
+            index_ledger = [{
+                "provider": "Open-Matchday",
+                "source_id": f"open-matchday:{run_id}:league-index:{index_hash[:16]}",
+                "run_id": run_id, "url": LEAGUE_INDEX_URL,
+                "retrieved_at_utc": index_retrieved, "payload_sha256": index_hash,
+                "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
+            }]
+            if _competition_has_extra_time_risk(folder):
+                acquisition_id = f"open-matchday:{run_id}:scope-excluded:{index_hash[:16]}"
+                runs[run_id] = {
+                    "status": "UNSUPPORTED_COMPETITION_DURATION_SCOPE",
+                    "run_id": run_id, "acquisition_id": acquisition_id,
+                    "index_request_attempted": True, "results_csv_request_attempted": False,
+                    "competition_name_resolved": competition_name, "competition_folder": folder,
+                    "source_ledger": [{**index_ledger[0], "acquisition_id": acquisition_id}],
+                    "reason": "Cup/UEFA/knockout competitions may include extra time; 90-minute-only scope is not proven.",
+                }
+                acquisition_ids[run_id] = acquisition_id
+                continue
+            results_csv_request_attempted = True
+            result = acquire_open_matchday_features(
+                competition_folder=folder, season_code=season_code,
+                home_team=home_team, away_team=away_team,
+                kickoff_utc=kickoff.isoformat(), timeout_seconds=timeout_seconds)
+            result, acquisition_id = _tag_acquisition(result, run_id, index_hash, index_retrieved)
+            result["competition_name_resolved"] = competition_name
+            result["competition_folder"] = folder
+            result["index_request_attempted"] = True
+            result["results_csv_request_attempted"] = True
+            runs[run_id] = result
+            acquisition_ids[run_id] = acquisition_id
+        except Exception as exc:
+            failure_hash = hashlib.sha256(
+                f"{run_id}|{type(exc).__name__}|{str(exc)}|{index_hash or ''}".encode()
+            ).hexdigest()
+            acquisition_id = f"open-matchday:{run_id}:failure:{failure_hash[:16]}"
             runs[run_id] = {
-                "status": "UNSUPPORTED_COMPETITION_DURATION_SCOPE",
+                "status": "SOURCE_OR_COMPETITION_RESOLUTION_FAILURE",
                 "run_id": run_id, "acquisition_id": acquisition_id,
-                "competition_name_resolved": competition_name, "competition_folder": folder,
-                "source_ledger": [{
-                    "provider": "Open-Matchday",
-                    "source_id": f"open-matchday:{run_id}:league-index:{index_hash[:16]}",
-                    "acquisition_id": acquisition_id, "run_id": run_id,
-                    "url": LEAGUE_INDEX_URL, "retrieved_at_utc": index_retrieved,
-                    "payload_sha256": index_hash,
-                    "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
-                }],
-                "reason": "Cup/UEFA/knockout competitions may include extra time; 90-minute-only scope is not proven.",
+                "index_request_attempted": True,
+                "results_csv_request_attempted": results_csv_request_attempted,
+                "competition_name_resolved": competition_name,
+                "source_ledger": [{**entry, "acquisition_id": acquisition_id}
+                                  for entry in index_ledger],
+                "error_type": type(exc).__name__, "reason": str(exc)[:300],
             }
             acquisition_ids[run_id] = acquisition_id
-            continue
-        result = acquire_open_matchday_features(
-            competition_folder=folder, season_code=season_code,
-            home_team=home_team, away_team=away_team,
-            kickoff_utc=kickoff.isoformat(), timeout_seconds=timeout_seconds)
-        result, acquisition_id = _tag_acquisition(result, run_id, index_hash, index_retrieved)
-        result["competition_name_resolved"] = competition_name
-        result["competition_folder"] = folder
-        runs[run_id] = result
-        acquisition_ids[run_id] = acquisition_id
 
     run1 = runs["RUN1"]
     run2 = runs["RUN2L"]
@@ -425,11 +450,11 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
         "run2l_acquisition": run2,
         "source_ledger": ledger,
         "independence_audit": {
-            "separate_catalogue_requests": True,
-            "separate_results_csv_requests": all(bool(r.get("payload_sha256")) for r in runs.values()),
-            "separate_acquisition_ids": acquisition_ids["RUN1"] != acquisition_ids["RUN2L"],
+            "separate_catalogue_requests": all(bool(r.get("index_request_attempted")) for r in runs.values()),
+            "separate_results_csv_requests": all(bool(r.get("results_csv_request_attempted")) for r in runs.values()),
+            "separate_acquisition_ids": bool(acquisition_ids.get("RUN1") and acquisition_ids.get("RUN2L")) and acquisition_ids["RUN1"] != acquisition_ids["RUN2L"],
             "acquisition_ids": acquisition_ids,
-            "run1_run2l_same_payload_hash": run1.get("payload_sha256") == run2.get("payload_sha256"),
+            "run1_run2l_same_payload_hash": bool(run1.get("payload_sha256") and run2.get("payload_sha256")) and run1.get("payload_sha256") == run2.get("payload_sha256"),
             "shared_match_id_overlap_count": len(run1_ids & run2_ids),
             "shared_match_ids": sorted(run1_ids & run2_ids),
             "windows_blended": False,
