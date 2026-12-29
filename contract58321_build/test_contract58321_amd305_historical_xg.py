@@ -83,7 +83,7 @@ class HistoricalCollectorTests(unittest.TestCase):
         finally:
             mod.httpx.Client = old
         self.assertTrue(result["independence_audit"]["separate_catalogue_fetches"])
-        self.assertEqual(calls.count("/statsbomb/open-data/master/data/competitions.json"), 2)
+        self.assertEqual(calls.count("/hudl/open-data/master/data/competitions.json"), 2)
         self.assertEqual(result["run1"]["windows"]["run1_home_all_venue"]["sample_count"], 5)
         self.assertEqual(result["run2l"]["windows"]["run2l_home_home"]["sample_count"], 5)
         self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
