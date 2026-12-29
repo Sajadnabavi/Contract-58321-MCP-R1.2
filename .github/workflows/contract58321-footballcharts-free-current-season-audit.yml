@@ -382,16 +382,16 @@ jobs:
               def field(pattern, source):
                   m = re.search(pattern, source, flags=re.I|re.S)
                   return html.unescape(m.group(1)).strip() if m else None
-              bvb_home = field(r'"homeTeam"\\s*:\\s*\\{[^}]*?"team"\\s*:\\s*"([^"]+)"', bvb_html)
-              bvb_away = field(r'"adversaryTeam"\\s*:\\s*\\{[^}]*?"team"\\s*:\\s*"([^"]+)"', bvb_html)
-              bvb_date = field(r'"date"\\s*:\\s*"([^"]+)"', bvb_html)
-              bvb_time = field(r'"time"\\s*:\\s*"([^"]+)"', bvb_html)
-              bvb_venue = field(r'"venueName"\\s*:\\s*"([^"]+)"', bvb_html)
-              bvb_city = field(r'"venueCity"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_home = field(r'"homeTeam"\s*:\s*\{[^}]*?"team"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_away = field(r'"adversaryTeam"\s*:\s*\{[^}]*?"team"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_date = field(r'"date"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_time = field(r'"time"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_venue = field(r'"venueName"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_city = field(r'"venueCity"\s*:\s*"([^"]+)"', bvb_html)
               league_text = html.unescape(re.sub(r"<[^>]+>", " ", league_html))
-              league_text = re.sub(r"\\s+", " ", league_text)
+              league_text = re.sub(r"\s+", " ", league_text)
               official_row = re.search(
-                  r"08-Jan-2027\\s+20:30\\s+19:30\\s+Borussia Dortmund\\s+1\\. FSV Mainz 05",
+                  r"08-Jan-2027\s+20:30\s+19:30\s+Borussia Dortmund\s+1\. FSV Mainz 05",
                   league_text, flags=re.I
               )
               zone = ZoneInfo("Europe/Berlin")
