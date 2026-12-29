@@ -336,22 +336,22 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             run_id="RUN1", team_id=home_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
             route_ledger=amd290_route_ledger,
-            prefer_cached_only=snapshot_override is not None)
+            prefer_cached_only=False)
         r1a_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN1", team_id=away_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
             route_ledger=amd290_route_ledger,
-            prefer_cached_only=snapshot_override is not None)
+            prefer_cached_only=False)
         r2h_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN2L", team_id=home_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
             route_ledger=amd290_route_ledger,
-            prefer_cached_only=snapshot_override is not None)
+            prefer_cached_only=False)
         r2a_snapshot = _acquire_independent_openligadb_snapshot(
             run_id="RUN2L", team_id=away_team_id, league_shortcut=league_shortcut,
             season=season, cutoff_epoch=cutoff, fallback_snapshot=snapshot,
             route_ledger=amd290_route_ledger,
-            prefer_cached_only=snapshot_override is not None)
+            prefer_cached_only=False)
         def _empty_form(team_id: int) -> dict[str, Any]:
             return {"team_id": team_id, "all_recent": [], "home_recent": [],
                     "away_recent": [], "source": {"provider": "UNKNOWN",
