@@ -76,6 +76,10 @@ def test_independent_run1_and_run2l_reacquire_index_and_csv(monkeypatch):
     assert audit["shared_match_id_overlap_count"] == 10
     assert result["run1"]["home"]["record"]["played"] == 5
     assert result["run1"]["away"]["record"]["played"] == 5
+    assert result["run1_acquisition"]["source_ledger"][-1]["underlying_provider_row_counts"] == {
+        "espn": 5, "fixturedl": 5}
+    assert all(x["source"] == "espn" for x in result["run1"]["home"]["matches"])
+    assert all(x["source"] == "fixturedl" for x in result["run1"]["away"]["matches"])
     assert result["run2l"]["home_sample_count"] == 5
     assert result["run2l"]["away_sample_count"] == 5
     assert result["run1_acquisition"]["acquisition_id"] != result["run2l_acquisition"]["acquisition_id"]
