@@ -105,3 +105,9 @@ def test_cup_and_uefa_competitions_are_excluded_without_90_minute_proof():
     assert adapter._competition_has_extra_time_risk("ENG_1_fa-cup")
     assert adapter._competition_has_extra_time_risk("GER_1_dfb-pokal")
     assert not adapter._competition_has_extra_time_risk("GER_1_bundesliga")
+
+
+
+def test_competition_aliases_resolve_without_guessing_an_unlisted_league():
+    assert adapter._resolve_competition_folder(INDEX, "1. Bundesliga") == "GER_1_bundesliga"
+    assert adapter._resolve_competition_folder(INDEX, "German Bundesliga") == "GER_1_bundesliga"
