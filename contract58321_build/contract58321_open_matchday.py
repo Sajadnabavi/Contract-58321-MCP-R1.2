@@ -271,17 +271,30 @@ def _competition_has_extra_time_risk(folder: str) -> bool:
     return slug.startswith("uefa_") or any(token in slug for token in risky_tokens)
 
 
-def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
+def _canonical_competition_key(value: str) -> str:
+    raw = _norm_competition(value)
+    tokens = [token for token in raw.split()
+              if not re.fullmatch(r"20\\d{2}", token)]
+    if "bundesliga" in tokens:
+        if "austrian" in tokens:
+            return "austrian bundesliga"
+        if "2" in tokens:
+            return "2 bundesliga"
+        if "fussball" in tokens or "german" in tokens or "1" in tokens:
+            return "bundesliga"
     aliases = {
-        "1 bundesliga": "bundesliga", "german bundesliga": "bundesliga",
         "deutsche bundesliga": "bundesliga",
         "english premier league": "premier league",
         "spanish laliga": "la liga", "italian serie a": "serie a",
         "french ligue 1": "ligue 1", "dutch eredivisie": "eredivisie",
         "portuguese primeira liga": "primeira liga",
     }
-    wanted_raw = _norm_competition(competition_name)
-    wanted = aliases.get(wanted_raw, wanted_raw)
+    normalized = " ".join(tokens)
+    return aliases.get(normalized, normalized)
+
+
+def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
+    wanted = _canonical_competition_key(competition_name)
     matches = []
     for line in index_text.splitlines():
         stripped = line.strip()
@@ -289,7 +302,7 @@ def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
             continue
         cells = [x.strip().strip("`") for x in stripped.strip("|").split("|")]
         if len(cells) >= 2 and cells[0] and cells[1] and cells[0].lower() != "folder":
-            if _norm_competition(cells[1]) == wanted:
+            if _canonical_competition_key(cells[1]) == wanted:
                 matches.append(cells[0])
     if len(matches) != 1:
         raise ValueError("competition did not resolve uniquely in Open-Matchday league index")
