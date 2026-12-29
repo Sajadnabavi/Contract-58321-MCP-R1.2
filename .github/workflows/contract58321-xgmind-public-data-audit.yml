@@ -51,8 +51,8 @@ jobs:
               }
           }
 
-          def fetch(name, path):
-              url = BASE + path
+          def fetch(name, path, url_override=None):
+              url = url_override or (BASE + path)
               req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
               with urllib.request.urlopen(req, timeout=35) as response:
                   raw = response.read()
@@ -265,13 +265,29 @@ jobs:
               "home_all_venue": make_window(all_rows, target_fixture["home_team"], "all", run1_snapshot_time),
               "away_all_venue": make_window(all_rows, target_fixture["away_team"], "all", run1_snapshot_time)
           }
-          run2_raw = fetch("xg_match_archive_run2l", "data/european_football_xg_matches.csv")
-          run2_rows = list(csv.DictReader(io.StringIO(run2_raw.decode("utf-8-sig"))))
-          run2_snapshot_time = report["sources"]["xg_match_archive_run2l"]["retrieved_at_utc"]
+          run2_snapshot_time = None
           run2l_windows = {
-              "home_team_home_only": make_window(run2_rows, target_fixture["home_team"], "home_only", run2_snapshot_time),
-              "away_team_away_only": make_window(run2_rows, target_fixture["away_team"], "away_only", run2_snapshot_time)
+              "home_team_home_only": {"status":"UNKNOWN_SOURCE_UNAVAILABLE","scope":"home_only","sample_count":0,"target_count":5,"matches":[]},
+              "away_team_away_only": {"status":"UNKNOWN_SOURCE_UNAVAILABLE","scope":"away_only","sample_count":0,"target_count":5,"matches":[]}
           }
+          try:
+              run2_raw = fetch(
+                  "xg_match_archive_run2l",
+                  "data/european_football_xg_matches.csv",
+                  "https://cdn.jsdelivr.net/gh/ddzyx/xgmind-football-xg-dataset@main/data/european_football_xg_matches.csv"
+              )
+              run2_rows = list(csv.DictReader(io.StringIO(run2_raw.decode("utf-8-sig"))))
+              run2_snapshot_time = report["sources"]["xg_match_archive_run2l"]["retrieved_at_utc"]
+              run2l_windows = {
+                  "home_team_home_only": make_window(run2_rows, target_fixture["home_team"], "home_only", run2_snapshot_time),
+                  "away_team_away_only": make_window(run2_rows, target_fixture["away_team"], "away_only", run2_snapshot_time)
+              }
+          except Exception as exc:
+              report["sources"]["xg_match_archive_run2l"] = {
+                  "url": "https://cdn.jsdelivr.net/gh/ddzyx/xgmind-football-xg-dataset@main/data/european_football_xg_matches.csv",
+                  "status": "UNAVAILABLE",
+                  "error_class": type(exc).__name__
+              }
           latest_dates = [
               date.fromisoformat(w["latest_match_date"])
               for group in (run1_windows, run2l_windows)
@@ -285,14 +301,15 @@ jobs:
               "independence_audit": {
                   "separate_http_acquisitions": True,
                   "run1_payload_sha256": report["sources"]["xg_match_archive"]["sha256"],
-                  "run2l_payload_sha256": report["sources"]["xg_match_archive_run2l"]["sha256"],
-                  "same_payload_hash": report["sources"]["xg_match_archive"]["sha256"] == report["sources"]["xg_match_archive_run2l"]["sha256"],
+                  "run2l_payload_sha256": report["sources"].get("xg_match_archive_run2l", {}).get("sha256"),
+                  "same_payload_hash": report["sources"]["xg_match_archive"].get("sha256") == report["sources"].get("xg_match_archive_run2l", {}).get("sha256"),
                   "windows_blended": False
               },
               "latest_available_match_date": latest_date.isoformat() if latest_date else None,
               "gap_days_from_latest_available_match_to_fixture": (target_date-latest_date).days if latest_date else None,
               "snapshot_retrieval_before_fixture_kickoff": (
-                  datetime.fromisoformat(run1_snapshot_time.replace("Z","+00:00")) < target_kickoff
+                  bool(run2_snapshot_time)
+                  and datetime.fromisoformat(run1_snapshot_time.replace("Z","+00:00")) < target_kickoff
                   and datetime.fromisoformat(run2_snapshot_time.replace("Z","+00:00")) < target_kickoff
               ),
               "temporal_scope": "CURRENT_FUTURE_FIXTURE_SNAPSHOT_ONLY; DATE_ONLY_HISTORY; NOT_VALID_FOR_HISTORICAL_POINT_IN_TIME_BACKTEST",
