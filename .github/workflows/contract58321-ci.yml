@@ -133,6 +133,7 @@ jobs:
                   report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
                   # Execute the production Open-Matchday adapter against the nearest
                   # upcoming Bundesliga fixture, including independent Run1/Run2-L fetches.
+                  fixture_context={}
                   try:
                       from datetime import timedelta
                       import sys
@@ -151,6 +152,8 @@ jobs:
                           home=obj(fixture.get("team1")).get("teamName")
                           away=obj(fixture.get("team2")).get("teamName")
                           competition=fixture.get("leagueName") or "Bundesliga"
+                          fixture_context={"home":home,"away":away,"competition":competition,
+                            "kickoff_utc":kickoff.isoformat(),"openligadb_match_id":fixture.get("matchID")}
                           acquired=collect_open_matchday_independent_runs(
                               competition_name=competition,season_start_year=2026,
                               home_team=home,away_team=away,kickoff_utc=kickoff.isoformat())
@@ -170,7 +173,7 @@ jobs:
                   except Exception as e:
                       report["sources"]["open_matchday_production_adapter"]={
                         "status":"ADAPTER_OR_SOURCE_FAILURE","error_class":type(e).__name__,
-                        "reason":str(e)[:240]}
+                        "fixture":fixture_context,"reason":str(e)[:240]}
           except Exception as e: report["sources"]["openligadb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
 
           # FotMob public endpoints (unofficial access surface; validate terms before production use).
