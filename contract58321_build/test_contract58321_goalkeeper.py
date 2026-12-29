@@ -5,7 +5,7 @@ from contract58321_native import RunConfig, score_distribution
 from contract58321_stateful import MatchConfig, run_stateful_mc
 from contract58321_goalkeeper import (
     GoalkeeperProfile, GoalkeeperRun, GoalkeeperEvidenceError,
-    apply_goalkeeper_to_goal_rates, apply_goalkeeper_to_stateful,
+    apply_goalkeeper_to_goal_rates, apply_goalkeeper_to_event_model, apply_goalkeeper_to_stateful,
     validate_independent_runs, goalkeeper_audit,
 )
 
@@ -20,7 +20,17 @@ def profile(team, run, keeper, effect):
         evidence_record_ids=(f"{run}-{team}-match-1", f"{run}-{team}-match-2"),
         source_id=f"source-{run}-{team}", source_url="https://www.uefa.com/",
         acquisition_id=f"acq-{run}", method="source-backed goalkeeper event aggregation",
-        retrieved_at=CUTOFF, published_asof=CUTOFF, uncertainty=.08, status="ESTIMATED")
+        retrieved_at=CUTOFF, published_asof=CUTOFF, uncertainty=.08, status="ESTIMATED",
+        effects={
+            "shot_stopping_logit_effect": -.25 if team == "HOME" else .08,
+            "penalty_save_logit_effect": .35 if team == "HOME" else -.10,
+            "error_to_shot_per90": .04, "error_to_goal_per90": .006,
+            "goalkeeper_penalties_conceded_per90": .004,
+            "cross_claim_access_log_effect": -.06 if team == "HOME" else -.01,
+            "sweeping_access_log_effect": -.04,
+            "organization_access_log_effect": -.03,
+            "rebound_concession_per_chance": .08 if team == "HOME" else .14,
+        })
 
 def pair():
     return (GoalkeeperRun("RUN1", KO, "acq-RUN1", profile("HOME","RUN1","keeper-h1",-.12),
@@ -43,6 +53,20 @@ class GoalkeeperTests(unittest.TestCase):
         before=score_distribution(base.home_lambda,base.away_lambda)
         after=score_distribution(adjusted.home_lambda,adjusted.away_lambda)
         self.assertGreater(sum(abs(before.vector()[k]-after.vector()[k]) for k in ("1","X","2")),1e-8)
+
+    def test_event_adapter_preserves_distinct_keeper_mechanisms(self):
+        from test_contract58321_verified_execution import VerifiedExecutionTests
+        r1, _ = pair()
+        model = VerifiedExecutionTests().inputs()["event_run1"]
+        adjusted = apply_goalkeeper_to_event_model(model, r1)
+        home_keeper = adjusted.goalkeeper_event_effects["HOME"]
+        away_keeper = adjusted.goalkeeper_event_effects["AWAY"]
+        self.assertLess(home_keeper["shot_stopping_logit_effect"], 0)
+        self.assertGreater(home_keeper["penalty_save_logit_effect"], 0)
+        self.assertGreater(home_keeper["error_to_goal_per90"], 0)
+        self.assertIn("organization_access_log_effect", home_keeper)
+        self.assertIn("rebound_concession_per_chance", home_keeper)
+        self.assertNotEqual(home_keeper, away_keeper)
 
     def test_keeper_effect_reaches_stateful_monte_carlo(self):
         r1,_=pair()
