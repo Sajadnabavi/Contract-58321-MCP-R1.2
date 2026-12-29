@@ -293,21 +293,17 @@ def _tag_acquisition(result: dict[str, Any], run_id: str, index_sha256: str,
         matches = result.get("run1", {}).get(team_side, {}).get("matches", [])
         for row in matches:
             row["content_source_id"] = row.get("source_id")
-            row["source_id"] = acquisition_id
-            row["acquisition_id"] = acquisition_id
+                        row["acquisition_id"] = acquisition_id
     for key in ("home_last_5_home", "away_last_5_away"):
         for row in result.get("run2_l", {}).get(key, []):
             row["content_source_id"] = row.get("source_id")
-            row["source_id"] = acquisition_id
-            row["acquisition_id"] = acquisition_id
+                        row["acquisition_id"] = acquisition_id
     for entry in result.get("source_ledger", []):
-        entry["content_source_id"] = entry.get("source_id")
-        entry["source_id"] = acquisition_id
         entry["acquisition_id"] = acquisition_id
         entry["run_id"] = run_id
     result["source_ledger"] = [{
         "provider": "Open-Matchday",
-        "source_id": acquisition_id,
+        "source_id": f"open-matchday:{run_id}:league-index:{index_sha256[:16]}",
         "acquisition_id": acquisition_id,
         "run_id": run_id,
         "url": LEAGUE_INDEX_URL,
