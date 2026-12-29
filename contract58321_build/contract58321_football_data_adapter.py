@@ -46,8 +46,7 @@ def _get(url: str, token: str, timeout: int = 20):
             payload = json.loads(raw.decode("utf-8"))
             if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
                 raise ProviderError("football-data.org returned an invalid matches envelope")
-            digest = hashlib.sha256(raw).hexdigest()
-            return payload, retrieved_at, digest
+            return payload, retrieved_at
     except urllib.error.HTTPError as exc:
         raise ProviderError(
             f"football-data.org HTTP {exc.code}; check token, plan and rate limit"
@@ -76,7 +75,10 @@ def fetch_team_matches(
     kickoff = _utc(kickoff_utc)
     cutoff = kickoff - timedelta(minutes=10)
     url = f"{BASE}/teams/{team_id}/matches?status=FINISHED&limit={limit}"
-    payload, retrieved, raw_digest = _get(url, token)
+    payload, retrieved = _get(url, token)
+    raw_digest = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
     if retrieved.tzinfo is None or retrieved.utcoffset() is None:
         raise ProviderError("provider response completion timestamp must be timezone-aware")
     retrieved = retrieved.astimezone(timezone.utc)
