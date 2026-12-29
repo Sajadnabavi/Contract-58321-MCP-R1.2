@@ -88,7 +88,9 @@ class HistoricalCollectorTests(unittest.TestCase):
         self.assertEqual(result["run2l"]["windows"]["run2l_home_home"]["sample_count"], 5)
         self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["xg_for"] == 0.1 for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
-        self.assertTrue(all(x["available_at_utc"] == "2024-12-01T00:00:00+00:00"
+        self.assertTrue(all(x["xg_available_at_utc"] == "2024-12-01T00:00:00+00:00"
+                            for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
+        self.assertTrue(all(x["available_at_utc"] is None
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["publication_status"] == "GITHUB_FIRST_COMMIT_TIMESTAMP_VERIFIED"
                             for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
