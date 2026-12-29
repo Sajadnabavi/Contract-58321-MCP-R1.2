@@ -36,4 +36,4 @@ The independence audit preserves the prior raw-payload equality fields for compa
 
 ## Status
 
-IMPLEMENTED IN BRANCH — pending CI and review. This amendment closes a lineage-reporting ambiguity only; it does not complete the AMD269 system-wide remediation or authorize full Contract 58321 execution.
+MERGED AND DEPLOYED. PR #62 was squash-merged as commit ec1ae8e6cf83ba07e8a5a2e19bee298282f32bc6. GitHub Actions run #52612975761 passed the full test suite and Docker build. Render deploy dep-dcq2060m7kps738q1p40 reached LIVE, and the application startup and /health checks returned success. This amendment closes a lineage-reporting ambiguity only; it does not complete the AMD269 system-wide remediation or authorize full Contract 58321 execution.
