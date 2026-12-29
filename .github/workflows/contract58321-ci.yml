@@ -42,7 +42,9 @@ jobs:
           tags: contract58321-mcp:ci
 
   real-source-access:
-    if: github.event_name == 'push'
+    # Live provider calls are quota-bearing. Run them on main only, not for every
+    # temporary feature-branch push; PR CI still validates tests and container build.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     concurrency:
       group: contract58321-source-audit-${{ github.ref }}
       cancel-in-progress: true
