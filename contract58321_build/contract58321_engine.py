@@ -257,6 +257,20 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         stateful_run1=stateful_run1, stateful_run2l=stateful_run2l,
         goalkeeper_run1=goalkeeper_run1, goalkeeper_run2l=goalkeeper_run2l)
     binding_qc = _validate_engine_input_bindings(evidence_manifest, payloads)
+    if goalkeeper_run1 is not None and goalkeeper_run2l is not None:
+        keeper_ids = {
+            "run1": {rid for profile in (goalkeeper_run1.home, goalkeeper_run1.away)
+                     if profile for rid in profile.evidence_record_ids},
+            "run2l": {rid for profile in (goalkeeper_run2l.home, goalkeeper_run2l.away)
+                      if profile for rid in profile.evidence_record_ids},
+        }
+        for engine_name in ENGINE_NAMES:
+            engine_binding = evidence_manifest["engine_input_bindings"][engine_name]
+            for run_name, run_key in (("run1", "run1_evidence_record_ids"),
+                                      ("run2l", "run2l_evidence_record_ids")):
+                if not keeper_ids[run_name].issubset(set(engine_binding[run_key])):
+                    raise EvidenceGateError(
+                        f"{engine_name}:{run_name}: goalkeeper evidence IDs must be explicitly assigned to this numerical consumer")
     _validate_engine_source_links(evidence_manifest, pathway_run1_signals,
         pathway_run2l_signals, event_run1, event_run2l, stateful_run1, stateful_run2l)
     # Fingerprint binds the exact evidence manifest accepted at the engine boundary.
