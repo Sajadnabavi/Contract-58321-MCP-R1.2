@@ -27,9 +27,10 @@ jobs:
       - name: Fetch free current-season results, table and team goal timing
         run: |
           python - <<'PY'
-          import hashlib, json, math, re, urllib.request
+          import hashlib, html, json, math, re, urllib.request
           from collections import Counter
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
+          from zoneinfo import ZoneInfo
           from pathlib import Path
 
           BASE = "https://api.football-charts.com/api/v1"
@@ -346,12 +347,108 @@ jobs:
               "temporal_scope": "CURRENT_SEASON_SNAPSHOT_FOR_FUTURE_FIXTURE_ONLY; NO_PER_ROW_PUBLICATION_TIME; NOT_HISTORICAL_POINT_IN_TIME_TRAINING",
               "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY"
           }
+
+          # Official stadium-local T-10 proof for the sampled Bundesliga fixture.
+          # The club page proves the venue/local kickoff; the league page separately
+          # labels both CET and UTC. Any mismatch leaves the proof UNKNOWN.
+          def fetch_text(name, url):
+              req = urllib.request.Request(url, headers={
+                  "User-Agent": "Contract58321-Official-T10-Proof/1.0",
+                  "Accept": "text/html"
+              })
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  raw = response.read()
+                  status = response.status
+              text_value = raw.decode("utf-8", errors="replace")
+              report["sources"][name] = {
+                  "url": url,
+                  "http_status": status,
+                  "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+                  "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest()
+              }
+              return text_value
+
+          bvb_url = "https://www.bvb.de/de/en/match-schedule/match.html/2026-2027/Football/Professionals/Bundesliga/15/Borussia-Dortmund-1-FSV-Mainz-05.html"
+          bundesliga_url = "https://products.bundesliga.com/fixtures"
+          official_t10 = {
+              "status": "UNKNOWN_OFFICIAL_TIMEZONE_PROOF",
+              "fixture": TARGET,
+              "sources": [bvb_url, bundesliga_url]
+          }
+          try:
+              bvb_html = fetch_text("official_bvb_fixture_page", bvb_url)
+              league_html = fetch_text("official_bundesliga_fixtures_page", bundesliga_url)
+              def field(pattern, source):
+                  m = re.search(pattern, source, flags=re.I|re.S)
+                  return html.unescape(m.group(1)).strip() if m else None
+              bvb_home = field(r'"homeTeam"\\s*:\\s*\\{[^}]*?"team"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_away = field(r'"adversaryTeam"\\s*:\\s*\\{[^}]*?"team"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_date = field(r'"date"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_time = field(r'"time"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_venue = field(r'"venueName"\\s*:\\s*"([^"]+)"', bvb_html)
+              bvb_city = field(r'"venueCity"\\s*:\\s*"([^"]+)"', bvb_html)
+              league_text = html.unescape(re.sub(r"<[^>]+>", " ", league_html))
+              league_text = re.sub(r"\\s+", " ", league_text)
+              official_row = re.search(
+                  r"08-Jan-2027\\s+20:30\\s+19:30\\s+Borussia Dortmund\\s+1\\. FSV Mainz 05",
+                  league_text, flags=re.I
+              )
+              zone = ZoneInfo("Europe/Berlin")
+              local_kickoff = target_kickoff.astimezone(zone)
+              local_t10 = local_kickoff - timedelta(minutes=10)
+              utc_t10 = target_kickoff - timedelta(minutes=10)
+              identity_ok = (
+                  bvb_home == "Borussia Dortmund"
+                  and bvb_away == "1. FSV Mainz 05"
+                  and bvb_date == "2027-01-08"
+                  and (bvb_time or "").startswith("20:30")
+                  and bvb_venue == "SIGNAL IDUNA PARK"
+                  and bvb_city == "Dortmund"
+                  and bool(official_row)
+                  and local_kickoff.strftime("%Y-%m-%d %H:%M") == "2027-01-08 20:30"
+                  and local_kickoff.tzname() == "CET"
+              )
+              official_t10 = {
+                  "status": "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA" if identity_ok else "UNKNOWN_SOURCE_FIELDS_MISMATCH",
+                  "home_team": bvb_home,
+                  "away_team": bvb_away,
+                  "date": bvb_date,
+                  "stadium": bvb_venue,
+                  "stadium_city": bvb_city,
+                  "timezone_id": "Europe/Berlin",
+                  "timezone_abbreviation": local_kickoff.tzname(),
+                  "kickoff_local": local_kickoff.isoformat(),
+                  "kickoff_utc": target_kickoff.isoformat(),
+                  "t10_local": local_t10.isoformat(),
+                  "t10_utc": utc_t10.isoformat(),
+                  "official_bundesliga_row_matched": bool(official_row),
+                  "source_retrievals_before_t10": (
+                      datetime.fromisoformat(report["sources"]["official_bvb_fixture_page"]["retrieved_at_utc"]) <= utc_t10
+                      and datetime.fromisoformat(report["sources"]["official_bundesliga_fixtures_page"]["retrieved_at_utc"]) <= utc_t10
+                  ),
+                  "source_sha256": {
+                      "bvb": report["sources"]["official_bvb_fixture_page"]["sha256"],
+                      "bundesliga": report["sources"]["official_bundesliga_fixtures_page"]["sha256"]
+                  },
+                  "verified_at_utc": datetime.now(timezone.utc).isoformat(),
+                  "sources": [bvb_url, bundesliga_url]
+              }
+          except Exception as exc:
+              official_t10 = {
+                  "status": "UNKNOWN_OFFICIAL_TIMEZONE_PROOF",
+                  "error_class": type(exc).__name__,
+                  "sources": [bvb_url, bundesliga_url]
+              }
+          report["stadium_local_t10_proof"] = official_t10
+
           report["status"] = "EXECUTED_SOURCE_AUDIT" if run1_rows and run2_rows else "PARTIAL_SOURCE_ACCESS"
           Path("footballcharts-free-source-audit.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(json.dumps({
               "status":report["status"],
               "retrieved_at_utc":report["retrieved_at_utc"],
               "fixture_evidence":report["fixture_evidence"],
+              "stadium_local_t10_proof":report.get("stadium_local_t10_proof"),
               "sources":report["sources"],
               "acceptance":report["acceptance"]
           },ensure_ascii=False))
