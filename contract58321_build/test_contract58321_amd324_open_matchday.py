@@ -80,10 +80,11 @@ def test_independent_run1_and_run2l_reacquire_index_and_csv(monkeypatch):
     assert result["run2l"]["away_sample_count"] == 5
     assert result["run1_acquisition"]["acquisition_id"] != result["run2l_acquisition"]["acquisition_id"]
     assert all(x["available_at_utc"] is None for x in result["run2l"]["home_last_5_home"])
-    assert all(x["source_id"] == result["run1_acquisition"]["acquisition_id"]
+    assert all(x["acquisition_id"] == result["run1_acquisition"]["acquisition_id"]
                for x in result["run1"]["home"]["matches"])
-    assert all(x["source_id"] == result["run2l_acquisition"]["acquisition_id"]
+    assert all(x["acquisition_id"] == result["run2l_acquisition"]["acquisition_id"]
                for x in result["run2l"]["away_last_5_away"])
+    assert all(x["source_id"].startswith("open-matchday:") for x in result["source_ledger"])
     assert result["consumer_status"]["four_engine_numeric_consumption"] == "NOT_EXECUTED_UNVALIDATED"
 
 
