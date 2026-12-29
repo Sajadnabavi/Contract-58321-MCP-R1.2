@@ -66,7 +66,7 @@ def _fit(x, y, ridge=1.0, iterations=80):
 def _metrics(rows, probs):
     brier=mean([(p-float(r["actual_draw"]))**2 for r,p in zip(rows,probs)])
     logloss=mean([-(float(r["actual_draw"])*math.log(max(p,1e-15))+
-                    (1-float(r["actual_draw"])*math.log(max(1-p,1e-15)))) for r,p in zip(rows,probs)])
+                    (1-float(r["actual_draw"]))*math.log(max(1-p,1e-15))) for r,p in zip(rows,probs)])
     return brier,logloss
 
 
