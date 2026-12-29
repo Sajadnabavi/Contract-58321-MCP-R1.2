@@ -35,8 +35,9 @@ def _canonical_payload_hash(value) -> str:
 
 def _engine_payloads(*, native_run1, native_run2l, pathway_run1,
                      pathway_run1_signals, pathway_run2l, pathway_run2l_signals,
-                     event_run1, event_run2l, stateful_run1, stateful_run2l) -> dict:
-    return {
+                     event_run1, event_run2l, stateful_run1, stateful_run2l,
+                     goalkeeper_run1=None, goalkeeper_run2l=None) -> dict:
+    payloads = {
         "native_score_core": {"run1": native_run1, "run2l": native_run2l},
         "scoring_conceding_pathways": {
             "run1": {"config": pathway_run1, "signals": list(pathway_run1_signals)},
@@ -45,6 +46,14 @@ def _engine_payloads(*, native_run1, native_run2l, pathway_run1,
         "event_player_coach_bench_runtime": {"run1": event_run1, "run2l": event_run2l},
         "stateful_tactical_mc": {"run1": stateful_run1, "run2l": stateful_run2l},
     }
+    if goalkeeper_run1 is not None or goalkeeper_run2l is not None:
+        payloads["native_score_core"]["run1"] = {"config": native_run1, "goalkeeper": goalkeeper_run1}
+        payloads["native_score_core"]["run2l"] = {"config": native_run2l, "goalkeeper": goalkeeper_run2l}
+        payloads["scoring_conceding_pathways"]["run1"]["goalkeeper"] = goalkeeper_run1
+        payloads["scoring_conceding_pathways"]["run2l"]["goalkeeper"] = goalkeeper_run2l
+        payloads["stateful_tactical_mc"]["run1"] = {"config": stateful_run1, "goalkeeper": goalkeeper_run1}
+        payloads["stateful_tactical_mc"]["run2l"] = {"config": stateful_run2l, "goalkeeper": goalkeeper_run2l}
+    return payloads
 
 
 def _validate_engine_input_bindings(manifest: dict, payloads: dict) -> dict:
@@ -253,7 +262,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
         pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
         event_run1=event_run1, event_run2l=event_run2l,
-        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
+        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l,
+        goalkeeper_run1=goalkeeper_run1, goalkeeper_run2l=goalkeeper_run2l)
     out["execution_profile"] = "REAL_MATCH_EVIDENCE_GATED"
     out["evidence_qc"] = evidence_qc
     out["engine_input_binding_qc"] = binding_qc
