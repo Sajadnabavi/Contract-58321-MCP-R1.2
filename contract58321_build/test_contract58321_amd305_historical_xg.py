@@ -49,7 +49,9 @@ class HistoricalCollectorTests(unittest.TestCase):
             })
         def handler(request):
             calls.append(request.url.path)
-            if request.url.path.endswith("competitions.json"):
+            if request.url.host == "api.github.com":
+                payload = [{"commit":{"committer":{"date":"2024-12-01T00:00:00Z"}}}]
+            elif request.url.path.endswith("competitions.json"):
                 payload = catalogue
             elif request.url.path.endswith("matches/11/22.json"):
                 payload = matches
@@ -86,6 +88,10 @@ class HistoricalCollectorTests(unittest.TestCase):
         self.assertEqual(result["run2l"]["windows"]["run2l_home_home"]["sample_count"], 5)
         self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["xg_for"] == 0.1 for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
+        self.assertTrue(all(x["available_at_utc"] == "2024-12-01T00:00:00+00:00"
+                            for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
+        self.assertTrue(all(x["publication_status"] == "GITHUB_FIRST_COMMIT_TIMESTAMP_VERIFIED"
+                            for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
 
     def test_naive_kickoff_is_rejected(self):
         with self.assertRaises(HistoricalXGError):
