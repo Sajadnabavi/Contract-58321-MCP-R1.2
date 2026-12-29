@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+import hashlib
+from datetime import datetime, timezone
+
+import contract58321_open_matchday as adapter
+
+
+INDEX = """# League index
+| Folder | League | Country | Sources |
+| --- | --- | --- | --- |
+| `GER_1_bundesliga` | Bundesliga | Germany | OpenLigaDB + ESPN |
+"""
+
+
+def _csv_payload():
+    lines = [
+        "date,time,home,away,ft_home,ft_away,ft_result,home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,home_corners,away_corners,home_yellow,away_yellow,home_red,away_red,goal_minutes,source"
+    ]
+    for i in range(5):
+        day = 10 + i
+        lines.append(
+            f"2026-12-{day:02d},20:00,Home FC,Opponent H{i},2,1,H,12,8,5,3,9,10,6,3,1,2,0,0,\"12,65\",espn"
+        )
+        lines.append(
+            f"2026-12-{day:02d},18:00,Opponent A{i},Away FC,0,0,D,7,9,2,4,11,8,2,7,2,1,0,0,,fixturedl"
+        )
+    return ("\r\n".join(lines) + "\r\n").encode("utf-8")
+
+
+class _Response:
+    def __init__(self, content, status=200):
+        self.content = content
+        self.text = content.decode("utf-8")
+        self.status_code = status
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class _Client:
+    responses = []
+
+    def __init__(self, *args, **kwargs):
+        self.response = self.responses.pop(0)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def get(self, url):
+        return self.response
+
+
+def test_independent_run1_and_run2l_reacquire_index_and_csv(monkeypatch):
+    payload = _csv_payload()
+    _Client.responses = [
+        _Response(INDEX.encode("utf-8")), _Response(payload),
+        _Response(INDEX.encode("utf-8")), _Response(payload),
+    ]
+    monkeypatch.setattr(adapter.httpx, "Client", _Client)
+    result = adapter.collect_open_matchday_independent_runs(
+        competition_name="Bundesliga", season_start_year=2026,
+        home_team="Home FC", away_team="Away FC",
+        kickoff_utc="2027-01-05T20:00:00Z",
+    )
+    assert result["status"] == "EXECUTED"
+    audit = result["independence_audit"]
+    assert audit["separate_catalogue_requests"] is True
+    assert audit["separate_results_csv_requests"] is True
+    assert audit["separate_acquisition_ids"] is True
+    assert audit["run1_run2l_same_payload_hash"] is True
+    assert audit["shared_match_id_overlap_count"] == 10
+    assert result["run1"]["home"]["record"]["played"] == 5
+    assert result["run1"]["away"]["record"]["played"] == 5
+    assert result["run2l"]["home_sample_count"] == 5
+    assert result["run2l"]["away_sample_count"] == 5
+    assert result["run1_acquisition"]["acquisition_id"] != result["run2l_acquisition"]["acquisition_id"]
+    assert all(x["available_at_utc"] is None for x in result["run2l"]["home_last_5_home"])
+    assert all(x["source_id"] == result["run1_acquisition"]["acquisition_id"]
+               for x in result["run1"]["home"]["matches"])
+    assert all(x["source_id"] == result["run2l_acquisition"]["acquisition_id"]
+               for x in result["run2l"]["away_last_5_away"])
+    assert result["consumer_status"]["four_engine_numeric_consumption"] == "NOT_EXECUTED_UNVALIDATED"
+
+
+def test_open_matchday_never_uses_undocumented_xg_as_validated_feature():
+    stats = adapter._stats([{"home_xg": "1.25", "home_shots": "10"}], "home")
+    assert stats["shots"]["mean"] == 10
+    assert stats["xg"]["mean"] is None
+    assert stats["xg"]["status"] == "UNKNOWN_SCHEMA_OR_FIELD_PROVENANCE_NOT_VERIFIED_NOT_CONSUMED"
