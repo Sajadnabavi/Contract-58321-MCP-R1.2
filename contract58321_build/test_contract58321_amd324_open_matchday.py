@@ -147,3 +147,12 @@ def test_competition_index_parser_accepts_pipe_wrapped_markdown_rows():
 | `GER_1_bundesliga` | Bundesliga | Germany |
 """
     assert adapter._resolve_competition_folder(piped, "Bundesliga") == "GER_1_bundesliga"
+
+
+
+def test_team_identity_normalization_handles_common_provider_name_variants():
+    assert adapter._norm_team("Everton FC") == adapter._norm_team("Everton")
+    assert adapter._norm_team("Manchester City FC") == adapter._norm_team("Manchester City")
+    assert adapter._norm_team("1. FSV Mainz 05") == adapter._norm_team("Mainz 05")
+    assert adapter._norm_team("FC Bayern München") == adapter._norm_team("Bayern München")
+    assert adapter._norm_team("Wolverhampton Wanderers FC") == adapter._norm_team("Wolves")
