@@ -123,3 +123,31 @@ def test_draw_calibration_can_emit_separate_holdout_artifact_and_registry():
     assert len(out["registry"])==6
     assert out["artifact"]["immutable"] is True
     assert out["artifact"]["payload_sha256"]
+
+
+def test_xg_runtime_rejects_tampered_coefficient_payload():
+    registry=_registry()
+    registry[1]["coefficient"] += 0.25
+    with pytest.raises(Exception, match="coefficient payload"):
+        predict_xg_rates(registry,"RUN1",_features(("home_all_venue","away_all_venue")),
+                         _features(("home_all_venue","away_all_venue")))
+
+
+def test_xg_runtime_rejects_forged_or_non_improving_holdout_claim():
+    registry=_registry()
+    for row in registry:
+        if row["target"]=="HOME":
+            row["model_brier"]=row["baseline_brier"]
+    with pytest.raises(Exception, match="holdout does not beat"):
+        predict_xg_rates(registry,"RUN1",_features(("home_all_venue","away_all_venue")),
+                         _features(("home_all_venue","away_all_venue")))
+
+
+def test_xg_runtime_rejects_timezone_naive_validation_windows():
+    registry=_registry()
+    for row in registry:
+        if row["target"]=="HOME":
+            row["holdout_start_utc"]="2010-07-20T00:00:00"
+    with pytest.raises(Exception, match="invalid chronological proof timestamps"):
+        predict_xg_rates(registry,"RUN1",_features(("home_all_venue","away_all_venue")),
+                         _features(("home_all_venue","away_all_venue")))
