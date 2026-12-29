@@ -135,3 +135,13 @@ def test_run1_source_failure_does_not_prevent_independent_run2l_attempt(monkeypa
     assert result["independence_audit"]["separate_catalogue_requests"] is True
     assert result["independence_audit"]["separate_acquisition_ids"] is True
     assert result["independence_audit"]["separate_results_csv_requests"] is False
+
+
+
+def test_competition_index_parser_accepts_pipe_wrapped_markdown_rows():
+    piped = """# League index
+| Folder | League | Country |
+| --- | --- | --- |
+| `GER_1_bundesliga` | Bundesliga | Germany |
+"""
+    assert adapter._resolve_competition_folder(piped, "Bundesliga") == "GER_1_bundesliga"
