@@ -862,7 +862,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
             kickoff_utc=kickoff_utc,
             competition_name=competition_name,
             season_name=season_name,
-            max_matches=10,
+            max_matches=int(os.getenv("AMD305_MAX_MATCHES", "10")),
         )
         result["amd305_historical_xg"] = {
             "status": amd305.get("status", "UNKNOWN_COLLECTOR_STATUS"),
