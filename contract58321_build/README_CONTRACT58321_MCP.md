@@ -149,11 +149,13 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - The normal named-fixture prediction path now invokes the keyless Open-Matchday adapter after the existing AMD305 StatsBomb collection.
 - Open-Matchday competition folders are resolved from its live `LEAGUE_INDEX.md`; Run1 and Run2-L independently reacquire the index and results CSV in separate requests and receive distinct acquisition IDs.
 - Run1 preserves each team's recent all-venue result rows; Run2-L separately preserves home-team home-only and away-team away-only rows. Shared immutable match IDs are audited and windows are never blended.
+- Competition lookup supports the live upstream markdown index and explicit season-qualified league aliases; team matching uses conservative club-prefix/suffix normalization and explicit aliases only (no fuzzy team-name guessing).
 - Each aggregate row retains its winning upstream provider label (`openligadb`, `fixturedl`, `espn`, `fd.co.uk`, or `soccerway`). These labels are not counted as five separate observations, and the aggregate does not establish field-level provenance for every statistic.
 - Missing fields remain UNKNOWN. The adapter only derives documented results/statistics; undocumented advanced fields (including xG/xGOT) are retained as unvalidated/NOT_CONSUMED and cannot enter model training.
 - Same-day historical rows are excluded because the upstream time convention is not exact UTC. The CSV's daily refresh claim is not an individual result-publication timestamp; `available_at_utc` remains null and chronological xG training remains blocked.
 - Cup, UEFA and knockout competition feeds are excluded when 90-minute-only score scope cannot be proven; extra-time scores are never silently admitted.
 - Open-Matchday is free for informational/research non-commercial use per its upstream README; respect the upstream terms. No paid API or service is required.
+- Push CI exercises the actual adapter against live Bundesliga and Premier League fixtures, including independent Run1/Run2-L requests and row-level provider counts.
 - The adapter is diagnostic only: it does not alter 1/X/2 probabilities, draw calibration, four-engine coefficients or forecast authorization. A source outage is isolated from the native results-only baseline.
 
 ## AMD324 — correction to AMD305 availability semantics
