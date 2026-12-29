@@ -271,9 +271,9 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
             result_source_id = f"statsbomb:{run_id}:match-index:{row['competition_id']}:{row['season_id']}:{row['match_id']}"
             ledger.append({"source_id": source_id, "provider": PROVIDER,
                            "url": event_url, "retrieved_at_utc": retrieved,
-                           "published_at_utc": published_at,
+                           "commit_metadata_timestamp_utc": commit_metadata_at,
                            "publication_proof_url": history_url,
-                           "publication_status": publication_status,
+                           "publication_status": "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME",
                            "payload_sha256": event_hash})
             ledger.append({"source_id": result_source_id, "provider": PROVIDER,
                            "url": result_proof.get("proof_url"),
@@ -288,8 +288,8 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
                              "available_at_utc": result_proof.get("available_at_utc"),
                              "result_availability_status": result_proof.get("status"),
                              "result_availability_proof_url": result_proof.get("proof_url"),
-                             "xg_available_at_utc": published_at,
-                             "published_at_utc": published_at,
+                             "xg_available_at_utc": None,
+                             "published_at_utc": None,
                              "publication_status": publication_status,
                              "kickoff_utc": None,
                              "kickoff_utc_status": "UNKNOWN_DATE_ONLY_SOURCE_NO_TIMEZONE_PROOF",
