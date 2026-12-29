@@ -148,7 +148,10 @@ def fetch_team_matches(
         })
 
     rows.sort(key=lambda row: row["date"], reverse=True)
-    source_id = f"football-data-team-{team_id}-{raw_digest[:16]}"
+    acquisition_fingerprint = hashlib.sha256(
+        f"{team_id}|{raw_digest}|{retrieved.isoformat()}".encode("utf-8")
+    ).hexdigest()[:16]
+    source_id = f"football-data-team-{team_id}-{acquisition_fingerprint}"
     source = {
         "source_id": source_id,
         "evidence_record_id": f"{source_id}:response",
