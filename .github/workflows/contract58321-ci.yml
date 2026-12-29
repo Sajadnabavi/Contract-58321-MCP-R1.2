@@ -181,6 +181,7 @@ jobs:
           # ESPN public scoreboard feeds: live fixtures/results/competition metadata.
           try:
               espn_team_probe_id=None
+              espn_epl_events=[]
               for code in ["eng.1","ger.1","esp.1","ita.1","fra.1","ned.1","por.1","uefa.champions","uefa.europa"]: 
                   name="espn_"+code.replace(".","_")
                   payload=get(name,"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard")
@@ -194,7 +195,9 @@ jobs:
                           for competitor in (obj(comps[0]).get("competitors") if comps else []):
                               tid=obj(obj(competitor).get("team")).get("id")
                               if tid and tid not in team_ids: team_ids.append(tid)
-                      if code=="eng.1" and team_ids: espn_team_probe_id=team_ids[0]
+                      if code=="eng.1":
+                          espn_epl_events=events
+                          if team_ids: espn_team_probe_id=team_ids[0]
                       report["sources"][name].update({"event_count":len(events),
                         "league":league.get("name"),
                         "sample_event_ids":[obj(x).get("id") for x in events[:5]],
@@ -329,6 +332,48 @@ jobs:
                       future.append((kickoff,row))
               if future:
                   kickoff,fixture=min(future,key=lambda x:x[0])
+                  # Match ESPN's independent fixture feed to this exact provider fixture,
+                  # then acquire roster/injury metadata for both actual participants.
+                  try:
+                      import re
+                      def norm_team(value):
+                          return re.sub(r"\\b(fc|afc|cf|sc)\\b","",str(value or "").lower()).strip()
+                      fd_home=obj(fixture.get("homeTeam")).get("name")
+                      fd_away=obj(fixture.get("awayTeam")).get("name")
+                      matched=None
+                      for event in espn_epl_events:
+                          comps=obj(event).get("competitions") or []
+                          competitors=obj(comps[0]).get("competitors") if comps else []
+                          eh=next((obj(x) for x in competitors if obj(x).get("homeAway")=="home"),{})
+                          ea=next((obj(x) for x in competitors if obj(x).get("homeAway")=="away"),{})
+                          hn=obj(eh.get("team")).get("displayName") or obj(eh.get("team")).get("name")
+                          an=obj(ea.get("team")).get("displayName") or obj(ea.get("team")).get("name")
+                          if norm_team(hn)==norm_team(fd_home) and norm_team(an)==norm_team(fd_away):
+                              matched=(hn,an,obj(eh.get("team")).get("id"),obj(ea.get("team")).get("id"))
+                              break
+                      if matched:
+                          for side,tid in (("home",matched[2]),("away",matched[3])):
+                              if not tid: continue
+                              roster=get("espn_fixture_"+side+"_roster",
+                                f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{tid}/roster")
+                              if isinstance(roster,dict):
+                                  athletes=roster.get("athletes") if isinstance(roster.get("athletes"),list) else []
+                                  report["sources"]["espn_fixture_"+side+"_roster"].update({
+                                    "fixture_team":fd_home if side=="home" else fd_away,
+                                    "espn_team_id":tid,"athlete_count":len(athletes),
+                                    "sample_player_ids":[obj(x).get("id") for x in athletes[:10]],
+                                    "sample_player_names":[obj(x).get("fullName") for x in athletes[:10]]})
+                              injury=get("espn_fixture_"+side+"_injuries",
+                                f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{tid}/injuries")
+                              if isinstance(injury,dict):
+                                  items=injury.get("items") if isinstance(injury.get("items"),list) else injury.get("injuries",[])
+                                  report["sources"]["espn_fixture_"+side+"_injuries"].update({
+                                    "fixture_team":fd_home if side=="home" else fd_away,
+                                    "injury_record_count":len(items) if isinstance(items,list) else None})
+                      else:
+                          report["sources"]["espn_fixture_roster_mapping"]={"status":"TEAM_NAME_MATCH_NOT_FOUND"}
+                  except Exception as e:
+                      report["sources"]["espn_fixture_roster_mapping"]={"status":"UNAVAILABLE","error_class":type(e).__name__}
                   home_id=obj(fixture.get("homeTeam")).get("id")
                   away_id=obj(fixture.get("awayTeam")).get("id")
                   windows={}
