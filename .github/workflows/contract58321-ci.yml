@@ -148,7 +148,10 @@ jobs:
               p=get("football_data_org_epl_matches",
                 "https://api.football-data.org/v4/competitions/PL/matches?season=2026",{"X-Auth-Token":fd})
               if isinstance(p,dict):
-                  report["sources"]["football_data_org_epl_matches"]["match_count"]=p.get("count")
+                  result_set=obj(p.get("resultSet"))
+                  match_rows=p.get("matches") if isinstance(p.get("matches"),list) else []
+                  report["sources"]["football_data_org_epl_matches"]["match_count"]=result_set.get("count",len(match_rows))
+                  report["sources"]["football_data_org_epl_matches"]["played_count"]=result_set.get("played")
                   report["sources"]["football_data_org_epl_matches"]["competition"]=obj(p.get("competition")).get("name")
           else: report["sources"]["football_data_org_epl_matches"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
 
