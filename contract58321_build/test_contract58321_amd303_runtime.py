@@ -6,16 +6,40 @@ from contract58321_forecast_archive import _canonical, ArchiveError, _dsn
 
 
 def _registry(run="RUN1"):
+    import hashlib, json
+    from datetime import datetime, timedelta, timezone
     scopes=("home_all_venue","away_all_venue") if run=="RUN1" else ("home_home_only","away_away_only")
+    train_ids=[f"train-{i}" for i in range(200)]
+    holdout_ids=[f"holdout-{i}" for i in range(100)]
+    source_ids=[f"provider-record-{i}" for i in range(300)]
+    digest=lambda v:hashlib.sha256(json.dumps(v,sort_keys=True,separators=(",",":"),default=str).encode()).hexdigest()
+    baseline_brier,model_brier,baseline_ll,model_ll=.7,.6,1.2,1.1
+    validation=digest({"run":run,"train":train_ids,"holdout":holdout_ids,
+        "model":[model_brier,model_ll],"baseline":[baseline_brier,baseline_ll]})
+    start=datetime(2010,1,1,tzinfo=timezone.utc)
+    training_end=(start+timedelta(days=199)).isoformat()
+    holdout_start=(start+timedelta(days=200)).isoformat()
+    common={"validation_id":validation,"training_n":200,"holdout_n":100,
+        "training_match_ids":train_ids,"holdout_match_ids":holdout_ids,
+        "training_start_utc":start.isoformat(),"training_end_utc":training_end,
+        "holdout_start_utc":holdout_start,"holdout_end_utc":(start+timedelta(days=299)).isoformat(),
+        "data_fingerprint":digest(train_ids+holdout_ids),"source_fingerprint":digest(source_ids),
+        "source_record_ids":source_ids,"baseline_brier":baseline_brier,"model_brier":model_brier,
+        "baseline_logloss":baseline_ll,"model_logloss":model_ll,"ridge":10.0,
+        "registry_status":"VALIDATED_HOLDOUT"}
     rows=[]
     for target in ("HOME","AWAY"):
-        mid="m-home" if target=="HOME" else "m-away"
+        names=[(scope,feature) for scope in scopes for feature in
+            ("xg_for_per_match","xg_against_per_match","shots_for_per_match","shots_against_per_match")]
+        means=[1.0]*len(names); scales=[1.0]*len(names); beta=[0.0]+[0.01]*len(names)
+        model_hash=digest({"names":names,"means":means,"scales":scales,"beta":beta,"ridge":10.0})
+        mid="AMD303-XG-"+model_hash[:16]
+        target_common={**common,"model_id":mid,"model_sha256":model_hash}
         rows.append({"run_id":run,"target":target,"scope":"GLOBAL","feature":"__INTERCEPT__",
-                     "coefficient":0.0,"center":0.0,"scale":1.0,"validation_id":"v1","model_id":mid,"registry_status":"VALIDATED_HOLDOUT"})
-        for scope in scopes:
-            for feature in ("xg_for_per_match","xg_against_per_match","shots_for_per_match","shots_against_per_match"):
-                rows.append({"run_id":run,"target":target,"scope":scope,"feature":feature,
-                    "coefficient":0.01,"center":1.0,"scale":1.0,"validation_id":"v1","model_id":mid,"registry_status":"VALIDATED_HOLDOUT"})
+            "coefficient":0.0,"center":0.0,"scale":1.0,**target_common})
+        for i,(scope,feature) in enumerate(names):
+            rows.append({"run_id":run,"target":target,"scope":scope,"feature":feature,
+                "coefficient":beta[i+1],"center":means[i],"scale":scales[i],**target_common})
     return rows
 
 
