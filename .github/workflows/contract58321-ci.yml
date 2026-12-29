@@ -96,7 +96,8 @@ jobs:
 
           try:
               of=get("openfootball_epl_2026_27","https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json")
-              raw_rows=obj(of).get("matches",[])\n    rows=[obj(x) for x in raw_rows if isinstance(x,dict)] if isinstance(raw_rows,list) else []
+              raw_rows=obj(of).get("matches",[])
+              rows=[obj(x) for x in raw_rows if isinstance(x,dict)] if isinstance(raw_rows,list) else []
               played=[x for x in rows if isinstance(obj(x.get("score")).get("ft"),list) and len(obj(x.get("score")).get("ft"))==2]
               latest=max((x.get("date","") for x in played),default=None)
               age=(date.today()-date.fromisoformat(latest)).days if latest else None
