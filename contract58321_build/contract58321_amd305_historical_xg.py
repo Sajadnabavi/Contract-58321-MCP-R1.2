@@ -218,21 +218,25 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
             match_id = row.get("match_id")
             if not isinstance(match_id, int) or match_id <= 0:
                 continue
-            for side, team, opponent, venue in (
-                ("home", home_team, away_team, "home"),
-                ("away", away_team, home_team, "away"),
+            for side, team in (
+                ("home", home_team),
+                ("away", away_team),
             ):
-                if _norm(team) not in {_norm(hn), _norm(an)}:
+                # Each side's recent form is against its actual historical opponents,
+                # not restricted to the other team in the upcoming fixture.
+                team_norm = _norm(team)
+                if team_norm not in {_norm(hn), _norm(an)}:
                     continue
-                actual_venue = "home" if _norm(team) == _norm(hn) else "away"
+                actual_venue = "home" if team_norm == _norm(hn) else "away"
                 if run_id == "RUN2L" and actual_venue != ("home" if side == "home" else "away"):
                     continue
-                if _norm(opponent) not in {_norm(hn), _norm(an)} or _norm(opponent) == _norm(team):
+                opponent_name = an if actual_venue == "home" else hn
+                if not opponent_name or _norm(opponent_name) == team_norm:
                     continue
                 candidates[side].append({
                     "match_id": str(match_id), "match_date": match_date_text,
                     "kickoff_time_status": "UNKNOWN_DATE_ONLY_SOURCE",
-                    "team_name": team, "opponent_name": opponent, "venue": actual_venue,
+                    "team_name": team, "opponent_name": opponent_name, "venue": actual_venue,
                     "goals_for": _real_score(row.get("home_score") if actual_venue == "home" else row.get("away_score")),
                     "goals_against": _real_score(row.get("away_score") if actual_venue == "home" else row.get("home_score")),
                     "competition_id": cid, "season_id": sid,
