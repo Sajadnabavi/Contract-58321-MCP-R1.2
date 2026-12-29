@@ -190,6 +190,11 @@ def build_training_rows(matches: Sequence[Mapping[str, Any]], *, max_history: in
             selected_away = away_rows[-max_history:]
             feature_ids = [x["match_id"] for x in selected_home + selected_away]
             feature_sources = [x["source_id"] for x in selected_home + selected_away]
+            feature_availability_records = [{
+                "match_id": x["match_id"],
+                "source_id": x["source_id"],
+                "feature_available_at_utc": x["feature_available_at_utc"],
+            } for x in selected_home + selected_away]
             feature_available = max(
                 [_utc(x["feature_available_at_utc"]) for x in selected_home + selected_away]
             ).isoformat()
@@ -205,7 +210,9 @@ def build_training_rows(matches: Sequence[Mapping[str, Any]], *, max_history: in
                 },
                 "feature_match_ids": feature_ids,
                 "feature_source_ids": feature_sources,
+                "feature_availability_records": feature_availability_records,
                 "home_goals": match["home_goals"], "away_goals": match["away_goals"],
+                "source_url": match["source_url"],
                 "source_id": match["source_id"], "dependency_group": match["dependency_group"],
             })
 
@@ -317,7 +324,8 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
             raise TrainingError("training example must be a mapping")
         required = ("match_id", "kickoff_utc", "feature_available_at_utc",
                     "result_available_at_utc", "home_goals", "away_goals",
-                    "scope_features", "source_id", "dependency_group")
+                    "scope_features", "source_url", "source_id", "dependency_group",
+                    "feature_match_ids", "feature_source_ids", "feature_availability_records")
         if any(k not in raw for k in required):
             raise TrainingError("training example missing temporal availability or lineage")
         when = _utc(raw["kickoff_utc"])
@@ -332,8 +340,24 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
         mid = str(raw["match_id"]).strip()
         if not mid or mid in seen:
             raise TrainingError("training examples contain duplicate or empty match IDs")
-        if not raw.get("source_id") or not raw.get("dependency_group"):
+        if (not raw.get("source_id") or not raw.get("dependency_group")
+                or not isinstance(raw.get("source_url"), str)
+                or not raw["source_url"].startswith("https://")):
             raise TrainingError("training example source lineage is mandatory")
+        feature_ids = raw["feature_match_ids"]
+        feature_sources = raw["feature_source_ids"]
+        availability_records = raw["feature_availability_records"]
+        if (not isinstance(feature_ids, list) or not feature_ids
+                or not isinstance(feature_sources, list) or len(feature_sources) != len(feature_ids)
+                or not isinstance(availability_records, list) or len(availability_records) != len(feature_ids)):
+            raise TrainingError("every rolling feature must retain its match/source/availability lineage")
+        if str(raw["match_id"]) in {str(x) for x in feature_ids}:
+            raise TrainingError("target match cannot appear in its own historical feature window")
+        for record in availability_records:
+            if not isinstance(record, Mapping) or not record.get("match_id") or not record.get("source_id"):
+                raise TrainingError("feature availability record lacks match/source identity")
+            if _utc(record.get("feature_available_at_utc")) > when:
+                raise TrainingError("a rolling feature source became available after the historical kickoff")
         if when >= cutoff:
             raise TrainingError("post-fixture training example is forbidden")
         normalized.append((when, {**dict(raw), "match_id": mid}))
@@ -355,7 +379,7 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
         "run_id":run_id,
         "train_ids":[x["match_id"] for x in train],
         "holdout_ids":[x["match_id"] for x in holdout],
-        "feature_availability":[x["feature_available_at_utc"] for x in ordered],
+        "feature_availability":[x["feature_availability_records"] for x in ordered],
         "result_availability":[x["result_available_at_utc"] for x in ordered],
         "model_metrics":model_metrics,"baseline_metrics":baseline_metrics,
     })
