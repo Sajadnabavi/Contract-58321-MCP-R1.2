@@ -1,11 +1,6 @@
 name: Contract 58321 real-source access probe
 
 on:
-  push:
-    branches:
-      - amd305-310/executable-historical-xg
-    paths:
-      - '.github/workflows/contract58321-source-access-probe.yml'
   workflow_dispatch:
 
 permissions:
