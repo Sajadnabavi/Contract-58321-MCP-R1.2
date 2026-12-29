@@ -115,7 +115,7 @@ def test_fixture_lookup_is_exact_and_rejects_wrong_kickoff(monkeypatch):
 
 
 def test_fixture_schedule_completed_after_t10_is_rejected(monkeypatch):
-    kickoff = datetime.now(timezone.utc) + timedelta(minutes=5)
+    kickoff = datetime.now(timezone.utc) + timedelta(minutes=15)
     monkeypatch.setattr(live, "_provider_get",
                         lambda *_args, **_kwargs: (
                             _fixture_payload(kickoff=kickoff.isoformat()),
