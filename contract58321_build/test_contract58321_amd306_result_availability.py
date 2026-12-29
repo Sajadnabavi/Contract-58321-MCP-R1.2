@@ -61,7 +61,11 @@ def test_rejects_boolean_score_and_invalid_identifiers():
         else:
             raise AssertionError("boolean score must be rejected")
     with _client([], []) as client:
-        result = verify_match_result_availability(
-            client, competition_id=0, season_id=22, match_id=42,
-            expected_home_score=2, expected_away_score=1)
-    assert result["available_at_utc"] is None
+        try:
+            verify_match_result_availability(
+                client, competition_id=0, season_id=22, match_id=42,
+                expected_home_score=2, expected_away_score=1)
+        except ResultAvailabilityError:
+            pass
+        else:
+            raise AssertionError("zero competition ID must be rejected")
