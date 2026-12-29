@@ -15,7 +15,7 @@ def test_football_data_independent_retry_uses_bounded_backoff_and_preserves_atte
             "all_recent": [], "home_recent": [], "away_recent": []}
     ledger = []
     with patch.object(pipeline, "fetch_team_matches",
-                      side_effect=[ProviderError("HTTP 429"), ProviderError("HTTP 503"), good]) as fetch, \
+                      side_effect=[ProviderError("HTTP 429", retry_after_seconds=7), ProviderError("HTTP 503"), good]) as fetch, \
          patch.object(pipeline.time, "sleep") as sleep:
         result = pipeline._fetch_football_data_independently(
             "RUN1", 57, "2027-01-01T20:00:00Z", "test-token", ledger, attempts=3)
@@ -23,7 +23,7 @@ def test_football_data_independent_retry_uses_bounded_backoff_and_preserves_atte
     assert fetch.call_count == 3
     assert [entry["attempt"] for entry in ledger] == [1, 2, 3]
     assert [entry["status"] for entry in ledger] == ["FAILED", "FAILED", "SUCCEEDED"]
-    assert sleep.call_args_list[0].args == (2,)
+    assert sleep.call_args_list[0].args == (7.0,)
     assert sleep.call_args_list[1].args == (4,)
 
 def test_gamma_poisson_rate_is_explicit_estimate():
