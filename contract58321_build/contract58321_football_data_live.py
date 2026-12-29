@@ -69,7 +69,7 @@ def _retry_provider_call(call, *, cutoff: datetime, max_attempts: int):
 
 def _fixture_identity_matches(match: dict[str, Any], home: str, away: str,
                               kickoff: datetime) -> bool:
-    if match.get("status") == "FINISHED":
+    if match.get("status") not in {"SCHEDULED", "TIMED"}:
         return False
     try:
         match_kickoff = _utc(match["utcDate"])
@@ -157,6 +157,13 @@ def collect_football_data_independent_windows(
         }
 
     fixture_payload, fixture_retrieved = fixture_result
+    if fixture_retrieved.tzinfo is None or fixture_retrieved.utcoffset() is None:
+        return {
+            "status": "UNKNOWN_FIXTURE_RETRIEVAL_TIMESTAMP",
+            "reason": "Fixture schedule response completion timestamp is not timezone-aware.",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+        }
     fixture_retrieved = fixture_retrieved.astimezone(timezone.utc)
     if fixture_retrieved > cutoff:
         return {
