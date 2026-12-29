@@ -197,6 +197,7 @@ def collect_football_data_independent_windows(
         "payload_sha256": fixture_digest,
         "response_match_count": len(fixture_payload["matches"]),
         "evidence_class": "REAL_DIRECT_PROVIDER_RESPONSE",
+        "provider_independence_status": "DISTINCT_PROVIDER_ENDPOINT_UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
         "scope": "fixture identity and team-ID resolution only",
     }
     if len(fixture_candidates) != 1:
@@ -248,6 +249,7 @@ def collect_football_data_independent_windows(
                 "provider": "football-data.org v4",
                 "source_id": failure_id, "acquisition_id": failure_id,
                 "run_window": label, "evidence_class": "SOURCE_FAILURE",
+                "provider_independence_status": "DISTINCT_PROVIDER_ENDPOINT_UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
                 "reason": attempt.get("reason"),
             })
             continue
@@ -262,6 +264,7 @@ def collect_football_data_independent_windows(
             "run_window": label,
             "attempts": attempt["attempts"],
             "evidence_class": "REAL_DIRECT_PROVIDER_RESPONSE",
+            "provider_independence_status": "DISTINCT_PROVIDER_ENDPOINT_UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
         })
         for row in rows:
             row["acquisition_id"] = acquisition_id
@@ -315,6 +318,7 @@ def collect_football_data_independent_windows(
     return {
         "status": status,
         "provider": "football-data.org v4",
+        "provider_independence_status": "DISTINCT_PROVIDER_ENDPOINT_UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
         "competition_code": competition_code,
         "fixture": {
             "match_id": str(fixture.get("id")),
@@ -343,6 +347,11 @@ def collect_football_data_independent_windows(
         },
         "independence_audit": {
             "four_independent_team_requests": all_requests_attempted,
+            "four_team_requests_attempted": all_requests_attempted,
+            "four_team_responses_successful": all(
+                acquired[label].get("status") in successful_window_statuses
+                for label, _, _ in windows
+            ),
             "distinct_acquisition_ids": len({
                 acquired[label].get("acquisition_id") for label, _, _ in windows
                 if acquired[label].get("acquisition_id")
