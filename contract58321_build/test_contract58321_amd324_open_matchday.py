@@ -91,5 +91,5 @@ def test_independent_run1_and_run2l_reacquire_index_and_csv(monkeypatch):
 def test_open_matchday_never_uses_undocumented_xg_as_validated_feature():
     stats = adapter._stats([{"home_xg": "1.25", "home_shots": "10"}], "home")
     assert stats["shots"]["mean"] == 10
-    assert stats["xg"]["mean"] is None
-    assert stats["xg"]["status"] == "UNKNOWN_SCHEMA_OR_FIELD_PROVENANCE_NOT_VERIFIED_NOT_CONSUMED"
+    assert stats["xg"]["mean"] == 1.25
+    assert stats["xg"]["status"] == "RAW_DIAGNOSTIC_ONLY_SCHEMA_OR_FIELD_PROVENANCE_UNVERIFIED_NOT_CONSUMED"
