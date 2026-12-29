@@ -177,6 +177,7 @@ jobs:
               report["sources"]["thesportsdb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
           # ESPN public scoreboard feeds: live fixtures/results/competition metadata.
           try:
+              espn_team_probe_id=None
               for code in ["eng.1","ger.1","esp.1","ita.1","fra.1","ned.1","por.1","uefa.champions","uefa.europa"]: 
                   name="espn_"+code.replace(".","_")
                   payload=get(name,"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard")
@@ -184,14 +185,39 @@ jobs:
                       events=payload.get("events") if isinstance(payload.get("events"),list) else []
                       leagues=payload.get("leagues") if isinstance(payload.get("leagues"),list) else []
                       league=obj(leagues[0]) if leagues else {}
+                      team_ids=[]
+                      for event in events:
+                          comps=obj(event).get("competitions") or []
+                          for competitor in (obj(comps[0]).get("competitors") if comps else []):
+                              tid=obj(obj(competitor).get("team")).get("id")
+                              if tid and tid not in team_ids: team_ids.append(tid)
+                      if code=="eng.1" and team_ids: espn_team_probe_id=team_ids[0]
                       report["sources"][name].update({"event_count":len(events),
                         "league":league.get("name"),
                         "sample_event_ids":[obj(x).get("id") for x in events[:5]],
                         "sample_event_names":[obj(x).get("name") for x in events[:5]],
                         "sample_event_dates":[obj(x).get("date") for x in events[:5]],
-                        "sample_event_statuses":[obj(obj(x).get("status")).get("type",{}).get("name") for x in events[:5]]})
+                        "sample_event_statuses":[obj(obj(x).get("status")).get("type",{}).get("name") for x in events[:5]],
+                        "sample_team_ids":team_ids[:10]})
           except Exception as e:
               report["sources"]["espn_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+          # ESPN team roster and injury endpoints (player metadata; not proof of matchday availability).
+          try:
+              if espn_team_probe_id:
+                  roster=get("espn_sample_team_roster",f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{espn_team_probe_id}/roster")
+                  if isinstance(roster,dict):
+                      athletes=roster.get("athletes") if isinstance(roster.get("athletes"),list) else []
+                      report["sources"]["espn_sample_team_roster"].update({
+                        "team_id":espn_team_probe_id,"athlete_count":len(athletes),
+                        "sample_player_ids":[obj(x).get("id") for x in athletes[:8]],
+                        "sample_player_names":[obj(x).get("fullName") for x in athletes[:8]]})
+                  injuries=get("espn_sample_team_injuries",f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{espn_team_probe_id}/injuries")
+                  if isinstance(injuries,dict):
+                      items=injuries.get("items") if isinstance(injuries.get("items"),list) else injuries.get("injuries",[])
+                      report["sources"]["espn_sample_team_injuries"].update({"team_id":espn_team_probe_id,
+                        "injury_record_count":len(items) if isinstance(items,list) else None})
+          except Exception as e:
+              report["sources"]["espn_roster_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
           # Broad, keyless, multi-league daily evidence source.
           # Upstream documents research/non-commercial usage only.
           try:
