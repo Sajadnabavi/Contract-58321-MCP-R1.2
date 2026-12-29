@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import time
 from datetime import datetime, timezone
@@ -571,6 +572,29 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     cfg2 = RunConfig(dna_run2l["adjusted_lambda"]["HOME"], dna_run2l["adjusted_lambda"]["AWAY"], seed=58322,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
     pair = execute_pair(cfg1, cfg2)
+    # AMD302 mainline-safe port: apply the inclusive 2pp draw selector to the
+    # independently generated full-space vectors before freezing Run1 and
+    # applying Run1 Hard-Zero to Run2-L. No probability vector is blended.
+    from contract58321_selection_policy import select_primary, select_survivor
+    def _amd302_vector(run_output: dict[str, Any]) -> dict[str, float]:
+        distribution = run_output.get("distribution", {})
+        if not isinstance(distribution, dict):
+            raise ValueError("AMD302 requires a complete native 1/X/2 distribution")
+        vector = {"1": float(distribution["p1"]),
+                  "X": float(distribution["px"]),
+                  "2": float(distribution["p2"])}
+        total = sum(vector.values())
+        if any(not math.isfinite(v) or v < 0 for v in vector.values()) or abs(total - 1.0) > 1e-6:
+            raise ValueError("AMD302 rejected an invalid native probability vector")
+        return vector
+    _amd302_run1_selection = select_primary(_amd302_vector(pair["run1"]))
+    pair["run1"]["selected"] = _amd302_run1_selection["selected"]
+    pair["run1"]["selection_policy_audit"] = _amd302_run1_selection
+    _amd302_run2l_selection = select_survivor(
+        _amd302_vector(pair["run2l"]), _amd302_run1_selection["selected"])
+    pair["run2l"]["hard_zero"]["selected"] = _amd302_run2l_selection["selected"]
+    pair["run2l"]["hard_zero"]["conditional"] = _amd302_run2l_selection["conditional"]
+    pair["run2l"]["hard_zero"]["selection_policy_audit"] = _amd302_run2l_selection
     # MC diagnostics are executed independently for both configurations.
     mc1 = monte_carlo(cfg1)
     mc2 = monte_carlo(cfg2)
@@ -703,7 +727,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "run2l_conditional_vector": run2l_conditional,
             "run2l_selected_class": run2l_selected_class,
             "double_chance_union": double_chance_union,
-            "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
+            "selection_basis": "AMD302 inclusive <=2pp draw-vs-either-win rule applied independently to Run1 and Run2-L after frozen Run1 Hard-Zero",
+            "amd302_run1_selection_audit": _amd302_run1_selection,
+            "amd302_run2l_selection_audit": _amd302_run2l_selection,
             "amd292_late_draw_behavior": amd292_late_draw_behavior,
             "amd334_strength_context": amd334_strength_context,
             "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_STRENGTH_CONTEXT_AND_LATE_DRAW_EVIDENCE",
