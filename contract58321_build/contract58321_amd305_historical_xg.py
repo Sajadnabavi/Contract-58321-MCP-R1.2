@@ -290,7 +290,7 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
                              "result_availability_proof_url": result_proof.get("proof_url"),
                              "xg_available_at_utc": None,
                              "published_at_utc": None,
-                             "publication_status": publication_status,
+                             "event_commit_metadata_timestamp_utc": commit_metadata_at,\n                             "publication_status": "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME",
                              "kickoff_utc": None,
                              "kickoff_utc_status": "UNKNOWN_DATE_ONLY_SOURCE_NO_TIMEZONE_PROOF",
                              "availability_status": "RESULT_LABEL_AVAILABILITY_PROVEN" if result_proof.get("available_at_utc") else "RESULT_LABEL_AVAILABILITY_UNKNOWN",
