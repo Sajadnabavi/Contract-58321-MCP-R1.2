@@ -114,7 +114,35 @@ jobs:
                   report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
           except Exception as e: report["sources"]["openligadb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
 
-          af=os.getenv("API_FOOTBALL_KEY","").strip()
+          # Broad, keyless, multi-league daily evidence source.
+          # Upstream documents research/non-commercial usage only.
+          try:
+              import csv, io
+              folders=["ENG_1_premier-league","GER_1_bundesliga","ESP_1_la-liga",
+                       "ITA_1_serie-a","FRA_1_ligue-1","NED_1_eredivisie",
+                       "POR_1_primeira-liga","TUR_1_super-lig",
+                       "UEFA_1_champions-league","UEFA_1_europa-league"]
+              for folder in folders:
+                  name="open_matchday_"+folder.lower()
+                  url="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"+folder+"/results_2627.csv"
+                  raw=get(name,url)
+                  if not isinstance(raw,str): continue
+                  rows=list(csv.DictReader(io.StringIO(raw)))
+                  completed=[x for x in rows if x.get("ft_home","").strip().isdigit() and x.get("ft_away","").strip().isdigit()]
+                  dates=sorted(x.get("date","") for x in completed if x.get("date"))
+                  metric_cols=["home_xg","away_xg","home_xgot","away_xgot","home_shots","away_shots",
+                    "home_target","away_target","home_possession","away_possession","home_big_chances","away_big_chances"]
+                  report["sources"][name].update({
+                    "match_rows":len(rows),"completed_rows":len(completed),
+                    "latest_completed_date":dates[-1] if dates else None,
+                    "xg_row_count":sum(1 for x in completed if x.get("home_xg","").strip() and x.get("away_xg","").strip()),
+                    "xgot_row_count":sum(1 for x in completed if x.get("home_xgot","").strip() and x.get("away_xgot","").strip()),
+                    "field_coverage":{col:sum(1 for x in completed if x.get(col,"").strip()) for col in metric_cols},
+                    "usage_note":"upstream research/non-commercial terms; verify before commercial deployment"})
+          except Exception as e:
+              report["sources"]["open_matchday_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+                    af=os.getenv("API_FOOTBALL_KEY","").strip()
           if af:
               p=get("api_football_status","https://v3.football.api-sports.io/status",{"x-apisports-key":af})
               d=obj(obj(p).get("response"))
