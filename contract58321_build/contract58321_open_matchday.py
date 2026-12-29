@@ -232,3 +232,170 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
                            "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
                            "source_row_count": len(rows), "eligible_pre_kickoff_row_count": len(eligible)}],
     }
+
+
+# AMD324: dynamic competition lookup and independent Run1 / Run2-L acquisitions.
+LEAGUE_INDEX_URL = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/LEAGUE_INDEX.md"
+
+
+def _norm_competition(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "")
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+
+def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
+    wanted = _norm_competition(competition_name)
+    matches = []
+    for line in index_text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [x.strip().strip("`") for x in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and cells[0] and cells[1] and cells[0].lower() != "folder":
+            if _norm_competition(cells[1]) == wanted:
+                matches.append(cells[0])
+    if len(matches) != 1:
+        raise ValueError("competition did not resolve uniquely in Open-Matchday league index")
+    folder = matches[0]
+    if not FOLDER_RE.fullmatch(folder):
+        raise ValueError("league index returned an invalid competition folder")
+    return folder
+
+
+def _tag_acquisition(result: dict[str, Any], run_id: str, index_sha256: str,
+                     index_retrieved_at: str) -> tuple[dict[str, Any], str]:
+    payload_hash = str(result.get("payload_sha256") or "")
+    acquired_at = str(result.get("retrieved_at_utc") or "")
+    acquisition_hash = hashlib.sha256(
+        f"{run_id}|{index_sha256}|{payload_hash}|{index_retrieved_at}|{acquired_at}".encode()
+    ).hexdigest()
+    acquisition_id = f"open-matchday:{run_id}:{acquisition_hash[:20]}"
+    result["run_id"] = run_id
+    result["acquisition_id"] = acquisition_id
+    result["index_payload_sha256"] = index_sha256
+    result["index_retrieved_at_utc"] = index_retrieved_at
+    for team_side in ("home", "away"):
+        matches = result.get("run1", {}).get(team_side, {}).get("matches", [])
+        for row in matches:
+            row["content_source_id"] = row.get("source_id")
+            row["source_id"] = acquisition_id
+            row["acquisition_id"] = acquisition_id
+    for key in ("home_last_5_home", "away_last_5_away"):
+        for row in result.get("run2_l", {}).get(key, []):
+            row["content_source_id"] = row.get("source_id")
+            row["source_id"] = acquisition_id
+            row["acquisition_id"] = acquisition_id
+    for entry in result.get("source_ledger", []):
+        entry["content_source_id"] = entry.get("source_id")
+        entry["source_id"] = acquisition_id
+        entry["acquisition_id"] = acquisition_id
+        entry["run_id"] = run_id
+    result["source_ledger"] = [{
+        "provider": "Open-Matchday",
+        "source_id": acquisition_id,
+        "acquisition_id": acquisition_id,
+        "run_id": run_id,
+        "url": LEAGUE_INDEX_URL,
+        "retrieved_at_utc": index_retrieved_at,
+        "payload_sha256": index_sha256,
+        "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
+    }] + result.get("source_ledger", [])
+    return result, acquisition_id
+
+
+def collect_open_matchday_independent_runs(*, competition_name: str,
+                                           season_start_year: int,
+                                           home_team: str, away_team: str,
+                                           kickoff_utc: str,
+                                           timeout_seconds: float = 20.0) -> dict[str, Any]:
+    """Independently reacquire catalogue and result CSV for Run1 and Run2-L.
+
+    Open-Matchday is an aggregate feed: each row's winning source label is kept.
+    It is not treated as multiple independent observations, and no publication
+    timestamp or xG-training eligibility is inferred from a daily CSV snapshot.
+    """
+    if not all(isinstance(x, str) and x.strip() for x in
+               (competition_name, home_team, away_team, kickoff_utc)):
+        raise ValueError("competition, teams and kickoff_utc are required")
+    if _norm(competition_name) == "" or _norm(home_team) == _norm(away_team):
+        raise ValueError("competition and distinct team names are required")
+    if isinstance(season_start_year, bool) or not isinstance(season_start_year, int) or season_start_year < 2000:
+        raise ValueError("season_start_year must be an integer >= 2000")
+    kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+    if kickoff.tzinfo is None or kickoff.utcoffset() is None:
+        raise ValueError("kickoff_utc must be timezone-aware")
+    season_code = f"{season_start_year % 100:02d}{(season_start_year + 1) % 100:02d}"
+
+    runs: dict[str, dict[str, Any]] = {}
+    acquisition_ids = {}
+    for run_id in ("RUN1", "RUN2L"):
+        # A fresh index request and a fresh CSV acquisition are made for each run.
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
+            index_response = client.get(LEAGUE_INDEX_URL)
+            index_response.raise_for_status()
+            index_raw = index_response.content
+            index_text = index_raw.decode("utf-8-sig")
+            index_hash = hashlib.sha256(index_raw).hexdigest()
+            index_retrieved = datetime.now(timezone.utc).isoformat()
+        folder = _resolve_competition_folder(index_text, competition_name)
+        result = acquire_open_matchday_features(
+            competition_folder=folder, season_code=season_code,
+            home_team=home_team, away_team=away_team,
+            kickoff_utc=kickoff.isoformat(), timeout_seconds=timeout_seconds)
+        result, acquisition_id = _tag_acquisition(result, run_id, index_hash, index_retrieved)
+        result["competition_name_resolved"] = competition_name
+        result["competition_folder"] = folder
+        runs[run_id] = result
+        acquisition_ids[run_id] = acquisition_id
+
+    run1 = runs["RUN1"]
+    run2 = runs["RUN2L"]
+    run1_ids = {
+        x.get("match_id") for side in ("home", "away")
+        for x in run1.get("run1", {}).get(side, {}).get("matches", [])
+    }
+    run2_ids = {
+        x.get("match_id") for key in ("home_last_5_home", "away_last_5_away")
+        for x in run2.get("run2_l", {}).get(key, [])
+    }
+    ledger = run1.get("source_ledger", []) + run2.get("source_ledger", [])
+    return {
+        "contract": "58321",
+        "amendment": "AMD324",
+        "module": "OPEN_MATCHDAY_INDEPENDENT_MULTI_SOURCE_ACQUISITION",
+        "status": "EXECUTED" if run1.get("status") == "EXECUTED" and run2.get("status") == "EXECUTED"
+                  else "EXECUTED_PARTIAL",
+        "fixture": {"competition": competition_name, "season_start_year": season_start_year,
+                    "season_code": season_code, "home_team": home_team,
+                    "away_team": away_team, "kickoff_utc": kickoff.isoformat()},
+        "run1": run1.get("run1", {}),
+        "run2l": run2.get("run2_l", {}),
+        "run1_acquisition": run1,
+        "run2l_acquisition": run2,
+        "source_ledger": ledger,
+        "independence_audit": {
+            "separate_catalogue_requests": True,
+            "separate_results_csv_requests": True,
+            "separate_acquisition_ids": acquisition_ids["RUN1"] != acquisition_ids["RUN2L"],
+            "acquisition_ids": acquisition_ids,
+            "run1_run2l_same_payload_hash": run1.get("payload_sha256") == run2.get("payload_sha256"),
+            "shared_match_id_overlap_count": len(run1_ids & run2_ids),
+            "shared_match_ids": sorted(run1_ids & run2_ids),
+            "windows_blended": False,
+        },
+        "consumer_status": {
+            "historical_results_and_stats": "ACQUIRED_DIAGNOSTIC_ONLY",
+            "xg": "NOT_CONSUMED_SCHEMA_AND_FIELD_PROVENANCE_NOT_VALIDATED",
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "chronological_training": "BLOCKED_PUBLICATION_TIME_AND_EXACT_KICKOFF_NOT_PROVEN",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+        },
+        "limitations": [
+            "The upstream daily CSV aggregates multiple providers; row-level winning provider is retained, not counted as multiple independent observations.",
+            "Daily refresh claim does not prove when any individual historical result became public.",
+            "Date/time fields are not a proven exact UTC kickoff; same-day historical rows are excluded by the underlying adapter.",
+            "Missing fields remain UNKNOWN; xG/advanced fields are not consumed because their field-level provenance/schema is not sufficiently documented.",
+            "The upstream README limits use to informational non-commercial purposes; terms must be checked before other use.",
+        ],
+        "billing_policy": "FREE_ONLY_NO_PAID_SERVICES_NO_PAID_CREDITS",
+    }
