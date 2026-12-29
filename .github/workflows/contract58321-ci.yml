@@ -157,6 +157,7 @@ jobs:
                           # Run the real named-fixture production path. This invokes
                           # the native baseline, AMD305 and AMD324 with live sources.
                           os.environ["AMD305_MAX_MATCHES"]="5"
+                          os.environ["AMD325_MAX_ATTEMPTS"]="1"
                           live_prediction=run_pipeline_by_names(
                               home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
                           amd324_report=obj(live_prediction.get("amd324_open_matchday"))
@@ -166,6 +167,8 @@ jobs:
                           run1_data=obj(run1_acq.get("run1"))
                           run2l_data=obj(run2l_acq.get("run2_l"))
                           amd305_report=obj(live_prediction.get("amd305_historical_xg"))
+                          amd325_report=obj(live_prediction.get("amd325_football_data"))
+                          amd325_data=obj(amd325_report.get("collector_result"))
                           report["sources"]["named_prediction_path_live_probe"]={
                             "status":"EXECUTED" if amd324_report.get("status") and "amd305_historical_xg" in live_prediction else "PIPELINE_HOOK_MISSING",
                             "pipeline_status":live_prediction.get("status"),
@@ -173,6 +176,11 @@ jobs:
                             "amd305_status":amd305_report.get("status"),
                             "amd305_four_engine_numeric_consumption":amd305_report.get("four_engine_numeric_consumption"),
                             "amd324_status":amd324_report.get("status"),
+                            "amd325_status":amd325_report.get("status"),
+                            "amd325_sample_counts":obj(amd325_data.get("sample_quality")).get("actual_counts"),
+                            "amd325_t10_gate":amd325_data.get("t10_gate"),
+                            "amd325_fixture":amd325_data.get("fixture"),
+                            "amd325_four_engine_numeric_consumption":amd325_report.get("four_engine_numeric_consumption"),
                             "run1_sample_counts":{
                               "home_all_venue":obj(run1_data.get("home")).get("record",{}).get("played"),
                               "away_all_venue":obj(run1_data.get("away")).get("record",{}).get("played")},
