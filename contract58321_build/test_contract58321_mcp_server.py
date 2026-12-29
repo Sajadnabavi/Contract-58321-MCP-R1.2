@@ -43,7 +43,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
-        self.assertEqual(d['version'], '58321-MCP-0.4.2')
+        self.assertEqual(d['version'], '58321-MCP-0.4.3')
         self.assertIn('AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS', d['professional_evidence_brain'])
         self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
         self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
@@ -52,7 +52,7 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),21)
+        self.assertEqual(len(r.json()['result']['tools']),22)
         self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_professional_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
@@ -369,5 +369,27 @@ class MCPBridgeTests(unittest.TestCase):
         acquire_match.assert_called_once_with(
             api_football_fixture_id=1234, home_team_id=10, away_team_id=20,
             season=2026, timeout_seconds=12.0, api_football_enabled=False)
+
+
+    def test_historical_xg_collector_is_registered_and_returns_independent_runs(self):
+        expected = {
+            "status": "EXECUTED_PARTIAL",
+            "amendment": "AMD305",
+            "independence_audit": {"separate_catalogue_fetches": True},
+            "consumer_status": {"four_engine_numeric_consumption": "NOT_EXECUTED_AMD306_REQUIRED"},
+        }
+        with patch("contract58321_mcp_server.collect_historical_xg_windows",
+                   return_value=expected) as collector:
+            r = self.post({"jsonrpc":"2.0","id":91,"method":"tools/call","params":{
+                "name":"contract58321_collect_historical_xg",
+                "arguments":{"home_team_name":"Home FC","away_team_name":"Away FC",
+                             "kickoff_utc":"2026-12-30T20:00:00Z",
+                             "competition_name":"Test League","season_name":"2025"}
+            }})
+        self.assertEqual(r.status_code, 200)
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["amendment"], "AMD305")
+        self.assertEqual(result["independence_audit"]["separate_catalogue_fetches"], True)
+        collector.assert_called_once()
 
 if __name__=='__main__': unittest.main()
