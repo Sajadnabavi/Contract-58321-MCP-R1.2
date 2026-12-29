@@ -156,3 +156,23 @@ def test_team_identity_normalization_handles_common_provider_name_variants():
     assert adapter._norm_team("1. FSV Mainz 05") == adapter._norm_team("Mainz 05")
     assert adapter._norm_team("FC Bayern München") == adapter._norm_team("Bayern München")
     assert adapter._norm_team("Wolverhampton Wanderers FC") == adapter._norm_team("Wolves")
+
+
+
+def test_collector_matches_provider_team_suffix_variants_without_fuzzy_guessing(monkeypatch):
+    payload = _csv_payload().replace(b"Home FC", b"Everton").replace(
+        b"Away FC", b"Manchester City")
+    _Client.responses = [
+        _Response(INDEX.encode("utf-8")), _Response(payload),
+        _Response(INDEX.encode("utf-8")), _Response(payload),
+    ]
+    monkeypatch.setattr(adapter.httpx, "Client", _Client)
+    result = adapter.collect_open_matchday_independent_runs(
+        competition_name="Bundesliga", season_start_year=2026,
+        home_team="Everton FC", away_team="Manchester City FC",
+        kickoff_utc="2027-01-05T20:00:00Z",
+    )
+    assert result["run1"]["home"]["record"]["played"] == 5
+    assert result["run1"]["away"]["record"]["played"] == 5
+    assert result["run2l"]["home_sample_count"] == 5
+    assert result["run2l"]["away_sample_count"] == 5
