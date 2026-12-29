@@ -87,6 +87,10 @@ def fetch_team_matches(
             "completed acquisition is later than fixture T-10 cutoff; post-cutoff response blocked"
         )
 
+    acquisition_fingerprint = hashlib.sha256(
+        f"{team_id}|{raw_digest}|{retrieved.isoformat()}".encode("utf-8")
+    ).hexdigest()[:16]
+    source_id = f"football-data-team-{team_id}-{acquisition_fingerprint}"
     rows: list[dict[str, Any]] = []
     rejected = {"non_regular_duration": 0, "missing_or_invalid_score": 0,
                 "after_cutoff_or_bad_date": 0, "identity_mismatch": 0}
@@ -143,15 +147,11 @@ def fetch_team_matches(
             "competition_id": competition.get("id"),
             "competition": competition.get("name"),
             "duration": "REGULAR",
-            "source_id": f"football-data-team-{team_id}-{raw_digest[:16]}",
+            "source_id": source_id,
             "status": "REAL_PROVIDER_DATA",
         })
 
     rows.sort(key=lambda row: row["date"], reverse=True)
-    acquisition_fingerprint = hashlib.sha256(
-        f"{team_id}|{raw_digest}|{retrieved.isoformat()}".encode("utf-8")
-    ).hexdigest()[:16]
-    source_id = f"football-data-team-{team_id}-{acquisition_fingerprint}"
     source = {
         "source_id": source_id,
         "evidence_record_id": f"{source_id}:response",
