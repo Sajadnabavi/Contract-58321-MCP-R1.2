@@ -8,8 +8,8 @@ on:
         required: false
         type: string
       season:
-        description: Optional API-Football season year
-        required: false
+        description: OpenLigaDB season year for the independent native fallback; also used by API-Football when configured
+        required: true
         type: string
       pitchapi_match_id:
         description: Optional exact PitchAPI match ID (required only when PITCHAPI_API_KEY is configured)
@@ -63,11 +63,11 @@ jobs:
         run: |
           python - <<'PY'
           import os, re
-          from datetime import datetime
+          from datetime import datetime, timezone
           if os.environ["FIXTURE_ID"].strip() and int(os.environ["FIXTURE_ID"]) <= 0:
               raise SystemExit("fixture_id must be positive when supplied")
-          if os.environ["SEASON"].strip() and int(os.environ["SEASON"]) < 2000:
-              raise SystemExit("season must be >= 2000 when supplied")
+          if not os.environ["SEASON"].strip() or int(os.environ["SEASON"]) < 2000:
+              raise SystemExit("season is required and must be >= 2000; no silent season default is allowed")
           if not os.environ["HOME_TEAM"].strip() or not os.environ["AWAY_TEAM"].strip():
               raise SystemExit("Both exact team names are required")
           if os.environ["HOME_TEAM"].strip().casefold() == os.environ["AWAY_TEAM"].strip().casefold():
@@ -99,7 +99,7 @@ jobs:
           )
           report = {
               "contract": "58321",
-              "checked_at_utc": datetime.now().astimezone().isoformat(),
+              "checked_at_utc": datetime.now(timezone.utc).isoformat(),
               "policy": "FREE_ONLY;NO_KEY_VALUES_OR_RAW_PAYLOADS_LOGGED",
               "providers": {},
               "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
@@ -203,7 +203,7 @@ jobs:
           from contract58321_amd257_pipeline import run_pipeline_by_names
           result = run_pipeline_by_names(
               os.environ["HOME_TEAM"], os.environ["AWAY_TEAM"],
-              os.environ["LEAGUE"], int(os.environ["SEASON"] or "2026"),
+              os.environ["LEAGUE"], int(os.environ["SEASON"]),
               kickoff_utc=os.environ["KICKOFF_UTC"],
               mc_samples=200000, allow_partial_non_t10=True)
           out = Path("contract58321_build/data/amd257/prediction.json")
