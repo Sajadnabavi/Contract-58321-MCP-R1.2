@@ -398,6 +398,9 @@ jobs:
               local_kickoff = target_kickoff.astimezone(zone)
               local_t10 = local_kickoff - timedelta(minutes=10)
               utc_t10 = target_kickoff - timedelta(minutes=10)
+              bvb_retrieved = datetime.fromisoformat(report["sources"]["official_bvb_fixture_page"]["retrieved_at_utc"]).astimezone(timezone.utc)
+              league_retrieved = datetime.fromisoformat(report["sources"]["official_bundesliga_fixtures_page"]["retrieved_at_utc"]).astimezone(timezone.utc)
+              retrievals_before_t10 = bvb_retrieved <= utc_t10 and league_retrieved <= utc_t10
               identity_ok = (
                   bvb_home == "Borussia Dortmund"
                   and bvb_away == "1. FSV Mainz 05"
@@ -408,6 +411,7 @@ jobs:
                   and bool(official_row)
                   and local_kickoff.strftime("%Y-%m-%d %H:%M") == "2027-01-08 20:30"
                   and local_kickoff.tzname() == "CET"
+                  and retrievals_before_t10
               )
               official_t10 = {
                   "status": "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA" if identity_ok else "UNKNOWN_SOURCE_FIELDS_MISMATCH",
@@ -423,10 +427,7 @@ jobs:
                   "t10_local": local_t10.isoformat(),
                   "t10_utc": utc_t10.isoformat(),
                   "official_bundesliga_row_matched": bool(official_row),
-                  "source_retrievals_before_t10": (
-                      datetime.fromisoformat(report["sources"]["official_bvb_fixture_page"]["retrieved_at_utc"]) <= utc_t10
-                      and datetime.fromisoformat(report["sources"]["official_bundesliga_fixtures_page"]["retrieved_at_utc"]) <= utc_t10
-                  ),
+                  "source_retrievals_before_t10": retrievals_before_t10,
                   "source_sha256": {
                       "bvb": report["sources"]["official_bvb_fixture_page"]["sha256"],
                       "bundesliga": report["sources"]["official_bundesliga_fixtures_page"]["sha256"]
