@@ -92,6 +92,14 @@ def test_builder_rejects_missing_or_late_feature_availability():
 
 def test_trainer_rejects_feature_and_result_availability_leakage():
     rows = build_training_rows(historical_matches())["RUN1"]
+    bad_feature_record = [dict(x) for x in rows]
+    bad_feature_record[0]["feature_availability_records"] = [
+        dict(v) for v in bad_feature_record[0]["feature_availability_records"]
+    ]
+    bad_feature_record[0]["feature_availability_records"][0]["feature_available_at_utc"] = "2027-01-01T00:00:00Z"
+    with pytest.raises(TrainingError, match="rolling feature source became available after"):
+        train_run(bad_feature_record, "RUN1", kickoff_utc="2027-01-01T00:00:00Z")
+    rows = build_training_rows(historical_matches())["RUN1"]
     bad_feature = [dict(x) for x in rows]
     bad_feature[0]["feature_available_at_utc"] = "2027-01-01T00:00:00Z"
     with pytest.raises(TrainingError, match="not available by that fixture kickoff"):
