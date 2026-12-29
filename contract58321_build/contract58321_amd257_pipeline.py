@@ -318,12 +318,10 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             retrieved = max(retrieved_values).astimezone(timezone.utc) if retrieved_values else None
         else:
             retrieved = None
-        # OpenLigaDB's own adapter contract says retrieved_at_utc is the
-        # completed HTTP-response time, NOT a stadium-local immutable T-10
-        # snapshot. Even a coincidental timestamp exactly at kickoff-10m is
-        # insufficient: it does not attest the stadium timezone, raw snapshot
-        # identity, or immutable payload. Never promote it to T-10.
-        t10_delta_seconds = abs(retrieved.timestamp() - cutoff) if retrieved is not None else None
+        # A retrieval timestamp alone is not a stadium-local T-10 proof.
+        # Promotion requires official venue/timezone evidence, raw response hashes,
+        # four distinct fresh acquisitions, and every relevant capture at or before
+        # the kickoff-minus-ten-minute cutoff (not exactly at that instant).
         if retrieved is not None and retrieved.timestamp() > cutoff:
             # A new historical HTTP fetch after T-10 cannot become pre-cutoff
             # evidence. Reject this capture immediately; only an already stored
