@@ -132,7 +132,7 @@ jobs:
           try:
               day=date.today().strftime("%Y%m%d")
               fm_headers={"Referer":"https://www.fotmob.com/","Origin":"https://www.fotmob.com"}
-              fm=get("fotmob_daily_matches",f"https://www.fotmob.com/api/matches?date={day}&ccode3=NED",fm_headers)
+              fm=get("fotmob_daily_matches",f"https://www.fotmob.com/api/data/matches?date={day}&timezone=UTC&ccode3=NED",fm_headers)
               if isinstance(fm,dict):
                   matches=fm.get("leagues") if isinstance(fm.get("leagues"),list) else []
                   flat=[]
@@ -143,7 +143,7 @@ jobs:
                     "league_count":len(matches),"event_count":len(flat),
                     "sample_event_ids":[obj(x).get("id") for x in flat[:8]],
                     "sample_event_names":[obj(x).get("away",{}).get("name")+" @ "+obj(x).get("home",{}).get("name") for x in flat[:8]]})
-              fl=get("fotmob_premier_league_catalogue","https://www.fotmob.com/api/leagues?id=47&ccode3=NED",fm_headers)
+              fl=get("fotmob_premier_league_catalogue","https://www.fotmob.com/api/data/allLeagues",fm_headers)
               if isinstance(fl,dict):
                   table=obj(fl.get("table"))
                   report["sources"]["fotmob_premier_league_catalogue"].update({
@@ -166,7 +166,7 @@ jobs:
 
           # TheSportsDB free public test-key endpoint for date-level event cross-checking.
           try:
-              ts=get("thesportsdb_daily_soccer",f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={date.today().isoformat()}&s=Soccer")
+              ts=get("thesportsdb_daily_soccer",f"https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={date.today().isoformat()}&s=Soccer")
               if isinstance(ts,dict):
                   events=ts.get("events") if isinstance(ts.get("events"),list) else []
                   report["sources"]["thesportsdb_daily_soccer"].update({
@@ -187,7 +187,9 @@ jobs:
                       report["sources"][name].update({"event_count":len(events),
                         "league":league.get("name"),
                         "sample_event_ids":[obj(x).get("id") for x in events[:5]],
-                        "sample_event_names":[obj(x).get("name") for x in events[:5]]})
+                        "sample_event_names":[obj(x).get("name") for x in events[:5]],
+                        "sample_event_dates":[obj(x).get("date") for x in events[:5]],
+                        "sample_event_statuses":[obj(obj(x).get("status")).get("type",{}).get("name") for x in events[:5]]})
           except Exception as e:
               report["sources"]["espn_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
           # Broad, keyless, multi-league daily evidence source.
