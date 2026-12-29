@@ -340,7 +340,7 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
                                            season_start_year: int,
                                            home_team: str, away_team: str,
                                            kickoff_utc: str,
-                                           timeout_seconds: float = 20.0) -> dict[str, Any]:
+                                           timeout_seconds: float = 12.0) -> dict[str, Any]:
     """Independently reacquire catalogue and result CSV for Run1 and Run2-L.
 
     Open-Matchday is an aggregate feed: each row's winning source label is kept.
@@ -357,6 +357,8 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None or kickoff.utcoffset() is None:
         raise ValueError("kickoff_utc must be timezone-aware")
+    if not 1 <= timeout_seconds <= 60:
+        raise ValueError("timeout_seconds must be between 1 and 60")
     season_code = f"{season_start_year % 100:02d}{(season_start_year + 1) % 100:02d}"
 
     runs: dict[str, dict[str, Any]] = {}
