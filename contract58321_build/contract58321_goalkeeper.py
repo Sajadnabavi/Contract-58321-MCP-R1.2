@@ -1,0 +1,197 @@
+"""AMD337: evidence-bound goalkeeper effects consumed by score and simulation engines.
+
+A goalkeeper's measured performance is kept separate from team defence. The module
+accepts an explicitly derived opponent-goal log-rate effect only when its source,
+method, uncertainty, run identity and cutoff are supplied. It never turns UNKNOWN
+metrics into zero or invents a coefficient from descriptive statistics.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+from math import exp, isfinite
+from typing import Mapping, Optional
+import hashlib
+import json
+
+METRICS = (
+    "shots_faced", "goals_conceded", "psxg_faced", "goals_prevented",
+    "save_rate", "one_v_one_save_rate", "rebound_control_rate",
+    "cross_claim_rate", "high_claim_rate", "sweeper_actions",
+    "errors_leading_to_shot", "errors_leading_to_goal",
+    "positioning_grade", "reaction_grade",
+)
+RUNS = ("RUN1", "RUN2L")
+
+
+class GoalkeeperEvidenceError(ValueError):
+    """Raised when a goalkeeper effect lacks valid evidence or numeric lineage."""
+
+
+def _utc(value: str, field: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise GoalkeeperEvidenceError(f"{field}: timezone-aware timestamp required")
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise GoalkeeperEvidenceError(f"{field}: invalid ISO-8601 timestamp") from exc
+    if dt.tzinfo is None or dt.utcoffset() is None:
+        raise GoalkeeperEvidenceError(f"{field}: timezone offset required")
+    return dt.astimezone(timezone.utc)
+
+
+@dataclass(frozen=True)
+class GoalkeeperProfile:
+    team: str
+    keeper_id: str
+    opponent_goal_log_rate_effect: float
+    metrics: Mapping[str, Optional[float]]
+    evidence_record_ids: tuple[str, ...]
+    source_id: str
+    source_url: str
+    acquisition_id: str
+    method: str
+    retrieved_at: str
+    published_asof: str
+    uncertainty: float
+    status: str = "VERIFIED"  # VERIFIED or ESTIMATED; UNKNOWN is not numerically consumable.
+
+    def validate(self, kickoff_utc: str, t_minus_minutes: int = 10) -> None:
+        if self.team not in ("HOME", "AWAY"):
+            raise GoalkeeperEvidenceError("team must be HOME or AWAY")
+        for key in ("keeper_id", "source_id", "source_url", "acquisition_id", "method"):
+            if not str(getattr(self, key)).strip():
+                raise GoalkeeperEvidenceError(f"missing goalkeeper provenance: {key}")
+        if self.status not in ("VERIFIED", "ESTIMATED"):
+            raise GoalkeeperEvidenceError("UNKNOWN goalkeeper effect cannot be numerically consumed")
+        if not self.evidence_record_ids or len(set(self.evidence_record_ids)) != len(self.evidence_record_ids):
+            raise GoalkeeperEvidenceError("unique goalkeeper evidence_record_ids are required")
+        if not all(isinstance(x, str) and x.strip() for x in self.evidence_record_ids):
+            raise GoalkeeperEvidenceError("invalid goalkeeper evidence record ID")
+        cutoff = _utc(kickoff_utc, "kickoff_utc") - timedelta(minutes=t_minus_minutes)
+        if _utc(self.retrieved_at, "retrieved_at") > cutoff or _utc(self.published_asof, "published_asof") > cutoff:
+            raise GoalkeeperEvidenceError("goalkeeper evidence is after T-minus cutoff")
+        if (isinstance(self.opponent_goal_log_rate_effect, bool)
+                or not isinstance(self.opponent_goal_log_rate_effect, (int, float))
+                or not isfinite(self.opponent_goal_log_rate_effect)):
+            raise GoalkeeperEvidenceError("opponent goal log-rate effect must be finite numeric")
+        if isinstance(self.uncertainty, bool) or not isinstance(self.uncertainty, (int, float)) or not isfinite(self.uncertainty) or self.uncertainty < 0:
+            raise GoalkeeperEvidenceError("uncertainty must be finite and >= 0")
+        unknown = set(self.metrics) - set(METRICS)
+        if unknown:
+            raise GoalkeeperEvidenceError(f"unsupported goalkeeper metrics: {sorted(unknown)}")
+        for key, value in self.metrics.items():
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value)):
+                raise GoalkeeperEvidenceError(f"invalid numeric goalkeeper metric: {key}")
+
+
+@dataclass(frozen=True)
+class GoalkeeperRun:
+    run_id: str
+    kickoff_utc: str
+    acquisition_id: str
+    home: Optional[GoalkeeperProfile]
+    away: Optional[GoalkeeperProfile]
+
+    def validate(self) -> None:
+        if self.run_id not in RUNS or not self.acquisition_id.strip():
+            raise GoalkeeperEvidenceError("valid run_id and acquisition_id are required")
+        _utc(self.kickoff_utc, "kickoff_utc")
+        for expected_team, profile in (("HOME", self.home), ("AWAY", self.away)):
+            if profile is not None:
+                if profile.team != expected_team:
+                    raise GoalkeeperEvidenceError("goalkeeper team/profile slot mismatch")
+                profile.validate(self.kickoff_utc)
+                if profile.acquisition_id != self.acquisition_id:
+                    raise GoalkeeperEvidenceError("profile acquisition_id must match its run acquisition")
+        if self.home is None and self.away is None:
+            # Both UNKNOWN is a valid, explicit state; it produces no numeric adjustment.
+            return
+
+    def fingerprint(self) -> str:
+        payload = {
+            "run_id": self.run_id, "kickoff_utc": self.kickoff_utc,
+            "acquisition_id": self.acquisition_id,
+            "home": None if self.home is None else self.home.__dict__,
+            "away": None if self.away is None else self.away.__dict__,
+        }
+        raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+        return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def validate_independent_runs(run1: GoalkeeperRun, run2l: GoalkeeperRun) -> dict:
+    run1.validate()
+    run2l.validate()
+    if run1.run_id != "RUN1" or run2l.run_id != "RUN2L":
+        raise GoalkeeperEvidenceError("goalkeeper runs must be supplied in RUN1, RUN2L order")
+    if run1.acquisition_id == run2l.acquisition_id:
+        raise GoalkeeperEvidenceError("Run1 and Run2-L goalkeeper acquisitions must be independent")
+    ids1 = {x for p in (run1.home, run1.away) if p for x in p.evidence_record_ids}
+    ids2 = {x for p in (run2l.home, run2l.away) if p for x in p.evidence_record_ids}
+    if ids1 & ids2:
+        raise GoalkeeperEvidenceError("Run1 and Run2-L goalkeeper evidence records overlap")
+    return {
+        "status": "INDEPENDENT_GOALKEEPER_RUNS_VERIFIED",
+        "run1_fingerprint": run1.fingerprint(),
+        "run2l_fingerprint": run2l.fingerprint(),
+        "overlapping_evidence_record_ids": [],
+    }
+
+
+def _effects(run: GoalkeeperRun) -> dict:
+    """Map each keeper to the opposing attack's log goal-rate effect."""
+    result = {"HOME_ATTACK": [], "AWAY_ATTACK": []}
+    # Home keeper controls away scoring; away keeper controls home scoring.
+    for keeper, consumer in ((run.home, "AWAY_ATTACK"), (run.away, "HOME_ATTACK")):
+        if keeper is not None:
+            result[consumer].append({
+                "key": f"goalkeeper:{keeper.team}:{keeper.keeper_id}",
+                "source_id": keeper.source_id,
+                "evidence_record_ids": list(keeper.evidence_record_ids),
+                "status": keeper.status,
+                "log_rate_effect": float(keeper.opponent_goal_log_rate_effect),
+                "uncertainty": float(keeper.uncertainty),
+                "metrics": dict(keeper.metrics),
+                "method": keeper.method,
+            })
+    return result
+
+
+def apply_goalkeeper_to_goal_rates(config, run: GoalkeeperRun):
+    """Copy a RunConfig with keeper effects applied directly to expected goal rates."""
+    from dataclasses import replace
+    run.validate()
+    home_effect = sum(x["log_rate_effect"] for x in _effects(run)["HOME_ATTACK"])
+    away_effect = sum(x["log_rate_effect"] for x in _effects(run)["AWAY_ATTACK"])
+    return replace(config,
+        home_lambda=config.home_lambda * exp(home_effect),
+        away_lambda=config.away_lambda * exp(away_effect))
+
+
+def apply_goalkeeper_to_stateful(config, run: GoalkeeperRun):
+    """Copy MatchConfig with keeper effects as separate evidence-backed attack effects."""
+    from dataclasses import replace
+    from contract58321_stateful import Effect
+    run.validate()
+    additions = []
+    for consumer, items in _effects(run).items():
+        for item in items:
+            additions.append(Effect(
+                key=item["key"], log_rate_effect=item["log_rate_effect"],
+                source_id=item["source_id"], evidence_status=item["status"],
+                consumer=consumer, uncertainty=item["uncertainty"]))
+    return replace(config, effects=tuple(config.effects) + tuple(additions))
+
+
+def goalkeeper_audit(run1: GoalkeeperRun, run2l: GoalkeeperRun) -> dict:
+    independence = validate_independent_runs(run1, run2l)
+    return {
+        **independence,
+        "run1": {"status": "EXECUTED" if run1.home or run1.away else "UNKNOWN_NO_VERIFIED_GOALKEEPER_DATA",
+                 "effects": _effects(run1), "acquisition_id": run1.acquisition_id},
+        "run2l": {"status": "EXECUTED" if run2l.home or run2l.away else "UNKNOWN_NO_VERIFIED_GOALKEEPER_DATA",
+                  "effects": _effects(run2l), "acquisition_id": run2l.acquisition_id},
+        "numeric_consumers": ["native_score_core", "scoring_conceding_pathways", "stateful_tactical_mc"],
+        "event_player_coach_bench_runtime": "NOT_YET_WIRED",
+        "calibration_status": "PROVISIONAL_EFFECT_INPUT; NO COEFFICIENT FIT CLAIM",
+    }
