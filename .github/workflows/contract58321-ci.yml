@@ -468,44 +468,24 @@ jobs:
                           report["sources"]["espn_fixture_roster_mapping"]={"status":"TEAM_NAME_MATCH_NOT_FOUND"}
                   except Exception as e:
                       report["sources"]["espn_fixture_roster_mapping"]={"status":"UNAVAILABLE","error_class":type(e).__name__}
-                  home_id=obj(fixture.get("homeTeam")).get("id")
-                  away_id=obj(fixture.get("awayTeam")).get("id")
-                  windows={}
-                  sources={}
-                  requests=[
-                    ("run1_home_all_venue",home_id,"all_recent"),
-                    ("run1_away_all_venue",away_id,"all_recent"),
-                    ("run2l_home_home",home_id,"home_recent"),
-                    ("run2l_away_away",away_id,"away_recent")]
-                  for label,team_id,field in requests:
-                      last_error=None
-                      for attempt in range(1,4):
-                          try:
-                              acquired=fetch_team_matches(int(team_id),kickoff.isoformat(),token=fd)
-                              windows[label]=list(acquired.get(field) or [])[:5]
-                              sources[label]={"attempt":attempt,**(acquired.get("source") or {})}
-                              last_error=None
-                              break
-                          except Exception as e:
-                              last_error=e
-                              if attempt<3:
-                                  delay=getattr(e,"retry_after_seconds",None)
-                                  if not isinstance(delay,(int,float)) or delay<=0: delay=2*attempt
-                                  time.sleep(min(max(float(delay),1.0),60.0))
-                      if last_error is not None:
-                          windows[label]=[]
-                          sources[label]={"status":"UNAVAILABLE","attempts":3,
-                            "error_class":type(last_error).__name__,"reason":str(last_error)[:240]}
+                  from contract58321_football_data_live import collect_football_data_independent_windows
+                  fd_acquired=collect_football_data_independent_windows(
+                    home_team_name=obj(fixture.get("homeTeam")).get("name"),
+                    away_team_name=obj(fixture.get("awayTeam")).get("name"),
+                    league_shortcut="pl",season_start_year=2026,
+                    kickoff_utc=kickoff.isoformat(),token=fd,max_attempts=1)
                   report["sources"]["football_data_org_independent_windows"]={
-                    "status":"EXECUTED" if all(len(v)==5 for v in windows.values()) else "PARTIAL_LOW_SAMPLE",
-                    "fixture":{"id":fixture.get("id"),"home":obj(fixture.get("homeTeam")).get("name"),
-                      "away":obj(fixture.get("awayTeam")).get("name"),"kickoff_utc":kickoff.isoformat()},
-                    "cutoff_utc":(kickoff-timedelta(minutes=10)).isoformat(),
-                    "sample_counts":{k:len(v) for k,v in windows.items()},
-                    "match_ids":{k:[x.get("match_id") for x in v] for k,v in windows.items()},
-                    "source_ledger":sources,
-                    "independent_http_acquisitions":4,
-                    "rule":"Production adapter; 90-minute REGULAR only; response completed before kickoff-10; Run1 all venues; Run2-L home/away venue-specific"}
+                    "status":fd_acquired.get("status"),
+                    "fixture":fd_acquired.get("fixture"),
+                    "sample_counts":obj(fd_acquired.get("sample_quality")).get("actual_counts"),
+                    "t10_gate":fd_acquired.get("t10_gate"),
+                    "independence_audit":fd_acquired.get("independence_audit"),
+                    "source_ledger":[{"source_id":x.get("source_id"),
+                      "acquisition_id":x.get("acquisition_id"),"run_window":x.get("run_window"),
+                      "payload_sha256":x.get("payload_sha256")}
+                      for x in fd_acquired.get("source_ledger",[])],
+                    "forecast_effect":fd_acquired.get("forecast_effect"),
+                    "four_engine_numeric_consumption":fd_acquired.get("four_engine_numeric_consumption")}
               else:
                   report["sources"]["football_data_org_independent_windows"]={"status":"NO_UPCOMING_FIXTURE_MORE_THAN_10_MINUTES_AWAY"}
           else: report["sources"]["football_data_org_epl_matches"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
