@@ -43,6 +43,9 @@ jobs:
 
   real-source-access:
     if: github.event_name == 'push'
+    concurrency:
+      group: contract58321-source-audit-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
