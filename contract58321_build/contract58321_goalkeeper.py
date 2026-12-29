@@ -168,6 +168,18 @@ def apply_goalkeeper_to_goal_rates(config, run: GoalkeeperRun):
         away_lambda=config.away_lambda * exp(away_effect))
 
 
+def apply_goalkeeper_to_event_model(model, run: GoalkeeperRun):
+    """Attach independent keeper effects to the event engine's opponent conversion hazard."""
+    from dataclasses import replace
+    run.validate()
+    effects = dict(getattr(model, "goalkeeper_log_rate_effects", None) or {})
+    if run.home is not None:
+        effects["AWAY"] = run.home.opponent_goal_log_rate_effect
+    if run.away is not None:
+        effects["HOME"] = run.away.opponent_goal_log_rate_effect
+    return replace(model, goalkeeper_log_rate_effects=effects)
+
+
 def apply_goalkeeper_to_stateful(config, run: GoalkeeperRun):
     """Copy MatchConfig with keeper effects as separate evidence-backed attack effects."""
     from dataclasses import replace
@@ -191,7 +203,7 @@ def goalkeeper_audit(run1: GoalkeeperRun, run2l: GoalkeeperRun) -> dict:
                  "effects": _effects(run1), "acquisition_id": run1.acquisition_id},
         "run2l": {"status": "EXECUTED" if run2l.home or run2l.away else "UNKNOWN_NO_VERIFIED_GOALKEEPER_DATA",
                   "effects": _effects(run2l), "acquisition_id": run2l.acquisition_id},
-        "numeric_consumers": ["native_score_core", "scoring_conceding_pathways", "stateful_tactical_mc"],
-        "event_player_coach_bench_runtime": "NOT_YET_WIRED",
+        "numeric_consumers": ["native_score_core", "scoring_conceding_pathways",
+                             "event_player_coach_bench_runtime", "stateful_tactical_mc"],
         "calibration_status": "PROVISIONAL_EFFECT_INPUT; NO COEFFICIENT FIT CLAIM",
     }
