@@ -57,7 +57,7 @@ def test_amd325_runs_after_amd324_and_is_attached_without_changing_pick(monkeypa
     assert calls == [{
         "home_team_name": "Home FC", "away_team_name": "Away FC",
         "league_shortcut": "bl1", "season_start_year": 2026,
-        "kickoff_utc": "2027-01-05T20:00:00Z",
+        "kickoff_utc": "2027-01-05T20:00:00Z", "max_attempts": 3,
     }]
     assert result["amd325_football_data"]["status"] == "EXECUTED"
     assert result["amd325_football_data"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
