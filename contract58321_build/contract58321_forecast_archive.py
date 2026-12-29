@@ -40,6 +40,9 @@ def initialize() -> dict[str, Any]:
       actual_away_goals INTEGER NOT NULL, actual_class TEXT NOT NULL,
       settlement_sha256 CHAR(64) NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS contract58321_archive_probes (
+      probe_id TEXT PRIMARY KEY, created_at_utc TIMESTAMPTZ NOT NULL
+    );
     """
     with _connect() as conn:
         with conn.cursor() as cur: cur.execute(ddl)
