@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
-from math import exp, isfinite
+from math import exp, isfinite, log
 from typing import Mapping, Optional
 import hashlib
 import json
@@ -180,15 +180,28 @@ def _effects(run: GoalkeeperRun) -> dict:
     return result
 
 
+def _penalty_goal_probability(profile: GoalkeeperProfile) -> float:
+    base = 0.76
+    shift = float(profile.effects.get("penalty_save_logit_effect", 0.0))
+    odds = base / (1.0 - base) * exp(-shift)
+    return odds / (1.0 + odds)
+
+
+def _adjusted_rate(base_rate: float, profile: Optional[GoalkeeperProfile]) -> float:
+    if profile is None:
+        return base_rate
+    rate = base_rate * exp(profile.opponent_goal_log_rate_effect)
+    direct_goal_rate = float(profile.effects.get("error_to_goal_per90", 0.0))
+    penalty_rate = float(profile.effects.get("goalkeeper_penalties_conceded_per90", 0.0))
+    return rate + direct_goal_rate + penalty_rate * _penalty_goal_probability(profile)
+
+
 def apply_goalkeeper_to_goal_rates(config, run: GoalkeeperRun):
-    """Copy a RunConfig with keeper effects applied directly to expected goal rates."""
-    from dataclasses import replace
+    """Apply keeper stopping plus explicit error/penalty hazards to 90-minute goal rates."""
     run.validate()
-    home_effect = sum(x["log_rate_effect"] for x in _effects(run)["HOME_ATTACK"])
-    away_effect = sum(x["log_rate_effect"] for x in _effects(run)["AWAY_ATTACK"])
     return replace(config,
-        home_lambda=config.home_lambda * exp(home_effect),
-        away_lambda=config.away_lambda * exp(away_effect))
+        home_lambda=_adjusted_rate(config.home_lambda, run.away),
+        away_lambda=_adjusted_rate(config.away_lambda, run.home))
 
 
 def apply_goalkeeper_to_event_model(model, run: GoalkeeperRun):
@@ -211,12 +224,18 @@ def apply_goalkeeper_to_stateful(config, run: GoalkeeperRun):
     from contract58321_stateful import Effect
     run.validate()
     additions = []
-    for consumer, items in _effects(run).items():
-        for item in items:
-            additions.append(Effect(
-                key=item["key"], log_rate_effect=item["log_rate_effect"],
-                source_id=item["source_id"], evidence_status=item["status"],
-                consumer=consumer, uncertainty=item["uncertainty"]))
+    for profile, consumer, base_rate in (
+        (run.away, "HOME_ATTACK", config.home_lambda),
+        (run.home, "AWAY_ATTACK", config.away_lambda),
+    ):
+        if profile is None:
+            continue
+        adjusted_rate = _adjusted_rate(base_rate, profile)
+        additions.append(Effect(
+            key=f"goalkeeper:{profile.team}:{profile.keeper_id}",
+            log_rate_effect=log(adjusted_rate / base_rate),
+            source_id=profile.source_id, evidence_status=profile.status,
+            consumer=consumer, uncertainty=profile.uncertainty))
     return replace(config, effects=tuple(config.effects) + tuple(additions))
 
 
