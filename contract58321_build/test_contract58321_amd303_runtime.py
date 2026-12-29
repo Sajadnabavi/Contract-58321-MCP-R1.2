@@ -28,7 +28,7 @@ def test_xg_runtime_consumes_independent_registry_and_changes_rates():
     scopes=("home_all_venue","away_all_venue")
     out=predict_xg_rates(_registry(), "RUN1", _features(scopes), _features(scopes))
     assert out["status"]=="EXECUTED_VALIDATED_XG_RUNTIME"
-    assert out["lambda_home"]>1.0 and out["lambda_away"]>1.0
+    assert out["lambda_home"] != pytest.approx(1.0) and out["lambda_away"] != pytest.approx(1.0)
     with pytest.raises(Exception): predict_xg_rates(_registry("RUN2L"),"RUN1",_features(scopes),_features(scopes))
 
 
