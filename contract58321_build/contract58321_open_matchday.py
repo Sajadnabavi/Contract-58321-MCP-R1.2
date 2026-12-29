@@ -77,7 +77,6 @@ def _stats(rows: list[dict[str, str]], side: str) -> dict[str, Any]:
 
 
 def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
-    totals: dict[str, list[float]] = {label: [] for label in mapping}
     mapping = {
         "shots": "shots", "shots_on_target": "target", "corners": "corners",
         "fouls": "fouls", "possession_pct": "possession", "xg": "xg",
@@ -85,6 +84,7 @@ def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
         "box_touches": "box_touches", "passes": "passes", "crosses": "crosses",
         "yellow_cards": "yellow", "red_cards": "red",
     }
+    totals: dict[str, list[float]] = {label: [] for label in mapping}
     for row in rows:
         side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
         for label, suffix in mapping.items():
