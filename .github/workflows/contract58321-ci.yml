@@ -162,7 +162,7 @@ jobs:
                   row=obj(row)
                   try: kickoff=datetime.fromisoformat(row.get("utcDate","").replace("Z","+00:00"))
                   except Exception: continue
-                  if obj(row.get("status")).get("status") in ("SCHEDULED","TIMED") and kickoff>now+timedelta(minutes=10):
+                  if row.get("status") in ("SCHEDULED","TIMED") and kickoff>now+timedelta(minutes=10):
                       future.append((kickoff,row))
               if future:
                   kickoff,fixture=min(future,key=lambda x:x[0])
@@ -182,7 +182,7 @@ jobs:
                           score=obj(item.get("score"))
                           if score.get("duration")!="REGULAR": continue
                           ft=obj(score.get("fullTime"))
-                          hg,ag=ft.get("home"),ft.get("away")
+                          hg,ag=ft.get("home",ft.get("homeTeam")),ft.get("away",ft.get("awayTeam"))
                           if not isinstance(hg,int) or isinstance(hg,bool) or not isinstance(ag,int) or isinstance(ag,bool): continue
                           home=obj(item.get("homeTeam")); away=obj(item.get("awayTeam"))
                           if home.get("id")!=team_id and away.get("id")!=team_id: continue
