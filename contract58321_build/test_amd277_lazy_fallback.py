@@ -50,7 +50,7 @@ def test_historical_reconstruction_is_requested_only_after_direct_windows_are_sh
         "consumed_match_ids": [f"r-{i}" for i in range(5)],
     }
     fake_pair = {
-        "run1": {"selected": "1"},
+        "run1": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "selected": "1"},
         "run2l": {
             "distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20},
             "hard_zero": {"selected": "X",
