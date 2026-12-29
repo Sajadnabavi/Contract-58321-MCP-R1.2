@@ -42,7 +42,7 @@ jobs:
           tags: contract58321-mcp:ci
 
   real-source-access:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -153,6 +153,65 @@ jobs:
                   report["sources"]["football_data_org_epl_matches"]["match_count"]=result_set.get("count",len(match_rows))
                   report["sources"]["football_data_org_epl_matches"]["played_count"]=result_set.get("played")
                   report["sources"]["football_data_org_epl_matches"]["competition"]=obj(p.get("competition")).get("name")
+              # Select an upcoming fixture and independently reacquire four windows.
+              from datetime import timedelta
+              now=datetime.now(timezone.utc)
+              future=[]
+              for row in match_rows:
+                  row=obj(row)
+                  try: kickoff=datetime.fromisoformat(row.get("utcDate","").replace("Z","+00:00"))
+                  except Exception: continue
+                  if obj(row.get("status")).get("status") in ("SCHEDULED","TIMED") and kickoff>now+timedelta(minutes=10):
+                      future.append((kickoff,row))
+              if future:
+                  kickoff,fixture=min(future,key=lambda x:x[0])
+                  home_id=obj(fixture.get("homeTeam")).get("id")
+                  away_id=obj(fixture.get("awayTeam")).get("id")
+                  cutoff=kickoff-timedelta(minutes=10)
+                  def clean_history(payload,team_id,venue_filter=None):
+                      raw=obj(payload).get("matches")
+                      out=[]
+                      if not isinstance(raw,list): return out
+                      for item in raw:
+                          item=obj(item)
+                          if item.get("status")!="FINISHED": continue
+                          try: played=datetime.fromisoformat(item.get("utcDate","").replace("Z","+00:00"))
+                          except Exception: continue
+                          if played>=cutoff: continue
+                          score=obj(item.get("score"))
+                          if score.get("duration")!="REGULAR": continue
+                          ft=obj(score.get("fullTime"))
+                          hg,ag=ft.get("home"),ft.get("away")
+                          if not isinstance(hg,int) or isinstance(hg,bool) or not isinstance(ag,int) or isinstance(ag,bool): continue
+                          home=obj(item.get("homeTeam")); away=obj(item.get("awayTeam"))
+                          if home.get("id")!=team_id and away.get("id")!=team_id: continue
+                          venue="home" if home.get("id")==team_id else "away"
+                          if venue_filter and venue!=venue_filter: continue
+                          out.append({"match_id":str(item.get("id")),"date":played.isoformat(),
+                            "venue":venue,"opponent":(away if venue=="home" else home).get("name"),
+                            "goals_for":hg if venue=="home" else ag,"goals_against":ag if venue=="home" else hg})
+                      return sorted(out,key=lambda x:x["date"],reverse=True)
+                  windows={}
+                  for label,team_id,venue_filter in [
+                    ("run1_home_all_venue",home_id,None),("run1_away_all_venue",away_id,None),
+                    ("run2l_home_home",home_id,"home"),("run2l_away_away",away_id,"away")]:
+                      q=get("football_data_"+label,
+                        "https://api.football-data.org/v4/teams/"+str(team_id)+"/matches?status=FINISHED&limit=50",
+                        {"X-Auth-Token":fd})
+                      acquired=datetime.fromisoformat(report["sources"]["football_data_"+label].get("retrieved_at_utc",now.isoformat()))
+                      rows=clean_history(q,team_id,venue_filter) if acquired<cutoff else []
+                      windows[label]=rows[:5]
+                  report["sources"]["football_data_org_independent_windows"]={
+                    "status":"EXECUTED" if all(len(v)==5 for v in windows.values()) else "PARTIAL_LOW_SAMPLE",
+                    "fixture":{"id":fixture.get("id"),"home":obj(fixture.get("homeTeam")).get("name"),
+                      "away":obj(fixture.get("awayTeam")).get("name"),"kickoff_utc":kickoff.isoformat()},
+                    "cutoff_utc":cutoff.isoformat(),
+                    "sample_counts":{k:len(v) for k,v in windows.items()},
+                    "match_ids":{k:[x["match_id"] for x in v] for k,v in windows.items()},
+                    "independent_http_acquisitions":4,
+                    "rule":"90-minute REGULAR only; date before kickoff-10; Run1 all venues; Run2-L home/away venue-specific"}
+              else:
+                  report["sources"]["football_data_org_independent_windows"]={"status":"NO_UPCOMING_FIXTURE_MORE_THAN_10_MINUTES_AWAY"}
           else: report["sources"]["football_data_org_epl_matches"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
 
           Path("real-source-access-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
