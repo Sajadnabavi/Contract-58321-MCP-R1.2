@@ -45,7 +45,14 @@ def _one_match(row):
     _utc(row["match_utc"])
     events=row["events"]
     if not isinstance(events,list) or not events: raise DrawStateError("complete event list required")
-    ordered=sorted(events,key=lambda e:(float(e.get("minute",-1)),str(e.get("event_id",""))))
+    if any(not isinstance(ev,Mapping) for ev in events): raise DrawStateError("malformed event")
+    event_ids=[str(ev.get("event_id","")) for ev in events]
+    if any(not event_id for event_id in event_ids) or len(set(event_ids))!=len(event_ids):
+        raise DrawStateError("every event requires a unique non-empty event_id")
+    try:
+        ordered=sorted(events,key=lambda e:(float(e.get("minute",-1)),str(e.get("event_id",""))))
+    except (TypeError,ValueError,OverflowError) as exc:
+        raise DrawStateError("event ordering fields are invalid") from exc
     if events!=ordered: raise DrawStateError("events must be supplied in chronological order")
     segments={"level":0.0,"leading":0.0,"trailing":0.0}
     attacks={"level":0,"leading":0,"trailing":0}
@@ -56,8 +63,10 @@ def _one_match(row):
     for ev in events:
         if not isinstance(ev,Mapping): raise DrawStateError("malformed event")
         minute=ev.get("minute")
-        if isinstance(minute,bool) or not isinstance(minute,(int,float)) or not 0<=minute<=duration:
+        if isinstance(minute,bool) or not isinstance(minute,(int,float)) or not math.isfinite(float(minute)) or not 0<=minute<=duration:
             raise DrawStateError("event minute outside explicit match duration")
+        if float(minute)<last_minute:
+            raise DrawStateError("event timestamps must be non-decreasing")
         typ=str(ev.get("type","")).lower()
         actor="team" if ev.get("team_id")==row["team_id"] else "opponent" if ev.get("team_id")==row["opponent_team_id"] else None
         before=ev.get("score_state_before")
@@ -71,6 +80,18 @@ def _one_match(row):
         if typ=="goal":
             after=ev.get("score_state_after")
             if after not in STATES: raise DrawStateError("goal event requires score_state_after")
+            if actor is None:
+                raise DrawStateError("goal scorer must match the team or opponent identity")
+            # A goal changes the score state deterministically. Do not trust
+            # provider-supplied before/after labels unless the scoring side
+            # makes that exact transition possible.
+            expected_after = (
+                ("leading" if actor=="team" else "trailing") if before=="level"
+                else ("leading" if actor=="team" else "level") if before=="leading"
+                else ("level" if actor=="team" else "trailing")
+            )
+            if after!=expected_after:
+                raise DrawStateError("goal score_state_after is inconsistent with scorer and prior state")
             if actor=="team" and before=="trailing" and after=="level":
                 equalizers+=1
                 recovered_episodes+=1
