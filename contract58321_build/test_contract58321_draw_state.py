@@ -90,3 +90,30 @@ def test_validated_draw_parameters_reach_stateful_match_config():
     assert got["numeric_consumer"]=="contract58321_stateful.MatchConfig.state_effects"
     assert got["numeric_effect_applied"] is True
     assert got["config"].state_effects["home_leading"][0] != 0.0
+
+
+def test_draw_state_rejects_goal_transition_that_does_not_match_scorer():
+    bad=rows("bad-transition","home")
+    bad[0]["events"][0]["score_state_after"]="leading"
+    with pytest.raises(DrawStateError,match="inconsistent with scorer"):
+        build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+          run1_home=bad,run1_away=rows("a","away"),
+          run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
+
+
+def test_draw_state_rejects_goal_from_unidentified_team():
+    bad=rows("unknown-scorer","home")
+    bad[0]["events"][0]["team_id"]=999
+    with pytest.raises(DrawStateError,match="scorer must match"):
+        build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+          run1_home=bad,run1_away=rows("a","away"),
+          run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
+
+
+def test_draw_state_rejects_duplicate_event_ids():
+    bad=rows("duplicate-event","home")
+    bad[0]["events"][1]["event_id"]=bad[0]["events"][0]["event_id"]
+    with pytest.raises(DrawStateError,match="unique non-empty"):
+        build_draw_state_package(kickoff_utc="2026-12-28T20:00:00+00:00",
+          run1_home=bad,run1_away=rows("a","away"),
+          run2l_home_home=rows("b","home"),run2l_away_away=rows("c","away"))
