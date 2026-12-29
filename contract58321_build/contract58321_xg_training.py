@@ -197,7 +197,12 @@ def train_xg_run(rows,run_id,*,kickoff_utc,ridge=10.0,min_train=MIN_TRAIN,min_ho
                 "coefficient":model["beta"][i+1],"center":model["means"][i],"scale":model["scales"][i],
                 "validation_id":vid,"model_id":"AMD303-XG-"+_hash(model)[:16],
                 "holdout_n":len(holdout),"baseline_brier":bb,"model_brier":mb,
-                "baseline_logloss":bl,"model_logloss":ml})
+                "baseline_logloss":bl,"model_logloss":ml,"registry_status":"VALIDATED_HOLDOUT"})
+        registry.append({"run_id":run_id,"target":target,"scope":"GLOBAL","feature":"__INTERCEPT__",
+            "coefficient":model["beta"][0],"center":0.0,"scale":1.0,
+            "validation_id":vid,"model_id":"AMD303-XG-"+_hash(model)[:16],
+            "holdout_n":len(holdout),"baseline_brier":bb,"model_brier":mb,
+            "baseline_logloss":bl,"model_logloss":ml,"registry_status":"VALIDATED_HOLDOUT"})
     return {"status":"EXECUTED_XG_CHRONOLOGICAL_HOLDOUT_VALIDATED","run_id":run_id,
             "training_n":len(train),"holdout_n":len(holdout),"baseline_brier":bb,
             "model_brier":mb,"baseline_logloss":bl,"model_logloss":ml,
