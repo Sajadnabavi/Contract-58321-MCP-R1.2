@@ -16,14 +16,18 @@ def predict_xg_rates(registry: Sequence[Mapping[str, Any]], run_id: str,
         raise XGTrainingError("validated xG coefficient registry is required")
     if any(r.get("run_id") != run_id for r in registry):
         raise XGTrainingError("cross-run coefficient contamination")
+    if any(r.get("registry_status") != "VALIDATED_HOLDOUT" for r in registry):
+        raise XGTrainingError("coefficient rows are not marked as holdout-validated")
     validations = {r.get("validation_id") for r in registry}
     models = {r.get("model_id") for r in registry}
     if len(validations) != 1 or None in validations or len(models) != 2 or None in models:
         raise XGTrainingError("registry must contain exactly two independently identified target models")
     expected_scopes = RUN_SCOPES[run_id]
     output = {}
+    target_model_ids = {}
     for target, features in (("HOME", home_features), ("AWAY", away_features)):
         rows = [r for r in registry if r.get("target") == target]
+        target_model_ids[target] = {r.get("model_id") for r in rows}
         by_key = {(r.get("scope"), r.get("feature")): r for r in rows}
         expected = {(scope, feature) for scope in expected_scopes for feature in FEATURES}
         expected.add(("GLOBAL", "__INTERCEPT__"))
@@ -45,7 +49,11 @@ def predict_xg_rates(registry: Sequence[Mapping[str, Any]], run_id: str,
         rate = math.expm1(z)
         if not math.isfinite(rate) or not 0.05 <= rate <= 5.0:
             raise XGTrainingError("predicted xG rate outside registered training support")
+        if len(target_model_ids[target]) != 1 or None in target_model_ids[target]:
+            raise XGTrainingError(f"{target}: mixed or missing model identity")
         output[target] = rate
+    if target_model_ids["HOME"] == target_model_ids["AWAY"]:
+        raise XGTrainingError("home and away target models must be independently fitted")
     return {
         "status": "EXECUTED_VALIDATED_XG_RUNTIME",
         "run_id": run_id,
