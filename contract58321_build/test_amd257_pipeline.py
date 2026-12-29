@@ -231,7 +231,7 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100)
-    assert direct_fetch.call_count == 1  # name resolution snapshot is passed into the isolated run
+    assert direct_fetch.call_count == 5  # name resolution + four fresh independent Run1/Run2-L captures
     historical_fetch.assert_called_once()
     assert got["amd277_historical_reconstruction"]["status"] == "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT"
     assert got["fixture"]["match_id"] == 901
@@ -284,6 +284,7 @@ def test_historical_calibration_fetch_runs_after_direct_samples_and_does_not_rep
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
     with patch.object(pipeline, "fetch_historical_league_seasons", side_effect=fetch_history), \
+         patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
          patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid == 10 else "away")), \
          patch.object(pipeline, "normalize_openligadb_matches", return_value=[]), \
          patch.object(pipeline, "build_training_rows", return_value={"RUN1": [], "RUN2L": []}), \
