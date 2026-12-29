@@ -53,8 +53,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install minimal HTTP client for live adapter probe
-        run: python -m pip install httpx
+      - name: Install runtime dependencies for live named-prediction probe
+        run: python -m pip install -r contract58321_build/requirements.txt
       - name: Probe public sources and configured free credentials (never print keys or raw payloads)
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
