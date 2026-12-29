@@ -77,7 +77,8 @@ def _draw_rows(n=400):
         d=start+timedelta(days=i)
         v=(i%10)/10
         rows.append({"match_id":f"d{i}","kickoff_utc":d.isoformat(),
-            "available_at_utc":(d-timedelta(hours=1)).isoformat(),
+            "feature_available_at_utc":(d-timedelta(hours=1)).isoformat(),
+            "result_available_at_utc":(d+timedelta(hours=2)).isoformat(),
             "actual_draw":bool(i%2==0),
             "features":{"home_draw_persistence":v,"away_draw_persistence":1-v,
                 "home_equalizer_conversion":v,"away_equalizer_conversion":1-v,
@@ -88,7 +89,7 @@ def _draw_rows(n=400):
 
 def test_draw_calibration_rejects_late_or_synthetic_rows():
     rows=_draw_rows()
-    rows[0]["available_at_utc"]="2011-01-01T00:00:00Z"
+    rows[0]["feature_available_at_utc"]="2011-01-01T00:00:00Z"
     with pytest.raises(DrawCalibrationError): train_draw_run(rows,"RUN1",kickoff_utc="2015-01-01T00:00:00Z")
     rows=_draw_rows(); rows[0]["status"]="SYNTHETIC"
     with pytest.raises(DrawCalibrationError): train_draw_run(rows,"RUN1",kickoff_utc="2015-01-01T00:00:00Z")
