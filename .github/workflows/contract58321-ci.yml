@@ -180,6 +180,11 @@ jobs:
                             "amd325_sample_counts":obj(amd325_data.get("sample_quality")).get("actual_counts"),
                             "amd325_t10_gate":amd325_data.get("t10_gate"),
                             "amd325_fixture":amd325_data.get("fixture"),
+                            "amd325_source_ledger":[{"source_id":x.get("source_id"),
+                              "acquisition_id":x.get("acquisition_id"),"run_window":x.get("run_window"),
+                              "payload_sha256":x.get("payload_sha256")}
+                              for x in amd325_data.get("source_ledger",[])],
+                            "amd325_forecast_effect":amd325_report.get("forecast_effect"),
                             "amd325_four_engine_numeric_consumption":amd325_report.get("four_engine_numeric_consumption"),
                             "run1_sample_counts":{
                               "home_all_venue":obj(run1_data.get("home")).get("record",{}).get("played"),
