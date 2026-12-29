@@ -158,16 +158,11 @@ jobs:
                           # the native baseline, AMD305 and AMD324 with live sources.
                           os.environ["AMD305_MAX_MATCHES"]="5"
                           os.environ["AMD325_MAX_ATTEMPTS"]="1"
-                          # Reserve the free-tier token for the exact Premier League
-                          # source probe below; this full-path probe still verifies
-                          # that the AMD325 hook is present and fails closed if absent.
-                          fd_token_for_pipeline=os.environ.pop("FOOTBALL_DATA_TOKEN",None)
-                          try:
-                              live_prediction=run_pipeline_by_names(
-                                  home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
-                          finally:
-                              if fd_token_for_pipeline:
-                                  os.environ["FOOTBALL_DATA_TOKEN"]=fd_token_for_pipeline
+                          # Exercise AMD325 with the configured free-tier token
+                          # inside the actual named-fixture production call. The
+                          # independent EPL probe below remains a separate acquisition.
+                          live_prediction=run_pipeline_by_names(
+                              home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
                           amd324_report=obj(live_prediction.get("amd324_open_matchday"))
                           acquired=obj(amd324_report.get("collector_result"))
                           run1_acq=obj(acquired.get("run1_acquisition"))
