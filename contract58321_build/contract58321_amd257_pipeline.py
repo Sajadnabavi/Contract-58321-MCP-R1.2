@@ -138,8 +138,11 @@ def _fetch_football_data_independently(run_id: str, team_id: int, kickoff_utc: s
                            "route": "football-data.org_team_matches", "status": "FAILED",
                            "error_type": type(exc).__name__, "reason": str(exc)[:300]})
             if attempt < attempts:
-                # Bounded deterministic backoff reduces collisions with provider rate limits.
-                time.sleep(min(2 ** attempt, 8))
+                # Honor provider Retry-After when supplied; otherwise use bounded backoff.
+                delay = getattr(exc, "retry_after_seconds", None)
+                if not isinstance(delay, (int, float)) or delay <= 0:
+                    delay = min(2 ** attempt, 8)
+                time.sleep(min(max(float(delay), 1.0), 60.0))
     return None
 
 def _eligible_snapshot(snapshot: dict[str, Any], cutoff_epoch: float) -> bool:
