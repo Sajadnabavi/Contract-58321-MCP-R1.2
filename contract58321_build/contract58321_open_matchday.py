@@ -275,9 +275,10 @@ def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
     wanted = _norm_competition(competition_name)
     matches = []
     for line in index_text.splitlines():
-        if not line.strip().startswith("|"):
+        stripped = line.strip()
+        if "|" not in stripped:
             continue
-        cells = [x.strip().strip("`") for x in line.strip().strip("|").split("|")]
+        cells = [x.strip().strip("`") for x in stripped.strip("|").split("|")]
         if len(cells) >= 2 and cells[0] and cells[1] and cells[0].lower() != "folder":
             if _norm_competition(cells[1]) == wanted:
                 matches.append(cells[0])
