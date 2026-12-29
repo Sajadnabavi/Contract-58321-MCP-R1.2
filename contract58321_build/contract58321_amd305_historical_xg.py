@@ -15,7 +15,7 @@ from typing import Any, Mapping
 
 import httpx
 
-BASE = "https://raw.githubusercontent.com/statsbomb/open-data/master/data"
+BASE = "https://raw.githubusercontent.com/hudl/open-data/master/data"
 PROVIDER = "StatsBomb Open Data"
 
 
