@@ -286,6 +286,7 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
                              "result_source_id": result_source_id,
                              "evidence_record_id": f"{run_id}:{row['match_id']}:{event_hash[:16]}",
                              "available_at_utc": result_proof.get("available_at_utc"),
+                             "result_available_at_utc": result_proof.get("available_at_utc"),
                              "result_availability_status": result_proof.get("status"),
                              "result_availability_proof_url": result_proof.get("proof_url"),
                              "xg_available_at_utc": None,

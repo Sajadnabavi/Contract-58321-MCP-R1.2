@@ -12,7 +12,8 @@ def matches(n=80):
         out.append({"match_id":f"m{i}","kickoff_utc":k.isoformat(),"home_team_id":h,"away_team_id":a,
             "home_goals":i%4,"away_goals":(i+1)%3,"xg_home":0.7+(i%5)*0.2,
             "xg_away":0.5+(i%4)*0.15,"shots_home":8+i%9,"shots_away":6+i%7,
-            "available_at_utc":(k+timedelta(hours=1)).isoformat(),
+            "xg_available_at_utc":(k+timedelta(hours=1)).isoformat(),
+            "result_available_at_utc":(k+timedelta(hours=2)).isoformat(),
             "source_url":"https://provider.example/match","source_id":f"provider:{i}",
             "dependency_group":f"provider:season:{i//20}","xg_provider":"TestProvider",
             "xg_definition":"test-v1","status":"REAL_PROVIDER_DATA"})
@@ -28,14 +29,14 @@ def test_past_only_run_scopes_are_independent():
 
 
 def test_rejects_missing_availability_and_unverified_provider_data():
-    r=matches()[0]; del r["available_at_utc"]
+    r=matches()[0]; del r["xg_available_at_utc"]
     with pytest.raises(XGTrainingError): build_xg_training_rows([r])
     r=matches()[0]; r["status"]="ESTIMATED"
     with pytest.raises(XGTrainingError): build_xg_training_rows([r])
 
 
 def test_late_available_xg_is_not_used_for_earlier_fixture():
-    rows=matches(); rows[0]["available_at_utc"]="2021-01-01T00:00:00Z"
+    rows=matches(); rows[0]["xg_available_at_utc"]="2021-01-01T00:00:00Z"
     built=build_xg_training_rows(rows)
     for run in built.values():
         for row in run:
@@ -58,3 +59,21 @@ def test_post_cutoff_and_duplicate_rows_are_rejected():
         train_xg_run(rows,"RUN1",kickoff_utc="2020-01-01T00:00:00Z")
     with pytest.raises(XGTrainingError):
         train_xg_run(rows+[dict(rows[0])],"RUN1",kickoff_utc="2022-01-01T00:00:00Z")
+
+
+def test_training_rejects_result_label_published_after_forecast_cutoff():
+    rows=build_xg_training_rows(matches())
+    rows["RUN1"][0]["result_available_at_utc"]="2025-01-01T00:00:00Z"
+    with pytest.raises(XGTrainingError,match="not available by the prediction cutoff"):
+        train_xg_run(rows["RUN1"],"RUN1",kickoff_utc="2022-01-01T00:00:00Z")
+
+
+def test_training_accepts_result_label_after_its_match_but_before_forecast_cutoff():
+    rows=build_xg_training_rows(matches())
+    # Historical labels are expected to become available after their own kickoff.
+    result=train_xg_run(rows["RUN1"],"RUN1",kickoff_utc="2022-01-01T00:00:00Z")
+    assert result["status"] in {
+        "BLOCKED_INSUFFICIENT_CHRONOLOGICAL_XG_DATA",
+        "BLOCKED_XG_HOLDOUT_NOT_BETTER_THAN_RESULTS_BASELINE",
+        "EXECUTED_XG_CHRONOLOGICAL_HOLDOUT_VALIDATED",
+    }

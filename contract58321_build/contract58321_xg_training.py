@@ -52,16 +52,24 @@ def _profile(rows: Sequence[Mapping[str,Any]]) -> dict[str,float]:
 
 
 def build_xg_training_rows(matches: Sequence[Mapping[str,Any]], *, max_history: int=10):
-    """Past-only features; availability time prevents retrospective leakage."""
+    """Past-only xG features and separately cutoff-gated result labels.
+
+    xg_available_at_utc governs whether a historical performance feature was
+    observable before a later match kickoff. result_available_at_utc governs
+    whether that match's target score may enter a training set for the forecast
+    cutoff. These timestamps are not interchangeable.
+    """
     if max_history<5: raise XGTrainingError("max_history must be at least five")
     required=("match_id","kickoff_utc","home_team_id","away_team_id","home_goals","away_goals",
-              "xg_home","xg_away","shots_home","shots_away","available_at_utc",
-              "source_url","source_id","dependency_group","xg_provider","xg_definition","status")
+              "xg_home","xg_away","shots_home","shots_away","xg_available_at_utc",
+              "result_available_at_utc","source_url","source_id","dependency_group","xg_provider","xg_definition","status")
     normalized=[]; seen=set()
     for raw in matches:
         if not isinstance(raw,Mapping) or any(k not in raw for k in required):
             raise XGTrainingError("missing score, xG, availability or source-lineage field")
-        when=_utc(raw["kickoff_utc"]); available=_utc(raw["available_at_utc"])
+        when=_utc(raw["kickoff_utc"])
+        xg_available=_utc(raw["xg_available_at_utc"])
+        result_available=_utc(raw["result_available_at_utc"])
         mid=str(raw["match_id"]).strip(); h=str(raw["home_team_id"]).strip(); a=str(raw["away_team_id"]).strip()
         if not mid or mid in seen or not h or not a or h==a:
             raise XGTrainingError("duplicate or invalid match identity")
@@ -74,7 +82,9 @@ def build_xg_training_rows(matches: Sequence[Mapping[str,Any]], *, max_history: 
         hg,ag=int(raw["home_goals"]),int(raw["away_goals"])
         if hg<0 or ag<0: raise XGTrainingError("negative score")
         r=dict(raw); r.update(match_id=mid,kickoff_utc=when.isoformat(),
-            available_at_utc=available.isoformat(),home_team_id=h,away_team_id=a,
+            xg_available_at_utc=xg_available.isoformat(),
+            result_available_at_utc=result_available.isoformat(),
+            home_team_id=h,away_team_id=a,
             home_goals=hg,away_goals=ag,
             xg_home=_num(raw["xg_home"],"xg_home"),xg_away=_num(raw["xg_away"],"xg_away"),
             shots_home=_num(raw["shots_home"],"shots_home"),shots_away=_num(raw["shots_away"],"shots_away"))
@@ -86,10 +96,11 @@ def build_xg_training_rows(matches: Sequence[Mapping[str,Any]], *, max_history: 
         ha,aa=history.get(hid,[]),history.get(aid,[])
         hh=[x for x in ha if x["venue"]=="home"]
         aa_venue=[x for x in aa if x["venue"]=="away"]
-        def eligible(xs): return [x for x in xs if _utc(x["available_at_utc"])<=when]
+        def eligible(xs): return [x for x in xs if _utc(x["xg_available_at_utc"])<=when]
         ha,aa,hh,aa_venue=map(eligible,(ha,aa,hh,aa_venue))
         base={"match_id":m["match_id"],"kickoff_utc":when.isoformat(),
               "home_goals":m["home_goals"],"away_goals":m["away_goals"],
+              "result_available_at_utc":m["result_available_at_utc"],
               "target_source_id":m["source_id"]}
         if len(ha)>=5 and len(aa)>=5:
             hs,as_=ha[-max_history:],aa[-max_history:]
@@ -102,10 +113,10 @@ def build_xg_training_rows(matches: Sequence[Mapping[str,Any]], *, max_history: 
                 "home_home_only":_profile(hs),"away_away_only":_profile(as_)},
                 "feature_match_ids":{"home":[x["match_id"] for x in hs],"away":[x["match_id"] for x in as_]}})
         history.setdefault(hid,[]).append({"match_id":m["match_id"],"venue":"home",
-            "available_at_utc":m["available_at_utc"],"xg_for":m["xg_home"],"xg_against":m["xg_away"],
+            "xg_available_at_utc":m["xg_available_at_utc"],"xg_for":m["xg_home"],"xg_against":m["xg_away"],
             "shots_for":m["shots_home"],"shots_against":m["shots_away"]})
         history.setdefault(aid,[]).append({"match_id":m["match_id"],"venue":"away",
-            "available_at_utc":m["available_at_utc"],"xg_for":m["xg_away"],"xg_against":m["xg_home"],
+            "xg_available_at_utc":m["xg_available_at_utc"],"xg_for":m["xg_away"],"xg_against":m["xg_home"],
             "shots_for":m["shots_away"],"shots_against":m["shots_home"]})
     return out
 
@@ -173,7 +184,14 @@ def train_xg_run(rows,run_id,*,kickoff_utc,ridge=10.0,min_train=MIN_TRAIN,min_ho
     if run_id not in RUN_SCOPES: raise XGTrainingError("run_id must be RUN1 or RUN2L")
     cutoff=_utc(kickoff_utc); ordered=sorted(rows,key=lambda x:_utc(x["kickoff_utc"]))
     if len({str(x["match_id"]) for x in ordered})!=len(ordered): raise XGTrainingError("duplicate training IDs")
-    if any(_utc(x["kickoff_utc"])>=cutoff for x in ordered): raise XGTrainingError("post-fixture training row")
+    for row in ordered:
+        if not isinstance(row,Mapping) or not row.get("result_available_at_utc"):
+            raise XGTrainingError("every training target requires result_available_at_utc")
+        match_time=_utc(row["kickoff_utc"])
+        label_available=_utc(row["result_available_at_utc"])
+        if match_time>=cutoff: raise XGTrainingError("post-fixture training row")
+        if label_available>cutoff:
+            raise XGTrainingError("training target result was not available by the prediction cutoff")
     if ridge<0 or min_train<1 or min_holdout<1: raise XGTrainingError("invalid training controls")
     split=int(len(ordered)*0.8); train,holdout=ordered[:split],ordered[split:]
     if len(train)<min_train or len(holdout)<min_holdout:

@@ -1,4 +1,9 @@
-"""AMD303: independent chronological draw calibration from real event features."""
+"""AMD303: independent chronological draw calibration from real event features.
+
+Feature availability is checked against the historical fixture kickoff;
+result-label availability is checked against the later forecast cutoff.
+They must never share one ambiguous timestamp.
+"""
 from __future__ import annotations
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -75,13 +80,21 @@ def train_draw_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_ut
     if run_id not in ("RUN1","RUN2L"): raise DrawCalibrationError("run_id must be RUN1 or RUN2L")
     cutoff=_utc(kickoff_utc); normalized=[]; seen=set()
     for raw in rows:
-        required=("match_id","kickoff_utc","available_at_utc","actual_draw","features","source_ids","status")
+        required=("match_id","kickoff_utc","feature_available_at_utc","result_available_at_utc",
+                  "actual_draw","features","source_ids","status")
         if not isinstance(raw,Mapping) or any(k not in raw for k in required):
             raise DrawCalibrationError("missing target, time, feature or provenance field")
         mid=str(raw["match_id"])
-        when=_utc(raw["kickoff_utc"]); available=_utc(raw["available_at_utc"])
+        when=_utc(raw["kickoff_utc"])
+        feature_available=_utc(raw["feature_available_at_utc"])
+        result_available=_utc(raw["result_available_at_utc"])
         if not mid or mid in seen: raise DrawCalibrationError("duplicate/empty match ID")
-        if when>=cutoff or available>when: raise DrawCalibrationError("post-cutoff or late-published training evidence")
+        if when>=cutoff:
+            raise DrawCalibrationError("post-cutoff training match")
+        if feature_available>when:
+            raise DrawCalibrationError("draw features were not available by the historical match kickoff")
+        if result_available>cutoff:
+            raise DrawCalibrationError("draw result label was not available by the prediction cutoff")
         if raw["status"]!="REAL_PROVIDER_DATA" or not raw["source_ids"]:
             raise DrawCalibrationError("only source-backed real event rows are trainable")
         if not isinstance(raw["actual_draw"],bool): raise DrawCalibrationError("actual_draw must be boolean")
