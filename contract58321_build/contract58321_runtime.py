@@ -131,6 +131,12 @@ class EventModel:
     seed: int = 58321
     state_access_log_effects: Mapping[str, tuple[float, float]] = None
     interventions: tuple[TacticalIntervention, ...] = ()
+    # Explicit, independently sourced goalkeeper effects keyed by the opposing attack.
+    goalkeeper_log_rate_effects: Mapping[str, float] = None
+    # Keeper-specific event effects keyed by the defending team (not the attacker).
+    goalkeeper_event_effects: Mapping[str, Mapping[str, float]] = None
+    # Evidence-matched keeper weakness x opposing attack capability, keyed by keeper team.
+    goalkeeper_matchup_effects: Mapping[str, Mapping[str, float]] = None
 
     def validate(self):
         _dt(self.kickoff_utc)
@@ -146,6 +152,43 @@ class EventModel:
         for pair in self.state_access_log_effects.values():
             if len(pair) != 2 or not all(isfinite(v) for v in pair):
                 raise ValueError("state effects must be finite HOME/AWAY pairs")
+        if self.goalkeeper_log_rate_effects is not None:
+            if not isinstance(self.goalkeeper_log_rate_effects, Mapping):
+                raise ValueError("goalkeeper_log_rate_effects must be a mapping")
+            if set(self.goalkeeper_log_rate_effects) - set(TEAMS):
+                raise ValueError("goalkeeper effect keys must be HOME/AWAY attacking teams")
+            if any(not isfinite(v) for v in self.goalkeeper_log_rate_effects.values()):
+                raise ValueError("goalkeeper log-rate effects must be finite")
+        if self.goalkeeper_event_effects is not None:
+            if not isinstance(self.goalkeeper_event_effects, Mapping):
+                raise ValueError("goalkeeper_event_effects must be a mapping")
+            if set(self.goalkeeper_event_effects) - set(TEAMS):
+                raise ValueError("goalkeeper_event_effects keys must be defending HOME/AWAY teams")
+            allowed = {"shot_stopping_logit_effect", "penalty_save_logit_effect",
+                       "error_to_shot_per90", "error_to_goal_per90",
+                       "goalkeeper_penalties_conceded_per90",
+                       "cross_claim_access_log_effect", "sweeping_access_log_effect",
+                       "organization_access_log_effect", "rebound_concession_per_chance"}
+            for keeper_team, effects in self.goalkeeper_event_effects.items():
+                if not isinstance(effects, Mapping) or set(effects) - allowed:
+                    raise ValueError(f"unsupported goalkeeper event effects for {keeper_team}")
+                if any(isinstance(v, bool) or not isfinite(v) for v in effects.values()):
+                    raise ValueError("goalkeeper event effects must be finite numeric")
+                for key, value in effects.items():
+                    if (key.endswith("_per90") or key == "rebound_concession_per_chance") and value < 0:
+                        raise ValueError(f"{key} must be >= 0")
+                    if key == "rebound_concession_per_chance" and value > 1:
+                        raise ValueError("rebound_concession_per_chance must be <= 1")
+        if self.goalkeeper_matchup_effects is not None:
+            allowed_matchups = {"shot_logit", "cross_access_log", "aerial_access_log",
+                                "rebound_access_log", "one_v_one_logit"}
+            if set(self.goalkeeper_matchup_effects) - set(TEAMS):
+                raise ValueError("goalkeeper matchup keys must be defending HOME/AWAY teams")
+            for team, effects in self.goalkeeper_matchup_effects.items():
+                if not isinstance(effects, Mapping) or set(effects) - allowed_matchups:
+                    raise ValueError(f"unsupported goalkeeper matchup effects for {team}")
+                if any(isinstance(v, bool) or not isfinite(v) for v in effects.values()):
+                    raise ValueError("goalkeeper matchup effects must be finite")
         seen = set()
         for i in self.interventions:
             i.validate(self.kickoff_utc, self.max_minute)
@@ -174,6 +217,9 @@ def simulate_event_pathway(model: EventModel) -> dict:
     for i in model.interventions:
         for m in range(i.starts_minute, i.ends_minute + 1): active[m].append(i)
     goals = {c: 0 for c in CLASSES}; score_counts = {}; access_counts = {t: 0 for t in TEAMS}
+    keeper_event_counts = {t: {"errors_to_shot": 0, "errors_to_goal": 0,
+        "penalties_conceded": 0, "penalties_saved": 0, "rebound_chances": 0,
+        "rebound_goals": 0} for t in TEAMS}
     goal_times = {t: [] for t in TEAMS}; state_counts = {"home_lead_any":0,"away_lead_any":0,
         "home_comeback_draw":0,"away_comeback_draw":0,"home_comeback_win":0,"away_comeback_win":0,
         "home_lead_retained":0,"away_lead_retained":0,"equalizer_after_home_lead":0,
@@ -197,17 +243,58 @@ def simulate_event_pathway(model: EventModel) -> dict:
                         access_mult *= exp(it.access_log_multiplier)
                         conv_mult *= exp(it.conversion_log_multiplier)
                         own_prevention_delta += it.prevention_delta
-                # The opposing team's prevention affects this team's chance conversion.
+                # The opposing goalkeeper's own actions remain separate from team prevention.
                 opp = "AWAY" if team=="HOME" else "HOME"
+                keeper_fx = (model.goalkeeper_event_effects or {}).get(opp, {})
+                matchup_fx = (model.goalkeeper_matchup_effects or {}).get(opp, {})
+                keeper_access_log = sum(matchup_fx.get(k, 0.0) for k in (
+                    "cross_access_log", "aerial_access_log", "rebound_access_log"))
                 opp_prevention = max(0.0, min(0.95, profiles[opp].prevention.value +
                     sum(it.prevention_delta for it in active[minute] if it.team==opp)))
-                n = _poisson(rng, prof.access_per90.value / 90.0 * access_mult)
+                n = _poisson(rng, prof.access_per90.value / 90.0 * access_mult * exp(keeper_access_log))
+                # Keeper errors that create an opponent shot are explicit additional chance events.
+                error_shots = _poisson(rng, keeper_fx.get("error_to_shot_per90", 0.0) / 90.0)
+                n += error_shots
+                keeper_event_counts[opp]["errors_to_shot"] += error_shots
                 access_counts[team] += n
                 p_goal = min(0.95, max(0.0, prof.chance_quality.value *
                     prof.conversion_multiplier.value * conv_mult * (1.0 - opp_prevention)))
+                # Shot-stopping quality is a keeper-specific logit effect, not team defence.
+                shot_logit = (matchup_fx.get("shot_logit", 0.0) +
+                              matchup_fx.get("one_v_one_logit", 0.0))
+                if 0 < p_goal < 1 and shot_logit:
+                    odds = p_goal / (1.0 - p_goal) * exp(shot_logit)
+                    p_goal = odds / (1.0 + odds)
+                # The goalkeeper is a separate opponent-goal hazard modifier, not a team-defence feature.
+                if model.goalkeeper_log_rate_effects is not None and team in model.goalkeeper_log_rate_effects:
+                    p_goal = min(0.95, max(0.0, p_goal * exp(model.goalkeeper_log_rate_effects[team])))
                 for _chance in range(n):
                     if rng.random() < p_goal:
                         score[team] += 1; goal_times[team].append(minute)
+                    elif rng.random() < keeper_fx.get("rebound_concession_per_chance", 0.0):
+                        keeper_event_counts[opp]["rebound_chances"] += 1
+                        if rng.random() < p_goal:
+                            score[team] += 1; goal_times[team].append(minute)
+                            keeper_event_counts[opp]["rebound_goals"] += 1
+                # A goalkeeper error directly causing a goal is a separate rare-event hazard.
+                error_goals = _poisson(rng, keeper_fx.get("error_to_goal_per90", 0.0) / 90.0)
+                score[team] += error_goals
+                if error_goals:
+                    goal_times[team].extend([minute] * error_goals)
+                keeper_event_counts[opp]["errors_to_goal"] += error_goals
+                # Penalties caused by goalkeeper actions and penalty saves are modelled separately.
+                penalties = _poisson(rng, keeper_fx.get("goalkeeper_penalties_conceded_per90", 0.0) / 90.0)
+                keeper_event_counts[opp]["penalties_conceded"] += penalties
+                penalty_goal_p = 0.76
+                penalty_shift = keeper_fx.get("penalty_save_logit_effect", 0.0)
+                if penalty_shift:
+                    odds = penalty_goal_p / (1.0 - penalty_goal_p) * exp(-penalty_shift)
+                    penalty_goal_p = odds / (1.0 + odds)
+                for _penalty in range(penalties):
+                    if rng.random() < penalty_goal_p:
+                        score[team] += 1; goal_times[team].append(minute)
+                    else:
+                        keeper_event_counts[opp]["penalties_saved"] += 1
             had_hlead |= score["HOME"] > score["AWAY"]
             had_alead |= score["AWAY"] > score["HOME"]
             had_htrail |= score["HOME"] < score["AWAY"]
@@ -233,6 +320,9 @@ def simulate_event_pathway(model: EventModel) -> dict:
     score_probs={k:v/model.simulations for k,v in sorted(score_counts.items())}
     payload={"kickoff":model.kickoff_utc,"home":_profile_dict(model.home),"away":_profile_dict(model.away),
              "interventions":[asdict(x) for x in model.interventions],"state":dict(model.state_access_log_effects),
+             "goalkeeper_log_rate_effects":model.goalkeeper_log_rate_effects,
+             "goalkeeper_event_effects":model.goalkeeper_event_effects,
+             "goalkeeper_matchup_effects":model.goalkeeper_matchup_effects,
              "seed":model.seed,"simulations":model.simulations}
     fingerprint=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
     return {"status":"EXECUTED_EVENT_PATHWAY_MC","scope":"ACCESS_TO_CHANCE_TO_CONVERSION_WITH_OPPONENT_PREVENTION",
@@ -240,6 +330,9 @@ def simulate_event_pathway(model: EventModel) -> dict:
         "rejected":0,"seed":model.seed,"rng":"python.random.MT19937","scoreline_probabilities":score_probs,
         "access_events_per_simulation":{"HOME":access_counts["HOME"]/model.simulations,
                                          "AWAY":access_counts["AWAY"]/model.simulations},
+        "goalkeeper_event_rates_per_simulation": {
+            team: {key: value/model.simulations for key, value in counters.items()}
+            for team, counters in keeper_event_counts.items()},
         "state_path_rates":{k:v/model.simulations for k,v in state_counts.items()},
         "goal_time_means":{"HOME":sum(goal_times["HOME"])/len(goal_times["HOME"]) if goal_times["HOME"] else None,
                            "AWAY":sum(goal_times["AWAY"])/len(goal_times["AWAY"]) if goal_times["AWAY"] else None},
