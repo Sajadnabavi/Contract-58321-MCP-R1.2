@@ -1,0 +1,138 @@
+name: Contract 58321 real-source access probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract58321-source-access-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe actual public sources and configured free credentials
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, urllib.error, urllib.request
+          from datetime import date, datetime, timezone
+          from pathlib import Path
+          report={"contract":"58321","checked_at_utc":datetime.now(timezone.utc).isoformat(),
+                  "policy":"FREE_ONLY;NO_KEY_VALUES_OR_RAW_PAYLOADS_LOGGED","sources":{}}
+          def obj(x): return x if isinstance(x,dict) else {}
+          def get(name,url,headers=None):
+              req=urllib.request.Request(url,headers={"User-Agent":"Contract58321-SourceProbe/1.0",**(headers or {})})
+              try:
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      raw=r.read()
+                      try: payload=json.loads(raw)
+                      except Exception: payload=None
+                      report["sources"][name]={"status":f"HTTP_{r.status}","bytes":len(raw),
+                        "sha256":hashlib.sha256(raw).hexdigest(),"content_type":r.headers.get("Content-Type")}
+                      return payload
+              except urllib.error.HTTPError as e:
+                  raw=e.read(1200)
+                  report["sources"][name]={"status":f"HTTP_{e.code}","error_class":"HTTP_ERROR",
+                    "body_sha256":hashlib.sha256(raw).hexdigest()}
+              except Exception as e:
+                  report["sources"][name]={"status":"UNAVAILABLE","error_class":type(e).__name__}
+              return None
+
+          try:
+              sb=get("statsbomb_competitions","https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json")
+              sb_rows=[obj(x) for x in sb if isinstance(x,dict)] if isinstance(sb,list) else []
+              if sb_rows:
+                  report["sources"]["statsbomb_competitions"]["competition_season_rows"]=len(sb_rows)
+                  b=[x for x in sb_rows if x.get("competition_name")=="1. Bundesliga" and x.get("season_name")=="2023/2024"]
+                  if b:
+                      m=get("statsbomb_bundesliga_2023_24_matches",
+                        f"https://raw.githubusercontent.com/hudl/open-data/master/data/matches/{b[0].get('competition_id')}/{b[0].get('season_id')}.json")
+                      if isinstance(m,list):
+                          report["sources"]["statsbomb_bundesliga_2023_24_matches"]["match_rows"]=len(m)
+          except Exception as e: report["sources"]["statsbomb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+          try:
+              of=get("openfootball_epl_2026_27","https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json")
+              raw_rows=obj(of).get("matches",[])
+              rows=[obj(x) for x in raw_rows if isinstance(x,dict)] if isinstance(raw_rows,list) else []
+              played=[x for x in rows if isinstance(obj(x.get("score")).get("ft"),list) and len(obj(x.get("score")).get("ft"))==2]
+              latest=max((x.get("date","") for x in played),default=None)
+              age=(date.today()-date.fromisoformat(latest)).days if latest else None
+              report["sources"]["openfootball_epl_2026_27"].update(
+                {"match_rows":len(rows),"scored_rows":len(played),"latest_scored_date":latest,"latest_scored_age_days":age})
+          except Exception as e: report["sources"]["openfootball_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+          try:
+              ol=get("openligadb_bundesliga_2026","https://api.openligadb.de/getmatchdata/bl1/2026")
+              ol_rows=[obj(x) for x in ol if isinstance(x,dict)] if isinstance(ol,list) else []
+              if isinstance(ol,list):
+                  report["sources"]["openligadb_bundesliga_2026"]["match_rows"]=len(ol_rows)
+                  report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
+          except Exception as e: report["sources"]["openligadb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+          af=os.getenv("API_FOOTBALL_KEY","").strip()
+          if af:
+              p=get("api_football_status","https://v3.football.api-sports.io/status",{"x-apisports-key":af})
+              d=obj(obj(p).get("response"))
+              report["sources"].get("api_football_status",{}).update({
+                "account_status":obj(d.get("account")).get("status"),
+                "requests_current":obj(d.get("requests")).get("current")})
+              get("api_football_current_leagues","https://v3.football.api-sports.io/leagues?current=true",{"x-apisports-key":af})
+          else: report["sources"]["api_football_status"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
+
+          pk=os.getenv("PITCHAPI_API_KEY","").strip()
+          if pk:
+              p=get("pitchapi_league_catalogue","https://api.pitchapi.dev/v1/leagues",{"X-API-KEY":pk})
+              data=obj(p).get("data")
+              if isinstance(data,list):
+                  report["sources"]["pitchapi_league_catalogue"]["league_count"]=len(data)
+                  report["sources"]["pitchapi_league_catalogue"]["sample_leagues"]=[
+                    {"id":obj(x).get("id"),"name":obj(x).get("name")} for x in data[:5]]
+              for field,route in [("sample_match","matches/m_0eC6YE"),
+                                  ("sample_shots","matches/m_0eC6YE/shots"),
+                                  ("sample_lineups","matches/m_0eC6YE/lineups"),
+                                  ("sample_events","matches/m_0eC6YE/events"),
+                                  ("sample_advanced","matches/m_0eC6YE/advanced")]:
+                  q=get("pitchapi_"+field,"https://api.pitchapi.dev/v1/"+route,{"X-API-KEY":pk})
+                  data_type=type(obj(q).get("data")).__name__ if isinstance(q,dict) else "unavailable"
+                  report["sources"]["pitchapi_"+field]["data_type"]=data_type
+                  if isinstance(obj(q).get("data"),list):
+                      report["sources"]["pitchapi_"+field]["row_count"]=len(q["data"])
+          else: report["sources"]["pitchapi_league_catalogue"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
+
+          fd=os.getenv("FOOTBALL_DATA_TOKEN","").strip()
+          if fd:
+              p=get("football_data_org_epl_matches",
+                "https://api.football-data.org/v4/competitions/PL/matches?season=2026",{"X-Auth-Token":fd})
+              if isinstance(p,dict):
+                  result_set=obj(p.get("resultSet"))
+                  match_rows=p.get("matches") if isinstance(p.get("matches"),list) else []
+                  report["sources"]["football_data_org_epl_matches"]["match_count"]=result_set.get("count",len(match_rows))
+                  report["sources"]["football_data_org_epl_matches"]["played_count"]=result_set.get("played")
+                  report["sources"]["football_data_org_epl_matches"]["competition"]=obj(p.get("competition")).get("name")
+          else: report["sources"]["football_data_org_epl_matches"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
+
+          Path("source-access-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:{a:b for a,b in v.items() if a not in ("sha256","body_sha256")}
+                            for k,v in report["sources"].items()},ensure_ascii=False))
+          PY
+      - name: Upload source-access evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-source-access-report
+          path: source-access-report.json
+          if-no-files-found: warn
+          retention-days: 14

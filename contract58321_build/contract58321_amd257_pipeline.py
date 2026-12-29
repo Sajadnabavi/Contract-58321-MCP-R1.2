@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -136,6 +137,12 @@ def _fetch_football_data_independently(run_id: str, team_id: int, kickoff_utc: s
             ledger.append({"run_id": run_id, "team_id": team_id, "attempt": attempt,
                            "route": "football-data.org_team_matches", "status": "FAILED",
                            "error_type": type(exc).__name__, "reason": str(exc)[:300]})
+            if attempt < attempts:
+                # Honor provider Retry-After when supplied; otherwise use bounded backoff.
+                delay = getattr(exc, "retry_after_seconds", None)
+                if not isinstance(delay, (int, float)) or delay <= 0:
+                    delay = min(2 ** attempt, 8)
+                time.sleep(min(max(float(delay), 1.0), 60.0))
     return None
 
 def _eligible_snapshot(snapshot: dict[str, Any], cutoff_epoch: float) -> bool:
