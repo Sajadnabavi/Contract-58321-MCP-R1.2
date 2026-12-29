@@ -23,6 +23,9 @@ def test_fetch_maps_provider_results_without_claiming_t10():
     assert got["auth"]=="NONE"
     assert got["match_count"]==1
     assert got["matches"][0]["full_time_score"]=={"home":2,"away":1}
+    assert len(got["payload_sha256"]) == 64
+    assert got["payload_size_bytes"] > 0
+    assert got["payload_hash_basis"] == "RAW_HTTP_RESPONSE_BYTES"
     assert any("T-10" in x for x in got["limitations"])
 
 def test_team_form_venue_split_and_cutoff():
