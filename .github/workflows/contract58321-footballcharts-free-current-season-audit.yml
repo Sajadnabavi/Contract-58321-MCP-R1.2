@@ -409,11 +409,25 @@ jobs:
                   for name in ("official_bvb_schedule_news_page","official_bvb_stadium_page","official_bundesliga_fixtures_page")
               ]
               retrievals_before_t10 = all(value <= utc_t10 for value in retrieval_times)
+              result_snapshot_manifest = []
+              for source_name in ("results_run1","results_run2l"):
+                  source = report["sources"].get(source_name,{})
+                  source_time = source.get("retrieved_at_utc")
+                  source_hash = source.get("sha256")
+                  before_cutoff = bool(source_time and source_hash) and datetime.fromisoformat(source_time).astimezone(timezone.utc) <= utc_t10
+                  result_snapshot_manifest.append({
+                      "run": source_name,
+                      "retrieved_at_utc": source_time,
+                      "sha256": source_hash,
+                      "before_t10_cutoff": before_cutoff
+                  })
+              result_snapshots_before_t10 = all(x["before_t10_cutoff"] for x in result_snapshot_manifest)
               identity_ok = (
                   bvb_fixture_ok and stadium_ok and bool(official_row)
                   and local_kickoff.strftime("%Y-%m-%d %H:%M") == "2027-01-08 20:30"
                   and local_kickoff.tzname() == "CET"
                   and retrievals_before_t10
+                  and result_snapshots_before_t10
               )
               official_t10 = {
                   "status": "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA" if identity_ok else "UNKNOWN_SOURCE_FIELDS_MISMATCH",
@@ -432,6 +446,9 @@ jobs:
                   "stadium_location_matched": stadium_ok,
                   "official_bundesliga_row_matched": bool(official_row),
                   "source_retrievals_before_t10": retrievals_before_t10,
+                  "results_snapshots_before_t10": result_snapshots_before_t10,
+                  "results_snapshot_manifest": result_snapshot_manifest,
+                  "combined_t10_capture_status": "VERIFIED_PRE_T10" if identity_ok else "UNKNOWN",
                   "source_sha256": {
                       "bvb_news": report["sources"]["official_bvb_schedule_news_page"]["sha256"],
                       "bvb_stadium": report["sources"]["official_bvb_stadium_page"]["sha256"],
