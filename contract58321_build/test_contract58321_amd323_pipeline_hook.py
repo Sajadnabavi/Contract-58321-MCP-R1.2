@@ -109,3 +109,19 @@ def test_amd324_source_failure_does_not_stop_named_prediction(monkeypatch):
     assert result["amd324_open_matchday"]["status"] == "SOURCE_OR_COLLECTOR_FAILURE"
     assert result["amd324_open_matchday"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
     assert result["forecast_classes"]["run1_selected_class"] == "1"
+
+
+
+def test_amd305_window_override_is_bounded_and_passed_to_collector(monkeypatch):
+    _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setenv("AMD305_MAX_MATCHES", "5")
+    calls = []
+    monkeypatch.setattr(pipeline, "collect_historical_xg_windows",
+                        lambda **kwargs: calls.append(kwargs) or {"status": "EXECUTED_PARTIAL"})
+    monkeypatch.setattr(pipeline, "collect_open_matchday_independent_runs",
+                        lambda **kwargs: {"status": "EXECUTED_PARTIAL"})
+    pipeline.run_pipeline_by_names(
+        "Home FC", "Away FC", "bl1", 2026,
+        kickoff_utc="2027-01-05T20:00:00Z", mc_samples=100,
+    )
+    assert calls[0]["max_matches"] == 5
