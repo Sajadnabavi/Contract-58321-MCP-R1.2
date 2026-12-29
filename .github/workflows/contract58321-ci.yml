@@ -394,7 +394,10 @@ jobs:
                               break
                           except Exception as e:
                               last_error=e
-                              if attempt<3: time.sleep(2*attempt)
+                              if attempt<3:
+                                  delay=getattr(e,"retry_after_seconds",None)
+                                  if not isinstance(delay,(int,float)) or delay<=0: delay=2*attempt
+                                  time.sleep(min(max(float(delay),1.0),60.0))
                       if last_error is not None:
                           windows[label]=[]
                           sources[label]={"status":"UNAVAILABLE","attempts":3,
