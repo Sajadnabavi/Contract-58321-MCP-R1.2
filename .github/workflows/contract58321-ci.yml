@@ -138,7 +138,7 @@ jobs:
                       from datetime import timedelta
                       import sys
                       sys.path.insert(0,"contract58321_build")
-                      from contract58321_open_matchday import collect_open_matchday_independent_runs
+                      from contract58321_amd257_pipeline import run_pipeline_by_names
                       now=datetime.now(timezone.utc)
                       future=[]
                       for match in ol_rows:
@@ -154,25 +154,37 @@ jobs:
                           competition=fixture.get("leagueName") or "Bundesliga"
                           fixture_context={"home":home,"away":away,"competition":competition,
                             "kickoff_utc":kickoff.isoformat(),"openligadb_match_id":fixture.get("matchID")}
-                          acquired=collect_open_matchday_independent_runs(
-                              competition_name=competition,season_start_year=2026,
-                              home_team=home,away_team=away,kickoff_utc=kickoff.isoformat())
-                          report["sources"]["open_matchday_production_adapter"]={
-                            "status":acquired.get("status"),
-                            "fixture":{"home":home,"away":away,"kickoff_utc":kickoff.isoformat(),
-                              "competition":competition},
+                          # Run the real named-fixture production path. This invokes
+                          # the native baseline, AMD305 and AMD324 with live sources.
+                          live_prediction=run_pipeline_by_names(
+                              home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
+                          amd324_report=obj(live_prediction.get("amd324_open_matchday"))
+                          acquired=obj(amd324_report.get("collector_result"))
+                          run1_acq=obj(acquired.get("run1_acquisition"))
+                          run2l_acq=obj(acquired.get("run2l_acquisition"))
+                          run1_data=obj(run1_acq.get("run1"))
+                          run2l_data=obj(run2l_acq.get("run2_l"))
+                          amd305_report=obj(live_prediction.get("amd305_historical_xg"))
+                          report["sources"]["named_prediction_path_live_probe"]={
+                            "status":"EXECUTED" if amd324_report.get("status") and "amd305_historical_xg" in live_prediction else "PIPELINE_HOOK_MISSING",
+                            "pipeline_status":live_prediction.get("status"),
+                            "fixture":fixture_context,
+                            "amd305_status":amd305_report.get("status"),
+                            "amd305_four_engine_numeric_consumption":amd305_report.get("four_engine_numeric_consumption"),
+                            "amd324_status":amd324_report.get("status"),
                             "run1_sample_counts":{
-                              "home_all_venue":obj(obj(acquired.get("run1_acquisition")).get("run1")).get("home",{}).get("record",{}).get("played"),
-                              "away_all_venue":obj(obj(acquired.get("run1_acquisition")).get("run1")).get("away",{}).get("record",{}).get("played")},
+                              "home_all_venue":obj(run1_data.get("home")).get("record",{}).get("played"),
+                              "away_all_venue":obj(run1_data.get("away")).get("record",{}).get("played")},
                             "run2l_sample_counts":{
-                              "home_team_home":obj(obj(acquired.get("run2l_acquisition")).get("run2_l")).get("home_sample_count"),
-                              "away_team_away":obj(obj(acquired.get("run2l_acquisition")).get("run2_l")).get("away_sample_count")},
+                              "home_team_home":run2l_data.get("home_sample_count"),
+                              "away_team_away":run2l_data.get("away_sample_count")},
                             "independence_audit":acquired.get("independence_audit"),
                             "source_ledger":[{"source_id":x.get("source_id"),"run_id":x.get("run_id"),
                               "acquisition_id":x.get("acquisition_id"),"payload_sha256":x.get("payload_sha256"),
                               "underlying_provider_row_counts":x.get("underlying_provider_row_counts")}
                               for x in acquired.get("source_ledger",[])],
-                            "forecast_effect":"NONE_DIAGNOSTIC_ONLY"}
+                            "forecast_effect":amd324_report.get("forecast_effect"),
+                            "probabilities_released":False}
                       else:
                           report["sources"]["open_matchday_production_adapter"]={"status":"NO_UPCOMING_FIXTURE"}
                   except Exception as e:
