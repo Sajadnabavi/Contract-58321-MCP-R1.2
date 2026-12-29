@@ -63,11 +63,12 @@ def _stats(rows: list[dict[str, str]], side: str) -> dict[str, Any]:
     documented = {"goals_for", "goals_against", "shots", "shots_on_target",
                    "fouls", "corners", "yellow_cards", "red_cards"}
     for name, column in fields.items():
-        if name not in documented:
-            out[name] = {"mean": None, "n": 0,
-                         "status": "UNKNOWN_SCHEMA_OR_FIELD_PROVENANCE_NOT_VERIFIED_NOT_CONSUMED"}
-            continue
         vals = [v for row in rows if (v := _num(row, column)) is not None]
+        if name not in documented:
+            out[name] = {"mean": round(sum(vals) / len(vals), 4) if vals else None,
+                         "n": len(vals),
+                         "status": "RAW_DIAGNOSTIC_ONLY_SCHEMA_OR_FIELD_PROVENANCE_UNVERIFIED_NOT_CONSUMED"}
+            continue
         out[name] = {
             "mean": round(sum(vals) / len(vals), 4) if vals else None,
             "n": len(vals), "status": "DERIVED_FROM_SOURCE_ROWS" if vals else "UNKNOWN_MISSING_IN_SOURCE",
@@ -95,7 +96,8 @@ def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
     return {k: ({"mean": round(sum(v)/len(v), 4), "n": len(v), "status": "DERIVED_FROM_SOURCE_ROWS"}
                 if v else {"mean": None, "n": 0, "status": "UNKNOWN_MISSING_IN_SOURCE"})
             if k in documented else
-            {"mean": None, "n": 0, "status": "UNKNOWN_SCHEMA_OR_FIELD_PROVENANCE_NOT_VERIFIED_NOT_CONSUMED"}
+            {"mean": round(sum(v)/len(v), 4) if v else None, "n": len(v),
+             "status": "RAW_DIAGNOSTIC_ONLY_SCHEMA_OR_FIELD_PROVENANCE_UNVERIFIED_NOT_CONSUMED"}
             for k, v in totals.items()}
 
 def _summarize_team(rows: list[dict[str, str]], team: str, *, competition_folder: str, season_code: str, source_id: str, source_url: str) -> dict[str, Any]:
