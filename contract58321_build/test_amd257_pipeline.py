@@ -5,6 +5,27 @@ def rows(gf, ga):
     return [{"goals_for": a, "goals_against": b} for a, b in zip(gf, ga)]
 
 
+
+def test_football_data_independent_retry_uses_bounded_backoff_and_preserves_attempts():
+    from unittest.mock import patch
+    import contract58321_amd257_pipeline as pipeline
+    from contract58321_football_data_adapter import ProviderError
+
+    good = {"team_id": 57, "source": {"source_id": "capture-3"},
+            "all_recent": [], "home_recent": [], "away_recent": []}
+    ledger = []
+    with patch.object(pipeline, "fetch_team_matches",
+                      side_effect=[ProviderError("HTTP 429"), ProviderError("HTTP 503"), good]) as fetch, \
+         patch.object(pipeline.time, "sleep") as sleep:
+        result = pipeline._fetch_football_data_independently(
+            "RUN1", 57, "2027-01-01T20:00:00Z", "test-token", ledger, attempts=3)
+    assert result is good
+    assert fetch.call_count == 3
+    assert [entry["attempt"] for entry in ledger] == [1, 2, 3]
+    assert [entry["status"] for entry in ledger] == ["FAILED", "FAILED", "SUCCEEDED"]
+    assert sleep.call_args_list[0].args == (2,)
+    assert sleep.call_args_list[1].args == (4,)
+
 def test_gamma_poisson_rate_is_explicit_estimate():
     got = _rate([1, 0, 2, 1, 1])
     assert got["status"] == "ESTIMATED"
