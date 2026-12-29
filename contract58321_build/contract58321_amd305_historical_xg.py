@@ -179,7 +179,7 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
         season = str(item.get("season_name") or "")
         if competition_name and _norm(competition_name) not in _norm(comp):
             continue
-        if season_name and _norm(season_name) != _norm(season):
+        if season_name and _norm(season_name) not in _norm(season):
             continue
         cid, sid = item.get("competition_id"), item.get("season_id")
         if isinstance(cid, int) and isinstance(sid, int):

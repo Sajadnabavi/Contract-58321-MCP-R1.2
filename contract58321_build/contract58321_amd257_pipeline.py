@@ -21,6 +21,7 @@ from contract58321_dna import build_dna_package, apply_dna_coefficients
 from contract58321_historical_training import normalize_openligadb_matches, build_training_rows, train_both, TrainingError
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 from contract58321_amd292_guards import late_draw_behavior_audit
+from contract58321_amd305_historical_xg import collect_historical_xg_windows
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -847,6 +848,40 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         result["fixture"]["stadium_timezone_id"] = fixture.get("timezone_id")
     result["team_name_resolution"] = resolved
     result["name_resolution_acquisition"] = name_resolution_acquisition
+    # AMD323: collect independent StatsBomb Run1/Run2-L evidence during the
+    # normal named-fixture prediction path. This is diagnostic evidence only:
+    # AMD305 has no validated four-engine numeric consumer and cannot alter picks.
+    competition_name = os.getenv("AMD305_COMPETITION_NAME") or str(
+        (fixture or {}).get("league") or league_shortcut)
+    season_name = os.getenv("AMD305_SEASON_NAME") or str(season)
+    try:
+        amd305 = collect_historical_xg_windows(
+            home_team_name=resolved["home_team"]["name"],
+            away_team_name=resolved["away_team"]["name"],
+            kickoff_utc=kickoff_utc,
+            competition_name=competition_name,
+            season_name=season_name,
+            max_matches=10,
+        )
+        result["amd305_historical_xg"] = {
+            "status": amd305.get("status", "UNKNOWN_COLLECTOR_STATUS"),
+            "collector_result": amd305,
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+            "competition_name_used": competition_name,
+            "season_name_used": season_name,
+        }
+    except Exception as exc:
+        # Optional evidence-source failure must not stop the native baseline.
+        result["amd305_historical_xg"] = {
+            "status": "SOURCE_OR_COLLECTOR_FAILURE",
+            "error_type": type(exc).__name__,
+            "reason": str(exc)[:300],
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+            "competition_name_used": competition_name,
+            "season_name_used": season_name,
+        }
     return result
 
 
