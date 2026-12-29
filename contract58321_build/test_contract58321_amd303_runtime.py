@@ -31,7 +31,9 @@ def _registry(run="RUN1"):
     for target in ("HOME","AWAY"):
         names=[(scope,feature) for scope in scopes for feature in
             ("xg_for_per_match","xg_against_per_match","shots_for_per_match","shots_against_per_match")]
-        means=[1.0]*len(names); scales=[1.0]*len(names); beta=[0.0]+[0.01]*len(names)
+        means=[1.0]*len(names); scales=[1.0]*len(names)
+        factor=1.0 if target=="HOME" else 1.1
+        beta=[0.0]+[0.01*factor]*len(names)
         model_hash=digest({"names":names,"means":means,"scales":scales,"beta":beta,"ridge":10.0})
         mid="AMD303-XG-"+model_hash[:16]
         target_common={**common,"model_id":mid,"model_sha256":model_hash}
