@@ -83,7 +83,7 @@ def test_archive_refuses_missing_database_url(monkeypatch):
 def test_archive_canonicalization_is_stable():
     assert _canonical({"b":2,"a":1})==_canonical({"a":1,"b":2})
 
-    
+
 def test_draw_calibration_can_emit_separate_holdout_artifact_and_registry():
     rows=_draw_rows(500)
     for i,row in enumerate(rows):
