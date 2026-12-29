@@ -53,6 +53,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install minimal HTTP client for live adapter probe
+        run: python -m pip install httpx
       - name: Probe public sources and configured free credentials (never print keys or raw payloads)
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -129,6 +131,46 @@ jobs:
               if isinstance(ol,list):
                   report["sources"]["openligadb_bundesliga_2026"]["match_rows"]=len(ol_rows)
                   report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
+                  # Execute the production Open-Matchday adapter against the nearest
+                  # upcoming Bundesliga fixture, including independent Run1/Run2-L fetches.
+                  try:
+                      from datetime import timedelta
+                      import sys
+                      sys.path.insert(0,"contract58321_build")
+                      from contract58321_open_matchday import collect_open_matchday_independent_runs
+                      now=datetime.now(timezone.utc)
+                      future=[]
+                      for match in ol_rows:
+                          try: dt=datetime.fromisoformat(str(match.get("matchDateTimeUTC","")).replace("Z","+00:00"))
+                          except Exception: continue
+                          if match.get("matchIsFinished") is False and dt.tzinfo is not None and dt>now+timedelta(minutes=10):
+                              future.append((dt,match))
+                      future.sort(key=lambda x:x[0])
+                      if future:
+                          kickoff,fixture=future[0]
+                          home=obj(fixture.get("team1")).get("teamName")
+                          away=obj(fixture.get("team2")).get("teamName")
+                          competition=fixture.get("leagueName") or "Bundesliga"
+                          acquired=collect_open_matchday_independent_runs(
+                              competition_name=competition,season_start_year=2026,
+                              home_team=home,away_team=away,kickoff_utc=kickoff.isoformat())
+                          report["sources"]["open_matchday_production_adapter"]={
+                            "status":acquired.get("status"),
+                            "fixture":{"home":home,"away":away,"kickoff_utc":kickoff.isoformat(),
+                              "competition":competition},
+                            "run1_sample_counts":acquired.get("run1_acquisition",{}).get("sample_quality",{}).get("actual_counts"),
+                            "run2l_sample_counts":acquired.get("run2l_acquisition",{}).get("sample_quality",{}).get("actual_counts"),
+                            "independence_audit":acquired.get("independence_audit"),
+                            "source_ledger":[{"source_id":x.get("source_id"),"run_id":x.get("run_id"),
+                              "acquisition_id":x.get("acquisition_id"),"payload_sha256":x.get("payload_sha256")}
+                              for x in acquired.get("source_ledger",[])],
+                            "forecast_effect":"NONE_DIAGNOSTIC_ONLY"}
+                      else:
+                          report["sources"]["open_matchday_production_adapter"]={"status":"NO_UPCOMING_FIXTURE"}
+                  except Exception as e:
+                      report["sources"]["open_matchday_production_adapter"]={
+                        "status":"ADAPTER_OR_SOURCE_FAILURE","error_class":type(e).__name__,
+                        "reason":str(e)[:240]}
           except Exception as e: report["sources"]["openligadb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
 
           # FotMob public endpoints (unofficial access surface; validate terms before production use).
