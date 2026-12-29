@@ -135,6 +135,8 @@ class EventModel:
     goalkeeper_log_rate_effects: Mapping[str, float] = None
     # Keeper-specific event effects keyed by the defending team (not the attacker).
     goalkeeper_event_effects: Mapping[str, Mapping[str, float]] = None
+    # Evidence-matched keeper weakness x opposing attack capability, keyed by keeper team.
+    goalkeeper_matchup_effects: Mapping[str, Mapping[str, float]] = None
 
     def validate(self):
         _dt(self.kickoff_utc)
@@ -177,6 +179,16 @@ class EventModel:
                         raise ValueError(f"{key} must be >= 0")
                     if key == "rebound_concession_per_chance" and value > 1:
                         raise ValueError("rebound_concession_per_chance must be <= 1")
+        if self.goalkeeper_matchup_effects is not None:
+            allowed_matchups = {"shot_logit", "cross_access_log", "aerial_access_log",
+                                "rebound_access_log", "one_v_one_logit"}
+            if set(self.goalkeeper_matchup_effects) - set(TEAMS):
+                raise ValueError("goalkeeper matchup keys must be defending HOME/AWAY teams")
+            for team, effects in self.goalkeeper_matchup_effects.items():
+                if not isinstance(effects, Mapping) or set(effects) - allowed_matchups:
+                    raise ValueError(f"unsupported goalkeeper matchup effects for {team}")
+                if any(isinstance(v, bool) or not isfinite(v) for v in effects.values()):
+                    raise ValueError("goalkeeper matchup effects must be finite")
         seen = set()
         for i in self.interventions:
             i.validate(self.kickoff_utc, self.max_minute)
@@ -234,9 +246,9 @@ def simulate_event_pathway(model: EventModel) -> dict:
                 # The opposing goalkeeper's own actions remain separate from team prevention.
                 opp = "AWAY" if team=="HOME" else "HOME"
                 keeper_fx = (model.goalkeeper_event_effects or {}).get(opp, {})
-                keeper_access_log = sum(keeper_fx.get(k, 0.0) for k in (
-                    "cross_claim_access_log_effect", "sweeping_access_log_effect",
-                    "organization_access_log_effect"))
+                matchup_fx = (model.goalkeeper_matchup_effects or {}).get(opp, {})
+                keeper_access_log = sum(matchup_fx.get(k, 0.0) for k in (
+                    "cross_access_log", "aerial_access_log", "rebound_access_log"))
                 opp_prevention = max(0.0, min(0.95, profiles[opp].prevention.value +
                     sum(it.prevention_delta for it in active[minute] if it.team==opp)))
                 n = _poisson(rng, prof.access_per90.value / 90.0 * access_mult * exp(keeper_access_log))
@@ -248,7 +260,8 @@ def simulate_event_pathway(model: EventModel) -> dict:
                 p_goal = min(0.95, max(0.0, prof.chance_quality.value *
                     prof.conversion_multiplier.value * conv_mult * (1.0 - opp_prevention)))
                 # Shot-stopping quality is a keeper-specific logit effect, not team defence.
-                shot_logit = keeper_fx.get("shot_stopping_logit_effect", 0.0)
+                shot_logit = (matchup_fx.get("shot_logit", 0.0) +
+                              matchup_fx.get("one_v_one_logit", 0.0))
                 if 0 < p_goal < 1 and shot_logit:
                     odds = p_goal / (1.0 - p_goal) * exp(shot_logit)
                     p_goal = odds / (1.0 + odds)
@@ -309,6 +322,7 @@ def simulate_event_pathway(model: EventModel) -> dict:
              "interventions":[asdict(x) for x in model.interventions],"state":dict(model.state_access_log_effects),
              "goalkeeper_log_rate_effects":model.goalkeeper_log_rate_effects,
              "goalkeeper_event_effects":model.goalkeeper_event_effects,
+             "goalkeeper_matchup_effects":model.goalkeeper_matchup_effects,
              "seed":model.seed,"simulations":model.simulations}
     fingerprint=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
     return {"status":"EXECUTED_EVENT_PATHWAY_MC","scope":"ACCESS_TO_CHANCE_TO_CONVERSION_WITH_OPPONENT_PREVENTION",
