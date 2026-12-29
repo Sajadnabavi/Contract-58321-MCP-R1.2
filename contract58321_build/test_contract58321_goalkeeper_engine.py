@@ -21,6 +21,10 @@ class GoalkeeperEngineIntegrationTests(unittest.TestCase):
         event_effects = out["engines"]["event_player_coach_bench_runtime"]["run1"]["input_profile"]["goalkeeper_log_rate_effects"]
         self.assertAlmostEqual(event_effects["AWAY"], -.12)
         self.assertAlmostEqual(event_effects["HOME"], .06)
+        detailed = out["engines"]["event_player_coach_bench_runtime"]["run1"]["input_profile"]["goalkeeper_event_effects"]
+        self.assertLess(detailed["HOME"]["shot_stopping_logit_effect"], 0)
+        self.assertGreater(detailed["HOME"]["penalty_save_logit_effect"], 0)
+        self.assertGreater(detailed["HOME"]["error_to_goal_per90"], 0)
 
     def test_one_run_only_is_rejected(self):
         fixture = VerifiedExecutionTests()
