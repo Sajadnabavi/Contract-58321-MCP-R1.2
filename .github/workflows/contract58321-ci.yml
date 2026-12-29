@@ -382,6 +382,37 @@ jobs:
                       future.append((kickoff,row))
               if future:
                   kickoff,fixture=min(future,key=lambda x:x[0])
+                  # Probe Open-Matchday independently on a second league/source mix.
+                  try:
+                      import sys
+                      sys.path.insert(0,"contract58321_build")
+                      from contract58321_open_matchday import collect_open_matchday_independent_runs
+                      fd_home=obj(fixture.get("homeTeam")).get("name")
+                      fd_away=obj(fixture.get("awayTeam")).get("name")
+                      epl_acquired=collect_open_matchday_independent_runs(
+                          competition_name="Premier League",season_start_year=2026,
+                          home_team=fd_home,away_team=fd_away,kickoff_utc=kickoff.isoformat())
+                      epl_run1=obj(epl_acquired.get("run1_acquisition")).get("run1",{})
+                      epl_run2=obj(epl_acquired.get("run2l_acquisition")).get("run2_l",{})
+                      report["sources"]["open_matchday_epl_production_adapter"]={
+                        "status":epl_acquired.get("status"),
+                        "fixture":{"home":fd_home,"away":fd_away,"kickoff_utc":kickoff.isoformat()},
+                        "run1_sample_counts":{
+                          "home_all_venue":obj(epl_run1.get("home")).get("record",{}).get("played"),
+                          "away_all_venue":obj(epl_run1.get("away")).get("record",{}).get("played")},
+                        "run2l_sample_counts":{
+                          "home_team_home":epl_run2.get("home_sample_count"),
+                          "away_team_away":epl_run2.get("away_sample_count")},
+                        "independence_audit":epl_acquired.get("independence_audit"),
+                        "source_ledger":[{"source_id":x.get("source_id"),"run_id":x.get("run_id"),
+                          "payload_sha256":x.get("payload_sha256"),
+                          "underlying_provider_row_counts":x.get("underlying_provider_row_counts")}
+                          for x in epl_acquired.get("source_ledger",[])],
+                        "forecast_effect":"NONE_DIAGNOSTIC_ONLY"}
+                  except Exception as e:
+                      report["sources"]["open_matchday_epl_production_adapter"]={
+                        "status":"ADAPTER_OR_SOURCE_FAILURE","error_class":type(e).__name__,
+                        "reason":str(e)[:240]}
                   # Match ESPN's independent fixture feed to this exact provider fixture,
                   # then acquire roster/injury metadata for both actual participants.
                   try:
