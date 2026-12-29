@@ -29,7 +29,7 @@ def test_past_only_run_scopes_are_independent():
 
 
 def test_rejects_missing_availability_and_unverified_provider_data():
-    r=matches()[0]; del r["available_at_utc"]
+    r=matches()[0]; del r["xg_available_at_utc"]
     with pytest.raises(XGTrainingError): build_xg_training_rows([r])
     r=matches()[0]; r["status"]="ESTIMATED"
     with pytest.raises(XGTrainingError): build_xg_training_rows([r])
