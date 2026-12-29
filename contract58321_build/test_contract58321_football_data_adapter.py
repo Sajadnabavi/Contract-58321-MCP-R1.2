@@ -68,4 +68,23 @@ class ProviderAdapterTests(unittest.TestCase):
         self.assertEqual(result["all_recent"], [])
         self.assertEqual(result["rejected_rows"]["non_regular_duration"], 1)
 
+
+    def test_independent_acquisitions_get_distinct_evidence_ids_even_for_identical_payloads(self):
+        kickoff = "2027-01-01T20:10:00Z"
+        payload = {"matches": [{
+            "id": 101, "status": "FINISHED", "utcDate": "2026-12-20T15:00:00Z",
+            "homeTeam": {"id": 57, "name": "Home FC"},
+            "awayTeam": {"id": 88, "name": "Opponent"},
+            "score": {"duration": "REGULAR", "fullTime": {"home": 2, "away": 1}},
+        }]}
+        first = datetime(2026,12,29,14,0,tzinfo=timezone.utc)
+        second = datetime(2026,12,29,14,0,1,tzinfo=timezone.utc)
+        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \
+             patch("contract58321_football_data_adapter._get", side_effect=[(payload, first), (payload, second)]):
+            run1 = fetch_team_matches(57, kickoff)
+            run2l = fetch_team_matches(57, kickoff)
+        self.assertNotEqual(run1["source"]["source_id"], run2l["source"]["source_id"])
+        self.assertNotEqual(run1["all_recent"][0]["source_id"], run2l["all_recent"][0]["source_id"])
+        self.assertEqual(run1["source"]["payload_sha256"], run2l["source"]["payload_sha256"])
+
 if __name__=='__main__': unittest.main()
