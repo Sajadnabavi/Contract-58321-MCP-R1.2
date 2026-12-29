@@ -39,6 +39,48 @@ def _digest(raw: bytes) -> str:
     return sha256(raw).hexdigest()
 
 
+def _first_published_at(client: httpx.Client, match_id: str) -> tuple[str | None, str | None, str]:
+    """Return earliest public GitHub commit time for the event file, never retrieval time.
+
+    A bounded, complete path history is required. If pagination is truncated,
+    the API fails, or the commit timestamp is absent, availability remains UNKNOWN.
+    """
+    path = f"data/events/{match_id}.json"
+    url = f"https://api.github.com/repos/hudl/open-data/commits?path={path}&per_page=100"
+    dates = []
+    page = 1
+    try:
+        while page <= 10:
+            response = client.get(
+                url + f"&page={page}",
+                headers={"Accept": "application/vnd.github+json",
+                         "X-GitHub-Api-Version": "2022-11-28",
+                         "User-Agent": "Contract58321/AMD306"},
+            )
+            if response.status_code != 200:
+                return None, None, f"GITHUB_COMMIT_HISTORY_HTTP_{response.status_code}"
+            payload = response.json()
+            if not isinstance(payload, list):
+                return None, None, "GITHUB_COMMIT_HISTORY_INVALID_PAYLOAD"
+            for item in payload:
+                commit = (item.get("commit") or {}) if isinstance(item, Mapping) else {}
+                committer = commit.get("committer") or {}
+                stamp = committer.get("date")
+                if not stamp:
+                    return None, None, "GITHUB_COMMIT_TIMESTAMP_MISSING"
+                parsed = _utc(stamp)
+                dates.append(parsed)
+            if len(payload) < 100:
+                if not dates:
+                    return None, None, "GITHUB_COMMIT_HISTORY_EMPTY"
+                oldest = min(dates)
+                return oldest.isoformat(), url, "GITHUB_FIRST_COMMIT_TIMESTAMP_VERIFIED"
+            page += 1
+        return None, None, "GITHUB_COMMIT_HISTORY_PAGINATION_LIMIT"
+    except (httpx.TimeoutException, httpx.TransportError, ValueError, TypeError):
+        return None, None, "GITHUB_COMMIT_HISTORY_UNAVAILABLE"
+
+
 def _get_json(client: httpx.Client, path: str, *, retries: int = 2):
     url = BASE + "/" + path.lstrip("/")
     last_error = None
@@ -207,16 +249,22 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
         enriched = []
         for row in unique:
             events, event_hash, retrieved, event_url = _get_json(client, f"events/{row['match_id']}.json")
+            published_at, history_url, publication_status = _first_published_at(client, row["match_id"])
             opponent = row["opponent_name"]
             summary = _shot_summary(events, team, opponent)
             source_id = f"statsbomb:{run_id}:match:{row['match_id']}:events"
             ledger.append({"source_id": source_id, "provider": PROVIDER,
                            "url": event_url, "retrieved_at_utc": retrieved,
+                           "published_at_utc": published_at,
+                           "publication_proof_url": history_url,
+                           "publication_status": publication_status,
                            "payload_sha256": event_hash})
             enriched.append({**row, **summary, "source_id": source_id,
                              "evidence_record_id": f"{run_id}:{row['match_id']}:{event_hash[:16]}",
-                             "available_at_utc": retrieved,
-                             "availability_semantics": "RETRIEVED_BEFORE_REQUESTED_FIXTURE; HISTORICAL_PUBLICATION_TIME_UNKNOWN",
+                             "available_at_utc": published_at,
+                             "published_at_utc": published_at,
+                             "publication_status": publication_status,
+                             "availability_semantics": "EARLIEST_GITHUB_COMMITTER_TIMESTAMP_FOR_EXACT_EVENT_FILE; UNKNOWN_IF_HISTORY_UNAVAILABLE",
                              "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA"})
         out_windows[window_name] = {
             "status": "ACQUIRED" if len(enriched) >= 5 else "PARTIAL_LOW_SAMPLE" if enriched else "UNKNOWN_NO_MATCHES",
@@ -277,7 +325,7 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         "limitations": [
             "StatsBomb Open Data covers selected competitions/seasons, not all football.",
             "The public match index supplies date-only precision; same-day matches are excluded.",
-            "Historical publication/availability time is unknown; do not use this dataset to claim leakage-free retrospective calibration.",
+            "Historical availability is accepted only when the exact event-file GitHub commit history yields an earliest committer timestamp; otherwise available_at_utc remains null and chronological trainers must reject the row.",
             "Shot xG is UNKNOWN when the provider omits any shot xG value; missing values are never zero-filled.",
             "This collector does not itself construct or execute any of the four prediction engines.",
         ],
