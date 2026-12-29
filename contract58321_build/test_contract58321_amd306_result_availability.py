@@ -24,8 +24,9 @@ def test_exact_score_in_earliest_complete_revision_proves_availability():
         result = verify_match_result_availability(
             client, competition_id=11, season_id=22, match_id=42,
             expected_home_score=2, expected_away_score=1)
-    assert result["status"] == "VERIFIED_EXACT_SCORE_PRESENT_IN_EARLIEST_PATH_REVISION"
-    assert result["available_at_utc"] == "2025-02-01T00:00:00+00:00"
+    assert result["status"] == "RESULT_PRESENT_IN_EARLIEST_PATH_REVISION_BUT_PUBLICATION_TIME_UNKNOWN"
+    assert result["available_at_utc"] is None
+    assert result["commit_metadata_timestamp_utc"] == "2025-02-01T00:00:00+00:00"
     assert result["proof_commit"] == "old"
 
 
