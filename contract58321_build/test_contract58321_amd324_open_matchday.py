@@ -111,3 +111,27 @@ def test_cup_and_uefa_competitions_are_excluded_without_90_minute_proof():
 def test_competition_aliases_resolve_without_guessing_an_unlisted_league():
     assert adapter._resolve_competition_folder(INDEX, "1. Bundesliga") == "GER_1_bundesliga"
     assert adapter._resolve_competition_folder(INDEX, "German Bundesliga") == "GER_1_bundesliga"
+
+
+
+def test_run1_source_failure_does_not_prevent_independent_run2l_attempt(monkeypatch):
+    payload = _csv_payload()
+    _Client.responses = [
+        _Response(b"unavailable", status=503),
+        _Response(INDEX.encode("utf-8")),
+        _Response(payload),
+    ]
+    monkeypatch.setattr(adapter.httpx, "Client", _Client)
+    result = adapter.collect_open_matchday_independent_runs(
+        competition_name="Bundesliga", season_start_year=2026,
+        home_team="Home FC", away_team="Away FC",
+        kickoff_utc="2027-01-05T20:00:00Z",
+    )
+    assert result["status"] == "EXECUTED_PARTIAL"
+    assert result["run1_acquisition"]["status"] == "SOURCE_OR_COMPETITION_RESOLUTION_FAILURE"
+    assert result["run1_acquisition"]["index_request_attempted"] is True
+    assert result["run2l_acquisition"]["status"] == "EXECUTED"
+    assert result["run2l_acquisition"]["results_csv_request_attempted"] is True
+    assert result["independence_audit"]["separate_catalogue_requests"] is True
+    assert result["independence_audit"]["separate_acquisition_ids"] is True
+    assert result["independence_audit"]["separate_results_csv_requests"] is False
