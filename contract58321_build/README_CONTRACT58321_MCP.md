@@ -163,3 +163,15 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - GitHub commit metadata for StatsBomb event files is stored only as `event_commit_metadata_timestamp_utc`; it is never labelled as xG availability or server-side publication time.
 - `xg_available_at_utc` and `published_at_utc` remain null unless a separately trusted publication timestamp is proven.
 - The AMD305 regression test now enforces this fail-closed behavior.
+
+
+## AMD325 — optional football-data.org runtime acquisition (additive, 2026-12-29)
+
+- The named-fixture prediction path now attempts the free-tier football-data.org v4 provider when `FOOTBALL_DATA_TOKEN` is configured; absent credentials produce `NOT_CONFIGURED` without stopping other sources.
+- Competition codes are resolved from the OpenLigaDB shortcut (e.g. `bl1` → `BL1`, `pl` → `PL`). The provider's own season schedule must identify exactly one fixture with matching normalized home/away names and kickoff within 90 seconds; no fuzzy fixture selection is used.
+- The fixture schedule request and all four team-history requests must complete before kickoff-minus-10 UTC. 429 responses may be retried up to the configured maximum (default 3); retries that would cross T-10 are blocked.
+- Four independent acquisitions are made: Run1 home all-venue, Run1 away all-venue, Run2-L home-only, Run2-L away-only. Each source response, payload hash, acquisition ID, sample count and failure is retained independently; one failed window does not suppress the other three.
+- Only completed `REGULAR` 90-minute results are accepted. AET/PEN, invalid scores, missing dates and post-cutoff matches are rejected. The adapter returns 5-row windows without padding.
+- Historical result publication timestamps are not supplied by this provider; `available_at_utc` remains null and chronological xG training remains blocked. Stadium-local timezone proof is also UNKNOWN; the report explicitly labels the gate UTC-only.
+- This is results-only diagnostic evidence. It does not change 1/X/2 probabilities, draw calibration, four-engine coefficients or forecast authorization. It supplies no xG, shot events, lineups, player minutes, injuries, coach or tactical facts.
+- The source is optional and quota-limited. No paid plan or paid credits are used or required; respect the provider's free-tier terms.
