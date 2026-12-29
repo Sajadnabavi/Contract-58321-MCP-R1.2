@@ -72,6 +72,8 @@ def test_four_independent_windows_and_t10_lineage(monkeypatch):
     assert result["independence_audit"]["distinct_acquisition_ids"] is True
     assert result["independence_audit"]["windows_blended"] is False
     assert result["fixture"]["t10_cutoff_utc"] == "2027-01-05T19:50:00+00:00"
+    assert result["fixture"]["stadium_local_timezone_status"] == "UNKNOWN_NOT_PROVEN_BY_CURRENT_FIXTURE_SOURCE"
+    assert result["t10_gate"]["overall_t10_acceptance"] == "UTC_CUTOFF_ONLY_NOT_FULL_STADIUM_LOCAL_T10_ACCEPTANCE"
     assert result["run1"]["home_all_venue"][0]["available_at_utc"] is None
     assert result["xg_training_status"] == "BLOCKED_RESULT_PUBLICATION_TIME_UNKNOWN"
     assert result["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
