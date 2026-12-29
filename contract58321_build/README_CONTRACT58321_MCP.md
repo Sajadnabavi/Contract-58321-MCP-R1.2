@@ -152,6 +152,7 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Each aggregate row retains its winning upstream provider label (`openligadb`, `fixturedl`, `espn`, `fd.co.uk`, or `soccerway`). These labels are not counted as five separate observations, and the aggregate does not establish field-level provenance for every statistic.
 - Missing fields remain UNKNOWN. The adapter only derives documented results/statistics; undocumented advanced fields (including xG/xGOT) are retained as unvalidated/NOT_CONSUMED and cannot enter model training.
 - Same-day historical rows are excluded because the upstream time convention is not exact UTC. The CSV's daily refresh claim is not an individual result-publication timestamp; `available_at_utc` remains null and chronological xG training remains blocked.
+- Cup, UEFA and knockout competition feeds are excluded when 90-minute-only score scope cannot be proven; extra-time scores are never silently admitted.
 - Open-Matchday is free for informational/research non-commercial use per its upstream README; respect the upstream terms. No paid API or service is required.
 - The adapter is diagnostic only: it does not alter 1/X/2 probabilities, draw calibration, four-engine coefficients or forecast authorization. A source outage is isolated from the native results-only baseline.
 
