@@ -1,0 +1,206 @@
+name: Contract 58321 XG Mind public xG dataset audit
+
+on:
+  push:
+    paths:
+      - ".github/workflows/contract58321-xgmind-public-data-audit.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "35 21 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract58321-xgmind-public-data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and audit free public xG archive and league priors
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, math, re, urllib.request
+          from collections import Counter, defaultdict
+          from datetime import date, datetime, timezone
+          from pathlib import Path
+
+          BASE = "https://raw.githubusercontent.com/ddzyx/xgmind-football-xg-dataset/main/"
+          USER_AGENT = "Contract58321-XGMind-Audit/1.0"
+          report = {
+              "contract": "58321",
+              "amendment": "AMD329",
+              "provider": "XG Mind open football xG dataset",
+              "license_declared_by_source": "CC-BY-4.0",
+              "policy": "FREE_PUBLIC_DATA;NO_API_KEY;NO_PAID_CREDITS;NO_RAW_MATCH_ROWS_PERSISTED",
+              "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+              "sources": {},
+              "acceptance": {
+                  "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY",
+                  "xg_training": "NOT_AUTHORIZED_BY_THIS_SNAPSHOT_AUDIT",
+                  "historical_chronological_holdout": "NOT_PROVEN",
+                  "four_engine_numeric_consumption": "NOT_EXECUTED",
+                  "double_chance": "UNCHANGED_BLOCKED_UNTIL_EXISTING_GATES_PASS"
+              }
+          }
+
+          def fetch(name, path):
+              url = BASE + path
+              req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  raw = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"{name}: HTTP_{response.status}")
+              report["sources"][name] = {
+                  "url": url,
+                  "http_status": 200,
+                  "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+                  "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest()
+              }
+              return raw
+
+          readme_raw = fetch("dataset_readme", "README.md")
+          readme = readme_raw.decode("utf-8-sig")
+          sync = re.search(r"Last Automated Sync\\*\\*: *([0-9-]+ [0-9:]+ UTC)", readme)
+          xg_claim = re.search(r"([0-9,]+) completed fixtures with non-null", readme)
+          league_claim = re.search(r"([0-9,]+) competitions aggregated", readme)
+          report["dataset_declarations"] = {
+              "declared_last_automated_sync_utc": sync.group(1) if sync else None,
+              "declared_xg_match_count": int(xg_claim.group(1).replace(",", "")) if xg_claim else None,
+              "declared_league_count": int(league_claim.group(1).replace(",", "")) if league_claim else None,
+              "declared_open_distribution_lag": "30 days" if "30-day lag" in readme else "UNKNOWN"
+          }
+
+          csv_raw = fetch("xg_match_archive", "data/european_football_xg_matches.csv")
+          text = csv_raw.decode("utf-8-sig")
+          reader = csv.DictReader(io.StringIO(text))
+          required = {"match_id","match_date","league","home_team","away_team",
+                      "home_score","away_score","xg_home","xg_away"}
+          if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+              raise RuntimeError("xG archive schema missing required columns")
+
+          seen = set()
+          duplicate_ids = 0
+          invalid_dates = 0
+          invalid_scores = 0
+          invalid_xg = 0
+          xg_complete = 0
+          score_complete = 0
+          teams = set()
+          league_rows = Counter()
+          league_xg = Counter()
+          dates = []
+          rows = 0
+          for row in reader:
+              rows += 1
+              mid = (row.get("match_id") or "").strip()
+              if not mid or mid in seen:
+                  duplicate_ids += 1
+              seen.add(mid)
+              league = (row.get("league") or "").strip()
+              home = (row.get("home_team") or "").strip()
+              away = (row.get("away_team") or "").strip()
+              if home: teams.add(home)
+              if away: teams.add(away)
+              if league: league_rows[league] += 1
+              try:
+                  d = date.fromisoformat((row.get("match_date") or "").strip())
+                  dates.append(d)
+              except Exception:
+                  invalid_dates += 1
+              try:
+                  hs, aw = int(row["home_score"]), int(row["away_score"])
+                  if hs < 0 or aw < 0: raise ValueError("negative score")
+                  score_complete += 1
+              except Exception:
+                  invalid_scores += 1
+              vals = []
+              for key in ("xg_home","xg_away"):
+                  try:
+                      v = float(row.get(key, ""))
+                      if not math.isfinite(v) or v < 0: raise ValueError("invalid xG")
+                      vals.append(v)
+                  except Exception:
+                      vals.append(None)
+              if all(v is not None for v in vals):
+                  xg_complete += 1
+                  if league: league_xg[league] += 1
+              else:
+                  invalid_xg += 1
+
+          if rows == 0:
+              raise RuntimeError("xG archive returned zero rows")
+          report["xg_archive_audit"] = {
+              "row_count": rows,
+              "unique_match_id_count": len(seen) - duplicate_ids,
+              "duplicate_or_empty_match_id_rows": duplicate_ids,
+              "unique_team_name_count": len(teams),
+              "competition_count": len(league_rows),
+              "score_complete_rows": score_complete,
+              "invalid_score_rows": invalid_scores,
+              "xg_complete_rows": xg_complete,
+              "incomplete_or_invalid_xg_rows": invalid_xg,
+              "invalid_date_rows": invalid_dates,
+              "first_match_date": min(dates).isoformat() if dates else None,
+              "last_match_date": max(dates).isoformat() if dates else None,
+              "top_competitions_by_xg_rows": [
+                  {"league": league, "match_rows": league_rows[league], "xg_rows": league_xg[league]}
+                  for league, _ in league_xg.most_common(20)
+              ]
+          }
+
+          try:
+              benchmark_raw = fetch("league_empirical_benchmarks", "data/league_empirical_benchmarks.csv")
+              benchmark_rows = list(csv.DictReader(io.StringIO(benchmark_raw.decode("utf-8-sig"))))
+              report["league_prior_audit"] = {
+                  "row_count": len(benchmark_rows),
+                  "columns": list(benchmark_rows[0].keys()) if benchmark_rows else [],
+                  "sample": benchmark_rows[:3]
+              }
+          except Exception as exc:
+              report["league_prior_audit"] = {
+                  "status": "UNAVAILABLE",
+                  "error_class": type(exc).__name__
+              }
+
+          report["temporal_and_provenance_limits"] = [
+              "The archive publishes match_date as date-only; it does not supply exact historical kickoff UTC or stadium timezone.",
+              "The source describes a 30-day open-distribution lag, but does not provide per-row publication timestamps.",
+              "This audit's retrieved_at_utc proves when this current snapshot was fetched; it does not prove when any historical row first became public.",
+              "A current snapshot may be eligible as evidence for a future fixture only when the snapshot retrieval completed before that fixture's cutoff.",
+              "The dataset is compiled from public statistics; underlying provider dependency groups are not disclosed here, so it is not counted as independent corroboration against those providers.",
+              "No feature is promoted into the four engines and no chronological training registry is created by this workflow."
+          ]
+          report["status"] = (
+              "EXECUTED_SCHEMA_AND_SOURCE_AUDIT"
+              if duplicate_ids == 0 and invalid_dates == 0 and invalid_scores == 0 and xg_complete > 0
+              else "EXECUTED_WITH_DATA_QUALITY_WARNINGS"
+          )
+          Path("xgmind-source-audit.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+          )
+          print(json.dumps({
+              "status": report["status"],
+              "retrieved_at_utc": report["retrieved_at_utc"],
+              "dataset_declarations": report["dataset_declarations"],
+              "xg_archive_audit": report["xg_archive_audit"],
+              "league_prior_audit": report.get("league_prior_audit"),
+              "acceptance": report["acceptance"]
+          }, ensure_ascii=False))
+          PY
+      - name: Upload source audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-xgmind-source-audit
+          path: xgmind-source-audit.json
+          if-no-files-found: warn
+          retention-days: 14
