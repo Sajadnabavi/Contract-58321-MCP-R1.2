@@ -19,3 +19,14 @@ The effect is an explicitly supplied provisional numeric estimate with source, m
 AMD337 wires the same independently acquired keeper profiles into all four numerical branches: native score core, scoring/conceding pathways, event/player/coach/bench runtime, and stateful tactical Monte Carlo. The public engine boundary requires both Run1 and Run2-L, checks disjoint record IDs and acquisition identities, resolves every goalkeeper source and record against the accepted evidence manifest, and requires `goalkeeper_input_bindings` fingerprints. Each engine input binding must include the goalkeeper payload when this layer is supplied.
 
 This establishes code-path consumption and synthetic regression coverage only. It does **not** establish production Native acceptance: real goalkeeper observations, complete PSxG/event coverage, point-in-time T-10 evidence, independently executed real Run1/Run2-L packages, a chronologically validated goalkeeper coefficient mapping, and live production wiring must still be demonstrated. Until then the layer is **IMPLEMENTED / SYNTHETICALLY TESTABLE / REAL-MATCH UNVALIDATED / NOT PROMOTED**.
+
+
+## AMD338 — weakness / opponent-exploitation matching
+Goalkeeper quality is not treated as a uniform team-wide goal-rate scalar. A separate matchup layer now compares independently evidenced keeper dimensions with the opponent's attacking tools:
+- shot-stopping weakness × opponent shots-on-target / long-range shot volume;
+- cross-claim weakness × opponent cross and set-piece delivery volume;
+- aerial/box-organization weakness × opponent aerial threat;
+- rebound-control weakness × opponent rebound pressure;
+- sweeping / one-v-one weakness × opponent one-v-one access.
+
+Only a dimension with both keeper evidence and matching opponent-attack evidence is numerically activated. Missing either side remains uncomputed/UNKNOWN, not a zero-valued capability. The resulting matchup modifiers enter the event pathway simulation separately from team defensive prevention. Keeper errors leading to shots/goals, penalties conceded and penalty-saving ability remain distinct event hazards. Synthetic tests exercise the matching logic; coefficients remain provisional until sourced real-match data and chronological holdout calibration are completed.
