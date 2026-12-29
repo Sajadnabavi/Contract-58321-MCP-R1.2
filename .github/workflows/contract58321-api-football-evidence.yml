@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       fixture_id:
-        description: Exact API-Football fixture ID
-        required: true
+        description: Optional exact API-Football fixture ID (required only when API_FOOTBALL_KEY is configured)
+        required: false
         type: string
       season:
-        description: API-Football season year
-        required: true
+        description: Optional API-Football season year
+        required: false
+        type: string
+      pitchapi_match_id:
+        description: Optional exact PitchAPI match ID (required only when PITCHAPI_API_KEY is configured)
+        required: false
         type: string
       home_team_name:
         description: Exact home team name as listed by OpenLigaDB
@@ -24,7 +28,7 @@ on:
         required: true
         type: string
       kickoff_utc:
-        description: Exact fixture kickoff in ISO-8601 UTC (for example 2026-12-23T18:00:00Z)
+        description: Exact fixture kickoff in ISO-8601 UTC
         required: true
         type: string
 
@@ -60,10 +64,10 @@ jobs:
           python - <<'PY'
           import os, re
           from datetime import datetime
-          fixture_id = int(os.environ["FIXTURE_ID"])
-          season = int(os.environ["SEASON"])
-          if fixture_id <= 0 or season < 2000:
-              raise SystemExit("fixture_id must be positive and season >= 2000")
+          if os.environ["FIXTURE_ID"].strip() and int(os.environ["FIXTURE_ID"]) <= 0:
+              raise SystemExit("fixture_id must be positive when supplied")
+          if os.environ["SEASON"].strip() and int(os.environ["SEASON"]) < 2000:
+              raise SystemExit("season must be >= 2000 when supplied")
           if not os.environ["HOME_TEAM"].strip() or not os.environ["AWAY_TEAM"].strip():
               raise SystemExit("Both exact team names are required")
           if os.environ["HOME_TEAM"].strip().casefold() == os.environ["AWAY_TEAM"].strip().casefold():
@@ -74,50 +78,115 @@ jobs:
           if kickoff.tzinfo is None or kickoff.utcoffset() is None:
               raise SystemExit("kickoff_utc must include an explicit timezone")
           PY
-      - name: Acquire multi-provider match evidence
+      - name: Acquire optional API-Football and PitchAPI evidence without stopping fallback
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
           FIXTURE_ID: ${{ inputs.fixture_id }}
           SEASON: ${{ inputs.season }}
+          PITCHAPI_MATCH_ID: ${{ inputs.pitchapi_match_id }}
           KICKOFF_UTC: ${{ inputs.kickoff_utc }}
         run: |
           python - <<'PY'
           import json, os, sys
           from pathlib import Path
+          from datetime import datetime
           import httpx
           sys.path.insert(0, "contract58321_build")
-          from contract58321_multi_provider import acquire_multi_provider_match_evidence
-          key = os.environ.get("API_FOOTBALL_KEY", "").strip()
-          if not key:
-              raise SystemExit("API_FOOTBALL_KEY repository secret is unavailable to this workflow.")
-          fixture_id, season = int(os.environ["FIXTURE_ID"]), int(os.environ["SEASON"])
-          response = httpx.get(
-              "https://v3.football.api-sports.io/fixtures",
-              headers={"x-apisports-key": key}, params={"id": fixture_id}, timeout=20.0)
-          response.raise_for_status()
-          fixtures = response.json().get("response", [])
-          if len(fixtures) != 1:
-              raise SystemExit("Fixture ID did not resolve to exactly one API-Football fixture.")
-          fixture = fixtures[0]
-          home_id, away_id = int(fixture["teams"]["home"]["id"]), int(fixture["teams"]["away"]["id"])
-          kickoff = fixture.get("fixture", {}).get("date")
-          supplied = os.environ.get("KICKOFF_UTC", "")
-          if not kickoff or abs((__import__("datetime").datetime.fromisoformat(kickoff.replace("Z","+00:00")) -
-                                 __import__("datetime").datetime.fromisoformat(supplied.replace("Z","+00:00"))).total_seconds()) > 60:
-              raise SystemExit("API-Football fixture kickoff does not match the explicitly supplied kickoff_utc.")
-          result = acquire_multi_provider_match_evidence(
-              api_football_fixture_id=fixture_id, home_team_id=home_id,
-              away_team_id=away_id, season=season)
-          out = Path("contract58321_build/data/api_football/latest_evidence.json")
+          from contract58321_multi_provider import (
+              acquire_multi_provider_match_evidence,
+              acquire_pitchapi_match_evidence,
+          )
+          report = {
+              "contract": "58321",
+              "checked_at_utc": datetime.now().astimezone().isoformat(),
+              "policy": "FREE_ONLY;NO_KEY_VALUES_OR_RAW_PAYLOADS_LOGGED",
+              "providers": {},
+              "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+              "four_engine_numeric_consumption": "NOT_EXECUTED",
+          }
+          api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+          fixture_text = os.environ.get("FIXTURE_ID", "").strip()
+          season_text = os.environ.get("SEASON", "").strip()
+          if not api_key:
+              report["providers"]["api_football"] = {
+                  "status": "NOT_CONNECTED_KEY_REQUIRED",
+                  "required_secret": "API_FOOTBALL_KEY",
+                  "source_ledger": [],
+              }
+          elif not fixture_text or not season_text:
+              report["providers"]["api_football"] = {
+                  "status": "NOT_EXECUTED_REQUIRED_FIXTURE_ID_OR_SEASON_MISSING",
+                  "source_ledger": [],
+              }
+          else:
+              try:
+                  fixture_id, season = int(fixture_text), int(season_text)
+                  response = httpx.get(
+                      "https://v3.football.api-sports.io/fixtures",
+                      headers={"x-apisports-key": api_key},
+                      params={"id": fixture_id}, timeout=20.0)
+                  response.raise_for_status()
+                  fixtures = response.json().get("response", [])
+                  if len(fixtures) != 1:
+                      raise ValueError("Fixture ID did not resolve to exactly one API-Football fixture.")
+                  fixture = fixtures[0]
+                  home_id = int(fixture["teams"]["home"]["id"])
+                  away_id = int(fixture["teams"]["away"]["id"])
+                  provider_kickoff = fixture.get("fixture", {}).get("date")
+                  supplied = os.environ["KICKOFF_UTC"]
+                  if not provider_kickoff or abs((
+                      datetime.fromisoformat(provider_kickoff.replace("Z", "+00:00")) -
+                      datetime.fromisoformat(supplied.replace("Z", "+00:00"))
+                  ).total_seconds()) > 60:
+                      raise ValueError("API-Football fixture kickoff does not match supplied kickoff_utc.")
+                  result = acquire_multi_provider_match_evidence(
+                      api_football_fixture_id=fixture_id,
+                      home_team_id=home_id, away_team_id=away_id,
+                      season=season, api_football_enabled=True)
+                  report["providers"]["api_football"] = result["providers"]["api_football"]
+              except Exception as exc:
+                  report["providers"]["api_football"] = {
+                      "status": "SOURCE_OR_FIXTURE_FAILURE",
+                      "error_type": type(exc).__name__,
+                      "reason": str(exc)[:240],
+                      "source_ledger": [],
+                  }
+          pitch_key = os.environ.get("PITCHAPI_API_KEY", "").strip()
+          pitch_match = os.environ.get("PITCHAPI_MATCH_ID", "").strip()
+          if not pitch_key:
+              report["providers"]["pitchapi"] = {
+                  "status": "NOT_CONNECTED_KEY_REQUIRED",
+                  "required_secret": "PITCHAPI_API_KEY",
+                  "source_ledger": [],
+              }
+          elif not pitch_match:
+              report["providers"]["pitchapi"] = {
+                  "status": "NOT_EXECUTED_MATCH_ID_REQUIRED",
+                  "source_ledger": [],
+              }
+          else:
+              try:
+                  report["providers"]["pitchapi"] = acquire_pitchapi_match_evidence(
+                      match_id=pitch_match)
+              except Exception as exc:
+                  report["providers"]["pitchapi"] = {
+                      "status": "SOURCE_OR_MATCH_FAILURE",
+                      "error_type": type(exc).__name__,
+                      "reason": str(exc)[:240],
+                      "source_ledger": [],
+                  }
+          out = Path("contract58321_build/data/multi_provider/latest_evidence.json")
           out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          api = result.get("providers", {}).get("api_football", {})
-          retrieved = sum(1 for x in api.get("field_status", {}).values() if x == "RETRIEVED")
-          print(json.dumps({"status": result.get("status"), "retrieved_fields": retrieved,
-                            "source_records": len(api.get("source_ledger", [])),
-                            "fixture_id": fixture_id, "credentials_logged": False}))
-          if not api.get("source_ledger"):
-              raise SystemExit("API-Football returned no verified evidence records.")
+          out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({
+              "api_football_status": report["providers"]["api_football"]["status"],
+              "api_football_source_records": len(report["providers"]["api_football"].get("source_ledger", [])),
+              "pitchapi_status": report["providers"]["pitchapi"]["status"],
+              "pitchapi_source_records": len(report["providers"]["pitchapi"].get("source_ledger", [])),
+              "credential_values_logged": False,
+              "fallback_continues": True,
+          }))
           PY
       - name: Execute independent AMD257 Run1 and Run2-L from free results source
         env:
@@ -134,7 +203,7 @@ jobs:
           from contract58321_amd257_pipeline import run_pipeline_by_names
           result = run_pipeline_by_names(
               os.environ["HOME_TEAM"], os.environ["AWAY_TEAM"],
-              os.environ["LEAGUE"], int(os.environ["SEASON"]),
+              os.environ["LEAGUE"], int(os.environ["SEASON"] or "2026"),
               kickoff_utc=os.environ["KICKOFF_UTC"],
               mc_samples=200000, allow_partial_non_t10=True)
           out = Path("contract58321_build/data/amd257/prediction.json")
@@ -151,7 +220,7 @@ jobs:
         with:
           name: contract58321-evidence-and-amd257
           path: |
-            contract58321_build/data/api_football/latest_evidence.json
+            contract58321_build/data/multi_provider/latest_evidence.json
             contract58321_build/data/amd257/prediction.json
           if-no-files-found: warn
           retention-days: 7
