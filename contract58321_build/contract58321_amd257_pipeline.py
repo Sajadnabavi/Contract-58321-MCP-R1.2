@@ -920,6 +920,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
             league_shortcut=league_shortcut,
             season_start_year=int(season),
             kickoff_utc=kickoff_utc,
+            max_attempts=int(os.getenv("AMD325_MAX_ATTEMPTS", "3")),
         )
         result["amd325_football_data"] = {
             "status": amd325.get("status", "UNKNOWN_COLLECTOR_STATUS"),
