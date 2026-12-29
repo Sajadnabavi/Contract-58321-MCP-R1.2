@@ -158,8 +158,16 @@ jobs:
                           # the native baseline, AMD305 and AMD324 with live sources.
                           os.environ["AMD305_MAX_MATCHES"]="5"
                           os.environ["AMD325_MAX_ATTEMPTS"]="1"
-                          live_prediction=run_pipeline_by_names(
-                              home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
+                          # Reserve the free-tier token for the exact Premier League
+                          # source probe below; this full-path probe still verifies
+                          # that the AMD325 hook is present and fails closed if absent.
+                          fd_token_for_pipeline=os.environ.pop("FOOTBALL_DATA_TOKEN",None)
+                          try:
+                              live_prediction=run_pipeline_by_names(
+                                  home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
+                          finally:
+                              if fd_token_for_pipeline:
+                                  os.environ["FOOTBALL_DATA_TOKEN"]=fd_token_for_pipeline
                           amd324_report=obj(live_prediction.get("amd324_open_matchday"))
                           acquired=obj(amd324_report.get("collector_result"))
                           run1_acq=obj(acquired.get("run1_acquisition"))
@@ -486,7 +494,7 @@ jobs:
                     home_team_name=obj(fixture.get("homeTeam")).get("name"),
                     away_team_name=obj(fixture.get("awayTeam")).get("name"),
                     league_shortcut="pl",season_start_year=2026,
-                    kickoff_utc=kickoff.isoformat(),token=fd,max_attempts=1)
+                    kickoff_utc=kickoff.isoformat(),token=fd,max_attempts=2)
                   report["sources"]["football_data_org_independent_windows"]={
                     "status":fd_acquired.get("status"),
                     "fixture":fd_acquired.get("fixture"),
