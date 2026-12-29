@@ -108,6 +108,8 @@ class HistoricalCollectorTests(unittest.TestCase):
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["available_at_utc"] is None
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
+        self.assertTrue(all(x["result_available_at_utc"] is None
+                            for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["publication_status"] == "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME"
                             for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
 
