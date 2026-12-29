@@ -30,6 +30,16 @@ def profile(team, run, keeper, effect):
             "sweeping_access_log_effect": -.04,
             "organization_access_log_effect": -.03,
             "rebound_concession_per_chance": .08 if team == "HOME" else .14,
+        },
+        opponent_exploitation={
+            "shots_on_target_per90": 5.2,
+            "long_range_shots_per90": 1.8,
+            "crosses_per90": 18.0,
+            "set_piece_xg_per90": .24,
+            "aerial_threat_index": .75,
+            "rebound_pressure_per90": 2.1,
+            "one_v_one_access_per90": .8,
+            "penalty_conversion_rate": .78,
         })
 
 def pair():
@@ -67,6 +77,12 @@ class GoalkeeperTests(unittest.TestCase):
         self.assertIn("organization_access_log_effect", home_keeper)
         self.assertIn("rebound_concession_per_chance", home_keeper)
         self.assertNotEqual(home_keeper, away_keeper)
+        matchup = adjusted.goalkeeper_matchup_effects["HOME"]
+        self.assertIn("shot_logit", matchup)
+        self.assertIn("cross_access_log", matchup)
+        self.assertIn("aerial_access_log", matchup)
+        self.assertIn("one_v_one_logit", matchup)
+        self.assertGreater(matchup["shot_logit"], -0.25)
 
     def test_keeper_effect_reaches_stateful_monte_carlo(self):
         r1,_=pair()
