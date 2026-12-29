@@ -11,11 +11,11 @@ def _registry(run="RUN1"):
     for target in ("HOME","AWAY"):
         mid="m-home" if target=="HOME" else "m-away"
         rows.append({"run_id":run,"target":target,"scope":"GLOBAL","feature":"__INTERCEPT__",
-                     "coefficient":0.0,"center":0.0,"scale":1.0,"validation_id":"v1","model_id":mid})
+                     "coefficient":0.0,"center":0.0,"scale":1.0,"validation_id":"v1","model_id":mid,"registry_status":"VALIDATED_HOLDOUT"})
         for scope in scopes:
             for feature in ("xg_for_per_match","xg_against_per_match","shots_for_per_match","shots_against_per_match"):
                 rows.append({"run_id":run,"target":target,"scope":scope,"feature":feature,
-                    "coefficient":0.01,"center":1.0,"scale":1.0,"validation_id":"v1","model_id":mid})
+                    "coefficient":0.01,"center":1.0,"scale":1.0,"validation_id":"v1","model_id":mid,"registry_status":"VALIDATED_HOLDOUT"})
     return rows
 
 
