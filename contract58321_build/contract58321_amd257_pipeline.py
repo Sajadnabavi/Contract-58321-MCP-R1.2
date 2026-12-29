@@ -171,10 +171,22 @@ def _acquire_independent_openligadb_snapshot(
             "route": "caller_supplied_snapshot_revalidation",
             "status": "VERIFIED_INPUT_NOT_INDEPENDENT_LIVE_CAPTURE",
             "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
-        return dict(fallback_snapshot)
+        cached = dict(fallback_snapshot)
+        cached["run_id"] = run_id
+        cached["team_id"] = team_id
+        cached["acquisition_status"] = "CACHED_REUSE"
+        cached["acquisition_id"] = f"CACHED:{run_id}:{team_id}:{cached.get('retrieved_at_utc')}"
+        return cached
     try:
         candidate = dict(fetch_league_matches(league_shortcut, season))
         candidate.setdefault("season", season)
+        candidate["run_id"] = run_id
+        candidate["team_id"] = team_id
+        candidate["acquisition_status"] = "FRESH_HTTP"
+        candidate["acquisition_id"] = (
+            f"FRESH:{run_id}:{team_id}:{candidate.get('retrieved_at_utc')}:"
+            f"{str(candidate.get('payload_sha256') or '')[:16]}"
+        )
         if not _eligible_snapshot(candidate, cutoff_epoch):
             raise ProviderError("fresh capture is invalid, timezone-naive, or later than T-10")
         route_ledger.append({"run_id": run_id, "team_id": team_id,
@@ -192,7 +204,12 @@ def _acquire_independent_openligadb_snapshot(
             "route": "previously_acquired_snapshot_revalidation",
             "status": "VERIFIED_CACHED_REUSE_NOT_INDEPENDENT_LIVE_CAPTURE",
             "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
-        return dict(fallback_snapshot)
+        cached = dict(fallback_snapshot)
+        cached["run_id"] = run_id
+        cached["team_id"] = team_id
+        cached["acquisition_status"] = "CACHED_FALLBACK"
+        cached["acquisition_id"] = f"FALLBACK:{run_id}:{team_id}:{cached.get('retrieved_at_utc')}"
+        return cached
     route_ledger.append({"run_id": run_id, "team_id": team_id,
         "route": "all_run_local_acquisition_routes_exhausted",
         "status": "UNRESOLVED_NO_ELIGIBLE_EVIDENCE"})
