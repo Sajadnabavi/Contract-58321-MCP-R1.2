@@ -69,7 +69,7 @@ jobs:
 
           readme_raw = fetch("dataset_readme", "README.md")
           readme = readme_raw.decode("utf-8-sig")
-          sync = re.search(r"Last Automated Sync\\*\\*: *([0-9-]+ [0-9:]+ UTC)", readme)
+          sync = re.search(r"Last Automated Sync\*\*: *([0-9-]+ [0-9:]+ UTC)", readme)
           xg_claim = re.search(r"([0-9,]+) completed fixtures with non-null", readme)
           league_claim = re.search(r"([0-9,]+) competitions aggregated", readme)
           report["dataset_declarations"] = {
@@ -185,7 +185,7 @@ jobs:
               else "EXECUTED_WITH_DATA_QUALITY_WARNINGS"
           )
           Path("xgmind-source-audit.json").write_text(
-              json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
           )
           print(json.dumps({
               "status": report["status"],
