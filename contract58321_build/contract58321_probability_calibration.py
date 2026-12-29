@@ -86,9 +86,26 @@ def _validate_rows(rows: Sequence[Mapping[str, Any]], *, name: str,
         out.append({**dict(raw), "match_id": match_id, "source_id": source_id,
                     "kickoff_utc": when.isoformat(), "actual": actual,
                     "probabilities": vector})
-    if any(class_counts[key] == 0 for key in CLASSES):
-        raise CalibrationError(f"{name} must contain all three outcomes; counts={class_counts}")
+    if any(class_counts[key] < 10 for key in CLASSES):
+        raise CalibrationError(f"{name} requires at least 10 examples of each outcome; counts={class_counts}")
     return out
+
+
+def _validate_probability_vector(probabilities: Mapping[str, Any]) -> dict[str, float]:
+    if not isinstance(probabilities, Mapping) or any(key not in probabilities for key in CLASSES):
+        raise CalibrationError("probability vector must contain 1/X/2")
+    vector = {}
+    for key in CLASSES:
+        value = probabilities[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise CalibrationError("probabilities must be numeric")
+        value = float(value)
+        if not math.isfinite(value) or value <= 0.0 or value >= 1.0:
+            raise CalibrationError("probabilities must be finite and strictly between 0 and 1")
+        vector[key] = value
+    if abs(sum(vector.values()) - 1.0) > 1e-6:
+        raise CalibrationError("probability vector must sum to 1")
+    return vector
 
 
 def _softmax_temperature(probabilities: Mapping[str, float], temperature: float) -> dict[str, float]:
@@ -220,8 +237,5 @@ def apply_temperature_calibrator(probabilities: Mapping[str, float],
         raise CalibrationError("calibrator is not validated")
     if artifact.get("run_id") != run_id or artifact.get("base_model_id") != base_model_id:
         raise CalibrationError("calibrator/run/model identity mismatch")
-    checked = _validate_rows([{
-        "match_id": "runtime-check", "kickoff_utc": "2000-01-01T00:00:00Z",
-        "actual": "1", "probabilities": probabilities, "source_id": "runtime-check"
-    }], name="runtime", minimum=1)
-    return _softmax_temperature(checked[0]["probabilities"], float(artifact["temperature"]))
+    checked = _validate_probability_vector(probabilities)
+    return _softmax_temperature(checked, float(artifact["temperature"]))
