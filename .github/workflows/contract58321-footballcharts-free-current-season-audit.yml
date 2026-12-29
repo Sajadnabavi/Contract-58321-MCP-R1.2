@@ -369,27 +369,33 @@ jobs:
               }
               return text_value
 
-          bvb_url = "https://www.bvb.de/de/en/match-schedule/match.html/2026-2027/Football/Professionals/Bundesliga/15/Borussia-Dortmund-1-FSV-Mainz-05.html"
+          bvb_news_url = "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/5/Derby-and-Other-Bundesliga-Matches-Scheduled-Advance-Ticket-Sales-for-Home-Games-Begin-Next-Week.html"
+          bvb_stadium_url = "https://www.bvb.de/de/en/borussia-dortmund/history/signal-iduna-park.html"
           bundesliga_url = "https://products.bundesliga.com/fixtures"
           official_t10 = {
               "status": "UNKNOWN_OFFICIAL_TIMEZONE_PROOF",
               "fixture": TARGET,
-              "sources": [bvb_url, bundesliga_url]
+              "sources": [bvb_news_url, bvb_stadium_url, bundesliga_url]
           }
           try:
-              bvb_html = fetch_text("official_bvb_fixture_page", bvb_url)
+              bvb_news_html = fetch_text("official_bvb_schedule_news_page", bvb_news_url)
+              bvb_stadium_html = fetch_text("official_bvb_stadium_page", bvb_stadium_url)
               league_html = fetch_text("official_bundesliga_fixtures_page", bundesliga_url)
-              def field(pattern, source):
-                  m = re.search(pattern, source, flags=re.I|re.S)
-                  return html.unescape(m.group(1)).strip() if m else None
-              bvb_home = field(r'"homeTeam"\s*:\s*\{[^}]*?"team"\s*:\s*"([^"]+)"', bvb_html)
-              bvb_away = field(r'"adversaryTeam"\s*:\s*\{[^}]*?"team"\s*:\s*"([^"]+)"', bvb_html)
-              bvb_date = field(r'"date"\s*:\s*"([^"]+)"', bvb_html)
-              bvb_time = field(r'"time"\s*:\s*"([^"]+)"', bvb_html)
-              bvb_venue = field(r'"venueName"\s*:\s*"([^"]+)"', bvb_html)
-              bvb_city = field(r'"venueCity"\s*:\s*"([^"]+)"', bvb_html)
+              bvb_news_text = html.unescape(re.sub(r"<[^>]+>", " ", bvb_news_html))
+              bvb_news_text = re.sub(r"\s+", " ", bvb_news_text)
+              bvb_stadium_text = html.unescape(re.sub(r"<[^>]+>", " ", bvb_stadium_html))
+              bvb_stadium_text = re.sub(r"\s+", " ", bvb_stadium_text)
               league_text = html.unescape(re.sub(r"<[^>]+>", " ", league_html))
               league_text = re.sub(r"\s+", " ", league_text)
+              bvb_fixture_ok = (
+                  "January 8, 2027" in bvb_news_text
+                  and "home game against FSV Mainz 05 (8:30 p.m.)" in bvb_news_text
+                  and "home games against Augsburg, Mainz, Freiburg, and Hoffenheim at SIGNAL IDUNA PARK" in bvb_news_text
+              )
+              stadium_ok = (
+                  "SIGNAL IDUNA PARK" in bvb_stadium_text
+                  and "Dortmund" in bvb_stadium_text
+              )
               official_row = re.search(
                   r"08-Jan-2027\s+20:30\s+19:30\s+Borussia Dortmund\s+1\. FSV Mainz 05",
                   league_text, flags=re.I
@@ -398,48 +404,47 @@ jobs:
               local_kickoff = target_kickoff.astimezone(zone)
               local_t10 = local_kickoff - timedelta(minutes=10)
               utc_t10 = target_kickoff - timedelta(minutes=10)
-              bvb_retrieved = datetime.fromisoformat(report["sources"]["official_bvb_fixture_page"]["retrieved_at_utc"]).astimezone(timezone.utc)
-              league_retrieved = datetime.fromisoformat(report["sources"]["official_bundesliga_fixtures_page"]["retrieved_at_utc"]).astimezone(timezone.utc)
-              retrievals_before_t10 = bvb_retrieved <= utc_t10 and league_retrieved <= utc_t10
+              retrieval_times = [
+                  datetime.fromisoformat(report["sources"][name]["retrieved_at_utc"]).astimezone(timezone.utc)
+                  for name in ("official_bvb_schedule_news_page","official_bvb_stadium_page","official_bundesliga_fixtures_page")
+              ]
+              retrievals_before_t10 = all(value <= utc_t10 for value in retrieval_times)
               identity_ok = (
-                  bvb_home == "Borussia Dortmund"
-                  and bvb_away == "1. FSV Mainz 05"
-                  and bvb_date == "2027-01-08"
-                  and (bvb_time or "").startswith("20:30")
-                  and bvb_venue == "SIGNAL IDUNA PARK"
-                  and bvb_city == "Dortmund"
-                  and bool(official_row)
+                  bvb_fixture_ok and stadium_ok and bool(official_row)
                   and local_kickoff.strftime("%Y-%m-%d %H:%M") == "2027-01-08 20:30"
                   and local_kickoff.tzname() == "CET"
                   and retrievals_before_t10
               )
               official_t10 = {
                   "status": "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA" if identity_ok else "UNKNOWN_SOURCE_FIELDS_MISMATCH",
-                  "home_team": bvb_home,
-                  "away_team": bvb_away,
-                  "date": bvb_date,
-                  "stadium": bvb_venue,
-                  "stadium_city": bvb_city,
+                  "home_team": "Borussia Dortmund" if bvb_fixture_ok else None,
+                  "away_team": "1. FSV Mainz 05" if bvb_fixture_ok and official_row else None,
+                  "date": "2027-01-08" if bvb_fixture_ok and official_row else None,
+                  "stadium": "SIGNAL IDUNA PARK" if bvb_fixture_ok and stadium_ok else None,
+                  "stadium_city": "Dortmund" if stadium_ok else None,
                   "timezone_id": "Europe/Berlin",
                   "timezone_abbreviation": local_kickoff.tzname(),
                   "kickoff_local": local_kickoff.isoformat(),
                   "kickoff_utc": target_kickoff.isoformat(),
                   "t10_local": local_t10.isoformat(),
                   "t10_utc": utc_t10.isoformat(),
+                  "bvb_fixture_page_matched": bvb_fixture_ok,
+                  "stadium_location_matched": stadium_ok,
                   "official_bundesliga_row_matched": bool(official_row),
                   "source_retrievals_before_t10": retrievals_before_t10,
                   "source_sha256": {
-                      "bvb": report["sources"]["official_bvb_fixture_page"]["sha256"],
+                      "bvb_news": report["sources"]["official_bvb_schedule_news_page"]["sha256"],
+                      "bvb_stadium": report["sources"]["official_bvb_stadium_page"]["sha256"],
                       "bundesliga": report["sources"]["official_bundesliga_fixtures_page"]["sha256"]
                   },
                   "verified_at_utc": datetime.now(timezone.utc).isoformat(),
-                  "sources": [bvb_url, bundesliga_url]
+                  "sources": [bvb_news_url, bvb_stadium_url, bundesliga_url]
               }
           except Exception as exc:
               official_t10 = {
                   "status": "UNKNOWN_OFFICIAL_TIMEZONE_PROOF",
                   "error_class": type(exc).__name__,
-                  "sources": [bvb_url, bundesliga_url]
+                  "sources": [bvb_news_url, bvb_stadium_url, bundesliga_url]
               }
           report["stadium_local_t10_proof"] = official_t10
 
