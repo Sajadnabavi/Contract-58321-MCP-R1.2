@@ -135,8 +135,10 @@ jobs:
                   payload=get(name,"https://site.api.espn.com/apis/site/v2/sports/soccer/"+code+"/scoreboard")
                   if isinstance(payload,dict):
                       events=payload.get("events") if isinstance(payload.get("events"),list) else []
+                      leagues=payload.get("leagues") if isinstance(payload.get("leagues"),list) else []
+                      league=obj(leagues[0]) if leagues else {}
                       report["sources"][name].update({"event_count":len(events),
-                        "league":obj(obj(payload.get("leagues") or [{}])[0]).get("name"),
+                        "league":league.get("name"),
                         "sample_event_ids":[obj(x).get("id") for x in events[:5]],
                         "sample_event_names":[obj(x).get("name") for x in events[:5]]})
           except Exception as e:
