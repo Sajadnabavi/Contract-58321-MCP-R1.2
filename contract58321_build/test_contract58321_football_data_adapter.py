@@ -87,4 +87,20 @@ class ProviderAdapterTests(unittest.TestCase):
         self.assertNotEqual(run1["all_recent"][0]["source_id"], run2l["all_recent"][0]["source_id"])
         self.assertEqual(run1["source"]["payload_sha256"], run2l["source"]["payload_sha256"])
 
+
+    def test_http_429_retry_after_is_preserved(self):
+        from email.message import Message
+        from urllib.error import HTTPError
+        from contract58321_football_data_adapter import _get
+        headers = Message()
+        headers["Retry-After"] = "23"
+        error = HTTPError("https://api.football-data.org/v4", 429, "rate limited", headers, None)
+        with patch("contract58321_football_data_adapter.urllib.request.urlopen", side_effect=error):
+            try:
+                _get("https://api.football-data.org/v4/teams/57/matches", "fake")
+            except ProviderError as exc:
+                self.assertEqual(exc.retry_after_seconds, 23)
+            else:
+                self.fail("HTTP 429 must fail closed with Retry-After preserved")
+
 if __name__=='__main__': unittest.main()
