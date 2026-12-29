@@ -311,9 +311,9 @@ jobs:
                   upcoming.sort(key=lambda x:x[0])
                   report["sources"]["football_data_org_all_competitions_next_48h"].update({
                     "match_rows":len(discovered),"upcoming_fixture_count":len(upcoming),
-                    "sample_fixtures":[{"id":obj(x).get("id"),"home":obj(obj(x).get("homeTeam")).get("name"),
-                      "away":obj(obj(x).get("awayTeam")).get("name"),"kickoff_utc":x.isoformat()}
-                      for x,item in upcoming[:15] for x in [x[0]] ]})
+                    "sample_fixtures":[{"id":obj(item).get("id"),"home":obj(obj(item).get("homeTeam")).get("name"),
+                      "away":obj(obj(item).get("awayTeam")).get("name"),"kickoff_utc":dt.isoformat()}
+                      for dt,item in upcoming[:15]]})
               except Exception as e:
                   report["sources"]["football_data_org_all_competitions_next_48h"]={
                     "status":"PARSE_OR_REQUEST_ERROR","error_class":type(e).__name__}
