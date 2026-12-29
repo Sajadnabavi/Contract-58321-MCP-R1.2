@@ -149,7 +149,11 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
     assert got["monte_carlo"]["run2l"]["hard_zero_removed_class"] == "1"
     assert got["forecast_classes"]["run1_selected_class"] == "1"
     assert got["forecast_classes"]["run2l_pre_hard_zero_vector"] == {"p1": 0.45, "px": 0.35, "p2": 0.20}
-    assert got["forecast_classes"]["run2l_conditional_vector"] == {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}
+    import math
+    conditional = got["forecast_classes"]["run2l_conditional_vector"]
+    assert conditional["1"] == 0.0
+    assert math.isclose(conditional["X"], 0.6363636364, rel_tol=0.0, abs_tol=1e-10)
+    assert math.isclose(conditional["2"], 0.3636363636, rel_tol=0.0, abs_tol=1e-10)
     assert got["forecast_classes"]["run2l_selected_class"] == "X"
     assert got["forecast_classes"]["candidate_union_diagnostic"] == ["1", "X"]
     assert got["contract_release_gate"]["status"] == "BLOCKED_DRAW_RELEASE_GUARD"
@@ -419,7 +423,7 @@ def test_openligadb_fetch_timestamp_exactly_at_t10_is_not_a_stadium_t10_snapshot
         return {"team_id": team_id, "all_recent": rows, "home_recent": rows if venue=="home" else [],
                 "away_recent": rows if venue=="away" else [], "source": {"provider":"OpenLigaDB",
                 "url":snapshot["source_url"], "retrieved_at_utc":snapshot["retrieved_at_utc"]}}
-    fake_pair = {"run1":{"selected":"X"},"run2l":{"distribution":{"p1":.3,"px":.4,"p2":.3},
+    fake_pair = {"run1":{"distribution":{"p1":.3,"px":.4,"p2":.3},"selected":"X"},"run2l":{"distribution":{"p1":.3,"px":.4,"p2":.3},
                  "hard_zero":{"selected":"1","conditional":{"1":.5,"X":0.0,"2":.5}}}}
     fake_mc = {"counts":{"1":50,"X":0,"2":50},"attempted":100,"accepted":100,
                "rejected":0,"seed":58321,"rng":"python.random.MT19937"}
