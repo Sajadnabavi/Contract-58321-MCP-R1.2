@@ -19,7 +19,9 @@ BASE = "https://api.football-data.org/v4"
 
 
 class ProviderError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, retry_after_seconds: int | None = None):
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
 
 
 def _utc(value: str) -> datetime:
@@ -48,8 +50,15 @@ def _get(url: str, token: str, timeout: int = 20):
                 raise ProviderError("football-data.org returned an invalid matches envelope")
             return payload, retrieved_at
     except urllib.error.HTTPError as exc:
+        retry_after = None
+        if exc.code == 429:
+            try:
+                retry_after = max(1, int(exc.headers.get("Retry-After", "5")))
+            except (TypeError, ValueError, AttributeError):
+                retry_after = 10
         raise ProviderError(
-            f"football-data.org HTTP {exc.code}; check token, plan and rate limit"
+            f"football-data.org HTTP {exc.code}; check token, plan and rate limit",
+            retry_after_seconds=retry_after,
         ) from exc
     except urllib.error.URLError as exc:
         raise ProviderError(f"football-data.org network error: {exc.reason}") from exc
