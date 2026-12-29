@@ -77,7 +77,7 @@ def _stats(rows: list[dict[str, str]], side: str) -> dict[str, Any]:
 
 
 def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
-    totals: dict[str, list[float]] = {}
+    totals: dict[str, list[float]] = {label: [] for label in mapping}
     mapping = {
         "shots": "shots", "shots_on_target": "target", "corners": "corners",
         "fouls": "fouls", "possession_pct": "possession", "xg": "xg",
@@ -168,6 +168,10 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
                 or _norm(r.get("away", "")) == _norm(away_team)]
     h5, a5 = home_rows[:5], away_rows[:5]
     h10, a10 = home_all[:10], away_all[:10]
+    provider_row_counts = {}
+    for row in eligible:
+        provider = (row.get("source") or "UNKNOWN").strip().casefold()
+        provider_row_counts[provider] = provider_row_counts.get(provider, 0) + 1
     source_id = f"open-matchday:{competition_folder}:{season_code}:{payload_sha256[:16]}"
     home_form = _summarize_team(
         h10, home_team, competition_folder=competition_folder,
@@ -239,7 +243,9 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
                            "retrieved_at_utc": retrieved, "payload_sha256": payload_sha256,
                            "http_status": response.status_code,
                            "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
-                           "source_row_count": len(rows), "eligible_pre_kickoff_row_count": len(eligible)}],
+                           "source_row_count": len(rows), "eligible_pre_kickoff_row_count": len(eligible),
+                           "underlying_provider_row_counts": provider_row_counts,
+                           "provider_semantics": "winning_provider_label_per_row; not field-level provenance or independent copies"}],
     }
 
 
