@@ -244,7 +244,12 @@ jobs:
               exact = [x for x in team_names if x.casefold() == target.casefold()]
               if exact:
                   return exact[0], "EXACT"
-              key = "mainz" if "mainz" in target.casefold() else target.casefold()
+              if "mainz" in target.casefold():
+                  key = "mainz"
+              elif "dortmund" in target.casefold():
+                  key = "dortmund"
+              else:
+                  key = target.casefold()
               variants = [x for x in team_names if key in x.casefold()]
               return (variants[0],"UNIQUE_PROVIDER_VARIANT") if len(variants)==1 else (None,"UNKNOWN_OR_AMBIGUOUS")
           home_name,home_resolution = resolve_team(TARGET["home_team"])
@@ -311,7 +316,12 @@ jobs:
               x=found[0]
               return {k:x.get(k) for k in ("team","position","played","won","drawn","lost","goals_for","goals_against","last_5_form","avg_goals_scored","avg_goals_conceded","updated_at")}
 
+          team_name_candidates = sorted(
+              x for x in team_names
+              if "mainz" in x.casefold() or "dortmund" in x.casefold()
+          )
           report["fixture_evidence"] = {
+              "team_name_candidates": team_name_candidates,
               "team_alias_resolution": {
                   "home": {"input":TARGET["home_team"],"provider_name":home_name,"status":home_resolution},
                   "away": {"input":TARGET["away_team"],"provider_name":away_name,"status":away_resolution}
