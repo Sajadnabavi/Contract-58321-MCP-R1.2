@@ -24,6 +24,7 @@ from contract58321_amd292_guards import late_draw_behavior_audit
 from contract58321_amd305_historical_xg import collect_historical_xg_windows
 from contract58321_football_data_live import collect_football_data_independent_windows
 from contract58321_open_matchday import collect_open_matchday_independent_runs
+from contract58321_strength_context import reconcile_strength_context
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -580,6 +581,14 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     run2l_pre_hard_zero = pair["run2l"]["distribution"]
     run2l_conditional = pair["run2l"]["hard_zero"]["conditional"]
     run2l_selected_class = pair["run2l"]["hard_zero"]["selected"]
+    # AMD334: audit independent strength/context before team-win authorization.
+    # This gate is audit-only and never mutates goal rates or probabilities.
+    amd334_strength_context = reconcile_strength_context(
+        run1_home=h1, run1_away=a1,
+        run2l_home=h2, run2l_away=a2,
+        run1_selected=frozen_run1_class,
+        run2l_selected=run2l_selected_class,
+    )
     double_chance_union = list(dict.fromkeys([frozen_run1_class, run2l_selected_class]))
 
     # AMD292: a high draw mass must not be discarded in favour of a team win
@@ -696,7 +705,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "double_chance_union": double_chance_union,
             "selection_basis": "Run1 full-space 1/X/2 maximum; Run2-L independent full-space vector then frozen Run1 Hard-Zero then maximum retained conditional class",
             "amd292_late_draw_behavior": amd292_late_draw_behavior,
-            "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_LATE_DRAW_AND_LEAD_CONTROL_EVIDENCE",
+            "amd334_strength_context": amd334_strength_context,
+            "secondary_selection_authorization": "BLOCKED_MISSING_VERIFIED_STRENGTH_CONTEXT_AND_LATE_DRAW_EVIDENCE",
             "authorization": "DIAGNOSTIC_ONLY_NOT_FULL_CONTRACT_EXECUTION",
         },
         "contract_release_gate": {
@@ -704,6 +714,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "blocking_reasons": [
                 "AMD257 is a results-only Poisson baseline, not the AMD263 sequential four-engine server-consumption pipeline",
                 "player roles/minutes/availability and tactical/event features are not fully reconstructed and consumed",
+                "AMD334 strength/context reconciliation is blocked: opponent-quality-adjusted form, validated baseline strength, and validated home advantage are unavailable",
                 "independent Run1 and Run2-L acquisition/analysis/server consumption is not proven by this baseline",
                 "exact stadium-local T-10 and 90-minutes-plus-stoppage scope are not established by this results-only provider path",
             ],
@@ -715,6 +726,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "coach_regime_tactics_and_substitutions": "UNKNOWN",
             "set_pieces_and_event_chains": "UNKNOWN",
             "opponent_quality_adjustment": "UNKNOWN",
+            "validated_baseline_or_season_strength": "UNKNOWN",
+            "validated_home_advantage_coefficient": "UNKNOWN",
             "exact_stadium_t10_capture": "NOT_CAPTURED",
             "t10_capture_gate": t10_capture_status,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
