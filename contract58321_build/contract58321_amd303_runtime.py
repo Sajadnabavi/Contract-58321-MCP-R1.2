@@ -1,6 +1,7 @@
 """AMD303 runtime consumers for independently validated xG registries."""
 from __future__ import annotations
-import math
+import math, json, hashlib
+from datetime import datetime, timezone
 from typing import Any, Mapping, Sequence
 
 from contract58321_xg_training import RUN_SCOPES, FEATURES, XGTrainingError
@@ -18,11 +19,66 @@ def predict_xg_rates(registry: Sequence[Mapping[str, Any]], run_id: str,
         raise XGTrainingError("cross-run coefficient contamination")
     if any(r.get("registry_status") != "VALIDATED_HOLDOUT" for r in registry):
         raise XGTrainingError("coefficient rows are not marked as holdout-validated")
+    def digest(value):
+        return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),default=str,allow_nan=False).encode()).hexdigest()
     validations = {r.get("validation_id") for r in registry}
     models = {r.get("model_id") for r in registry}
     if len(validations) != 1 or None in validations or len(models) != 2 or None in models:
         raise XGTrainingError("registry must contain exactly two independently identified target models")
     expected_scopes = RUN_SCOPES[run_id]
+    required_proof=("model_sha256","ridge","training_n","holdout_n","training_match_ids",
+        "holdout_match_ids","training_start_utc","training_end_utc","holdout_start_utc",
+        "holdout_end_utc","data_fingerprint","source_fingerprint","source_record_ids",
+        "baseline_brier","model_brier","baseline_logloss","model_logloss")
+    for target in ("HOME","AWAY"):
+        target_rows=[x for x in registry if x.get("target")==target]
+        if not target_rows or any(any(k not in x for k in required_proof) for x in target_rows):
+            raise XGTrainingError(f"{target}: missing verifiable chronological holdout proof")
+        proof={k:target_rows[0][k] for k in required_proof}
+        if any(any(x.get(k)!=v for k,v in proof.items()) for x in target_rows):
+            raise XGTrainingError(f"{target}: inconsistent validation proof across coefficient rows")
+        if (not isinstance(proof["training_n"],int) or proof["training_n"]<200 or
+            not isinstance(proof["holdout_n"],int) or proof["holdout_n"]<100):
+            raise XGTrainingError(f"{target}: registry does not meet minimum 200/100 train/holdout")
+        train_ids=proof["training_match_ids"]; holdout_ids=proof["holdout_match_ids"]
+        source_ids=proof["source_record_ids"]
+        if (not isinstance(train_ids,list) or len(train_ids)!=proof["training_n"] or len(set(train_ids))!=len(train_ids)
+            or not isinstance(holdout_ids,list) or len(holdout_ids)!=proof["holdout_n"] or len(set(holdout_ids))!=len(holdout_ids)
+            or set(train_ids)&set(holdout_ids)):
+            raise XGTrainingError(f"{target}: invalid chronological train/holdout identity lists")
+        if not isinstance(source_ids,list) or len(source_ids)!=proof["training_n"]+proof["holdout_n"] or any(not str(x) for x in source_ids):
+            raise XGTrainingError(f"{target}: missing source record lineage")
+        try:
+            ts=[datetime.fromisoformat(proof[k].replace("Z","+00:00")).astimezone(timezone.utc)
+                for k in ("training_start_utc","training_end_utc","holdout_start_utc","holdout_end_utc")]
+        except Exception as exc:
+            raise XGTrainingError("invalid chronological proof timestamps") from exc
+        if not (ts[0]<=ts[1]<ts[2]<=ts[3]):
+            raise XGTrainingError(f"{target}: training and holdout windows are not chronological")
+        metrics=[float(proof[k]) for k in ("baseline_brier","model_brier","baseline_logloss","model_logloss")]
+        if not all(math.isfinite(x) and x>=0 for x in metrics) or not (metrics[1]<metrics[0] and metrics[3]<metrics[2]):
+            raise XGTrainingError(f"{target}: holdout does not beat both baseline metrics")
+        if digest(train_ids+holdout_ids)!=proof["data_fingerprint"] or digest(source_ids)!=proof["source_fingerprint"]:
+            raise XGTrainingError(f"{target}: data/source fingerprint mismatch")
+        by={(x.get("scope"),x.get("feature")):x for x in target_rows}
+        expected={(scope,feature) for scope in expected_scopes for feature in FEATURES}|{("GLOBAL","__INTERCEPT__")}
+        if set(by)!=expected:
+            raise XGTrainingError(f"{target}: incomplete registry for model hash verification")
+        names=[(scope,feature) for scope in expected_scopes for feature in FEATURES]
+        means=[float(by[(scope,feature)]["center"]) for scope,feature in names]
+        scales=[float(by[(scope,feature)]["scale"]) for scope,feature in names]
+        beta=[float(by[("GLOBAL","__INTERCEPT__")]["coefficient"])]+[float(by[(scope,feature)]["coefficient"]) for scope,feature in names]
+        ridge=float(proof["ridge"])
+        model_hash=digest({"names":names,"means":means,"scales":scales,"beta":beta,"ridge":ridge})
+        if model_hash!=proof["model_sha256"] or "AMD303-XG-"+model_hash[:16] not in {x.get("model_id") for x in target_rows}:
+            raise XGTrainingError(f"{target}: coefficient payload does not match fitted model identity")
+    proof0=next(x for x in registry if x.get("target")=="HOME")
+    expected_validation=digest({"run":run_id,"train":proof0["training_match_ids"],
+        "holdout":proof0["holdout_match_ids"],
+        "model":[proof0["model_brier"],proof0["model_logloss"]],
+        "baseline":[proof0["baseline_brier"],proof0["baseline_logloss"]]})
+    if expected_validation not in validations:
+        raise XGTrainingError("validation ID does not match chronological holdout proof")
     output = {}
     target_model_ids = {}
     for target, features in (("HOME", home_features), ("AWAY", away_features)):
