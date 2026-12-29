@@ -119,7 +119,7 @@ def test_openligadb_is_consumed_by_run1_and_run2l_before_cutoff():
         return form(team_id, "home" if team_id == 10 else "away")
 
     fake_pair = {
-        "run1": {"selected": "1"},
+        "run1": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "selected": "1"},
         "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20},
                   "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}
     }
@@ -214,7 +214,7 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
                 "away_recent": rows if team_id == 20 else [],
                 "source": {"provider": "OpenLigaDB", "url": snap["source_url"],
                            "retrieved_at_utc": snap["retrieved_at_utc"]}}
-    fake_pair = {"run1": {"selected": "1"}, "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}}
+    fake_pair = {"run1": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "selected": "1"}, "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}}
     fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
@@ -275,7 +275,7 @@ def test_historical_calibration_fetch_runs_after_direct_samples_and_does_not_rep
                 "seasons_acquired": [2026, 2025]}
 
     fake_pair = {
-        "run1": {"selected": "1"},
+        "run1": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "selected": "1"},
         "run2l": {"distribution": {"p1": .45, "px": .35, "p2": .20},
                   "hard_zero": {"selected": "X",
                                 "conditional": {"1": 0.0, "X": .6363636364, "2": .3636363636}}},
@@ -357,7 +357,7 @@ def test_football_data_provider_returns_explicit_partial_status_without_unbound_
                 "away_recent": selected if team_id == 20 else [],
                 "source": {"source_id": f"fd-{team_id}", "url": f"https://api.football-data.org/v4/teams/{team_id}/matches",
                            "retrieved_at": retrieved}}
-    fake_pair = {"run1": {"selected": "1"}, "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}}
+    fake_pair = {"run1": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "selected": "1"}, "run2l": {"distribution": {"p1": 0.45, "px": 0.35, "p2": 0.20}, "hard_zero": {"selected": "X", "conditional": {"1": 0.0, "X": 0.6363636364, "2": 0.3636363636}}}}
     fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
