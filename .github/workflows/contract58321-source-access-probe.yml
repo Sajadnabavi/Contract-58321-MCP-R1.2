@@ -57,7 +57,7 @@ jobs:
 
           try:
               sb=get("statsbomb_competitions","https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json")
-              sb_rows=[obj(x) for x in sb if isinstance(sb,list) and isinstance(x,dict)]
+              sb_rows=[obj(x) for x in sb if isinstance(x,dict)] if isinstance(sb,list) else []
               if sb_rows:
                   report["sources"]["statsbomb_competitions"]["competition_season_rows"]=len(sb_rows)
                   b=[x for x in sb_rows if x.get("competition_name")=="1. Bundesliga" and x.get("season_name")=="2023/2024"]
@@ -70,7 +70,7 @@ jobs:
 
           try:
               of=get("openfootball_epl_2026_27","https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json")
-              rows=[obj(x) for x in obj(of).get("matches",[]) if isinstance(x,dict)]
+              raw_rows=obj(of).get("matches",[])\n    rows=[obj(x) for x in raw_rows if isinstance(x,dict)] if isinstance(raw_rows,list) else []
               played=[x for x in rows if isinstance(obj(x.get("score")).get("ft"),list) and len(obj(x.get("score")).get("ft"))==2]
               latest=max((x.get("date","") for x in played),default=None)
               age=(date.today()-date.fromisoformat(latest)).days if latest else None
@@ -80,7 +80,7 @@ jobs:
 
           try:
               ol=get("openligadb_bundesliga_2026","https://api.openligadb.de/getmatchdata/bl1/2026")
-              ol_rows=[obj(x) for x in ol if isinstance(ol,list) and isinstance(x,dict)]
+              ol_rows=[obj(x) for x in ol if isinstance(x,dict)] if isinstance(ol,list) else []
               if isinstance(ol,list):
                   report["sources"]["openligadb_bundesliga_2026"]["match_rows"]=len(ol_rows)
                   report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
