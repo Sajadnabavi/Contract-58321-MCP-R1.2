@@ -97,3 +97,11 @@ def test_open_matchday_never_uses_undocumented_xg_as_validated_feature():
     assert stats["shots"]["mean"] == 10
     assert stats["xg"]["mean"] == 1.25
     assert stats["xg"]["status"] == "RAW_DIAGNOSTIC_ONLY_SCHEMA_OR_FIELD_PROVENANCE_UNVERIFIED_NOT_CONSUMED"
+
+
+
+def test_cup_and_uefa_competitions_are_excluded_without_90_minute_proof():
+    assert adapter._competition_has_extra_time_risk("UEFA_1_champions-league")
+    assert adapter._competition_has_extra_time_risk("ENG_1_fa-cup")
+    assert adapter._competition_has_extra_time_risk("GER_1_dfb-pokal")
+    assert not adapter._competition_has_extra_time_risk("GER_1_bundesliga")
