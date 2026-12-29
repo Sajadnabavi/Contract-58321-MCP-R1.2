@@ -22,6 +22,7 @@ from contract58321_historical_training import normalize_openligadb_matches, buil
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 from contract58321_amd292_guards import late_draw_behavior_audit
 from contract58321_amd305_historical_xg import collect_historical_xg_windows
+from contract58321_football_data_live import collect_football_data_independent_windows
 from contract58321_open_matchday import collect_open_matchday_independent_runs
 
 
@@ -904,6 +905,31 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     except Exception as exc:
         # Optional source failure cannot stop the native baseline.
         result["amd324_open_matchday"] = {
+            "status": "SOURCE_OR_COLLECTOR_FAILURE",
+            "error_type": type(exc).__name__,
+            "reason": str(exc)[:300],
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+        }
+    # AMD325: optional independent football-data.org results source.
+    # Four requests are reacquired independently; no probabilities are changed.
+    try:
+        amd325 = collect_football_data_independent_windows(
+            home_team_name=resolved["home_team"]["name"],
+            away_team_name=resolved["away_team"]["name"],
+            league_shortcut=league_shortcut,
+            season_start_year=int(season),
+            kickoff_utc=kickoff_utc,
+        )
+        result["amd325_football_data"] = {
+            "status": amd325.get("status", "UNKNOWN_COLLECTOR_STATUS"),
+            "collector_result": amd325,
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+        }
+    except Exception as exc:
+        # A provider exception must not stop the native baseline or other sources.
+        result["amd325_football_data"] = {
             "status": "SOURCE_OR_COLLECTOR_FAILURE",
             "error_type": type(exc).__name__,
             "reason": str(exc)[:300],
