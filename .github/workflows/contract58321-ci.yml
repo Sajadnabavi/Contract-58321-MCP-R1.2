@@ -71,7 +71,8 @@ jobs:
                       try: payload=json.loads(raw)
                       except Exception: payload=None
                       report["sources"][name]={"status":f"HTTP_{r.status}","bytes":len(raw),
-                        "sha256":hashlib.sha256(raw).hexdigest(),"content_type":r.headers.get("Content-Type"),\n                "retrieved_at_utc":datetime.now(timezone.utc).isoformat()}
+                        "sha256":hashlib.sha256(raw).hexdigest(),"content_type":r.headers.get("Content-Type"),
+                        "retrieved_at_utc":datetime.now(timezone.utc).isoformat()}
                       return payload
               except urllib.error.HTTPError as e:
                   raw=e.read(1200)
