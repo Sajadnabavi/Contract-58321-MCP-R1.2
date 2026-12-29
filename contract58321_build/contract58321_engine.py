@@ -15,7 +15,8 @@ from contract58321_runtime import EventModel, execute_event_run2l, select_run1_c
 from contract58321_stateful import MatchConfig, run_stateful_mc, run2l_three_class_then_hard_zero
 from contract58321_goalkeeper import (
     GoalkeeperRun, GoalkeeperEvidenceError, validate_independent_runs,
-    apply_goalkeeper_to_goal_rates, apply_goalkeeper_to_stateful, goalkeeper_audit,
+    apply_goalkeeper_to_goal_rates, apply_goalkeeper_to_event_model,
+    apply_goalkeeper_to_stateful, goalkeeper_audit,
 )
 
 
@@ -141,6 +142,8 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
             native_run2l = apply_goalkeeper_to_goal_rates(native_run2l, goalkeeper_run2l)
             pathway_run1 = apply_goalkeeper_to_goal_rates(pathway_run1, goalkeeper_run1)
             pathway_run2l = apply_goalkeeper_to_goal_rates(pathway_run2l, goalkeeper_run2l)
+            event_run1 = apply_goalkeeper_to_event_model(event_run1, goalkeeper_run1)
+            event_run2l = apply_goalkeeper_to_event_model(event_run2l, goalkeeper_run2l)
             stateful_run1 = apply_goalkeeper_to_stateful(stateful_run1, goalkeeper_run1)
             stateful_run2l = apply_goalkeeper_to_stateful(stateful_run2l, goalkeeper_run2l)
         except GoalkeeperEvidenceError as exc:
