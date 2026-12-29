@@ -142,3 +142,21 @@ Do not promote this bridge to production based on unit tests, synthetic smoke te
 - Health now explicitly reports that AMD263's dual-run orchestrator module is present but is not registered as a callable MCP tool; the deployed bridge's automated forecast route remains AMD257 results-only. It also distinguishes payload hash/evidence-ID binding from a qualified raw-data-to-parameter derivation pipeline.
 - The latest code commits trigger GitHub CI and Render auto-deploy. Do not treat this release as accepted until the resulting CI passes and the new deployment is live.
 - Full four-engine real-fixture execution, exact stadium T-10 capture, qualified raw-to-feature lineage, chronological calibration, and durable operational monitoring remain unaccepted gates.
+
+
+## AMD324 — independent Open-Matchday source acquisition (additive, 2026-12-29)
+
+- The normal named-fixture prediction path now invokes the keyless Open-Matchday adapter after the existing AMD305 StatsBomb collection.
+- Open-Matchday competition folders are resolved from its live `LEAGUE_INDEX.md`; Run1 and Run2-L independently reacquire the index and results CSV in separate requests and receive distinct acquisition IDs.
+- Run1 preserves each team's recent all-venue result rows; Run2-L separately preserves home-team home-only and away-team away-only rows. Shared immutable match IDs are audited and windows are never blended.
+- Each aggregate row retains its winning upstream provider label (`openligadb`, `fixturedl`, `espn`, `fd.co.uk`, or `soccerway`). These labels are not counted as five separate observations, and the aggregate does not establish field-level provenance for every statistic.
+- Missing fields remain UNKNOWN. The adapter only derives documented results/statistics; undocumented advanced fields (including xG/xGOT) are retained as unvalidated/NOT_CONSUMED and cannot enter model training.
+- Same-day historical rows are excluded because the upstream time convention is not exact UTC. The CSV's daily refresh claim is not an individual result-publication timestamp; `available_at_utc` remains null and chronological xG training remains blocked.
+- Open-Matchday is free for informational/research non-commercial use per its upstream README; respect the upstream terms. No paid API or service is required.
+- The adapter is diagnostic only: it does not alter 1/X/2 probabilities, draw calibration, four-engine coefficients or forecast authorization. A source outage is isolated from the native results-only baseline.
+
+## AMD324 — correction to AMD305 availability semantics
+
+- GitHub commit metadata for StatsBomb event files is stored only as `event_commit_metadata_timestamp_utc`; it is never labelled as xG availability or server-side publication time.
+- `xg_available_at_utc` and `published_at_utc` remain null unless a separately trusted publication timestamp is proven.
+- The AMD305 regression test now enforces this fail-closed behavior.
