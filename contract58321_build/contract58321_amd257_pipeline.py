@@ -777,13 +777,20 @@ def run_pipeline(*args, **kwargs):
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
                           mc_samples: int = 1_000_000,
-                          allow_partial_non_t10: bool = True) -> dict[str, Any]:
+                          allow_partial_non_t10: bool = True,
+                          stadium_timezone_proof: dict[str, Any] | None = None) -> dict[str, Any]:
     """Resolve names and execute AMD257 from one provenance-preserving snapshot."""
     # Resolve from the direct current-season source first. If that connection
     # fails, attempt historical/cache acquisition before declaring identity unknown.
     try:
         snapshot = dict(fetch_league_matches(league_shortcut, season))
         snapshot.setdefault("season", season)
+        snapshot["run_id"] = "FIXTURE_RESOLUTION"
+        snapshot["acquisition_status"] = "FIXTURE_RESOLUTION_HTTP"
+        snapshot["acquisition_id"] = (
+            f"FIXTURE_RESOLUTION:{snapshot.get('retrieved_at_utc')}:"
+            f"{str(snapshot.get('payload_sha256') or '')[:16]}"
+        )
         name_resolution_acquisition = {"status": "DIRECT_CURRENT_SEASON", "failures": []}
     except Exception as primary_error:
         try:
@@ -833,6 +840,9 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         snapshot["matches"] = merged_matches
         snapshot["source_url"] = "MULTI_SEASON_HISTORICAL_RESOLUTION"
         snapshot["retrieved_at_utc"] = max(x["retrieved_at_utc"] for x in fallback_rows)
+        snapshot["run_id"] = "FIXTURE_RESOLUTION"
+        snapshot["acquisition_status"] = "HISTORICAL_RESOLUTION_FALLBACK"
+        snapshot["acquisition_id"] = f"HISTORICAL_RESOLUTION:{snapshot['retrieved_at_utc']}"
         name_resolution_acquisition = {
             "status": "HISTORICAL_FALLBACK_AFTER_DIRECT_FAILURE",
             "primary_failure": f"{type(primary_error).__name__}: {primary_error}",
@@ -873,12 +883,18 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                 "in the selected league-season snapshot"
             )
         fixture = matching[0]
+    if stadium_timezone_proof is None:
+        stadium_timezone_proof = collect_official_stadium_t10_proof(
+            resolved["home_team"]["name"], resolved["away_team"]["name"],
+            kickoff_utc, league_shortcut=league_shortcut
+        )
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
         season=season, snapshot_override=snapshot,
         historical_training_fetch=True,
-        allow_partial_non_t10=allow_partial_non_t10)
+        allow_partial_non_t10=allow_partial_non_t10,
+        stadium_timezone_proof=stadium_timezone_proof)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]
     result["fixture"]["away_team_name"] = resolved["away_team"]["name"]
     if fixture is not None:
@@ -887,6 +903,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         result["fixture"]["stadium_timezone_id"] = fixture.get("timezone_id")
     result["team_name_resolution"] = resolved
     result["name_resolution_acquisition"] = name_resolution_acquisition
+    result["stadium_timezone_proof"] = stadium_timezone_proof
     # AMD323: collect independent StatsBomb Run1/Run2-L evidence during the
     # normal named-fixture prediction path. This is diagnostic evidence only:
     # AMD305 has no validated four-engine numeric consumer and cannot alter picks.
