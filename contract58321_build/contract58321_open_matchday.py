@@ -265,6 +265,12 @@ def _norm_competition(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
 
 
+def _competition_has_extra_time_risk(folder: str) -> bool:
+    slug = folder.casefold()
+    risky_tokens = ("cup", "copa", "coppa", "pokal", "knockout", "playoff")
+    return slug.startswith("uefa_") or any(token in slug for token in risky_tokens)
+
+
 def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
     wanted = _norm_competition(competition_name)
     matches = []
@@ -355,6 +361,24 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
             index_hash = hashlib.sha256(index_raw).hexdigest()
             index_retrieved = datetime.now(timezone.utc).isoformat()
         folder = _resolve_competition_folder(index_text, competition_name)
+        if _competition_has_extra_time_risk(folder):
+            acquisition_id = f"open-matchday:{run_id}:scope-excluded:{index_hash[:16]}"
+            runs[run_id] = {
+                "status": "UNSUPPORTED_COMPETITION_DURATION_SCOPE",
+                "run_id": run_id, "acquisition_id": acquisition_id,
+                "competition_name_resolved": competition_name, "competition_folder": folder,
+                "source_ledger": [{
+                    "provider": "Open-Matchday",
+                    "source_id": f"open-matchday:{run_id}:league-index:{index_hash[:16]}",
+                    "acquisition_id": acquisition_id, "run_id": run_id,
+                    "url": LEAGUE_INDEX_URL, "retrieved_at_utc": index_retrieved,
+                    "payload_sha256": index_hash,
+                    "evidence_class": "REAL_PUBLIC_SOURCE_RESPONSE",
+                }],
+                "reason": "Cup/UEFA/knockout competitions may include extra time; 90-minute-only scope is not proven.",
+            }
+            acquisition_ids[run_id] = acquisition_id
+            continue
         result = acquire_open_matchday_features(
             competition_folder=folder, season_code=season_code,
             home_team=home_team, away_team=away_team,
@@ -392,7 +416,7 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
         "source_ledger": ledger,
         "independence_audit": {
             "separate_catalogue_requests": True,
-            "separate_results_csv_requests": True,
+            "separate_results_csv_requests": all(bool(r.get("payload_sha256")) for r in runs.values()),
             "separate_acquisition_ids": acquisition_ids["RUN1"] != acquisition_ids["RUN2L"],
             "acquisition_ids": acquisition_ids,
             "run1_run2l_same_payload_hash": run1.get("payload_sha256") == run2.get("payload_sha256"),
