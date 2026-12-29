@@ -278,6 +278,7 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
             ledger.append({"source_id": result_source_id, "provider": PROVIDER,
                            "url": result_proof.get("proof_url"),
                            "published_at_utc": result_proof.get("available_at_utc"),
+                           "commit_metadata_timestamp_utc": result_proof.get("commit_metadata_timestamp_utc"),
                            "publication_status": result_proof.get("status"),
                            "proof_commit": result_proof.get("proof_commit"),
                            "target_score": result_proof.get("score")})
@@ -354,7 +355,7 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         "limitations": [
             "StatsBomb Open Data covers selected competitions/seasons, not all football.",
             "The public match index supplies date-only precision; same-day matches are excluded.",
-            "AMD306 proves result-label availability only when the exact score exists in the earliest complete revision of the season match-index file. This does not establish exact kickoff UTC; date-only rows remain ineligible for chronological xG training.",
+            "AMD306 audits whether the exact score exists in the earliest complete season match-index revision. Git commit metadata time is not a server-side publication timestamp, so available_at_utc remains UNKNOWN. Exact kickoff UTC is also unproven; these rows remain ineligible for chronological xG training.",
             "Shot xG is UNKNOWN when the provider omits any shot xG value; missing values are never zero-filled.",
             "This collector does not itself construct or execute any of the four prediction engines.",
         ],
