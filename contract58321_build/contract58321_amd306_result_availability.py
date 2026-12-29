@@ -1,9 +1,8 @@
 """AMD306: conservative publication-time proof for historical match results.
 
-A timestamp is emitted only when the earliest complete public GitHub path history
-already contains the exact final score for the requested match. The proof is
-deliberately conservative: if the first version does not contain that score, or
-history is incomplete, availability stays UNKNOWN. Retrieval time is never used.
+The earliest complete GitHub path revision is inspected for the exact final score.
+Git commit metadata dates are NOT server-side publication timestamps, so this
+module never emits available_at_utc. Retrieval time is never substituted.
 """
 from __future__ import annotations
 
@@ -130,13 +129,14 @@ def verify_match_result_availability(
                     "status": "UNKNOWN_FINAL_SCORE_NOT_PROVEN_IN_OLDEST_REVISION",
                     "proof_url": snapshot_url, "proof_commit": commit_sha}
         return {
-            "available_at_utc": published.isoformat(),
-            "status": "VERIFIED_EXACT_SCORE_PRESENT_IN_EARLIEST_PATH_REVISION",
+            "available_at_utc": None,
+            "commit_metadata_timestamp_utc": published.isoformat(),
+            "status": "RESULT_PRESENT_IN_EARLIEST_PATH_REVISION_BUT_PUBLICATION_TIME_UNKNOWN",
             "proof_url": snapshot_url,
             "history_url": history_url,
             "proof_commit": commit_sha,
             "score": {"home": home, "away": away},
-            "semantics": "EARLIEST_COMPLETE_PATH_REVISION_CONTAINS_EXACT_CURRENT_SCORE; DOES_NOT_PROVE_KICKOFF_UTC",
+            "semantics": "EXACT_SCORE_PRESENT_IN_EARLIEST_COMPLETE_PATH_REVISION; GIT_COMMIT_DATE_IS_NOT_SERVER_PUBLICATION_TIME; TRAINING_AVAILABILITY_REMAINS_UNKNOWN",
         }
     except (httpx.TimeoutException, httpx.TransportError, ValueError, TypeError, KeyError) as exc:
         return {"available_at_utc": None, "status": "UNKNOWN_PUBLICATION_PROOF_UNAVAILABLE",
