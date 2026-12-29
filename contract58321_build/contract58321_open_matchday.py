@@ -272,7 +272,16 @@ def _competition_has_extra_time_risk(folder: str) -> bool:
 
 
 def _resolve_competition_folder(index_text: str, competition_name: str) -> str:
-    wanted = _norm_competition(competition_name)
+    aliases = {
+        "1 bundesliga": "bundesliga", "german bundesliga": "bundesliga",
+        "deutsche bundesliga": "bundesliga",
+        "english premier league": "premier league",
+        "spanish laliga": "la liga", "italian serie a": "serie a",
+        "french ligue 1": "ligue 1", "dutch eredivisie": "eredivisie",
+        "portuguese primeira liga": "primeira liga",
+    }
+    wanted_raw = _norm_competition(competition_name)
+    wanted = aliases.get(wanted_raw, wanted_raw)
     matches = []
     for line in index_text.splitlines():
         stripped = line.strip()
