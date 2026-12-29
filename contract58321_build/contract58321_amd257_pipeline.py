@@ -230,6 +230,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         raise ValueError("kickoff_utc must be timezone-aware")
     kickoff = kickoff.astimezone(timezone.utc)
     cutoff = kickoff.timestamp() - 600
+    t10_capture_manifest = {"status": "NOT_CAPTURED_PARTIAL_PRE_T10", "reason": "provider or proof not eligible"}
     historical_fallback_attempted = historical_bundle_override is not None
     training_bundle = None
     training_snapshots = []
@@ -368,6 +369,18 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         home_run2l = team_form(r2h_snapshot, home_team_id, kickoff.isoformat()) if r2h_snapshot else _empty_form(home_team_id)
         away_run2l = team_form(r2a_snapshot, away_team_id, kickoff.isoformat()) if r2a_snapshot else _empty_form(away_team_id)
         independent_snapshots = [r1h_snapshot, r1a_snapshot, r2h_snapshot, r2a_snapshot]
+        t10_snapshot_candidates = ([snapshot] if snapshot is not None else []) + [
+            item for item in independent_snapshots if item is not None
+        ]
+        t10_capture_manifest = validate_t10_capture_manifest(
+            stadium_timezone_proof, kickoff, t10_snapshot_candidates
+        )
+        t10_capture_status = t10_capture_manifest.get("status", "NOT_CAPTURED_PARTIAL_PRE_T10")
+        if not allow_partial_non_t10 and t10_capture_status != "VERIFIED_PRE_T10":
+            raise ProviderError(
+                "strict stadium-local T-10 gate blocked: "
+                + str(t10_capture_manifest.get("reason", "official proof or immutable snapshots unavailable"))
+            )
         for item in independent_snapshots:
             if item is not None and item.get("source_url") and item.get("retrieved_at_utc"):
                 historical_snapshots.append(item)
