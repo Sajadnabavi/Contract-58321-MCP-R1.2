@@ -11,17 +11,15 @@ def make_rows(start, n, prefix, *, confident=False):
     rows = []
     base = datetime.fromisoformat(start.replace("Z", "+00:00"))
     for i in range(n):
-        actual = ("1", "X", "2")[i % 3]
+        classes = ("1", "X", "2")
+        predicted = classes[i % 3]
         if confident:
-            # Intentionally overconfident, but still assign positive probability
-            # to all outcomes. The outcome cycle is balanced and chronological.
-            probs = {"1": 0.96, "X": 0.02, "2": 0.02}
-            probs[actual] = 0.96
-            for key in ("1", "X", "2"):
-                if key != actual:
-                    probs[key] = 0.02
+            # Predicted class is correct 60% of the time, but raw model reports 96%.
+            actual = predicted if i % 5 < 3 else classes[(i + 1) % 3]
+            probs = {key: (0.96 if key == predicted else 0.02) for key in classes}
         else:
-            probs = {"1": 0.60, "X": 0.20, "2": 0.20}
+            actual = predicted
+            probs = {"1": 0.20, "X": 0.20, "2": 0.20}
             probs[actual] = 0.60
         rows.append({
             "match_id": f"{prefix}-{i}",
