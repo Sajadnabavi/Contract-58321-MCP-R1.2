@@ -131,6 +131,8 @@ class EventModel:
     seed: int = 58321
     state_access_log_effects: Mapping[str, tuple[float, float]] = None
     interventions: tuple[TacticalIntervention, ...] = ()
+    # Explicit, independently sourced goalkeeper effects keyed by the opposing attack.
+    goalkeeper_log_rate_effects: Mapping[str, float] = None
 
     def validate(self):
         _dt(self.kickoff_utc)
@@ -146,6 +148,13 @@ class EventModel:
         for pair in self.state_access_log_effects.values():
             if len(pair) != 2 or not all(isfinite(v) for v in pair):
                 raise ValueError("state effects must be finite HOME/AWAY pairs")
+        if self.goalkeeper_log_rate_effects is not None:
+            if not isinstance(self.goalkeeper_log_rate_effects, Mapping):
+                raise ValueError("goalkeeper_log_rate_effects must be a mapping")
+            if set(self.goalkeeper_log_rate_effects) - set(TEAMS):
+                raise ValueError("goalkeeper effect keys must be HOME/AWAY attacking teams")
+            if any(not isfinite(v) for v in self.goalkeeper_log_rate_effects.values()):
+                raise ValueError("goalkeeper log-rate effects must be finite")
         seen = set()
         for i in self.interventions:
             i.validate(self.kickoff_utc, self.max_minute)
@@ -205,6 +214,9 @@ def simulate_event_pathway(model: EventModel) -> dict:
                 access_counts[team] += n
                 p_goal = min(0.95, max(0.0, prof.chance_quality.value *
                     prof.conversion_multiplier.value * conv_mult * (1.0 - opp_prevention)))
+                # The goalkeeper is a separate opponent-goal hazard modifier, not a team-defence feature.
+                if model.goalkeeper_log_rate_effects is not None and team in model.goalkeeper_log_rate_effects:
+                    p_goal = min(0.95, max(0.0, p_goal * exp(model.goalkeeper_log_rate_effects[team])))
                 for _chance in range(n):
                     if rng.random() < p_goal:
                         score[team] += 1; goal_times[team].append(minute)
@@ -233,6 +245,7 @@ def simulate_event_pathway(model: EventModel) -> dict:
     score_probs={k:v/model.simulations for k,v in sorted(score_counts.items())}
     payload={"kickoff":model.kickoff_utc,"home":_profile_dict(model.home),"away":_profile_dict(model.away),
              "interventions":[asdict(x) for x in model.interventions],"state":dict(model.state_access_log_effects),
+             "goalkeeper_log_rate_effects":model.goalkeeper_log_rate_effects,
              "seed":model.seed,"simulations":model.simulations}
     fingerprint=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
     return {"status":"EXECUTED_EVENT_PATHWAY_MC","scope":"ACCESS_TO_CHANCE_TO_CONVERSION_WITH_OPPONENT_PREVENTION",
