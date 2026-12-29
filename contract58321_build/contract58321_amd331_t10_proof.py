@@ -167,26 +167,34 @@ def validate_t10_capture_manifest(
     except Exception as exc:
         return {"status": "BLOCKED_INVALID_KICKOFF", "error_class": type(exc).__name__}
 
-    proof_ok = bool(
-        isinstance(proof, dict)
-        and proof.get("status") == "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA"
-        and proof.get("source_retrievals_before_t10") is True
-        and _parse_utc(proof.get("kickoff_utc")) == kickoff
-        and _parse_utc(proof.get("t10_utc")) == cutoff
-        and proof.get("timezone_id") == "Europe/Berlin"
-        and proof.get("timezone_abbreviation") == "CET"
-        and proof.get("stadium") == "SIGNAL IDUNA PARK"
-        and proof.get("stadium_city") == "Dortmund"
-        and isinstance(proof.get("source_sha256"), dict)
-        and all(re.fullmatch(r"[0-9a-f]{64}", str(v or "")) for v in proof["source_sha256"].values())
-    )
+    try:
+        proof_ok = bool(
+            isinstance(proof, dict)
+            and proof.get("status") == "VERIFIED_OFFICIAL_BVB_AND_BUNDESLIGA"
+            and proof.get("source_retrievals_before_t10") is True
+            and _parse_utc(proof.get("kickoff_utc")) == kickoff
+            and _parse_utc(proof.get("t10_utc")) == cutoff
+            and proof.get("timezone_id") == "Europe/Berlin"
+            and proof.get("timezone_abbreviation") == "CET"
+            and proof.get("stadium") == "SIGNAL IDUNA PARK"
+            and proof.get("stadium_city") == "Dortmund"
+            and isinstance(proof.get("source_sha256"), dict)
+            and all(re.fullmatch(r"[0-9a-f]{64}", str(v or "")) for v in proof["source_sha256"].values())
+        )
+    except Exception:
+        proof_ok = False
     if not proof_ok:
         return {"status": "BLOCKED_OFFICIAL_STADIUM_TIMEZONE_PROOF", "cutoff_utc": cutoff.isoformat()}
 
-    required_runs = {"RUN1_HOME", "RUN1_AWAY", "RUN2L_HOME", "RUN2L_AWAY"}
-    run_entries = [x for x in snapshots if x.get("run_id") in required_runs]
+    run_entries = [x for x in snapshots if x.get("run_id") in {"RUN1", "RUN2L"}]
     run_ids = [x.get("acquisition_id") for x in run_entries]
-    all_ids_unique = len(run_entries) == 4 and len(set(run_ids)) == 4 and all(run_ids)
+    run_counts = {run_id: sum(x.get("run_id") == run_id for x in run_entries) for run_id in ("RUN1", "RUN2L")}
+    all_ids_unique = (
+        len(run_entries) == 4
+        and run_counts == {"RUN1": 2, "RUN2L": 2}
+        and len(set(run_ids)) == 4
+        and all(run_ids)
+    )
     manifest = []
     for item in snapshots:
         retrieved = item.get("retrieved_at_utc")
