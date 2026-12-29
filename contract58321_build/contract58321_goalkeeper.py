@@ -7,7 +7,7 @@ metrics into zero or invents a coefficient from descriptive statistics.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from math import exp, isfinite
 from typing import Mapping, Optional
@@ -19,8 +19,20 @@ METRICS = (
     "save_rate", "one_v_one_save_rate", "rebound_control_rate",
     "cross_claim_rate", "high_claim_rate", "sweeper_actions",
     "errors_leading_to_shot", "errors_leading_to_goal",
-    "positioning_grade", "reaction_grade",
+    "positioning_grade", "reaction_grade", "penalties_faced", "penalties_saved",
+    "penalty_save_rate", "errors_leading_to_penalty", "crosses_faced",
+    "crosses_claimed", "rebound_chances_conceded", "one_v_one_faced",
+    "one_v_one_goals_conceded", "sweeper_actions_per90",
+    "defensive_organization_grade",
 )
+EFFECTS = (
+    "shot_stopping_logit_effect", "penalty_save_logit_effect",
+    "error_to_shot_per90", "error_to_goal_per90",
+    "goalkeeper_penalties_conceded_per90", "cross_claim_access_log_effect",
+    "sweeping_access_log_effect", "organization_access_log_effect",
+    "rebound_concession_per_chance",
+)
+
 RUNS = ("RUN1", "RUN2L")
 
 
@@ -55,6 +67,7 @@ class GoalkeeperProfile:
     published_asof: str
     uncertainty: float
     status: str = "VERIFIED"  # VERIFIED or ESTIMATED; UNKNOWN is not numerically consumable.
+    effects: Mapping[str, float] = field(default_factory=dict)
 
     def validate(self, kickoff_utc: str, t_minus_minutes: int = 10) -> None:
         if self.team not in ("HOME", "AWAY"):
@@ -80,6 +93,15 @@ class GoalkeeperProfile:
         unknown = set(self.metrics) - set(METRICS)
         if unknown:
             raise GoalkeeperEvidenceError(f"unsupported goalkeeper metrics: {sorted(unknown)}")
+        unknown_effects = set(self.effects) - set(EFFECTS)
+        if unknown_effects:
+            raise GoalkeeperEvidenceError(f"unsupported goalkeeper effects: {sorted(unknown_effects)}")
+        for key, value in self.effects.items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+                raise GoalkeeperEvidenceError(f"invalid numeric goalkeeper effect: {key}")
+            if key.endswith("_per90") or key == "rebound_concession_per_chance":
+                if value < 0:
+                    raise GoalkeeperEvidenceError(f"{key} must be >= 0")
         for key, value in self.metrics.items():
             if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value)):
                 raise GoalkeeperEvidenceError(f"invalid numeric goalkeeper metric: {key}")
@@ -152,6 +174,7 @@ def _effects(run: GoalkeeperRun) -> dict:
                 "log_rate_effect": float(keeper.opponent_goal_log_rate_effect),
                 "uncertainty": float(keeper.uncertainty),
                 "metrics": dict(keeper.metrics),
+                "effects": dict(keeper.effects),
                 "method": keeper.method,
             })
     return result
@@ -172,12 +195,14 @@ def apply_goalkeeper_to_event_model(model, run: GoalkeeperRun):
     """Attach independent keeper effects to the event engine's opponent conversion hazard."""
     from dataclasses import replace
     run.validate()
-    effects = dict(getattr(model, "goalkeeper_log_rate_effects", None) or {})
-    if run.home is not None:
-        effects["AWAY"] = run.home.opponent_goal_log_rate_effect
-    if run.away is not None:
-        effects["HOME"] = run.away.opponent_goal_log_rate_effect
-    return replace(model, goalkeeper_log_rate_effects=effects)
+    rate_effects = dict(getattr(model, "goalkeeper_log_rate_effects", None) or {})
+    event_effects = dict(getattr(model, "goalkeeper_event_effects", None) or {})
+    for keeper, opposing_attack in ((run.home, "AWAY"), (run.away, "HOME")):
+        if keeper is not None:
+            rate_effects[opposing_attack] = keeper.opponent_goal_log_rate_effect
+            event_effects[keeper.team] = dict(keeper.effects)
+    return replace(model, goalkeeper_log_rate_effects=rate_effects,
+                   goalkeeper_event_effects=event_effects)
 
 
 def apply_goalkeeper_to_stateful(config, run: GoalkeeperRun):
