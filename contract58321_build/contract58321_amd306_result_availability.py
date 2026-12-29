@@ -47,10 +47,10 @@ def verify_match_result_availability(
     expected_away_score: int,
     max_pages: int = 10,
 ) -> dict[str, Any]:
-    """Prove exact result availability from the earliest complete file revision.
+    """Audit exact-score presence in the earliest complete file revision.
 
-    This does NOT prove kickoff time. It proves only that the exact score was
-    already present in the earliest revision in the complete path history.
+    Git commit metadata is not a trusted server-side publication timestamp;
+    this function therefore never emits available_at_utc.
     """
     if any(isinstance(v, bool) or not isinstance(v, int) or v <= 0
            for v in (competition_id, season_id)):
