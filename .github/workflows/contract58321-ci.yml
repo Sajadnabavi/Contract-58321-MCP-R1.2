@@ -57,7 +57,7 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: |
           python - <<'PY'
-          import hashlib, json, os, urllib.error, urllib.request
+          import hashlib, json, os, time, urllib.error, urllib.request
           from datetime import date, datetime, timezone
           from pathlib import Path
           report={"contract":"58321","checked_at_utc":datetime.now(timezone.utc).isoformat(),
@@ -336,13 +336,21 @@ jobs:
                     ("run2l_home_home",home_id,"home_recent"),
                     ("run2l_away_away",away_id,"away_recent")]
                   for label,team_id,field in requests:
-                      try:
-                          acquired=fetch_team_matches(int(team_id),kickoff.isoformat(),token=fd)
-                          windows[label]=list(acquired.get(field) or [])[:5]
-                          sources[label]=acquired.get("source")
-                      except Exception as e:
+                      last_error=None
+                      for attempt in range(1,4):
+                          try:
+                              acquired=fetch_team_matches(int(team_id),kickoff.isoformat(),token=fd)
+                              windows[label]=list(acquired.get(field) or [])[:5]
+                              sources[label]={"attempt":attempt,**(acquired.get("source") or {})}
+                              last_error=None
+                              break
+                          except Exception as e:
+                              last_error=e
+                              if attempt<3: time.sleep(2*attempt)
+                      if last_error is not None:
                           windows[label]=[]
-                          sources[label]={"status":"UNAVAILABLE","error_class":type(e).__name__}
+                          sources[label]={"status":"UNAVAILABLE","attempts":3,
+                            "error_class":type(last_error).__name__,"reason":str(last_error)[:240]}
                   report["sources"]["football_data_org_independent_windows"]={
                     "status":"EXECUTED" if all(len(v)==5 for v in windows.values()) else "PARTIAL_LOW_SAMPLE",
                     "fixture":{"id":fixture.get("id"),"home":obj(fixture.get("homeTeam")).get("name"),
