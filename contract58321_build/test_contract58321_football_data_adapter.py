@@ -44,7 +44,7 @@ class ProviderAdapterTests(unittest.TestCase):
              "score": {"duration": "EXTRA_TIME", "fullTime": {"home": 1, "away": 2}},
              "competition": {"id": 2021, "name": "Premier League"}},
         ]}
-        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \\
+        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \
              patch("contract58321_football_data_adapter._get", return_value=(payload, completed)):
             result = fetch_team_matches(57, kickoff)
         self.assertEqual([x["match_id"] for x in result["all_recent"]], ["101"])
@@ -63,7 +63,7 @@ class ProviderAdapterTests(unittest.TestCase):
             "awayTeam": {"id": 88, "name": "Opponent"},
             "score": {"fullTime": {"home": 1, "away": 0}},
         }]}
-        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \\
+        with patch.dict(os.environ, {"FOOTBALL_DATA_TOKEN":"fake"}), \
              patch("contract58321_football_data_adapter._get", return_value=(payload, completed)):
             result = fetch_team_matches(57, kickoff)
         self.assertEqual(result["all_recent"], [])
