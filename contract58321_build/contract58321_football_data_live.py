@@ -36,6 +36,22 @@ def _utc(value: str) -> datetime:
     return _provider_utc(value)
 
 
+
+def _window_digest(rows: list[dict[str, Any]]) -> str:
+    """Fingerprint the selected analytical window, separately from the raw API response.
+
+    football-data returns the same team-history response endpoint for all-venue and
+    venue-filtered requests. Comparing only the raw response hash therefore cannot
+    prove whether the selected Run1 and Run2-L windows are the same or different.
+    """
+    fields = ("match_id", "date", "team_id", "opponent_id", "venue", "result",
+              "goals_for", "goals_against", "competition_id", "duration")
+    canonical = [{key: row.get(key) for key in fields} for row in rows]
+    canonical.sort(key=lambda row: (str(row.get("date") or ""), str(row.get("match_id") or "")))
+    return hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def _retry_provider_call(call, *, cutoff: datetime, max_attempts: int):
     attempts = 0
     while True:
@@ -256,15 +272,30 @@ def collect_football_data_independent_windows(
 
         rows = [dict(row) for row in (value.get(row_key) or [])[:5]]
         source = dict(value.get("source") or {})
-        acquisition_id = source.get("source_id")
-        if not acquisition_id:
-            acquisition_id = f"{fixture_source_id}:{label}:missing-source-id"
+        provider_response_source_id = source.get("source_id")
+        window_digest = _window_digest(rows)
+        # Request identity is unique per acquisition even when the provider serves
+        # identical raw response bytes to multiple analytical windows. The raw
+        # response hash and selected-window hash remain separate evidence fields.
+        acquisition_id = (
+            f"{fixture_source_id}:{label}:{window_digest[:16]}:attempt-{attempt['attempts']}"
+        )
+        window_scope = {
+            "RUN1_HOME_ALL_VENUE": "five newest completed matches, all venues",
+            "RUN1_AWAY_ALL_VENUE": "five newest completed matches, all venues",
+            "RUN2L_HOME_HOME_ONLY": "five newest completed home matches only",
+            "RUN2L_AWAY_AWAY_ONLY": "five newest completed away matches only",
+        }[label]
         source.update({
+            "provider_response_source_id": provider_response_source_id,
             "acquisition_id": acquisition_id,
             "run_window": label,
+            "window_scope": window_scope,
+            "window_payload_sha256": window_digest,
+            "window_match_ids": [str(row.get("match_id")) for row in rows],
             "attempts": attempt["attempts"],
             "evidence_class": "REAL_DIRECT_PROVIDER_RESPONSE",
-            "provider_independence_status": "DISTINCT_PROVIDER_ENDPOINT_UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
+            "provider_independence_status": "DISTINCT_REQUEST_AND_WINDOW_AUDIT; UNDERLYING_FEED_PROVENANCE_NOT_VERIFIED",
         })
         for row in rows:
             row["acquisition_id"] = acquisition_id
@@ -278,6 +309,8 @@ def collect_football_data_independent_windows(
             ),
             "rows": rows, "source": source, "attempt": attempt,
             "acquisition_id": acquisition_id,
+            "window_payload_sha256": window_digest,
+            "window_match_ids": [str(row.get("match_id")) for row in rows],
             "rejected_rows": value.get("rejected_rows", {}),
         }
         source_ledger.append(source)
@@ -349,13 +382,15 @@ def collect_football_data_independent_windows(
             "four_independent_team_requests": all_requests_attempted,
             "four_team_requests_attempted": all_requests_attempted,
             "four_team_responses_successful": all(
-                acquired[label].get("status") in successful_window_statuses
+                acquired[label].get("attempt", {}).get("status") == "SUCCESS"
                 for label, _, _ in windows
             ),
             "distinct_acquisition_ids": len({
                 acquired[label].get("acquisition_id") for label, _, _ in windows
                 if acquired[label].get("acquisition_id")
             }) == 4,
+            # Backward-compatible raw response equality flags; these do not
+            # represent equality of the selected analytical windows.
             "run1_run2l_home_payload_same": bool(
                 run1_home_source.get("payload_sha256")
                 and run2_home_source.get("payload_sha256")
@@ -366,6 +401,23 @@ def collect_football_data_independent_windows(
                 and run2_away_source.get("payload_sha256")
                 and run1_away_source.get("payload_sha256") == run2_away_source.get("payload_sha256")
             ),
+            "run1_run2l_home_window_rows_same": bool(
+                acquired["RUN1_HOME_ALL_VENUE"].get("window_payload_sha256")
+                and acquired["RUN2L_HOME_HOME_ONLY"].get("window_payload_sha256")
+                and acquired["RUN1_HOME_ALL_VENUE"]["window_payload_sha256"] == acquired["RUN2L_HOME_HOME_ONLY"]["window_payload_sha256"]
+            ),
+            "run1_run2l_away_window_rows_same": bool(
+                acquired["RUN1_AWAY_ALL_VENUE"].get("window_payload_sha256")
+                and acquired["RUN2L_AWAY_AWAY_ONLY"].get("window_payload_sha256")
+                and acquired["RUN1_AWAY_ALL_VENUE"]["window_payload_sha256"] == acquired["RUN2L_AWAY_AWAY_ONLY"]["window_payload_sha256"]
+            ),
+            "window_scope_audit": {
+                label: {"scope": acquired[label].get("source", {}).get("window_scope"),
+                        "match_ids": acquired[label].get("window_match_ids", []),
+                        "window_sha256": acquired[label].get("window_payload_sha256"),
+                        "sample_count": len(acquired[label].get("rows", []))}
+                for label, _, _ in windows
+            },
             "shared_match_id_overlap_count": len(run1_ids & run2_ids),
             "windows_blended": False,
         },
@@ -390,6 +442,8 @@ def collect_football_data_independent_windows(
         "xg_training_status": "BLOCKED_RESULT_PUBLICATION_TIME_UNKNOWN",
         "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
         "limitations": [
+            "Raw API response hashes can legitimately match across separate scopes; selected-window hashes and match IDs are the authoritative scope comparison.",
+            "Provider source identity is not proof of underlying upstream feed independence.",
             "Results-only source; no xG, shots, event chains, lineups, player minutes, injuries or coach/tactical facts.",
             "Provider history has no per-result publication timestamp; not eligible for chronological xG training.",
             "Free-tier competition coverage and rate limits may vary.",
