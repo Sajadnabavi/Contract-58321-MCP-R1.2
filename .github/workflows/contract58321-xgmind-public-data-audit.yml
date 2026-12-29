@@ -86,6 +86,7 @@ jobs:
                       "home_score","away_score","xg_home","xg_away"}
           if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
               raise RuntimeError("xG archive schema missing required columns")
+          all_rows = list(reader)
 
           seen = set()
           duplicate_ids = 0
@@ -99,7 +100,7 @@ jobs:
           league_xg = Counter()
           dates = []
           rows = 0
-          for row in reader:
+          for row in all_rows:
               rows += 1
               mid = (row.get("match_id") or "").strip()
               if not mid or mid in seen:
@@ -157,6 +158,147 @@ jobs:
               ]
           }
 
+          # Independently reacquire this snapshot for Run2-L. The target fixture
+                    # is already a source-probed OpenLigaDB fixture; these windows are
+                    # supplementary xG evidence, not a probability-producing forecast.
+                    target_fixture = {
+                        "home_team": "Borussia Dortmund",
+                        "away_team": "1. FSV Mainz 05",
+                        "competition": "1. Fußball-Bundesliga 2026/2027",
+                        "kickoff_utc": "2027-01-08T19:30:00+00:00"
+                    }
+                    target_kickoff = datetime.fromisoformat(target_fixture["kickoff_utc"].replace("Z","+00:00"))
+                    target_date = target_kickoff.date()
+          
+                    def norm_team(value):
+                        return " ".join((value or "").casefold().split())
+          
+                    def make_window(rows_in, team_name, scope, snapshot_time):
+                        candidates = []
+                        for row in rows_in:
+                            home = (row.get("home_team") or "").strip()
+                            away = (row.get("away_team") or "").strip()
+                            if scope == "all":
+                                if norm_team(home) == norm_team(team_name):
+                                    venue = "home"
+                                elif norm_team(away) == norm_team(team_name):
+                                    venue = "away"
+                                else:
+                                    continue
+                            elif scope == "home_only":
+                                if norm_team(home) != norm_team(team_name):
+                                    continue
+                                venue = "home"
+                            elif scope == "away_only":
+                                if norm_team(away) != norm_team(team_name):
+                                    continue
+                                venue = "away"
+                            else:
+                                raise RuntimeError("unknown venue scope")
+                            try:
+                                match_day = date.fromisoformat((row.get("match_date") or "").strip())
+                            except Exception:
+                                continue
+                            # Date-only rows on the target date are excluded; no order is guessed.
+                            if match_day >= target_date:
+                                continue
+                            opponent = away if venue == "home" else home
+                            if not opponent or norm_team(opponent) == norm_team(team_name):
+                                continue
+                            def num(key):
+                                try:
+                                    value = float(row.get(key, ""))
+                                    return value if math.isfinite(value) and value >= 0 else None
+                                except Exception:
+                                    return None
+                            def score(key):
+                                try:
+                                    value = int(row.get(key, ""))
+                                    return value if value >= 0 else None
+                                except Exception:
+                                    return None
+                            if venue == "home":
+                                gf, ga = score("home_score"), score("away_score")
+                                xf, xa = num("xg_home"), num("xg_away")
+                            else:
+                                gf, ga = score("away_score"), score("home_score")
+                                xf, xa = num("xg_away"), num("xg_home")
+                            candidates.append({
+                                "match_id": (row.get("match_id") or "").strip(),
+                                "match_date": match_day.isoformat(),
+                                "team_name": team_name,
+                                "opponent_name": opponent,
+                                "venue": venue,
+                                "goals_for": gf,
+                                "goals_against": ga,
+                                "xg_for": xf,
+                                "xg_against": xa,
+                                "snapshot_observed_at_utc": snapshot_time,
+                                "source": "XG Mind public xG archive",
+                                "evidence_class": "REAL_PROVIDER_DATA"
+                            })
+                        date_counts = Counter(x["match_date"] for x in candidates)
+                        ambiguous_dates = sorted(d for d,n in date_counts.items() if n > 1)
+                        candidates = [x for x in candidates if date_counts[x["match_date"]] == 1]
+                        candidates.sort(key=lambda x:(x["match_date"],x["match_id"]), reverse=True)
+                        unique, seen = [], set()
+                        for item in candidates:
+                            if not item["match_id"] or item["match_id"] in seen:
+                                continue
+                            seen.add(item["match_id"])
+                            unique.append(item)
+                        selected = unique[:5]
+                        return {
+                            "status": "EXECUTED" if len(selected) == 5 else "PARTIAL_LOW_SAMPLE",
+                            "scope": scope,
+                            "sample_count": len(selected),
+                            "target_count": 5,
+                            "same_day_ambiguous_dates_excluded": ambiguous_dates,
+                            "xg_complete_count": sum(x["xg_for"] is not None and x["xg_against"] is not None for x in selected),
+                            "latest_match_date": selected[0]["match_date"] if selected else None,
+                            "snapshot_observed_at_utc": snapshot_time,
+                            "matches": selected
+                        }
+          
+                    run1_snapshot_time = report["sources"]["xg_match_archive"]["retrieved_at_utc"]
+                    run1_windows = {
+                        "home_all_venue": make_window(all_rows, target_fixture["home_team"], "all", run1_snapshot_time),
+                        "away_all_venue": make_window(all_rows, target_fixture["away_team"], "all", run1_snapshot_time)
+                    }
+                    run2_raw = fetch("xg_match_archive_run2l", "data/european_football_xg_matches.csv")
+                    run2_rows = list(csv.DictReader(io.StringIO(run2_raw.decode("utf-8-sig"))))
+                    run2_snapshot_time = report["sources"]["xg_match_archive_run2l"]["retrieved_at_utc"]
+                    run2l_windows = {
+                        "home_team_home_only": make_window(run2_rows, target_fixture["home_team"], "home_only", run2_snapshot_time),
+                        "away_team_away_only": make_window(run2_rows, target_fixture["away_team"], "away_only", run2_snapshot_time)
+                    }
+                    latest_dates = [
+                        date.fromisoformat(w["latest_match_date"])
+                        for group in (run1_windows, run2l_windows)
+                        for w in group.values() if w["latest_match_date"]
+                    ]
+                    latest_date = max(latest_dates) if latest_dates else None
+                    report["fixture_xg_windows"] = {
+                        "fixture": target_fixture,
+                        "run1": run1_windows,
+                        "run2l": run2l_windows,
+                        "independence_audit": {
+                            "separate_http_acquisitions": True,
+                            "run1_payload_sha256": report["sources"]["xg_match_archive"]["sha256"],
+                            "run2l_payload_sha256": report["sources"]["xg_match_archive_run2l"]["sha256"],
+                            "same_payload_hash": report["sources"]["xg_match_archive"]["sha256"] == report["sources"]["xg_match_archive_run2l"]["sha256"],
+                            "windows_blended": False
+                        },
+                        "latest_available_match_date": latest_date.isoformat() if latest_date else None,
+                        "gap_days_from_latest_available_match_to_fixture": (target_date-latest_date).days if latest_date else None,
+                        "snapshot_retrieval_before_fixture_kickoff": (
+                            datetime.fromisoformat(run1_snapshot_time.replace("Z","+00:00")) < target_kickoff
+                            and datetime.fromisoformat(run2_snapshot_time.replace("Z","+00:00")) < target_kickoff
+                        ),
+                        "temporal_scope": "CURRENT_FUTURE_FIXTURE_SNAPSHOT_ONLY; DATE_ONLY_HISTORY; NOT_VALID_FOR_HISTORICAL_POINT_IN_TIME_BACKTEST",
+                        "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY",
+                        "xg_training": "NOT_AUTHORIZED"
+                    }
           try:
               benchmark_raw = fetch("league_empirical_benchmarks", "data/league_empirical_benchmarks.csv")
               benchmark_rows = list(csv.DictReader(io.StringIO(benchmark_raw.decode("utf-8-sig"))))
