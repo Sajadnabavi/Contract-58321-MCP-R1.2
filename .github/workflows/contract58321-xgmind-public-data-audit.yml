@@ -70,8 +70,8 @@ jobs:
           readme_raw = fetch("dataset_readme", "README.md")
           readme = readme_raw.decode("utf-8-sig")
           sync = re.search(r"Last Automated Sync\*\*: *([0-9-]+ [0-9:]+ UTC)", readme)
-          xg_claim = re.search(r"([0-9,]+)\** completed fixtures with non-null", readme)
-          league_claim = re.search(r"([0-9,]+)\** competitions aggregated", readme)
+          xg_claim = re.search(r"([0-9,]+) completed fixtures\** with non-null", readme)
+          league_claim = re.search(r"([0-9,]+) competitions\** aggregated", readme)
           report["dataset_declarations"] = {
               "declared_last_automated_sync_utc": sync.group(1) if sync else None,
               "declared_xg_match_count": int(xg_claim.group(1).replace(",", "")) if xg_claim else None,
