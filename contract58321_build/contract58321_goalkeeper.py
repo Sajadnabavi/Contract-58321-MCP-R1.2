@@ -7,7 +7,7 @@ metrics into zero or invents a coefficient from descriptive statistics.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from math import exp, isfinite, log
 from typing import Mapping, Optional
@@ -68,6 +68,8 @@ class GoalkeeperProfile:
     uncertainty: float
     status: str = "VERIFIED"  # VERIFIED or ESTIMATED; UNKNOWN is not numerically consumable.
     effects: Mapping[str, float] = field(default_factory=dict)
+    # Opponent attacking capabilities, independently evidenced in this run.
+    opponent_exploitation: Mapping[str, float] = field(default_factory=dict)
 
     def validate(self, kickoff_utc: str, t_minus_minutes: int = 10) -> None:
         if self.team not in ("HOME", "AWAY"):
@@ -93,6 +95,17 @@ class GoalkeeperProfile:
         unknown = set(self.metrics) - set(METRICS)
         if unknown:
             raise GoalkeeperEvidenceError(f"unsupported goalkeeper metrics: {sorted(unknown)}")
+        attack_keys = {"shots_on_target_per90", "long_range_shots_per90",
+                       "crosses_per90", "set_piece_xg_per90", "aerial_threat_index",
+                       "rebound_pressure_per90", "one_v_one_access_per90",
+                       "penalty_conversion_rate"}
+        if set(self.opponent_exploitation) - attack_keys:
+            raise GoalkeeperEvidenceError("unsupported opponent exploitation metrics")
+        for key, value in self.opponent_exploitation.items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0:
+                raise GoalkeeperEvidenceError(f"invalid opponent capability: {key}")
+            if key == "penalty_conversion_rate" and value > 1:
+                raise GoalkeeperEvidenceError("penalty_conversion_rate must be <= 1")
         unknown_effects = set(self.effects) - set(EFFECTS)
         if unknown_effects:
             raise GoalkeeperEvidenceError(f"unsupported goalkeeper effects: {sorted(unknown_effects)}")
@@ -175,6 +188,7 @@ def _effects(run: GoalkeeperRun) -> dict:
                 "uncertainty": float(keeper.uncertainty),
                 "metrics": dict(keeper.metrics),
                 "effects": dict(keeper.effects),
+                "opponent_exploitation": dict(keeper.opponent_exploitation),
                 "method": keeper.method,
             })
     return result
@@ -210,12 +224,29 @@ def apply_goalkeeper_to_event_model(model, run: GoalkeeperRun):
     run.validate()
     rate_effects = dict(getattr(model, "goalkeeper_log_rate_effects", None) or {})
     event_effects = dict(getattr(model, "goalkeeper_event_effects", None) or {})
+    matchup_effects = dict(getattr(model, "goalkeeper_matchup_effects", None) or {})
     for keeper, opposing_attack in ((run.home, "AWAY"), (run.away, "HOME")):
         if keeper is not None:
             rate_effects[opposing_attack] = keeper.opponent_goal_log_rate_effect
             event_effects[keeper.team] = dict(keeper.effects)
+            attack = keeper.opponent_exploitation
+            # Weakness is activated only by a matching, evidenced opponent capability.
+            shot_pressure = (attack.get("shots_on_target_per90", 0.0) +
+                             attack.get("long_range_shots_per90", 0.0))
+            cross_pressure = attack.get("crosses_per90", 0.0) + 10.0 * attack.get("set_piece_xg_per90", 0.0)
+            aerial_pressure = attack.get("aerial_threat_index", 0.0)
+            rebound_pressure = attack.get("rebound_pressure_per90", 0.0)
+            duel_pressure = attack.get("one_v_one_access_per90", 0.0)
+            matchup_effects[keeper.team] = {
+                "shot_logit": keeper.effects.get("shot_stopping_logit_effect", 0.0) * min(2.0, shot_pressure / 5.0),
+                "cross_access_log": keeper.effects.get("cross_claim_access_log_effect", 0.0) * min(2.0, cross_pressure / 10.0),
+                "aerial_access_log": keeper.effects.get("organization_access_log_effect", 0.0) * min(2.0, aerial_pressure),
+                "rebound_access_log": keeper.effects.get("rebound_concession_per_chance", 0.0) * min(2.0, rebound_pressure / 2.0),
+                "one_v_one_logit": keeper.effects.get("sweeping_access_log_effect", 0.0) * min(2.0, duel_pressure / 1.0),
+            }
     return replace(model, goalkeeper_log_rate_effects=rate_effects,
-                   goalkeeper_event_effects=event_effects)
+                   goalkeeper_event_effects=event_effects,
+                   goalkeeper_matchup_effects=matchup_effects)
 
 
 def apply_goalkeeper_to_stateful(config, run: GoalkeeperRun):
