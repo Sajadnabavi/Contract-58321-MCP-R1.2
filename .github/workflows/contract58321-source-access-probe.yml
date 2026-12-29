@@ -62,7 +62,7 @@ jobs:
             "https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json")
           if isinstance(sb,list):
               report["sources"]["statsbomb_competitions"]["competition_season_rows"]=len(sb)
-              bundes=[x for x in sb if x.get("competition_name")=="1. Bundesliga" and x.get("season_name")=="2023/2024"]
+              bundes=[x for x in sb if isinstance(x,dict) and x.get("competition_name")=="1. Bundesliga" and x.get("season_name")=="2023/2024"]
               report["sources"]["statsbomb_competitions"]["bundesliga_2023_24_entries"]=len(bundes)
               if bundes:
                   cid,sid=bundes[0].get("competition_id"),bundes[0].get("season_id")
@@ -76,7 +76,7 @@ jobs:
             "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json")
           if isinstance(of,dict):
               matches=of.get("matches") or []
-              played=[m for m in matches if isinstance((m.get("score") or {}).get("ft"),list) and len(m["score"]["ft"])==2]
+              matches=[m for m in matches if isinstance(m,dict)]\n    played=[m for m in matches if isinstance((m.get("score") or {}).get("ft"),list) and len(m["score"]["ft"])==2]
               latest=max((m.get("date","") for m in played),default=None)
               age=(date.today()-date.fromisoformat(latest)).days if latest else None
               report["sources"]["openfootball_epl_2026_27"].update(
@@ -88,7 +88,7 @@ jobs:
           if isinstance(ol,list):
               report["sources"]["openligadb_bundesliga_2026"]["match_rows"]=len(ol)
               report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(
-                1 for m in ol if m.get("matchIsFinished"))
+                1 for m in ol if isinstance(m,dict) and m.get("matchIsFinished"))
 
           # API-Football: verify credential and quota/status endpoint without disclosing the key.
           af=os.getenv("API_FOOTBALL_KEY","").strip()
