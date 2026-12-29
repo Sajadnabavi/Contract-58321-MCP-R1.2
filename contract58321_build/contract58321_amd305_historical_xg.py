@@ -261,10 +261,12 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
                            "payload_sha256": event_hash})
             enriched.append({**row, **summary, "source_id": source_id,
                              "evidence_record_id": f"{run_id}:{row['match_id']}:{event_hash[:16]}",
-                             "available_at_utc": published_at,
+                             "available_at_utc": None,
+                             "xg_available_at_utc": published_at,
                              "published_at_utc": published_at,
                              "publication_status": publication_status,
-                             "availability_semantics": "EARLIEST_GITHUB_COMMITTER_TIMESTAMP_FOR_EXACT_EVENT_FILE; UNKNOWN_IF_HISTORY_UNAVAILABLE",
+                             "availability_status": "XG_FILE_PUBLICATION_PROVEN; MATCH_RESULT_LABEL_PUBLICATION_NOT_YET_PROVEN",
+                             "availability_semantics": "EARLIEST_GITHUB_COMMITTER_TIMESTAMP_FOR_EXACT_EVENT_FILE_ONLY; TARGET_SCORE_SOURCE_AVAILABILITY_REMAINS_UNKNOWN",
                              "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA"})
         out_windows[window_name] = {
             "status": "ACQUIRED" if len(enriched) >= 5 else "PARTIAL_LOW_SAMPLE" if enriched else "UNKNOWN_NO_MATCHES",
@@ -318,14 +320,14 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         },
         "consumer_status": {
             "historical_xg_collection": "EXECUTED" if ledger else "UNKNOWN_NO_PROVIDER_DATA",
-            "xg_training": "NOT_EXECUTED_PUBLICATION_TIME_NOT_PROVEN_FOR_HISTORICAL_BACKTEST",
+            "xg_training": "NOT_EXECUTED_TARGET_SCORE_PUBLICATION_TIME_NOT_PROVEN_FOR_HISTORICAL_BACKTEST",
             "four_engine_numeric_consumption": "NOT_EXECUTED_AMD306_REQUIRED",
             "prediction_release": "NOT_AUTHORIZED_BY_COLLECTOR",
         },
         "limitations": [
             "StatsBomb Open Data covers selected competitions/seasons, not all football.",
             "The public match index supplies date-only precision; same-day matches are excluded.",
-            "Historical availability is accepted only when the exact event-file GitHub commit history yields an earliest committer timestamp; otherwise available_at_utc remains null and chronological trainers must reject the row.",
+            "The exact event-file GitHub commit history can prove xG-file availability, but target scores are read from a separate match-index file whose per-match result-publication time is not yet proven; available_at_utc therefore remains null and chronological trainers must reject the row.",
             "Shot xG is UNKNOWN when the provider omits any shot xG value; missing values are never zero-filled.",
             "This collector does not itself construct or execute any of the four prediction engines.",
         ],
