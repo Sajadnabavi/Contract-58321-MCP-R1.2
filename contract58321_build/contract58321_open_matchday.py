@@ -112,7 +112,9 @@ def _summarize_team(rows: list[dict[str, str]], team: str, *, competition_folder
             "result": result, "match_id": _row_id(row, competition_folder, season_code),
             "match_id_type": "DERIVED_FROM_SOURCE_ROW_FIELDS",
             "source_id": source_id, "source_url": source_url,
-            "status": "REAL_PROVIDER_DATA", "date_precision": "DAY_ONLY",\n            "kickoff_utc": None, "available_at_utc": None,\n            "result_publication_time_status": "UNKNOWN_NOT_EMBEDDED_IN_DAILY_CSV",
+            "status": "REAL_PROVIDER_DATA", "date_precision": "DAY_ONLY",
+            "kickoff_utc": None, "available_at_utc": None,
+            "result_publication_time_status": "UNKNOWN_NOT_EMBEDDED_IN_DAILY_CSV",
         })
     n = len(played)
     points = sum(3 if x["result"] == "W" else 1 if x["result"] == "D" else 0 for x in played)
@@ -185,7 +187,9 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
         gf = _num(row, f"ft_{side}")
         ga = _num(row, "ft_away" if side == "home" else "ft_home")
         result = "W" if gf > ga else "D" if gf == ga else "L"
-        return {"date": row.get("date"), "date_precision": "DAY_ONLY",\n                "kickoff_utc": None, "available_at_utc": None,\n                "result_publication_time_status": "UNKNOWN_NOT_EMBEDDED_IN_DAILY_CSV",
+        return {"date": row.get("date"), "date_precision": "DAY_ONLY",
+                "kickoff_utc": None, "available_at_utc": None,
+                "result_publication_time_status": "UNKNOWN_NOT_EMBEDDED_IN_DAILY_CSV",
                 "time_source_raw": row.get("time"),
                 "home": row.get("home"), "away": row.get("away"),
                 "match_id": _row_id(row, competition_folder, season_code),
