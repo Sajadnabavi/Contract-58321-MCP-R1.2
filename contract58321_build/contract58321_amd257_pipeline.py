@@ -392,9 +392,18 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         ]
         retrieved = max(captured_times).astimezone(timezone.utc) if captured_times else retrieved
         # Keep a deduplicated source ledger without merging run payloads.
-        source_rows = [{"provider": x.get("provider", "OpenLigaDB"), "source_url": x["source_url"],
-                        "retrieved_at_utc": x["retrieved_at_utc"], "season": x.get("season")}
-                       for x in historical_snapshots
+        source_rows = [{
+            "provider": x.get("provider", "OpenLigaDB"),
+            "source_url": x["source_url"],
+            "retrieved_at_utc": x["retrieved_at_utc"],
+            "season": x.get("season"),
+            "run_id": x.get("run_id"),
+            "team_id": x.get("team_id"),
+            "acquisition_id": x.get("acquisition_id"),
+            "acquisition_status": x.get("acquisition_status"),
+            "payload_sha256": x.get("payload_sha256"),
+            "payload_size_bytes": x.get("payload_size_bytes")
+        } for x in historical_snapshots
                        if x is not None and x.get("source_url") and x.get("retrieved_at_utc")]
     elif provider == "football-data":
         # Each run gets separate bounded retries; a failed request never cancels
@@ -421,6 +430,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         if retrieved.timestamp() > cutoff:
             raise ProviderError("football-data evidence was retrieved after T-10 cutoff")
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
+        if not allow_partial_non_t10:
+            raise ProviderError("strict stadium-local T-10 gate is unavailable for football-data without an official timezone proof and immutable independent snapshots")
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
     # Normal provider acquisition has completed. Only now invoke AMD277's
@@ -673,6 +684,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "status": "EXECUTED_PARTIAL_RESULTS_ONLY",
         "retrieved_at_utc": retrieved.isoformat(),
         "t10_cutoff_utc": datetime.fromtimestamp(cutoff, timezone.utc).isoformat(),
+        "t10_cutoff_local": (stadium_timezone_proof or {}).get("t10_local"),
+        "stadium_timezone_proof": stadium_timezone_proof,
+        "t10_capture_manifest": t10_capture_manifest,
         "fixture": {"home_team_id": home_team_id, "away_team_id": away_team_id,
                     "kickoff_utc": kickoff.isoformat()},
         "sources": source_rows,
@@ -742,7 +756,9 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "AMD257 is a results-only Poisson baseline, not the AMD263 sequential four-engine server-consumption pipeline",
                 "player roles/minutes/availability and tactical/event features are not fully reconstructed and consumed",
                 "independent Run1 and Run2-L acquisition/analysis/server consumption is not proven by this baseline",
-                "exact stadium-local T-10 and 90-minutes-plus-stoppage scope are not established by this results-only provider path",
+                ("stadium-local T-10 proof is not verified for this fixture"
+                 if t10_capture_status != "VERIFIED_PRE_T10"
+                 else "T-10 is verified only for this fixture; 90-minutes-plus-stoppage scope remains unestablished"),
             ],
         },
         "monte_carlo": {"run1": mc1, "run2l": mc2_hard_zero},
@@ -752,7 +768,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "coach_regime_tactics_and_substitutions": "UNKNOWN",
             "set_pieces_and_event_chains": "UNKNOWN",
             "opponent_quality_adjustment": "UNKNOWN",
-            "exact_stadium_t10_capture": "NOT_CAPTURED",
+            "exact_stadium_t10_capture": ("VERIFIED_PRE_T10" if t10_capture_status == "VERIFIED_PRE_T10" else "NOT_CAPTURED"),
             "t10_capture_gate": t10_capture_status,
             "provider_scope": "OPENLIGADB_RESULTS_FIXTURES_ONLY" if provider == "openligadb" else "FOOTBALL_DATA_RESULTS_ONLY",
             "four_engine_full_tactical_consensus": "NOT_EXECUTED",
