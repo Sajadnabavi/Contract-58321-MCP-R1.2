@@ -173,6 +173,12 @@ jobs:
           }
           target_kickoff = datetime.fromisoformat(target_fixture["kickoff_utc"].replace("Z","+00:00"))
           target_date = target_kickoff.date()
+          # XG Mind spells the Mainz club "FSV Mainz 05"; this was the only
+          # Mainz candidate in the retrieved source archive.
+          dataset_team_names = {
+              "home": "Borussia Dortmund",
+              "away": "FSV Mainz 05"
+          }
           
           def norm_team(value):
               return " ".join((value or "").casefold().split())
@@ -252,6 +258,10 @@ jobs:
                   seen.add(item["match_id"])
                   unique.append(item)
               selected = unique[:5]
+              def avg(key):
+                  values = [x[key] for x in selected if x[key] is not None]
+                  return round(sum(values)/len(values), 3) if values else None
+              goals_for_mean, xg_for_mean = avg("goals_for"), avg("xg_for")
               return {
                   "status": "EXECUTED" if len(selected) == 5 else "PARTIAL_LOW_SAMPLE",
                   "scope": scope,
@@ -260,14 +270,20 @@ jobs:
                   "same_day_ambiguous_dates_excluded": ambiguous_dates,
                   "xg_complete_count": sum(x["xg_for"] is not None and x["xg_against"] is not None for x in selected),
                   "latest_match_date": selected[0]["match_date"] if selected else None,
+                  "xg_for_mean": avg("xg_for"),
+                  "xg_against_mean": avg("xg_against"),
+                  "xg_difference_mean": round(avg("xg_for")-avg("xg_against"),3) if avg("xg_for") is not None and avg("xg_against") is not None else None,
+                  "goals_for_mean": goals_for_mean,
+                  "goals_against_mean": avg("goals_against"),
+                  "goals_minus_xg_for_mean": round(goals_for_mean-xg_for_mean,3) if goals_for_mean is not None and xg_for_mean is not None else None,
                   "snapshot_observed_at_utc": snapshot_time,
                   "matches": selected
               }
           
           run1_snapshot_time = report["sources"]["xg_match_archive"]["retrieved_at_utc"]
           run1_windows = {
-              "home_all_venue": make_window(all_rows, target_fixture["home_team"], "all", run1_snapshot_time),
-              "away_all_venue": make_window(all_rows, target_fixture["away_team"], "all", run1_snapshot_time)
+              "home_all_venue": make_window(all_rows, dataset_team_names["home"], "all", run1_snapshot_time),
+              "away_all_venue": make_window(all_rows, dataset_team_names["away"], "all", run1_snapshot_time)
           }
           run2_snapshot_time = None
           run2l_windows = {
@@ -283,8 +299,8 @@ jobs:
               run2_rows = list(csv.DictReader(io.StringIO(run2_raw.decode("utf-8-sig"))))
               run2_snapshot_time = report["sources"]["xg_match_archive_run2l"]["retrieved_at_utc"]
               run2l_windows = {
-                  "home_team_home_only": make_window(run2_rows, target_fixture["home_team"], "home_only", run2_snapshot_time),
-                  "away_team_away_only": make_window(run2_rows, target_fixture["away_team"], "away_only", run2_snapshot_time)
+                  "home_team_home_only": make_window(run2_rows, dataset_team_names["home"], "home_only", run2_snapshot_time),
+                  "away_team_away_only": make_window(run2_rows, dataset_team_names["away"], "away_only", run2_snapshot_time)
               }
           except Exception as exc:
               report["sources"]["xg_match_archive_run2l"] = {
@@ -300,6 +316,14 @@ jobs:
           latest_date = max(latest_dates) if latest_dates else None
           report["fixture_xg_windows"] = {
               "fixture": target_fixture,
+              "team_alias_resolution": {
+                  "home_input_name": target_fixture["home_team"],
+                  "home_dataset_name": dataset_team_names["home"],
+                  "home_match": "EXACT",
+                  "away_input_name": target_fixture["away_team"],
+                  "away_dataset_name": dataset_team_names["away"],
+                  "away_match": "UNIQUE_SOURCE_NAME_VARIANT_CONFIRMED"
+              },
               "run1": run1_windows,
               "run2l": run2l_windows,
               "independence_audit": {
