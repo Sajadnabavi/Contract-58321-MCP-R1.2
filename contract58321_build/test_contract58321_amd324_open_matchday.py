@@ -111,6 +111,8 @@ def test_cup_and_uefa_competitions_are_excluded_without_90_minute_proof():
 def test_competition_aliases_resolve_without_guessing_an_unlisted_league():
     assert adapter._resolve_competition_folder(INDEX, "1. Bundesliga") == "GER_1_bundesliga"
     assert adapter._resolve_competition_folder(INDEX, "German Bundesliga") == "GER_1_bundesliga"
+    assert adapter._resolve_competition_folder(
+        INDEX, "1. Fußball-Bundesliga 2026/2027") == "GER_1_bundesliga"
 
 
 
