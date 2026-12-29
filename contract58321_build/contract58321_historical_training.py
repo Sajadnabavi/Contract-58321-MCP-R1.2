@@ -118,12 +118,21 @@ def normalize_openligadb_matches(payload: Mapping[str, Any], *, source_url: str,
             "dependency_group": dependency_group,
             "source_id": f"openligadb:{dependency_group}:{mid}",
             "status": "REAL_PROVIDER_DATA",
+            # OpenLigaDB exposes retrieval time but not first-publication time.
+            # Never substitute retrieval time for historical feature/label availability.
+            "feature_available_at_utc": None,
+            "result_available_at_utc": None,
+            "availability_status": "UNKNOWN_PROVIDER_DOES_NOT_EXPOSE_FIRST_PUBLICATION_TIMESTAMP",
         })
     return out
 
 
 def build_training_rows(matches: Sequence[Mapping[str, Any]], *, max_history: int = 10) -> dict[str, list[dict[str, Any]]]:
-    """Build Run1 all-venue and Run2-L home/away-only examples using past-only samples."""
+    """Build past-only examples only when historical feature and label availability are proven.
+
+    retrieved_at_utc is an audit timestamp for this acquisition, not proof that
+    the provider first exposed a match result before a later historical kickoff.
+    """
     if max_history < 5:
         raise TrainingError("max_history must be at least five")
     normalized = []
@@ -131,10 +140,20 @@ def build_training_rows(matches: Sequence[Mapping[str, Any]], *, max_history: in
     for row in matches:
         required = ("match_id", "kickoff_utc", "home_team_id", "away_team_id",
                     "home_goals", "away_goals", "source_url", "retrieved_at_utc",
+                    "feature_available_at_utc", "result_available_at_utc",
                     "dependency_group", "source_id", "status")
         if any(k not in row for k in required):
-            raise TrainingError("historical row missing identity, score, or source lineage")
+            raise TrainingError("historical row missing identity, score, availability, or source lineage")
         when = _utc(row["kickoff_utc"])
+        if row.get("feature_available_at_utc") is None or row.get("result_available_at_utc") is None:
+            raise TrainingError(
+                "first feature/result publication timestamps are UNKNOWN; retrieval time cannot substitute"
+            )
+        feature_available = _utc(row["feature_available_at_utc"])
+        result_available = _utc(row["result_available_at_utc"])
+        if feature_available < when or result_available < when:
+            raise TrainingError("historical feature/result availability cannot precede its fixture kickoff")
+        _utc(row["retrieved_at_utc"])
         mid = str(row["match_id"])
         if mid in seen:
             raise TrainingError("duplicate match ID; resolve provider overlap before training")
@@ -143,40 +162,78 @@ def build_training_rows(matches: Sequence[Mapping[str, Any]], *, max_history: in
         if not row["dependency_group"] or not row["source_id"]:
             raise TrainingError("source dependency lineage is mandatory")
         hg, ag = int(row["home_goals"]), int(row["away_goals"])
-        if min(hg, ag) < 0 or row["home_team_id"] == row["away_team_id"]:
+        if min(hg, ag) < 0 or str(row["home_team_id"]) == str(row["away_team_id"]):
             raise TrainingError("invalid fixture identity or score")
         seen.add(mid)
-        normalized.append((when, {**row, "match_id": mid, "home_goals": hg, "away_goals": ag}))
+        normalized.append((when, {
+            **row, "match_id": mid, "home_goals": hg, "away_goals": ag,
+            "home_team_id": str(row["home_team_id"]), "away_team_id": str(row["away_team_id"]),
+            "feature_available_at_utc": feature_available.isoformat(),
+            "result_available_at_utc": result_available.isoformat(),
+        }))
     normalized.sort(key=lambda x: (x[0], x[1]["match_id"]))
     history: dict[str, list[dict[str, Any]]] = {}
     out = {"RUN1": [], "RUN2L": []}
     for when, match in normalized:
-        home_id, away_id = str(match["home_team_id"]), str(match["away_team_id"])
-        home_all = history.get(home_id, [])
-        away_all = history.get(away_id, [])
+        home_id, away_id = match["home_team_id"], match["away_team_id"]
+        home_all = [x for x in history.get(home_id, [])
+                    if _utc(x["feature_available_at_utc"]) <= when]
+        away_all = [x for x in history.get(away_id, [])
+                    if _utc(x["feature_available_at_utc"]) <= when]
         home_home = [x for x in home_all if x["venue"] == "home"]
         away_away = [x for x in away_all if x["venue"] == "away"]
-        if len(home_all) >= 5 and len(away_all) >= 5:
-            out["RUN1"].append({
-                "match_id": match["match_id"], "kickoff_utc": when.isoformat(),
-                "scope_features": {"home_all_venue": _profile(home_all[-max_history:]),
-                                   "away_all_venue": _profile(away_all[-max_history:])},
-                "home_goals": match["home_goals"], "away_goals": match["away_goals"],
-                "source_id": match["source_id"], "dependency_group": match["dependency_group"],
-            })
-        if len(home_home) >= 5 and len(away_away) >= 5:
-            out["RUN2L"].append({
-                "match_id": match["match_id"], "kickoff_utc": when.isoformat(),
-                "scope_features": {"home_home_only": _profile(home_home[-max_history:]),
-                                   "away_away_only": _profile(away_away[-max_history:])},
-                "home_goals": match["home_goals"], "away_goals": match["away_goals"],
-                "source_id": match["source_id"], "dependency_group": match["dependency_group"],
-            })
-        # Append only after features for this fixture have been frozen.
-        history.setdefault(home_id, []).append({"venue": "home", "goals_for": match["home_goals"], "goals_against": match["away_goals"]})
-        history.setdefault(away_id, []).append({"venue": "away", "goals_for": match["away_goals"], "goals_against": match["home_goals"]})
-    return out
 
+        def append_example(run_id: str, home_rows: list[dict[str, Any]],
+                           away_rows: list[dict[str, Any]], home_scope: str,
+                           away_scope: str) -> None:
+            selected_home = home_rows[-max_history:]
+            selected_away = away_rows[-max_history:]
+            feature_ids = [x["match_id"] for x in selected_home + selected_away]
+            feature_sources = [x["source_id"] for x in selected_home + selected_away]
+            feature_availability_records = [{
+                "match_id": x["match_id"],
+                "source_id": x["source_id"],
+                "feature_available_at_utc": x["feature_available_at_utc"],
+            } for x in selected_home + selected_away]
+            feature_available = max(
+                [_utc(x["feature_available_at_utc"]) for x in selected_home + selected_away]
+            ).isoformat()
+            if _utc(feature_available) > when:
+                raise TrainingError("internal temporal leakage: selected feature became available after kickoff")
+            out[run_id].append({
+                "match_id": match["match_id"], "kickoff_utc": when.isoformat(),
+                "feature_available_at_utc": feature_available,
+                "result_available_at_utc": match["result_available_at_utc"],
+                "scope_features": {
+                    home_scope: _profile(selected_home),
+                    away_scope: _profile(selected_away),
+                },
+                "feature_match_ids": feature_ids,
+                "feature_source_ids": feature_sources,
+                "feature_availability_records": feature_availability_records,
+                "home_goals": match["home_goals"], "away_goals": match["away_goals"],
+                "source_url": match["source_url"],
+                "source_id": match["source_id"], "dependency_group": match["dependency_group"],
+            })
+
+        if len(home_all) >= 5 and len(away_all) >= 5:
+            append_example("RUN1", home_all, away_all, "home_all_venue", "away_all_venue")
+        if len(home_home) >= 5 and len(away_away) >= 5:
+            append_example("RUN2L", home_home, away_away, "home_home_only", "away_away_only")
+
+        history.setdefault(home_id, []).append({
+            "match_id": match["match_id"], "venue": "home",
+            "goals_for": match["home_goals"], "goals_against": match["away_goals"],
+            "feature_available_at_utc": match["feature_available_at_utc"],
+            "source_id": match["source_id"],
+        })
+        history.setdefault(away_id, []).append({
+            "match_id": match["match_id"], "venue": "away",
+            "goals_for": match["away_goals"], "goals_against": match["home_goals"],
+            "feature_available_at_utc": match["feature_available_at_utc"],
+            "source_id": match["source_id"],
+        })
+    return out
 
 def _solve(matrix: list[list[float]], vector: list[float]) -> list[float]:
     """Gaussian elimination with pivoting for the small regularized normal equations."""
@@ -256,15 +313,56 @@ def _metrics(rows: Sequence[Mapping[str, Any]], home_model: Mapping[str, Any] | 
 
 def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: str,
               ridge: float = 10.0) -> dict[str, Any]:
-    """Fit independent home/away log-goal models and issue gated coefficient records."""
+    """Fit independent models only after both feature and result availability pass."""
     if run_id not in RUN_SCOPES:
         raise TrainingError("run_id must be RUN1 or RUN2L")
     cutoff = _utc(kickoff_utc)
-    ordered = sorted(rows, key=lambda x: _utc(x["kickoff_utc"]))
-    if len({str(x["match_id"]) for x in ordered}) != len(ordered):
-        raise TrainingError("training examples contain duplicate match IDs")
-    if any(_utc(x["kickoff_utc"]) >= cutoff for x in ordered):
-        raise TrainingError("post-fixture training example is forbidden")
+    normalized = []
+    seen = set()
+    for raw in rows:
+        if not isinstance(raw, Mapping):
+            raise TrainingError("training example must be a mapping")
+        required = ("match_id", "kickoff_utc", "feature_available_at_utc",
+                    "result_available_at_utc", "home_goals", "away_goals",
+                    "scope_features", "source_url", "source_id", "dependency_group",
+                    "feature_match_ids", "feature_source_ids", "feature_availability_records")
+        if any(k not in raw for k in required):
+            raise TrainingError("training example missing temporal availability or lineage")
+        when = _utc(raw["kickoff_utc"])
+        feature_available = _utc(raw["feature_available_at_utc"])
+        result_available = _utc(raw["result_available_at_utc"])
+        if feature_available > when:
+            raise TrainingError("historical feature was not available by that fixture kickoff")
+        if result_available < when:
+            raise TrainingError("historical result availability timestamp precedes its fixture kickoff")
+        if result_available > cutoff:
+            raise TrainingError("historical result label was not available by the prediction cutoff")
+        mid = str(raw["match_id"]).strip()
+        if not mid or mid in seen:
+            raise TrainingError("training examples contain duplicate or empty match IDs")
+        if (not raw.get("source_id") or not raw.get("dependency_group")
+                or not isinstance(raw.get("source_url"), str)
+                or not raw["source_url"].startswith("https://")):
+            raise TrainingError("training example source lineage is mandatory")
+        feature_ids = raw["feature_match_ids"]
+        feature_sources = raw["feature_source_ids"]
+        availability_records = raw["feature_availability_records"]
+        if (not isinstance(feature_ids, list) or not feature_ids
+                or not isinstance(feature_sources, list) or len(feature_sources) != len(feature_ids)
+                or not isinstance(availability_records, list) or len(availability_records) != len(feature_ids)):
+            raise TrainingError("every rolling feature must retain its match/source/availability lineage")
+        if str(raw["match_id"]) in {str(x) for x in feature_ids}:
+            raise TrainingError("target match cannot appear in its own historical feature window")
+        for record in availability_records:
+            if not isinstance(record, Mapping) or not record.get("match_id") or not record.get("source_id"):
+                raise TrainingError("feature availability record lacks match/source identity")
+            if _utc(record.get("feature_available_at_utc")) > when:
+                raise TrainingError("a rolling feature source became available after the historical kickoff")
+        if when >= cutoff:
+            raise TrainingError("post-fixture training example is forbidden")
+        normalized.append((when, {**dict(raw), "match_id": mid}))
+        seen.add(mid)
+    ordered = [row for _, row in sorted(normalized, key=lambda x: (x[0], x[1]["match_id"]))]
     split = int(len(ordered)*0.8)
     train, holdout = ordered[:split], ordered[split:]
     if len(train) < MIN_TRAIN or len(holdout) < MIN_HOLDOUT:
@@ -277,9 +375,14 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
     baseline = (mean([x["home_goals"] for x in train]), mean([x["away_goals"] for x in train]))
     baseline_metrics = _metrics(holdout,None,None,baseline)
     model_metrics = _metrics(holdout,home_model,away_model,baseline)
-    validation_id = _fingerprint({"run_id":run_id,"train_ids":[x["match_id"] for x in train],
-                                  "holdout_ids":[x["match_id"] for x in holdout],
-                                  "model_metrics":model_metrics,"baseline_metrics":baseline_metrics})
+    validation_id = _fingerprint({
+        "run_id":run_id,
+        "train_ids":[x["match_id"] for x in train],
+        "holdout_ids":[x["match_id"] for x in holdout],
+        "feature_availability":[x["feature_availability_records"] for x in ordered],
+        "result_availability":[x["result_available_at_utc"] for x in ordered],
+        "model_metrics":model_metrics,"baseline_metrics":baseline_metrics,
+    })
     if not (model_metrics[0] < baseline_metrics[0] and model_metrics[1] < baseline_metrics[1]):
         return {"status":"BLOCKED_HOLDOUT_NOT_BETTER_THAN_BASELINE","run_id":run_id,
                 "training_n":len(train),"holdout_n":len(holdout),
@@ -302,6 +405,8 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
                 "holdout_n":len(holdout),"baseline_brier":baseline_metrics[0],
                 "model_brier":model_metrics[0],"baseline_logloss":baseline_metrics[1],
                 "model_logloss":model_metrics[1],
+                "feature_availability_max_utc":max(x["feature_available_at_utc"] for x in ordered),
+                "result_availability_max_utc":max(x["result_available_at_utc"] for x in ordered),
             })
     return {"status":"EXECUTED_VALIDATED_COEFFICIENT_TRAINING","run_id":run_id,
             "training_n":len(train),"holdout_n":len(holdout),
@@ -311,11 +416,17 @@ def train_run(rows: Sequence[Mapping[str, Any]], run_id: str, *, kickoff_utc: st
             "baseline_logloss":baseline_metrics[1],"model_logloss":model_metrics[1],
             "validation_id":validation_id,"registry":registry,
             "data_fingerprint":_fingerprint([x["match_id"] for x in ordered]),
-            "method":"Ridge regression of log1p full-time goals on strictly pre-match rolling team DNA; chronological 80/20 holdout; independent Poisson score-space evaluation.",
+            "temporal_audit":{
+                "feature_availability_checked_for_every_row":True,
+                "result_availability_checked_for_every_row":True,
+                "retrieval_time_used_as_publication_time":False,
+                "max_feature_available_at_utc":max(x["feature_available_at_utc"] for x in ordered),
+                "max_result_available_at_utc":max(x["result_available_at_utc"] for x in ordered),
+            },
+            "method":"Ridge regression of log1p full-time goals on rolling team DNA with explicit pre-kickoff feature-availability proofs; chronological 80/20 holdout; independent Poisson score-space evaluation.",
             "limitations":["No event-state or player/coach features are inferred from final scores.",
                            "Provider independence must be resolved before normalization.",
                            "A passing historical holdout does not prove deployment or fixture-specific source capture."]}
-
 
 def train_both(training_rows: Mapping[str, Sequence[Mapping[str, Any]]], *, kickoff_utc: str) -> dict[str, Any]:
     """Run independent training chains; no fitted object or coefficient crosses runs."""
