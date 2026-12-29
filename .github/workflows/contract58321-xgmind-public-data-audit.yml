@@ -340,7 +340,7 @@ jobs:
                   and datetime.fromisoformat(run1_snapshot_time.replace("Z","+00:00")) < target_kickoff
                   and datetime.fromisoformat(run2_snapshot_time.replace("Z","+00:00")) < target_kickoff
               ),
-              "temporal_scope": "CURRENT_FUTURE_FIXTURE_SNAPSHOT_ONLY; DATE_ONLY_HISTORY; NOT_VALID_FOR_HISTORICAL_POINT_IN_TIME_BACKTEST",
+              "temporal_scope": "CURRENT_FUTURE_FIXTURE_SNAPSHOT_ONLY; 30_DAY_LAG_MEANS_NOT_LATEST_OVERALL; DATE_ONLY_HISTORY; NOT_VALID_FOR_HISTORICAL_POINT_IN_TIME_BACKTEST",
               "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY",
               "xg_training": "NOT_AUTHORIZED"
           }
