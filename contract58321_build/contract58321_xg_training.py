@@ -191,23 +191,45 @@ def train_xg_run(rows,run_id,*,kickoff_utc,ridge=10.0,min_train=MIN_TRAIN,min_ho
                 "model_brier":mb,"baseline_logloss":bl,"model_logloss":ml,
                 "validation_id":vid,"registry":[]}
     registry=[]
+    training_ids=[str(r["match_id"]) for r in train]
+    holdout_ids=[str(r["match_id"]) for r in holdout]
+    all_ids=training_ids+holdout_ids
+    source_ids=[str(r.get("target_source_id","")) for r in ordered]
+    if any(not x for x in source_ids):
+        raise XGTrainingError("every training and holdout row must retain a source record ID")
+    data_fingerprint=_hash(all_ids)
+    source_fingerprint=_hash(source_ids)
+    training_start=_utc(train[0]["kickoff_utc"]).isoformat()
+    training_end=_utc(train[-1]["kickoff_utc"]).isoformat()
+    holdout_start=_utc(holdout[0]["kickoff_utc"]).isoformat()
+    holdout_end=_utc(holdout[-1]["kickoff_utc"]).isoformat()
     for target,model in (("HOME",hm),("AWAY",am)):
+        model_sha256=_hash(model)
+        model_id="AMD303-XG-"+model_sha256[:16]
+        proof={
+            "run":run_id,"train":training_ids,"holdout":holdout_ids,
+            "model":[mb,ml],"baseline":[bb,bl],
+        }
+        if _hash(proof)!=vid:
+            raise XGTrainingError("internal validation proof fingerprint mismatch")
+        common={"validation_id":vid,"model_id":model_id,"model_sha256":model_sha256,
+            "ridge":ridge,"training_n":len(train),"holdout_n":len(holdout),
+            "training_match_ids":training_ids,"holdout_match_ids":holdout_ids,
+            "training_start_utc":training_start,"training_end_utc":training_end,
+            "holdout_start_utc":holdout_start,"holdout_end_utc":holdout_end,
+            "data_fingerprint":data_fingerprint,"source_fingerprint":source_fingerprint,
+            "source_record_ids":source_ids,"baseline_brier":bb,"model_brier":mb,
+            "baseline_logloss":bl,"model_logloss":ml,"registry_status":"VALIDATED_HOLDOUT"}
         for i,(scope,feature) in enumerate(model["names"]):
             registry.append({"run_id":run_id,"target":target,"scope":scope,"feature":feature,
-                "coefficient":model["beta"][i+1],"center":model["means"][i],"scale":model["scales"][i],
-                "validation_id":vid,"model_id":"AMD303-XG-"+_hash(model)[:16],
-                "holdout_n":len(holdout),"baseline_brier":bb,"model_brier":mb,
-                "baseline_logloss":bl,"model_logloss":ml,"registry_status":"VALIDATED_HOLDOUT"})
+                "coefficient":model["beta"][i+1],"center":model["means"][i],"scale":model["scales"][i],**common})
         registry.append({"run_id":run_id,"target":target,"scope":"GLOBAL","feature":"__INTERCEPT__",
-            "coefficient":model["beta"][0],"center":0.0,"scale":1.0,
-            "validation_id":vid,"model_id":"AMD303-XG-"+_hash(model)[:16],
-            "holdout_n":len(holdout),"baseline_brier":bb,"model_brier":mb,
-            "baseline_logloss":bl,"model_logloss":ml,"registry_status":"VALIDATED_HOLDOUT"})
+            "coefficient":model["beta"][0],"center":0.0,"scale":1.0,**common})
     return {"status":"EXECUTED_XG_CHRONOLOGICAL_HOLDOUT_VALIDATED","run_id":run_id,
             "training_n":len(train),"holdout_n":len(holdout),"baseline_brier":bb,
             "model_brier":mb,"baseline_logloss":bl,"model_logloss":ml,
             "validation_id":vid,"registry":registry,
-            "data_fingerprint":_hash([r["match_id"] for r in ordered]),
+            "data_fingerprint":data_fingerprint,"source_fingerprint":source_fingerprint,
             "method":"Past-only xG/shots profiles; independent home/away ridge models; chronological 80/20 holdout; multiclass Poisson Brier and LogLoss.",
             "limitations":["Provider xG definitions require normalization.","Historical availability must be evidenced.",
                            "This model does not infer player/event/tactical effects.",
