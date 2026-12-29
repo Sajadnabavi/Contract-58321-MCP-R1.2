@@ -37,6 +37,27 @@ def _norm(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
 
+def _norm_team(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value or "")
+    text = "".join(c for c in text if not unicodedata.combining(c)).casefold()
+    tokens = re.findall(r"[a-z0-9]+", text)
+    generic = {"fc", "afc", "cf", "sc", "sv", "vfb", "vfl", "tsg", "fsv",
+               "rb", "ac", "as", "cd", "ud", "fk"}
+    tokens = [token for token in tokens if token not in generic]
+    if tokens and tokens[0] in {"1", "2"}:
+        tokens = tokens[1:]
+    normalized = " ".join(tokens)
+    aliases = {
+        "man city": "manchester city", "man utd": "manchester united",
+        "spurs": "tottenham", "tottenham hotspur": "tottenham",
+        "wolverhampton wanderers": "wolves", "west ham united": "west ham",
+        "newcastle united": "newcastle", "leeds united": "leeds",
+        "brighton and hove albion": "brighton hove albion",
+        "atletico de madrid": "atletico madrid",
+    }
+    return aliases.get(normalized, normalized)
+
+
 def _num(row: dict[str, str], key: str) -> float | None:
     raw = (row.get(key) or "").strip()
     if not raw:
@@ -87,7 +108,7 @@ def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
     }
     totals: dict[str, list[float]] = {label: [] for label in mapping}
     for row in rows:
-        side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
+        side = "home" if _norm_team(row.get("home", "")) == _norm_team(team) else "away"
         for label, suffix in mapping.items():
             value = _num(row, f"{side}_{suffix}")
             if value is not None:
@@ -103,7 +124,7 @@ def _team_stats(rows: list[dict[str, str]], team: str) -> dict[str, Any]:
 def _summarize_team(rows: list[dict[str, str]], team: str, *, competition_folder: str, season_code: str, source_id: str, source_url: str) -> dict[str, Any]:
     played = []
     for row in rows:
-        is_home = _norm(row.get("home", "")) == _norm(team)
+        is_home = _norm_team(row.get("home", "")) == _norm_team(team)
         side = "home" if is_home else "away"
         gf, ga = _num(row, f"ft_{side}"), _num(row, "ft_away" if is_home else "ft_home")
         if gf is None or ga is None:
@@ -185,7 +206,7 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
         season_code=season_code, source_id=source_id, source_url=url)
 
     def pack(row: dict[str, str], team: str) -> dict[str, Any]:
-        side = "home" if _norm(row.get("home", "")) == _norm(team) else "away"
+        side = "home" if _norm_team(row.get("home", "")) == _norm_team(team) else "away"
         gf = _num(row, f"ft_{side}")
         ga = _num(row, "ft_away" if side == "home" else "ft_home")
         result = "W" if gf > ga else "D" if gf == ga else "L"
@@ -363,7 +384,7 @@ def collect_open_matchday_independent_runs(*, competition_name: str,
     if not all(isinstance(x, str) and x.strip() for x in
                (competition_name, home_team, away_team, kickoff_utc)):
         raise ValueError("competition, teams and kickoff_utc are required")
-    if _norm(competition_name) == "" or _norm(home_team) == _norm(away_team):
+    if _norm_competition(competition_name) == "" or _norm_team(home_team) == _norm_team(away_team):
         raise ValueError("competition and distinct team names are required")
     if isinstance(season_start_year, bool) or not isinstance(season_start_year, int) or season_start_year < 2000:
         raise ValueError("season_start_year must be an integer >= 2000")
