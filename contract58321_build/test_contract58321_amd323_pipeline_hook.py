@@ -32,6 +32,7 @@ def _patch_named_fixture_path(monkeypatch):
 
 def test_amd305_and_amd324_are_invoked_and_attached_to_named_prediction(monkeypatch):
     _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setenv("AMD305_COMPETITION_NAME", "1. Bundesliga")
     calls = []
     amd324_calls = []
     def collect_open_matchday(**kwargs):
@@ -58,7 +59,7 @@ def test_amd305_and_amd324_are_invoked_and_attached_to_named_prediction(monkeypa
     assert len(calls) == 1
     assert calls[0]["home_team_name"] == "Home FC"
     assert calls[0]["away_team_name"] == "Away FC"
-    assert calls[0]["competition_name"] == "Bundesliga"
+    assert calls[0]["competition_name"] == "1. Bundesliga"
     assert calls[0]["season_name"] == "2026"
     assert result["amd305_historical_xg"]["status"] == "EXECUTED_PARTIAL"
     assert result["amd305_historical_xg"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
