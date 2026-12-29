@@ -887,8 +887,9 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     # aggregate for Run1 and Run2-L. It enriches the audit only; no forecast
     # probability or pick is changed until validated feature consumers exist.
     try:
+        open_matchday_competition_name = str((fixture or {}).get("league") or league_shortcut)
         amd324 = collect_open_matchday_independent_runs(
-            competition_name=competition_name,
+            competition_name=open_matchday_competition_name,
             season_start_year=int(season),
             home_team=resolved["home_team"]["name"],
             away_team=resolved["away_team"]["name"],
