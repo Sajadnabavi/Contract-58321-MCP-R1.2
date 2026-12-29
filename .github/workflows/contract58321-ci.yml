@@ -337,7 +337,7 @@ jobs:
                   try:
                       import re
                       def norm_team(value):
-                          return re.sub(r"\\b(fc|afc|cf|sc)\\b","",str(value or "").lower()).strip()
+                          return re.sub(r"\b(fc|afc|cf|sc)\b","",str(value or "").lower()).strip()
                       fd_home=obj(fixture.get("homeTeam")).get("name")
                       fd_away=obj(fixture.get("awayTeam")).get("name")
                       matched=None
