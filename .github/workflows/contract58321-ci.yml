@@ -442,16 +442,33 @@ jobs:
                       report["sources"]["open_matchday_epl_production_adapter"]={
                         "status":"ADAPTER_OR_SOURCE_FAILURE","error_class":type(e).__name__,
                         "reason":str(e)[:240]}
-                  # Match ESPN's independent fixture feed to this exact provider fixture,
-                  # then acquire roster/injury metadata for both actual participants.
+                  # Request ESPN's exact fixture date. The default scoreboard is a rolling
+                  # current window and can omit the upcoming match even when ESPN has it.
                   try:
-                      import re
+                      import re, unicodedata
                       def norm_team(value):
-                          return re.sub(r"\b(fc|afc|cf|sc)\b","",str(value or "").lower()).strip()
+                          text=unicodedata.normalize("NFKD",str(value or "")).encode("ascii","ignore").decode().lower()
+                          text=re.sub(r"\b(fc|afc|cf|sc|ac|sv)\b"," ",text)
+                          return re.sub(r"[^a-z0-9]+","",text)
                       fd_home=obj(fixture.get("homeTeam")).get("name")
                       fd_away=obj(fixture.get("awayTeam")).get("name")
+                      target_date=kickoff.astimezone(timezone.utc).strftime("%Y%m%d")
+                      exact=get("espn_fixture_schedule_exact_date",
+                        f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates={target_date}&limit=500")
+                      exact_events=obj(exact).get("events") if isinstance(obj(exact).get("events"),list) else []
+                      report["sources"]["espn_fixture_schedule_exact_date"].update({
+                        "target_date_utc":target_date,"event_count":len(exact_events),
+                        "fixture_home_provider":fd_home,"fixture_away_provider":fd_away})
                       matched=None
-                      for event in espn_epl_events:
+                      for event in exact_events:
+                          try:
+                              event_time=datetime.fromisoformat(str(obj(event).get("date")).replace("Z","+00:00"))
+                              if event_time.tzinfo is None or event_time.utcoffset() is None:
+                                  continue
+                              if abs((event_time.astimezone(timezone.utc)-kickoff.astimezone(timezone.utc)).total_seconds())>120:
+                                  continue
+                          except Exception:
+                              continue
                           comps=obj(event).get("competitions") or []
                           competitors=obj(comps[0]).get("competitors") if comps else []
                           eh=next((obj(x) for x in competitors if obj(x).get("homeAway")=="home"),{})
@@ -459,9 +476,13 @@ jobs:
                           hn=obj(eh.get("team")).get("displayName") or obj(eh.get("team")).get("name")
                           an=obj(ea.get("team")).get("displayName") or obj(ea.get("team")).get("name")
                           if norm_team(hn)==norm_team(fd_home) and norm_team(an)==norm_team(fd_away):
-                              matched=(hn,an,obj(eh.get("team")).get("id"),obj(ea.get("team")).get("id"))
+                              matched=(hn,an,obj(eh.get("team")).get("id"),obj(ea.get("team")).get("id"),
+                                       obj(event).get("id"),obj(event).get("date"))
                               break
                       if matched:
+                          report["sources"]["espn_fixture_roster_mapping"]={
+                            "status":"EXACT_FIXTURE_MATCHED","event_id":matched[4],
+                            "kickoff_utc":matched[5],"home":matched[0],"away":matched[1]}
                           for side,tid in (("home",matched[2]),("away",matched[3])):
                               if not tid: continue
                               roster=get("espn_fixture_"+side+"_roster",
@@ -481,7 +502,9 @@ jobs:
                                     "fixture_team":fd_home if side=="home" else fd_away,
                                     "injury_record_count":len(items) if isinstance(items,list) else None})
                       else:
-                          report["sources"]["espn_fixture_roster_mapping"]={"status":"TEAM_NAME_MATCH_NOT_FOUND"}
+                          report["sources"]["espn_fixture_roster_mapping"]={
+                            "status":"EXACT_FIXTURE_NOT_FOUND_IN_ESPN_SCHEDULE",
+                            "target_date_utc":target_date,"event_count":len(exact_events)}
                   except Exception as e:
                       report["sources"]["espn_fixture_roster_mapping"]={"status":"UNAVAILABLE","error_class":type(e).__name__}
                   from contract58321_football_data_live import collect_football_data_independent_windows
