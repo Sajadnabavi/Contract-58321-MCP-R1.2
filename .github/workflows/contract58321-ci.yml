@@ -293,6 +293,30 @@ jobs:
               sys.path.insert(0,"contract58321_build")
               from contract58321_football_data_adapter import fetch_team_matches
               now=datetime.now(timezone.utc)
+              # Discover upcoming fixtures across every competition exposed by the free account.
+              try:
+                  from_day=now.date().isoformat()
+                  to_day=(now.date()+timedelta(days=2)).isoformat()
+                  discovery=get("football_data_org_all_competitions_next_48h",
+                    f"https://api.football-data.org/v4/matches?dateFrom={from_day}&dateTo={to_day}",
+                    {"X-Auth-Token":fd})
+                  discovered=discovery.get("matches") if isinstance(discovery,dict) and isinstance(discovery.get("matches"),list) else []
+                  upcoming=[]
+                  for item in discovered:
+                      item=obj(item)
+                      try: dt=datetime.fromisoformat(item.get("utcDate","").replace("Z","+00:00"))
+                      except Exception: continue
+                      if item.get("status") in ("SCHEDULED","TIMED") and dt.tzinfo is not None and dt>now:
+                          upcoming.append((dt,item))
+                  upcoming.sort(key=lambda x:x[0])
+                  report["sources"]["football_data_org_all_competitions_next_48h"].update({
+                    "match_rows":len(discovered),"upcoming_fixture_count":len(upcoming),
+                    "sample_fixtures":[{"id":obj(x).get("id"),"home":obj(obj(x).get("homeTeam")).get("name"),
+                      "away":obj(obj(x).get("awayTeam")).get("name"),"kickoff_utc":x.isoformat()}
+                      for x,item in upcoming[:15] for x in [x[0]] ]})
+              except Exception as e:
+                  report["sources"]["football_data_org_all_competitions_next_48h"]={
+                    "status":"PARSE_OR_REQUEST_ERROR","error_class":type(e).__name__}
               future=[]
               for row in match_rows:
                   row=obj(row)
