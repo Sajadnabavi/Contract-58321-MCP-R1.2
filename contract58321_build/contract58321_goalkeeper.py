@@ -230,20 +230,24 @@ def apply_goalkeeper_to_event_model(model, run: GoalkeeperRun):
             rate_effects[opposing_attack] = keeper.opponent_goal_log_rate_effect
             event_effects[keeper.team] = dict(keeper.effects)
             attack = keeper.opponent_exploitation
-            # Weakness is activated only by a matching, evidenced opponent capability.
-            shot_pressure = (attack.get("shots_on_target_per90", 0.0) +
-                             attack.get("long_range_shots_per90", 0.0))
-            cross_pressure = attack.get("crosses_per90", 0.0) + 10.0 * attack.get("set_piece_xg_per90", 0.0)
-            aerial_pressure = attack.get("aerial_threat_index", 0.0)
-            rebound_pressure = attack.get("rebound_pressure_per90", 0.0)
-            duel_pressure = attack.get("one_v_one_access_per90", 0.0)
-            matchup_effects[keeper.team] = {
-                "shot_logit": keeper.effects.get("shot_stopping_logit_effect", 0.0) * min(2.0, shot_pressure / 5.0),
-                "cross_access_log": keeper.effects.get("cross_claim_access_log_effect", 0.0) * min(2.0, cross_pressure / 10.0),
-                "aerial_access_log": keeper.effects.get("organization_access_log_effect", 0.0) * min(2.0, aerial_pressure),
-                "rebound_access_log": keeper.effects.get("rebound_concession_per_chance", 0.0) * min(2.0, rebound_pressure / 2.0),
-                "one_v_one_logit": keeper.effects.get("sweeping_access_log_effect", 0.0) * min(2.0, duel_pressure / 1.0),
-            }
+            # Only calculate a domain when BOTH keeper and opponent evidence exist.
+            matched = {}
+            if "shot_stopping_logit_effect" in keeper.effects and (
+                "shots_on_target_per90" in attack or "long_range_shots_per90" in attack):
+                shot_pressure = attack.get("shots_on_target_per90", 0.0) + attack.get("long_range_shots_per90", 0.0)
+                matched["shot_logit"] = keeper.effects["shot_stopping_logit_effect"] * min(2.0, shot_pressure / 5.0)
+            if "cross_claim_access_log_effect" in keeper.effects and (
+                "crosses_per90" in attack or "set_piece_xg_per90" in attack):
+                cross_pressure = attack.get("crosses_per90", 0.0) + 10.0 * attack.get("set_piece_xg_per90", 0.0)
+                matched["cross_access_log"] = keeper.effects["cross_claim_access_log_effect"] * min(2.0, cross_pressure / 10.0)
+            if "organization_access_log_effect" in keeper.effects and "aerial_threat_index" in attack:
+                matched["aerial_access_log"] = keeper.effects["organization_access_log_effect"] * min(2.0, attack["aerial_threat_index"])
+            if "rebound_concession_per_chance" in keeper.effects and "rebound_pressure_per90" in attack:
+                matched["rebound_access_log"] = keeper.effects["rebound_concession_per_chance"] * min(2.0, attack["rebound_pressure_per90"] / 2.0)
+            if "sweeping_access_log_effect" in keeper.effects and "one_v_one_access_per90" in attack:
+                matched["one_v_one_logit"] = keeper.effects["sweeping_access_log_effect"] * min(2.0, attack["one_v_one_access_per90"])
+            if matched:
+                matchup_effects[keeper.team] = matched
     return replace(model, goalkeeper_log_rate_effects=rate_effects,
                    goalkeeper_event_effects=event_effects,
                    goalkeeper_matchup_effects=matchup_effects)
