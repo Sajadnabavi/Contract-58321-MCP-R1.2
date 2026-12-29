@@ -349,7 +349,7 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         },
         "consumer_status": {
             "historical_xg_collection": "EXECUTED" if ledger else "UNKNOWN_NO_PROVIDER_DATA",
-            "xg_training": "NOT_EXECUTED_EXACT_KICKOFF_UTC_NOT_PROVEN_FOR_CHRONOLOGICAL_BACKTEST",
+            "xg_training": "NOT_EXECUTED_RESULT_PUBLICATION_TIME_AND_EXACT_KICKOFF_UTC_NOT_PROVEN_FOR_CHRONOLOGICAL_BACKTEST",
             "four_engine_numeric_consumption": "NOT_EXECUTED_AMD306_REQUIRED",
             "prediction_release": "NOT_AUTHORIZED_BY_COLLECTOR",
         },
