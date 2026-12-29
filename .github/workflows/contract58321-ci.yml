@@ -128,6 +128,53 @@ jobs:
                   report["sources"]["openligadb_bundesliga_2026"]["finished_rows"]=sum(1 for x in ol_rows if x.get("matchIsFinished"))
           except Exception as e: report["sources"]["openligadb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
 
+          # FotMob public endpoints (unofficial access surface; validate terms before production use).
+          try:
+              day=date.today().strftime("%Y%m%d")
+              fm_headers={"Referer":"https://www.fotmob.com/","Origin":"https://www.fotmob.com"}
+              fm=get("fotmob_daily_matches",f"https://www.fotmob.com/api/matches?date={day}&ccode3=NED",fm_headers)
+              if isinstance(fm,dict):
+                  matches=fm.get("leagues") if isinstance(fm.get("leagues"),list) else []
+                  flat=[]
+                  for league in matches:
+                      for event in (obj(league).get("matches") or []):
+                          if isinstance(event,dict): flat.append(event)
+                  report["sources"]["fotmob_daily_matches"].update({
+                    "league_count":len(matches),"event_count":len(flat),
+                    "sample_event_ids":[obj(x).get("id") for x in flat[:8]],
+                    "sample_event_names":[obj(x).get("away",{}).get("name")+" @ "+obj(x).get("home",{}).get("name") for x in flat[:8]]})
+              fl=get("fotmob_premier_league_catalogue","https://www.fotmob.com/api/leagues?id=47&ccode3=NED",fm_headers)
+              if isinstance(fl,dict):
+                  table=obj(fl.get("table"))
+                  report["sources"]["fotmob_premier_league_catalogue"].update({
+                    "league_name":obj(fl.get("details")).get("name"),
+                    "has_table":bool(table),"table_rows":len(obj(table).get("all") or [])})
+          except Exception as e:
+              report["sources"]["fotmob_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+          # SofaScore scheduled-events endpoint; may apply bot controls/rate limits.
+          try:
+              ss=get("sofascore_daily_events",f"https://www.sofascore.com/api/v1/sport/football/scheduled-events/{date.today().isoformat()}")
+              if isinstance(ss,dict):
+                  events=ss.get("events") if isinstance(ss.get("events"),list) else []
+                  report["sources"]["sofascore_daily_events"].update({
+                    "event_count":len(events),
+                    "sample_event_ids":[obj(x).get("id") for x in events[:8]],
+                    "sample_event_names":[str(obj(obj(x).get("homeTeam")).get("name"))+" vs "+str(obj(obj(x).get("awayTeam")).get("name")) for x in events[:8]]})
+          except Exception as e:
+              report["sources"]["sofascore_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
+
+          # TheSportsDB free public test-key endpoint for date-level event cross-checking.
+          try:
+              ts=get("thesportsdb_daily_soccer",f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={date.today().isoformat()}&s=Soccer")
+              if isinstance(ts,dict):
+                  events=ts.get("events") if isinstance(ts.get("events"),list) else []
+                  report["sources"]["thesportsdb_daily_soccer"].update({
+                    "event_count":len(events),
+                    "sample_event_ids":[obj(x).get("idEvent") for x in events[:8]],
+                    "sample_event_names":[obj(x).get("strEvent") for x in events[:8]]})
+          except Exception as e:
+              report["sources"]["thesportsdb_parse"]={"status":"PARSE_ERROR","error_class":type(e).__name__}
           # ESPN public scoreboard feeds: live fixtures/results/competition metadata.
           try:
               for code in ["eng.1","ger.1","esp.1","ita.1","fra.1","ned.1","por.1","uefa.champions","uefa.europa"]: 
