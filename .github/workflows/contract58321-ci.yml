@@ -156,6 +156,7 @@ jobs:
                             "kickoff_utc":kickoff.isoformat(),"openligadb_match_id":fixture.get("matchID")}
                           # Run the real named-fixture production path. This invokes
                           # the native baseline, AMD305 and AMD324 with live sources.
+                          os.environ["AMD305_MAX_MATCHES"]="5"
                           live_prediction=run_pipeline_by_names(
                               home,away,"bl1",2026,kickoff_utc=kickoff.isoformat(),mc_samples=100)
                           amd324_report=obj(live_prediction.get("amd324_open_matchday"))
