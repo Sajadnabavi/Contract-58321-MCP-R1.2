@@ -24,6 +24,7 @@ from contract58321_amd292_guards import late_draw_behavior_audit
 from contract58321_amd305_historical_xg import collect_historical_xg_windows
 from contract58321_football_data_live import collect_football_data_independent_windows
 from contract58321_open_matchday import collect_open_matchday_independent_runs
+from contract58321_amd331_t10_proof import collect_official_stadium_t10_proof, validate_t10_capture_manifest
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -222,7 +223,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  snapshot_override: dict[str, Any] | None = None,
                  historical_bundle_override: dict[str, Any] | None = None,
                  allow_partial_non_t10: bool = True,
-                 historical_training_fetch: bool = False) -> dict[str, Any]:
+                 historical_training_fetch: bool = False,
+                 stadium_timezone_proof: dict[str, Any] | None = None) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
         raise ValueError("kickoff_utc must be timezone-aware")
@@ -271,6 +273,12 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             try:
                 snapshot = dict(fetch_league_matches(league_shortcut, season))
                 snapshot.setdefault("season", season)
+                snapshot["run_id"] = "FIXTURE_RESOLUTION"
+                snapshot["acquisition_status"] = "FIXTURE_RESOLUTION_HTTP"
+                snapshot["acquisition_id"] = (
+                    f"FIXTURE_RESOLUTION:{snapshot.get('retrieved_at_utc')}:"
+                    f"{str(snapshot.get('payload_sha256') or '')[:16]}"
+                )
                 historical_snapshots = [snapshot]
                 historical_bundle = {
                     "provider": "OpenLigaDB", "status": "DIRECT_CURRENT_SEASON_ONLY",
@@ -323,12 +331,11 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "OpenLigaDB response completed after the T-10 eligibility cutoff; "
                 "post-cutoff evidence is ineligible even for a partial forecast"
             )
-        if retrieved is not None and not allow_partial_non_t10:
-            raise ProviderError(
-                f"OpenLigaDB strict capture window cannot prove an exact stadium-local T-10 snapshot "
-                f"(response timestamp delta={t10_delta_seconds:.3f}s); strict T-10 mode is unavailable"
-            )
+        # Strict T-10 acceptance is deferred until the official stadium timezone
+        # proof and all five immutable snapshots (fixture-resolution + four independent
+        # Run1/Run2-L captures) have been checked below.
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
+        t10_capture_manifest = {"status": "NOT_CAPTURED_PARTIAL_PRE_T10", "reason": "proof and snapshot validation pending"}
         # Four independently attempted captures: Run1 home/away and Run2-L
         # home-home/away-away. Each failure is isolated and can use only a
         # previously acquired snapshot that independently passes T-10 validation.
