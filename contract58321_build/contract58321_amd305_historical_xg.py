@@ -15,6 +15,8 @@ from typing import Any, Mapping
 
 import httpx
 
+from contract58321_amd306_result_availability import verify_match_result_availability
+
 BASE = "https://raw.githubusercontent.com/hudl/open-data/master/data"
 PROVIDER = "StatsBomb Open Data"
 
@@ -254,23 +256,45 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
         for row in unique:
             events, event_hash, retrieved, event_url = _get_json(client, f"events/{row['match_id']}.json")
             published_at, history_url, publication_status = _first_published_at(client, row["match_id"])
+            result_proof = {"available_at_utc": None, "status": "UNKNOWN_SCORE_OR_ID_MISSING",
+                            "proof_url": None, "proof_commit": None}
+            if row["goals_for"] is not None and row["goals_against"] is not None:
+                home_score = row["goals_for"] if row["venue"] == "home" else row["goals_against"]
+                away_score = row["goals_against"] if row["venue"] == "home" else row["goals_for"]
+                result_proof = verify_match_result_availability(
+                    client, competition_id=row["competition_id"], season_id=row["season_id"],
+                    match_id=row["match_id"], expected_home_score=home_score,
+                    expected_away_score=away_score)
             opponent = row["opponent_name"]
             summary = _shot_summary(events, team, opponent)
             source_id = f"statsbomb:{run_id}:match:{row['match_id']}:events"
+            result_source_id = f"statsbomb:{run_id}:match-index:{row['competition_id']}:{row['season_id']}:{row['match_id']}"
             ledger.append({"source_id": source_id, "provider": PROVIDER,
                            "url": event_url, "retrieved_at_utc": retrieved,
                            "published_at_utc": published_at,
                            "publication_proof_url": history_url,
                            "publication_status": publication_status,
                            "payload_sha256": event_hash})
+            ledger.append({"source_id": result_source_id, "provider": PROVIDER,
+                           "url": result_proof.get("proof_url"),
+                           "published_at_utc": result_proof.get("available_at_utc"),
+                           "commit_metadata_timestamp_utc": result_proof.get("commit_metadata_timestamp_utc"),
+                           "publication_status": result_proof.get("status"),
+                           "proof_commit": result_proof.get("proof_commit"),
+                           "target_score": result_proof.get("score")})
             enriched.append({**row, **summary, "source_id": source_id,
+                             "result_source_id": result_source_id,
                              "evidence_record_id": f"{run_id}:{row['match_id']}:{event_hash[:16]}",
-                             "available_at_utc": None,
+                             "available_at_utc": result_proof.get("available_at_utc"),
+                             "result_availability_status": result_proof.get("status"),
+                             "result_availability_proof_url": result_proof.get("proof_url"),
                              "xg_available_at_utc": published_at,
                              "published_at_utc": published_at,
                              "publication_status": publication_status,
-                             "availability_status": "XG_FILE_PUBLICATION_PROVEN; MATCH_RESULT_LABEL_PUBLICATION_NOT_YET_PROVEN",
-                             "availability_semantics": "EARLIEST_GITHUB_COMMITTER_TIMESTAMP_FOR_EXACT_EVENT_FILE_ONLY; TARGET_SCORE_SOURCE_AVAILABILITY_REMAINS_UNKNOWN",
+                             "kickoff_utc": None,
+                             "kickoff_utc_status": "UNKNOWN_DATE_ONLY_SOURCE_NO_TIMEZONE_PROOF",
+                             "availability_status": "RESULT_LABEL_AVAILABILITY_PROVEN" if result_proof.get("available_at_utc") else "RESULT_LABEL_AVAILABILITY_UNKNOWN",
+                             "availability_semantics": "RESULT_TIME_IS_EARLIEST_COMPLETE_MATCH_INDEX_REVISION_CONTAINING_EXACT_SCORE; KICKOFF_UTC_REMAINS_UNKNOWN",
                              "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA"})
         out_windows[window_name] = {
             "status": "ACQUIRED" if len(enriched) >= 5 else "PARTIAL_LOW_SAMPLE" if enriched else "UNKNOWN_NO_MATCHES",
@@ -324,14 +348,14 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         },
         "consumer_status": {
             "historical_xg_collection": "EXECUTED" if ledger else "UNKNOWN_NO_PROVIDER_DATA",
-            "xg_training": "NOT_EXECUTED_TARGET_SCORE_PUBLICATION_TIME_NOT_PROVEN_FOR_HISTORICAL_BACKTEST",
+            "xg_training": "NOT_EXECUTED_EXACT_KICKOFF_UTC_NOT_PROVEN_FOR_CHRONOLOGICAL_BACKTEST",
             "four_engine_numeric_consumption": "NOT_EXECUTED_AMD306_REQUIRED",
             "prediction_release": "NOT_AUTHORIZED_BY_COLLECTOR",
         },
         "limitations": [
             "StatsBomb Open Data covers selected competitions/seasons, not all football.",
             "The public match index supplies date-only precision; same-day matches are excluded.",
-            "The exact event-file GitHub commit history can prove xG-file availability, but target scores are read from a separate match-index file whose per-match result-publication time is not yet proven; available_at_utc therefore remains null and chronological trainers must reject the row.",
+            "AMD306 audits whether the exact score exists in the earliest complete season match-index revision. Git commit metadata time is not a server-side publication timestamp, so available_at_utc remains UNKNOWN. Exact kickoff UTC is also unproven; these rows remain ineligible for chronological xG training.",
             "Shot xG is UNKNOWN when the provider omits any shot xG value; missing values are never zero-filled.",
             "This collector does not itself construct or execute any of the four prediction engines.",
         ],
