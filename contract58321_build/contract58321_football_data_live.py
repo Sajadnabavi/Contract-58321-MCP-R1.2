@@ -59,6 +59,12 @@ def _retry_provider_call(call, *, cutoff: datetime, max_attempts: int):
                     "retry_after_seconds": retry_after,
                 }
             time.sleep(retry_after)
+        except Exception as exc:
+            return None, {
+                "attempts": attempts, "status": "FAILED",
+                "error_type": type(exc).__name__, "reason": str(exc)[:300],
+                "retry_after_seconds": None,
+            }
 
 
 def _fixture_identity_matches(match: dict[str, Any], home: str, away: str,
@@ -286,11 +292,17 @@ def collect_football_data_independent_windows(
         acquired[label].get("attempt", {}).get("attempts", 0) > 0
         for label, _, _ in windows
     )
+    successful_window_statuses = {
+        "EXECUTED", "PARTIAL_LOW_SAMPLE", "UNKNOWN_NO_ELIGIBLE_MATCHES"
+    }
+    source_failure = any(
+        acquired[label]["status"] not in successful_window_statuses
+        for label, _, _ in windows
+    )
     status = "EXECUTED" if target_met else (
         "EXECUTED_PARTIAL" if any_rows else (
-            "SOURCE_FAILURE" if not all_requests_attempted or any(
-                acquired[label]["status"] == "FAILED" for label, _, _ in windows
-            ) else "UNKNOWN_NO_ELIGIBLE_MATCHES"
+            "SOURCE_FAILURE" if source_failure or not all_requests_attempted
+            else "UNKNOWN_NO_ELIGIBLE_MATCHES"
         )
     )
     return {
@@ -306,6 +318,8 @@ def collect_football_data_independent_windows(
             "t10_cutoff_utc": cutoff.isoformat(),
             "fixture_retrieved_at_utc": fixture_retrieved.isoformat(),
             "fixture_source_id": fixture_source_id,
+            "stadium_local_timezone_id": None,
+            "stadium_local_timezone_status": "UNKNOWN_NOT_PROVEN_BY_CURRENT_FIXTURE_SOURCE",
         },
         "run1": {
             "home_all_venue": run1_home,
@@ -352,6 +366,8 @@ def collect_football_data_independent_windows(
                                                   "UNKNOWN_NO_ELIGIBLE_MATCHES"}
                 for label, _, _ in windows
             ),
+            "stadium_local_timezone_proof": "UNKNOWN_NOT_ACQUIRED",
+            "overall_t10_acceptance": "UTC_CUTOFF_ONLY_NOT_FULL_STADIUM_LOCAL_T10_ACCEPTANCE",
         },
         "consumer_status": "NOT_CONSUMED_DIAGNOSTIC_ONLY",
         "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
