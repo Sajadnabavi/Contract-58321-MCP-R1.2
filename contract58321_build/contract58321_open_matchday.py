@@ -159,7 +159,7 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
         raise ValueError("competition_folder must be a validated Open-Matchday folder slug")
     if not re.fullmatch(r"\d{4}", season_code):
         raise ValueError("season_code must be four digits, e.g. 2627")
-    if not home_team.strip() or not away_team.strip() or _norm(home_team) == _norm(away_team):
+    if not home_team.strip() or not away_team.strip() or _norm_team(home_team) == _norm_team(away_team):
         raise ValueError("distinct non-empty home and away team names are required")
     kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
     if kickoff.tzinfo is None:
@@ -185,12 +185,12 @@ def acquire_open_matchday_features(*, competition_folder: str, season_code: str,
     eligible = [r for r in rows if (r.get("date") or "") < cutoff_date
                 and _num(r, "ft_home") is not None and _num(r, "ft_away") is not None]
     eligible.sort(key=lambda r: (r.get("date", ""), r.get("time", "")), reverse=True)
-    home_rows = [r for r in eligible if _norm(r.get("home", "")) == _norm(home_team)]
-    away_rows = [r for r in eligible if _norm(r.get("away", "")) == _norm(away_team)]
-    home_all = [r for r in eligible if _norm(r.get("home", "")) == _norm(home_team)
-                or _norm(r.get("away", "")) == _norm(home_team)]
-    away_all = [r for r in eligible if _norm(r.get("home", "")) == _norm(away_team)
-                or _norm(r.get("away", "")) == _norm(away_team)]
+    home_rows = [r for r in eligible if _norm_team(r.get("home", "")) == _norm_team(home_team)]
+    away_rows = [r for r in eligible if _norm_team(r.get("away", "")) == _norm_team(away_team)]
+    home_all = [r for r in eligible if _norm_team(r.get("home", "")) == _norm_team(home_team)
+                or _norm_team(r.get("away", "")) == _norm_team(home_team)]
+    away_all = [r for r in eligible if _norm_team(r.get("home", "")) == _norm_team(away_team)
+                or _norm_team(r.get("away", "")) == _norm_team(away_team)]
     h5, a5 = home_rows[:5], away_rows[:5]
     h10, a10 = home_all[:10], away_all[:10]
     provider_row_counts = {}
