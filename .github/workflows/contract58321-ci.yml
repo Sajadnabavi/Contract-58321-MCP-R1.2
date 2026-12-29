@@ -63,6 +63,20 @@ jobs:
           report={"contract":"58321","checked_at_utc":datetime.now(timezone.utc).isoformat(),
                   "policy":"FREE_ONLY;NO_KEY_VALUES_OR_RAW_PAYLOADS_LOGGED","sources":{}}
           def obj(x): return x if isinstance(x,dict) else {}
+          def get_text(name,url):
+              req=urllib.request.Request(url,headers={"User-Agent":"Contract58321-SourceProbe/1.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      raw=r.read()
+                      report["sources"][name]={"status":f"HTTP_{r.status}","bytes":len(raw),
+                        "sha256":hashlib.sha256(raw).hexdigest(),"content_type":r.headers.get("Content-Type"),
+                        "retrieved_at_utc":datetime.now(timezone.utc).isoformat()}
+                      return raw.decode("utf-8-sig")
+              except urllib.error.HTTPError as e:
+                  report["sources"][name]={"status":f"HTTP_{e.code}","error_class":"HTTP_ERROR"}
+              except Exception as e:
+                  report["sources"][name]={"status":"UNAVAILABLE","error_class":type(e).__name__}
+              return None
           def get(name,url,headers=None):
               req=urllib.request.Request(url,headers={"User-Agent":"Contract58321-SourceProbe/1.0",**(headers or {})})
               try:
@@ -125,7 +139,7 @@ jobs:
               for folder in folders:
                   name="open_matchday_"+folder.lower()
                   url="https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/"+folder+"/results_2627.csv"
-                  raw=get(name,url)
+                  raw=get_text(name,url)
                   if not isinstance(raw,str): continue
                   rows=list(csv.DictReader(io.StringIO(raw)))
                   completed=[x for x in rows if x.get("ft_home","").strip().isdigit() and x.get("ft_away","").strip().isdigit()]
