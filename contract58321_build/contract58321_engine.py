@@ -52,6 +52,8 @@ def _engine_payloads(*, native_run1, native_run2l, pathway_run1,
         payloads["native_score_core"]["run2l"] = {"config": native_run2l, "goalkeeper": goalkeeper_run2l}
         payloads["scoring_conceding_pathways"]["run1"]["goalkeeper"] = goalkeeper_run1
         payloads["scoring_conceding_pathways"]["run2l"]["goalkeeper"] = goalkeeper_run2l
+        payloads["event_player_coach_bench_runtime"]["run1"] = {"model": event_run1, "goalkeeper": goalkeeper_run1}
+        payloads["event_player_coach_bench_runtime"]["run2l"] = {"model": event_run2l, "goalkeeper": goalkeeper_run2l}
         payloads["stateful_tactical_mc"]["run1"] = {"config": stateful_run1, "goalkeeper": goalkeeper_run1}
         payloads["stateful_tactical_mc"]["run2l"] = {"config": stateful_run2l, "goalkeeper": goalkeeper_run2l}
     return payloads
