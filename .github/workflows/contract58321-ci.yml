@@ -161,11 +161,16 @@ jobs:
                             "status":acquired.get("status"),
                             "fixture":{"home":home,"away":away,"kickoff_utc":kickoff.isoformat(),
                               "competition":competition},
-                            "run1_sample_counts":acquired.get("run1_acquisition",{}).get("sample_quality",{}).get("actual_counts"),
-                            "run2l_sample_counts":acquired.get("run2l_acquisition",{}).get("sample_quality",{}).get("actual_counts"),
+                            "run1_sample_counts":{
+                              "home_all_venue":obj(obj(acquired.get("run1_acquisition")).get("run1")).get("home",{}).get("record",{}).get("played"),
+                              "away_all_venue":obj(obj(acquired.get("run1_acquisition")).get("run1")).get("away",{}).get("record",{}).get("played")},
+                            "run2l_sample_counts":{
+                              "home_team_home":obj(obj(acquired.get("run2l_acquisition")).get("run2_l")).get("home_sample_count"),
+                              "away_team_away":obj(obj(acquired.get("run2l_acquisition")).get("run2_l")).get("away_sample_count")},
                             "independence_audit":acquired.get("independence_audit"),
                             "source_ledger":[{"source_id":x.get("source_id"),"run_id":x.get("run_id"),
-                              "acquisition_id":x.get("acquisition_id"),"payload_sha256":x.get("payload_sha256")}
+                              "acquisition_id":x.get("acquisition_id"),"payload_sha256":x.get("payload_sha256"),
+                              "underlying_provider_row_counts":x.get("underlying_provider_row_counts")}
                               for x in acquired.get("source_ledger",[])],
                             "forecast_effect":"NONE_DIAGNOSTIC_ONLY"}
                       else:
