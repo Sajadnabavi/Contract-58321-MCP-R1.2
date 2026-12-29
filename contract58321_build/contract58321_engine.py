@@ -13,6 +13,10 @@ from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
 from contract58321_runtime import EventModel, execute_event_run2l, select_run1_class
 from contract58321_stateful import MatchConfig, run_stateful_mc, run2l_three_class_then_hard_zero
+from contract58321_goalkeeper import (
+    GoalkeeperRun, GoalkeeperEvidenceError, validate_independent_runs,
+    apply_goalkeeper_to_goal_rates, apply_goalkeeper_to_stateful, goalkeeper_audit,
+)
 
 
 ENGINE_NAMES = (
@@ -109,13 +113,29 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
-        stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
+        stateful_run1: MatchConfig, stateful_run2l: MatchConfig,
+        goalkeeper_run1: GoalkeeperRun | None = None,
+        goalkeeper_run2l: GoalkeeperRun | None = None) -> dict:
     """Execute all four engines and return separate, auditable outputs.
 
     Pathway/native are analytical score-rate branches; event runtime and stateful
     MC are scenario branches. No cross-engine averaging is performed because
     these engines are not yet jointly calibrated on a common chronological holdout.
     """
+    goalkeeper = None
+    if goalkeeper_run1 is not None or goalkeeper_run2l is not None:
+        if goalkeeper_run1 is None or goalkeeper_run2l is None:
+            raise EvidenceGateError("both independent goalkeeper_run1 and goalkeeper_run2l are required")
+        try:
+            goalkeeper = goalkeeper_audit(goalkeeper_run1, goalkeeper_run2l)
+            native_run1 = apply_goalkeeper_to_goal_rates(native_run1, goalkeeper_run1)
+            native_run2l = apply_goalkeeper_to_goal_rates(native_run2l, goalkeeper_run2l)
+            pathway_run1 = apply_goalkeeper_to_goal_rates(pathway_run1, goalkeeper_run1)
+            pathway_run2l = apply_goalkeeper_to_goal_rates(pathway_run2l, goalkeeper_run2l)
+            stateful_run1 = apply_goalkeeper_to_stateful(stateful_run1, goalkeeper_run1)
+            stateful_run2l = apply_goalkeeper_to_stateful(stateful_run2l, goalkeeper_run2l)
+        except GoalkeeperEvidenceError as exc:
+            raise EvidenceGateError(f"goalkeeper preflight failed: {exc}") from exc
     native = execute_native_pair(native_run1, native_run2l)
     pathway = execute_pathway_pair(pathway_run1, pathway_run1_signals,
                                    pathway_run2l, pathway_run2l_signals)
@@ -150,6 +170,7 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
         'qc': {'checks':checks,'pass':True},
         'fusion_status':'NOT_PERFORMED_UNCALIBRATED_ENGINES',
         'prediction_release_status':'REQUIRES_REAL_MATCH_EVIDENCE_AND_CHRONOLOGICAL_CALIBRATION',
+        'goalkeeper_layer': goalkeeper or {'status':'UNKNOWN_NOT_SUPPLIED','numeric_effect_applied':False},
         'note':'Synthetic smoke-test inputs demonstrate code execution only; they are not match evidence or a forecast.'
     }
 
@@ -158,7 +179,9 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
-        stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
+        stateful_run1: MatchConfig, stateful_run2l: MatchConfig,
+        goalkeeper_run1: GoalkeeperRun | None = None,
+        goalkeeper_run2l: GoalkeeperRun | None = None) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
     # Validate every engine-specific payload before invoking any numerical engine.
@@ -183,12 +206,42 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     for label, cfg in (("stateful_run1", stateful_run1), ("stateful_run2l", stateful_run2l)):
         try: cfg.validate()
         except Exception as exc: raise EvidenceGateError(f"{label}: preflight validation failed: {exc}") from exc
+    if goalkeeper_run1 is not None or goalkeeper_run2l is not None:
+        if goalkeeper_run1 is None or goalkeeper_run2l is None:
+            raise EvidenceGateError("both independent goalkeeper_run1 and goalkeeper_run2l are required")
+        try:
+            validate_independent_runs(goalkeeper_run1, goalkeeper_run2l)
+        except GoalkeeperEvidenceError as exc:
+            raise EvidenceGateError(f"goalkeeper independence/preflight failed: {exc}") from exc
+        record_map = {str(x.get("record_id")): x for x in evidence_manifest.get("evidence_records", [])
+                      if isinstance(x, dict) and x.get("record_id")}
+        source_map = {str(x.get("source_id")): x for x in evidence_manifest.get("sources", [])
+                      if isinstance(x, dict) and x.get("source_id")}
+        for run in (goalkeeper_run1, goalkeeper_run2l):
+            for profile in (run.home, run.away):
+                if profile is None:
+                    continue
+                source = source_map.get(profile.source_id)
+                if not source or source.get("url") != profile.source_url:
+                    raise EvidenceGateError(f"goalkeeper source {profile.source_id} is absent from the source ledger")
+                for record_id in profile.evidence_record_ids:
+                    record = record_map.get(record_id)
+                    if not record or record.get("source_id") != profile.source_id:
+                        raise EvidenceGateError(f"goalkeeper evidence record {record_id} is absent or has mismatched source")
+        binding = evidence_manifest.get("goalkeeper_input_bindings")
+        expected = {
+            "run1_sha256": goalkeeper_run1.fingerprint(),
+            "run2l_sha256": goalkeeper_run2l.fingerprint(),
+        }
+        if not isinstance(binding, dict) or binding != expected:
+            raise EvidenceGateError("goalkeeper_input_bindings must match the independent Run1 and Run2-L fingerprints")
     payloads = _engine_payloads(
         native_run1=native_run1, native_run2l=native_run2l,
         pathway_run1=pathway_run1, pathway_run1_signals=pathway_run1_signals,
         pathway_run2l=pathway_run2l, pathway_run2l_signals=pathway_run2l_signals,
         event_run1=event_run1, event_run2l=event_run2l,
-        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l)
+        stateful_run1=stateful_run1, stateful_run2l=stateful_run2l,
+        goalkeeper_run1=goalkeeper_run1, goalkeeper_run2l=goalkeeper_run2l)
     binding_qc = _validate_engine_input_bindings(evidence_manifest, payloads)
     _validate_engine_source_links(evidence_manifest, pathway_run1_signals,
         pathway_run2l_signals, event_run1, event_run2l, stateful_run1, stateful_run2l)
