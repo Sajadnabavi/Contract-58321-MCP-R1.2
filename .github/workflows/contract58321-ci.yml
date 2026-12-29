@@ -145,6 +145,7 @@ jobs:
           else: report["sources"]["pitchapi_league_catalogue"]={"status":"SKIPPED_SECRET_UNAVAILABLE"}
 
           fd=os.getenv("FOOTBALL_DATA_TOKEN","").strip()
+          match_rows=[]
           if fd:
               p=get("football_data_org_epl_matches",
                 "https://api.football-data.org/v4/competitions/PL/matches?season=2026",{"X-Auth-Token":fd})
