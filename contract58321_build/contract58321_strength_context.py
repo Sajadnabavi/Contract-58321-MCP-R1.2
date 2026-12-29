@@ -44,6 +44,9 @@ def _profile(rows: Sequence[Mapping[str, Any]], *, run_id: str, side: str) -> di
             ids.append(str(row["match_id"]))
         if row.get("source_id") is not None:
             sources.append(str(row["source_id"]))
+        elif row.get("source_url") and row.get("match_id") is not None:
+            # Native team-form rows expose source_url + match_id rather than source_id.
+            sources.append(str(row["source_url"]) + "#match=" + str(row["match_id"]))
     n = len(gf)
     wins = sum(a > b for a, b in zip(gf, ga))
     draws = sum(a == b for a, b in zip(gf, ga))
