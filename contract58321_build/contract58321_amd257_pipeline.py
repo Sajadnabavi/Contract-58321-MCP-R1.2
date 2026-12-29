@@ -22,6 +22,7 @@ from contract58321_historical_training import normalize_openligadb_matches, buil
 from contract58321_historical_reconstruction import reconstruct_from_historical_snapshots
 from contract58321_amd292_guards import late_draw_behavior_audit
 from contract58321_amd305_historical_xg import collect_historical_xg_windows
+from contract58321_open_matchday import collect_open_matchday_independent_runs
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -861,7 +862,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
             kickoff_utc=kickoff_utc,
             competition_name=competition_name,
             season_name=season_name,
-            max_matches=10,
+            max_matches=int(os.getenv("AMD305_MAX_MATCHES", "10")),
         )
         result["amd305_historical_xg"] = {
             "status": amd305.get("status", "UNKNOWN_COLLECTOR_STATUS"),
@@ -881,6 +882,33 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
             "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
             "competition_name_used": competition_name,
             "season_name_used": season_name,
+        }
+    # AMD324: independently reacquire the keyless Open-Matchday daily CSV
+    # aggregate for Run1 and Run2-L. It enriches the audit only; no forecast
+    # probability or pick is changed until validated feature consumers exist.
+    try:
+        open_matchday_competition_name = str((fixture or {}).get("league") or league_shortcut)
+        amd324 = collect_open_matchday_independent_runs(
+            competition_name=open_matchday_competition_name,
+            season_start_year=int(season),
+            home_team=resolved["home_team"]["name"],
+            away_team=resolved["away_team"]["name"],
+            kickoff_utc=kickoff_utc,
+        )
+        result["amd324_open_matchday"] = {
+            "status": amd324.get("status", "UNKNOWN_COLLECTOR_STATUS"),
+            "collector_result": amd324,
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+        }
+    except Exception as exc:
+        # Optional source failure cannot stop the native baseline.
+        result["amd324_open_matchday"] = {
+            "status": "SOURCE_OR_COLLECTOR_FAILURE",
+            "error_type": type(exc).__name__,
+            "reason": str(exc)[:300],
+            "four_engine_numeric_consumption": "NOT_EXECUTED_UNVALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
         }
     return result
 

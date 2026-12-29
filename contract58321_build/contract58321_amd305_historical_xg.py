@@ -41,11 +41,11 @@ def _digest(raw: bytes) -> str:
     return sha256(raw).hexdigest()
 
 
-def _first_published_at(client: httpx.Client, match_id: str) -> tuple[str | None, str | None, str]:
-    """Return earliest public GitHub commit time for the event file, never retrieval time.
+def _first_commit_metadata(client: httpx.Client, match_id: str) -> tuple[str | None, str | None, str]:
+    """Return GitHub commit metadata only; it is NOT a publication timestamp.
 
-    A bounded, complete path history is required. If pagination is truncated,
-    the API fails, or the commit timestamp is absent, availability remains UNKNOWN.
+    A bounded, complete path history is required. Even when the earliest
+    commit date is found, server-side publication/availability remains UNKNOWN.
     """
     path = f"data/events/{match_id}.json"
     url = f"https://api.github.com/repos/hudl/open-data/commits?path={path}&per_page=100"
@@ -76,7 +76,7 @@ def _first_published_at(client: httpx.Client, match_id: str) -> tuple[str | None
                 if not dates:
                     return None, None, "GITHUB_COMMIT_HISTORY_EMPTY"
                 oldest = min(dates)
-                return oldest.isoformat(), url, "GITHUB_FIRST_COMMIT_TIMESTAMP_VERIFIED"
+                return oldest.isoformat(), url, "GITHUB_COMMIT_METADATA_ONLY_NOT_PUBLICATION_PROOF"
             page += 1
         return None, None, "GITHUB_COMMIT_HISTORY_PAGINATION_LIMIT"
     except (httpx.TimeoutException, httpx.TransportError, ValueError, TypeError):
@@ -255,7 +255,7 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
         enriched = []
         for row in unique:
             events, event_hash, retrieved, event_url = _get_json(client, f"events/{row['match_id']}.json")
-            published_at, history_url, publication_status = _first_published_at(client, row["match_id"])
+            commit_metadata_at, history_url, commit_metadata_status = _first_commit_metadata(client, row["match_id"])
             result_proof = {"available_at_utc": None, "status": "UNKNOWN_SCORE_OR_ID_MISSING",
                             "proof_url": None, "proof_commit": None}
             if row["goals_for"] is not None and row["goals_against"] is not None:
@@ -271,9 +271,9 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
             result_source_id = f"statsbomb:{run_id}:match-index:{row['competition_id']}:{row['season_id']}:{row['match_id']}"
             ledger.append({"source_id": source_id, "provider": PROVIDER,
                            "url": event_url, "retrieved_at_utc": retrieved,
-                           "published_at_utc": published_at,
+                           "commit_metadata_timestamp_utc": commit_metadata_at,
                            "publication_proof_url": history_url,
-                           "publication_status": publication_status,
+                           "publication_status": "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME",
                            "payload_sha256": event_hash})
             ledger.append({"source_id": result_source_id, "provider": PROVIDER,
                            "url": result_proof.get("proof_url"),
@@ -288,13 +288,14 @@ def _one_run(client: httpx.Client, *, run_id: str, home_team: str, away_team: st
                              "available_at_utc": result_proof.get("available_at_utc"),
                              "result_availability_status": result_proof.get("status"),
                              "result_availability_proof_url": result_proof.get("proof_url"),
-                             "xg_available_at_utc": published_at,
-                             "published_at_utc": published_at,
-                             "publication_status": publication_status,
+                             "xg_available_at_utc": None,
+                             "published_at_utc": None,
+                             "event_commit_metadata_timestamp_utc": commit_metadata_at,
+                             "publication_status": "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME",
                              "kickoff_utc": None,
                              "kickoff_utc_status": "UNKNOWN_DATE_ONLY_SOURCE_NO_TIMEZONE_PROOF",
                              "availability_status": "RESULT_LABEL_AVAILABILITY_PROVEN" if result_proof.get("available_at_utc") else "RESULT_LABEL_AVAILABILITY_UNKNOWN",
-                             "availability_semantics": "RESULT_TIME_IS_EARLIEST_COMPLETE_MATCH_INDEX_REVISION_CONTAINING_EXACT_SCORE; KICKOFF_UTC_REMAINS_UNKNOWN",
+                             "availability_semantics": "RESULT_PUBLICATION_TIME_UNKNOWN; GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME; KICKOFF_UTC_REMAINS_UNKNOWN",
                              "evidence_class": "REAL_PUBLIC_HISTORICAL_DATA"})
         out_windows[window_name] = {
             "status": "ACQUIRED" if len(enriched) >= 5 else "PARTIAL_LOW_SAMPLE" if enriched else "UNKNOWN_NO_MATCHES",
@@ -348,7 +349,7 @@ def collect_historical_xg_windows(*, home_team_name: str, away_team_name: str,
         },
         "consumer_status": {
             "historical_xg_collection": "EXECUTED" if ledger else "UNKNOWN_NO_PROVIDER_DATA",
-            "xg_training": "NOT_EXECUTED_EXACT_KICKOFF_UTC_NOT_PROVEN_FOR_CHRONOLOGICAL_BACKTEST",
+            "xg_training": "NOT_EXECUTED_RESULT_PUBLICATION_TIME_AND_EXACT_KICKOFF_UTC_NOT_PROVEN_FOR_CHRONOLOGICAL_BACKTEST",
             "four_engine_numeric_consumption": "NOT_EXECUTED_AMD306_REQUIRED",
             "prediction_release": "NOT_AUTHORIZED_BY_COLLECTOR",
         },

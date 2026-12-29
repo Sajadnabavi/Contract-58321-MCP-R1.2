@@ -30,9 +30,16 @@ def _patch_named_fixture_path(monkeypatch):
     })
 
 
-def test_amd305_is_invoked_and_attached_to_named_prediction(monkeypatch):
+def test_amd305_and_amd324_are_invoked_and_attached_to_named_prediction(monkeypatch):
     _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setenv("AMD305_COMPETITION_NAME", "1. Bundesliga")
     calls = []
+    amd324_calls = []
+    def collect_open_matchday(**kwargs):
+        amd324_calls.append(kwargs)
+        return {"status": "EXECUTED_PARTIAL", "independence_audit": {
+            "separate_catalogue_requests": True, "separate_results_csv_requests": True}}
+    monkeypatch.setattr(pipeline, "collect_open_matchday_independent_runs", collect_open_matchday)
 
     def collect(**kwargs):
         calls.append(kwargs)
@@ -52,15 +59,24 @@ def test_amd305_is_invoked_and_attached_to_named_prediction(monkeypatch):
     assert len(calls) == 1
     assert calls[0]["home_team_name"] == "Home FC"
     assert calls[0]["away_team_name"] == "Away FC"
-    assert calls[0]["competition_name"] == "Bundesliga"
+    assert calls[0]["competition_name"] == "1. Bundesliga"
     assert calls[0]["season_name"] == "2026"
     assert result["amd305_historical_xg"]["status"] == "EXECUTED_PARTIAL"
     assert result["amd305_historical_xg"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
+    assert len(amd324_calls) == 1
+    assert amd324_calls[0]["competition_name"] == "Bundesliga"
+    assert amd324_calls[0]["season_start_year"] == 2026
+    assert amd324_calls[0]["home_team"] == "Home FC"
+    assert amd324_calls[0]["away_team"] == "Away FC"
+    assert result["amd324_open_matchday"]["status"] == "EXECUTED_PARTIAL"
+    assert result["amd324_open_matchday"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
     assert result["forecast_classes"]["run1_selected_class"] == "1"
 
 
 def test_amd305_failure_does_not_stop_named_prediction(monkeypatch):
     _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setattr(pipeline, "collect_open_matchday_independent_runs",
+                        lambda **_kwargs: {"status": "EXECUTED_PARTIAL"})
 
     def fail(**_kwargs):
         raise TimeoutError("StatsBomb source timed out")
@@ -75,3 +91,37 @@ def test_amd305_failure_does_not_stop_named_prediction(monkeypatch):
     assert result["amd305_historical_xg"]["status"] == "SOURCE_OR_COLLECTOR_FAILURE"
     assert result["amd305_historical_xg"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
     assert result["forecast_classes"]["run1_selected_class"] == "1"
+
+
+
+def test_amd324_source_failure_does_not_stop_named_prediction(monkeypatch):
+    _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setattr(pipeline, "collect_historical_xg_windows",
+                        lambda **_kwargs: {"status": "EXECUTED_PARTIAL"})
+    def fail(**_kwargs):
+        raise TimeoutError("Open-Matchday source timed out")
+    monkeypatch.setattr(pipeline, "collect_open_matchday_independent_runs", fail)
+    result = pipeline.run_pipeline_by_names(
+        "Home FC", "Away FC", "bl1", 2026,
+        kickoff_utc="2027-01-05T20:00:00Z", mc_samples=100,
+    )
+    assert result["status"] == "EXECUTED_PARTIAL_RESULTS_ONLY"
+    assert result["amd324_open_matchday"]["status"] == "SOURCE_OR_COLLECTOR_FAILURE"
+    assert result["amd324_open_matchday"]["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
+    assert result["forecast_classes"]["run1_selected_class"] == "1"
+
+
+
+def test_amd305_window_override_is_bounded_and_passed_to_collector(monkeypatch):
+    _patch_named_fixture_path(monkeypatch)
+    monkeypatch.setenv("AMD305_MAX_MATCHES", "5")
+    calls = []
+    monkeypatch.setattr(pipeline, "collect_historical_xg_windows",
+                        lambda **kwargs: calls.append(kwargs) or {"status": "EXECUTED_PARTIAL"})
+    monkeypatch.setattr(pipeline, "collect_open_matchday_independent_runs",
+                        lambda **kwargs: {"status": "EXECUTED_PARTIAL"})
+    pipeline.run_pipeline_by_names(
+        "Home FC", "Away FC", "bl1", 2026,
+        kickoff_utc="2027-01-05T20:00:00Z", mc_samples=100,
+    )
+    assert calls[0]["max_matches"] == 5

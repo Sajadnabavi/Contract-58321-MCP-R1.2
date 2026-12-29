@@ -102,11 +102,13 @@ class HistoricalCollectorTests(unittest.TestCase):
                             for x in result["run1"]["windows"]["run1_away_all_venue"]["matches"]))
         self.assertTrue(all(x["xg_for"] == 0.2 for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["xg_for"] == 0.1 for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
-        self.assertTrue(all(x["xg_available_at_utc"] == "2024-12-01T00:00:00+00:00"
+        self.assertTrue(all(x["xg_available_at_utc"] is None
+                            for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
+        self.assertTrue(all(x["event_commit_metadata_timestamp_utc"] == "2024-12-01T00:00:00+00:00"
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
         self.assertTrue(all(x["available_at_utc"] is None
                             for x in result["run1"]["windows"]["run1_home_all_venue"]["matches"]))
-        self.assertTrue(all(x["publication_status"] == "GITHUB_FIRST_COMMIT_TIMESTAMP_VERIFIED"
+        self.assertTrue(all(x["publication_status"] == "UNKNOWN_GITHUB_COMMIT_METADATA_IS_NOT_SERVER_PUBLICATION_TIME"
                             for x in result["run2l"]["windows"]["run2l_away_away"]["matches"]))
 
     def test_naive_kickoff_is_rejected(self):
