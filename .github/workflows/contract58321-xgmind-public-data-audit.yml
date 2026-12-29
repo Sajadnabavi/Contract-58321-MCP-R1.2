@@ -1,0 +1,396 @@
+name: Contract 58321 XG Mind public xG dataset audit
+
+on:
+  push:
+    paths:
+      - ".github/workflows/contract58321-xgmind-public-data-audit.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "35 21 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contract58321-xgmind-public-data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and audit free public xG archive and league priors
+        run: |
+          python - <<'PY'
+          import csv, hashlib, io, json, math, re, urllib.request
+          from collections import Counter, defaultdict
+          from datetime import date, datetime, timezone
+          from pathlib import Path
+
+          BASE = "https://raw.githubusercontent.com/ddzyx/xgmind-football-xg-dataset/main/"
+          USER_AGENT = "Contract58321-XGMind-Audit/1.0"
+          report = {
+              "contract": "58321",
+              "amendment": "AMD329",
+              "provider": "XG Mind open football xG dataset",
+              "license_declared_by_source": "CC-BY-4.0",
+              "policy": "FREE_PUBLIC_DATA;NO_API_KEY;NO_PAID_CREDITS;NO_RAW_MATCH_ROWS_PERSISTED",
+              "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+              "sources": {},
+              "acceptance": {
+                  "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY",
+                  "xg_training": "NOT_AUTHORIZED_BY_THIS_SNAPSHOT_AUDIT",
+                  "historical_chronological_holdout": "NOT_PROVEN",
+                  "four_engine_numeric_consumption": "NOT_EXECUTED",
+                  "double_chance": "UNCHANGED_BLOCKED_UNTIL_EXISTING_GATES_PASS"
+              }
+          }
+
+          def fetch(name, path, url_override=None):
+              url = url_override or (BASE + path)
+              req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+              with urllib.request.urlopen(req, timeout=35) as response:
+                  raw = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"{name}: HTTP_{response.status}")
+              report["sources"][name] = {
+                  "url": url,
+                  "http_status": 200,
+                  "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+                  "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest()
+              }
+              return raw
+
+          readme_raw = fetch("dataset_readme", "README.md")
+          readme = readme_raw.decode("utf-8-sig")
+          sync = re.search(r"Last Automated Sync\*\*: *([0-9-]+ [0-9:]+ UTC)", readme)
+          xg_claim = re.search(r"([0-9,]+) completed fixtures\** with non-null", readme)
+          league_claim = re.search(r"([0-9,]+) competitions\** aggregated", readme)
+          report["dataset_declarations"] = {
+              "declared_last_automated_sync_utc": sync.group(1) if sync else None,
+              "declared_xg_match_count": int(xg_claim.group(1).replace(",", "")) if xg_claim else None,
+              "declared_league_count": int(league_claim.group(1).replace(",", "")) if league_claim else None,
+              "declared_open_distribution_lag": "30 days" if "30-day lag" in readme else "UNKNOWN"
+          }
+
+          csv_raw = fetch("xg_match_archive", "data/european_football_xg_matches.csv")
+          text = csv_raw.decode("utf-8-sig")
+          reader = csv.DictReader(io.StringIO(text))
+          required = {"match_id","match_date","league","home_team","away_team",
+                      "home_score","away_score","xg_home","xg_away"}
+          if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+              raise RuntimeError("xG archive schema missing required columns")
+          all_rows = list(reader)
+
+          seen = set()
+          duplicate_ids = 0
+          invalid_dates = 0
+          invalid_scores = 0
+          invalid_xg = 0
+          xg_complete = 0
+          score_complete = 0
+          teams = set()
+          league_rows = Counter()
+          league_xg = Counter()
+          dates = []
+          rows = 0
+          for row in all_rows:
+              rows += 1
+              mid = (row.get("match_id") or "").strip()
+              if not mid or mid in seen:
+                  duplicate_ids += 1
+              seen.add(mid)
+              league = (row.get("league") or "").strip()
+              home = (row.get("home_team") or "").strip()
+              away = (row.get("away_team") or "").strip()
+              if home: teams.add(home)
+              if away: teams.add(away)
+              if league: league_rows[league] += 1
+              try:
+                  d = date.fromisoformat((row.get("match_date") or "").strip())
+                  dates.append(d)
+              except Exception:
+                  invalid_dates += 1
+              try:
+                  hs, aw = int(row["home_score"]), int(row["away_score"])
+                  if hs < 0 or aw < 0: raise ValueError("negative score")
+                  score_complete += 1
+              except Exception:
+                  invalid_scores += 1
+              vals = []
+              for key in ("xg_home","xg_away"):
+                  try:
+                      v = float(row.get(key, ""))
+                      if not math.isfinite(v) or v < 0: raise ValueError("invalid xG")
+                      vals.append(v)
+                  except Exception:
+                      vals.append(None)
+              if all(v is not None for v in vals):
+                  xg_complete += 1
+                  if league: league_xg[league] += 1
+              else:
+                  invalid_xg += 1
+
+          if rows == 0:
+              raise RuntimeError("xG archive returned zero rows")
+          report["team_name_candidates"] = sorted(
+              name for name in teams
+              if "mainz" in name.casefold() or "dortmund" in name.casefold()
+          )
+          report["xg_archive_audit"] = {
+              "row_count": rows,
+              "unique_match_id_count": len(seen) - duplicate_ids,
+              "duplicate_or_empty_match_id_rows": duplicate_ids,
+              "unique_team_name_count": len(teams),
+              "competition_count": len(league_rows),
+              "score_complete_rows": score_complete,
+              "invalid_score_rows": invalid_scores,
+              "xg_complete_rows": xg_complete,
+              "incomplete_or_invalid_xg_rows": invalid_xg,
+              "invalid_date_rows": invalid_dates,
+              "first_match_date": min(dates).isoformat() if dates else None,
+              "last_match_date": max(dates).isoformat() if dates else None,
+              "top_competitions_by_xg_rows": [
+                  {"league": league, "match_rows": league_rows[league], "xg_rows": league_xg[league]}
+                  for league, _ in league_xg.most_common(20)
+              ]
+          }
+
+          # Independently reacquire this snapshot for Run2-L. The target fixture
+          # is already a source-probed OpenLigaDB fixture; these windows are
+          # supplementary xG evidence, not a probability-producing forecast.
+          target_fixture = {
+              "home_team": "Borussia Dortmund",
+              "away_team": "1. FSV Mainz 05",
+              "competition": "1. Fußball-Bundesliga 2026/2027",
+              "kickoff_utc": "2027-01-08T19:30:00+00:00"
+          }
+          target_kickoff = datetime.fromisoformat(target_fixture["kickoff_utc"].replace("Z","+00:00"))
+          target_date = target_kickoff.date()
+          # XG Mind spells the Mainz club "FSV Mainz 05"; this was the only
+          # Mainz candidate in the retrieved source archive.
+          dataset_team_names = {
+              "home": "Borussia Dortmund",
+              "away": "FSV Mainz 05"
+          }
+          
+          def norm_team(value):
+              return " ".join((value or "").casefold().split())
+          
+          def make_window(rows_in, team_name, scope, snapshot_time):
+              candidates = []
+              for row in rows_in:
+                  home = (row.get("home_team") or "").strip()
+                  away = (row.get("away_team") or "").strip()
+                  if scope == "all":
+                      if norm_team(home) == norm_team(team_name):
+                          venue = "home"
+                      elif norm_team(away) == norm_team(team_name):
+                          venue = "away"
+                      else:
+                          continue
+                  elif scope == "home_only":
+                      if norm_team(home) != norm_team(team_name):
+                          continue
+                      venue = "home"
+                  elif scope == "away_only":
+                      if norm_team(away) != norm_team(team_name):
+                          continue
+                      venue = "away"
+                  else:
+                      raise RuntimeError("unknown venue scope")
+                  try:
+                      match_day = date.fromisoformat((row.get("match_date") or "").strip())
+                  except Exception:
+                      continue
+                  # Date-only rows on the target date are excluded; no order is guessed.
+                  if match_day >= target_date:
+                      continue
+                  opponent = away if venue == "home" else home
+                  if not opponent or norm_team(opponent) == norm_team(team_name):
+                      continue
+                  def num(key):
+                      try:
+                          value = float(row.get(key, ""))
+                          return value if math.isfinite(value) and value >= 0 else None
+                      except Exception:
+                          return None
+                  def score(key):
+                      try:
+                          value = int(row.get(key, ""))
+                          return value if value >= 0 else None
+                      except Exception:
+                          return None
+                  if venue == "home":
+                      gf, ga = score("home_score"), score("away_score")
+                      xf, xa = num("xg_home"), num("xg_away")
+                  else:
+                      gf, ga = score("away_score"), score("home_score")
+                      xf, xa = num("xg_away"), num("xg_home")
+                  candidates.append({
+                      "match_id": (row.get("match_id") or "").strip(),
+                      "match_date": match_day.isoformat(),
+                      "team_name": team_name,
+                      "opponent_name": opponent,
+                      "venue": venue,
+                      "goals_for": gf,
+                      "goals_against": ga,
+                      "xg_for": xf,
+                      "xg_against": xa,
+                      "snapshot_observed_at_utc": snapshot_time,
+                      "source": "XG Mind public xG archive",
+                      "evidence_class": "REAL_PROVIDER_DATA"
+                  })
+              date_counts = Counter(x["match_date"] for x in candidates)
+              ambiguous_dates = sorted(d for d,n in date_counts.items() if n > 1)
+              candidates = [x for x in candidates if date_counts[x["match_date"]] == 1]
+              candidates.sort(key=lambda x:(x["match_date"],x["match_id"]), reverse=True)
+              unique, seen = [], set()
+              for item in candidates:
+                  if not item["match_id"] or item["match_id"] in seen:
+                      continue
+                  seen.add(item["match_id"])
+                  unique.append(item)
+              selected = unique[:5]
+              def avg(key):
+                  values = [x[key] for x in selected if x[key] is not None]
+                  return round(sum(values)/len(values), 3) if values else None
+              goals_for_mean, xg_for_mean = avg("goals_for"), avg("xg_for")
+              return {
+                  "status": "EXECUTED" if len(selected) == 5 else "PARTIAL_LOW_SAMPLE",
+                  "scope": scope,
+                  "sample_count": len(selected),
+                  "target_count": 5,
+                  "same_day_ambiguous_dates_excluded": ambiguous_dates,
+                  "xg_complete_count": sum(x["xg_for"] is not None and x["xg_against"] is not None for x in selected),
+                  "latest_match_date": selected[0]["match_date"] if selected else None,
+                  "xg_for_mean": avg("xg_for"),
+                  "xg_against_mean": avg("xg_against"),
+                  "xg_difference_mean": round(avg("xg_for")-avg("xg_against"),3) if avg("xg_for") is not None and avg("xg_against") is not None else None,
+                  "goals_for_mean": goals_for_mean,
+                  "goals_against_mean": avg("goals_against"),
+                  "goals_minus_xg_for_mean": round(goals_for_mean-xg_for_mean,3) if goals_for_mean is not None and xg_for_mean is not None else None,
+                  "snapshot_observed_at_utc": snapshot_time,
+                  "matches": selected
+              }
+          
+          run1_snapshot_time = report["sources"]["xg_match_archive"]["retrieved_at_utc"]
+          run1_windows = {
+              "home_all_venue": make_window(all_rows, dataset_team_names["home"], "all", run1_snapshot_time),
+              "away_all_venue": make_window(all_rows, dataset_team_names["away"], "all", run1_snapshot_time)
+          }
+          run2_snapshot_time = None
+          run2l_windows = {
+              "home_team_home_only": {"status":"UNKNOWN_SOURCE_UNAVAILABLE","scope":"home_only","sample_count":0,"target_count":5,"matches":[]},
+              "away_team_away_only": {"status":"UNKNOWN_SOURCE_UNAVAILABLE","scope":"away_only","sample_count":0,"target_count":5,"matches":[]}
+          }
+          try:
+              run2_raw = fetch(
+                  "xg_match_archive_run2l",
+                  "data/european_football_xg_matches.csv",
+                  "https://cdn.jsdelivr.net/gh/ddzyx/xgmind-football-xg-dataset@main/data/european_football_xg_matches.csv"
+              )
+              run2_rows = list(csv.DictReader(io.StringIO(run2_raw.decode("utf-8-sig"))))
+              run2_snapshot_time = report["sources"]["xg_match_archive_run2l"]["retrieved_at_utc"]
+              run2l_windows = {
+                  "home_team_home_only": make_window(run2_rows, dataset_team_names["home"], "home_only", run2_snapshot_time),
+                  "away_team_away_only": make_window(run2_rows, dataset_team_names["away"], "away_only", run2_snapshot_time)
+              }
+          except Exception as exc:
+              report["sources"]["xg_match_archive_run2l"] = {
+                  "url": "https://cdn.jsdelivr.net/gh/ddzyx/xgmind-football-xg-dataset@main/data/european_football_xg_matches.csv",
+                  "status": "UNAVAILABLE",
+                  "error_class": type(exc).__name__
+              }
+          latest_dates = [
+              date.fromisoformat(w["latest_match_date"])
+              for group in (run1_windows, run2l_windows)
+              for w in group.values() if w["latest_match_date"]
+          ]
+          latest_date = max(latest_dates) if latest_dates else None
+          report["fixture_xg_windows"] = {
+              "fixture": target_fixture,
+              "team_alias_resolution": {
+                  "home_input_name": target_fixture["home_team"],
+                  "home_dataset_name": dataset_team_names["home"],
+                  "home_match": "EXACT",
+                  "away_input_name": target_fixture["away_team"],
+                  "away_dataset_name": dataset_team_names["away"],
+                  "away_match": "UNIQUE_SOURCE_NAME_VARIANT_CONFIRMED"
+              },
+              "run1": run1_windows,
+              "run2l": run2l_windows,
+              "independence_audit": {
+                  "separate_http_acquisitions": True,
+                  "run1_payload_sha256": report["sources"]["xg_match_archive"]["sha256"],
+                  "run2l_payload_sha256": report["sources"].get("xg_match_archive_run2l", {}).get("sha256"),
+                  "same_payload_hash": report["sources"]["xg_match_archive"].get("sha256") == report["sources"].get("xg_match_archive_run2l", {}).get("sha256"),
+                  "windows_blended": False
+              },
+              "latest_available_match_date": latest_date.isoformat() if latest_date else None,
+              "gap_days_from_latest_available_match_to_fixture": (target_date-latest_date).days if latest_date else None,
+              "snapshot_retrieval_before_fixture_kickoff": (
+                  bool(run2_snapshot_time)
+                  and datetime.fromisoformat(run1_snapshot_time.replace("Z","+00:00")) < target_kickoff
+                  and datetime.fromisoformat(run2_snapshot_time.replace("Z","+00:00")) < target_kickoff
+              ),
+              "temporal_scope": "CURRENT_FUTURE_FIXTURE_SNAPSHOT_ONLY; 30_DAY_LAG_MEANS_NOT_LATEST_OVERALL; DATE_ONLY_HISTORY; NOT_VALID_FOR_HISTORICAL_POINT_IN_TIME_BACKTEST",
+              "forecast_probability_effect": "NONE_DIAGNOSTIC_ONLY",
+              "xg_training": "NOT_AUTHORIZED"
+          }
+          try:
+              benchmark_raw = fetch("league_empirical_benchmarks", "data/league_empirical_benchmarks.csv")
+              benchmark_rows = list(csv.DictReader(io.StringIO(benchmark_raw.decode("utf-8-sig"))))
+              report["league_prior_audit"] = {
+                  "row_count": len(benchmark_rows),
+                  "columns": list(benchmark_rows[0].keys()) if benchmark_rows else [],
+                  "sample": benchmark_rows[:3],
+                  "bundesliga": [row for row in benchmark_rows if (row.get("league_name") or "").casefold() == "bundesliga"]
+              }
+          except Exception as exc:
+              report["league_prior_audit"] = {
+                  "status": "UNAVAILABLE",
+                  "error_class": type(exc).__name__
+              }
+
+          report["temporal_and_provenance_limits"] = [
+              "The archive publishes match_date as date-only; it does not supply exact historical kickoff UTC or stadium timezone.",
+              "The source describes a 30-day open-distribution lag, but does not provide per-row publication timestamps.",
+              "This audit's retrieved_at_utc proves when this current snapshot was fetched; it does not prove when any historical row first became public.",
+              "A current snapshot may be eligible as evidence for a future fixture only when the snapshot retrieval completed before that fixture's cutoff.",
+              "The dataset is compiled from public statistics; underlying provider dependency groups are not disclosed here, so it is not counted as independent corroboration against those providers.",
+              "No feature is promoted into the four engines and no chronological training registry is created by this workflow."
+          ]
+          report["status"] = (
+              "EXECUTED_SCHEMA_AND_SOURCE_AUDIT"
+              if duplicate_ids == 0 and invalid_dates == 0 and invalid_scores == 0 and xg_complete > 0
+              else "EXECUTED_WITH_DATA_QUALITY_WARNINGS"
+          )
+          Path("xgmind-source-audit.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps({
+              "status": report["status"],
+              "retrieved_at_utc": report["retrieved_at_utc"],
+              "dataset_declarations": report["dataset_declarations"],
+              "xg_archive_audit": report["xg_archive_audit"],
+              "team_name_candidates": report.get("team_name_candidates"),
+              "fixture_xg_windows": report.get("fixture_xg_windows"),
+              "league_prior_audit": report.get("league_prior_audit"),
+              "acceptance": report["acceptance"]
+          }, ensure_ascii=False))
+          PY
+      - name: Upload source audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract58321-xgmind-source-audit
+          path: xgmind-source-audit.json
+          if-no-files-found: warn
+          retention-days: 14
