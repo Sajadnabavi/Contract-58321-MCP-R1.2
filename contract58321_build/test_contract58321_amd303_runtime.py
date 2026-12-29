@@ -82,3 +82,20 @@ def test_archive_refuses_missing_database_url(monkeypatch):
 
 def test_archive_canonicalization_is_stable():
     assert _canonical({"b":2,"a":1})==_canonical({"a":1,"b":2})
+
+    
+def test_draw_calibration_can_emit_separate_holdout_artifact_and_registry():
+    rows=_draw_rows(500)
+    for i,row in enumerate(rows):
+        v=(i%100)/100
+        row["features"]={
+            "home_draw_persistence":v,"away_draw_persistence":1-v,
+            "home_equalizer_conversion":v,"away_equalizer_conversion":1-v,
+            "home_lead_protection_rate":v,"away_lead_protection_rate":1-v}
+        row["actual_draw"]=v>0.5
+    out=train_draw_run(rows,"RUN1",kickoff_utc="2015-01-01T00:00:00Z")
+    assert out["status"]=="EXECUTED_DRAW_CHRONOLOGICAL_HOLDOUT_VALIDATED"
+    assert out["holdout_n"]>=100
+    assert len(out["registry"])==6
+    assert out["artifact"]["immutable"] is True
+    assert out["artifact"]["payload_sha256"]
