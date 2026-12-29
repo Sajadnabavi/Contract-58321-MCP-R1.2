@@ -180,6 +180,42 @@ def _statsbomb_open_data(client: httpx.Client, competition_id: int,
     }
 
 
+def acquire_pitchapi_match_evidence(*, match_id: str, timeout_seconds: float = 15.0) -> dict[str, Any]:
+    """Acquire one PitchAPI match independently, without requiring an API-Football key.
+
+    The free PitchAPI key is optional at runtime. Missing key, match ID, coverage,
+    or provider errors remain explicit; this function never changes probabilities.
+    """
+    if not isinstance(match_id, str) or not match_id.strip() or len(match_id.strip()) > 128:
+        raise ValueError("match_id must be a non-empty string of at most 128 characters")
+    if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or not 1 <= timeout_seconds <= 60:
+        raise ValueError("timeout_seconds must be between 1 and 60")
+    started = _now()
+    with httpx.Client(timeout=float(timeout_seconds), follow_redirects=False) as client:
+        provider = _pitchapi(client, match_id.strip())
+    ledger = provider.get("source_ledger", [])
+    return {
+        "contract": "58321",
+        "module": "PITCHAPI_STANDALONE_MATCH_EVIDENCE",
+        "status": provider.get("status", "UNKNOWN_PROVIDER_STATUS"),
+        "started_at_utc": started,
+        "completed_at_utc": _now(),
+        "provider": "PitchAPI",
+        "match_id": match_id.strip(),
+        "field_status": provider.get("field_status", {}),
+        "source_ledger": ledger,
+        "data": provider.get("data", {}),
+        "consumer_status": {
+            "raw_evidence_acquired": "EXECUTED" if ledger else "NOT_EXECUTED",
+            "validated_feature_builder": "NOT_IMPLEMENTED",
+            "four_engine_numeric_consumption": "NOT_EXECUTED",
+            "prediction_or_simulation": "NOT_RUN",
+        },
+        "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+        "policy": "FREE_ONLY; NO_PAID_PLAN_OR_OVERAGE; MISSING_FIELDS_REMAIN_UNKNOWN",
+    }
+
+
 def acquire_multi_provider_match_evidence(
     *, api_football_fixture_id: int, home_team_id: int, away_team_id: int,
     season: int, pitchapi_match_id: str | None = None,

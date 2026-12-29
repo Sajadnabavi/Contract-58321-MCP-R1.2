@@ -151,5 +151,39 @@ class MultiProviderTests(unittest.TestCase):
         self.assertEqual(len(result["providers"]["pitchapi"]["source_ledger"]), 6)
         self.assertFalse(any("api-sports.io" in url for url in fake.calls))
 
+
+
+class PitchAPIStandaloneTests(unittest.TestCase):
+    def test_pitchapi_runs_without_api_football_and_keeps_missing_key_explicit(self):
+        from contract58321_multi_provider import acquire_pitchapi_match_evidence
+        with patch.dict(os.environ, {}, clear=True):
+            result = acquire_pitchapi_match_evidence(match_id="pitch-match-1")
+        self.assertEqual(result["status"], "NOT_CONNECTED_KEY_REQUIRED")
+        self.assertEqual(result["provider"], "PitchAPI")
+        self.assertEqual(result["source_ledger"], [])
+        self.assertEqual(result["consumer_status"]["four_engine_numeric_consumption"], "NOT_EXECUTED")
+        self.assertEqual(result["forecast_effect"], "NONE_DIAGNOSTIC_ONLY")
+
+    def test_pitchapi_standalone_records_six_source_payloads_without_logging_key(self):
+        from contract58321_multi_provider import acquire_pitchapi_match_evidence
+        class FakeClient:
+            def __init__(self, *args, **kwargs): self.calls = []
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def get(self, url, headers=None, params=None):
+                self.calls.append((url, headers))
+                request = httpx.Request("GET", url)
+                return httpx.Response(200, json={"data": []}, request=request)
+        fake = FakeClient()
+        with patch.dict(os.environ, {"PITCHAPI_API_KEY":"fake-pitch-key"}, clear=True):
+            with patch("contract58321_multi_provider.httpx.Client", return_value=fake):
+                result = acquire_pitchapi_match_evidence(match_id="pitch-match-1")
+        self.assertEqual(result["status"], "RETRIEVED")
+        self.assertEqual(len(result["source_ledger"]), 6)
+        self.assertTrue(all(len(x["payload_sha256"]) == 64 for x in result["source_ledger"]))
+        self.assertNotIn("fake-pitch-key", str(result))
+        self.assertEqual(result["forecast_effect"], "NONE_DIAGNOSTIC_ONLY")
+
+
 if __name__ == "__main__":
     unittest.main()
