@@ -52,8 +52,9 @@ def _numeric_leaves(value: Any, prefix: str = "$") -> dict[str, float]:
 def verify_calculation(record: dict[str, Any]) -> dict[str, Any]:
     """Compare producer output with independently recomputed and optional reference outputs."""
     required = ("calculation_id", "raw_inputs", "input_units", "source_manifest",
-                "formula", "formula_version", "code_version", "parameters",
-                "primary_output", "independent_output")
+                "formula", "formula_version", "code_version", "independent_method",
+                "independent_code_version", "parameters", "primary_output",
+                "independent_output", "reference_output")
     missing = [key for key in required if key not in record or record[key] is None]
     if missing:
         return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED",
@@ -61,21 +62,30 @@ def verify_calculation(record: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(record["source_manifest"], list) or not record["source_manifest"]:
         return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED",
                 "reason": "EMPTY_SOURCE_MANIFEST"}
+    for source in record["source_manifest"]:
+        if not isinstance(source, dict) or not all(source.get(key) for key in
+                ("source_id", "sha256", "retrieved_at")):
+            return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED",
+                    "reason": "INCOMPLETE_SOURCE_PROVENANCE"}
+    if not isinstance(record["input_units"], dict) or not record["input_units"]:
+        return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED",
+                "reason": "MISSING_INPUT_UNITS"}
     if not isinstance(record["formula"], str) or not record["formula"].strip():
         return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED", "reason": "EMPTY_FORMULA"}
-    if not isinstance(record["formula_version"], str) or not isinstance(record["code_version"], str):
+    if not all(isinstance(record[key], str) and record[key].strip() for key in
+               ("formula_version", "code_version", "independent_method", "independent_code_version")):
         return {"schema_version": SCHEMA_VERSION, "status": "BLOCKED", "reason": "UNVERSIONED_METHOD"}
     try:
         input_hash = digest(record["raw_inputs"])
         primary = _numeric_leaves(record["primary_output"])
         independent = _numeric_leaves(record["independent_output"])
-        reference = _numeric_leaves(record.get("reference_output")) if record.get("reference_output") is not None else None
+        reference = _numeric_leaves(record["reference_output"])
     except (TypeError, ValueError):
         return {"schema_version": SCHEMA_VERSION, "status": "FAIL", "reason": "NON_CANONICAL_OR_NONFINITE_INPUT"}
     if not primary or primary.keys() != independent.keys():
         return {"schema_version": SCHEMA_VERSION, "status": "FAIL",
                 "reason": "OUTPUT_SHAPE_OR_NUMERIC_CONTENT_MISMATCH"}
-    if reference is not None and reference.keys() != primary.keys():
+    if not reference or reference.keys() != primary.keys():
         return {"schema_version": SCHEMA_VERSION, "status": "FAIL",
                 "reason": "REFERENCE_SHAPE_MISMATCH"}
     atol = record.get("absolute_tolerance", 1e-10)
@@ -94,18 +104,18 @@ def verify_calculation(record: dict[str, Any]) -> dict[str, Any]:
             comparisons[key]["reference"] = ref
             comparisons[key]["reference_match"] = abs(actual - ref) <= float(atol) + float(rtol) * abs(ref)
     independent_ok = all(row["independent_match"] for row in comparisons.values())
-    reference_ok = reference is None or all(row["reference_match"] for row in comparisons.values())
+    reference_ok = all(row["reference_match"] for row in comparisons.values())
     status = "PASS" if independent_ok and reference_ok else "FAIL"
     return {
         "schema_version": SCHEMA_VERSION, "status": status,
         "calculation_id": str(record["calculation_id"]),
         "input_sha256": input_hash, "method_sha256": digest({
             "formula": record["formula"], "formula_version": record["formula_version"],
-            "code_version": record["code_version"], "parameters": record["parameters"],
+            "code_version": record["code_version"], "independent_method": record["independent_method"],\n            "independent_code_version": record["independent_code_version"], "parameters": record["parameters"],
             "input_units": record["input_units"],
         }),
         "independent_recomputation_present": True,
-        "reference_comparison_present": reference is not None,
+        "reference_comparison_present": True,
         "comparisons": comparisons,
         "reason": "INDEPENDENT_AND_REFERENCE_CHECKS_PASSED" if status == "PASS" else "NUMERICAL_MISMATCH",
     }
