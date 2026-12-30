@@ -816,10 +816,63 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 # The Poisson union remains available for audit only; it is not final Double Chance.
 from contract58321_draw_release_gate import apply_draw_release_gate as _apply_amd268_draw_release_gate
 
+def _apply_invae_release_gate(result: dict[str, Any]) -> dict[str, Any]:
+    """Never expose unverified 1X2 or goal-space outputs as an authorized forecast."""
+    if not isinstance(result, dict) or "forecast_classes" not in result:
+        return result
+    goal_audit = result.get("amd_invae_goal_rate_verification", {})
+    score_audit = result.get("amd_invae_score_distribution_verification", {})
+    both_runs_pass = (
+        goal_audit.get("status") == "PASS"
+        and score_audit.get("status") == "PASS"
+        and goal_audit.get("run1", {}).get("status") == "PASS"
+        and goal_audit.get("run2l", {}).get("status") == "PASS"
+        and score_audit.get("run1", {}).get("status") == "PASS"
+        and score_audit.get("run2l", {}).get("status") == "PASS"
+    )
+    # CI test-evidence attestations and independent-run certificates are not
+    # yet supplied by this runtime path. Therefore numerical diagnostics alone
+    # cannot authorize a production pick or goal total.
+    runtime_certificate_present = bool(result.get("amd_invae_runtime_certificate"))
+    authorized = both_runs_pass and runtime_certificate_present
+    goal_audit["forecast_goal_rate_consumption_authorized"] = authorized
+    score_audit["forecast_score_distribution_consumption_authorized"] = authorized
+    result["amd_invae_release_gate"] = {
+        "status": "PASS" if authorized else "BLOCKED",
+        "goal_rates_verified_both_runs": both_runs_pass,
+        "runtime_certificate_present": runtime_certificate_present,
+        "reason": ("complete run-specific numerical and runtime certificates present"
+                   if authorized else
+                   "goal/score verification is diagnostic; runtime test and run certificates are absent"),
+        "policy": "No 1X2 selection, expected-goal total, or exact-score estimate is authorized unless INVAE passes for both independent runs.",
+    }
+    if not authorized:
+        result["diagnostic_forecast_classes"] = result["forecast_classes"]
+        result["forecast_classes"] = {
+            "run1_selected_class": None,
+            "run2l_pre_hard_zero_vector": None,
+            "run2l_conditional_vector": None,
+            "run2l_selected_class": None,
+            "double_chance_union": None,
+            "authorization": "BLOCKED_BY_INVAE_DIAGNOSTIC_ONLY",
+            "reason": result["amd_invae_release_gate"]["reason"],
+        }
+        result["estimated_parameters_diagnostic_only"] = result.get("estimated_parameters")
+        result["estimated_parameters"] = None
+        result["status"] = "EXECUTED_PARTIAL_NUMERICAL_VERIFICATION_BLOCKED"
+        release = result.setdefault("contract_release_gate", {})
+        release["status"] = "BLOCKED_INDEPENDENT_NUMERICAL_VERIFICATION"
+        reasons = release.setdefault("blocking_reasons", [])
+        reasons.append("INVAE has not issued complete runtime certificates for goal magnitudes and score distributions in both independent runs")
+    return result
+
+
 _unrestricted_amd257_run_pipeline = run_pipeline
 
 def run_pipeline(*args, **kwargs):
-    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    result = _unrestricted_amd257_run_pipeline(*args, **kwargs)
+    result = _apply_amd268_draw_release_gate(result)
+    return _apply_invae_release_gate(result)
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,
