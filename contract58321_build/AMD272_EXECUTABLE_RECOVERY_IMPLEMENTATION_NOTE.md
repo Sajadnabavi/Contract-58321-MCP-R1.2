@@ -8,7 +8,7 @@ The coordinator is an executable library primitive and regression-tested indepen
 
 ## Tests
 
-Six unit tests cover independent execution, provider outage isolation, consumer outage isolation, incomplete execution proof, acquisition-ID reuse, and evidence-ID overlap.
+Seven unit tests cover independent execution, provider outage isolation, consumer outage isolation, incomplete execution proof, acquisition-ID reuse, and evidence-ID overlap.
 
 ## Multi-source deep-recovery policy (>10X)
 
@@ -41,4 +41,4 @@ Run2-L must re-acquire home-only and away-only match evidence from the providers
 
 ### Operational status
 
-As of this implementation note, the repository contains multiple source probes and this PR adds a tested-intent coordinator, but this coordinator is not yet wired into every production prediction route. GitHub Actions for the current PR branch are queued; CI success is not yet established. No claim is made that every league, every injury, every lineup, odds history, or every xG field is available from free public sources.
+As of this implementation note, the repository contains multiple source probes and this PR adds a tested-intent coordinator, but this coordinator is not yet wired into every production prediction route. GitHub Actions for the current PR branch are queued; CI success is not yet established. The coordinator's source payload hash validation requires a canonical 64-character lowercase SHA-256 value. No claim is made that every league, every injury, every lineup, odds history, or every xG field is available from free public sources.
