@@ -10,7 +10,7 @@ from contract58321_dual_run_orchestrator import (
 def test_run2l_always_removes_home_win_and_selects_away_when_conditional_mass_is_larger():
     selected, result = _select_run2l_survivor({"1": 0.417, "X": 0.2625, "2": 0.3205})
     assert selected == "2"
-    assert result["conditional"] == pytest.approx({"1": 0.0, "X": 0.4503, "2": 0.5497})
+    assert result["conditional"] == pytest.approx({"1": 0.0, "X": 0.4502572899, "2": 0.5497427101})
     assert result["audit"]["removed_home_win_class"] == "1"
     assert result["audit"]["retained_classes"] == ["X", "2"]
 
