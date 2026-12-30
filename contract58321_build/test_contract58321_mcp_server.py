@@ -303,6 +303,18 @@ class MCPBridgeTests(unittest.TestCase):
     def test_bad_execute_payload_is_blocked_before_engine_run(self):
         r=self.post({'jsonrpc':'2.0','id':4,'method':'tools/call','params':{'name':'contract58321_execute_match','arguments':{}}})
         self.assertIn('error',r.json())
+
+    def test_amd328_blocks_analyst_package_forecast_bypass(self):
+        r=self.post({'jsonrpc':'2.0','id':41,'method':'tools/call','params':{'name':'contract58321_execute_analyst_packages','arguments':{}}})
+        self.assertIn('error',r.json())
+
+    def test_amd328_blocks_amd257_name_forecast_bypass(self):
+        r=self.post({'jsonrpc':'2.0','id':42,'method':'tools/call','params':{'name':'contract58321_execute_amd257_by_team_names','arguments':{}}})
+        self.assertIn('error',r.json())
+
+    def test_amd328_blocks_amd257_id_forecast_bypass(self):
+        r=self.post({'jsonrpc':'2.0','id':43,'method':'tools/call','params':{'name':'contract58321_execute_amd257_prediction','arguments':{}}})
+        self.assertIn('error',r.json())
     def test_unknown_method(self):
         r=self.post({'jsonrpc':'2.0','id':5,'method':'not-a-method','params':{}})
         self.assertEqual(r.json()['error']['code'],-32601)

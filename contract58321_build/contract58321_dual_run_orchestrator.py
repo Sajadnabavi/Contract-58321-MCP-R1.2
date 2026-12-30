@@ -109,16 +109,8 @@ def _validate_t10(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
 
 
 def _t10_status(bundle: Mapping[str, Any], kickoff_utc: str) -> dict:
-    """T-10 is a qualification signal, not a global execution kill-switch.
-
-    A missing or invalid exact snapshot downgrades the run to PARTIAL. All other
-    evidence still has to be pre-kickoff and independently validated; this does
-    not permit post-kickoff leakage or allow a partial run to claim T-10.
-    """
-    try:
-        return {"status": "VERIFIED_EXACT_T10", **_validate_t10(bundle, kickoff_utc)}
-    except DualRunGateError as exc:
-        return {"status": "PARTIAL_T10_UNAVAILABLE", "reason": str(exc)}
+    """Mandatory release prerequisite: missing exact stadium-local T-10 aborts."""
+    return {"status": "VERIFIED_EXACT_T10", **_validate_t10(bundle, kickoff_utc)}
 
 
 def _validate_bundle(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dict:
@@ -185,7 +177,11 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
         rows = samples.get(key)
         if not isinstance(rows, list) or not rows:
             raise DualRunGateError(
-                f"{label}: {key} has zero verified matches; status must remain UNKNOWN and no forecast may be fabricated"
+                f"{label}: {key} has zero verified matches; forecast execution is not started"
+            )
+        if len(rows) < 5:
+            raise DualRunGateError(
+                f"{label}: {key} requires at least five independently verified matches; forecast execution is not started"
             )
         if any(not isinstance(x, Mapping) for x in rows):
             raise DualRunGateError(f"{label}: {key} contains a malformed match record")
@@ -638,6 +634,11 @@ def execute_dual_run_pipeline(
         release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_BEHAVIORAL_EVIDENCE"
     else:
         release_status = "DUAL_RUN_SERVER_EXECUTION_PARTIAL_T10_UNAVAILABLE"
+    if release_status != "DUAL_RUN_SERVER_EXECUTION_VERIFIED":
+        raise DualRunGateError(
+            "Forecast release aborted: every mandatory T-10, five-match, behavioral, tactical, "
+            "and numeric-consumption gate must pass; partial outputs are never returned."
+        )
     return {
         "status": release_status,
         "fixture": {"home": home, "away": away, "kickoff_utc": _aware_utc(kickoff, "kickoff_utc").isoformat(),
