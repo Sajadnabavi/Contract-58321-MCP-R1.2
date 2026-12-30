@@ -53,11 +53,18 @@ def _validate_acquisition(run_id: str, package: Any) -> dict:
     source_ids = [str(x.get("source_id", "")).strip() for x in sources if isinstance(x, Mapping)]
     if len(source_ids) != len(sources) or any(not x for x in source_ids) or len(set(source_ids)) != len(source_ids):
         raise RecoveryContractError(f"{run_id}: source IDs must be unique and non-empty")
+    source_fingerprints = []
+    for source in sources:
+        source_key = str(source.get("source_key") or source.get("source_url") or source.get("source_id")).strip()
+        payload_hash = str(source.get("payload_sha256", "")).strip().lower()
+        if not payload_hash:
+            raise RecoveryContractError(f"{run_id}: each source requires payload_sha256 for independence audit")
+        source_fingerprints.append((source_key, payload_hash))
     samples = package.get("samples")
     if not isinstance(samples, Mapping):
         raise RecoveryContractError(f"{run_id}: samples mapping is required")
     return {"acquisition_id": acquisition_id, "evidence_record_ids": list(evidence_ids),
-            "source_ids": source_ids, "samples": dict(samples),
+            "source_ids": source_ids, "source_fingerprints": source_fingerprints, "samples": dict(samples),
             "payload_sha256": _digest(dict(package)), "package": dict(package)}
 
 
@@ -116,6 +123,9 @@ def execute_non_blocking_recovery(
         elif set(a["evidence_record_ids"]) & set(b["evidence_record_ids"]):
             acquired["RUN1"] = {"status": "INVALID", "reason": "Run1 and Run2-L evidence record IDs overlap"}
             acquired["RUN2L"] = {"status": "INVALID", "reason": "Run1 and Run2-L evidence record IDs overlap"}
+        elif set(a["source_fingerprints"]) & set(b["source_fingerprints"]):
+            acquired["RUN1"] = {"status": "INVALID", "reason": "Run1 and Run2-L reused identical source endpoint payload fingerprints"}
+            acquired["RUN2L"] = {"status": "INVALID", "reason": "Run1 and Run2-L reused identical source endpoint payload fingerprints"}
 
     executions = {}
     for run_id in RUNS:
