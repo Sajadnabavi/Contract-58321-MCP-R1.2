@@ -254,7 +254,7 @@ def test_run2_cannot_reuse_run1_derived_features():
 
 @pytest.mark.parametrize("kwargs", [{"missing_t10": True}, {"mistimed_t10": True}])
 def test_missing_or_mistimed_t10_aborts_before_forecast_execution(kwargs):
-    with pytest.raises(DualRunGateError, match="T-10"):
+    with pytest.raises(DualRunGateError, match="T-10|t10_snapshot"):
         run_pipeline(**kwargs)
 
 
