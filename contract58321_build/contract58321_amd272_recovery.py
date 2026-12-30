@@ -57,13 +57,13 @@ def _validate_acquisition(run_id: str, package: Any) -> dict:
         raise RecoveryContractError(f"{run_id}: source IDs must be unique and non-empty")
     source_fingerprints = []
     for source in sources:
-        source_key = str(source.get("source_key") or source.get("source_url") or source.get("source_id")).strip()
+        source_key = str(source.get("source_key") or source.get("source_url") or source.get("url") or "").strip()
         payload_hash = str(source.get("payload_sha256", "")).strip().lower()
         if not source_key:
             raise RecoveryContractError(f"{run_id}: each source requires a stable source_key/source_url")
         if not _SHA256_RE.fullmatch(payload_hash):
             raise RecoveryContractError(f"{run_id}: each source requires a valid 64-character lowercase SHA-256 payload hash")
-        source_fingerprints.append((source_key, payload_hash))
+        source_fingerprints.append((source_key.rstrip("/"), payload_hash))
     samples = package.get("samples")
     if not isinstance(samples, Mapping):
         raise RecoveryContractError(f"{run_id}: samples mapping is required")
