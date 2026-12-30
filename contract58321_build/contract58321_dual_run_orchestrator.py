@@ -175,7 +175,11 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
     cutoff = kickoff - timedelta(minutes=10)
     for key, expected_side in required:
         rows = samples.get(key)
-        if not isinstance(rows, list) or len(rows) < 5:
+        if not isinstance(rows, list) or not rows:
+            raise DualRunGateError(
+                f"{label}: {key} has zero verified matches; forecast execution is not started"
+            )
+        if len(rows) < 5:
             raise DualRunGateError(
                 f"{label}: {key} requires at least five independently verified matches; forecast execution is not started"
             )
