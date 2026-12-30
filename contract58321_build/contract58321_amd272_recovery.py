@@ -64,7 +64,7 @@ def _validate_acquisition(run_id: str, package: Any) -> dict:
             raise RecoveryContractError(f"{run_id}: each source requires a stable source_key/source_url")
         if not _SHA256_RE.fullmatch(payload_hash):
             raise RecoveryContractError(f"{run_id}: each source requires a valid 64-character lowercase SHA-256 payload hash")
-        if source_key.startswith(("http://", "https://")):
+        if source_key.lower().startswith(("http://", "https://")):
             parsed = urlsplit(source_key)
             if not parsed.netloc:
                 raise RecoveryContractError(f"{run_id}: source URL must have a valid host")
