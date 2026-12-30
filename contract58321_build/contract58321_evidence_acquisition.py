@@ -532,6 +532,135 @@ def _openligadb_fallback(*, fixture: Mapping[str, Any]) -> dict[str, Any]:
     return results
 
 
+def acquire_professional_evidence_run(*, fixture: Mapping[str, Any],
+                                    run_label: str,
+                                    season: int | None = None,
+                                    timeout_seconds: float = 20.0) -> dict[str, Any]:
+    """Acquire exactly one run's two windows; never prefetch the other run.
+
+    The production coordinator must call RUN1, complete its consumers/freeze/
+    postmortem, and only then call RUN2L. This adapter has no code path that
+    fetches both runs in one invocation. It is evidence acquisition only and
+    never claims forecast-release eligibility.
+    """
+    if run_label not in {"RUN1", "RUN2L"}:
+        raise AcquisitionError("run_label must be RUN1 or RUN2L")
+    if not isinstance(fixture, Mapping):
+        raise AcquisitionError("fixture must be a mapping")
+    kickoff = _utc(fixture.get("kickoff_utc"))
+    cutoff = kickoff - timedelta(minutes=10)
+    home_id, away_id = fixture.get("home_team_id"), fixture.get("away_team_id")
+    ids_valid = (
+        isinstance(home_id, int) and not isinstance(home_id, bool) and home_id > 0
+        and isinstance(away_id, int) and not isinstance(away_id, bool) and away_id > 0
+        and home_id != away_id
+    )
+    if not 1 <= timeout_seconds <= 60:
+        raise AcquisitionError("timeout_seconds must be between 1 and 60")
+    window_specs = (
+        (("run1_home_all_venue", home_id, None),
+         ("run1_away_all_venue", away_id, None))
+        if run_label == "RUN1" else
+        (("run2l_home_home", home_id, "home"),
+         ("run2l_away_away", away_id, "away"))
+    )
+    acquired: dict[str, Any] = {}
+    api_key = os.getenv("API_FOOTBALL_KEY", "").strip()
+    if api_key and ids_valid:
+        base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as raw_client:
+            client = _RateLimitClient(raw_client)
+            for window_name, team_id, venue_filter in window_specs:
+                acquired[window_name] = _acquire_window(
+                    client, key=api_key, base=base, team_id=team_id,
+                    cutoff=cutoff, venue_filter=venue_filter,
+                    window_name=window_name, season=season)
+            api_rate_limited = client.rate_limited
+            api_requests_made = client.requests_made
+    else:
+        api_rate_limited = False
+        api_requests_made = 0
+
+    fallback = None
+    if not acquired or any(v.get("sample_count", 0) < 5 for v in acquired.values()):
+        try:
+            fallback_run = _openligadb_run(fixture=fixture, run_label=run_label)
+            fallback = fallback_run
+            for key, candidate in fallback_run["windows"].items():
+                current = acquired.get(key)
+                current_count = current.get("sample_count", 0) if current else 0
+                candidate_count = candidate.get("sample_count", 0)
+                if current is None or candidate_count > current_count:
+                    chosen = dict(candidate)
+                    chosen["selected_provider"] = "OpenLigaDB"
+                    chosen["selection_reason"] = "LARGER_VERIFIED_SAMPLE"
+                    if current is not None:
+                        chosen["alternate_provider_evidence"] = {
+                            "provider": "API-Football",
+                            "sample_count": current_count,
+                            "acquisition_id": current.get("acquisition_id"),
+                            "matches": current.get("matches", []),
+                            "source_ledger": current.get("source_ledger", []),
+                        }
+                    acquired[key] = chosen
+                elif current is not None:
+                    current["alternate_provider_evidence"] = {
+                        "provider": "OpenLigaDB",
+                        "sample_count": candidate_count,
+                        "acquisition_id": candidate.get("acquisition_id"),
+                        "matches": candidate.get("matches", []),
+                        "source_ledger": candidate.get("source_ledger", []),
+                    }
+
+    expected_keys = [x[0] for x in window_specs]
+    if set(acquired) - set(expected_keys):
+        raise AcquisitionError("single-run adapter returned a foreign run window")
+    counts = {key: int((acquired.get(key) or {}).get("sample_count", 0)) for key in expected_keys}
+    all_targets_met = all(counts[key] >= 5 for key in expected_keys)
+    run_acquisition_id = _hash({
+        "run_label": run_label,
+        "fixture_id": fixture.get("fixture_id"),
+        "kickoff_utc": kickoff.isoformat(),
+        "window_acquisition_ids": {
+            key: (acquired.get(key) or {}).get("acquisition_id") for key in expected_keys
+        },
+        "source_hashes": {
+            key: sorted({
+                str(x.get("payload_sha256")) for x in
+                (acquired.get(key) or {}).get("source_ledger", [])
+                if x.get("payload_sha256")
+            }) for key in expected_keys
+        },
+    })
+    return {
+        "contract": "58321",
+        "amendment": "AMD337",
+        "run_label": run_label,
+        "acquisition_id": run_acquisition_id,
+        "cutoff_utc": cutoff.isoformat(),
+        "windows": {key: acquired.get(key, {
+            "window": key, "sample_count": 0, "matches": [],
+            "source_ledger": [], "status": "UNKNOWN_NO_VERIFIED_MATCHES"
+        }) for key in expected_keys},
+        "sample_counts": counts,
+        "sample_target_met": all_targets_met,
+        "status": "ACQUIRED_TARGET_MET" if all_targets_met else
+                  "ACQUIRED_BUT_FORECAST_MUST_ABORT",
+        "api_football_requests_made": api_requests_made,
+        "api_football_rate_limited": api_rate_limited,
+        "openligadb_fallback_status": (fallback or {}).get("status", "NOT_REQUIRED_OR_UNAVAILABLE"),
+        "t10_capture_status": "NOT_CAPTURED_BY_HISTORICAL_ACQUISITION",
+        "four_engine_execution": "NOT_EXECUTED_BY_ACQUISITION_ADAPTER",
+        "prediction_release_eligible": False,
+        "sequence_contract": (
+            "RUN1_ONLY; caller must finish all Run1 consumers, immutable freeze and postmortem "
+            "before invoking this adapter again with RUN2L"
+            if run_label == "RUN1" else
+            "RUN2L_ONLY; invocation is valid only after externally verified RUN1 freeze and postmortem"
+        ),
+    }
+
+
 def acquire_professional_evidence(*, fixture: Mapping[str, Any],
                                   season: int | None = None,
                                   timeout_seconds: float = 20.0) -> dict[str, Any]:
