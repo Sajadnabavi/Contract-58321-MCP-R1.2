@@ -197,7 +197,8 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
             source_id = str(row.get("source_id", "")).strip()
             record_id = str(row.get("evidence_record_id", "")).strip()
             if not source_id or source_id not in source_ids or not record_id or record_id not in evidence_ids:
-                raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")            if not row.get("opponent") or row.get("result") not in {"W", "D", "L"} or row.get("finished") is not True:
+                raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")
+            if not row.get("opponent") or row.get("result") not in {"W", "D", "L"} or row.get("finished") is not True:
                 raise DualRunGateError(f"{label}: {key} match requires opponent, W/D/L result and finished=true")
             match_time = _aware_utc(row.get("match_utc"), f"{label}.{key}.match_utc")
             if match_time >= cutoff:
