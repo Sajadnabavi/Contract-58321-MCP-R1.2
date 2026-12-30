@@ -46,6 +46,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r contract58321_build/requirements.txt
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run AMD integrity evidence unit tests
+        run: |
+          python -m pytest -q contract58321_build/test_contract58321_integrity_evidence.py
+          python -m py_compile contract58321_build/contract58321_integrity_evidence.py contract58321_build/contract58321_integrity_prediction.py
       - name: Acquire native prediction and independent Run1 / Run2-L integrity evidence
         env:
           AMD257_PROVIDER: openligadb
