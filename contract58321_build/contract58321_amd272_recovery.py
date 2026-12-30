@@ -135,8 +135,11 @@ def execute_non_blocking_recovery(
                           "partial": sum(x["status"] == "PARTIAL" for x in values),
                           "unavailable": sum(x["status"] == "UNAVAILABLE" for x in values),
                           "not_executed": sum(x["status"] == "NOT_EXECUTED" for x in values)}
-    return {"amendment": "AMD272", "status": "EXECUTED" if all(
-                acquired[r]["status"] == "ACQUIRED" for r in RUNS) else "PARTIAL",
+    all_modules_executed = all(
+        executions[run_id][stage.name]["status"] == "EXECUTED"
+        for run_id in RUNS for stage in stages
+    )
+    return {"amendment": "AMD272", "status": "EXECUTED" if all_modules_executed else "PARTIAL",
             "run_acquisition": {r: {k: v for k, v in acquired[r].items() if k != "package"}
                                for r in RUNS},
             "module_execution": executions, "counts": counts,
