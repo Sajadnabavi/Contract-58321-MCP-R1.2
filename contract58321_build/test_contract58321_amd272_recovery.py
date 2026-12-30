@@ -75,7 +75,7 @@ class AMD272RecoveryTests(unittest.TestCase):
         def make(run):
             return {"acquisition_id": run + "-acq", "evidence_record_ids": [run + "-e1"],
                     "source_ledger": [{"source_id": run + "-source",
-                                       "source_key": "https://provider.example/results/season",
+                                       "url": "https://provider.example/results/season",
                                        "payload_sha256": "a" * 64}],
                     "samples": {"matches": [run + "-match"]}}
         out = execute_non_blocking_recovery(lambda: make("r1"), lambda: make("r2"),
@@ -84,6 +84,17 @@ class AMD272RecoveryTests(unittest.TestCase):
         self.assertEqual(out["run_acquisition"]["RUN2L"]["status"], "INVALID")
         self.assertIn("identical source endpoint payload fingerprints",
                       out["run_acquisition"]["RUN1"]["reason"])
+
+    def test_invalid_payload_hash_is_rejected(self):
+        def malformed(run):
+            return {"acquisition_id": run + "-acq", "evidence_record_ids": [run + "-e1"],
+                    "source_ledger": [{"source_id": run + "-source",
+                                       "url": "https://provider.example/" + run,
+                                       "payload_sha256": "not-a-sha256"}],
+                    "samples": {}}
+        out = execute_non_blocking_recovery(lambda: malformed("r1"), lambda: package("r2"),
+                                            [Stage("score", consumer)])
+        self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "UNAVAILABLE")
 
 
 if __name__ == "__main__":
