@@ -397,8 +397,7 @@ def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, mo
     if not isinstance(ack, Mapping):
         raise DualRunGateError(f"{label}: simulation server returned no acknowledgement")
     run_id = str(ack.get("server_run_id", "")).strip()
-    if not run_id or ack.get("status") != "COMPLETED" or ack.get("consumed") is not True:
-        raise DualRunGateError(f"{label}: server did not prove completed payload consumption")
+    if not run_id or ack.get("status") != "COMPLETED" or ack.get("consumed") is not True:        raise DualRunGateError(f"{label}: server did not prove completed payload consumption")
     if ack.get("payload_sha256") != payload_hash or ack.get("consumed_payload_sha256") != payload_hash:
         raise DualRunGateError(f"{label}: server-consumed payload hash mismatch")
     if ack.get("model_version") != model_version or not ack.get("output_artifact_id"):
@@ -434,22 +433,22 @@ def _select_run1_class(vector: Mapping[str, float], draw_preference_band: float 
 
 
 def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> tuple[str, dict]:
-    """Run2-L: select only the most probable of the two retained classes.
+    """Select Run2-L's complementary class after excluding Run1's selected class.
 
-    The full independent vector is validated and retained before Hard-Zero. The
-    removed Run1 class is excluded only from this final choice; no automatic
-    opposite-class rule or Run1 probability is used to choose the survivor.
+    Run2-L's full 1/X/2 vector is independently produced and preserved first.
+    The class selected by Run1 is then hard-zeroed; the other two classes are
+    normalized and compared. This makes Output 2 complementary without forcing
+    the opposite result or reusing Run1 probabilities.
     """
     if removed_class not in CLASSES:
-        raise DualRunGateError("RUN2L: invalid frozen Run1 class")
+        raise DualRunGateError("RUN2L: Run1 selected class is invalid; expected 1, X, or 2")
     values = _validate_probability_vector(vector, "RUN2L pre-Hard-Zero")
     retained = [k for k in CLASSES if k != removed_class]
     surviving_mass = sum(values[k] for k in retained)
     if surviving_mass <= 0:
-        raise DualRunGateError("RUN2L: no surviving probability mass after Hard-Zero")
-    conditional = {k: (values[k] / surviving_mass if k in retained else 0.0) for k in CLASSES}
-    # Strictly choose the larger conditional probability. Exact ties are
-    # resolved deterministically in favor of X, never by blindly opposing Run1.
+        raise DualRunGateError("RUN2L: no surviving probability mass after excluding Run1 class")
+    conditional = {k: (0.0 if k == removed_class else values[k] / surviving_mass) for k in CLASSES}
+    # Deterministic tie-break: X first, then stable class order.
     selected = max(retained, key=lambda k: (conditional[k], k == "X"))
     runner_up = next(k for k in retained if k != selected)
     audit = {
@@ -461,8 +460,9 @@ def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> t
         "selected_class": selected,
         "runner_up_class": runner_up,
         "selection_margin_percentage_points": round((conditional[selected] - conditional[runner_up]) * 100.0, 10),
-        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_CLASS_PROBABILITY",
+        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_PROBABILITY_AFTER_RUN1_CLASS_HARD_ZERO",
         "automatic_opposite_selection": False,
+        "run2l_full_vector_preserved": True,
     }
     return selected, {"conditional": conditional, "audit": audit}
 
@@ -597,8 +597,7 @@ def execute_dual_run_pipeline(
     if consumed_behavior_ids and set(consumed_behavior_ids) != set(behavioral_feature_ids):
         raise DualRunGateError("RUN2L: not all derived behavioral features were consumed")
     if set(r2_params) & set(r1_params):
-        raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")
-    if r2_hash == r1_hash:
+        raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")    if r2_hash == r1_hash:
         raise DualRunGateError("Run2-L must have a separately rebuilt simulation payload")
     if r2_payload["monte_carlo"]["seed"] == r1_payload["monte_carlo"]["seed"]:
         raise DualRunGateError("Run2-L requires an independent Monte Carlo random stream")
@@ -670,7 +669,7 @@ def execute_dual_run_pipeline(
         "run1_postmortem": dict(pm),
         "run2l": {"status": "SERVER_CONSUMPTION_VERIFIED", "pre_hard_zero_probabilities": r2_probs,
                   "conditional_probabilities": conditional, "selection_audit": run2l_selection["audit"], "selected_class": r2_class,
-                  "removed_class": r1_class, "payload_sha256": r2_hash,
+                  "removed_class": r1_class, "complementary_selection_rule": "HARD_ZERO_RUN1_SELECTED_CLASS_THEN_COMPARE_REMAINING_TWO", "payload_sha256": r2_hash,
                   "server_run_id": r2_server_id, "model_version": r2_model,
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"],
