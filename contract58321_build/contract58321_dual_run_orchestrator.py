@@ -432,30 +432,27 @@ def _select_run1_class(vector: Mapping[str, float], draw_preference_band: float 
     return max(CLASSES, key=lambda k: values[k])
 
 
-def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str = "1") -> tuple[str, dict]:
-    """Run2-L complementary output: hard-zero the home-win class, then compare X vs 2.
+def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> tuple[str, dict]:
+    """Select Run2-L's complementary class after excluding Run1's selected class.
 
-    Run2-L first validates and preserves its complete, independently produced 1/X/2
-    vector. For the complementary selection only, class "1" (home-team win) is
-    removed unconditionally; the remaining X and 2 probabilities are normalized
-    over their surviving mass and compared. The argument is retained for API
-    compatibility but any value other than "1" is rejected to prevent a caller
-    from silently changing the contract's complementary-output rule.
+    Run2-L's full 1/X/2 vector is independently produced and preserved first.
+    The class selected by Run1 is then hard-zeroed; the other two classes are
+    normalized and compared. This makes Output 2 complementary without forcing
+    the opposite result or reusing Run1 probabilities.
     """
-    if removed_class != "1":
-        raise DualRunGateError("RUN2L: complementary output must hard-zero home-win class '1'")
+    if removed_class not in CLASSES:
+        raise DualRunGateError("RUN2L: Run1 selected class is invalid; expected 1, X, or 2")
     values = _validate_probability_vector(vector, "RUN2L pre-Hard-Zero")
-    retained = ["X", "2"]
-    surviving_mass = values["X"] + values["2"]
+    retained = [k for k in CLASSES if k != removed_class]
+    surviving_mass = sum(values[k] for k in retained)
     if surviving_mass <= 0:
-        raise DualRunGateError("RUN2L: no surviving X/2 probability mass after removing home win")
-    conditional = {"1": 0.0, "X": values["X"] / surviving_mass, "2": values["2"] / surviving_mass}
-    # Deterministic tie-break: draw, without altering either probability.
-    selected = "X" if conditional["X"] >= conditional["2"] else "2"
-    runner_up = "2" if selected == "X" else "X"
+        raise DualRunGateError("RUN2L: no surviving probability mass after excluding Run1 class")
+    conditional = {k: (0.0 if k == removed_class else values[k] / surviving_mass) for k in CLASSES}
+    # Deterministic tie-break: X first, then stable class order.
+    selected = max(retained, key=lambda k: (conditional[k], k == "X"))
+    runner_up = next(k for k in retained if k != selected)
     audit = {
-        "removed_run1_class": "1",
-        "removed_home_win_class": "1",
+        "removed_run1_class": removed_class,
         "retained_classes": retained,
         "pre_hard_zero_probabilities": values,
         "surviving_mass_before_normalization": surviving_mass,
@@ -463,7 +460,7 @@ def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str = "1"
         "selected_class": selected,
         "runner_up_class": runner_up,
         "selection_margin_percentage_points": round((conditional[selected] - conditional[runner_up]) * 100.0, 10),
-        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_X_VS_2_AFTER_HOME_WIN_HARD_ZERO",
+        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_PROBABILITY_AFTER_RUN1_CLASS_HARD_ZERO",
         "automatic_opposite_selection": False,
         "run2l_full_vector_preserved": True,
     }
@@ -617,7 +614,7 @@ def execute_dual_run_pipeline(
     events.append("RUN2L_SERVER_CONSUMPTION_VERIFIED")
 
     # Hard-Zero occurs only after the independent full Run2-L vector is captured.
-    r2_class, run2l_selection = _select_run2l_survivor(r2_probs, "1")
+    r2_class, run2l_selection = _select_run2l_survivor(r2_probs, r1_class)
     conditional = run2l_selection["conditional"]
     events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
     events.append("RUN2L_HARD_ZERO_APPLIED")
@@ -672,7 +669,7 @@ def execute_dual_run_pipeline(
         "run1_postmortem": dict(pm),
         "run2l": {"status": "SERVER_CONSUMPTION_VERIFIED", "pre_hard_zero_probabilities": r2_probs,
                   "conditional_probabilities": conditional, "selection_audit": run2l_selection["audit"], "selected_class": r2_class,
-                  "removed_class": "1", "removed_home_win_class": "1", "complementary_selection_rule": "HARD_ZERO_HOME_WIN_THEN_COMPARE_X_VS_2", "payload_sha256": r2_hash,
+                  "removed_class": r1_class, "complementary_selection_rule": "HARD_ZERO_RUN1_SELECTED_CLASS_THEN_COMPARE_REMAINING_TWO", "payload_sha256": r2_hash,
                   "server_run_id": r2_server_id, "model_version": r2_model,
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"],
