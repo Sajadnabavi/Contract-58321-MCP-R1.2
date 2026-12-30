@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import re
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from typing import Any, Callable, Mapping
 
 RUNS = ("RUN1", "RUN2L")
@@ -57,13 +58,22 @@ def _validate_acquisition(run_id: str, package: Any) -> dict:
         raise RecoveryContractError(f"{run_id}: source IDs must be unique and non-empty")
     source_fingerprints = []
     for source in sources:
-        source_key = str(source.get("source_key") or source.get("source_url") or source.get("url") or "").strip()
+        source_key = str(source.get("url") or source.get("source_url") or source.get("source_key") or "").strip()
         payload_hash = str(source.get("payload_sha256", "")).strip().lower()
         if not source_key:
             raise RecoveryContractError(f"{run_id}: each source requires a stable source_key/source_url")
         if not _SHA256_RE.fullmatch(payload_hash):
             raise RecoveryContractError(f"{run_id}: each source requires a valid 64-character lowercase SHA-256 payload hash")
-        source_fingerprints.append((source_key.rstrip("/"), payload_hash))
+        if source_key.startswith(("http://", "https://")):
+            parsed = urlsplit(source_key)
+            if not parsed.netloc:
+                raise RecoveryContractError(f"{run_id}: source URL must have a valid host")
+            normalized_query = urlencode(sorted(parse_qsl(parsed.query, keep_blank_values=True)))
+            source_key = urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"),
+                                     normalized_query, ""))
+        else:
+            source_key = source_key.rstrip("/")
+        source_fingerprints.append((source_key, payload_hash))
     samples = package.get("samples")
     if not isinstance(samples, Mapping):
         raise RecoveryContractError(f"{run_id}: samples mapping is required")
