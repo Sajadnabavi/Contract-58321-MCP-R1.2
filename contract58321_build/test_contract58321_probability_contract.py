@@ -9,7 +9,7 @@ class UnifiedProbabilityContractTests(unittest.TestCase):
             "0-0": 0.05, "1-1": 0.10, "2-2": 0.04,
             "1-0": 0.12, "2-0": 0.08, "2-1": 0.10,
             "0-1": 0.09, "0-2": 0.07, "1-2": 0.10,
-            "3-1": 0.12, "1-3": 0.08, "3-3": 0.04,
+            "3-1": 0.06, "1-3": 0.08, "3-3": 0.04, "4-4": 0.06,
         }
         out = aggregate_joint_score_grid(grid, tail_mass=0.01, max_tail_mass=0.02)
         self.assertEqual(out["top_exact_score"], "1-1")
