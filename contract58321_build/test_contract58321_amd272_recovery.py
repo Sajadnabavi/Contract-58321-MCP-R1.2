@@ -96,6 +96,19 @@ class AMD272RecoveryTests(unittest.TestCase):
                                             [Stage("score", consumer)])
         self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "UNAVAILABLE")
 
+    def test_url_query_order_does_not_hide_identical_payload_reuse(self):
+        def make(run, url):
+            return {"acquisition_id": run + "-acq", "evidence_record_ids": [run + "-e1"],
+                    "source_ledger": [{"source_id": run + "-source", "url": url,
+                                       "payload_sha256": "c" * 64}],
+                    "samples": {"matches": [run + "-match"]}}
+        out = execute_non_blocking_recovery(
+            lambda: make("r1", "HTTPS://Provider.Example/results?season=2026&league=PL"),
+            lambda: make("r2", "https://provider.example/results?league=PL&season=2026"),
+            [Stage("score", consumer)])
+        self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "INVALID")
+        self.assertEqual(out["run_acquisition"]["RUN2L"]["status"], "INVALID")
+
 
 if __name__ == "__main__":
     unittest.main()
