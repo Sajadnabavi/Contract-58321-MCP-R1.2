@@ -10,9 +10,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import re
 from typing import Any, Callable, Mapping
 
 RUNS = ("RUN1", "RUN2L")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 class RecoveryContractError(ValueError):
@@ -57,8 +59,10 @@ def _validate_acquisition(run_id: str, package: Any) -> dict:
     for source in sources:
         source_key = str(source.get("source_key") or source.get("source_url") or source.get("source_id")).strip()
         payload_hash = str(source.get("payload_sha256", "")).strip().lower()
-        if not payload_hash:
-            raise RecoveryContractError(f"{run_id}: each source requires payload_sha256 for independence audit")
+        if not source_key:
+            raise RecoveryContractError(f"{run_id}: each source requires a stable source_key/source_url")
+        if not _SHA256_RE.fullmatch(payload_hash):
+            raise RecoveryContractError(f"{run_id}: each source requires a valid 64-character lowercase SHA-256 payload hash")
         source_fingerprints.append((source_key, payload_hash))
     samples = package.get("samples")
     if not isinstance(samples, Mapping):
