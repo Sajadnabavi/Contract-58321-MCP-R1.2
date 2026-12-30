@@ -7,6 +7,7 @@ def _calculation(**overrides):
         "input_units": {"goals_for": "goals", "matches": "matches"},
         "source_manifest": [{"source_id": "source-a", "sha256": "abc", "retrieved_at": "2026-12-30T00:00:00Z"}],
         "formula": "goals_for / matches", "formula_version": "1.0", "code_version": "abc123",
+        "independent_method": "separate arithmetic implementation", "independent_code_version": "ind-1",
         "parameters": {}, "primary_output": {"rate": 1.6},
         "independent_output": {"rate": 1.6}, "reference_output": {"rate": 1.6},
     }
