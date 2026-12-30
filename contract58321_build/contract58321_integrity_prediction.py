@@ -7,6 +7,7 @@ from pathlib import Path
 
 from contract58321_amd257_pipeline import run_pipeline_by_names
 from contract58321_integrity_evidence import acquire_integrity_evidence
+from contract58321_numerical_verification import build_run_certificate
 
 
 def main() -> int:
@@ -41,6 +42,23 @@ def main() -> int:
             "consumer_contract": {"numeric_forecast_effect": "NONE"},
         }
     result["amd_integrity_evidence"] = integrity
+
+    # Fail-closed until native pipeline emits complete, independently verifiable
+    # numerical calculation records and evidence-backed test/task ledgers.
+    invae_expected_tasks = ["raw_input_provenance", "independent_recomputation",
+                            "reference_comparison", "run_specific_lineage"]
+    invae = {
+        "run1": build_run_certificate(
+            run_id="RUN1", calculation_records=[],
+            expected_tasks=invae_expected_tasks, task_records=[], test_records=[]),
+        "run2l": build_run_certificate(
+            run_id="RUN2L", calculation_records=[],
+            expected_tasks=invae_expected_tasks, task_records=[], test_records=[]),
+        "policy": "BLOCK_FORECAST_CONSUMPTION_UNTIL_BOTH_RUN_CERTIFICATES_PASS",
+    }
+    invae["status"] = ("PASS" if invae["run1"]["status"] == "PASS"
+                       and invae["run2l"]["status"] == "PASS" else "BLOCKED")
+    result["amd_invae_verification"] = invae
     result["contract_release_gate"] = {
         **(result.get("contract_release_gate") or {}),
         "amd_integrity_evidence": (
@@ -49,6 +67,7 @@ def main() -> int:
             else "UNAVAILABLE_OR_FAILED_NOT_RELEASE_VALIDATED"
         ),
         "amd_integrity_numeric_consumer": "BLOCKED_MISSING_CALIBRATION_AND_OUT_OF_SAMPLE_VALIDATION",
+        "amd_invae_numerical_verification": invae["status"],
     }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
