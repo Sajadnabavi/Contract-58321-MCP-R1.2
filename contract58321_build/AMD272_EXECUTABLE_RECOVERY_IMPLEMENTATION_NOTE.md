@@ -8,7 +8,7 @@ The coordinator is an executable library primitive and regression-tested indepen
 
 ## Tests
 
-Seven unit tests cover independent execution, provider outage isolation, consumer outage isolation, incomplete execution proof, acquisition-ID reuse, and evidence-ID overlap.
+Nine unit tests cover independent execution, provider outage isolation, consumer outage isolation, incomplete execution proof, acquisition-ID reuse, and evidence-ID overlap.
 
 ## Multi-source deep-recovery policy (>10X)
 
