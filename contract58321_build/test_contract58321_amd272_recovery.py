@@ -59,7 +59,7 @@ class AMD272RecoveryTests(unittest.TestCase):
 
     def test_run_id_reuse_invalidates_both_without_cross_run_fabrication(self):
         same = lambda: {"acquisition_id": "same", "evidence_record_ids": ["e1"],
-                        "source_ledger": [{"source_id": "s1"}], "samples": {}}
+                        "source_ledger": [{"source_id": "s1", "source_key": "provider/same", "payload_sha256": "same-hash"}], "samples": {}}
         out = execute_non_blocking_recovery(same, same, [Stage("score", consumer)])
         self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "INVALID")
         self.assertEqual(out["run_acquisition"]["RUN2L"]["status"], "INVALID")
