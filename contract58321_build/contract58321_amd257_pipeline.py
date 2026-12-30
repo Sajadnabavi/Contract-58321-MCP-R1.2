@@ -26,6 +26,7 @@ from contract58321_amd305_historical_xg import collect_historical_xg_windows
 from contract58321_football_data_live import collect_football_data_independent_windows
 from contract58321_open_matchday import collect_open_matchday_independent_runs
 from contract58321_strength_context import reconcile_strength_context
+import contract58321_numerical_verification as invae
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
@@ -521,6 +522,36 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     r2_home = _expected_goals(h2, a2)
     r2_away = _expected_goals(a2, h2)
 
+    # INVAE: verify expected-goal magnitudes independently before these rates
+    # are used to construct either run's native score distribution.
+    invae_source_manifest = []
+    for source in source_rows:
+        source_url = source.get("source_url") or source.get("url") or source.get("provider")
+        source_time = source.get("retrieved_at_utc") or source.get("retrieved_at")
+        if source_url and source_time:
+            invae_source_manifest.append({
+                "source_id": str(source_url),
+                "sha256": invae.digest(source),
+                "retrieved_at": str(source_time),
+            })
+    amd_invae_goal_rates = {
+        "run1": invae.verify_expected_goal_rates(
+            run_id="RUN1", home_attack=h1, home_defence=a1,
+            away_attack=a1, away_defence=h1,
+            primary_home=r1_home, primary_away=r1_away,
+            source_manifest=invae_source_manifest),
+        "run2l": invae.verify_expected_goal_rates(
+            run_id="RUN2L", home_attack=h2, home_defence=a2,
+            away_attack=a2, away_defence=h2,
+            primary_home=r2_home, primary_away=r2_away,
+            source_manifest=invae_source_manifest),
+        "independent_run_inputs": True,
+        "forecast_goal_rate_consumption_authorized": False,
+    }
+    amd_invae_goal_rates["status"] = (
+        "PASS" if amd_invae_goal_rates["run1"]["status"] == "PASS"
+        and amd_invae_goal_rates["run2l"]["status"] == "PASS" else "BLOCKED")
+
     # AMD269: derive league/team DNA separately for each run. No forecast effect
     # is allowed unless a frozen chronological coefficient registry is supplied.
     league_matches = snapshot.get("matches", []) if provider == "openligadb" and snapshot is not None else []
@@ -572,6 +603,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
     cfg2 = RunConfig(dna_run2l["adjusted_lambda"]["HOME"], dna_run2l["adjusted_lambda"]["AWAY"], seed=58322,
                      samples=mc_samples, kickoff_utc=kickoff.isoformat())
     pair = execute_pair(cfg1, cfg2)
+    # Verify both complete score distributions independently of SciPy/Skellam.
+    amd_invae_score_distributions = {
+        "run1": invae.verify_score_distribution(
+            run_id="RUN1", distribution=pair["run1"]["distribution"]),
+        "run2l": invae.verify_score_distribution(
+            run_id="RUN2L", distribution=pair["run2l"]["distribution"]),
+    }
+    amd_invae_score_distributions["status"] = (
+        "PASS" if amd_invae_score_distributions["run1"]["status"] == "PASS"
+        and amd_invae_score_distributions["run2l"]["status"] == "PASS" else "BLOCKED")
+    amd_invae_score_distributions["forecast_score_distribution_consumption_authorized"] = False
     # AMD302 mainline-safe port: apply the inclusive 2pp draw selector to the
     # independently generated full-space vectors before freezing Run1 and
     # applying Run1 Hard-Zero to Run2-L. No probability vector is blended.
@@ -693,6 +735,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             "below_five_is_not_padded": True,
             "low_sample_uncertainty": "posterior variance and sample count are retained in rate components",
         },
+        "amd_invae_goal_rate_verification": amd_invae_goal_rates,
+        "amd_invae_score_distribution_verification": amd_invae_score_distributions,
         "estimated_parameters": {
             "run1": {"home_lambda": r1_home, "away_lambda": r1_away},
             "run2l": {"home_lambda": r2_home, "away_lambda": r2_away},
@@ -738,6 +782,7 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "contract_release_gate": {
             "status": "BLOCKED_PARTIAL_BASELINE",
             "blocking_reasons": [
+                "INVAE goal-rate and score-distribution verification is diagnostic only until independent test evidence and acceptance are complete",
                 "AMD257 is a results-only Poisson baseline, not the AMD263 sequential four-engine server-consumption pipeline",
                 "player roles/minutes/availability and tactical/event features are not fully reconstructed and consumed",
                 "AMD334 strength/context reconciliation is blocked: opponent-quality-adjusted form, validated baseline strength, and validated home advantage are unavailable",
@@ -771,10 +816,63 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
 # The Poisson union remains available for audit only; it is not final Double Chance.
 from contract58321_draw_release_gate import apply_draw_release_gate as _apply_amd268_draw_release_gate
 
+def _apply_invae_release_gate(result: dict[str, Any]) -> dict[str, Any]:
+    """Never expose unverified 1X2 or goal-space outputs as an authorized forecast."""
+    if not isinstance(result, dict) or "forecast_classes" not in result:
+        return result
+    goal_audit = result.get("amd_invae_goal_rate_verification", {})
+    score_audit = result.get("amd_invae_score_distribution_verification", {})
+    both_runs_pass = (
+        goal_audit.get("status") == "PASS"
+        and score_audit.get("status") == "PASS"
+        and goal_audit.get("run1", {}).get("status") == "PASS"
+        and goal_audit.get("run2l", {}).get("status") == "PASS"
+        and score_audit.get("run1", {}).get("status") == "PASS"
+        and score_audit.get("run2l", {}).get("status") == "PASS"
+    )
+    # CI test-evidence attestations and independent-run certificates are not
+    # yet supplied by this runtime path. Therefore numerical diagnostics alone
+    # cannot authorize a production pick or goal total.
+    runtime_certificate_present = bool(result.get("amd_invae_runtime_certificate"))
+    authorized = both_runs_pass and runtime_certificate_present
+    goal_audit["forecast_goal_rate_consumption_authorized"] = authorized
+    score_audit["forecast_score_distribution_consumption_authorized"] = authorized
+    result["amd_invae_release_gate"] = {
+        "status": "PASS" if authorized else "BLOCKED",
+        "goal_rates_verified_both_runs": both_runs_pass,
+        "runtime_certificate_present": runtime_certificate_present,
+        "reason": ("complete run-specific numerical and runtime certificates present"
+                   if authorized else
+                   "goal/score verification is diagnostic; runtime test and run certificates are absent"),
+        "policy": "No 1X2 selection, expected-goal total, or exact-score estimate is authorized unless INVAE passes for both independent runs.",
+    }
+    if not authorized:
+        result["diagnostic_forecast_classes"] = result["forecast_classes"]
+        result["forecast_classes"] = {
+            "run1_selected_class": None,
+            "run2l_pre_hard_zero_vector": None,
+            "run2l_conditional_vector": None,
+            "run2l_selected_class": None,
+            "double_chance_union": None,
+            "authorization": "BLOCKED_BY_INVAE_DIAGNOSTIC_ONLY",
+            "reason": result["amd_invae_release_gate"]["reason"],
+        }
+        result["estimated_parameters_diagnostic_only"] = result.get("estimated_parameters")
+        result["estimated_parameters"] = None
+        result["status"] = "EXECUTED_PARTIAL_NUMERICAL_VERIFICATION_BLOCKED"
+        release = result.setdefault("contract_release_gate", {})
+        release["status"] = "BLOCKED_INDEPENDENT_NUMERICAL_VERIFICATION"
+        reasons = release.setdefault("blocking_reasons", [])
+        reasons.append("INVAE has not issued complete runtime certificates for goal magnitudes and score distributions in both independent runs")
+    return result
+
+
 _unrestricted_amd257_run_pipeline = run_pipeline
 
 def run_pipeline(*args, **kwargs):
-    return _apply_amd268_draw_release_gate(_unrestricted_amd257_run_pipeline(*args, **kwargs))
+    result = _unrestricted_amd257_run_pipeline(*args, **kwargs)
+    result = _apply_amd268_draw_release_gate(result)
+    return _apply_invae_release_gate(result)
 
 def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
                           season: int, kickoff_utc: str | None = None,

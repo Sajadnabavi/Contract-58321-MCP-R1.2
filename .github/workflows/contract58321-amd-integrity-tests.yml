@@ -1,0 +1,56 @@
+name: Contract 58321 AMD Integrity Evidence Tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "contract58321_build/contract58321_amd257_pipeline.py"
+      - "contract58321_build/contract58321_native.py"
+      - "contract58321_build/contract58321_integrity_evidence.py"
+      - "contract58321_build/contract58321_integrity_prediction.py"
+      - "contract58321_build/contract58321_numerical_verification.py"
+      - "contract58321_build/test_contract58321_numerical_verification.py"
+      - "contract58321_build/test_contract58321_integrity_evidence.py"
+      - "contract58321_build/requirements.txt"
+      - ".github/workflows/contract58321-amd-integrity-tests.yml"
+  push:
+    branches: [main, amd-integrity-evidence-recovery]
+    paths:
+      - "contract58321_build/contract58321_amd257_pipeline.py"
+      - "contract58321_build/contract58321_native.py"
+      - "contract58321_build/contract58321_integrity_evidence.py"
+      - "contract58321_build/contract58321_integrity_prediction.py"
+      - "contract58321_build/test_contract58321_integrity_evidence.py"
+      - "contract58321_build/requirements.txt"
+      - ".github/workflows/contract58321-amd-integrity-tests.yml"
+      - "contract58321_build/contract58321_numerical_verification.py"
+      - "contract58321_build/test_contract58321_numerical_verification.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amd-integrity-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  integrity-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: contract58321_build/requirements.txt
+      - name: Install runtime dependencies and test runner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r contract58321_build/requirements.txt pytest
+      - name: Compile integrity modules
+        run: |
+          python -m py_compile contract58321_build/contract58321_integrity_evidence.py contract58321_build/contract58321_integrity_prediction.py contract58321_build/contract58321_numerical_verification.py contract58321_build/contract58321_amd257_pipeline.py contract58321_build/contract58321_native.py
+      - name: Run integrity evidence tests
+        working-directory: contract58321_build
+        run: python -m pytest -q test_contract58321_integrity_evidence.py test_contract58321_numerical_verification.py
