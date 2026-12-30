@@ -42,3 +42,11 @@ Run2-L must re-acquire home-only and away-only match evidence from the providers
 ### Operational status
 
 As of this implementation note, the repository contains multiple source probes and this PR adds a tested-intent coordinator, but this coordinator is not yet wired into every production prediction route. GitHub Actions for the current PR branch are queued; CI success is not yet established. The coordinator's source payload hash validation requires a canonical 64-character lowercase SHA-256 value. No claim is made that every league, every injury, every lineup, odds history, or every xG field is available from free public sources.
+
+## Additional integration audit finding (2026-12-31)
+
+Local reproduction found one regression in source fingerprint normalization: an uppercase URL scheme (`HTTPS://`) bypassed the HTTP(S) normalization branch. The coordinator now uses case-insensitive scheme detection. The nine AMD272 unit tests were rerun locally after that correction and pass.
+
+The coordinator remains **not production-integrated**. A further sequencing issue must be resolved before acceptance: `execute_non_blocking_recovery` acquires both RUN1 and RUN2L packages in its initial acquisition loop, then runs consumers. It therefore does not itself enforce the required sequence of (1) Run1 acquisition and computation, (2) Run1 freeze/postmortem, and only then (3) fresh Run2-L acquisition. Do not wire this coordinator as the top-level orchestrator until it is refactored to enforce that order or delegated to the existing sequential orchestrator.
+
+The production AMD257 path also currently obtains the four windows before the later rate construction and selection steps. It must not be described as satisfying the strict Run1-freeze-before-Run2-L requirement solely because it makes four separate provider requests.
