@@ -856,7 +856,8 @@ async def mcp(request: Request):
                 else:
                     payload["automated_tactical_diagnostics"] = _build_acquired_tactical_diagnostics(payload)
             elif name=="contract58321_build_dual_run_draw_state_configs": payload=build_dual_run_draw_configs(**args)
-            elif name=="contract58321_execute_analyst_packages": payload=execute_analyst_packages(args)
+            elif name=="contract58321_execute_analyst_packages":
+                raise ValueError("Forecast execution is locked: analyst-supplied packages are not an authorized sequential native acquisition route.")
             elif name=="contract58321_acquire_team_form": payload=acquire_run2l_samples(args["home_team_id"],args["away_team_id"],args["kickoff_utc"])
             elif name=="contract58321_acquire_openligadb_league": payload=fetch_league_matches(args["league_shortcut"],args["season"])
             elif name=="contract58321_build_free_match_features":
@@ -900,17 +901,9 @@ async def mcp(request: Request):
                     "warning": "Numeric features and matchup interactions are derived, but this tool does not execute or modify the four prediction engines."
                 }
             elif name=="contract58321_execute_amd257_by_team_names":
-                payload=run_amd257_prediction_by_names(
-                    args["home_team_name"], args["away_team_name"], args["league_shortcut"],
-                    args["season"], kickoff_utc=args.get("kickoff_utc"),
-                    mc_samples=int(args.get("mc_samples", 1_000_000)),
-                    historical_training_fetch=True)
+                raise ValueError("Forecast execution is locked: AMD257 results-only execution is not the mandatory four-engine sequential release pipeline.")
             elif name=="contract58321_execute_amd257_prediction":
-                payload=run_amd257_prediction(
-                    args["home_team_id"], args["away_team_id"], args["kickoff_utc"],
-                    mc_samples=int(args.get("mc_samples", 1_000_000)),
-                    provider="openligadb", league_shortcut=args["league_shortcut"],
-                    season=args["season"], historical_training_fetch=True)
+                raise ValueError("Forecast execution is locked: AMD257 results-only execution is not the mandatory four-engine sequential release pipeline.")
             else: return JSONResponse({"jsonrpc":"2.0","id":mid,"error":{"code":-32602,"message":"Unknown tool"}})
             result={"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],"structuredContent":payload,"isError":False}
         else:
