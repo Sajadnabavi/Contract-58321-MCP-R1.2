@@ -111,7 +111,8 @@ def verify_calculation(record: dict[str, Any]) -> dict[str, Any]:
         "calculation_id": str(record["calculation_id"]),
         "input_sha256": input_hash, "method_sha256": digest({
             "formula": record["formula"], "formula_version": record["formula_version"],
-            "code_version": record["code_version"], "independent_method": record["independent_method"],\n            "independent_code_version": record["independent_code_version"], "parameters": record["parameters"],
+            "code_version": record["code_version"], "independent_method": record["independent_method"],
+            "independent_code_version": record["independent_code_version"], "parameters": record["parameters"],
             "input_units": record["input_units"],
         }),
         "independent_recomputation_present": True,
