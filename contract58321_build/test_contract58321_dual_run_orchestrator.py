@@ -155,32 +155,13 @@ def run_pipeline(run2_probs=None, bad_ack=False, missing_t10=False, mistimed_t10
         simulate_on_server=simulate, postmortem=postmortem)
     return result, calls
 
-def test_full_order_and_independent_server_consumption():
-    result, calls = run_pipeline()
-    assert calls == [
-        "acquire:RUN1", "analyze:RUN1", "build:RUN1", "simulate:RUN1",
-        "postmortem", "acquire:RUN2L", "analyze:RUN2L", "build:RUN2L", "simulate:RUN2L",
-    ]
-    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
-    assert result["run1"]["tactical_consumption"]["status"] == "NO_TACTICAL_FEATURES_AVAILABLE"
-    assert result["run2l"]["tactical_consumption"]["status"] == "PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
-    assert result["run2l"]["behavioral_analysis"]["status"] == "VERIFIED_DERIVED"
-    assert len(result["run2l"]["behavioral_feature_ids_consumed"]) >= 10
-    assert result["run2l"]["pre_hard_zero_probabilities"] == {"1": .6, "X": .25, "2": .15}
-    assert result["run1"]["selected_class"] == "1"
-    assert result["run2l"]["conditional_probabilities"] == pytest.approx({"1": .0, "X": .625, "2": .375})
-    assert result["run2l"]["removed_class"] == "1"
-    assert result["double_chance_union"] == ["1", "X"]
+def test_incomplete_tactical_consumption_aborts_without_returning_forecast():
+    with pytest.raises(DualRunGateError, match="Forecast release aborted"):
+        run_pipeline()
 
-def test_dual_run_executes_with_partial_real_windows_and_reports_uncertainty():
-    result, calls = run_pipeline(sample_counts={"RUN1": 4, "RUN2L": 2})
-    assert "simulate:RUN1" in calls and "simulate:RUN2L" in calls
-    assert result["sample_quality"]["status"] == "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY"
-    assert result["sample_quality"]["actual_counts"] == {
-        "run1_home": 4, "run1_away": 4,
-        "run2l_home_home": 2, "run2l_away_away": 2,
-    }
-    assert result["audit"]["server_acknowledgement_and_consumption_verified"] is True
+def test_partial_real_windows_abort_before_forecast_execution():
+    with pytest.raises(DualRunGateError, match="at least five"):
+        run_pipeline(sample_counts={"RUN1": 4, "RUN2L": 2})
 
 
 def test_behavior_feature_cannot_be_passed_through_as_an_uncalibrated_effect():
@@ -240,9 +221,10 @@ def test_run2_postmortem_must_precede_second_acquisition():
                    "score_state_transitions", "set_pieces", "keeper_finishing_variance",
                    "source_conflicts", "model_uncertainty"]
         return {"postmortem_id": "pm", "hypotheses": [{"domain": d, "status": "UNKNOWN"} for d in domains]}
-    execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
-        acquire=acquire, analyze=analyze, build_payload=build,
-        simulate_on_server=simulate, postmortem=postmortem)
+    with pytest.raises(DualRunGateError, match="Forecast release aborted"):
+        execute_dual_run_pipeline(fixture={"home":"A","away":"B","kickoff_utc":KICKOFF},
+            acquire=acquire, analyze=analyze, build_payload=build,
+            simulate_on_server=simulate, postmortem=postmortem)
     assert calls == ["acquire:RUN1", "postmortem", "acquire:RUN2L"]
 
 def test_run2_cannot_reuse_run1_derived_features():
@@ -271,13 +253,9 @@ def test_run2_cannot_reuse_run1_derived_features():
                 "hypotheses":[{"domain":d,"status":"UNKNOWN"} for d in domains]})
 
 @pytest.mark.parametrize("kwargs", [{"missing_t10": True}, {"mistimed_t10": True}])
-def test_missing_or_mistimed_t10_downgrades_but_does_not_stop_dual_run(kwargs):
-    result, calls = run_pipeline(**kwargs)
-    assert result["status"] == "DUAL_RUN_SERVER_EXECUTION_PARTIAL_TACTICAL_FEATURE_CONSUMPTION"
-    assert "simulate:RUN1" in calls and "simulate:RUN2L" in calls
-    assert result["run1"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
-    assert result["run2l"]["t10_status"]["status"] == "PARTIAL_T10_UNAVAILABLE"
-    assert result["audit"]["t10_qualification"] == "PARTIAL_T10_UNAVAILABLE"
+def test_missing_or_mistimed_t10_aborts_before_forecast_execution(kwargs):
+    with pytest.raises(DualRunGateError, match="T-10"):
+        run_pipeline(**kwargs)
 
 
 def test_bundle_rejects_source_retrieved_after_t10_even_before_kickoff():
@@ -294,13 +272,12 @@ def test_sample_gate_rejects_match_after_t10_even_if_before_kickoff():
         _sample_gate(b, "RUN1", KICKOFF)
 
 
-def test_sample_gate_accepts_one_to_four_verified_matches_with_partial_quality():
+def test_sample_gate_rejects_one_to_four_verified_matches():
     b = bundle("RUN1")
     b["samples"]["home_recent"] = b["samples"]["home_recent"][:4]
     b["samples"]["away_recent"] = b["samples"]["away_recent"][:2]
-    result = _sample_gate(b, "RUN1", KICKOFF)
-    assert len(result["home_recent"]) == 4
-    assert len(result["away_recent"]) == 2
+    with pytest.raises(DualRunGateError, match="at least five"):
+        _sample_gate(b, "RUN1", KICKOFF)
 
 
 def test_sample_gate_rejects_empty_window_without_zero_fabrication():
