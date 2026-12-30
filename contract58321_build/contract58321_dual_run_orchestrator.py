@@ -197,8 +197,7 @@ def _sample_gate(bundle: Mapping[str, Any], label: str, kickoff_utc: str) -> dic
             source_id = str(row.get("source_id", "")).strip()
             record_id = str(row.get("evidence_record_id", "")).strip()
             if not source_id or source_id not in source_ids or not record_id or record_id not in evidence_ids:
-                raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")
-            if not row.get("opponent") or row.get("result") not in {"W", "D", "L"} or row.get("finished") is not True:
+                raise DualRunGateError(f"{label}: {key} match lacks source/evidence-record lineage")            if not row.get("opponent") or row.get("result") not in {"W", "D", "L"} or row.get("finished") is not True:
                 raise DualRunGateError(f"{label}: {key} match requires opponent, W/D/L result and finished=true")
             match_time = _aware_utc(row.get("match_utc"), f"{label}.{key}.match_utc")
             if match_time >= cutoff:
@@ -397,8 +396,7 @@ def _verify_server_ack(ack: Mapping[str, Any], label: str, payload_hash: str, mo
     if not isinstance(ack, Mapping):
         raise DualRunGateError(f"{label}: simulation server returned no acknowledgement")
     run_id = str(ack.get("server_run_id", "")).strip()
-    if not run_id or ack.get("status") != "COMPLETED" or ack.get("consumed") is not True:
-        raise DualRunGateError(f"{label}: server did not prove completed payload consumption")
+    if not run_id or ack.get("status") != "COMPLETED" or ack.get("consumed") is not True:        raise DualRunGateError(f"{label}: server did not prove completed payload consumption")
     if ack.get("payload_sha256") != payload_hash or ack.get("consumed_payload_sha256") != payload_hash:
         raise DualRunGateError(f"{label}: server-consumed payload hash mismatch")
     if ack.get("model_version") != model_version or not ack.get("output_artifact_id"):
@@ -433,27 +431,30 @@ def _select_run1_class(vector: Mapping[str, float], draw_preference_band: float 
     return max(CLASSES, key=lambda k: values[k])
 
 
-def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> tuple[str, dict]:
-    """Run2-L: select only the most probable of the two retained classes.
+def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str = "1") -> tuple[str, dict]:
+    """Run2-L complementary output: hard-zero the home-win class, then compare X vs 2.
 
-    The full independent vector is validated and retained before Hard-Zero. The
-    removed Run1 class is excluded only from this final choice; no automatic
-    opposite-class rule or Run1 probability is used to choose the survivor.
+    Run2-L first validates and preserves its complete, independently produced 1/X/2
+    vector. For the complementary selection only, class "1" (home-team win) is
+    removed unconditionally; the remaining X and 2 probabilities are normalized
+    over their surviving mass and compared. The argument is retained for API
+    compatibility but any value other than "1" is rejected to prevent a caller
+    from silently changing the contract's complementary-output rule.
     """
-    if removed_class not in CLASSES:
-        raise DualRunGateError("RUN2L: invalid frozen Run1 class")
+    if removed_class != "1":
+        raise DualRunGateError("RUN2L: complementary output must hard-zero home-win class '1'")
     values = _validate_probability_vector(vector, "RUN2L pre-Hard-Zero")
-    retained = [k for k in CLASSES if k != removed_class]
-    surviving_mass = sum(values[k] for k in retained)
+    retained = ["X", "2"]
+    surviving_mass = values["X"] + values["2"]
     if surviving_mass <= 0:
-        raise DualRunGateError("RUN2L: no surviving probability mass after Hard-Zero")
-    conditional = {k: (values[k] / surviving_mass if k in retained else 0.0) for k in CLASSES}
-    # Strictly choose the larger conditional probability. Exact ties are
-    # resolved deterministically in favor of X, never by blindly opposing Run1.
-    selected = max(retained, key=lambda k: (conditional[k], k == "X"))
-    runner_up = next(k for k in retained if k != selected)
+        raise DualRunGateError("RUN2L: no surviving X/2 probability mass after removing home win")
+    conditional = {"1": 0.0, "X": values["X"] / surviving_mass, "2": values["2"] / surviving_mass}
+    # Deterministic tie-break: draw, without altering either probability.
+    selected = "X" if conditional["X"] >= conditional["2"] else "2"
+    runner_up = "2" if selected == "X" else "X"
     audit = {
-        "removed_run1_class": removed_class,
+        "removed_run1_class": "1",
+        "removed_home_win_class": "1",
         "retained_classes": retained,
         "pre_hard_zero_probabilities": values,
         "surviving_mass_before_normalization": surviving_mass,
@@ -461,8 +462,9 @@ def _select_run2l_survivor(vector: Mapping[str, float], removed_class: str) -> t
         "selected_class": selected,
         "runner_up_class": runner_up,
         "selection_margin_percentage_points": round((conditional[selected] - conditional[runner_up]) * 100.0, 10),
-        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_CLASS_PROBABILITY",
+        "selection_basis": "MAXIMUM_INDEPENDENT_RUN2L_CONDITIONAL_X_VS_2_AFTER_HOME_WIN_HARD_ZERO",
         "automatic_opposite_selection": False,
+        "run2l_full_vector_preserved": True,
     }
     return selected, {"conditional": conditional, "audit": audit}
 
@@ -597,8 +599,7 @@ def execute_dual_run_pipeline(
     if consumed_behavior_ids and set(consumed_behavior_ids) != set(behavioral_feature_ids):
         raise DualRunGateError("RUN2L: not all derived behavioral features were consumed")
     if set(r2_params) & set(r1_params):
-        raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")
-    if r2_hash == r1_hash:
+        raise DualRunGateError("Run2-L cannot reuse Run1-derived numeric parameter IDs")    if r2_hash == r1_hash:
         raise DualRunGateError("Run2-L must have a separately rebuilt simulation payload")
     if r2_payload["monte_carlo"]["seed"] == r1_payload["monte_carlo"]["seed"]:
         raise DualRunGateError("Run2-L requires an independent Monte Carlo random stream")
@@ -615,7 +616,7 @@ def execute_dual_run_pipeline(
     events.append("RUN2L_SERVER_CONSUMPTION_VERIFIED")
 
     # Hard-Zero occurs only after the independent full Run2-L vector is captured.
-    r2_class, run2l_selection = _select_run2l_survivor(r2_probs, r1_class)
+    r2_class, run2l_selection = _select_run2l_survivor(r2_probs, "1")
     conditional = run2l_selection["conditional"]
     events.append("RUN2L_PRE_HARD_ZERO_VECTOR_RECORDED")
     events.append("RUN2L_HARD_ZERO_APPLIED")
@@ -670,7 +671,7 @@ def execute_dual_run_pipeline(
         "run1_postmortem": dict(pm),
         "run2l": {"status": "SERVER_CONSUMPTION_VERIFIED", "pre_hard_zero_probabilities": r2_probs,
                   "conditional_probabilities": conditional, "selection_audit": run2l_selection["audit"], "selected_class": r2_class,
-                  "removed_class": r1_class, "payload_sha256": r2_hash,
+                  "removed_class": "1", "removed_home_win_class": "1", "complementary_selection_rule": "HARD_ZERO_HOME_WIN_THEN_COMPARE_X_VS_2", "payload_sha256": r2_hash,
                   "server_run_id": r2_server_id, "model_version": r2_model,
                   "input_manifest_sha256": r2_manifest_hash,
                   "acquisition_id": r2_meta["acquisition_id"], "analysis_id": r2_analysis_meta["analysis_id"],
