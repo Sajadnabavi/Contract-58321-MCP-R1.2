@@ -6,7 +6,7 @@ from contract58321_amd272_recovery import Stage, execute_non_blocking_recovery
 def package(run, records=None):
     records = records or [run + "-e1"]
     return {"acquisition_id": run + "-acq", "evidence_record_ids": records,
-            "source_ledger": [{"source_id": run + "-src"}],
+            "source_ledger": [{"source_id": run + "-src", "source_key": "provider/" + run, "payload_sha256": run + "-payload"}],
             "samples": {"matches": [run + "-m1"]}}
 
 
@@ -69,6 +69,20 @@ class AMD272RecoveryTests(unittest.TestCase):
                                             lambda: package("r2", ["shared"]), [Stage("score", consumer)])
         self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "INVALID")
         self.assertEqual(out["run_acquisition"]["RUN2L"]["status"], "INVALID")
+
+    def test_identical_source_endpoint_payload_across_runs_is_rejected(self):
+        def make(run):
+            return {"acquisition_id": run + "-acq", "evidence_record_ids": [run + "-e1"],
+                    "source_ledger": [{"source_id": run + "-source",
+                                       "source_key": "https://provider.example/results/season",
+                                       "payload_sha256": "same-payload-hash"}],
+                    "samples": {"matches": [run + "-match"]}}
+        out = execute_non_blocking_recovery(lambda: make("r1"), lambda: make("r2"),
+                                            [Stage("score", consumer)])
+        self.assertEqual(out["run_acquisition"]["RUN1"]["status"], "INVALID")
+        self.assertEqual(out["run_acquisition"]["RUN2L"]["status"], "INVALID")
+        self.assertIn("identical source endpoint payload fingerprints",
+                      out["run_acquisition"]["RUN1"]["reason"])
 
 
 if __name__ == "__main__":
