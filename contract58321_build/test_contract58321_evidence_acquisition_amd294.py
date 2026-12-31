@@ -347,3 +347,44 @@ def test_openligadb_run_uses_kickoff_minus_ten_cutoff(monkeypatch):
         10: "2026-12-28T17:50:00+00:00",
         20: "2026-12-28T17:50:00+00:00",
     }
+
+
+def test_amd337_single_run_adapter_never_prefetches_run2l_during_run1(monkeypatch):
+    monkeypatch.setenv("API_FOOTBALL_KEY", "test-only")
+    monkeypatch.setattr(acquisition.httpx, "Client", FakeClient)
+    result = acquisition.acquire_professional_evidence_run(
+        fixture={"fixture_id": "amd337", "kickoff_utc": "2026-12-26T17:30:00Z",
+                 "home_team_id": 10, "away_team_id": 20},
+        run_label="RUN1",
+    )
+    assert result["run_label"] == "RUN1"
+    assert set(result["windows"]) == {"run1_home_all_venue", "run1_away_all_venue"}
+    assert result["sample_counts"] == {"run1_home_all_venue": 5, "run1_away_all_venue": 5}
+    assert result["api_football_requests_made"] == 42
+    assert result["four_engine_execution"] == "NOT_EXECUTED_BY_ACQUISITION_ADAPTER"
+    assert result["prediction_release_eligible"] is False
+
+
+def test_amd337_run2l_adapter_fetches_only_venue_specific_windows(monkeypatch):
+    monkeypatch.setenv("API_FOOTBALL_KEY", "test-only")
+    monkeypatch.setattr(acquisition.httpx, "Client", FakeClient)
+    result = acquisition.acquire_professional_evidence_run(
+        fixture={"fixture_id": "amd337", "kickoff_utc": "2026-12-26T17:30:00Z",
+                 "home_team_id": 10, "away_team_id": 20},
+        run_label="RUN2L",
+    )
+    assert result["run_label"] == "RUN2L"
+    assert set(result["windows"]) == {"run2l_home_home", "run2l_away_away"}
+    assert result["sample_counts"] == {"run2l_home_home": 5, "run2l_away_away": 5}
+    assert result["api_football_requests_made"] == 42
+    assert "only after" in result["sequence_contract"]
+
+
+def test_amd337_rejects_unknown_run_label_before_provider_calls(monkeypatch):
+    monkeypatch.setenv("API_FOOTBALL_KEY", "test-only")
+    with __import__("pytest").raises(acquisition.AcquisitionError, match="RUN1 or RUN2L"):
+        acquisition.acquire_professional_evidence_run(
+            fixture={"kickoff_utc": "2026-12-26T17:30:00Z",
+                     "home_team_id": 10, "away_team_id": 20},
+            run_label="BOTH",
+        )
