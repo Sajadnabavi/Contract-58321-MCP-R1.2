@@ -91,7 +91,12 @@ def acquire_one_run(*, fixture: Mapping[str, Any], run_label: str,
         if run1_freeze is not None or run1_postmortem is not None:
             raise LifecycleRequestError("RUN1 must start without prior-run freeze/postmortem inputs")
     else:
-        attestation = _validate_run1_attestation(run1_freeze, run1_postmortem)
+        # Caller-provided JSON is not a server-authenticated execution record.
+        # Until the native coordinator persists and verifies Run1 freeze and
+        # postmortem state, RUN2L acquisition is blocked before any provider call.
+        raise LifecycleRequestError(
+            "RUN2L is blocked: server-authenticated Run1 execution, freeze, and postmortem are not connected"
+        )
 
     evidence = acquire_professional_evidence_run(
         fixture=normalized_fixture, run_label=run_label,
