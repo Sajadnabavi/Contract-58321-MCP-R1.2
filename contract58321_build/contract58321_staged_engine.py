@@ -130,10 +130,12 @@ def _validate_inputs(manifest: dict, run_label: str, native: RunConfig,
     }
     bindings = manifest.get("engine_input_bindings")
     consumers = manifest.get("engine_consumers")
-    if not isinstance(bindings, Mapping) or set(bindings) != set(ENGINE_NAMES):
-        raise StagedExecutionBlocked("single-run engine_input_bindings must contain all four engines")
-    if not isinstance(consumers, Mapping) or set(consumers) != set(ENGINE_NAMES):
-        raise StagedExecutionBlocked("single-run engine_consumers must contain all four engines")
+    if not isinstance(bindings, dict) or set(bindings) != set(ENGINE_NAMES):
+        actual = sorted(bindings) if isinstance(bindings, dict) else type(bindings).__name__
+        raise StagedExecutionBlocked(f"single-run engine_input_bindings must contain all four engines; got {actual}")
+    if not isinstance(consumers, dict) or set(consumers) != set(ENGINE_NAMES):
+        actual = sorted(consumers) if isinstance(consumers, dict) else type(consumers).__name__
+        raise StagedExecutionBlocked(f"single-run engine_consumers must contain all four engines; got {actual}")
     checked = {}
     for name in ENGINE_NAMES:
         binding = bindings[name]
