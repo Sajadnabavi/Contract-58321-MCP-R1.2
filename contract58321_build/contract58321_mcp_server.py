@@ -32,7 +32,7 @@ from contract58321_lifecycle_store import (
     load_state as lifecycle_load_state,
     LifecycleStoreError,
 )
-from contract58321_staged_engine import execute_single_run
+from contract58321_staged_engine import execute_single_run, canonical_sha256 as _lifecycle_canonical_hash
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
@@ -1006,7 +1006,7 @@ async def mcp(request: Request):
                     "fixture_id":fixture_id,
                     "scientific_fusion_status":"CALIBRATED_AND_CHRONOLOGICALLY_VALIDATED",
                     "selected_class":fused["selected"],
-                    "execution_sha256":_canonical_hash(execution),
+                    "execution_sha256":_lifecycle_canonical_hash(execution),
                     "calibration_artifact_sha256":artifact.get("artifact_sha256"),
                     "calibration_corpus_sha256":artifact.get("corpus_sha256"),
                     "server_attestation_hmac":args["server_attestation_hmac"],
