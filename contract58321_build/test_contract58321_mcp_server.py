@@ -56,7 +56,9 @@ class MCPBridgeTests(unittest.TestCase):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),26)
+        self.assertEqual(len(r.json()['result']['tools']),27)
+        names={x['name'] for x in r.json()['result']['tools']}
+        self.assertTrue({'contract58321_execute_staged_engine_run','contract58321_freeze_run1','contract58321_commit_run1_postmortem','contract58321_lifecycle_status'}.issubset(names))
         self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_professional_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
