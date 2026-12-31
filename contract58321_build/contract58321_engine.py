@@ -8,6 +8,7 @@ from dataclasses import asdict
 from typing import Sequence
 import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
+from contract58321_fusion import fuse_decisions, FusionBlocked
 
 from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
@@ -158,7 +159,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
-        stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
+        stateful_run1: MatchConfig, stateful_run2l: MatchConfig,
+        fusion_calibration_artifact: dict | None = None) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
     # Validate every engine-specific payload before invoking any numerical engine.
@@ -206,6 +208,29 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["engine_input_binding_qc"] = binding_qc
     out["evidence_manifest_sha256"] = fingerprint
     out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
+    if fusion_calibration_artifact is None:
+        out["fusion_status"] = "BLOCKED_NO_CHRONOLOGICAL_CALIBRATION_ARTIFACT"
+        out["prediction_release_status"] = "BLOCKED_NO_VALIDATED_SCIENTIFIC_FUSION"
+    else:
+        native1 = native["run1"]["manifest"]["vector"]
+        native2 = native["run2l"]["distribution"]
+        native2_vector = {"1": native2["p1"], "X": native2["px"], "2": native2["p2"]}
+        engine_outputs = {
+            "native_score_core": {"run1": native1, "run2l": native2_vector},
+            "scoring_conceding_pathways": {"run1": pathway["run1"]["vector"], "run2l": pathway["run2l"]["vector"]},
+            "event_player_coach_bench_runtime": {"run1": event["run1"]["probabilities"], "run2l": event["run2l"]["probabilities"]},
+            "stateful_tactical_mc": {"run1": state1["probabilities"], "run2l": state2["probabilities"]},
+        }
+        try:
+            out["scientific_fusion"] = fuse_decisions(
+                engine_outputs=engine_outputs,
+                calibration_artifact=fusion_calibration_artifact)
+            out["fusion_status"] = "CALIBRATED_DECISION_CENTER_EXECUTED"
+            out["prediction_release_status"] = "FUSION_VALIDATED; FINAL_AUTHENTICATED_RELEASE_GATES_STILL_REQUIRED"
+        except FusionBlocked as exc:
+            out["fusion_status"] = "BLOCKED_FUSION_VALIDATION_FAILED"
+            out["fusion_blocker"] = str(exc)
+            out["prediction_release_status"] = "BLOCKED_FUSION_VALIDATION_FAILED"
     return out
 
 def execute_verified_match(*, evidence_manifest: dict, **engine_inputs) -> dict:
