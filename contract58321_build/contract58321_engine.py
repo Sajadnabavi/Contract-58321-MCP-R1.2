@@ -166,6 +166,19 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
             'stateful_tactical_mc': {'status':'EXECUTED','run1':state1,'run2l':state2,'run2l_hard_zero':stateful_run2l_after_zero},
         },
         'qc': {'checks':checks,'pass':True},
+        # Preserve the numerical vectors produced by each independent engine run
+        # so the fusion boundary consumes outputs from this exact execution.
+        'engine_probability_outputs': {
+            'native_score_core': {
+                'run1': native['run1']['manifest']['vector'],
+                'run2l': {'1': native['run2l']['distribution']['p1'],
+                          'X': native['run2l']['distribution']['px'],
+                          '2': native['run2l']['distribution']['p2']},
+            },
+            'scoring_conceding_pathways': {'run1': pathway['run1']['vector'], 'run2l': pathway['run2l']['vector']},
+            'event_player_coach_bench_runtime': {'run1': event['run1']['probabilities'], 'run2l': event['run2l']['probabilities']},
+            'stateful_tactical_mc': {'run1': state1['probabilities'], 'run2l': state2['probabilities']},
+        },
         'fusion_status':'NOT_PERFORMED_UNCALIBRATED_ENGINES',
         'prediction_release_status':'REQUIRES_REAL_MATCH_EVIDENCE_AND_CHRONOLOGICAL_CALIBRATION',
         'note':'Synthetic smoke-test inputs demonstrate code execution only; they are not match evidence or a forecast.'
@@ -229,15 +242,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         out["fusion_status"] = "BLOCKED_NO_CHRONOLOGICAL_CALIBRATION_ARTIFACT"
         out["prediction_release_status"] = "BLOCKED_NO_VALIDATED_SCIENTIFIC_FUSION"
     else:
-        native1 = native["run1"]["manifest"]["vector"]
-        native2 = native["run2l"]["distribution"]
-        native2_vector = {"1": native2["p1"], "X": native2["px"], "2": native2["p2"]}
-        engine_outputs = {
-            "native_score_core": {"run1": native1, "run2l": native2_vector},
-            "scoring_conceding_pathways": {"run1": pathway["run1"]["vector"], "run2l": pathway["run2l"]["vector"]},
-            "event_player_coach_bench_runtime": {"run1": event["run1"]["probabilities"], "run2l": event["run2l"]["probabilities"]},
-            "stateful_tactical_mc": {"run1": state1["probabilities"], "run2l": state2["probabilities"]},
-        }
+        # Use the exact vectors emitted by the engine execution above.
+        engine_outputs = out["engine_probability_outputs"]
         try:
             out["scientific_fusion"] = fuse_decisions(
                 engine_outputs=engine_outputs,
