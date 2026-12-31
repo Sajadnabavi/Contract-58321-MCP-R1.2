@@ -22,27 +22,19 @@ def _row(i, day, actual, probs):
 
 
 def _corpora():
-    rng=np.random.default_rng(42)
-    train=[]; hold=[]
-    for i in range(180):
-        actual=("1","X","2")[i%3]
-        probs=[]
-        for _ in range(4):
-            alpha=[3.0,3.0,3.0]
-            alpha[("1","X","2").index(actual)]=12.0
-            p=rng.dirichlet(alpha)
-            probs.append({k:float(p[z]) for z,k in enumerate(("1","X","2"))})
-        train.append(_row(i,i,actual,probs))
-    for i in range(600):
-        actual=("1","X","2")[i%3]
-        probs=[]
-        for _ in range(4):
-            alpha=[3.0,3.0,3.0]
-            alpha[("1","X","2").index(actual)]=12.0
-            p=rng.dirichlet(alpha)
-            probs.append({k:float(p[z]) for z,k in enumerate(("1","X","2"))})
-        hold.append(_row(1000+i,200+i,actual,probs))
-    return train,hold
+    def make_rows(n, seed, day_offset, id_offset):
+        rng=np.random.default_rng(seed)
+        rows=[]
+        for i in range(n):
+            latent=rng.dirichlet([3.0,3.0,3.0])
+            actual=int(rng.choice(3,p=latent))
+            probs=[]
+            for _ in range(4):
+                p=rng.dirichlet(np.maximum(latent*25.0,0.2))
+                probs.append({k:float(p[z]) for z,k in enumerate(("1","X","2"))})
+            rows.append(_row(id_offset+i,day_offset+i,("1","X","2")[actual],probs))
+        return rows
+    return make_rows(400,11,0,0),make_rows(900,21,500,1000)
 
 def test_fusion_calibration_uses_later_holdout_and_all_four_engines():
     train,hold=_corpora()
