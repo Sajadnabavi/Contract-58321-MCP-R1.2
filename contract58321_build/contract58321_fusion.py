@@ -212,6 +212,59 @@ def fit_fusion_calibration(*, calibration_rows: Sequence[Mapping[str, Any]],
     return artifact
 
 
+def fuse_run1_decision(*, engine_outputs: Mapping[str, Mapping[str, float]],
+                         calibration_artifact: Mapping[str, Any],
+                         current_engine_sha256: Mapping[str, str],
+                         run1_margin_minimum: float = 0.02) -> dict:
+    """Calibrate and select Run1 before the independent Run2-L acquisition."""
+    if calibration_artifact.get("status") != "CALIBRATED_AND_CHRONOLOGICALLY_VALIDATED":
+        raise FusionBlocked("Run1 freeze requires a validated chronological calibration artifact")
+    artifact = dict(calibration_artifact)
+    supplied_hash = artifact.pop("artifact_sha256", None)
+    if supplied_hash != _canonical_hash(artifact):
+        raise FusionBlocked("calibration artifact SHA-256 integrity check failed")
+    if dict(calibration_artifact.get("engine_model_sha256") or {}) != dict(current_engine_sha256):
+        raise FusionBlocked("calibration artifact does not match the deployed four-engine source hashes")
+    calibration = calibration_artifact.get("calibration") or {}
+    holdout = calibration_artifact.get("holdout") or {}
+    metrics = holdout.get("metrics") or {}
+    if int(calibration.get("match_count", 0)) < 100 or int(holdout.get("match_count", 0)) < 50:
+        raise FusionBlocked("minimum chronological calibration/holdout sample counts are not met")
+    if float(metrics.get("holdout_ece_10_bins", 1.0)) > 0.08:
+        raise FusionBlocked("chronological holdout ECE exceeds the release threshold")
+    if float(metrics.get("holdout_log_loss", float("inf"))) >= float(
+        metrics.get("best_single_engine_log_loss", float("-inf"))
+    ):
+        raise FusionBlocked("four-engine fusion does not outperform the best single engine on holdout")
+    if set(engine_outputs) != set(ENGINE_NAMES):
+        raise FusionBlocked("Run1 requires all four engine probability vectors")
+    weights_map = calibration_artifact.get("weights") or {}
+    if set(weights_map) != set(ENGINE_NAMES):
+        raise FusionBlocked("calibration weights do not cover all four engines")
+    weights = np.asarray([weights_map[name] for name in ENGINE_NAMES], dtype=float)
+    if not np.all(np.isfinite(weights)) or np.any(weights < 0) or abs(float(weights.sum()) - 1.0) > 1e-8:
+        raise FusionBlocked("calibration weights are invalid")
+    vectors = np.stack([_vector(engine_outputs[name], f"{name}:run1") for name in ENGINE_NAMES], axis=0)
+    pooled = np.einsum("e,ec->c", weights, vectors)
+    probabilities = {cls: float(pooled[i]) for i, cls in enumerate(CLASSES)}
+    ordered = sorted(probabilities.values(), reverse=True)
+    margin = ordered[0] - ordered[1]
+    if margin <= run1_margin_minimum:
+        raise FusionBlocked("Run1 top-class margin <= 2 percentage points: deeper evidence recovery and recalculation required")
+    selected = max(probabilities, key=probabilities.get)
+    return {
+        "status": "RUN1_CALIBRATED_DECISION_READY_FOR_SIGNED_FREEZE",
+        "probabilities": probabilities,
+        "top_margin": margin,
+        "selected": selected,
+        "calibration_artifact_sha256": supplied_hash,
+        "calibration_corpus_sha256": calibration_artifact.get("corpus_sha256"),
+        "engine_model_sha256": dict(current_engine_sha256),
+        "freeze_authorized": False,
+        "note": "A separate server-side calibration-corpus attestation is still required before durable Run1 freeze.",
+    }
+
+
 def fuse_decisions(*, engine_outputs: Mapping[str, Mapping[str, Mapping[str, float]]],
                    calibration_artifact: Mapping[str, Any],
                    current_engine_sha256: Mapping[str, str],
