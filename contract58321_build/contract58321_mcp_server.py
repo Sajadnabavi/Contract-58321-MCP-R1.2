@@ -735,6 +735,45 @@ async def mcp(request: Request):
                         "prediction_release": "BLOCKED",
                         "reason": "combined four-window acquisition is disabled because it violates Run1-freeze-before-Run2-L ordering",
                     }
+                result = {"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,allow_nan=False)}],
+                          "structuredContent":payload,"isError":False}
+                return JSONResponse({"jsonrpc":"2.0","id":mid,"result":result}) if mid is not None else Response(status_code=202)
+
+                # ZERO-DELETION RETENTION: former combined acquisition body is
+                # preserved below for audit/history only. It is unreachable because
+                # the sequential-order guard above returns before this legacy body.
+                # Never reactivate it; it fetched Run1 and Run2-L before Run1 freeze.
+                discovery = discover_fixture_by_names(
+                    args["home_team_name"], args["away_team_name"],
+                    timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                    days_ahead=int(args.get("days_ahead", 45)),
+                    timeout_seconds=float(args.get("timeout_seconds", 15)))
+                if discovery.get("status") != "FIXTURE_DISCOVERED":
+                    payload = {
+                        "status": discovery.get("status", "UNKNOWN"),
+                        "fixture_discovery": discovery,
+                        "run1_acquisition": "NOT_STARTED",
+                        "run2l_acquisition": "BLOCKED_UNTIL_SERVER_AUTHENTICATED_RUN1_FREEZE_AND_POSTMORTEM",
+                        "four_engine_execution": "NOT_EXECUTED",
+                        "scientific_fusion": "NOT_EXECUTED",
+                        "prediction_release": "BLOCKED_NO_UNIQUE_VERIFIED_FIXTURE",
+                    }
+                else:
+                    # Do not acquire both windows here. The old combined helper
+                    # fetched Run1 and Run2-L before Run1 freeze/postmortem.
+                    # Discovery is safe; sequential acquisition must use the
+                    # dedicated lifecycle endpoint until the server coordinator
+                    # and authenticated state store are complete.
+                    payload = {
+                        "status": "FIXTURE_DISCOVERED_SEQUENTIAL_LIFECYCLE_REQUIRED",
+                        "fixture_discovery": discovery,
+                        "run1_next_step": "CALL_contract58321_acquire_independent_run_WITH_RUN1",
+                        "run2l_acquisition": "BLOCKED_UNTIL_SERVER_AUTHENTICATED_RUN1_FREEZE_AND_POSTMORTEM",
+                        "four_engine_execution": "NOT_EXECUTED",
+                        "scientific_fusion": "NOT_EXECUTED",
+                        "prediction_release": "BLOCKED",
+                        "reason": "combined four-window acquisition is disabled because it violates Run1-freeze-before-Run2-L ordering",
+                    }
 
             elif name=="contract58321_acquire_independent_run":
                 payload=acquire_one_run(
