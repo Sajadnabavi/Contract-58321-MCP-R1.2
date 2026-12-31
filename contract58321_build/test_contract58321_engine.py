@@ -18,10 +18,12 @@ class IntegratedEngineTests(unittest.TestCase):
         def fake_fuse_decisions(**kwargs):
             captured.update(kwargs)
             return {"status": "TEST_ONLY_FUSION_BOUNDARY_REACHED"}
-        with patch("contract58321_engine.validate_match_evidence", return_value={}), \
-             patch("contract58321_engine._validate_engine_input_bindings", return_value={}), \
-             patch("contract58321_engine._validate_engine_source_links", return_value=None), \
-             patch("contract58321_engine.fuse_decisions", side_effect=fake_fuse_decisions):
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            stack.enter_context(patch("contract58321_engine.validate_match_evidence", return_value={}))
+            stack.enter_context(patch("contract58321_engine._validate_engine_input_bindings", return_value={}))
+            stack.enter_context(patch("contract58321_engine._validate_engine_source_links", return_value=None))
+            stack.enter_context(patch("contract58321_engine.fuse_decisions", side_effect=fake_fuse_decisions))
             out = execute_integrated_engines(
                 evidence_manifest={}, **fixture.inputs(),
                 fusion_calibration_artifact={"test_only": True})
