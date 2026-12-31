@@ -227,7 +227,7 @@ def fuse_run1_decision(*, engine_outputs: Mapping[str, Mapping[str, float]],
         raise FusionBlocked("calibration artifact does not match the deployed four-engine source hashes")
     calibration = calibration_artifact.get("calibration") or {}
     holdout = calibration_artifact.get("holdout") or {}
-    metrics = holdout.get("metrics") or {}
+    metrics = calibration_artifact.get("metrics") or {}
     if int(calibration.get("match_count", 0)) < 100 or int(holdout.get("match_count", 0)) < 50:
         raise FusionBlocked("minimum chronological calibration/holdout sample counts are not met")
     if float(metrics.get("holdout_ece_10_bins", 1.0)) > 0.08:
