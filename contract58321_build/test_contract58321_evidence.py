@@ -90,6 +90,7 @@ def test_five_real_matches_and_all_mandatory_context_fields_are_required():
     assert result["status"] == "EVIDENCE_METADATA_GATE_PASSED"
     assert result["sample_quality"]["status"] == "TARGET_MET"
     assert result["t10_status"] == "VERIFIED_EXACT_T10"
+    assert result["run_independence_status"] == "CALLER_SUPPLIED_METADATA_ONLY_NOT_SERVER_AUTHENTICATED"
 
 
 def test_missing_exact_t10_is_rejected():
