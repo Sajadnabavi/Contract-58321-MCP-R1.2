@@ -161,32 +161,32 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(t10, dict):
         raise EvidenceGateError("exact stadium-local T-10 snapshot is mandatory; forecast execution blocked")
     captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
-        if captured != cutoff:
-            raise EvidenceGateError("supplied T-10 snapshot is mistimed; omit it and report PARTIAL rather than relabel it")
-        timezone_name = str(t10.get("timezone", "")).strip()
-        if not timezone_name or not t10.get("snapshot_id"):
-            raise EvidenceGateError("supplied T-10 snapshot requires stadium timezone and snapshot_id")
-        try:
-            stadium_zone = ZoneInfo(timezone_name)
-        except (ZoneInfoNotFoundError, ValueError) as exc:
-            raise EvidenceGateError("T-10 stadium timezone must be a valid IANA timezone") from exc
-        local_text = t10.get("captured_at_local")
-        local_captured = _dt(local_text, "t10_snapshot.captured_at_local")
-        expected_local = cutoff.astimezone(stadium_zone)
-        parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
-        if (local_captured != cutoff
-                or parsed_local.replace(tzinfo=None) != expected_local.replace(tzinfo=None)
-                or parsed_local.utcoffset() != expected_local.utcoffset()):
-            raise EvidenceGateError("T-10 local timestamp/offset does not match kickoff minus ten minutes in the stadium timezone")
-        snapshot_sources = set(t10.get("source_ids", []))
-        if not snapshot_sources or not snapshot_sources.issubset(source_by_id):
-            raise EvidenceGateError("T-10 snapshot source references invalid")
-        snapshot_hashes = t10.get("payload_sha256")
-        expected_hashes = {source_by_id[sid]["payload_sha256"] for sid in snapshot_sources}
-        if not isinstance(snapshot_hashes, list) or not snapshot_hashes or not all(HASH_RE.fullmatch(str(x)) for x in snapshot_hashes):
-            raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
-        if set(snapshot_hashes) != expected_hashes:
-            raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
+    if captured != cutoff:
+        raise EvidenceGateError("supplied T-10 snapshot is mistimed; omit it and report PARTIAL rather than relabel it")
+    timezone_name = str(t10.get("timezone", "")).strip()
+    if not timezone_name or not t10.get("snapshot_id"):
+        raise EvidenceGateError("supplied T-10 snapshot requires stadium timezone and snapshot_id")
+    try:
+        stadium_zone = ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise EvidenceGateError("T-10 stadium timezone must be a valid IANA timezone") from exc
+    local_text = t10.get("captured_at_local")
+    local_captured = _dt(local_text, "t10_snapshot.captured_at_local")
+    expected_local = cutoff.astimezone(stadium_zone)
+    parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
+    if (local_captured != cutoff
+            or parsed_local.replace(tzinfo=None) != expected_local.replace(tzinfo=None)
+            or parsed_local.utcoffset() != expected_local.utcoffset()):
+        raise EvidenceGateError("T-10 local timestamp/offset does not match kickoff minus ten minutes in the stadium timezone")
+    snapshot_sources = set(t10.get("source_ids", []))
+    if not snapshot_sources or not snapshot_sources.issubset(source_by_id):
+        raise EvidenceGateError("T-10 snapshot source references invalid")
+    snapshot_hashes = t10.get("payload_sha256")
+    expected_hashes = {source_by_id[sid]["payload_sha256"] for sid in snapshot_sources}
+    if not isinstance(snapshot_hashes, list) or not snapshot_hashes or not all(HASH_RE.fullmatch(str(x)) for x in snapshot_hashes):
+        raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    if set(snapshot_hashes) != expected_hashes:
+        raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
     t10_status = "VERIFIED_EXACT_T10"
     t10_reason = None
 
