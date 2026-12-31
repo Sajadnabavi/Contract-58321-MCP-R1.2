@@ -43,7 +43,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
-        self.assertEqual(d['version'], '58321-MCP-0.4.4')
+        self.assertEqual(d['version'], '58321-MCP-0.4.5')
         self.assertIn('AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS', d['professional_evidence_brain'])
         self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
         self.assertIn('CORE_IMPLEMENTED_AND_CONNECTED_TO_ENGINE_BOUNDARY', d['amd330_scientific_fusion_center'])
