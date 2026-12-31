@@ -127,6 +127,19 @@ def test_run2l_reuse_of_run1_acquisition_is_rejected():
 
 def test_run2l_requires_explicit_independent_acquisition_proof():
     manifest = _manifest(count=5)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
+    manifest["t10_snapshot"] = {
+        "captured_at": "2027-01-01T19:50:00Z",
+        "captured_at_local": "2027-01-01T20:50:00+01:00",
+        "timezone": "Europe/Amsterdam", "snapshot_id": "t10-fixture",
+        "source_ids": ["source-real"], "payload_sha256": ["a" * 64],
+    }
     manifest.pop("run_independence")
     with __import__("pytest").raises(EvidenceGateError, match="independence"):
         validate_match_evidence(manifest)
