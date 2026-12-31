@@ -53,6 +53,7 @@ class StagedEngineTests(unittest.TestCase):
                         "venue": "Test Ground", "kickoff_utc": KO},
             "acquisition": {
                 "acquisition_id": "acq-" + run_label,
+                "run_label": run_label,
                 "sample_target_met": True,
                 "sample_counts": {
                     ("run1_home_all_venue" if run_label == "RUN1" else "run2l_home_home"): 5,
@@ -60,10 +61,12 @@ class StagedEngineTests(unittest.TestCase):
                 },
                 "windows": {
                     ("run1_home_all_venue" if run_label == "RUN1" else "run2l_home_home"): {
+                        "sample_count": 5, "sample_target_met": True,
                         "matches": [{"match_id": f"h-{i}", "match_utc": f"2026-12-{20-i:02d}T18:00:00Z",
                                      "venue": "home" if run_label == "RUN2L" else "away"} for i in range(5)]
                     },
                     ("run1_away_all_venue" if run_label == "RUN1" else "run2l_away_away"): {
+                        "sample_count": 5, "sample_target_met": True,
                         "matches": [{"match_id": f"a-{i}", "match_utc": f"2026-12-{20-i:02d}T17:00:00Z",
                                      "venue": "away"} for i in range(5)]
                     },
