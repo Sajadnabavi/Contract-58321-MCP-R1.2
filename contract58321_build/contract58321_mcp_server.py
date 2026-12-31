@@ -542,7 +542,7 @@ TOOLS=[
  { "name":"contract58321_acquire_independent_run",
    "description":"AMD273/AMD337 native one-run-at-a-time acquisition entry point. Call RUN1 first. RUN2L is accepted only with structurally complete Run1 freeze and postmortem artifacts. Acquires exactly the requested run's two history windows; never fetches both runs in one request. IMPORTANT: this is acquisition, not four-engine execution or Scientific Fusion; caller-supplied attestations are not server-authenticated and prediction release remains BLOCKED.",
    "inputSchema":{"type":"object","properties":{
-     "fixture":{"type":"object","properties":{"fixture_id":{"type":"string","minLength":1},"kickoff_utc":{"type":"string"},"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1}},"required":["fixture_id","kickoff_utc","home_team_id","away_team_id"],"additionalProperties":true},
+     "fixture":{"type":"object","properties":{"fixture_id":{"type":"string","minLength":1},"kickoff_utc":{"type":"string"},"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1}},"required":["fixture_id","kickoff_utc","home_team_id","away_team_id"],"additionalProperties":True},
      "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
      "season":{"type":"integer","minimum":2000},
      "timeout_seconds":{"type":"number","minimum":1,"maximum":60},
