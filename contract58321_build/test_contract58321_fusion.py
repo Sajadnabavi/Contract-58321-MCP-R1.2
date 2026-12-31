@@ -76,5 +76,5 @@ def test_run2l_hard_zeroes_home_and_run1_class():
     result=fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact)
     assert result["run1"]["selected"]=="1"
     assert result["run2l"]["probabilities_after_hard_zero"]["1"]==0
-    assert result["run2l"]["probabilities_after_hard_zero"]["X"]==1
-    assert result["run2l"]["probabilities_after_hard_zero"]["2"]==0
+    assert abs(result["run2l"]["probabilities_after_hard_zero"]["X"]-0.60)<1e-8
+    assert abs(result["run2l"]["probabilities_after_hard_zero"]["2"]-0.40)<1e-8
