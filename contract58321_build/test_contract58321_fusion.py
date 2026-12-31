@@ -8,6 +8,9 @@ from contract58321_fusion import (
     ENGINE_NAMES, FusionBlocked, fit_fusion_calibration, fuse_decisions,
 )
 
+MODEL_SHA256 = {name: hashlib.sha256(("engine-" + name).encode()).hexdigest()
+                 for name in ENGINE_NAMES}
+
 
 def _row(i, day, actual, probs):
     return {
@@ -17,6 +20,7 @@ def _row(i, day, actual, probs):
         "out_of_fold": True,
         "evidence_class": "REAL",
         "evidence_sha256": hashlib.sha256(f"evidence-{i}".encode()).hexdigest(),
+        "engine_model_sha256": dict(MODEL_SHA256),
         "engine_probabilities": {name: probs[j] for j,name in enumerate(ENGINE_NAMES)},
     }
 
@@ -65,7 +69,19 @@ def test_run1_close_margin_requires_recovery():
     outputs={name:{"run1":{"1":0.40,"X":0.39,"2":0.21},
                    "run2l":{"1":0.25,"X":0.40,"2":0.35}} for name in ENGINE_NAMES}
     with pytest.raises(FusionBlocked,match="margin"):
-        fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact)
+        fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact,current_engine_sha256=MODEL_SHA256)
+
+
+
+def test_fusion_rejects_stale_engine_source_identity():
+    train,hold=_corpora()
+    artifact=fit_fusion_calibration(calibration_rows=train,holdout_rows=hold)
+    outputs={name:{"run1":{"1":0.78,"X":0.12,"2":0.10},
+                   "run2l":{"1":0.30,"X":0.42,"2":0.28}} for name in ENGINE_NAMES}
+    stale=dict(MODEL_SHA256); stale[ENGINE_NAMES[0]]="0"*64
+    with pytest.raises(FusionBlocked,match="source SHA-256"):
+        fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact,
+                       current_engine_sha256=stale)
 
 
 def test_run2l_hard_zeroes_home_and_run1_class():
