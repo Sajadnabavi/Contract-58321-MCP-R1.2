@@ -51,7 +51,24 @@ class StagedEngineTests(unittest.TestCase):
             "run_label": run_label,
             "fixture": {"home": "Home FC", "away": "Away FC", "competition": "Test League",
                         "venue": "Test Ground", "kickoff_utc": KO},
-            "acquisition": {"acquisition_id": "acq-" + run_label},
+            "acquisition": {
+                "acquisition_id": "acq-" + run_label,
+                "sample_target_met": True,
+                "sample_counts": {
+                    ("run1_home_all_venue" if run_label == "RUN1" else "run2l_home_home"): 5,
+                    ("run1_away_all_venue" if run_label == "RUN1" else "run2l_away_away"): 5,
+                },
+                "windows": {
+                    ("run1_home_all_venue" if run_label == "RUN1" else "run2l_home_home"): {
+                        "matches": [{"match_id": f"h-{i}", "match_utc": f"2026-12-{20-i:02d}T18:00:00Z",
+                                     "venue": "home" if run_label == "RUN2L" else "away"} for i in range(5)]
+                    },
+                    ("run1_away_all_venue" if run_label == "RUN1" else "run2l_away_away"): {
+                        "matches": [{"match_id": f"a-{i}", "match_utc": f"2026-12-{20-i:02d}T17:00:00Z",
+                                     "venue": "away"} for i in range(5)]
+                    },
+                },
+            },
             "sources": [{"source_id": sid, "url": url} for sid, url in sources.items()],
             "evidence_records": records,
             "engine_consumers": engine_ids,
