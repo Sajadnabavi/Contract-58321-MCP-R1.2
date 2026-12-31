@@ -196,17 +196,22 @@ def commit_stage(fixture_id: str, next_stage: str, payload: Mapping[str, Any]) -
                 current_state = (row[1] if isinstance(row[1], dict) else json.loads(row[1])) if row else {}
                 if row and _sha(current_state) != row[2].strip():
                     raise LifecycleStoreError("LIFECYCLE_STATE_HASH_MISMATCH")
-                transition = validate_transition(current_stage, next_stage, payload, current_state)
-                key = {
-                    "RUN1_ACQUIRED": "run1_acquisition",
-                    "RUN1_EXECUTED": "run1_execution",
-                    "RUN1_FROZEN": "run1_freeze",
-                    "RUN1_POSTMORTEM_COMMITTED": "run1_postmortem",
-                    "RUN2L_ACQUIRED": "run2l_acquisition",
-                    "RUN2L_EXECUTED": "run2l_execution",
-                    "RELEASED": "release",
-                }[next_stage]
-                new_state = {**current_state, key: dict(payload.get(key.split("_")[0] if key in {"run1_acquisition","run2l_acquisition"} else key.split("_",1)[1], payload))}
+                body = dict(payload)
+                if body.get("fixture_id") not in (None, fixture_id):
+                    raise LifecycleStoreError("payload fixture_id does not match lifecycle key")
+                body["fixture_id"] = fixture_id
+                transition = validate_transition(current_stage, next_stage, body, current_state)
+                state_mapping = {
+                    "RUN1_ACQUIRED": ("run1_acquisition", "acquisition"),
+                    "RUN1_EXECUTED": ("run1_execution", "execution"),
+                    "RUN1_FROZEN": ("run1_freeze", "freeze"),
+                    "RUN1_POSTMORTEM_COMMITTED": ("run1_postmortem", "postmortem"),
+                    "RUN2L_ACQUIRED": ("run2l_acquisition", "acquisition"),
+                    "RUN2L_EXECUTED": ("run2l_execution", "execution"),
+                    "RELEASED": ("release", "release"),
+                }
+                state_key, payload_key = state_mapping[next_stage]
+                new_state = {**current_state, state_key: dict(body[payload_key])}
                 # Store canonical, auditable state and immutable transition event.
                 new_state["last_event_sha256"] = transition["event_sha256"]
                 state_hash = _sha(new_state)
@@ -222,6 +227,10 @@ def commit_stage(fixture_id: str, next_stage: str, payload: Mapping[str, Any]) -
                     state_json=EXCLUDED.state_json,state_sha256=EXCLUDED.state_sha256,
                     updated_at_utc=EXCLUDED.updated_at_utc""",
                     (fixture_id, next_stage, _canonical(new_state), state_hash, datetime.now(timezone.utc)))
+                cur.execute("SELECT stage,state_sha256 FROM contract58321_lifecycle_state WHERE fixture_id=%s", (fixture_id,))
+                verified = cur.fetchone()
+                if not verified or verified[0] != next_stage or verified[1].strip() != state_hash:
+                    raise LifecycleStoreError("LIFECYCLE_COMMIT_READBACK_MISMATCH")
     except LifecycleStoreError:
         raise
     except Exception as exc:
