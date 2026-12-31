@@ -752,27 +752,142 @@ async def mcp(request: Request):
                     payload = {
                         "status": discovery.get("status", "UNKNOWN"),
                         "fixture_discovery": discovery,
-                        "run1_acquisition": "NOT_STARTED",
-                        "run2l_acquisition": "BLOCKED_UNTIL_SERVER_AUTHENTICATED_RUN1_FREEZE_AND_POSTMORTEM",
                         "four_engine_execution": "NOT_EXECUTED",
-                        "scientific_fusion": "NOT_EXECUTED",
                         "prediction_release": "BLOCKED_NO_UNIQUE_VERIFIED_FIXTURE",
                     }
                 else:
-                    # Do not acquire both windows here. The old combined helper
-                    # fetched Run1 and Run2-L before Run1 freeze/postmortem.
-                    # Discovery is safe; sequential acquisition must use the
-                    # dedicated lifecycle endpoint until the server coordinator
-                    # and authenticated state store are complete.
+                    fixture = discovery["fixture"]
+                    season = int((fixture.get("competition") or {}).get("season")
+                                 or fixture["kickoff_utc"][:4])
+                    history = _safe_professional_acquisition(
+                        fixture={
+                            "fixture_id": str(fixture["fixture_id"]),
+                            "kickoff_utc": fixture["kickoff_utc"],
+                            "home_team_id": int(fixture["home"]["id"]),
+                            "away_team_id": int(fixture["away"]["id"]),
+                            "home_team_name": args["home_team_name"],
+                            "away_team_name": args["away_team_name"],
+                            "league_shortcut": args.get("league_shortcut"),
+                            "season": season,
+                        },
+                        season=season,
+                        timeout_seconds=float(args.get("timeout_seconds", 20)))
+                    recovery = _attach_acquired_evidence_diagnostics(
+                        history,
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        kickoff_utc=fixture["kickoff_utc"],
+                        timezone_name=args.get("timezone_name", "Europe/Amsterdam"),
+                        timeout_seconds=float(args.get("timeout_seconds", 15)))
+                    history_target_met = recovery["professional_target_met"]
+                    legacy_history_target_met = recovery["legacy_target_met"]
+                    legacy_history_fallback = recovery["legacy_independent_history_fallback"]
+                    legacy_history_error = recovery["legacy_independent_history_error"]
+                    automated_tactical_diagnostics = recovery["automated_tactical_diagnostics"]
+                    history_window_selection = recovery["history_window_selection"]
+                    acquisition = _safe_multi_provider_acquisition(
+                        api_football_fixture_id=int(fixture["fixture_id"]),
+                        home_team_id=int(fixture["home"]["id"]),
+                        away_team_id=int(fixture["away"]["id"]),
+                        season=season,
+                        timeout_seconds=float(args.get("timeout_seconds", 15)),
+                        api_football_enabled=not history.get("api_football_rate_limit_detected", False))
+                    # AMD285: attempt sources in order. Open-Matchday reconstruction is
+                    # last and is skipped when an earlier source already supplies all four
+                    # five-match windows. OpenLigaDB is a results-only alternative, not a
+                    # substitute for event/lineup evidence.
+                    embedded_fallback = history.get("fallback")
+                    if (history_target_met and isinstance(embedded_fallback, dict)
+                            and embedded_fallback.get("status") in {"EXECUTED", "EXECUTED_PARTIAL", "EXECUTED_CACHED_NOT_INDEPENDENT"}):
+                        openligadb_fallback = embedded_fallback
+                    elif history_target_met:
+                        openligadb_fallback = {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
+                    else:
+                        openligadb_fallback = embedded_fallback
+                    if not history_target_met and not openligadb_fallback:
+                        league_shortcut = args.get("league_shortcut")
+                        season_number = (fixture.get("competition") or {}).get("season")
+                        if isinstance(season_number, bool) or not isinstance(season_number, int):
+                            season_number = None
+                        if league_shortcut and season_number and season_number >= 2000:
+                            try:
+                                openligadb_fallback = build_openligadb_features(
+                                    args["home_team_name"], args["away_team_name"],
+                                    league_shortcut, season_number, fixture["kickoff_utc"])
+                            except (OpenLigaDBError, ValueError, TimeoutError) as exc:
+                                openligadb_fallback = {
+                                    "status": "UNAVAILABLE_OR_IDENTITY_UNRESOLVED",
+                                    "reason": str(exc),
+                                    "provider": "OpenLigaDB",
+                                }
+                        else:
+                            openligadb_fallback = {
+                                "status": "NOT_REQUESTED_REQUIRED_LEAGUE_SHORTCUT_OR_VERIFIED_SEASON_MISSING",
+                                "provider": "OpenLigaDB",
+                            }
+                    openligadb_windows = (openligadb_fallback or {}).get("windows") or {}
+                    openligadb_target_met = (
+                        (openligadb_fallback or {}).get("sample_quality", {}).get("status") == "TARGET_MET"
+                        or (
+                            (openligadb_fallback or {}).get("status") in {"EXECUTED", "EXECUTED_PARTIAL"}
+                            and all(isinstance(openligadb_windows.get(k), dict)
+                                    and openligadb_windows[k].get("sample_count", 0) >= 5
+                                    for k in ("run1_home_all_venue", "run1_away_all_venue",
+                                              "run2l_home_home", "run2l_away_away"))
+                        )
+                    )
+                    reconstruction = None
+                    fallback_target = _resolve_final_reconstruction_target(args, fixture)
+                    fallback_resolution = fallback_target["resolution"]
+                    competition_folder = fallback_target["competition_folder"]
+                    season_code = fallback_target["season_code"]
+                    if history_target_met:
+                        reconstruction = {"status": "NOT_NEEDED_PRIMARY_HISTORY_TARGET_MET"}
+                    elif openligadb_target_met:
+                        reconstruction = {"status": "NOT_NEEDED_OPENLIGADB_TARGET_MET"}
+                    elif competition_folder and season_code:
+                        reconstruction = reconstruct_history_from_open_matchday(
+                            competition_folder=competition_folder,
+                            season_code=season_code,
+                            home_team_name=args["home_team_name"],
+                            away_team_name=args["away_team_name"],
+                            kickoff_utc=fixture["kickoff_utc"],
+                            home_team_id=int(fixture["home"]["id"]),
+                            away_team_id=int(fixture["away"]["id"]),
+                            timeout_seconds=float(args.get("timeout_seconds", 20)))
+                    elif fallback_resolution and fallback_resolution.get("status") == "NOT_COVERED_BY_PROVIDER":
+                        reconstruction = {
+                            "status": "FINAL_FALLBACK_PROVIDER_COVERAGE_GAP",
+                            "resolution": fallback_resolution,
+                            "reconstruction": "NOT_POSSIBLE_FROM_THIS_PROVIDER; retain other source evidence and explicit UNKNOWNs",
+                        }
+                    else:
+                        reconstruction = {
+                            "status": "FINAL_FALLBACK_NOT_RUN_EXPLICIT_COMPETITION_MAPPING_REQUIRED",
+                            "resolution": fallback_resolution,
+                            "required_input": "competition_folder or registered league_code",
+                            "season_code": season_code or "NOT_AVAILABLE_FROM_VERIFIED_FIXTURE_METADATA",
+                        }
                     payload = {
-                        "status": "FIXTURE_DISCOVERED_SEQUENTIAL_LIFECYCLE_REQUIRED",
+                        "status": "FIXTURE_DISCOVERED_EVIDENCE_ACQUISITION_RETURNED",
                         "fixture_discovery": discovery,
-                        "run1_next_step": "CALL_contract58321_acquire_independent_run_WITH_RUN1",
-                        "run2l_acquisition": "BLOCKED_UNTIL_SERVER_AUTHENTICATED_RUN1_FREEZE_AND_POSTMORTEM",
-                        "four_engine_execution": "NOT_EXECUTED",
-                        "scientific_fusion": "NOT_EXECUTED",
-                        "prediction_release": "BLOCKED",
-                        "reason": "combined four-window acquisition is disabled because it violates Run1-freeze-before-Run2-L ordering",
+                        "independent_recent_history": history,
+                        "professional_evidence_brain": history.get("features"),
+                        "legacy_independent_history_fallback": legacy_history_fallback,
+                        "legacy_independent_history_error": legacy_history_error,
+                        "history_window_selection": history_window_selection,
+                        "automated_tactical_diagnostics": automated_tactical_diagnostics,
+                        "openligadb_results_fallback": openligadb_fallback,
+                        "historical_reconstruction_fallback": reconstruction,
+                        "historical_reconstruction_resolution": fallback_resolution or {
+                            "status": "DIRECT_FOLDER_ACCEPTED" if competition_folder else "EXPLICIT_MAPPING_NOT_SUPPLIED",
+                            "competition_folder": competition_folder},
+                        "match_evidence": acquisition,
+                        "four_engine_execution": "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED",
+                        "t_minus_10_capture": "NOT_CAPTURED",
+                        "draw_calibration": "NOT_VALIDATED",
+                        "double_chance": "BLOCKED_NOT_CALIBRATED",
+                        "prediction_release": "BLOCKED_UNTIL_INDEPENDENT_RUN_PACKAGES_AND_ALL_ENGINE_INPUTS_ARE_VALIDATED",
                     }
 
             elif name=="contract58321_acquire_independent_run":
