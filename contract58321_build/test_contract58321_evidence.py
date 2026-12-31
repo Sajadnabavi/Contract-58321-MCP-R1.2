@@ -121,7 +121,7 @@ def test_run2l_reuse_of_run1_acquisition_is_rejected():
         "source_ids": ["source-real"], "payload_sha256": ["a" * 64],
     }
     manifest["run_independence"]["acquisition_ids"]["run2l_away_away"] = "acq-r1-home"
-    with __import__("pytest").raises(EvidenceGateError, match="independent"):
+    with __import__("pytest").raises(EvidenceGateError, match="independence"):
         validate_match_evidence(manifest)
 
 
