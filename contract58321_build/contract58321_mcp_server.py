@@ -56,7 +56,7 @@ from contract58321_forecast_archive import (
     durability_probe as archive_durability_probe,
 )
 
-APP_VERSION = "58321-MCP-0.4.5"
+APP_VERSION = "58321-MCP-0.4.6"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -550,7 +550,7 @@ def _attach_acquired_evidence_diagnostics(history: dict, *, home_team_id: int,
 
 TOOLS=[
  { "name":"contract58321_acquire_independent_run",
-   "description":"AMD273/AMD337 native one-run-at-a-time acquisition entry point. Call RUN1 first. RUN2L is deliberately rejected until server-authenticated Run1 execution, freeze, postmortem, durable state storage and the native sequential coordinator are implemented. Caller-supplied freeze/postmortem JSON never authorizes Run2L. Acquires exactly one requested run; this is acquisition only, not four-engine execution or Scientific Fusion, and prediction release remains BLOCKED.",
+   "description":"AMD273/AMD331 native one-run-at-a-time acquisition entry point. RUN1 acquisition is committed to PostgreSQL only when both five-match windows meet target. RUN2L is acquired only after a server-persisted Run1 four-engine execution, calibrated and HMAC-attested freeze, and complete postmortem. Caller-supplied freeze/postmortem JSON never authorizes RUN2L. Acquisition alone never releases a forecast.",
    "inputSchema":{"type":"object","properties":{
      "fixture":{"type":"object","properties":{"fixture_id":{"type":"string","minLength":1},"kickoff_utc":{"type":"string"},"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1}},"required":["fixture_id","kickoff_utc","home_team_id","away_team_id"],"additionalProperties":True},
      "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
@@ -672,7 +672,7 @@ def _health():
             "amd303_forecast_archive":"POSTGRESQL_APPEND_ONLY_ARCHIVE_REGISTERED; REQUIRES_DATABASE_URL_AND_EXTERNAL_RESTART_VERIFICATION",
             "calibration":"NOT_ESTABLISHED",
             "amd330_scientific_fusion_center":"CORE_IMPLEMENTED_AND_CONNECTED_TO_ENGINE_BOUNDARY; CHRONOLOGICAL_OOF_CALIBRATION_AND_LATER_HOLDOUT_REQUIRED; NO_AUTHENTICATED_REAL_CALIBRATION_CORPUS; RELEASE_NOT_AUTHORIZED",
-            "amd331_sequential_lifecycle":"COMBINED_FOUR_WINDOW_ROUTE_DISABLED; RUN1_SINGLE_RUN_ACQUISITION_AVAILABLE; RUN2L_BLOCKED_UNTIL_SERVER_AUTHENTICATED_FREEZE_POSTMORTEM_AND_COORDINATOR",
+            "amd331_sequential_lifecycle":"COMBINED_FOUR_WINDOW_ROUTE_DISABLED; RUN1_ACQUISITION_AND_SINGLE_RUN_FOUR_ENGINE_EXECUTION_CONNECTED_TO_DURABLE_POSTGRES_STATE; RUN1_FREEZE_REQUIRES_CHRONOLOGICAL_CALIBRATION_AND_TRUSTED_HMAC; RUN2L_REQUIRES_SERVER_COMMITTED_FREEZE_AND_POSTMORTEM; AUTOMATIC_RAW_EVIDENCE_FEATURE_BUILDER_NOT_CONNECTED",
             "fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
