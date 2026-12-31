@@ -89,7 +89,7 @@ def test_run2l_hard_zeroes_home_and_run1_class():
     artifact=fit_fusion_calibration(calibration_rows=train,holdout_rows=hold)
     outputs={name:{"run1":{"1":0.78,"X":0.12,"2":0.10},
                    "run2l":{"1":0.30,"X":0.42,"2":0.28}} for name in ENGINE_NAMES}
-    result=fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact)
+    result=fuse_decisions(engine_outputs=outputs,calibration_artifact=artifact,current_engine_sha256=MODEL_SHA256)
     assert result["run1"]["selected"]=="1"
     assert result["run2l"]["probabilities_after_hard_zero"]["1"]==0
     assert abs(result["run2l"]["probabilities_after_hard_zero"]["X"]-0.60)<1e-8
