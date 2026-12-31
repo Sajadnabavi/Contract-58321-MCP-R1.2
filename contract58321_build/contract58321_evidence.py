@@ -14,14 +14,14 @@ REQUIRED_CONSUMERS = {
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
 }
-# Core identity/form are mandatory. Player, lineup, coach and event-state
-# evidence are optional inputs: if absent they remain UNKNOWN and must not
-# become synthetic zeroes or prevent an otherwise valid partial forecast.
-REQUIRED_FIELDS = {"fixture_identity", "team_form"}
-OPTIONAL_FIELDS = {
+# A forecast cannot be released unless every contract context domain is
+# represented by traceable evidence and consumed downstream. Missing domains
+# remain UNKNOWN during acquisition/recovery; they are never silently zeroed.
+MANDATORY_CONTEXT_FIELDS = {
     "lineups_availability", "player_roles_minutes",
     "coach_tactics", "match_state_pathways",
 }
+REQUIRED_FIELDS = {"fixture_identity", "team_form"} | MANDATORY_CONTEXT_FIELDS
 
 class EvidenceGateError(ValueError):
     pass
@@ -120,9 +120,10 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     samples = manifest.get("recent_matches") or {}
 
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
-        if not isinstance(entries, list) or not entries:
+        if not isinstance(entries, list) or len(entries) < 5:
+            actual = len(entries) if isinstance(entries, list) else 0
             raise EvidenceGateError(
-                f"{name}: zero verified matches; keep this window UNKNOWN and do not fabricate a forecast input"
+                f"{name}: requires at least five verified distinct matches; found {actual}; forecast execution blocked"
             )
         ids, dates = [], []
         for index, entry in enumerate(entries):
@@ -147,22 +148,19 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if dates != sorted(dates, reverse=True):
             raise EvidenceGateError(f"{name}: records must be ordered newest-first")
 
-    # Five is the target for each window. One to four real records are
-    # permitted only as PARTIAL evidence with elevated uncertainty; zero
-    # records remain UNKNOWN and fail closed. Run2-L is venue-specific.
+    # At least five verified records are mandatory in every independent window.
+    # Run2-L is venue-specific; no partial window may enter forecast execution.
     validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
     validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
     validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
     validate_recent_sample("away_team_away", samples.get("away_team_away"), "away")
 
-    # Exact T-10 is a qualification status, not a global kill-switch. The
-    # contract permits a PARTIAL forecast when an exact immutable stadium-local
-    # snapshot cannot be proven. All ordinary source records remain cutoff-gated.
+    # Exact immutable stadium-local T-10 is a hard release prerequisite.
+    # Absence is an aborted forecast execution, never a partial prediction.
     t10 = manifest.get("t10_snapshot")
-    t10_status = "PARTIAL_T10_UNAVAILABLE"
-    t10_reason = "No exact stadium-local T-10 snapshot supplied"
-    if t10 is not None:
-        captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
+    if not isinstance(t10, dict):
+        raise EvidenceGateError("exact stadium-local T-10 snapshot is mandatory; forecast execution blocked")
+    captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
         if captured != cutoff:
             raise EvidenceGateError("supplied T-10 snapshot is mistimed; omit it and report PARTIAL rather than relabel it")
         timezone_name = str(t10.get("timezone", "")).strip()
@@ -189,8 +187,8 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
             raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
         if set(snapshot_hashes) != expected_hashes:
             raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
-        t10_status = "VERIFIED_EXACT_T10"
-        t10_reason = None
+    t10_status = "VERIFIED_EXACT_T10"
+    t10_reason = None
 
     consumers = manifest.get("engine_consumers") or {}
     missing_consumers = REQUIRED_CONSUMERS - set(consumers)
@@ -208,17 +206,22 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         "run2l_away_away": len(samples.get("away_team_away", [])),
     }
     sample_target_met = all(count >= 5 for count in sample_counts.values())
-    missing_optional_fields = sorted(OPTIONAL_FIELDS - seen_fields)
+    missing_optional_fields = sorted(MANDATORY_CONTEXT_FIELDS - seen_fields)
+    if not sample_target_met:
+        raise EvidenceGateError("all four independent sample windows require at least five verified matches")
+    if missing_optional_fields:
+        raise EvidenceGateError(f"missing mandatory context evidence fields: {missing_optional_fields}")
     return {
-        "status": "EVIDENCE_METADATA_GATE_PASSED" if sample_target_met else "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE",
+        "status": "EVIDENCE_METADATA_GATE_PASSED",
         "sample_quality": {
-            "target_per_window": 5,
+            "minimum_per_window": 5,
             "actual_counts": sample_counts,
-            "status": "TARGET_MET" if sample_target_met else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
-            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+            "status": "TARGET_MET",
+            "zero_or_subfive_sample_policy": "UNKNOWN_NO_FORECAST",
         },
-        "missing_optional_fields": missing_optional_fields,
-        "optional_missing_policy": "UNKNOWN_NOT_ZERO; missing player/lineup/coach/event-state data do not block baseline execution but cannot be consumed as numeric effects.",
+        "missing_mandatory_context_fields": [],
+        "missing_optional_fields": [],
+        "optional_missing_policy": "No mandatory context field may be omitted at forecast release; UNKNOWN is not converted to zero.",
         "fixture": fixture,
         "kickoff_utc": kickoff.isoformat(),
         "t10_cutoff_utc": cutoff.isoformat(),
