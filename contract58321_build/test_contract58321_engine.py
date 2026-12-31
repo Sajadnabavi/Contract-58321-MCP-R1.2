@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from test_contract58321_verified_execution import VerifiedExecutionTests
 from contract58321_engine import (execute_integrated_engines, _execute_integrated_engines_unchecked,
     _engine_payloads, _validate_engine_input_bindings)
@@ -10,6 +11,25 @@ class IntegratedEngineTests(unittest.TestCase):
         self.assertEqual(out['status'],'ALL_FOUR_ENGINES_EXECUTED_QC_PASSED')
         self.assertEqual(len(out['engines']),4)
         self.assertTrue(out['qc']['pass'])
+
+    def test_fusion_branch_consumes_vectors_returned_by_four_engine_execution(self):
+        fixture = VerifiedExecutionTests()
+        captured = {}
+        def fake_fuse_decisions(**kwargs):
+            captured.update(kwargs)
+            return {"status": "TEST_ONLY_FUSION_BOUNDARY_REACHED"}
+        with patch("contract58321_engine.validate_match_evidence", return_value={}), \\
+             patch("contract58321_engine._validate_engine_input_bindings", return_value={}), \\
+             patch("contract58321_engine._validate_engine_source_links", return_value=None), \\
+             patch("contract58321_engine.fuse_decisions", side_effect=fake_fuse_decisions):
+            out = execute_integrated_engines(
+                evidence_manifest={}, **fixture.inputs(),
+                fusion_calibration_artifact={"test_only": True})
+        self.assertEqual(out["scientific_fusion"]["status"], "TEST_ONLY_FUSION_BOUNDARY_REACHED")
+        self.assertEqual(set(captured["engine_outputs"]), {
+            "native_score_core", "scoring_conceding_pathways",
+            "event_player_coach_bench_runtime", "stateful_tactical_mc"})
+        self.assertEqual(set(captured["engine_outputs"]["native_score_core"]), {"run1", "run2l"})
 
     def test_public_engine_boundary_rejects_missing_payload_bindings(self):
         fixture = VerifiedExecutionTests()
