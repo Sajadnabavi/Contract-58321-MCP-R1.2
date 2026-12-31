@@ -39,6 +39,16 @@ def _manifest(count=4):
             "home_team_home": rows("r2h", "home"),
             "away_team_away": rows("r2a", "away"),
         },
+        "run_independence": {
+            "status": "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED",
+            "run2l_not_derived_from_run1": True,
+            "acquisition_ids": {
+                "run1_home_all_venue": "acq-r1-home",
+                "run1_away_all_venue": "acq-r1-away",
+                "run2l_home_home": "acq-r2-home",
+                "run2l_away_away": "acq-r2-away",
+            },
+        },
         "engine_consumers": {
             "native_score_core": ["fixture-record", "form-record"],
             "scoring_conceding_pathways": ["fixture-record", "form-record"],
@@ -92,6 +102,33 @@ def test_missing_exact_t10_is_rejected():
             "consumer": "event_player_coach_bench_runtime",
         })
     with __import__("pytest").raises(EvidenceGateError, match="T-10 snapshot is mandatory"):
+        validate_match_evidence(manifest)
+
+
+def test_run2l_reuse_of_run1_acquisition_is_rejected():
+    manifest = _manifest(count=5)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
+    manifest["t10_snapshot"] = {
+        "captured_at": "2027-01-01T19:50:00Z",
+        "captured_at_local": "2027-01-01T20:50:00+01:00",
+        "timezone": "Europe/Amsterdam", "snapshot_id": "t10-fixture",
+        "source_ids": ["source-real"], "payload_sha256": ["a" * 64],
+    }
+    manifest["run_independence"]["acquisition_ids"]["run2l_away_away"] = "acq-r1-home"
+    with __import__("pytest").raises(EvidenceGateError, match="independence"):
+        validate_match_evidence(manifest)
+
+
+def test_run2l_requires_explicit_independent_acquisition_proof():
+    manifest = _manifest(count=5)
+    manifest.pop("run_independence")
+    with __import__("pytest").raises(EvidenceGateError, match="independence"):
         validate_match_evidence(manifest)
 
 
