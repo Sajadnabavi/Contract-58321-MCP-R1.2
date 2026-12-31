@@ -25,6 +25,13 @@ from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_evidence_acquisition import acquire_professional_evidence
 from contract58321_mcp_lifecycle import acquire_one_run
+from contract58321_evidence_acquisition import acquire_professional_evidence_run
+from contract58321_lifecycle_store import (
+    commit_stage as lifecycle_commit_stage,
+    load_state as lifecycle_load_state,
+    LifecycleStoreError,
+)
+from contract58321_staged_engine import execute_single_run
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
@@ -551,6 +558,18 @@ TOOLS=[
      "run1_freeze":{"type":"object"},
      "run1_postmortem":{"type":"object"}
    },"required":["fixture","run_label"],"additionalProperties":False}},
+ { "name":"contract58321_execute_staged_engine_run",
+   "description":"AMD331 server-side one-run numerical execution. Requires a persisted acquisition stage and exact acquisition_id binding. Executes all four engines for exactly one run. RUN2L selection is loaded from the server-persisted Run1 freeze, never accepted from caller input. Typed engine payloads remain provenance-gated; this tool does not claim an automatic raw-evidence feature builder or forecast-release authority.",
+   "inputSchema":{"type":"object","properties":{
+     "fixture_id":{"type":"string","minLength":1},
+     "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
+     "evidence_manifest":{"type":"object"},
+     "native_config":{"type":"object"},
+     "pathway_config":{"type":"object"},
+     "pathway_signals":{"type":"array","items":{"type":"object"}},
+     "event_model":{"type":"object"},
+     "stateful_config":{"type":"object"}
+   },"required":["fixture_id","run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config"],"additionalProperties":False}},
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture only. It deliberately does not acquire history: the former combined four-window acquisition violated the mandatory Run1-analysis-freeze-postmortem-before-Run2-L sequence. After a unique fixture is resolved, call contract58321_acquire_independent_run with RUN1. RUN2L remains blocked until server-authenticated Run1 state and the sequential coordinator are connected. This tool never executes engines or releases a forecast.",
    "inputSchema":{"type":"object","properties":{
@@ -891,12 +910,72 @@ async def mcp(request: Request):
                     }
 
             elif name=="contract58321_acquire_independent_run":
-                payload=acquire_one_run(
-                    fixture=args["fixture"], run_label=args["run_label"],
-                    season=args.get("season"),
-                    timeout_seconds=float(args.get("timeout_seconds",20)),
-                    run1_freeze=args.get("run1_freeze"),
-                    run1_postmortem=args.get("run1_postmortem"))
+                fixture=args["fixture"]
+                run_label=args["run_label"]
+                fixture_id=str(fixture.get("fixture_id",""))
+                if not fixture_id:
+                    raise ValueError("fixture.fixture_id is required for durable lifecycle state")
+                state=lifecycle_load_state(fixture_id)
+                if run_label=="RUN1":
+                    if state is not None:
+                        raise LifecycleStoreError("RUN1 acquisition already exists for this fixture; immutable lifecycle replay blocked")
+                    payload=acquire_one_run(
+                        fixture=fixture, run_label="RUN1", season=args.get("season"),
+                        timeout_seconds=float(args.get("timeout_seconds",20)))
+                    if payload.get("acquisition",{}).get("sample_target_met") is True:
+                        lifecycle_commit_stage(fixture_id,"RUN1_ACQUIRED",{"acquisition":payload["acquisition"]})
+                    else:
+                        payload["durable_lifecycle_status"]="NOT_COMMITTED_INCOMPLETE_SAMPLE"
+                elif run_label=="RUN2L":
+                    if not state or state.get("stage")!="RUN1_POSTMORTEM_COMMITTED":
+                        raise LifecycleStoreError("RUN2L blocked until server-persisted Run1 execution, calibrated freeze and postmortem are committed")
+                    acquisition=acquire_professional_evidence_run(
+                        fixture=fixture,run_label="RUN2L",season=args.get("season"),
+                        timeout_seconds=float(args.get("timeout_seconds",20)))
+                    payload={
+                        "status":"ONE_RUN_ACQUISITION_COMPLETED" if acquisition.get("sample_target_met") else "ONE_RUN_ACQUISITION_PARTIAL",
+                        "run_label":"RUN2L","fixture":fixture,"acquisition":acquisition,
+                        "four_engine_execution":"NOT_EXECUTED","scientific_fusion":"NOT_EXECUTED",
+                        "prediction_release":"BLOCKED",
+                    }
+                    if acquisition.get("sample_target_met") is True:
+                        lifecycle_commit_stage(fixture_id,"RUN2L_ACQUIRED",{"acquisition":acquisition})
+                    else:
+                        payload["durable_lifecycle_status"]="NOT_COMMITTED_INCOMPLETE_SAMPLE"
+                else:
+                    raise ValueError("run_label must be RUN1 or RUN2L")
+            elif name=="contract58321_execute_staged_engine_run":
+                fixture_id=args["fixture_id"]
+                run_label=args["run_label"]
+                state=lifecycle_load_state(fixture_id)
+                expected_stage="RUN1_ACQUIRED" if run_label=="RUN1" else "RUN2L_ACQUIRED"
+                if not state or state.get("stage")!=expected_stage:
+                    raise LifecycleStoreError(f"{run_label} execution requires persisted stage {expected_stage}")
+                manifest=args["evidence_manifest"]
+                stored_key="run1_acquisition" if run_label=="RUN1" else "run2l_acquisition"
+                stored_acq=state["state"].get(stored_key) or {}
+                supplied_acq=(manifest.get("acquisition") or {}).get("acquisition_id")
+                if supplied_acq!=stored_acq.get("acquisition_id"):
+                    raise LifecycleStoreError("engine evidence manifest is not bound to the server-persisted acquisition_id")
+                if manifest.get("fixture",{}).get("fixture_id") not in (None,fixture_id):
+                    raise LifecycleStoreError("evidence manifest fixture identity does not match lifecycle fixture_id")
+                native=_run_config(args["native_config"])
+                pathway=_run_config(args["pathway_config"])
+                signals=[_pathway_signal(x) for x in args["pathway_signals"]]
+                event=_event_model(args["event_model"])
+                stateful=_match_config(args["stateful_config"])
+                run1_selected=(state["state"].get("run1_freeze") or {}).get("selected_class") if run_label=="RUN2L" else None
+                payload=execute_single_run(
+                    run_label=run_label,evidence_manifest=manifest,
+                    native_config=native,pathway_config=pathway,pathway_signals=signals,
+                    event_model=event,stateful_config=stateful,
+                    run1_selected_class=run1_selected)
+                lifecycle_commit_stage(
+                    fixture_id,"RUN1_EXECUTED" if run_label=="RUN1" else "RUN2L_EXECUTED",
+                    {"execution":payload})
+                payload["durable_lifecycle_status"]="EXECUTION_COMMITTED_TO_POSTGRESQL"
+                payload["feature_builder_status"]="CALLER_TYPED_INPUTS; AUTOMATIC_RAW_EVIDENCE_BUILDER_NOT_YET_CONNECTED"
+                payload["prediction_release"]="BLOCKED"
             elif name=="contract58321_acquire_professional_evidence":
                 payload=_safe_professional_acquisition(
                     fixture={key: args.get(key) for key in (
