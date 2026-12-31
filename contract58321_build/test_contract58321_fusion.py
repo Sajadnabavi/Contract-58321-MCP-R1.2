@@ -24,24 +24,25 @@ def _row(i, day, actual, probs):
 def _corpora():
     rng=np.random.default_rng(42)
     train=[]; hold=[]
-    for i in range(120):
+    for i in range(180):
         actual=("1","X","2")[i%3]
-        center=np.eye(3)[("1","X","2").index(actual)]*0.68+0.16
         probs=[]
-        for j in range(4):
-            p=np.clip(center+rng.normal(0,0.035,3),0.03,None); p=p/p.sum()
+        for _ in range(4):
+            alpha=[3.0,3.0,3.0]
+            alpha[("1","X","2").index(actual)]=12.0
+            p=rng.dirichlet(alpha)
             probs.append({k:float(p[z]) for z,k in enumerate(("1","X","2"))})
         train.append(_row(i,i,actual,probs))
-    for i in range(60):
+    for i in range(600):
         actual=("1","X","2")[i%3]
-        center=np.eye(3)[("1","X","2").index(actual)]*0.78+0.11
         probs=[]
-        for j in range(4):
-            p=np.clip(center+rng.normal(0,0.02,3),0.03,None); p=p/p.sum()
+        for _ in range(4):
+            alpha=[3.0,3.0,3.0]
+            alpha[("1","X","2").index(actual)]=12.0
+            p=rng.dirichlet(alpha)
             probs.append({k:float(p[z]) for z,k in enumerate(("1","X","2"))})
         hold.append(_row(1000+i,200+i,actual,probs))
     return train,hold
-
 
 def test_fusion_calibration_uses_later_holdout_and_all_four_engines():
     train,hold=_corpora()
@@ -53,8 +54,11 @@ def test_fusion_calibration_uses_later_holdout_and_all_four_engines():
 
 def test_calibration_rejects_nonchronological_or_overlapping_corpus():
     train,hold=_corpora()
+    early = dict(hold[0])
+    early["match_id"] = "early-holdout"
+    early["kickoff_utc"] = (datetime(2024,2,1,tzinfo=timezone.utc)).isoformat()
     with pytest.raises(FusionBlocked,match="strictly later"):
-        fit_fusion_calibration(calibration_rows=train,holdout_rows=[train[-1],*hold[1:]])
+        fit_fusion_calibration(calibration_rows=train,holdout_rows=[early,*hold[1:]])
 
 
 def test_calibration_rejects_non_oof_predictions():
