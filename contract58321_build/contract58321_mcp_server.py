@@ -548,7 +548,7 @@ TOOLS=[
      "timeout_seconds":{"type":"number","minimum":1,"maximum":60},
      "run1_freeze":{"type":"object"},
      "run1_postmortem":{"type":"object"}
-   },"required":["fixture","run_label"],"additionalProperties":false}},
+   },"required":["fixture","run_label"],"additionalProperties":False}},
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture, acquire independent API-Football history windows and multi-provider match evidence, then attempt the final keyless Open-Matchday results reconstruction when an explicit competition_folder or registered league_code is supplied. The fallback runs after the primary and multi-provider acquisition attempts; it derives only scoreline/W-D-L features from real published rows and never invents events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
    "inputSchema":{"type":"object","properties":{
