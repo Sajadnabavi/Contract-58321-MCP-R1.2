@@ -113,6 +113,32 @@ def initialize() -> dict:
     return {"status": "LIFECYCLE_POSTGRES_SCHEMA_READY"}
 
 
+def _verify_idempotent_replay(*, fixture_id: str, next_stage: str,
+                              body: Mapping[str, Any], current_state: Mapping[str, Any],
+                              event_row: tuple | None, state_sha256: str) -> dict:
+    """Accept only a byte-for-byte-equivalent retry of the already committed stage."""
+    mapping = {
+        "RUN1_ACQUIRED": ("run1_acquisition", "acquisition"),
+        "RUN1_EXECUTED": ("run1_execution", "execution"),
+        "RUN1_FROZEN": ("run1_freeze", "freeze"),
+        "RUN1_POSTMORTEM_COMMITTED": ("run1_postmortem", "postmortem"),
+        "RUN2L_ACQUIRED": ("run2l_acquisition", "acquisition"),
+        "RUN2L_EXECUTED": ("run2l_execution", "execution"),
+        "RELEASED": ("release", "release"),
+    }
+    if next_stage not in mapping:
+        raise LifecycleStoreError("LIFECYCLE_REPLAY_UNKNOWN_STAGE")
+    state_key, payload_key = mapping[next_stage]
+    if (not event_row or len(event_row) < 2
+            or not current_state.get(state_key)
+            or _sha(current_state[state_key]) != _sha(body.get(payload_key))
+            or current_state.get("last_event_sha256") != str(event_row[1]).strip()):
+        raise LifecycleStoreError("LIFECYCLE_REPLAY_CONFLICT_OR_EVENT_MISSING")
+    return {"status": "LIFECYCLE_IDEMPOTENT_REPLAY_VERIFIED",
+            "fixture_id": fixture_id, "stage": next_stage,
+            "state_sha256": state_sha256, "event_sha256": str(event_row[1]).strip()}
+
+
 def validate_transition(current_stage: str | None, next_stage: str,
                         payload: Mapping[str, Any], current_state: Mapping[str, Any] | None = None) -> dict:
     if next_stage not in STAGES or NEXT.get(current_stage) != next_stage:
@@ -251,25 +277,10 @@ def commit_stage(fixture_id: str, next_stage: str, payload: Mapping[str, Any]) -
                         WHERE fixture_id=%s AND next_stage=%s AND payload_sha256=%s""",
                         (fixture_id, next_stage, replay_payload_sha))
                     replay = cur.fetchone()
-                    state_mapping = {
-                        "RUN1_ACQUIRED": ("run1_acquisition", "acquisition"),
-                        "RUN1_EXECUTED": ("run1_execution", "execution"),
-                        "RUN1_FROZEN": ("run1_freeze", "freeze"),
-                        "RUN1_POSTMORTEM_COMMITTED": ("run1_postmortem", "postmortem"),
-                        "RUN2L_ACQUIRED": ("run2l_acquisition", "acquisition"),
-                        "RUN2L_EXECUTED": ("run2l_execution", "execution"),
-                        "RELEASED": ("release", "release"),
-                    }
-                    state_key, payload_key = state_mapping[next_stage]
-                    stored_payload = current_state.get(state_key)
-                    if (not replay or not stored_payload
-                            or _sha(stored_payload) != _sha(body.get(payload_key))
-                            or current_state.get("last_event_sha256") != replay[1].strip()):
-                        raise LifecycleStoreError("LIFECYCLE_REPLAY_CONFLICT_OR_EVENT_MISSING")
-                    return {"status": "LIFECYCLE_IDEMPOTENT_REPLAY_VERIFIED",
-                            "fixture_id": fixture_id, "stage": next_stage,
-                            "state_sha256": row[2].strip(),
-                            "event_sha256": replay[1].strip()}
+                    return _verify_idempotent_replay(
+                        fixture_id=fixture_id, next_stage=next_stage, body=body,
+                        current_state=current_state, event_row=replay,
+                        state_sha256=row[2].strip())
 
                 transition = validate_transition(current_stage, next_stage, body, current_state)
                 state_mapping = {
