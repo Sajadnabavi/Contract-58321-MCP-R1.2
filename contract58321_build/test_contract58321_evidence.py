@@ -49,8 +49,16 @@ def _manifest(count=4):
 
 
 def test_one_to_four_real_matches_are_rejected_for_forecast_execution():
+    manifest = _manifest(count=3)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
     with __import__("pytest").raises(EvidenceGateError, match="at least five"):
-        validate_match_evidence(_manifest(count=3))
+        validate_match_evidence(manifest)
 
 
 def test_five_real_matches_and_all_mandatory_context_fields_are_required():
@@ -89,5 +97,12 @@ def test_missing_exact_t10_is_rejected():
 
 def test_zero_match_window_is_rejected_not_padded():
     manifest = _manifest(count=0)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
     with __import__("pytest").raises(EvidenceGateError, match="at least five"):
         validate_match_evidence(manifest)
