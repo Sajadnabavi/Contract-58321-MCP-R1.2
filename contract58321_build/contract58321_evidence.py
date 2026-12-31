@@ -124,7 +124,7 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     # may use two independently fetched snapshots, never a cached Run1 replay.
     independence = manifest.get("run_independence")
     if not isinstance(independence, dict) or independence.get("run2l_not_derived_from_run1") is not True:
-        raise EvidenceGateError("independent Run2-L acquisition after Run1 freeze is not proven")
+        raise EvidenceGateError("Run1/Run2-L independence after Run1 freeze is not proven")
     acquisition_ids = independence.get("acquisition_ids")
     required_acquisition_keys = (
         "run1_home_all_venue", "run1_away_all_venue",
