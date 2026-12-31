@@ -63,6 +63,11 @@ def _verify_freeze_attestation(fixture_id: str, freeze: Mapping[str, Any]) -> No
                 "calibration_corpus_sha256", "server_attestation_hmac")
     if any(not isinstance(freeze.get(k), str) or not freeze[k] for k in required):
         raise LifecycleStoreError("RUN1_FREEZE_BLOCKED_SERVER_ATTESTATION_FIELDS_MISSING")
+    for key in ("execution_sha256", "calibration_artifact_sha256",
+                "calibration_corpus_sha256", "server_attestation_hmac"):
+        value = freeze[key]
+        if len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+            raise LifecycleStoreError(f"RUN1_FREEZE_BLOCKED_INVALID_SHA256:{key}")
     signed = {
         "fixture_id": fixture_id,
         "selected_class": freeze["selected_class"],
