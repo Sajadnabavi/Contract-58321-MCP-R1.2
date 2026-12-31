@@ -12,6 +12,7 @@ from hashlib import sha256
 import json
 import math
 from typing import Any, Mapping, Sequence
+from datetime import datetime, timedelta, timezone
 
 from contract58321_native import RunConfig, score_distribution, select_run1, validate_distribution
 from contract58321_pathways import PathwaySignal, _run as execute_pathway_run
@@ -64,6 +65,44 @@ def _validate_manifest(manifest: Mapping[str, Any], run_label: str) -> dict:
     records = manifest.get("evidence_records")
     if not isinstance(records, list) or not records:
         raise StagedExecutionBlocked("single-run evidence_records are required")
+    expected_windows = ({"run1_home_all_venue", "run1_away_all_venue"} if run_label == "RUN1"
+                        else {"run2l_home_home", "run2l_away_away"})
+    counts = acquisition.get("sample_counts")
+    windows = acquisition.get("windows")
+    if acquisition.get("sample_target_met") is not True:
+        raise StagedExecutionBlocked("both independently acquired five-match windows must meet target")
+    if not isinstance(counts, Mapping) or set(counts) != expected_windows:
+        raise StagedExecutionBlocked("single-run sample counts must match exactly the two requested windows")
+    if not isinstance(windows, Mapping) or set(windows) != expected_windows:
+        raise StagedExecutionBlocked("single-run acquisition must contain exactly the two requested windows")
+    kickoff = datetime.fromisoformat(str(fixture["kickoff_utc"]).replace("Z", "+00:00"))
+    if kickoff.tzinfo is None or kickoff.utcoffset() is None:
+        raise StagedExecutionBlocked("fixture kickoff must be timezone-aware")
+    cutoff = kickoff.astimezone(timezone.utc) - timedelta(minutes=10)
+    for window_name in expected_windows:
+        window = windows[window_name]
+        matches = window.get("matches") if isinstance(window, Mapping) else None
+        if not isinstance(matches, list) or len(matches) < 5 or counts[window_name] != len(matches):
+            raise StagedExecutionBlocked(f"{window_name} must contain at least five acquired match records")
+        ids = []
+        for match in matches:
+            if not isinstance(match, Mapping):
+                raise StagedExecutionBlocked(f"{window_name} contains a malformed match record")
+            match_id = str(match.get("match_id", "")).strip()
+            if not match_id or match_id in ids:
+                raise StagedExecutionBlocked(f"{window_name} match IDs must be unique and non-empty")
+            ids.append(match_id)
+            match_time = match.get("match_utc")
+            try:
+                dt = datetime.fromisoformat(str(match_time).replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise StagedExecutionBlocked(f"{window_name} match_utc must be ISO-8601") from exc
+            if dt.tzinfo is None or dt.utcoffset() is None or dt.astimezone(timezone.utc) >= cutoff:
+                raise StagedExecutionBlocked(f"{window_name} contains a match at/after the T-10 evidence cutoff")
+        if run_label == "RUN2L":
+            expected_venue = "home" if window_name == "run2l_home_home" else "away"
+            if any(match.get("venue") != expected_venue for match in matches):
+                raise StagedExecutionBlocked(f"{window_name} contains a match from the wrong venue split")
     sources = manifest.get("sources")
     if not isinstance(sources, list) or not sources:
         raise StagedExecutionBlocked("source ledger is required")
