@@ -43,16 +43,22 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(d['amd263_dual_run_orchestrator'],'ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED')
         self.assertIn('ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED', d['four_engine_feature_builder'])
         self.assertEqual(d['production_prediction_route'],'AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED')
-        self.assertEqual(d['version'], '58321-MCP-0.4.3')
+        self.assertEqual(d['version'], '58321-MCP-0.4.6')
         self.assertIn('AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS', d['professional_evidence_brain'])
         self.assertIn('NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200', d['provider_response_integrity'])
+        self.assertIn('CORE_IMPLEMENTED_AND_CONNECTED_TO_ENGINE_BOUNDARY', d['amd330_scientific_fusion_center'])
+        self.assertIn('NO_AUTHENTICATED_REAL_CALIBRATION_CORPUS', d['amd330_scientific_fusion_center'])
+        self.assertIn('COMBINED_FOUR_WINDOW_ROUTE_DISABLED', d['amd331_sequential_lifecycle'])
+        self.assertIn('RUN2L_REQUIRES_SERVER_COMMITTED_FREEZE_AND_POSTMORTEM', d['amd331_sequential_lifecycle'])
         self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
         self.assertIn('AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE', d['history_reconstruction_fallback'])
     def test_initialize_and_tool_discovery(self):
         r=self.post({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26'}})
         self.assertEqual(r.status_code,200); self.assertIn('tools',r.json()['result']['capabilities'])
         r=self.post({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}})
-        self.assertEqual(len(r.json()['result']['tools']),22)
+        self.assertEqual(len(r.json()['result']['tools']),27)
+        names={x['name'] for x in r.json()['result']['tools']}
+        self.assertTrue({'contract58321_execute_staged_engine_run','contract58321_freeze_run1','contract58321_commit_run1_postmortem','contract58321_lifecycle_status'}.issubset(names))
         self.assertIn('contract58321_discover_and_acquire_match', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_professional_evidence', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_acquire_openligadb_league', [x['name'] for x in r.json()['result']['tools']])
@@ -68,6 +74,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('anyOf', matchday_tool['inputSchema'])
         self.assertIn('contract58321_analyze_run2l_behavior', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_dual_run_tactical_features', [x['name'] for x in r.json()['result']['tools']])
+        self.assertIn('contract58321_acquire_independent_run', [x['name'] for x in r.json()['result']['tools']])
     def test_open_matchday_tool_resolves_league_code_alias(self):
         with patch("contract58321_mcp_server.acquire_open_matchday_features",
                    return_value={"status": "EXECUTED_PARTIAL_LOW_SAMPLE"}) as acquire:
@@ -85,6 +92,25 @@ class MCPBridgeTests(unittest.TestCase):
             competition_folder="ITA_3_serie-c-group-a", season_code="2627",
             home_team="Team A", away_team="Team B",
             kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
+
+    def test_fixture_discovery_does_not_acquire_run1_and_run2l_together(self):
+        discovery = {"status": "FIXTURE_DISCOVERED", "fixture": {
+            "fixture_id": "fixture-900", "kickoff_utc": "2027-01-02T18:00:00Z",
+            "home": {"id": 10}, "away": {"id": 20}}}
+        with patch("contract58321_mcp_server.discover_fixture_by_names",
+                   return_value=discovery), patch(
+                   "contract58321_mcp_server._safe_professional_acquisition",
+                   side_effect=AssertionError("combined acquisition must never run")) as acquire:
+            r = self.post({"jsonrpc":"2.0","id":91,"method":"tools/call","params":{
+                "name":"contract58321_discover_and_acquire_match",
+                "arguments":{"home_team_name":"Home FC","away_team_name":"Away FC"}}})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"], "FIXTURE_DISCOVERED_SEQUENTIAL_LIFECYCLE_REQUIRED")
+        self.assertEqual(result["run1_next_step"], "CALL_contract58321_acquire_independent_run_WITH_RUN1")
+        self.assertIn("BLOCKED_UNTIL_SERVER_AUTHENTICATED", result["run2l_acquisition"])
+        self.assertEqual(result["prediction_release"], "BLOCKED")
+        acquire.assert_not_called()
 
     def test_professional_evidence_tool_keeps_missing_sources_unknown(self):
         with patch.dict(os.environ, {"API_FOOTBALL_KEY": ""}):
@@ -320,44 +346,19 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(r.json()['error']['code'],-32601)
 
 
-    def test_discover_and_acquire_runs_four_independent_history_requests(self):
+    def test_discover_route_stops_after_fixture_and_preserves_run_order(self):
         fixture = {
-            "fixture_id": 1234, "kickoff_utc": "2027-01-05T20:00:00Z",
+            "fixture_id": "1234", "kickoff_utc": "2027-01-05T20:00:00Z",
             "home": {"id": 10, "name": "Home FC"},
             "away": {"id": 20, "name": "Away FC"},
             "competition": {"season": 2026},
         }
-        history = {
-            "status": "EXECUTED", "run1_run2l_independence": "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_OR_TWO_RUN_SNAPSHOTS",
-            "windows": {
-                "run1_home_all_venue": {"sample_count": 5},
-                "run1_away_all_venue": {"sample_count": 5},
-                "run2l_home_home": {"sample_count": 5},
-                "run2l_away_away": {"sample_count": 5},
-            },
-            "features": {"consumer_contract": {"four_engine_numeric_consumption": "NOT_EXECUTED"}},
-            "run_independence": {
-                "status": "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED",
-                "run2l_not_derived_from_run1": True,
-                "acquisition_ids": {
-                    "run1_home_all_venue": "r1-home", "run1_away_all_venue": "r1-away",
-                    "run2l_home_home": "r2-home", "run2l_away_away": "r2-away",
-                },
-            },
-            "api_football_rate_limit_detected": True,
-            "fallback": {"status": "EXECUTED", "windows": {
-                "run1_home_all_venue": {"sample_count": 5},
-                "run1_away_all_venue": {"sample_count": 5},
-                "run2l_home_home": {"sample_count": 5},
-                "run2l_away_away": {"sample_count": 5},
-            }},
-        }
         with patch("contract58321_mcp_server.discover_fixture_by_names",
                    return_value={"status":"FIXTURE_DISCOVERED","fixture":fixture}), \
              patch("contract58321_mcp_server.acquire_professional_evidence",
-                   return_value=history) as acquire_history, \
+                   side_effect=AssertionError("combined history acquisition is disabled")) as acquire_history, \
              patch("contract58321_mcp_server.acquire_multi_provider_match_evidence",
-                   return_value={"status":"EXECUTED_PARTIAL"}) as acquire_match:
+                   side_effect=AssertionError("multi-provider acquisition is not a substitute for Run1 freeze")) as acquire_match:
             response = self.post({"jsonrpc":"2.0","id":22,"method":"tools/call","params":{
                 "name":"contract58321_discover_and_acquire_match",
                 "arguments":{"home_team_name":"Home FC","away_team_name":"Away FC",
@@ -365,22 +366,14 @@ class MCPBridgeTests(unittest.TestCase):
             }})
         self.assertFalse(response.json()["result"]["isError"])
         result = response.json()["result"]["structuredContent"]
-        self.assertEqual(result["independent_recent_history"]["run1_run2l_independence"],
-                         "FOUR_SEPARATE_PROVIDER_HISTORY_REQUESTS_OR_TWO_RUN_SNAPSHOTS")
-        self.assertEqual(result["four_engine_execution"],
-                         "NOT_EXECUTED_AUTOMATED_FEATURE_TO_ENGINE_INPUT_BUILDER_NOT_YET_QUALIFIED")
-        self.assertEqual(result["openligadb_results_fallback"]["status"], "EXECUTED")
-        acquire_history.assert_called_once_with(
-            fixture={
-                "fixture_id": "1234", "kickoff_utc": "2027-01-05T20:00:00Z",
-                "home_team_id": 10, "away_team_id": 20,
-                "home_team_name": "Home FC", "away_team_name": "Away FC",
-                "league_shortcut": None, "season": 2026,
-            },
-            season=2026, timeout_seconds=12.0)
-        acquire_match.assert_called_once_with(
-            api_football_fixture_id=1234, home_team_id=10, away_team_id=20,
-            season=2026, timeout_seconds=12.0, api_football_enabled=False)
+        self.assertEqual(result["status"], "FIXTURE_DISCOVERED_SEQUENTIAL_LIFECYCLE_REQUIRED")
+        self.assertEqual(result["run1_next_step"], "CALL_contract58321_acquire_independent_run_WITH_RUN1")
+        self.assertIn("BLOCKED_UNTIL_SERVER_AUTHENTICATED", result["run2l_acquisition"])
+        self.assertEqual(result["four_engine_execution"], "NOT_EXECUTED")
+        self.assertEqual(result["scientific_fusion"], "NOT_EXECUTED")
+        self.assertEqual(result["prediction_release"], "BLOCKED")
+        acquire_history.assert_not_called()
+        acquire_match.assert_not_called()
 
 
     def test_historical_xg_collector_is_registered_and_returns_independent_runs(self):

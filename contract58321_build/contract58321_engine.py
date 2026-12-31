@@ -6,8 +6,10 @@ inputs. It deliberately does not blend uncalibrated engines or invent missing da
 from __future__ import annotations
 from dataclasses import asdict
 from typing import Sequence
+from pathlib import Path
 import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
+from contract58321_fusion import fuse_decisions, FusionBlocked
 
 from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
@@ -19,6 +21,22 @@ ENGINE_NAMES = (
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
 )
+
+_ENGINE_SOURCE_FILES = {
+    "native_score_core": "contract58321_native.py",
+    "scoring_conceding_pathways": "contract58321_pathways.py",
+    "event_player_coach_bench_runtime": "contract58321_runtime.py",
+    "stateful_tactical_mc": "contract58321_stateful.py",
+}
+
+
+def _current_engine_source_sha256() -> dict:
+    """Bind calibration to the exact deployed source of all four numerical engines."""
+    root = Path(__file__).resolve().parent
+    return {
+        name: hashlib.sha256((root / filename).read_bytes()).hexdigest()
+        for name, filename in _ENGINE_SOURCE_FILES.items()
+    }
 
 
 def _canonical_payload_hash(value) -> str:
@@ -148,6 +166,19 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
             'stateful_tactical_mc': {'status':'EXECUTED','run1':state1,'run2l':state2,'run2l_hard_zero':stateful_run2l_after_zero},
         },
         'qc': {'checks':checks,'pass':True},
+        # Preserve the numerical vectors produced by each independent engine run
+        # so the fusion boundary consumes outputs from this exact execution.
+        'engine_probability_outputs': {
+            'native_score_core': {
+                'run1': native['run1']['manifest']['vector'],
+                'run2l': {'1': native['run2l']['distribution']['p1'],
+                          'X': native['run2l']['distribution']['px'],
+                          '2': native['run2l']['distribution']['p2']},
+            },
+            'scoring_conceding_pathways': {'run1': pathway['run1']['vector'], 'run2l': pathway['run2l']['vector']},
+            'event_player_coach_bench_runtime': {'run1': event['run1']['probabilities'], 'run2l': event['run2l']['probabilities']},
+            'stateful_tactical_mc': {'run1': state1['probabilities'], 'run2l': state2['probabilities']},
+        },
         'fusion_status':'NOT_PERFORMED_UNCALIBRATED_ENGINES',
         'prediction_release_status':'REQUIRES_REAL_MATCH_EVIDENCE_AND_CHRONOLOGICAL_CALIBRATION',
         'note':'Synthetic smoke-test inputs demonstrate code execution only; they are not match evidence or a forecast.'
@@ -158,7 +189,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
-        stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
+        stateful_run1: MatchConfig, stateful_run2l: MatchConfig,
+        fusion_calibration_artifact: dict | None = None) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
     # Validate every engine-specific payload before invoking any numerical engine.
@@ -206,6 +238,23 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["engine_input_binding_qc"] = binding_qc
     out["evidence_manifest_sha256"] = fingerprint
     out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
+    if fusion_calibration_artifact is None:
+        out["fusion_status"] = "BLOCKED_NO_CHRONOLOGICAL_CALIBRATION_ARTIFACT"
+        out["prediction_release_status"] = "BLOCKED_NO_VALIDATED_SCIENTIFIC_FUSION"
+    else:
+        # Use the exact vectors emitted by the engine execution above.
+        engine_outputs = out["engine_probability_outputs"]
+        try:
+            out["scientific_fusion"] = fuse_decisions(
+                engine_outputs=engine_outputs,
+                calibration_artifact=fusion_calibration_artifact,
+                current_engine_sha256=_current_engine_source_sha256())
+            out["fusion_status"] = "CALIBRATED_DECISION_CENTER_EXECUTED"
+            out["prediction_release_status"] = "FUSION_VALIDATED; FINAL_AUTHENTICATED_RELEASE_GATES_STILL_REQUIRED"
+        except FusionBlocked as exc:
+            out["fusion_status"] = "BLOCKED_FUSION_VALIDATION_FAILED"
+            out["fusion_blocker"] = str(exc)
+            out["prediction_release_status"] = "BLOCKED_FUSION_VALIDATION_FAILED"
     return out
 
 def execute_verified_match(*, evidence_manifest: dict, **engine_inputs) -> dict:

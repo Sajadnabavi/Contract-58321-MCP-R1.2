@@ -14,14 +14,14 @@ REQUIRED_CONSUMERS = {
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
 }
-# Core identity/form are mandatory. Player, lineup, coach and event-state
-# evidence are optional inputs: if absent they remain UNKNOWN and must not
-# become synthetic zeroes or prevent an otherwise valid partial forecast.
-REQUIRED_FIELDS = {"fixture_identity", "team_form"}
-OPTIONAL_FIELDS = {
+# A forecast cannot be released unless every contract context domain is
+# represented by traceable evidence and consumed downstream. Missing domains
+# remain UNKNOWN during acquisition/recovery; they are never silently zeroed.
+MANDATORY_CONTEXT_FIELDS = {
     "lineups_availability", "player_roles_minutes",
     "coach_tactics", "match_state_pathways",
 }
+REQUIRED_FIELDS = {"fixture_identity", "team_form"} | MANDATORY_CONTEXT_FIELDS
 
 class EvidenceGateError(ValueError):
     pass
@@ -119,10 +119,46 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
 
     samples = manifest.get("recent_matches") or {}
 
+    # Require explicit acquisition-lineage metadata. This validator cannot
+    # authenticate caller-supplied IDs; server-side lifecycle state must do that.
+    # Four API requests require distinct IDs; the results-only fallback requires
+    # two separately fetched snapshots and may never replay a cached Run1 snapshot.
+    independence = manifest.get("run_independence")
+    if not isinstance(independence, dict) or independence.get("run2l_not_derived_from_run1") is not True:
+        raise EvidenceGateError("Run1/Run2-L independence after Run1 freeze is not proven")
+    acquisition_ids = independence.get("acquisition_ids")
+    required_acquisition_keys = (
+        "run1_home_all_venue", "run1_away_all_venue",
+        "run2l_home_home", "run2l_away_away",
+    )
+    if not isinstance(acquisition_ids, dict) or any(
+        not isinstance(acquisition_ids.get(key), str) or not acquisition_ids[key].strip()
+        for key in required_acquisition_keys
+    ):
+        raise EvidenceGateError("four acquisition IDs are required to prove Run1/Run2-L independence")
+    run1_ids = {acquisition_ids[key] for key in required_acquisition_keys[:2]}
+    run2l_ids = {acquisition_ids[key] for key in required_acquisition_keys[2:]}
+    all_acquisition_ids = run1_ids | run2l_ids
+    independence_status = independence.get("status")
+    api_four_request_proof = (
+        independence_status == "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
+        and len(all_acquisition_ids) == 4
+    )
+    two_fresh_snapshot_proof = (
+        independence_status == "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
+        and independence.get("fallback_run_snapshots_separate") is True
+        and independence.get("cached_snapshot_replay_used") is False
+        and len(run1_ids) == 1 and len(run2l_ids) == 1
+        and run1_ids.isdisjoint(run2l_ids)
+    )
+    if not (api_four_request_proof or two_fresh_snapshot_proof):
+        raise EvidenceGateError("Run1/Run2-L acquisition independence or fresh snapshot proof failed")
+
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
-        if not isinstance(entries, list) or not entries:
+        if not isinstance(entries, list) or len(entries) < 5:
+            actual = len(entries) if isinstance(entries, list) else 0
             raise EvidenceGateError(
-                f"{name}: zero verified matches; keep this window UNKNOWN and do not fabricate a forecast input"
+                f"{name}: requires at least five verified distinct matches; found {actual}; forecast execution blocked"
             )
         ids, dates = [], []
         for index, entry in enumerate(entries):
@@ -147,50 +183,47 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if dates != sorted(dates, reverse=True):
             raise EvidenceGateError(f"{name}: records must be ordered newest-first")
 
-    # Five is the target for each window. One to four real records are
-    # permitted only as PARTIAL evidence with elevated uncertainty; zero
-    # records remain UNKNOWN and fail closed. Run2-L is venue-specific.
+    # At least five verified records are mandatory in every independent window.
+    # Run2-L is venue-specific; no partial window may enter forecast execution.
     validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
     validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
     validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
     validate_recent_sample("away_team_away", samples.get("away_team_away"), "away")
 
-    # Exact T-10 is a qualification status, not a global kill-switch. The
-    # contract permits a PARTIAL forecast when an exact immutable stadium-local
-    # snapshot cannot be proven. All ordinary source records remain cutoff-gated.
+    # Exact immutable stadium-local T-10 is a hard release prerequisite.
+    # Absence is an aborted forecast execution, never a partial prediction.
     t10 = manifest.get("t10_snapshot")
-    t10_status = "PARTIAL_T10_UNAVAILABLE"
-    t10_reason = "No exact stadium-local T-10 snapshot supplied"
-    if t10 is not None:
-        captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
-        if captured != cutoff:
-            raise EvidenceGateError("supplied T-10 snapshot is mistimed; omit it and report PARTIAL rather than relabel it")
-        timezone_name = str(t10.get("timezone", "")).strip()
-        if not timezone_name or not t10.get("snapshot_id"):
-            raise EvidenceGateError("supplied T-10 snapshot requires stadium timezone and snapshot_id")
-        try:
-            stadium_zone = ZoneInfo(timezone_name)
-        except (ZoneInfoNotFoundError, ValueError) as exc:
-            raise EvidenceGateError("T-10 stadium timezone must be a valid IANA timezone") from exc
-        local_text = t10.get("captured_at_local")
-        local_captured = _dt(local_text, "t10_snapshot.captured_at_local")
-        expected_local = cutoff.astimezone(stadium_zone)
-        parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
-        if (local_captured != cutoff
-                or parsed_local.replace(tzinfo=None) != expected_local.replace(tzinfo=None)
-                or parsed_local.utcoffset() != expected_local.utcoffset()):
-            raise EvidenceGateError("T-10 local timestamp/offset does not match kickoff minus ten minutes in the stadium timezone")
-        snapshot_sources = set(t10.get("source_ids", []))
-        if not snapshot_sources or not snapshot_sources.issubset(source_by_id):
-            raise EvidenceGateError("T-10 snapshot source references invalid")
-        snapshot_hashes = t10.get("payload_sha256")
-        expected_hashes = {source_by_id[sid]["payload_sha256"] for sid in snapshot_sources}
-        if not isinstance(snapshot_hashes, list) or not snapshot_hashes or not all(HASH_RE.fullmatch(str(x)) for x in snapshot_hashes):
-            raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
-        if set(snapshot_hashes) != expected_hashes:
-            raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
-        t10_status = "VERIFIED_EXACT_T10"
-        t10_reason = None
+    if not isinstance(t10, dict):
+        raise EvidenceGateError("exact stadium-local T-10 snapshot is mandatory; forecast execution blocked")
+    captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
+    if captured != cutoff:
+        raise EvidenceGateError("supplied T-10 snapshot is mistimed; forecast execution blocked")
+    timezone_name = str(t10.get("timezone", "")).strip()
+    if not timezone_name or not t10.get("snapshot_id"):
+        raise EvidenceGateError("supplied T-10 snapshot requires stadium timezone and snapshot_id")
+    try:
+        stadium_zone = ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise EvidenceGateError("T-10 stadium timezone must be a valid IANA timezone") from exc
+    local_text = t10.get("captured_at_local")
+    local_captured = _dt(local_text, "t10_snapshot.captured_at_local")
+    expected_local = cutoff.astimezone(stadium_zone)
+    parsed_local = datetime.fromisoformat(str(local_text).replace("Z", "+00:00"))
+    if (local_captured != cutoff
+            or parsed_local.replace(tzinfo=None) != expected_local.replace(tzinfo=None)
+            or parsed_local.utcoffset() != expected_local.utcoffset()):
+        raise EvidenceGateError("T-10 local timestamp/offset does not match kickoff minus ten minutes in the stadium timezone")
+    snapshot_sources = set(t10.get("source_ids", []))
+    if not snapshot_sources or not snapshot_sources.issubset(source_by_id):
+        raise EvidenceGateError("T-10 snapshot source references invalid")
+    snapshot_hashes = t10.get("payload_sha256")
+    expected_hashes = {source_by_id[sid]["payload_sha256"] for sid in snapshot_sources}
+    if not isinstance(snapshot_hashes, list) or not snapshot_hashes or not all(HASH_RE.fullmatch(str(x)) for x in snapshot_hashes):
+        raise EvidenceGateError("T-10 snapshot must retain raw payload SHA-256 values")
+    if set(snapshot_hashes) != expected_hashes:
+        raise EvidenceGateError("T-10 snapshot payload hashes do not match its source ledger entries")
+    t10_status = "VERIFIED_EXACT_T10"
+    t10_reason = None
 
     consumers = manifest.get("engine_consumers") or {}
     missing_consumers = REQUIRED_CONSUMERS - set(consumers)
@@ -208,17 +241,22 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         "run2l_away_away": len(samples.get("away_team_away", [])),
     }
     sample_target_met = all(count >= 5 for count in sample_counts.values())
-    missing_optional_fields = sorted(OPTIONAL_FIELDS - seen_fields)
+    missing_optional_fields = sorted(MANDATORY_CONTEXT_FIELDS - seen_fields)
+    if not sample_target_met:
+        raise EvidenceGateError("all four independent sample windows require at least five verified matches")
+    if missing_optional_fields:
+        raise EvidenceGateError(f"missing mandatory context evidence fields: {missing_optional_fields}")
     return {
-        "status": "EVIDENCE_METADATA_GATE_PASSED" if sample_target_met else "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE",
+        "status": "EVIDENCE_METADATA_GATE_PASSED",
         "sample_quality": {
-            "target_per_window": 5,
+            "minimum_per_window": 5,
             "actual_counts": sample_counts,
-            "status": "TARGET_MET" if sample_target_met else "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY",
-            "zero_sample_policy": "UNKNOWN_NO_FORECAST",
+            "status": "TARGET_MET",
+            "zero_or_subfive_sample_policy": "UNKNOWN_NO_FORECAST",
         },
-        "missing_optional_fields": missing_optional_fields,
-        "optional_missing_policy": "UNKNOWN_NOT_ZERO; missing player/lineup/coach/event-state data do not block baseline execution but cannot be consumed as numeric effects.",
+        "missing_mandatory_context_fields": [],
+        "missing_optional_fields": [],
+        "optional_missing_policy": "No mandatory context field may be omitted at forecast release; UNKNOWN is not converted to zero.",
         "fixture": fixture,
         "kickoff_utc": kickoff.isoformat(),
         "t10_cutoff_utc": cutoff.isoformat(),
@@ -231,5 +269,6 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         "run2l_home_home_sample_count": len(samples.get("home_team_home", [])),
         "run2l_away_away_sample_count": len(samples.get("away_team_away", [])),
         "engine_consumers": sorted(REQUIRED_CONSUMERS),
-        "authentication_limit": "Metadata/provenance consistency checked; source truth and fetched payloads require external verification.",
+        "run_independence_status": "CALLER_SUPPLIED_METADATA_ONLY_NOT_SERVER_AUTHENTICATED",
+        "authentication_limit": "Metadata/provenance consistency checked; source truth, acquisition order and fetched payloads require server-authenticated lifecycle verification.",
     }

@@ -18,7 +18,7 @@ class VerifiedExecutionTests(unittest.TestCase):
             "home_team_all_venue":[{"match_id":f"RH{i}","source_id":"test-source","opponent":f"RHO{i}","result":"W","venue":"away","date":(cutoff-timedelta(days=i+1)).isoformat()} for i in range(5)],
             "away_team_all_venue":[{"match_id":f"RA{i}","source_id":"test-source","opponent":f"RAO{i}","result":"D","venue":"home","date":(cutoff-timedelta(days=i+1)).isoformat()} for i in range(5)],
             "home_team_home":[{"match_id":f"H{i}","source_id":"test-source","opponent":f"OH{i}","result":"W","venue":"home","date":(cutoff-timedelta(days=i+1)).isoformat()} for i in range(5)],
-            "away_team_away":[{"match_id":f"A{i}","source_id":"test-source","opponent":f"OA{i}","result":"D","venue":"away","date":(cutoff-timedelta(days=i+1)).isoformat()} for i in range(5)]},"t10_snapshot":{"captured_at":cutoff.isoformat(),"captured_at_local":cutoff.isoformat(),"timezone":"UTC","snapshot_id":"snap-A-B","source_ids":["test-source"],"payload_sha256":[__import__("hashlib").sha256(b"test-source-payload").hexdigest()]},"engine_consumers":{"native_score_core":["rec-0","rec-1"],"scoring_conceding_pathways":["rec-1","rec-2"],"event_player_coach_bench_runtime":["rec-3","rec-4"],"stateful_tactical_mc":["rec-4","rec-5"]}}
+            "away_team_away":[{"match_id":f"A{i}","source_id":"test-source","opponent":f"OA{i}","result":"D","venue":"away","date":(cutoff-timedelta(days=i+1)).isoformat()} for i in range(5)]},"t10_snapshot":{"captured_at":cutoff.isoformat(),"captured_at_local":cutoff.isoformat(),"timezone":"UTC","snapshot_id":"snap-A-B","source_ids":["test-source"],"payload_sha256":[__import__("hashlib").sha256(b"test-source-payload").hexdigest()]},"run_independence":{"status":"FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED","run2l_not_derived_from_run1":True,"acquisition_ids":{"run1_home_all_venue":"r1h","run1_away_all_venue":"r1a","run2l_home_home":"r2h","run2l_away_away":"r2a"}},"engine_consumers":{"native_score_core":["rec-0","rec-1"],"scoring_conceding_pathways":["rec-1","rec-2"],"event_player_coach_bench_runtime":["rec-3","rec-4"],"stateful_tactical_mc":["rec-4","rec-5"]}}
     def inputs(self):
         return dict(native_run1=RunConfig(1.4,1.1,max_goals=3,samples=1000),native_run2l=RunConfig(1.3,1.2,max_goals=3,samples=1000,seed=2),pathway_run1=RunConfig(1.4,1.1,max_goals=3,kickoff_utc='2026-12-22T20:00:00Z'),pathway_run1_signals=full_signals('TEST-R1'),pathway_run2l=RunConfig(1.3,1.2,max_goals=3,kickoff_utc='2026-12-22T20:00:00Z'),pathway_run2l_signals=full_signals('TEST-R2L',0.001),event_run1=model(seed=10),event_run2l=model(seed=11,home_access=13,away_access=12),stateful_run1=MatchConfig(1.4,1.1,seed=12,simulations=1000),stateful_run2l=MatchConfig(1.3,1.2,seed=13,simulations=1000))
 
@@ -57,14 +57,13 @@ class VerifiedExecutionTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceGateError, "newest-first"):
             validate_match_evidence(m)
 
-    def test_real_engine_evidence_gate_allows_partial_when_exact_t10_is_absent(self):
-        from contract58321_evidence import validate_match_evidence
+    def test_real_engine_evidence_gate_rejects_missing_exact_t10(self):
+        from contract58321_evidence import validate_match_evidence, EvidenceGateError
         m = self.manifest()
         m["mode"] = "REAL_MATCH"
         m.pop("t10_snapshot")
-        result = validate_match_evidence(m)
-        self.assertEqual(result["t10_status"], "PARTIAL_T10_UNAVAILABLE")
-        self.assertIn("No exact", result["t10_reason"])
+        with self.assertRaisesRegex(EvidenceGateError, "T-10 snapshot is mandatory"):
+            validate_match_evidence(m)
 
     def test_real_engine_evidence_gate_rejects_t10_local_offset_mismatch(self):
         from contract58321_evidence import validate_match_evidence, EvidenceGateError
