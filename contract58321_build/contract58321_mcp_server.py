@@ -975,6 +975,15 @@ async def mcp(request: Request):
                 supplied_acq=(manifest.get("acquisition") or {}).get("acquisition_id")
                 if supplied_acq!=stored_acq.get("acquisition_id"):
                     raise LifecycleStoreError("engine evidence manifest is not bound to the server-persisted acquisition_id")
+                supplied_windows=(manifest.get("acquisition") or {}).get("windows") or {}
+                stored_windows=stored_acq.get("windows") or {}
+                expected_windows=({"run1_home_all_venue","run1_away_all_venue"} if run_label=="RUN1"
+                                  else {"run2l_home_home","run2l_away_away"})
+                if set(supplied_windows)!=expected_windows or set(stored_windows)!=expected_windows:
+                    raise LifecycleStoreError("engine manifest does not contain the exact two persisted acquisition windows")
+                for window_name in expected_windows:
+                    if _lifecycle_canonical_hash(supplied_windows[window_name]) != _lifecycle_canonical_hash(stored_windows[window_name]):
+                        raise LifecycleStoreError(f"engine manifest window {window_name} differs from server-persisted raw acquisition")
                 if manifest.get("fixture",{}).get("fixture_id") not in (None,fixture_id):
                     raise LifecycleStoreError("evidence manifest fixture identity does not match lifecycle fixture_id")
                 native=_run_config(args["native_config"])
@@ -988,6 +997,7 @@ async def mcp(request: Request):
                     native_config=native,pathway_config=pathway,pathway_signals=signals,
                     event_model=event,stateful_config=stateful,
                     run1_selected_class=run1_selected)
+                payload["feature_builder_status"]="CALLER_TYPED_INPUTS_NOT_SERVER_BUILT"
                 lifecycle_commit_stage(
                     fixture_id,"RUN1_EXECUTED" if run_label=="RUN1" else "RUN2L_EXECUTED",
                     {"execution":payload})
@@ -1000,6 +1010,8 @@ async def mcp(request: Request):
                 if not state or state.get("stage")!="RUN1_EXECUTED":
                     raise LifecycleStoreError("Run1 freeze requires a persisted RUN1_EXECUTED state")
                 execution=state["state"].get("run1_execution") or {}
+                if execution.get("feature_builder_status")!="SERVER_BUILT_FROM_PERSISTED_ACQUISITION":
+                    raise LifecycleStoreError("Run1 freeze blocked: automatic server-side raw-evidence feature builder has not qualified")
                 engine_outputs=execution.get("engine_probability_outputs") or {}
                 fused=fuse_run1_decision(
                     engine_outputs=engine_outputs,
