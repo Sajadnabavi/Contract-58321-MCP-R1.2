@@ -550,7 +550,7 @@ TOOLS=[
      "run1_postmortem":{"type":"object"}
    },"required":["fixture","run_label"],"additionalProperties":False}},
  { "name":"contract58321_discover_and_acquire_match",
-   "description":"Resolve an upcoming fixture, acquire independent API-Football history windows and multi-provider match evidence, then attempt the final keyless Open-Matchday results reconstruction when an explicit competition_folder or registered league_code is supplied. The fallback runs after the primary and multi-provider acquisition attempts; it derives only scoreline/W-D-L features from real published rows and never invents events, lineups, player effects, or T-10. This tool does NOT execute the four engines or release a forecast.",
+   "description":"Resolve an upcoming fixture only. It deliberately does not acquire history: the former combined four-window acquisition violated the mandatory Run1-analysis-freeze-postmortem-before-Run2-L sequence. After a unique fixture is resolved, call contract58321_acquire_independent_run with RUN1. RUN2L remains blocked until server-authenticated Run1 state and the sequential coordinator are connected. This tool never executes engines or releases a forecast.",
    "inputSchema":{"type":"object","properties":{
      "home_team_name":{"type":"string","minLength":3},
      "away_team_name":{"type":"string","minLength":3},
