@@ -42,11 +42,14 @@ def test_run2l_rejects_invalid_hash():
         _validate_run1_attestation(bad, POSTMORTEM)
 
 
-def test_run2l_accepts_structurally_complete_attestation_but_marks_unverified():
-    result = _validate_run1_attestation(FREEZE, POSTMORTEM)
-    assert result["attestation_limit"] == "CALLER_SUPPLIED_NOT_SERVER_VERIFIED"
-    assert len(result["freeze_sha256"]) == 64
-    assert len(result["postmortem_sha256"]) == 64
+def test_run2l_blocks_caller_supplied_attestation_before_provider_call(monkeypatch):
+    def forbidden_provider_call(**kwargs):
+        raise AssertionError("provider must not be called for caller-attested RUN2L")
+    monkeypatch.setattr("contract58321_mcp_lifecycle.acquire_professional_evidence_run",
+                        forbidden_provider_call)
+    with pytest.raises(LifecycleRequestError, match="server-authenticated"):
+        acquire_one_run(fixture=FIXTURE, run_label="RUN2L",
+                        run1_freeze=FREEZE, run1_postmortem=POSTMORTEM)
 
 
 def test_run1_rejects_prior_run_attestation():
