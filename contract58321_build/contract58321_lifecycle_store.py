@@ -7,6 +7,7 @@ ledger. Missing PostgreSQL configuration blocks the lifecycle.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import os
 from datetime import datetime, timezone
@@ -54,6 +55,27 @@ def _connect():
     return psycopg.connect(_dsn(), connect_timeout=8)
 
 
+def _verify_freeze_attestation(fixture_id: str, freeze: Mapping[str, Any]) -> None:
+    secret = os.getenv("CONTRACT58321_CALIBRATION_SIGNING_SECRET", "")
+    if len(secret) < 32:
+        raise LifecycleStoreError("RUN1_FREEZE_BLOCKED_CALIBRATION_SIGNING_SECRET_MISSING")
+    required = ("selected_class", "execution_sha256", "calibration_artifact_sha256",
+                "calibration_corpus_sha256", "server_attestation_hmac")
+    if any(not isinstance(freeze.get(k), str) or not freeze[k] for k in required):
+        raise LifecycleStoreError("RUN1_FREEZE_BLOCKED_SERVER_ATTESTATION_FIELDS_MISSING")
+    signed = {
+        "fixture_id": fixture_id,
+        "selected_class": freeze["selected_class"],
+        "execution_sha256": freeze["execution_sha256"],
+        "calibration_artifact_sha256": freeze["calibration_artifact_sha256"],
+        "calibration_corpus_sha256": freeze["calibration_corpus_sha256"],
+    }
+    expected = hmac.new(secret.encode("utf-8"), _canonical(signed).encode("utf-8"),
+                        hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, freeze["server_attestation_hmac"]):
+        raise LifecycleStoreError("RUN1_FREEZE_BLOCKED_SERVER_ATTESTATION_INVALID")
+
+
 def initialize() -> dict:
     ddl = """
     CREATE TABLE IF NOT EXISTS contract58321_lifecycle_state (
@@ -98,8 +120,13 @@ def validate_transition(current_stage: str | None, next_stage: str,
         acquisition = body.get("acquisition")
         if not isinstance(acquisition, Mapping) or acquisition.get("run_label") != "RUN1":
             raise LifecycleStoreError("RUN1_ACQUIRED requires a completed RUN1-only acquisition object")
-        if not acquisition.get("acquisition_id"):
-            raise LifecycleStoreError("RUN1 acquisition_id is required")
+        if not acquisition.get("acquisition_id") or acquisition.get("sample_target_met") is not True:
+            raise LifecycleStoreError("RUN1 acquisition requires a verified five-match target in both windows")
+        counts = acquisition.get("sample_counts") or {}
+        if set(counts) != {"run1_home_all_venue", "run1_away_all_venue"} or any(
+            isinstance(v, bool) or not isinstance(v, int) or v < 5 for v in counts.values()
+        ):
+            raise LifecycleStoreError("RUN1 acquisition windows do not each contain five verified matches")
     elif next_stage == "RUN1_EXECUTED":
         execution = body.get("execution")
         if not isinstance(execution, Mapping) or execution.get("status") != "FOUR_ENGINES_SINGLE_RUN_EXECUTED":
@@ -116,6 +143,9 @@ def validate_transition(current_stage: str | None, next_stage: str,
             raise LifecycleStoreError("Run1 freeze requires a fused 1/X/2 selection")
         if freeze.get("execution_sha256") != _sha(state.get("run1_execution")):
             raise LifecycleStoreError("Run1 freeze hash does not match persisted Run1 execution")
+        if freeze.get("fixture_id") != body.get("fixture_id"):
+            raise LifecycleStoreError("Run1 freeze fixture identity mismatch")
+        _verify_freeze_attestation(str(body.get("fixture_id")), freeze)
     elif next_stage == "RUN1_POSTMORTEM_COMMITTED":
         postmortem = body.get("postmortem")
         if not isinstance(postmortem, Mapping) or not postmortem.get("postmortem_id"):
@@ -137,8 +167,13 @@ def validate_transition(current_stage: str | None, next_stage: str,
         acquisition = body.get("acquisition")
         if not isinstance(acquisition, Mapping) or acquisition.get("run_label") != "RUN2L":
             raise LifecycleStoreError("RUN2L acquisition object is required")
-        if not acquisition.get("acquisition_id"):
-            raise LifecycleStoreError("RUN2L acquisition_id is required")
+        if not acquisition.get("acquisition_id") or acquisition.get("sample_target_met") is not True:
+            raise LifecycleStoreError("RUN2L acquisition requires a verified five-match target in both windows")
+        counts = acquisition.get("sample_counts") or {}
+        if set(counts) != {"run2l_home_home", "run2l_away_away"} or any(
+            isinstance(v, bool) or not isinstance(v, int) or v < 5 for v in counts.values()
+        ):
+            raise LifecycleStoreError("RUN2L acquisition windows do not each contain five verified matches")
     elif next_stage == "RUN2L_EXECUTED":
         execution = body.get("execution")
         if not isinstance(execution, Mapping) or execution.get("status") != "FOUR_ENGINES_SINGLE_RUN_EXECUTED":
@@ -189,6 +224,7 @@ def commit_stage(fixture_id: str, next_stage: str, payload: Mapping[str, Any]) -
     try:
         with _connect() as conn:
             with conn.cursor() as cur:
+                cur.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (fixture_id,))
                 cur.execute("SELECT stage,state_json,state_sha256 FROM contract58321_lifecycle_state WHERE fixture_id=%s FOR UPDATE",
                             (fixture_id,))
                 row = cur.fetchone()
