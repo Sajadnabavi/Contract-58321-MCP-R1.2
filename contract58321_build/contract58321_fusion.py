@@ -116,7 +116,7 @@ def _ece(y: np.ndarray, p: np.ndarray, bins: int = 10) -> float:
             mask = (conf >= edges[j]) & (conf < edges[j + 1] if j < bins - 1 else conf <= edges[j + 1])
             if np.any(mask):
                 errors.append(float(mask.mean()) * abs(float(conf[mask].mean()) - float(correct[mask].mean())))
-    return float(sum(errors))
+    return float(sum(errors) / 3.0)
 
 
 def fit_fusion_calibration(*, calibration_rows: Sequence[Mapping[str, Any]],
