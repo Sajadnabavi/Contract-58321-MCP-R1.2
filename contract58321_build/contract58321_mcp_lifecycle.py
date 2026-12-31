@@ -82,7 +82,7 @@ def acquire_one_run(*, fixture: Mapping[str, Any], run_label: str,
                     season: int | None = None, timeout_seconds: float = 20.0,
                     run1_freeze: Mapping[str, Any] | None = None,
                     run1_postmortem: Mapping[str, Any] | None = None) -> dict:
-    """Acquire exactly one run; RUN2L is structurally gated on Run1 artifacts."""
+    """Acquire RUN1 only; RUN2L remains blocked until server-authenticated orchestration exists."""
     normalized_fixture = _validate_fixture(fixture)
     if run_label not in {"RUN1", "RUN2L"}:
         raise LifecycleRequestError("run_label must be RUN1 or RUN2L")
