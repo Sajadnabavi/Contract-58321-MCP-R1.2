@@ -162,7 +162,7 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         raise EvidenceGateError("exact stadium-local T-10 snapshot is mandatory; forecast execution blocked")
     captured = _dt(t10.get("captured_at"), "t10_snapshot.captured_at")
     if captured != cutoff:
-        raise EvidenceGateError("supplied T-10 snapshot is mistimed; omit it and report PARTIAL rather than relabel it")
+        raise EvidenceGateError("supplied T-10 snapshot is mistimed; forecast execution blocked")
     timezone_name = str(t10.get("timezone", "")).strip()
     if not timezone_name or not t10.get("snapshot_id"):
         raise EvidenceGateError("supplied T-10 snapshot requires stadium timezone and snapshot_id")
