@@ -334,8 +334,9 @@ def execute_analyst_packages(args: dict) -> dict:
 def execute_tool(args: dict) -> dict:
     required={"evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals",
       "pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"}
-    if not isinstance(args,dict) or set(args)!=required:
-        raise ValueError(f"arguments must contain exactly: {sorted(required)}")
+    optional={"fusion_calibration_artifact"}
+    if not isinstance(args,dict) or not required.issubset(args) or not set(args).issubset(required | optional):
+        raise ValueError(f"arguments must contain required keys {sorted(required)} and only optional key {sorted(optional)}")
     native1=_run_config(args["native_run1"]); native2=_run_config(args["native_run2l"])
     path1=_run_config(args["pathway_run1"]); path2=_run_config(args["pathway_run2l"])
     sig1=[_pathway_signal(x) for x in args["pathway_run1_signals"]]; sig2=[_pathway_signal(x) for x in args["pathway_run2l_signals"]]
@@ -355,7 +356,8 @@ def execute_tool(args: dict) -> dict:
       pathway_run1=path1,pathway_run1_signals=sig1,
       pathway_run2l=path2,pathway_run2l_signals=sig2,
       event_run1=event1,event_run2l=event2,
-      stateful_run1=state1,stateful_run2l=state2)
+      stateful_run1=state1,stateful_run2l=state2,
+      fusion_calibration_artifact=args.get("fusion_calibration_artifact"))
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
 
