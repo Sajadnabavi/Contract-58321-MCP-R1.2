@@ -48,7 +48,7 @@ from contract58321_forecast_archive import (
     durability_probe as archive_durability_probe,
 )
 
-APP_VERSION = "58321-MCP-0.4.4"
+APP_VERSION = "58321-MCP-0.4.5"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
