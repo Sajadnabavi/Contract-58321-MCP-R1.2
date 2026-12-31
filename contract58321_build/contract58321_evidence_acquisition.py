@@ -612,6 +612,9 @@ def acquire_professional_evidence_run(*, fixture: Mapping[str, Any],
                         "source_ledger": candidate.get("source_ledger", []),
                     }
 
+        except Exception as exc:
+            fallback = {"status": "FALLBACK_FAILED", "error": f"{type(exc).__name__}: {exc}"}
+
     expected_keys = [x[0] for x in window_specs]
     if set(acquired) - set(expected_keys):
         raise AcquisitionError("single-run adapter returned a foreign run window")
