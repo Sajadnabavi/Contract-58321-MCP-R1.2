@@ -84,8 +84,11 @@ def _validate_manifest(manifest: Mapping[str, Any], run_label: str) -> dict:
             raise StagedExecutionBlocked(f"evidence record {rid} is not eligible for execution")
         if row.get("value") is None:
             raise StagedExecutionBlocked(f"evidence record {rid} has no numeric or structured value")
+    bindings = manifest.get("engine_input_bindings")
+    consumers = manifest.get("engine_consumers")
     return {"fixture": dict(fixture), "sources": sources, "source_ids": source_ids,
-            "record_ids": record_ids, "records": records, "acquisition": dict(acquisition)}
+            "record_ids": record_ids, "records": records, "acquisition": dict(acquisition),
+            "engine_input_bindings": bindings, "engine_consumers": consumers}
 
 
 def _validate_inputs(manifest: dict, run_label: str, native: RunConfig,
