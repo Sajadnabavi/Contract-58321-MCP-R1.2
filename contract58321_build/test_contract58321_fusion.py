@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from contract58321_fusion import (
-    ENGINE_NAMES, FusionBlocked, fit_fusion_calibration, fuse_decisions,
+    ENGINE_NAMES, FusionBlocked, fit_fusion_calibration, fuse_decisions, fuse_run1_decision,
 )
 
 MODEL_SHA256 = {name: hashlib.sha256(("engine-" + name).encode()).hexdigest()
@@ -94,3 +94,15 @@ def test_run2l_hard_zeroes_home_and_run1_class():
     assert result["run2l"]["probabilities_after_hard_zero"]["1"]==0
     assert abs(result["run2l"]["probabilities_after_hard_zero"]["X"]-0.60)<1e-8
     assert abs(result["run2l"]["probabilities_after_hard_zero"]["2"]-0.40)<1e-8
+
+def test_run1_only_fusion_produces_pre_run2l_freeze_candidate():
+    train, hold = _corpora()
+    artifact = fit_fusion_calibration(calibration_rows=train, holdout_rows=hold)
+    outputs = {name: {"1": 0.78, "X": 0.12, "2": 0.10} for name in ENGINE_NAMES}
+    result = fuse_run1_decision(
+        engine_outputs=outputs, calibration_artifact=artifact,
+        current_engine_sha256=MODEL_SHA256)
+    assert result["status"] == "RUN1_CALIBRATED_DECISION_READY_FOR_SIGNED_FREEZE"
+    assert result["selected"] == "1"
+    assert result["top_margin"] > 0.02
+    assert result["freeze_authorized"] is False
