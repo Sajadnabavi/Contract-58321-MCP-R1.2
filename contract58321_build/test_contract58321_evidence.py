@@ -48,17 +48,43 @@ def _manifest(count=4):
     }
 
 
-def test_one_to_four_real_matches_are_partial_and_optional_fields_stay_unknown():
-    result = validate_match_evidence(_manifest(count=3))
-    assert result["status"] == "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE"
-    assert result["sample_quality"]["actual_counts"] == {
-        "run1_home_all_venue": 3, "run1_away_all_venue": 3,
-        "run2l_home_home": 3, "run2l_away_away": 3,
+def test_one_to_four_real_matches_are_rejected_for_forecast_execution():
+    with __import__("pytest").raises(EvidenceGateError, match="at least five"):
+        validate_match_evidence(_manifest(count=3))
+
+
+def test_five_real_matches_and_all_mandatory_context_fields_are_required():
+    manifest = _manifest(count=5)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
+    cutoff = "2027-01-01T19:50:00Z"
+    manifest["t10_snapshot"] = {
+        "captured_at": cutoff, "captured_at_local": "2027-01-01T20:50:00+01:00",
+        "timezone": "Europe/Amsterdam", "snapshot_id": "t10-fixture",
+        "source_ids": ["source-real"], "payload_sha256": ["a" * 64],
     }
-    assert result["sample_quality"]["status"] == "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY"
-    assert "lineups_availability" in result["missing_optional_fields"]
-    assert "coach_tactics" in result["missing_optional_fields"]
-    assert result["optional_missing_policy"].startswith("UNKNOWN_NOT_ZERO")
+    result = validate_match_evidence(manifest)
+    assert result["status"] == "EVIDENCE_METADATA_GATE_PASSED"
+    assert result["sample_quality"]["status"] == "TARGET_MET"
+    assert result["t10_status"] == "VERIFIED_EXACT_T10"
+
+
+def test_missing_exact_t10_is_rejected():
+    manifest = _manifest(count=5)
+    for index, field in enumerate(("lineups_availability", "player_roles_minutes",
+                                   "coach_tactics", "match_state_pathways"), start=2):
+        manifest["evidence_records"].append({
+            "record_id": f"context-{index}", "source_id": "source-real",
+            "field": field, "status": "REAL", "value": {"observed": True},
+            "consumer": "event_player_coach_bench_runtime",
+        })
+    with __import__("pytest").raises(EvidenceGateError, match="T-10 snapshot is mandatory"):
+        validate_match_evidence(manifest)
 
 
 def test_zero_match_window_is_rejected_not_padded():
