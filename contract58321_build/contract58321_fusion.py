@@ -60,11 +60,12 @@ def _vector(value: Any, label: str) -> np.ndarray:
     return p
 
 
-def _validate_rows(rows: Sequence[Mapping[str, Any]], label: str) -> tuple[list[dict], np.ndarray, np.ndarray]:
+def _validate_rows(rows: Sequence[Mapping[str, Any]], label: str) -> tuple[list[dict], np.ndarray, np.ndarray, dict]:
     if not isinstance(rows, Sequence) or isinstance(rows, (str, bytes)) or not rows:
         raise FusionBlocked(f"{label} corpus is empty")
     normalized, y, x = [], [], []
     seen = set()
+    model_identity = None
     for i, row in enumerate(rows):
         if not isinstance(row, Mapping):
             raise FusionBlocked(f"{label}[{i}] must be an object")
@@ -83,6 +84,17 @@ def _validate_rows(rows: Sequence[Mapping[str, Any]], label: str) -> tuple[list[
         digest = str(row.get("evidence_sha256", ""))
         if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             raise FusionBlocked(f"{label}:{match_id}: evidence_sha256 is invalid")
+        identities = row.get("engine_model_sha256")
+        if not isinstance(identities, Mapping) or set(identities) != set(ENGINE_NAMES):
+            raise FusionBlocked(f"{label}:{match_id}: exact engine source identities are mandatory")
+        identities = {name: str(identities[name]) for name in ENGINE_NAMES}
+        if any(len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value)
+               for value in identities.values()):
+            raise FusionBlocked(f"{label}:{match_id}: engine source identity must be SHA-256")
+        if model_identity is None:
+            model_identity = identities
+        elif identities != model_identity:
+            raise FusionBlocked(f"{label}:{match_id}: engine source identities changed inside corpus")
         predictions = row.get("engine_probabilities")
         if not isinstance(predictions, Mapping) or set(predictions) != set(ENGINE_NAMES):
             raise FusionBlocked(f"{label}:{match_id}: all four engine predictions are mandatory")
@@ -93,7 +105,7 @@ def _validate_rows(rows: Sequence[Mapping[str, Any]], label: str) -> tuple[list[
     ordered = [r["kickoff_utc"] for r in normalized]
     if ordered != sorted(ordered):
         raise FusionBlocked(f"{label} rows must be chronological oldest-first")
-    return normalized, np.asarray(y, dtype=int), np.stack(x, axis=0)
+    return normalized, np.asarray(y, dtype=int), np.stack(x, axis=0), model_identity
 
 
 def _log_loss(y: np.ndarray, p: np.ndarray) -> float:
@@ -125,8 +137,10 @@ def fit_fusion_calibration(*, calibration_rows: Sequence[Mapping[str, Any]],
                            minimum_holdout_matches: int = 50,
                            maximum_holdout_ece: float = 0.08) -> dict:
     """Fit convex weights on earlier OOF data; validate once on later holdout."""
-    train, y_train, x_train = _validate_rows(calibration_rows, "calibration")
-    holdout, y_holdout, x_holdout = _validate_rows(holdout_rows, "holdout")
+    train, y_train, x_train, train_identity = _validate_rows(calibration_rows, "calibration")
+    holdout, y_holdout, x_holdout, holdout_identity = _validate_rows(holdout_rows, "holdout")
+    if train_identity != holdout_identity:
+        raise FusionBlocked("engine source identities differ between calibration and holdout")
     if len(train) < minimum_calibration_matches or len(holdout) < minimum_holdout_matches:
         raise FusionBlocked("chronological calibration/holdout sample minimum not met")
     if set(r["match_id"] for r in train) & set(r["match_id"] for r in holdout):
@@ -174,6 +188,7 @@ def fit_fusion_calibration(*, calibration_rows: Sequence[Mapping[str, Any]],
         "status": "CALIBRATED_AND_CHRONOLOGICALLY_VALIDATED",
         "model": "convex_four_engine_log_loss_pool",
         "engine_order": list(ENGINE_NAMES),
+        "engine_model_sha256": train_identity,
         "weights": {name: float(weights[i]) for i, name in enumerate(ENGINE_NAMES)},
         "calibration": {
             "match_count": len(train),
@@ -199,6 +214,7 @@ def fit_fusion_calibration(*, calibration_rows: Sequence[Mapping[str, Any]],
 
 def fuse_decisions(*, engine_outputs: Mapping[str, Mapping[str, Mapping[str, float]]],
                    calibration_artifact: Mapping[str, Any],
+                   current_engine_sha256: Mapping[str, str],
                    run1_margin_minimum: float = 0.02) -> dict:
     """Fuse both independent engine runs and enforce the contractual pick gates."""
     if calibration_artifact.get("status") != "CALIBRATED_AND_CHRONOLOGICALLY_VALIDATED":
@@ -208,6 +224,9 @@ def fuse_decisions(*, engine_outputs: Mapping[str, Mapping[str, Mapping[str, flo
     weights_map = calibration_artifact.get("weights") or {}
     if set(weights_map) != set(ENGINE_NAMES):
         raise FusionBlocked("calibration artifact weights do not cover all four engines")
+    expected_identity = calibration_artifact.get("engine_model_sha256")
+    if not isinstance(current_engine_sha256, Mapping) or dict(current_engine_sha256) != expected_identity:
+        raise FusionBlocked("current four-engine source SHA-256 differs from chronological calibration identity")
     artifact = dict(calibration_artifact)
     supplied_hash = artifact.pop("artifact_sha256", None)
     if supplied_hash != _canonical_hash(artifact):
