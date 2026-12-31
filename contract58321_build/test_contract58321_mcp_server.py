@@ -49,7 +49,7 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('CORE_IMPLEMENTED_AND_CONNECTED_TO_ENGINE_BOUNDARY', d['amd330_scientific_fusion_center'])
         self.assertIn('NO_AUTHENTICATED_REAL_CALIBRATION_CORPUS', d['amd330_scientific_fusion_center'])
         self.assertIn('COMBINED_FOUR_WINDOW_ROUTE_DISABLED', d['amd331_sequential_lifecycle'])
-        self.assertIn('RUN2L_BLOCKED_UNTIL_SERVER_AUTHENTICATED', d['amd331_sequential_lifecycle'])
+        self.assertIn('RUN2L_REQUIRES_SERVER_COMMITTED_FREEZE_AND_POSTMORTEM', d['amd331_sequential_lifecycle'])
         self.assertIn('OPENLIGADB_IF_EXPLICIT_SHORTCUT', d['history_recovery_order'])
         self.assertIn('AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE', d['history_reconstruction_fallback'])
     def test_initialize_and_tool_discovery(self):
