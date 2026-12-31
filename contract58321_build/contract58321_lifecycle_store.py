@@ -241,6 +241,36 @@ def commit_stage(fixture_id: str, next_stage: str, payload: Mapping[str, Any]) -
                 if body.get("fixture_id") not in (None, fixture_id):
                     raise LifecycleStoreError("payload fixture_id does not match lifecycle key")
                 body["fixture_id"] = fixture_id
+
+                # Network retries may arrive after the original transaction committed
+                # but before the caller received its response. Treat an exact replay
+                # as success; never append a duplicate event or mutate an advanced state.
+                if current_stage == next_stage:
+                    replay_payload_sha = _sha(body)
+                    cur.execute("""SELECT previous_stage,event_sha256 FROM contract58321_lifecycle_events
+                        WHERE fixture_id=%s AND next_stage=%s AND payload_sha256=%s""",
+                        (fixture_id, next_stage, replay_payload_sha))
+                    replay = cur.fetchone()
+                    state_mapping = {
+                        "RUN1_ACQUIRED": ("run1_acquisition", "acquisition"),
+                        "RUN1_EXECUTED": ("run1_execution", "execution"),
+                        "RUN1_FROZEN": ("run1_freeze", "freeze"),
+                        "RUN1_POSTMORTEM_COMMITTED": ("run1_postmortem", "postmortem"),
+                        "RUN2L_ACQUIRED": ("run2l_acquisition", "acquisition"),
+                        "RUN2L_EXECUTED": ("run2l_execution", "execution"),
+                        "RELEASED": ("release", "release"),
+                    }
+                    state_key, payload_key = state_mapping[next_stage]
+                    stored_payload = current_state.get(state_key)
+                    if (not replay or not stored_payload
+                            or _sha(stored_payload) != _sha(body.get(payload_key))
+                            or current_state.get("last_event_sha256") != replay[1].strip()):
+                        raise LifecycleStoreError("LIFECYCLE_REPLAY_CONFLICT_OR_EVENT_MISSING")
+                    return {"status": "LIFECYCLE_IDEMPOTENT_REPLAY_VERIFIED",
+                            "fixture_id": fixture_id, "stage": next_stage,
+                            "state_sha256": row[2].strip(),
+                            "event_sha256": replay[1].strip()}
+
                 transition = validate_transition(current_stage, next_stage, body, current_state)
                 state_mapping = {
                     "RUN1_ACQUIRED": ("run1_acquisition", "acquisition"),
