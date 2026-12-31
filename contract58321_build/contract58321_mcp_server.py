@@ -584,6 +584,9 @@ TOOLS=[
      "fixture_id":{"type":"string","minLength":1},
      "postmortem":{"type":"object"}
    },"required":["fixture_id","postmortem"],"additionalProperties":False}},
+ { "name":"contract58321_lifecycle_status",
+   "description":"AMD331: read-only audit view of the durable PostgreSQL lifecycle state and append-only transition ledger for one fixture. Does not mutate state or authorize a forecast.",
+   "inputSchema":{"type":"object","properties":{"fixture_id":{"type":"string","minLength":1}},"required":["fixture_id"],"additionalProperties":False}},
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture only. It deliberately does not acquire history: the former combined four-window acquisition violated the mandatory Run1-analysis-freeze-postmortem-before-Run2-L sequence. After a unique fixture is resolved, call contract58321_acquire_independent_run with RUN1. RUN2L remains blocked until server-authenticated Run1 state and the sequential coordinator are connected. This tool never executes engines or releases a forecast.",
    "inputSchema":{"type":"object","properties":{
@@ -673,6 +676,7 @@ def _health():
             "calibration":"NOT_ESTABLISHED",
             "amd330_scientific_fusion_center":"CORE_IMPLEMENTED_AND_CONNECTED_TO_ENGINE_BOUNDARY; CHRONOLOGICAL_OOF_CALIBRATION_AND_LATER_HOLDOUT_REQUIRED; NO_AUTHENTICATED_REAL_CALIBRATION_CORPUS; RELEASE_NOT_AUTHORIZED",
             "amd331_sequential_lifecycle":"COMBINED_FOUR_WINDOW_ROUTE_DISABLED; RUN1_ACQUISITION_AND_SINGLE_RUN_FOUR_ENGINE_EXECUTION_CONNECTED_TO_DURABLE_POSTGRES_STATE; RUN1_FREEZE_REQUIRES_CHRONOLOGICAL_CALIBRATION_AND_TRUSTED_HMAC; RUN2L_REQUIRES_SERVER_COMMITTED_FREEZE_AND_POSTMORTEM; AUTOMATIC_RAW_EVIDENCE_FEATURE_BUILDER_NOT_CONNECTED",
+            "amd331_lifecycle_database":"CONFIGURED" if (os.getenv("CONTRACT58321_LIFECYCLE_DATABASE_URL") or os.getenv("CONTRACT58321_ARCHIVE_DATABASE_URL") or os.getenv("DATABASE_URL")) else "BLOCKED_DATABASE_URL_MISSING",
             "fail_closed":True}
 
 @app.get("/panel", response_class=HTMLResponse)
@@ -1026,6 +1030,13 @@ async def mcp(request: Request):
                 payload={"status":"RUN1_POSTMORTEM_DURABLY_COMMITTED",
                          "lifecycle_commit":committed,
                          "next_step":"RUN2L_ACQUISITION_ALLOWED"}
+            elif name=="contract58321_lifecycle_status":
+                fixture_id=args["fixture_id"]
+                state=lifecycle_load_state(fixture_id)
+                from contract58321_lifecycle_store import history as lifecycle_history
+                payload={"fixture_id":fixture_id,"state":state,
+                         "history":lifecycle_history(fixture_id),
+                         "release_authorized":bool(state and state.get("stage")=="RELEASED")}
             elif name=="contract58321_acquire_professional_evidence":
                 payload=_safe_professional_acquisition(
                     fixture={key: args.get(key) for key in (
