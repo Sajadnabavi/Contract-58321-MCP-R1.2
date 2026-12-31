@@ -13,7 +13,8 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, HTMLResponse, Response
 
-from contract58321_engine import execute_integrated_engines
+from contract58321_engine import execute_integrated_engines, _current_engine_source_sha256
+from contract58321_fusion import fuse_run1_decision, FusionBlocked
 from contract58321_evidence import EvidenceGateError
 from contract58321_native import RunConfig
 from contract58321_pathways import PathwaySignal
@@ -570,6 +571,19 @@ TOOLS=[
      "event_model":{"type":"object"},
      "stateful_config":{"type":"object"}
    },"required":["fixture_id","run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config"],"additionalProperties":False}},
+ { "name":"contract58321_freeze_run1",
+   "description":"AMD331: compute the Run1 Scientific Fusion decision from persisted four-engine output and a validated chronological calibration artifact, then commit a server-authenticated immutable freeze. A valid HMAC from the configured trusted calibration signer is mandatory; caller JSON alone cannot authorize Run2-L.",
+   "inputSchema":{"type":"object","properties":{
+     "fixture_id":{"type":"string","minLength":1},
+     "calibration_artifact":{"type":"object"},
+     "server_attestation_hmac":{"type":"string","minLength":64,"maxLength":64}
+   },"required":["fixture_id","calibration_artifact","server_attestation_hmac"],"additionalProperties":False}},
+ { "name":"contract58321_commit_run1_postmortem",
+   "description":"AMD331: append the complete Run1 postmortem to durable PostgreSQL lifecycle state. Requires a previously committed server-authenticated Run1 freeze and every mandatory review domain.",
+   "inputSchema":{"type":"object","properties":{
+     "fixture_id":{"type":"string","minLength":1},
+     "postmortem":{"type":"object"}
+   },"required":["fixture_id","postmortem"],"additionalProperties":False}},
  { "name":"contract58321_discover_and_acquire_match",
    "description":"Resolve an upcoming fixture only. It deliberately does not acquire history: the former combined four-window acquisition violated the mandatory Run1-analysis-freeze-postmortem-before-Run2-L sequence. After a unique fixture is resolved, call contract58321_acquire_independent_run with RUN1. RUN2L remains blocked until server-authenticated Run1 state and the sequential coordinator are connected. This tool never executes engines or releases a forecast.",
    "inputSchema":{"type":"object","properties":{
@@ -976,6 +990,42 @@ async def mcp(request: Request):
                 payload["durable_lifecycle_status"]="EXECUTION_COMMITTED_TO_POSTGRESQL"
                 payload["feature_builder_status"]="CALLER_TYPED_INPUTS; AUTOMATIC_RAW_EVIDENCE_BUILDER_NOT_YET_CONNECTED"
                 payload["prediction_release"]="BLOCKED"
+            elif name=="contract58321_freeze_run1":
+                fixture_id=args["fixture_id"]
+                state=lifecycle_load_state(fixture_id)
+                if not state or state.get("stage")!="RUN1_EXECUTED":
+                    raise LifecycleStoreError("Run1 freeze requires a persisted RUN1_EXECUTED state")
+                execution=state["state"].get("run1_execution") or {}
+                engine_outputs=execution.get("engine_probability_outputs") or {}
+                fused=fuse_run1_decision(
+                    engine_outputs=engine_outputs,
+                    calibration_artifact=args["calibration_artifact"],
+                    current_engine_sha256=_current_engine_source_sha256())
+                artifact=args["calibration_artifact"]
+                freeze={
+                    "fixture_id":fixture_id,
+                    "scientific_fusion_status":"CALIBRATED_AND_CHRONOLOGICALLY_VALIDATED",
+                    "selected_class":fused["selected"],
+                    "execution_sha256":_canonical_hash(execution),
+                    "calibration_artifact_sha256":artifact.get("artifact_sha256"),
+                    "calibration_corpus_sha256":artifact.get("corpus_sha256"),
+                    "server_attestation_hmac":args["server_attestation_hmac"],
+                }
+                committed=lifecycle_commit_stage(fixture_id,"RUN1_FROZEN",{"freeze":freeze})
+                payload={"status":"RUN1_FROZEN_AND_SERVER_ATTESTED","run1_decision":fused,
+                         "freeze":freeze,"lifecycle_commit":committed,
+                         "next_step":"COMMIT_COMPLETE_RUN1_POSTMORTEM"}
+            elif name=="contract58321_commit_run1_postmortem":
+                fixture_id=args["fixture_id"]
+                state=lifecycle_load_state(fixture_id)
+                if not state or state.get("stage")!="RUN1_FROZEN":
+                    raise LifecycleStoreError("Run1 postmortem requires a persisted signed Run1 freeze")
+                committed=lifecycle_commit_stage(
+                    fixture_id,"RUN1_POSTMORTEM_COMMITTED",
+                    {"postmortem":args["postmortem"]})
+                payload={"status":"RUN1_POSTMORTEM_DURABLY_COMMITTED",
+                         "lifecycle_commit":committed,
+                         "next_step":"RUN2L_ACQUISITION_ALLOWED"}
             elif name=="contract58321_acquire_professional_evidence":
                 payload=_safe_professional_acquisition(
                     fixture={key: args.get(key) for key in (
