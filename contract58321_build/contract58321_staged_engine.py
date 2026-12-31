@@ -62,6 +62,8 @@ def _validate_manifest(manifest: Mapping[str, Any], run_label: str) -> dict:
     acquisition = manifest.get("acquisition")
     if not isinstance(acquisition, Mapping) or not acquisition.get("acquisition_id"):
         raise StagedExecutionBlocked("server acquisition_id is mandatory")
+    if acquisition.get("run_label") != run_label:
+        raise StagedExecutionBlocked("acquisition run_label does not match staged execution")
     records = manifest.get("evidence_records")
     if not isinstance(records, list) or not records:
         raise StagedExecutionBlocked("single-run evidence_records are required")
@@ -82,7 +84,10 @@ def _validate_manifest(manifest: Mapping[str, Any], run_label: str) -> dict:
     for window_name in expected_windows:
         window = windows[window_name]
         matches = window.get("matches") if isinstance(window, Mapping) else None
-        if not isinstance(matches, list) or len(matches) < 5 or counts[window_name] != len(matches):
+        if (not isinstance(matches, list) or len(matches) < 5
+                or counts[window_name] != len(matches)
+                or window.get("sample_count") != len(matches)
+                or window.get("sample_target_met") is not True):
             raise StagedExecutionBlocked(f"{window_name} must contain at least five acquired match records")
         ids = []
         for match in matches:
