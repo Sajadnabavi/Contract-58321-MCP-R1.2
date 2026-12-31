@@ -89,5 +89,5 @@ def test_missing_exact_t10_is_rejected():
 
 def test_zero_match_window_is_rejected_not_padded():
     manifest = _manifest(count=0)
-    with __import__("pytest").raises(EvidenceGateError, match="zero verified matches"):
+    with __import__("pytest").raises(EvidenceGateError, match="at least five"):
         validate_match_evidence(manifest)
