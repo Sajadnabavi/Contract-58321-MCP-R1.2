@@ -119,9 +119,10 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
 
     samples = manifest.get("recent_matches") or {}
 
-    # Prove the required acquisition order and independence. Four API requests
-    # must have four distinct acquisition IDs; the keyless Open-Matchday route
-    # may use two independently fetched snapshots, never a cached Run1 replay.
+    # Require explicit acquisition-lineage metadata. This validator cannot
+    # authenticate caller-supplied IDs; server-side lifecycle state must do that.
+    # Four API requests require distinct IDs; the results-only fallback requires
+    # two separately fetched snapshots and may never replay a cached Run1 snapshot.
     independence = manifest.get("run_independence")
     if not isinstance(independence, dict) or independence.get("run2l_not_derived_from_run1") is not True:
         raise EvidenceGateError("Run1/Run2-L independence after Run1 freeze is not proven")
@@ -268,5 +269,6 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         "run2l_home_home_sample_count": len(samples.get("home_team_home", [])),
         "run2l_away_away_sample_count": len(samples.get("away_team_away", [])),
         "engine_consumers": sorted(REQUIRED_CONSUMERS),
-        "authentication_limit": "Metadata/provenance consistency checked; source truth and fetched payloads require external verification.",
+        "run_independence_status": "CALLER_SUPPLIED_METADATA_ONLY_NOT_SERVER_AUTHENTICATED",
+        "authentication_limit": "Metadata/provenance consistency checked; source truth, acquisition order and fetched payloads require server-authenticated lifecycle verification.",
     }
