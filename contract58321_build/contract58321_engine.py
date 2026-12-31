@@ -6,6 +6,7 @@ inputs. It deliberately does not blend uncalibrated engines or invent missing da
 from __future__ import annotations
 from dataclasses import asdict
 from typing import Sequence
+from pathlib import Path
 import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
 from contract58321_fusion import fuse_decisions, FusionBlocked
@@ -20,6 +21,22 @@ ENGINE_NAMES = (
     "native_score_core", "scoring_conceding_pathways",
     "event_player_coach_bench_runtime", "stateful_tactical_mc",
 )
+
+_ENGINE_SOURCE_FILES = {
+    "native_score_core": "contract58321_native.py",
+    "scoring_conceding_pathways": "contract58321_pathways.py",
+    "event_player_coach_bench_runtime": "contract58321_runtime.py",
+    "stateful_tactical_mc": "contract58321_stateful.py",
+}
+
+
+def _current_engine_source_sha256() -> dict:
+    """Bind calibration to the exact deployed source of all four numerical engines."""
+    root = Path(__file__).resolve().parent
+    return {
+        name: hashlib.sha256((root / filename).read_bytes()).hexdigest()
+        for name, filename in _ENGINE_SOURCE_FILES.items()
+    }
 
 
 def _canonical_payload_hash(value) -> str:
@@ -224,7 +241,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         try:
             out["scientific_fusion"] = fuse_decisions(
                 engine_outputs=engine_outputs,
-                calibration_artifact=fusion_calibration_artifact)
+                calibration_artifact=fusion_calibration_artifact,
+                current_engine_sha256=_current_engine_source_sha256())
             out["fusion_status"] = "CALIBRATED_DECISION_CENTER_EXECUTED"
             out["prediction_release_status"] = "FUSION_VALIDATED; FINAL_AUTHENTICATED_RELEASE_GATES_STILL_REQUIRED"
         except FusionBlocked as exc:
