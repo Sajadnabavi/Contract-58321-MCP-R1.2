@@ -119,6 +119,40 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
 
     samples = manifest.get("recent_matches") or {}
 
+    # Prove the required acquisition order and independence. Four API requests
+    # must have four distinct acquisition IDs; the keyless Open-Matchday route
+    # may use two independently fetched snapshots, never a cached Run1 replay.
+    independence = manifest.get("run_independence")
+    if not isinstance(independence, dict) or independence.get("run2l_not_derived_from_run1") is not True:
+        raise EvidenceGateError("independent Run2-L acquisition after Run1 freeze is not proven")
+    acquisition_ids = independence.get("acquisition_ids")
+    required_acquisition_keys = (
+        "run1_home_all_venue", "run1_away_all_venue",
+        "run2l_home_home", "run2l_away_away",
+    )
+    if not isinstance(acquisition_ids, dict) or any(
+        not isinstance(acquisition_ids.get(key), str) or not acquisition_ids[key].strip()
+        for key in required_acquisition_keys
+    ):
+        raise EvidenceGateError("four acquisition IDs are required to prove Run1/Run2-L independence")
+    run1_ids = {acquisition_ids[key] for key in required_acquisition_keys[:2]}
+    run2l_ids = {acquisition_ids[key] for key in required_acquisition_keys[2:]}
+    all_acquisition_ids = run1_ids | run2l_ids
+    independence_status = independence.get("status")
+    api_four_request_proof = (
+        independence_status == "FOUR_SEPARATE_API_HISTORY_REQUESTS_VERIFIED"
+        and len(all_acquisition_ids) == 4
+    )
+    two_fresh_snapshot_proof = (
+        independence_status == "TWO_FRESH_OPENLIGADB_RUN_SNAPSHOTS_VERIFIED"
+        and independence.get("fallback_run_snapshots_separate") is True
+        and independence.get("cached_snapshot_replay_used") is False
+        and len(run1_ids) == 1 and len(run2l_ids) == 1
+        and run1_ids.isdisjoint(run2l_ids)
+    )
+    if not (api_four_request_proof or two_fresh_snapshot_proof):
+        raise EvidenceGateError("Run1/Run2-L acquisition independence or fresh snapshot proof failed")
+
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
         if not isinstance(entries, list) or len(entries) < 5:
             actual = len(entries) if isinstance(entries, list) else 0
