@@ -87,6 +87,25 @@ class MCPBridgeTests(unittest.TestCase):
             home_team="Team A", away_team="Team B",
             kickoff_utc="2026-12-30T20:00:00Z", timeout_seconds=20.0)
 
+    def test_fixture_discovery_does_not_acquire_run1_and_run2l_together(self):
+        discovery = {"status": "FIXTURE_DISCOVERED", "fixture": {
+            "fixture_id": "fixture-900", "kickoff_utc": "2027-01-02T18:00:00Z",
+            "home": {"id": 10}, "away": {"id": 20}}}
+        with patch("contract58321_mcp_server.discover_fixture_by_names",
+                   return_value=discovery), patch(
+                   "contract58321_mcp_server._safe_professional_acquisition",
+                   side_effect=AssertionError("combined acquisition must never run")) as acquire:
+            r = self.post({"jsonrpc":"2.0","id":91,"method":"tools/call","params":{
+                "name":"contract58321_discover_and_acquire_match",
+                "arguments":{"home_team_name":"Home FC","away_team_name":"Away FC"}}})
+        self.assertFalse(r.json()["result"]["isError"])
+        result = r.json()["result"]["structuredContent"]
+        self.assertEqual(result["status"], "FIXTURE_DISCOVERED_SEQUENTIAL_LIFECYCLE_REQUIRED")
+        self.assertEqual(result["run1_next_step"], "CALL_contract58321_acquire_independent_run_WITH_RUN1")
+        self.assertIn("BLOCKED_UNTIL_SERVER_AUTHENTICATED", result["run2l_acquisition"])
+        self.assertEqual(result["prediction_release"], "BLOCKED")
+        acquire.assert_not_called()
+
     def test_professional_evidence_tool_keeps_missing_sources_unknown(self):
         with patch.dict(os.environ, {"API_FOOTBALL_KEY": ""}):
             r = self.post({"jsonrpc":"2.0","id":31,"method":"tools/call","params":{
