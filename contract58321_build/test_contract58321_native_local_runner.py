@@ -3,7 +3,8 @@ from __future__ import annotations
 import pytest
 
 from contract58321_amd371_fusion import collect_eight_vectors
-from contract58321_native import RunConfig\nfrom contract58321_native_local_runner import (
+from contract58321_native import RunConfig
+from contract58321_native_local_runner import (
     ENGINE_NAMES,
     NativeRunError,
     _vector,
