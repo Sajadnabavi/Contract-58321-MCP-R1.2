@@ -68,6 +68,59 @@ def _vector(raw: Mapping[str, Any], label: str) -> dict[str, float]:
     return result
 
 
+def _validate_native_lambda_lineage(
+    manifest: Mapping[str, Any],
+    native_config: RunConfig,
+    lineage: Sequence[Mapping[str, Any]],
+) -> dict:
+    if not isinstance(lineage, (list, tuple)):
+        raise NativeRunError("numeric_parameter_lineage must be a list")
+    records = {str(x.get("record_id")): x for x in manifest.get("evidence_records", [])
+               if isinstance(x, Mapping) and x.get("record_id")}
+    sources = {str(x.get("source_id")): x for x in manifest.get("sources", [])
+               if isinstance(x, Mapping) and x.get("source_id")}
+    validated = {}
+    for parameter, actual in (("home_lambda", native_config.home_lambda),
+                              ("away_lambda", native_config.away_lambda)):
+        matches = [x for x in lineage if isinstance(x, Mapping)
+                   and x.get("engine") == "native_score_core"
+                   and x.get("parameter") == parameter]
+        if len(matches) != 1:
+            raise NativeRunError(f"native_score_core:{parameter} requires exactly one lineage record")
+        row = matches[0]
+        value = row.get("value")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            raise NativeRunError(f"native_score_core:{parameter} lineage value must be finite numeric")
+        if not math.isclose(float(value), float(actual), rel_tol=1e-10, abs_tol=1e-12):
+            raise NativeRunError(f"native_score_core:{parameter} lineage value does not equal the consumed RunConfig input")
+        if row.get("status") not in {"REAL", "VERIFIED_DERIVED", "ESTIMATED_VALID"}:
+            raise NativeRunError(f"native_score_core:{parameter} UNKNOWN/unvalidated input is not consumable")
+        if not str(row.get("method", "")).strip() or not str(row.get("unit", "")).strip():
+            raise NativeRunError(f"native_score_core:{parameter} INPUT/METHOD/UNIT lineage is incomplete")
+        record_ids = row.get("evidence_record_ids")
+        source_ids = row.get("source_ids")
+        if not isinstance(record_ids, list) or not record_ids or not set(record_ids).issubset(records):
+            raise NativeRunError(f"native_score_core:{parameter} evidence record lineage is unresolved")
+        if not isinstance(source_ids, list) or not source_ids or not set(source_ids).issubset(sources):
+            raise NativeRunError(f"native_score_core:{parameter} source lineage is unresolved")
+        record_source_ids = {str(records[rid].get("source_id")) for rid in record_ids}
+        if not record_source_ids.issubset(set(source_ids)):
+            raise NativeRunError(f"native_score_core:{parameter} evidence records and source IDs disagree")
+        if row.get("status") == "ESTIMATED_VALID":
+            uncertainty = row.get("uncertainty")
+            sample_size = row.get("sample_size")
+            if (isinstance(uncertainty, bool) or not isinstance(uncertainty, (int, float))
+                    or not math.isfinite(float(uncertainty)) or float(uncertainty) < 0
+                    or isinstance(sample_size, bool) or not isinstance(sample_size, int) or sample_size < 1):
+                raise NativeRunError(f"native_score_core:{parameter} estimate requires sample_size and numeric uncertainty")
+        validated[parameter] = {
+            "value": float(value), "status": row["status"], "method": row["method"],
+            "unit": row["unit"], "evidence_record_ids": sorted(record_ids),
+            "source_ids": sorted(source_ids),
+        }
+    return validated
+
+
 def execute_four_engines_for_run(
     *,
     run_label: str,
@@ -77,6 +130,7 @@ def execute_four_engines_for_run(
     pathway_signals: Sequence[PathwaySignal],
     event_model: EventModel,
     stateful_config: MatchConfig,
+    numeric_parameter_lineage: Sequence[Mapping[str, Any]],
 ) -> dict:
     """Execute all four numerical engines locally for exactly one independent run.
 
@@ -94,6 +148,7 @@ def execute_four_engines_for_run(
         raise NativeRunError(f"evidence gate blocked {run_label}: {exc}") from exc
 
     fixture = evidence_manifest["fixture"]
+    native_lineage_qc = _validate_native_lambda_lineage(evidence_manifest, native_config, numeric_parameter_lineage)
     kickoff = fixture["kickoff_utc"]
     if not isinstance(native_config, RunConfig) or not isinstance(pathway_config, RunConfig):
         raise NativeRunError("native and pathway inputs must be typed RunConfig instances")
@@ -170,6 +225,7 @@ def execute_four_engines_for_run(
         "execution_mode": "IN_PROCESS_NO_RENDER_NO_REMOTE_SIMULATION_SERVER",
         "fixture": dict(fixture),
         "evidence_qc": evidence_qc,
+        "native_parameter_lineage_qc": native_lineage_qc,
         "engine_names": list(ENGINE_NAMES),
         "engines": {
             "native_score_core": {
