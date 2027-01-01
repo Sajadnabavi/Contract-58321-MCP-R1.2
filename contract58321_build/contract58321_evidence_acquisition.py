@@ -16,6 +16,7 @@ from typing import Any, Mapping
 import httpx
 
 from contract58321_evidence_brain import build_evidence_brain, WINDOWS
+from contract58321_recovery import recover_feature_until_valid
 from contract58321_openligadb import fetch_league_matches, normalize_goal_events, resolve_team_names, team_form
 
 
@@ -473,6 +474,17 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
             })
             goal_source_id = f"openligadb:{league}:{season}:match:{mid}:goal-sequence"
             goal_hash = _hash(row.get("goal_events", []))
+            goal_recovery = recover_feature_until_valid(
+                feature="goal_events",
+                acquisition_routes=[("OpenLigaDB", "api.openligadb.de", lambda: {
+                    "value": goal_feed["events"], "provider": "OpenLigaDB",
+                    "source_id": goal_source_id, "origin_id": "api.openligadb.de",
+                    "retrieved_at_utc": snapshot["retrieved_at_utc"],
+                    "payload_sha256": goal_hash,
+                })],
+                validator=lambda value: goal_feed["complete"] is True and isinstance(value, list),
+                max_rounds=1, minimum_valid_sources=2, sleeper=lambda _: None,
+            )
             matches.append({
                 "match_id": mid, "match_utc": row["date"],
                 "team_id": str(team_for_key[key]), "opponent_id": str(row["opponent_id"]),
@@ -483,6 +495,14 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "minutes": None, "team_stats": {}, "opponent_stats": {},
                 "events": None, "events_complete": False,
                 "goal_events": goal_feed["events"], "goal_sequence_complete": goal_feed["complete"],
+                "goal_sequence_recovery": {
+                    "status": goal_recovery.status, "release_to_engine": goal_recovery.release_to_engine,
+                    "valid_source_ids": list(goal_recovery.valid_source_ids),
+                    "attempts": [{"provider": x.provider, "origin_id": x.origin_id,
+                                  "status": x.status, "detail": x.detail,
+                                  "source_id": x.source_id, "payload_sha256": x.payload_sha256}
+                                 for x in goal_recovery.attempts],
+                },
                 "goal_events_source_id": goal_source_id, "goal_events_sha256": goal_hash,
                 "lineups": None, "player_stats": None,
                 "detail_status": {"statistics": "UNKNOWN_NOT_IN_OPENLIGADB",
