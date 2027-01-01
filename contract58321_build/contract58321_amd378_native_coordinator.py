@@ -81,6 +81,16 @@ def compile_amd377_inputs(bundle,run_name,home_team_id,away_team_id,minimum_samp
             value=param.get("value")
             if value is not None and param.get("status") in {"REAL","DIRECT_VERIFIED","VERIFIED_DERIVED"}:
                 inputs[f"{side}_{name}"]=_num(value,f"{side}_{name}")
+    # AMD387: attach only validated goal-sequence-derived numeric features.
+    # Full dual-provider provenance remains in bundle.payload and is frozen by AMD379.
+    try:
+        from contract58321_amd387_goal_evidence_bridge import attach_to_typed_inputs
+    except ImportError as exc:
+        raise CoordinatorError("AMD387 goal-evidence bridge is not importable beside AMD378") from exc
+    goal_report=bundle.payload.get("amd387_goal_evidence", {})
+    if not isinstance(goal_report, Mapping):
+        raise CoordinatorError("AMD387 evidence payload must be a mapping; UNKNOWN is not a substitute")
+    inputs=attach_to_typed_inputs(inputs, goal_report, minimum_matches=20)
     return inputs
 
 class NativeDualRunCoordinator:
@@ -103,6 +113,23 @@ class NativeDualRunCoordinator:
                 outs[name]={"status":"BLOCKED_ENGINE_NOT_REGISTERED","required_inputs":list(spec.get("required_inputs",())) if isinstance(spec,Mapping) else [],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
                 continue
             req=set(spec.get("required_inputs",()))
+            # When validated AMD387 features exist, every engine must explicitly
+            # declare which of them it consumes. Otherwise the engine is not
+            # allowed to claim a calibrated vector on an unconsumed evidence set.
+            amd387_available={k for k,v in inputs.items()
+                              if k.startswith("amd387_") and k != "amd387_goal_evidence_sample_size"
+                              and isinstance(v,(int,float)) and not isinstance(v,bool)
+                              and math.isfinite(float(v))}
+            if amd387_available:
+                declared=set(spec.get("amd387_required_inputs",()))
+                if not declared or not declared.issubset(amd387_available):
+                    message=f"{run}/{name}: validated AMD387 features not declared for numeric consumption: {sorted(amd387_available-declared)}"
+                    if self.execution_policy=="strict": raise CoordinatorError(message)
+                    outs[name]={"status":"BLOCKED_AMD387_NOT_CONSUMED","required_inputs":sorted(req),
+                                "missing_inputs":sorted(amd387_available-declared),
+                                "consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
+                    continue
+                req |= declared
             if not req:
                 if self.execution_policy=="strict": raise CoordinatorError(f"{run}/{name}: required input schema empty")
                 outs[name]={"status":"BLOCKED_EMPTY_INPUT_SCHEMA","required_inputs":[],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
@@ -134,7 +161,15 @@ class NativeDualRunCoordinator:
             except Exception as exc:
                 if self.execution_policy=="strict": raise
                 outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"error_type":type(exc).__name__,"error":str(exc)}
-        return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,"acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),"typed_inputs":dict(inputs),"engines":outs}
+        goal_report=b.payload.get("amd387_goal_evidence", {})
+        validated_goal_rows=goal_report.get("validated_goal_evidence", []) if isinstance(goal_report,Mapping) else []
+        goal_lineage=sorted({line.get("source_id") for row in validated_goal_rows
+                             for line in row.get("provider_lineage", [])
+                             if isinstance(line,Mapping) and line.get("source_id")})
+        return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,
+                "acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),
+                "typed_inputs":dict(inputs),"evidence_lineage":{"amd387_goal_source_ids":goal_lineage,
+                "amd387_goal_evidence_count":len(validated_goal_rows)},"engines":outs}
     def execute(self):
         b1=self.acquire("Run1"); _validate_bundle(b1,"Run1"); r1=self._engines(b1,"Run1")
         boundary=freeze_run1(
