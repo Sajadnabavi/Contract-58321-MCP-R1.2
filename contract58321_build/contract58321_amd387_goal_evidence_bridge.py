@@ -2,7 +2,8 @@
 from __future__ import annotations
 from hashlib import sha256
 import json
-from typing import Any, Mapping, Sequence\nfrom datetime import datetime
+from typing import Any, Mapping, Sequence
+from datetime import datetime
 from contract58321_goal_crosscheck import crosscheck_goal_sequences, GoalCrosscheckError
 
 class GoalEvidenceBridgeError(ValueError):
