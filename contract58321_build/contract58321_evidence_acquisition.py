@@ -561,7 +561,14 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "goal_sequence_recovery": {
                     "status": "REAL_VALID_CROSSCHECKED" if crosschecked else goal_recovery.status,
                     "release_to_engine": bool(crosschecked),
-                    "valid_source_ids": list(goal_recovery.valid_source_ids),
+                    "valid_source_ids": list(dict.fromkeys(
+                        list(goal_recovery.valid_source_ids) +
+                        (list(goal_crosscheck.get("source_ids", [])) if crosschecked else [])
+                    )),
+                    "crosscheck_status": goal_crosscheck.get("status"),
+                    "crosscheck_source_ledger_ids": [
+                        item.get("source_id") for item in goal_crosscheck.get("source_ledger", [])
+                    ],
                     "attempts": [{"provider": x.provider, "origin_id": x.origin_id,
                                   "status": x.status, "detail": x.detail,
                                   "source_id": x.source_id, "payload_sha256": x.payload_sha256}
