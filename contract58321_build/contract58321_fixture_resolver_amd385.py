@@ -172,6 +172,8 @@ def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
     result = crosscheck_goal_sequences(primary, secondary, minute_tolerance=goal_minute_tolerance)
     return {**result, "fixture_resolution": resolution,
             "primary_provider_retrieved_at_utc": primary["retrieved_at_utc"],
+            "primary_payload_hash_kind": primary["payload_hash_kind"],
             "secondary_provider_retrieved_at_utc": secondary["retrieved_at_utc"],
+            "secondary_payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256",
             "events_complete": False,
             "scope": "GOAL_SEQUENCE_ONLY; other event classes remain UNKNOWN"}
