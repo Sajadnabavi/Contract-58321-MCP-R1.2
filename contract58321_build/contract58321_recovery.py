@@ -5,7 +5,7 @@ It does not pretend to browse or authenticate sources itself. Every attempt is l
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import Callable, Any, Sequence
+from typing import Callable, Any, Sequence, Mapping
 
 @dataclass(frozen=True)
 class RecoveryAttempt:
@@ -153,7 +153,10 @@ def recover_feature_until_valid(*, feature: str,
                 if envelope["provider"] != provider or envelope["origin_id"] != origin_id:
                     attempts.append(FeatureRecoveryAttempt(feature, provider, origin_id, round_no, "IDENTITY_MISMATCH", "provider/origin differs from registered route"))
                     continue
-                source_id, digest = str(envelope["source_id"]), str(envelope["payload_sha256"])
+                source_id, digest = str(envelope["source_id"]).strip(), str(envelope["payload_sha256"]).lower()
+                if not source_id or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                    attempts.append(FeatureRecoveryAttempt(feature, provider, origin_id, round_no, "INVALID_PROVENANCE", "source_id must be non-empty and payload_sha256 must be 64 hexadecimal characters", source_id or None, digest or None))
+                    continue
                 if source_id in {sid for _, sid in valid.values()}:
                     attempts.append(FeatureRecoveryAttempt(feature, provider, origin_id, round_no, "DUPLICATE_SOURCE", "source_id already consumed", source_id, digest))
                     continue
@@ -205,9 +208,9 @@ def recover_feature_matrix(*, feature_routes: Mapping[str, Sequence[tuple[str, s
                            minimum_valid_sources: int = 2,
                            sleeper: Callable[[float], None] | None = None) -> dict[str, FeatureRecoveryResult]:
     """Run independent recovery per feature; one feature failure never stops others."""
-    if not isinstance(feature_routes, dict) or not feature_routes:
+    if not isinstance(feature_routes, Mapping) or not feature_routes:
         raise RecoveryContractError("feature_routes must be a non-empty mapping")
-    if set(feature_routes) != set(validators):
+    if not isinstance(validators, Mapping) or set(feature_routes) != set(validators):
         raise RecoveryContractError("every feature requires exactly one validator")
     results = {}
     for feature, routes in feature_routes.items():
