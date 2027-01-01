@@ -153,16 +153,21 @@ def parse_openligadb(payload: Any) -> list[dict[str, Any]]:
         final = [r for r in results if isinstance(r, Mapping) and r.get("ResultTypeID") == 2]
         if not final:
             final = [r for r in results if isinstance(r, Mapping) and r.get("ResultTypeID") == 1]
-        if not final:
+        # A not-yet-finished fixture is still useful as a schedule record, but
+        # it must carry null scores. A finished match without a final result is
+        # malformed and is omitted rather than assigned a fabricated score.
+        is_finished = m.get("MatchIsFinished") is True
+        if not final and is_finished:
             continue
-        score = final[-1]
+        score = final[-1] if final else None
         t1, t2 = m.get("Team1") or {}, m.get("Team2") or {}
         result.append({
             "match_id": m.get("MatchID"),
             "date": m.get("MatchDateTimeUTC"),
             "home_team_id": t1.get("TeamId"), "away_team_id": t2.get("TeamId"),
-            "home_goals": score.get("PointsTeam1"), "away_goals": score.get("PointsTeam2"),
-            "status": "FINISHED" if m.get("MatchIsFinished") is True else "SCHEDULED",
+            "home_goals": score.get("PointsTeam1") if score else None,
+            "away_goals": score.get("PointsTeam2") if score else None,
+            "status": "FINISHED" if is_finished else "SCHEDULED",
         })
     return result
 
