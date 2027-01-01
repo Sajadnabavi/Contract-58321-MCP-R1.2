@@ -121,3 +121,11 @@ def test_openligadb_adapter_does_not_infer_unfinished_scores():
     mapped = parse_openligadb(raw)
     assert mapped[0]["status"] == "SCHEDULED"
     assert mapped[0]["home_goals"] is None
+
+
+def test_default_poisson_draw_sum_expands_until_tail_bound_is_met():
+    out = poisson_score_matrix(2.8, 2.4)
+    assert out["adaptive_cutoff"] is True
+    assert out["omitted_tail_mass"] <= 1e-12
+    assert out["draw_probability_interval_due_to_tail"][1] - out["draw_probability_interval_due_to_tail"][0] <= 1e-12
+    assert len(out["draw_scorelines"]) == out["max_goals_per_team"] + 1
