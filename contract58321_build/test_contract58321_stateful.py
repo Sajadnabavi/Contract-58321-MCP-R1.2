@@ -1,9 +1,18 @@
 import unittest
 from contract58321_stateful import *
 
+STATE_EFFECTS = {"home_leading": (0.0, 0.0), "home_trailing": (0.0, 0.0), "level": (0.0, 0.0)}
+STATE_SOURCES = {"home_leading": "synthetic-test-state", "home_trailing": "synthetic-test-state", "level": "synthetic-test-state"}
+
 class StatefulTests(unittest.TestCase):
+    def test_missing_state_effects_and_provenance_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "silent zero defaults"):
+            MatchConfig(1.2, 1.0).validate()
+        with self.assertRaisesRegex(ValueError, "source_id"):
+            MatchConfig(1.2, 1.0, state_effects=STATE_EFFECTS).validate()
+
     def test_deterministic_reproducibility(self):
-        c=MatchConfig(1.3,1.1,seed=77,simulations=2000)
+        c=MatchConfig(state_effects=STATE_EFFECTS, state_effects_source_ids=STATE_SOURCES, 1.3,1.1,seed=77,simulations=2000)
         self.assertEqual(run_stateful_mc(c),run_stateful_mc(c))
     def test_effect_must_have_provenance(self):
         with self.assertRaises(ValueError):
