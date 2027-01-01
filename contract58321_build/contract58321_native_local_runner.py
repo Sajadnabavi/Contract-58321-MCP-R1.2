@@ -33,8 +33,20 @@ class NativeRunError(ValueError):
     """Raised when a run cannot be safely executed inside this process."""
 
 
+def _canonical_value(value: Any) -> Any:
+    if is_dataclass(value):
+        return _canonical_value(asdict(value))
+    if isinstance(value, float) and not math.isfinite(value):
+        return {"__nonfinite_float__": "NAN" if math.isnan(value) else ("POS_INF" if value > 0 else "NEG_INF")}
+    if isinstance(value, Mapping):
+        return {str(k): _canonical_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_canonical_value(v) for v in value]
+    return value
+
+
 def _digest(value: Any) -> str:
-    raw = json.dumps(value, sort_keys=True, separators=(",", ":"),
+    raw = json.dumps(_canonical_value(value), sort_keys=True, separators=(",", ":"),
                      ensure_ascii=False, allow_nan=False, default=str).encode("utf-8")
     return sha256(raw).hexdigest()
 
