@@ -83,6 +83,7 @@ def _amd386_named_prediction_goal_crosscheck(snapshot: dict[str, Any],
         from contract58321_evidence_acquisition import _crosscheck_openligadb_history_match
         outcomes = []
         ledger = []
+        envelope_pairs = []
         for match in selected.values():
             outcome = _crosscheck_openligadb_history_match(
                 raw_match=match, snapshot=snapshot, api_key=api_key,
@@ -93,12 +94,21 @@ def _amd386_named_prediction_goal_crosscheck(snapshot: dict[str, Any],
                              "release_to_engine": bool(outcome.get("release_to_engine", False)),
                              "fixture_resolution": outcome.get("fixture_resolution")})
             ledger.extend(outcome.get("source_ledger", []))
+            pair = outcome.get("amd387_envelope_pair")
+            if isinstance(pair, dict) and pair.get("status") == "REAL_VALID_CROSSCHECKED":
+                envelope_pairs.append((pair["primary"], pair["secondary"]))
         passed = sum(1 for item in outcomes if item["status"] == "REAL_VALID_CROSSCHECKED")
+        # AMD387 builds its typed evidence from the original provider envelopes.
+        # A diagnostic count or source ledger cannot substitute for those payloads.
+        from contract58321_amd387_goal_evidence_bridge import bridge_fixture_pairs
+        bridge_report = bridge_fixture_pairs(envelope_pairs)
         return {
             "status": "REAL_CROSSCHECKS_COMPLETED" if passed == len(outcomes) else "PARTIAL_OR_FAILED_CROSSCHECKS",
             "attempted_match_count": len(outcomes), "crosschecked_match_count": passed,
             "match_results": outcomes, "release_to_engine": False,
-            "forecast_effect": "NONE_DIAGNOSTIC_ONLY_UNTIL_ENGINE_CONSUMER_IS_VALIDATED",
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY_UNTIL_ALL_FOUR_ENGINES_CONSUME_VALIDATED_FEATURES",
+            "amd387_goal_evidence": bridge_report,
+            "validated_goal_evidence_count": bridge_report.get("accepted_count", 0),
             "events_complete": False, "source_ledger": ledger,
             "scope": "GOAL_SEQUENCE_ONLY; other event classes remain UNKNOWN",
         }
