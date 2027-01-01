@@ -1,0 +1,17 @@
+{
+  "provider": "OpenLigaDB",
+  "source_url": "https://api.openligadb.de/getmatchdata/bl2/2027",
+  "retrieved_at_utc": "2027-01-01T07:27:05.018652+00:00",
+  "license": "ODbL",
+  "auth": "NONE",
+  "season": 2027,
+  "league_shortcut": "bl2",
+  "match_count": 0,
+  "matches": [],
+  "limitations": [
+    "Community-maintained coverage; verify competition completeness and result quality",
+    "No guarantee of lineups, player minutes, injuries, xG, coach or tactical-event data",
+    "Retrieval timestamp is not an exact stadium T-10 snapshot",
+    "Do not infer missing scores or player-level facts"
+  ]
+}
