@@ -14,6 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, HTMLResponse, Response
 
 from contract58321_engine import execute_integrated_engines
+from contract58321_native_local_runner import execute_four_engines_for_run
 from contract58321_evidence import EvidenceGateError
 from contract58321_native import RunConfig
 from contract58321_pathways import PathwaySignal
@@ -24,6 +25,7 @@ from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_evidence_acquisition import acquire_professional_evidence
+from contract58321_evidence_acquisition import acquire_professional_evidence_run
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
@@ -47,7 +49,7 @@ from contract58321_forecast_archive import (
     durability_probe as archive_durability_probe,
 )
 
-APP_VERSION = "58321-MCP-0.4.3"
+APP_VERSION = "58321-MCP-0.4.4"
 MAX_MCP_BODY_BYTES = 2 * 1024 * 1024
 app = FastAPI(title="Contract 58321 MCP Bridge", version=APP_VERSION)
 
@@ -554,6 +556,35 @@ TOOLS=[
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
+ { "name":"contract58321_acquire_independent_run",
+   "description":"AMD337 native provider adapter: acquire exactly one run's two five-match windows. RUN1 fetches both teams' all-venue histories; RUN2L fetches fresh home-only history for the home team and away-only history for the away team. Call RUN1, complete freeze and postmortem, then invoke RUN2L. This tool never acquires both runs in one request and never claims engine execution or prediction release.",
+   "inputSchema":{"type":"object","properties":{
+     "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
+     "fixture":{"type":"object","properties":{
+       "fixture_id":{"type":"string"},
+       "kickoff_utc":{"type":"string"},
+       "home_team_id":{"type":"integer","minimum":1},
+       "away_team_id":{"type":"integer","minimum":1},
+       "home_team_name":{"type":"string","minLength":1},
+       "away_team_name":{"type":"string","minLength":1},
+       "league_shortcut":{"type":"string","minLength":1},
+       "season":{"type":"integer","minimum":2000}
+     },"required":["kickoff_utc"],"additionalProperties":False},
+     "season":{"type":"integer","minimum":2000},
+     "timeout_seconds":{"type":"number","minimum":1,"maximum":60}
+   },"required":["run_label","fixture"],"additionalProperties":False}},
+ { "name":"contract58321_execute_native_run",
+   "description":"AMD375 native in-process numerical execution for one independently acquired run. Executes all four typed engines locally (no Render or remote simulation server), validates only the supplied RUN1 or RUN2L evidence scope, checks source lineage and returns four separate 1/X/2 vectors. Diagnostic/run artifact only: it does not fuse eight vectors, choose a final prediction or bypass the sequential Run1-freeze-postmortem-Run2L coordinator.",
+   "inputSchema":{"type":"object","properties":{
+     "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
+     "evidence_manifest":{"type":"object"},
+     "native_config":{"type":"object"},
+     "pathway_config":{"type":"object"},
+     "pathway_signals":{"type":"array","items":{"type":"object"}},
+     "event_model":{"type":"object"},
+     "stateful_config":{"type":"object"},
+     "numeric_parameter_lineage":{"type":"array","minItems":2,"items":{"type":"object"}}
+   },"required":["run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config","numeric_parameter_lineage"],"additionalProperties":False}},
  { "name":"contract58321_acquire_professional_evidence",
    "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, automatically derived Run1/Run2-L tactical and Run2-L behavioral diagnostics, explicit UNKNOWNs, and an isolated AMD283 recovery path if the professional acquisition misses its four-window target. Does not execute the four forecast engines, calibrate coefficients or release predictions.",
    "inputSchema":{"type":"object","properties":{
@@ -619,7 +650,9 @@ def _health():
             "football_data_token":"CONFIGURED" if os.getenv("FOOTBALL_DATA_TOKEN") else "MISSING",
             "t_minus_10_capture":"VALIDATOR_ONLY; AUTOMATED_EXACT_STADIUM_LOCAL_CAPTURE_NOT_IMPLEMENTED",
             "amd288_draw_state_engine_bridge":"REGISTERED; DUAL_RUN; EXACT_MATCH_SOURCE_AND_EVIDENCE_RECORD_LINEAGE; BOTH_CHRONOLOGICAL_REGISTRIES_REQUIRED; NO_RELEASE_AUTHORIZATION",
-            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED; NOT_NUMERICALLY_BOUND_TO_FORECAST_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; AUTO_DIAGNOSTIC_ON_ACQUIRED_RUN2L_WINDOWS; DESCRIPTIVE_ONLY_NOT_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"AUTOMATICALLY_INVOKED_AFTER_EVIDENCE_ACQUISITION; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_NUMERIC_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
+            "four_engine_feature_builder":"RESULTS_ONLY_FEATURE_BUILDER_AVAILABLE; ACQUIRED_RUN1_RUN2L_TACTICAL_AND_RUN2L_BEHAVIOR_DIAGNOSTICS_AUTO_EXECUTED; NOT_NUMERICALLY_BOUND_TO_FORECAST_ENGINE_INPUTS","run2l_behavior_engine":"ISOLATED_ANALYZER_ONLY; AUTO_DIAGNOSTIC_ON_ACQUIRED_RUN2L_WINDOWS; DESCRIPTIVE_ONLY_NOT_BOUND_TO_PRODUCTION_FOUR_ENGINE_EXECUTION","dual_run_tactical_builder":"AUTOMATICALLY_INVOKED_AFTER_EVIDENCE_ACQUISITION; BOTH_RUNS_SUPPORTED; DESCRIPTIVE_FEATURES_ONLY_PENDING_CHRONOLOGICAL_CALIBRATION_AND_NUMERIC_CONSUMPTION","amd263_dual_run_orchestrator":"ANALYST_PACKAGE_VALIDATION_AND_FOUR_ENGINE_EXECUTION_TOOL_REGISTERED; SOURCE_TO_FIXTURE_DISCOVERY_AND_MULTI_PROVIDER_ACQUISITION_ADDED; AUTOMATED_SOURCE_TO_FOUR_ENGINE_ORCHESTRATION_NOT_IMPLEMENTED",
+            "amd375_native_run_execution":"REGISTERED; FOUR_TYPED_ENGINES_EXECUTE_IN_PROCESS_PER_RUN; NO_REMOTE_SIMULATION_SERVER; RUN1_RUN2L_SCOPE_VALIDATION; EIGHT_VECTOR_ASSEMBLY_AVAILABLE; FULL_SEQUENTIAL_COORDINATOR_AND_AUTOMATIC_TYPED_FEATURE_BUILDER_NOT_YET_CONNECTED",
+            "amd337_independent_acquisition":"REGISTERED; ONE_RUN_PER_INVOCATION; RUN1_ONLY_THEN_FREEZE_POSTMORTEM_THEN_RUN2L; ACQUISITION_ONLY_NO_FORECAST_RELEASE","production_prediction_route":"AMD257_RESULTS_ONLY; FOUR_ENGINE_REAL_FIXTURE_ACCEPTANCE_NOT_PASSED","raw_to_parameter_lineage":"PROVIDER_RESPONSE_SHA256_CAPTURED_FOR_SUCCESSFUL_MULTI_PROVIDER_RESPONSES; ENGINE_PARAMETER_FEATURE_DERIVATION_AND_CONSUMPTION_NOT_QUALIFIED","provider_response_integrity":"SUCCESSFUL_API_FOOTBALL_PITCHAPI_AND_STATSBOMB_RESPONSES_SHA256_HASHED; NONEMPTY_ERRORS_ENVELOPES_REJECTED_EVEN_ON_HTTP_200",
             "history_recovery_order":"INDEPENDENT_API_FOOTBALL_WINDOWS_THEN_OPENLIGADB_IF_EXPLICIT_SHORTCUT_THEN_OPEN_MATCHDAY_FINAL_IF_EXPLICIT_REGISTERED_LEAGUE_CODE_OR_FOLDER; NO_FUZZY_COMPETITION_MATCHING",
             "history_reconstruction_fallback":"AMD284_IMPLEMENTED_AMD285_ORDERED_AS_FINAL_RESULTS_ONLY_STAGE; NOT_BOUND_TO_FOUR_ENGINES",
             "professional_evidence_brain":"AMD293_294_ACQUISITION_PLUS_AMD297_299_AUTOMATIC_TACTICAL_DIAGNOSTICS_AND_AMD283_ISOLATED_LAST_RESORT_RECOVERY; FOUR_WINDOWS; NO_WINDOW_BLENDING; FOUR_ENGINE_NUMERIC_CONSUMPTION_NOT_YET_QUALIFIED","deployment":"NOT_PROVEN_BY_LOCAL_HEALTH","amd303_xg_training":"TRAINER_AND_RUNTIME_REGISTRY_APPLIER_REGISTERED; REAL_PROVIDER_HISTORICAL_DATA_NOT_AUTOMATICALLY_ACQUIRED; LIVE_ROUTE_CONSUMPTION_NOT_ENABLED",
@@ -687,6 +720,24 @@ async def mcp(request: Request):
                 payload=archive_settle_forecast(args["forecast_id"],args["home_goals"],args["away_goals"])
             elif name=="contract58321_archive_durability_probe":
                 payload=archive_durability_probe()
+            elif name=="contract58321_acquire_independent_run":
+                payload=acquire_professional_evidence_run(
+                    fixture=args["fixture"],
+                    run_label=args["run_label"],
+                    season=args.get("season"),
+                    timeout_seconds=float(args.get("timeout_seconds",20)),
+                )
+            elif name=="contract58321_execute_native_run":
+                payload=execute_four_engines_for_run(
+                    run_label=args["run_label"],
+                    evidence_manifest=args["evidence_manifest"],
+                    native_config=_run_config(args["native_config"]),
+                    pathway_config=_run_config(args["pathway_config"]),
+                    pathway_signals=[_pathway_signal(x) for x in args["pathway_signals"]],
+                    event_model=_event_model(args["event_model"]),
+                    stateful_config=_match_config(args["stateful_config"]),
+                    numeric_parameter_lineage=args["numeric_parameter_lineage"],
+                )
             elif name=="contract58321_execute_match":
                 raise ValueError("Forecast execution is locked: direct caller-supplied engine payloads bypass the required native sequential acquisition, freeze, postmortem, and independent Run2-L lifecycle.")
             elif name=="contract58321_discover_and_acquire_match":
