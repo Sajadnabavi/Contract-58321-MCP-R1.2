@@ -450,14 +450,9 @@ def _crosscheck_openligadb_history_match(*, raw_match: Mapping[str, Any], snapsh
         return {"status": "CROSSCHECK_FAILED_CLOSED", "release_to_engine": False,
                 "events_complete": False, "reason_code": type(exc).__name__, "source_ledger": []}
 
+    # The OpenLigaDB primary row is already present in the enclosing acquisition ledger.
+    # Add only the independently fetched API-Football lookup and event-feed records here.
     ledger = []
-    if result.get("primary_source_id") and result.get("primary_payload_sha256"):
-        ledger.append({"source_id": result["primary_source_id"], "provider": "OpenLigaDB",
-                       "origin_id": "api.openligadb.de", "feature": "goal_events",
-                       "retrieved_at_utc": result.get("primary_provider_retrieved_at_utc"),
-                       "payload_sha256": result["primary_payload_sha256"],
-                       "payload_hash_kind": result.get("primary_payload_hash_kind"),
-                       "status": "PRIMARY_GOAL_SEQUENCE"})
     resolution = result.get("fixture_resolution") or {}
     if resolution.get("lookup_payload_sha256"):
         ledger.append({"source_id": f"api-football:fixture-lookup:openligadb-match:{match.get('match_id')}",
@@ -540,6 +535,9 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 max_rounds=1, minimum_valid_sources=2, sleeper=lambda _: None,
             )
             raw_match = raw_match_by_id.get(mid)
+            if raw_match is not None:
+                raw_match = dict(raw_match)
+                raw_match["goal_events_source_id"] = goal_source_id
             if raw_match is None:
                 goal_crosscheck = {"status": "NOT_RUN_RAW_OPENLIGADB_MATCH_NOT_FOUND",
                                    "release_to_engine": False, "events_complete": False,
