@@ -48,20 +48,32 @@ def _manifest(count=4):
     }
 
 
-def test_one_to_four_real_matches_are_partial_and_optional_fields_stay_unknown():
-    result = validate_match_evidence(_manifest(count=3))
-    assert result["status"] == "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE"
+def test_each_required_window_rejects_one_to_four_matches_independently():
+    import pytest
+    for window in (
+        "home_team_all_venue", "away_team_all_venue",
+        "home_team_home", "away_team_away",
+    ):
+        for count in range(1, 5):
+            manifest = _manifest(count=5)
+            manifest["recent_matches"][window] = manifest["recent_matches"][window][:count]
+            with pytest.raises(EvidenceGateError, match=f"{window}: requires at least five"):
+                validate_match_evidence(manifest)
+
+
+def test_five_match_windows_pass_sample_gate_and_optional_fields_stay_unknown():
+    result = validate_match_evidence(_manifest(count=5))
+    assert result["status"] == "EVIDENCE_METADATA_GATE_PASSED"
     assert result["sample_quality"]["actual_counts"] == {
-        "run1_home_all_venue": 3, "run1_away_all_venue": 3,
-        "run2l_home_home": 3, "run2l_away_away": 3,
+        "run1_home_all_venue": 5, "run1_away_all_venue": 5,
+        "run2l_home_home": 5, "run2l_away_away": 5,
     }
-    assert result["sample_quality"]["status"] == "PARTIAL_LOW_SAMPLE_ELEVATED_UNCERTAINTY"
+    assert result["sample_quality"]["status"] == "TARGET_MET"
     assert "lineups_availability" in result["missing_optional_fields"]
     assert "coach_tactics" in result["missing_optional_fields"]
     assert result["optional_missing_policy"].startswith("UNKNOWN_NOT_ZERO")
 
-
 def test_zero_match_window_is_rejected_not_padded():
     manifest = _manifest(count=0)
-    with __import__("pytest").raises(EvidenceGateError, match="zero verified matches"):
+    with __import__("pytest").raises(EvidenceGateError, match="at least five independently verified matches"):
         validate_match_evidence(manifest)

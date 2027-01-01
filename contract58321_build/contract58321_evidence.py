@@ -120,9 +120,12 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     samples = manifest.get("recent_matches") or {}
 
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
-        if not isinstance(entries, list) or not entries:
+        if not isinstance(entries, list) or len(entries) < 5:
+            actual = len(entries) if isinstance(entries, list) else 0
             raise EvidenceGateError(
-                f"{name}: zero verified matches; keep this window UNKNOWN and do not fabricate a forecast input"
+                f"{name}: requires at least five independently verified matches; "
+                f"received {actual}. Window is BLOCKED/UNKNOWN; do not pad, "
+                "reuse another run's sample, or release a Contract-qualified forecast"
             )
         ids, dates = [], []
         for index, entry in enumerate(entries):
@@ -147,9 +150,9 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if dates != sorted(dates, reverse=True):
             raise EvidenceGateError(f"{name}: records must be ordered newest-first")
 
-    # Five is the target for each window. One to four real records are
-    # permitted only as PARTIAL evidence with elevated uncertainty; zero
-    # records remain UNKNOWN and fail closed. Run2-L is venue-specific.
+    # Five verified records are mandatory in every independent window.
+    # Insufficient windows fail closed; no padding or cross-run reuse is allowed.
+    # Run2-L remains venue-specific and must be independently acquired.
     validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
     validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
     validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")

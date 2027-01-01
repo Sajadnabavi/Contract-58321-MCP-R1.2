@@ -11,6 +11,7 @@ import json
 import math
 import os
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,8 +30,10 @@ from contract58321_strength_context import reconcile_strength_context
 
 
 def _rate(goals: list[int]) -> dict[str, Any]:
-    if not goals:
-        raise ValueError("no verified match records are available for this rate")
+    if len(goals) < 5:
+        raise ValueError(
+            f"AMD370 blocked rate estimation: at least five verified matches are required; received {len(goals)}"
+        )
     # Gamma-Poisson shrinkage: Gamma(shape=0.5, rate=0.5), prior mean 1 goal/match.
     # Posterior mean = (observed goals + 0.5) / (matches + 0.5).
     n = len(goals)
@@ -131,16 +134,18 @@ def _fetch_football_data_independently(run_id: str, team_id: int, kickoff_utc: s
                                        token: str | None, ledger: list[dict[str, Any]],
                                        attempts: int = 3) -> dict[str, Any] | None:
     """Retry each run/team acquisition independently; preserve errors and no cross-run reuse."""
+    acquisition_id = uuid.uuid4().hex
     for attempt in range(1, attempts + 1):
         try:
             value = fetch_team_matches(team_id, kickoff_utc, token=token)
             ledger.append({"run_id": run_id, "team_id": team_id, "attempt": attempt,
                            "route": "football-data.org_team_matches", "status": "SUCCEEDED",
-                           "source": value.get("source")})
+                           "acquisition_id": acquisition_id, "source": value.get("source")})
             return value
         except Exception as exc:
             ledger.append({"run_id": run_id, "team_id": team_id, "attempt": attempt,
                            "route": "football-data.org_team_matches", "status": "FAILED",
+                           "acquisition_id": acquisition_id,
                            "error_type": type(exc).__name__, "reason": str(exc)[:300]})
             if attempt < attempts:
                 # Honor provider Retry-After when supplied; otherwise use bounded backoff.
@@ -166,12 +171,14 @@ def _acquire_independent_openligadb_snapshot(
     prefer_cached_only: bool = False,
 ) -> dict[str, Any] | None:
     """Attempt a fresh source request per run/team; isolate failure and revalidate cache."""
+    acquisition_id = uuid.uuid4().hex
     if prefer_cached_only:
         if fallback_snapshot is None or not _eligible_snapshot(fallback_snapshot, cutoff_epoch):
             raise ProviderError(f"{run_id} caller-supplied snapshot is absent or fails T-10 eligibility")
         route_ledger.append({"run_id": run_id, "team_id": team_id,
             "route": "caller_supplied_snapshot_revalidation",
             "status": "VERIFIED_INPUT_NOT_INDEPENDENT_LIVE_CAPTURE",
+            "acquisition_id": acquisition_id,
             "retrieved_at_utc": fallback_snapshot["retrieved_at_utc"]})
         return dict(fallback_snapshot)
     try:
@@ -181,11 +188,13 @@ def _acquire_independent_openligadb_snapshot(
             raise ProviderError("fresh capture is invalid, timezone-naive, or later than T-10")
         route_ledger.append({"run_id": run_id, "team_id": team_id,
             "route": "OpenLigaDB_fresh_independent_request", "status": "SUCCEEDED",
+            "acquisition_id": acquisition_id,
             "retrieved_at_utc": candidate["retrieved_at_utc"]})
         return candidate
     except Exception as exc:
         route_ledger.append({"run_id": run_id, "team_id": team_id,
             "route": "OpenLigaDB_fresh_independent_request", "status": "FAILED",
+            "acquisition_id": acquisition_id,
             "error_type": type(exc).__name__, "reason": str(exc)[:300]})
     if fallback_snapshot is not None and _eligible_snapshot(fallback_snapshot, cutoff_epoch):
         # Shared immutable source data is permitted only as an explicitly degraded,
@@ -199,6 +208,41 @@ def _acquire_independent_openligadb_snapshot(
         "route": "all_run_local_acquisition_routes_exhausted",
         "status": "UNRESOLVED_NO_ELIGIBLE_EVIDENCE"})
     return None
+
+def _amd370_independence_audit(provider: str, ledger: list[dict[str, Any]],
+                                home_team_id: int, away_team_id: int) -> dict[str, Any]:
+    """Require four successful, distinct run/team acquisition chains; cache reuse is never independence."""
+    expected = {
+        ("RUN1", int(home_team_id)), ("RUN1", int(away_team_id)),
+        ("RUN2L", int(home_team_id)), ("RUN2L", int(away_team_id)),
+    }
+    route = ("OpenLigaDB_fresh_independent_request" if provider == "openligadb"
+             else "football-data.org_team_matches")
+    candidates = [x for x in ledger if x.get("route") == route and x.get("status") == "SUCCEEDED"]
+    keys = [(x.get("run_id"), x.get("team_id")) for x in candidates]
+    acquisition_ids = [x.get("acquisition_id") for x in candidates]
+    passed = (len(candidates) == 4 and set(keys) == expected and len(set(keys)) == 4
+              and all(isinstance(x, str) and x for x in acquisition_ids)
+              and len(set(acquisition_ids)) == 4)
+    return {
+        "status": "FOUR_INDEPENDENT_ACQUISITIONS_VERIFIED" if passed else "BLOCKED_INDEPENDENCE_NOT_PROVEN",
+        "successful_run_team_pairs": sorted([list(x) for x in keys]),
+        "distinct_acquisition_ids": len(set(acquisition_ids)),
+        "required_distinct_acquisition_ids": 4,
+        "shared_snapshot_or_cache_reuse_allowed_for_release": False,
+    }
+
+
+def _amd370_five_match_window_audit(h1: list, a1: list, h2: list, a2: list) -> dict[str, Any]:
+    counts = {
+        "run1_home_all_venue": len(h1), "run1_away_all_venue": len(a1),
+        "run2l_home_home": len(h2), "run2l_away_away": len(a2),
+    }
+    passed = all(count >= 5 for count in counts.values())
+    return {"status": "FOUR_WINDOWS_AT_LEAST_FIVE" if passed else "BLOCKED_INSUFFICIENT_WINDOW",
+            "minimum_per_window": 5, "actual_counts": counts,
+            "padding": False, "cross_run_reuse": False}
+
 
 def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                  token: str | None = None, mc_samples: int = 1_000_000,
@@ -388,6 +432,16 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         t10_capture_status = "NOT_CAPTURED_PARTIAL_PRE_T10"
     else:
         raise ValueError("provider must be 'openligadb' or 'football-data'")
+    independence_audit = _amd370_independence_audit(
+        provider, amd290_route_ledger, home_team_id, away_team_id)
+    if independence_audit["status"] != "FOUR_INDEPENDENT_ACQUISITIONS_VERIFIED":
+        blocked = _unresolved_acquisition_result(
+            home_team_id=home_team_id, away_team_id=away_team_id,
+            kickoff_utc=kickoff.isoformat(), provider=provider,
+            reason="AMD370 blocked execution: four distinct successful Run1/Run2-L team acquisitions were not proven; shared snapshot/cache fallback cannot qualify.",
+            route_ledger=amd290_route_ledger)
+        blocked["amd370_independence_audit"] = independence_audit
+        return blocked
     # Normal provider acquisition has completed. Only now invoke AMD277's
     # last-resort reconstruction when the directly acquired current windows
     # cannot meet the five-match evidence target.
@@ -461,8 +515,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
             if amd277_reconstruction.get("status") == "EXECUTED_HISTORICAL_RECONSTRUCTION":
                 rebuilt = amd277_reconstruction
                 # Independent copies/windows: Run1 all-venue and Run2-L venue-only.
-                h1 = rebuilt["run1"]["home"][:10] or h1
-                a1 = rebuilt["run1"]["away"][:10] or a1
+                h1 = rebuilt["run1"]["home"][:5] or h1
+                a1 = rebuilt["run1"]["away"][:5] or a1
                 h2 = rebuilt["run2l"]["home_home"][:5] or h2
                 a2 = rebuilt["run2l"]["away_away"][:5] or a2
         else:
@@ -472,6 +526,25 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                 "direct_window_counts": {"run1_home": len(h1), "run1_away": len(a1),
                                          "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
             }
+
+    # A single shared multi-season reconstruction bundle may help diagnostics,
+    # but it cannot prove a separately reacquired Run2-L evidence window. Keep
+    # those rows visible in the audit and fail closed before rate estimation.
+    if amd277_reconstruction.get("status") == "EXECUTED_HISTORICAL_RECONSTRUCTION":
+        blocked = _unresolved_acquisition_result(
+            home_team_id=home_team_id, away_team_id=away_team_id,
+            kickoff_utc=kickoff.isoformat(), provider=provider,
+            reason=("AMD370 blocked forecast computation: one shared historical reconstruction bundle "
+                    "was used to complete windows; a separate Run2-L acquisition of its own five-match "
+                    "venue-specific sample has not been proven."),
+            route_ledger=amd290_route_ledger)
+        blocked["amd277_historical_reconstruction"] = amd277_reconstruction
+        blocked["amd370_independence_audit"] = {
+            **independence_audit,
+            "status": "BLOCKED_SHARED_HISTORICAL_RECONSTRUCTION",
+            "historical_reconstruction_is_independent_run2l_acquisition": False,
+        }
+        return blocked
 
     if retrieved is None and provider == "openligadb" and historical_snapshots:
         eligible_retrievals = []
@@ -485,12 +558,17 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         if eligible_retrievals:
             retrieved = max(eligible_retrievals)
 
-    if not all((h1, a1, h2, a2)):
-        return _unresolved_acquisition_result(
+    window_audit = _amd370_five_match_window_audit(h1, a1, h2, a2)
+    if window_audit["status"] != "FOUR_WINDOWS_AT_LEAST_FIVE":
+        blocked = _unresolved_acquisition_result(
             home_team_id=home_team_id, away_team_id=away_team_id,
             kickoff_utc=kickoff.isoformat(), provider=provider,
-            reason="historical reconstruction completed but one or more independent five-match windows remain empty; rates and forecasts are not computed",
+            reason=("AMD370 blocked all rate/probability computation: each independent window "
+                    f"requires at least five verified matches; actual={window_audit['actual_counts']}"),
             route_ledger=amd290_route_ledger)
+        blocked["amd370_sample_window_audit"] = window_audit
+        blocked["amd370_independence_audit"] = independence_audit
+        return blocked
 
     # Historical coefficient training is a separate calibration task, not
     # fixture-window reconstruction. It runs only after direct fixture windows
@@ -675,6 +753,8 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
         "samples": {"run1_home_recent": h1, "run1_away_recent": a1,
                     "run2l_home_home": h2, "run2l_away_away": a2},
         "amd277_historical_reconstruction": amd277_reconstruction,
+        "amd370_independence_audit": independence_audit,
+        "amd370_sample_window_audit": window_audit,
         "amd290_connection_resilience": {
             "status": ("ALL_FOUR_LIVE_ACQUISITIONS_SUCCEEDED"
                        if len(amd290_route_ledger) == 4
@@ -878,7 +958,7 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
     result = run_pipeline(
         resolved["home_team"]["id"], resolved["away_team"]["id"], kickoff_utc,
         mc_samples=mc_samples, provider="openligadb", league_shortcut=league_shortcut,
-        season=season, snapshot_override=snapshot,
+        season=season, snapshot_override=None,
         historical_training_fetch=True,
         allow_partial_non_t10=allow_partial_non_t10)
     result["fixture"]["home_team_name"] = resolved["home_team"]["name"]

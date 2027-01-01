@@ -38,12 +38,9 @@ class HistoricalReconstructionTests(unittest.TestCase):
                             for x in out["run2l"]["home_home"]))
         self.assertTrue(out["consumed_match_ids"])
 
-    def test_low_sample_is_consumable_and_explicitly_flagged(self):
-        rate = _rate([2, 1])
-        self.assertEqual(rate["sample_size"], 2)
-        self.assertFalse(rate["sample_target_met"])
-        self.assertIsNotNone(rate["low_sample_warning"])
-        self.assertGreater(rate["posterior_variance"], 0)
+    def test_low_sample_is_blocked_at_the_rate_consumer(self):
+        with self.assertRaisesRegex(ValueError, "AMD370 blocked"):
+            _rate([2, 1])
 
     def test_empty_goal_sample_remains_unknown_not_zero(self):
         with self.assertRaises(ValueError):

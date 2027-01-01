@@ -53,14 +53,14 @@ def test_thirty_sequential_fixtures_keep_run_windows_independent():
     snapshot = _snapshot(now)
     outputs = []
 
-    with patch.object(pipeline, "train_both",
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "train_both",
                       side_effect=pipeline.TrainingError("synthetic load test: no calibration registry")):
         for index in range(30):
             result = pipeline.run_pipeline(
                 1000 + index, 2000 + index, kickoff,
                 mc_samples=1000, provider="openligadb",
                 league_shortcut="TST", season=2026,
-                snapshot_override=snapshot,
             )
             outputs.append(result)
 

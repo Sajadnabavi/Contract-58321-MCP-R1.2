@@ -43,21 +43,18 @@ def test_expected_goals_combines_attack_and_concession():
     assert got["attack_component"]["sample_size"] == 5
 
 
-def test_rate_accepts_four_verified_matches_with_explicit_uncertainty():
-    got = _rate([1, 0, 1, 2])
-    assert got["status"] == "ESTIMATED"
-    assert got["sample_size"] == 4
-    assert got["minimum_sample_target"] == 5
-    assert got["sample_target_met"] is False
-    assert got["low_sample_warning"]
-    assert got["posterior_variance"] > 0
+def test_rate_rejects_one_to_four_matches_at_the_consumer_boundary():
+    import pytest
+    for count in range(5):
+        with pytest.raises(ValueError, match="AMD370 blocked"):
+            _rate([1] * count)
 
 
 def test_rate_rejects_empty_sample_instead_of_fabricating_zero():
     try:
         _rate([])
     except ValueError as exc:
-        assert "no verified match records" in str(exc)
+        assert "AMD370 blocked" in str(exc)
     else:
         raise AssertionError("an empty evidence sample must remain UNKNOWN/error")
 
@@ -235,7 +232,7 @@ def test_empty_kickoff_is_normalized_to_fixture_auto_resolution():
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         got = pipeline.run_pipeline_by_names("Home FC", "Away FC", "bl1", 2026,
                                              kickoff_utc="", mc_samples=100)
-    assert direct_fetch.call_count == 1  # name resolution snapshot is passed into the isolated run
+    assert direct_fetch.call_count == 6  # name resolution + pipeline snapshot + four fresh run/team acquisitions
     historical_fetch.assert_called_once()
     assert got["amd277_historical_reconstruction"]["status"] == "NOT_REQUIRED_DIRECT_WINDOWS_SUFFICIENT"
     assert got["fixture"]["match_id"] == 901
@@ -287,7 +284,8 @@ def test_historical_calibration_fetch_runs_after_direct_samples_and_does_not_rep
     fake_mc = {"counts": {"1": 40, "X": 30, "2": 30}, "attempted": 100,
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
-    with patch.object(pipeline, "fetch_historical_league_seasons", side_effect=fetch_history), \
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "fetch_historical_league_seasons", side_effect=fetch_history), \
          patch.object(pipeline, "team_form", side_effect=lambda snap, tid, ko: form(tid, "home" if tid == 10 else "away")), \
          patch.object(pipeline, "normalize_openligadb_matches", return_value=[]), \
          patch.object(pipeline, "build_training_rows", return_value={"RUN1": [], "RUN2L": []}), \
@@ -298,7 +296,7 @@ def test_historical_calibration_fetch_runs_after_direct_samples_and_does_not_rep
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         result = pipeline.run_pipeline(
             10, 20, kickoff, mc_samples=100, provider="openligadb",
-            league_shortcut="bl1", season=2026, snapshot_override=snapshot,
+            league_shortcut="bl1", season=2026,
             historical_training_fetch=True,
         )
 
