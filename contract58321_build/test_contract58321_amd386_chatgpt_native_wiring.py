@@ -51,7 +51,8 @@ def test_amd386_runs_amd384_385_and_emits_secondary_source_ledger_rows(monkeypat
     assert got["release_to_engine"] is True
     assert got["events_complete"] is False
     assert len(got["source_ledger"]) == 2
-    assert {row["provider"] for row in got["source_ledger"]} == {"OpenLigaDB", "API-Football"}
+    assert {row["provider"] for row in got["source_ledger"]} == {"API-Football"}
+    assert {row["feature"] for row in got["source_ledger"]} == {"fixture_identity", "goal_events"}
     assert calls[0]["openligadb_match"]["retrieved_at_utc"] == "2027-01-02T10:00:00+00:00"
 
 
