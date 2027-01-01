@@ -106,3 +106,11 @@ def test_native_lambdas_reject_lineage_value_not_equal_to_consumed_input():
     ]
     with pytest.raises(NativeRunError, match="does not equal"):
         _validate_native_lambda_lineage(manifest, RunConfig(1.4, 0.9), lineage)
+
+
+def test_amd371_refuses_reused_cross_run_random_streams():
+    run1 = _artifact("RUN1", "a" * 64, "b" * 64)
+    run2l = _artifact("RUN2L", "c" * 64, "d" * 64)
+    run2l["run_random_seeds"]["native_score_core"] = run1["run_random_seeds"]["native_score_core"]
+    with pytest.raises(NativeRunError, match="independent random seeds"):
+        assemble_eight_vector_input(run1, run2l)
