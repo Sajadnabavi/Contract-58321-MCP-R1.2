@@ -582,8 +582,9 @@ TOOLS=[
      "pathway_config":{"type":"object"},
      "pathway_signals":{"type":"array","items":{"type":"object"}},
      "event_model":{"type":"object"},
-     "stateful_config":{"type":"object"}
-   },"required":["run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config"],"additionalProperties":False}},
+     "stateful_config":{"type":"object"},
+     "numeric_parameter_lineage":{"type":"array","minItems":2,"items":{"type":"object"}}
+   },"required":["run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config","numeric_parameter_lineage"],"additionalProperties":False}},
  { "name":"contract58321_acquire_professional_evidence",
    "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, automatically derived Run1/Run2-L tactical and Run2-L behavioral diagnostics, explicit UNKNOWNs, and an isolated AMD283 recovery path if the professional acquisition misses its four-window target. Does not execute the four forecast engines, calibrate coefficients or release predictions.",
    "inputSchema":{"type":"object","properties":{
@@ -735,6 +736,7 @@ async def mcp(request: Request):
                     pathway_signals=[_pathway_signal(x) for x in args["pathway_signals"]],
                     event_model=_event_model(args["event_model"]),
                     stateful_config=_match_config(args["stateful_config"]),
+                    numeric_parameter_lineage=args["numeric_parameter_lineage"],
                 )
             elif name=="contract58321_execute_match":
                 raise ValueError("Forecast execution is locked: direct caller-supplied engine payloads bypass the required native sequential acquisition, freeze, postmortem, and independent Run2-L lifecycle.")
