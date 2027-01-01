@@ -434,6 +434,9 @@ def _crosscheck_openligadb_history_match(*, raw_match: Mapping[str, Any], snapsh
     if not api_key:
         return {"status": "NOT_RUN_API_FOOTBALL_CREDENTIAL_UNAVAILABLE",
                 "release_to_engine": False, "events_complete": False, "source_ledger": []}
+    if snapshot.get("source_url") == "MULTI_SEASON_HISTORICAL_RESOLUTION":
+        return {"status": "NOT_RUN_MULTI_SEASON_PROVENANCE_NOT_MATCH_SPECIFIC",
+                "release_to_engine": False, "events_complete": False, "source_ledger": []}
     match = dict(raw_match)
     retrieved_at = snapshot.get("retrieved_at_utc")
     if not isinstance(retrieved_at, str) or not retrieved_at.strip():
@@ -445,7 +448,11 @@ def _crosscheck_openligadb_history_match(*, raw_match: Mapping[str, Any], snapsh
             result = crosscheck_openligadb_match(
                 client, api_base_url=api_base_url, api_key=api_key,
                 openligadb_match=match,
-                snapshot_payload_sha256=snapshot.get("payload_sha256"),
+                snapshot_payload_sha256=(
+                    snapshot.get("payload_sha256")
+                    if snapshot.get("payload_hash_kind") == "RAW_HTTP_RESPONSE_SHA256"
+                    else None
+                ),
             )
     except Exception as exc:
         return {"status": "CROSSCHECK_FAILED_CLOSED", "release_to_engine": False,
