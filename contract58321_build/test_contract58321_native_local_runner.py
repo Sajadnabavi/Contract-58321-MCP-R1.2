@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from contract58321_amd371_fusion import collect_eight_vectors\nfrom contract58321_native_local_runner import (
+from contract58321_amd371_fusion import collect_eight_vectors
+from contract58321_native import RunConfig\nfrom contract58321_native_local_runner import (
     ENGINE_NAMES,
     NativeRunError,
     _vector,
+    _validate_native_lambda_lineage,
     assemble_eight_vector_input,
 )
 
@@ -59,3 +61,39 @@ def test_amd371_refuses_reused_evidence_manifest():
     run2l = _artifact("RUN2L", "c" * 64, "b" * 64)
     with pytest.raises(NativeRunError, match="manifests are identical"):
         assemble_eight_vector_input(run1, run2l)
+
+
+def test_native_lambdas_require_exact_real_numeric_lineage():
+    digest = "a" * 64
+    manifest = {
+        "sources": [{"source_id": "src-1", "payload_sha256": digest}],
+        "evidence_records": [{"record_id": "ev-1", "source_id": "src-1"}],
+    }
+    lineage = [
+        {"engine": "native_score_core", "parameter": "home_lambda", "value": 1.4,
+         "status": "VERIFIED_DERIVED", "method": "five_match_goal_rate",
+         "unit": "goals_per_90", "evidence_record_ids": ["ev-1"], "source_ids": ["src-1"]},
+        {"engine": "native_score_core", "parameter": "away_lambda", "value": 0.9,
+         "status": "REAL", "method": "provider_verified_rate",
+         "unit": "goals_per_90", "evidence_record_ids": ["ev-1"], "source_ids": ["src-1"]},
+    ]
+    qc = _validate_native_lambda_lineage(manifest, RunConfig(1.4, 0.9), lineage)
+    assert qc["home_lambda"]["value"] == 1.4
+    assert qc["away_lambda"]["value"] == 0.9
+
+
+def test_native_lambdas_reject_lineage_value_not_equal_to_consumed_input():
+    manifest = {
+        "sources": [{"source_id": "src-1", "payload_sha256": "a" * 64}],
+        "evidence_records": [{"record_id": "ev-1", "source_id": "src-1"}],
+    }
+    lineage = [
+        {"engine": "native_score_core", "parameter": "home_lambda", "value": 2.4,
+         "status": "REAL", "method": "provider", "unit": "goals_per_90",
+         "evidence_record_ids": ["ev-1"], "source_ids": ["src-1"]},
+        {"engine": "native_score_core", "parameter": "away_lambda", "value": 0.9,
+         "status": "REAL", "method": "provider", "unit": "goals_per_90",
+         "evidence_record_ids": ["ev-1"], "source_ids": ["src-1"]},
+    ]
+    with pytest.raises(NativeRunError, match="does not equal"):
+        _validate_native_lambda_lineage(manifest, RunConfig(1.4, 0.9), lineage)
