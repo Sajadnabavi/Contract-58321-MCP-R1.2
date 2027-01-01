@@ -81,6 +81,22 @@ def compile_amd377_inputs(bundle,run_name,home_team_id,away_team_id,minimum_samp
             value=param.get("value")
             if value is not None and param.get("status") in {"REAL","DIRECT_VERIFIED","VERIFIED_DERIVED"}:
                 inputs[f"{side}_{name}"]=_num(value,f"{side}_{name}")
+    # AMD387: attach only validated goal-sequence-derived numeric features.
+    # Full dual-provider provenance remains in bundle.payload and is frozen by AMD379.
+    try:
+        from contract58321_amd387_goal_evidence_bridge import attach_to_typed_inputs
+    except ImportError as exc:
+        raise CoordinatorError("AMD387 goal-evidence bridge is not importable beside AMD378") from exc
+    goal_report=bundle.payload.get("amd387_goal_evidence")
+    if goal_report is None:
+        named_audit=bundle.payload.get("amd386_goal_sequence_crosscheck", {})
+        goal_report=(named_audit.get("amd387_goal_evidence")
+                     if isinstance(named_audit, Mapping) else None)
+    if goal_report is None:
+        goal_report={"status":"UNKNOWN_NO_AMD387_ENVELOPES","validated_goal_evidence":[]}
+    if not isinstance(goal_report, Mapping):
+        raise CoordinatorError("AMD387 evidence payload must be a mapping; malformed evidence is not a default")
+    inputs=attach_to_typed_inputs(inputs, goal_report, minimum_matches=20)
     return inputs
 
 class NativeDualRunCoordinator:
@@ -103,6 +119,31 @@ class NativeDualRunCoordinator:
                 outs[name]={"status":"BLOCKED_ENGINE_NOT_REGISTERED","required_inputs":list(spec.get("required_inputs",())) if isinstance(spec,Mapping) else [],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
                 continue
             req=set(spec.get("required_inputs",()))
+            goal_report=b.payload.get("amd387_goal_evidence")
+            if goal_report is None:
+                named_audit=b.payload.get("amd386_goal_sequence_crosscheck", {})
+                goal_report=(named_audit.get("amd387_goal_evidence")
+                             if isinstance(named_audit, Mapping) else None)
+            amd387_source_ids=list(inputs.get("amd387_goal_source_ids", []))
+            if not isinstance(amd387_source_ids, list) or any(not isinstance(x, str) or not x for x in amd387_source_ids):
+                raise CoordinatorError(f"{run}: AMD387 validated source lineage is malformed")
+            # When validated AMD387 features exist, every engine must explicitly
+            # declare which of them it consumes. Otherwise the engine is not
+            # allowed to claim a calibrated vector on an unconsumed evidence set.
+            amd387_available={k for k,v in inputs.items()
+                              if k.startswith("amd387_") and k != "amd387_goal_evidence_sample_size"
+                              and isinstance(v,(int,float)) and not isinstance(v,bool)
+                              and math.isfinite(float(v))}
+            if amd387_available:
+                declared=set(spec.get("amd387_required_inputs",()))
+                if not declared or not declared.issubset(amd387_available):
+                    message=f"{run}/{name}: validated AMD387 features not declared for numeric consumption: {sorted(amd387_available-declared)}"
+                    if self.execution_policy=="strict": raise CoordinatorError(message)
+                    outs[name]={"status":"BLOCKED_AMD387_NOT_CONSUMED","required_inputs":sorted(req),
+                                "missing_inputs":sorted(amd387_available-declared),
+                                "consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
+                    continue
+                req |= declared
             if not req:
                 if self.execution_policy=="strict": raise CoordinatorError(f"{run}/{name}: required input schema empty")
                 outs[name]={"status":"BLOCKED_EMPTY_INPUT_SCHEMA","required_inputs":[],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
@@ -130,11 +171,29 @@ class NativeDualRunCoordinator:
                 continue
             try:
                 probs=_vector(r,name,run,req,inputs)
-                outs[name]={"probabilities":probs,"consumed_input_keys":sorted(r["consumed_input_keys"]),"lineage":dict(r["lineage"]),"status":"CALIBRATED","required_inputs":sorted(req),"missing_inputs":[]}
+                engine_lineage=dict(r["lineage"])
+                consumed=set(r["consumed_input_keys"])
+                consumed_amd387={k for k in req if k.startswith("amd387_")}
+                if consumed_amd387 and not set(amd387_source_ids).issubset(set(engine_lineage.get("source_ids", []))):
+                    raise CoordinatorError(f"{run}/{name}: AMD387 provider lineage missing from engine output")
+                outs[name]={"probabilities":probs,"consumed_input_keys":sorted(consumed),"lineage":engine_lineage,"status":"CALIBRATED","required_inputs":sorted(req),"missing_inputs":[]}
             except Exception as exc:
                 if self.execution_policy=="strict": raise
                 outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"error_type":type(exc).__name__,"error":str(exc)}
-        return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,"acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),"typed_inputs":dict(inputs),"engines":outs}
+        goal_report=b.payload.get("amd387_goal_evidence")
+        if goal_report is None:
+            named_audit=b.payload.get("amd386_goal_sequence_crosscheck", {})
+            goal_report=(named_audit.get("amd387_goal_evidence")
+                         if isinstance(named_audit, Mapping) else None)
+        validated_goal_rows=(goal_report.get("validated_goal_evidence", [])
+                             if isinstance(goal_report, Mapping) else [])
+        goal_lineage=sorted({line.get("source_id") for row in validated_goal_rows
+                             for line in row.get("provider_lineage", [])
+                             if isinstance(line,Mapping) and line.get("source_id")})
+        return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,
+                "acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),
+                "typed_inputs":dict(inputs),"evidence_lineage":{"amd387_goal_source_ids":goal_lineage,
+                "amd387_goal_evidence_count":len(validated_goal_rows)},"engines":outs}
     def execute(self):
         b1=self.acquire("Run1"); _validate_bundle(b1,"Run1"); r1=self._engines(b1,"Run1")
         boundary=freeze_run1(
@@ -163,11 +222,49 @@ class NativeDualRunCoordinator:
         vec=list(r1vec.values())+list(r2vec.values())
         complete=len(r1vec)==4 and len(r2vec)==4
         if complete:
-            fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
+            # AMD340 requires the chronological holdout calibration artifact.
+            # An equal-weight mean is diagnostic only and is never a substitute.
             m1={k:sum(v[k] for v in r1vec.values())/4 for k in OUTCOMES}
             m2={k:sum(v[k] for v in r2vec.values())/4 for k in OUTCOMES}
-            gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES); gate=gap<=.02+1e-12
-            fusion={"status":"EIGHT_CALIBRATED_VECTORS_AVAILABLE","method":"equal_weight_mean_of_eight_engine_vectors","vector_count":8,"probabilities":fused,"run1_mean":m1,"run2l_mean":m2,"max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate}
+            gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES)
+            gate=gap<=.02+1e-12
+            cal1=b1.payload.get("amd340_calibration")
+            cal2=b2.payload.get("amd340_calibration")
+            if not isinstance(cal1,Mapping) or not isinstance(cal2,Mapping) or _digest(cal1)!=_digest(cal2):
+                fusion={"status":"BLOCKED_CHRONOLOGICAL_CALIBRATION_MISSING_OR_MISMATCH",
+                        "method":"NO_UNCALIBRATED_OR_EQUAL_WEIGHT_FUSION","vector_count":8,
+                        "probabilities":None,"run1_mean":m1,"run2l_mean":m2,
+                        "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":False}
+                gate=False
+            else:
+                engine_map={"native_score_core":"score_core",
+                            "scoring_conceding_pathways":"pathway",
+                            "event_player_coach_bench_runtime":"event_player_coach_bench",
+                            "stateful_tactical_mc":"stateful_monte_carlo"}
+                vectors={}
+                for target,source in engine_map.items():
+                    vectors[f"{target}:run1"]=r1vec[source]
+                    vectors[f"{target}:run2l"]=r2vec[source]
+                try:
+                    from contract58321_amd371_fusion import fuse_eight_vectors
+                    calibrated=fuse_eight_vectors(vectors,dict(cal1))
+                    raw=calibrated["probabilities"]
+                    fused={"1":raw["p1"],"X":raw["px"],"2":raw["p2"]}
+                    fusion={"status":calibrated["status"] if gate else "BLOCKED_RUN1_RUN2L_DISAGREEMENT",
+                            "method":"AMD340_CHRONOLOGICAL_EIGHT_VECTOR_CALIBRATION",
+                            "vector_count":8,"probabilities":fused,"run1_mean":m1,"run2l_mean":m2,
+                            "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate,
+                            "calibration_id":calibrated["calibration_id"],
+                            "holdout_matches":calibrated["holdout_matches"],
+                            "fusion_input_sha256":calibrated["fusion_input_sha256"],
+                            "double_chance":calibrated["double_chance"]}
+                except Exception as exc:
+                    fusion={"status":"BLOCKED_CALIBRATION_OR_FUSION_VALIDATION",
+                            "method":"NO_PARTIAL_FUSION","vector_count":8,"probabilities":None,
+                            "run1_mean":m1,"run2l_mean":m2,
+                            "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":False,
+                            "error_type":type(exc).__name__,"error":str(exc)}
+                    gate=False
         else:
             gap=None; gate=False
             fusion={"status":"BLOCKED_INCOMPLETE_CALIBRATED_VECTOR_SET","method":"NO_PARTIAL_FUSION","vector_count":len(vec),"required_vector_count":8,"run1_calibrated_vectors":len(r1vec),"run2l_calibrated_vectors":len(r2vec),"probabilities":None,"missing_run1_engines":[n for n in ENGINE_NAMES if n not in r1vec],"missing_run2l_engines":[n for n in ENGINE_NAMES if n not in r2vec],"two_pp_gate_passed":False}
