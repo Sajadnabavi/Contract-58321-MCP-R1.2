@@ -78,15 +78,24 @@ def fuse_eight_vectors(vectors, calibration):
         clean[key] = float(value)
     if abs(sum(clean.values()) - 1.0) > 1e-8:
         raise FusionGateError("eight calibration weights must sum to one")
-    if set(vectors) != expected:
+    if not isinstance(vectors, dict) or set(vectors) != expected:
         raise FusionGateError("fusion input must contain exactly the eight required vectors")
-    pooled = {cls: sum(clean[key] * vectors[key][cls] for key in expected) for cls in CLASSES}
+    # Validate again at the public fusion boundary. Callers may bypass the
+    # collector, so malformed mass, NaN, bools and negative values must fail here.
+    validated_vectors = {
+        key: _vector(vectors[key], key)
+        for key in sorted(expected)
+    }
+    pooled = {
+        cls: sum(clean[key] * validated_vectors[key][cls] for key in expected)
+        for cls in CLASSES
+    }
     total = sum(pooled.values())
     if not math.isfinite(total) or total <= 0:
         raise FusionGateError("fused probability mass is invalid")
     pooled = {k: v / total for k, v in pooled.items()}
     fingerprint = hashlib.sha256(json.dumps(
-        {"calibration": calibration, "vectors": vectors},
+        {"calibration": calibration, "vectors": validated_vectors},
         sort_keys=True, separators=(",", ":"), allow_nan=False
     ).encode()).hexdigest()
     return {
