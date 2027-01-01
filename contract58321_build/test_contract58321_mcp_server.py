@@ -104,6 +104,9 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertIn('anyOf', matchday_tool['inputSchema'])
         self.assertIn('contract58321_analyze_run2l_behavior', [x['name'] for x in r.json()['result']['tools']])
         self.assertIn('contract58321_build_dual_run_tactical_features', [x['name'] for x in r.json()['result']['tools']])
+        direct = next(x for x in r.json()['result']['tools'] if x['name'] == 'contract58321_execute_match')
+        self.assertIn('fusion_calibration', direct['inputSchema']['properties'])
+        self.assertNotIn('fusion_calibration', direct['inputSchema']['required'])
     def test_open_matchday_tool_resolves_league_code_alias(self):
         with patch("contract58321_mcp_server.acquire_open_matchday_features",
                    return_value={"status": "EXECUTED_PARTIAL_LOW_SAMPLE"}) as acquire:
