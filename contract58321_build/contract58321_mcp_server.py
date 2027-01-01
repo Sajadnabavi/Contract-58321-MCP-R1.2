@@ -14,6 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, HTMLResponse, Response
 
 from contract58321_engine import execute_integrated_engines
+from contract58321_native_local_runner import execute_four_engines_for_run
 from contract58321_evidence import EvidenceGateError
 from contract58321_native import RunConfig
 from contract58321_pathways import PathwaySignal
@@ -554,6 +555,17 @@ TOOLS=[
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
+ { "name":"contract58321_execute_native_run",
+   "description":"AMD375 native in-process numerical execution for one independently acquired run. Executes all four typed engines locally (no Render or remote simulation server), validates only the supplied RUN1 or RUN2L evidence scope, checks source lineage and returns four separate 1/X/2 vectors. Diagnostic/run artifact only: it does not fuse eight vectors, choose a final prediction or bypass the sequential Run1-freeze-postmortem-Run2L coordinator.",
+   "inputSchema":{"type":"object","properties":{
+     "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
+     "evidence_manifest":{"type":"object"},
+     "native_config":{"type":"object"},
+     "pathway_config":{"type":"object"},
+     "pathway_signals":{"type":"array","items":{"type":"object"}},
+     "event_model":{"type":"object"},
+     "stateful_config":{"type":"object"}
+   },"required":["run_label","evidence_manifest","native_config","pathway_config","pathway_signals","event_model","stateful_config"],"additionalProperties":False}},
  { "name":"contract58321_acquire_professional_evidence",
    "description":"AMD294 professional evidence brain: independently acquire four Run1/Run2-L recent-history windows, enrich up to five matches per window with API-Football statistics/events/lineups/player minutes when configured, and use two fresh OpenLigaDB results-only snapshots as a free fallback. Returns provenance hashes, player/lineup/coach diagnostics, automatically derived Run1/Run2-L tactical and Run2-L behavioral diagnostics, explicit UNKNOWNs, and an isolated AMD283 recovery path if the professional acquisition misses its four-window target. Does not execute the four forecast engines, calibrate coefficients or release predictions.",
    "inputSchema":{"type":"object","properties":{
