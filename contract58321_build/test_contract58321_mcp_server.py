@@ -4,6 +4,42 @@ from fastapi.testclient import TestClient
 from contract58321_mcp_server import app, _health, execute_tool, _history_windows_target_met, _build_acquired_tactical_diagnostics, _attach_acquired_evidence_diagnostics, _safe_professional_acquisition, _safe_multi_provider_acquisition
 
 class MCPBridgeTests(unittest.TestCase):
+    def test_execute_tool_forwards_fusion_calibration_to_engine_boundary(self):
+        calibration = {"calibration_id": "fixture-calibration"}
+        fake = object()
+        with patch("contract58321_mcp_server._run_config", return_value=fake), \
+             patch("contract58321_mcp_server._pathway_signal", return_value=fake), \
+             patch("contract58321_mcp_server._event_model", return_value=fake), \
+             patch("contract58321_mcp_server._match_config", return_value=fake), \
+             patch("contract58321_mcp_server._validate_input_bindings"), \
+             patch("contract58321_mcp_server._validate_model_source_links"), \
+             patch("contract58321_mcp_server.execute_integrated_engines", return_value={"status": "TEST_ONLY"}) as engine:
+            args = {
+                "evidence_manifest": {},
+                "native_run1": {}, "native_run2l": {},
+                "pathway_run1": {}, "pathway_run1_signals": [{}],
+                "pathway_run2l": {}, "pathway_run2l_signals": [{}],
+                "event_run1": {}, "event_run2l": {},
+                "stateful_run1": {}, "stateful_run2l": {},
+                "fusion_calibration": calibration,
+            }
+            self.assertEqual(execute_tool(args), {"status": "TEST_ONLY"})
+            self.assertIs(engine.call_args.kwargs["fusion_calibration"], calibration)
+
+    def test_execute_tool_rejects_unknown_fields_even_with_optional_calibration(self):
+        args = {
+            "evidence_manifest": {},
+            "native_run1": {}, "native_run2l": {},
+            "pathway_run1": {}, "pathway_run1_signals": [],
+            "pathway_run2l": {}, "pathway_run2l_signals": [],
+            "event_run1": {}, "event_run2l": {},
+            "stateful_run1": {}, "stateful_run2l": {},
+            "fusion_calibration": {},
+            "unexpected": True,
+        }
+        with self.assertRaisesRegex(ValueError, "optional fields"):
+            execute_tool(args)
+
     def setUp(self):
         self.old_token=os.environ.get("CONTRACT58321_MCP_BEARER_TOKEN")
         os.environ["CONTRACT58321_MCP_BEARER_TOKEN"]="test-secret-token-that-is-at-least-32-bytes-long"
