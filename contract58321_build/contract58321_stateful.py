@@ -52,7 +52,7 @@ class MatchConfig:
     # Keys: home_leading, home_trailing, level; values (home_delta, away_delta).
     state_effects: Mapping[str, Tuple[float, float]] | None = None
     # Provenance is mandatory for each score-state effect; numeric zero is not an implicit prior.
-    state_effects_source_ids: Mapping[str, str] | None = None
+    state_effects_source_ids: Mapping[str, Tuple[str, ...]] | None = None
 
     def validate(self):
         if not (isfinite(self.home_lambda90) and self.home_lambda90 > 0 and isfinite(self.away_lambda90) and self.away_lambda90 > 0):
@@ -76,8 +76,9 @@ class MatchConfig:
             pair = self.state_effects[k]
             if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and isfinite(x) for x in pair):
                 raise ValueError(f"{k}: state effects must be explicit finite HOME/AWAY pairs")
-            if not isinstance(self.state_effects_source_ids[k], str) or not self.state_effects_source_ids[k].strip():
-                raise ValueError(f"{k}: state effect source_id is mandatory")
+            source_ids = self.state_effects_source_ids[k]
+            if not isinstance(source_ids, (tuple, list)) or not source_ids or any(not isinstance(x, str) or not x.strip() for x in source_ids):
+                raise ValueError(f"{k}: one or more state effect source_ids are mandatory")
 
 
 def _base_effects(cfg: MatchConfig):
@@ -170,7 +171,7 @@ def run_stateful_mc(cfg: MatchConfig) -> dict:
             "state_path_rates": {k:v/cfg.simulations for k,v in state_counts.items()},
             "consumed_state_effects": {k: {"home_log_rate_effect": cfg.state_effects[k][0],
                 "away_log_rate_effect": cfg.state_effects[k][1],
-                "source_id": cfg.state_effects_source_ids[k]} for k in ("home_leading", "home_trailing", "level")},
+                "source_ids": list(cfg.state_effects_source_ids[k])} for k in ("home_leading", "home_trailing", "level")},
             "consumed_effects": [{"key":e.key,"source_id":e.source_id,"status":e.evidence_status,
                                   "consumer":e.consumer,"log_rate_effect":e.log_rate_effect,
                                   "uncertainty":e.uncertainty} for e in cfg.effects],
