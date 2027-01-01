@@ -41,7 +41,9 @@ def test_amd371_assembles_exactly_eight_vectors_from_distinct_runs():
     for engine in ENGINE_NAMES:
         assert result["engines"][engine]["run1"]["vector"] == {"1": .5, "X": .3, "2": .2}
         assert result["engines"][engine]["run2l"]["vector"] == {"1": .5, "X": .3, "2": .2}
-    assert result["fusion_status"].startswith("BLOCKED_")\n    collected = collect_eight_vectors(result)\n    assert len(collected) == 8
+    assert result["fusion_status"].startswith("BLOCKED_")
+    collected = collect_eight_vectors(result)
+    assert len(collected) == 8
 
 
 @pytest.mark.parametrize("bad", [
