@@ -471,7 +471,7 @@ class MCPBridgeTests(unittest.TestCase):
                 "name":"contract58321_execute_native_run",
                 "arguments":{"run_label":"RUN1","evidence_manifest":{"mode":"REAL_MATCH"},
                              "native_config":{},"pathway_config":{},"pathway_signals":[{}],
-                             "event_model":{},"stateful_config":{}}
+                             "event_model":{},"stateful_config":{},"numeric_parameter_lineage":[{},{}]}
             }})
         self.assertFalse(r.json()["result"]["isError"])
         self.assertEqual(r.json()["result"]["structuredContent"], expected)
