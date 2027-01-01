@@ -717,6 +717,13 @@ async def mcp(request: Request):
                 payload=archive_settle_forecast(args["forecast_id"],args["home_goals"],args["away_goals"])
             elif name=="contract58321_archive_durability_probe":
                 payload=archive_durability_probe()
+            elif name=="contract58321_acquire_independent_run":
+                payload=acquire_professional_evidence_run(
+                    fixture=args["fixture"],
+                    run_label=args["run_label"],
+                    season=args.get("season"),
+                    timeout_seconds=float(args.get("timeout_seconds",20)),
+                )
             elif name=="contract58321_execute_native_run":
                 payload=execute_four_engines_for_run(
                     run_label=args["run_label"],
