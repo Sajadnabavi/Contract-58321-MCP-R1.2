@@ -44,7 +44,7 @@ jobs:
   real-source-access:
     # Live provider calls are quota-bearing. Run them on main only, not for every
     # temporary feature-branch push; PR CI still validates tests and container build.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     concurrency:
       group: contract58321-source-audit-${{ github.ref }}
       cancel-in-progress: true
@@ -181,6 +181,9 @@ jobs:
                             "amd305_status":amd305_report.get("status"),
                             "amd305_four_engine_numeric_consumption":amd305_report.get("four_engine_numeric_consumption"),
                             "amd324_status":amd324_report.get("status"),
+                            "amd257_status":live_prediction.get("status"),
+                            "amd370_independence_audit":live_prediction.get("amd370_independence_audit"),
+                            "amd370_sample_window_audit":live_prediction.get("amd370_sample_window_audit"),
                             "amd325_status":amd325_report.get("status"),
                             "amd325_sample_counts":obj(amd325_data.get("sample_quality")).get("actual_counts"),
                             "amd325_t10_gate":amd325_data.get("t10_gate"),
@@ -534,6 +537,30 @@ jobs:
           Path("real-source-access-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(json.dumps({k:{a:b for a,b in v.items() if a not in ("sha256","body_sha256")}
                             for k,v in report["sources"].items()},ensure_ascii=False))
+          PY
+      - name: Assert public-source access and AMD370 production gates
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          path=Path("real-source-access-report.json")
+          if not path.exists():
+              raise SystemExit("real-source-access report is missing")
+          report=json.loads(path.read_text(encoding="utf-8"))
+          ol=report.get("sources",{}).get("openligadb_bundesliga_2026",{})
+          if ol.get("status") != "HTTP_200" or ol.get("match_rows",0) < 5:
+              raise SystemExit("public OpenLigaDB source access was not verified")
+          probe=report.get("sources",{}).get("open_matchday_production_adapter",{})
+          if probe.get("status") != "EXECUTED":
+              raise SystemExit("named-fixture production probe did not execute")
+          if probe.get("amd257_status") != "EXECUTED_PARTIAL_RESULTS_ONLY":
+              raise SystemExit("AMD257 production baseline did not complete")
+          if probe.get("amd370_independence_audit",{}).get("status") != "FOUR_INDEPENDENT_ACQUISITIONS_VERIFIED":
+              raise SystemExit("AMD370 did not prove four independent live acquisitions")
+          if probe.get("amd370_sample_window_audit",{}).get("status") != "FOUR_WINDOWS_AT_LEAST_FIVE":
+              raise SystemExit("AMD370 did not verify five matches in every required window")
+          print("PASS: live OpenLigaDB access, production AMD370 acquisition independence, and four five-match windows")
           PY
       - name: Upload source-access evidence
         if: always()
