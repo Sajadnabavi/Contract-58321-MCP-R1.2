@@ -161,6 +161,13 @@ def execute_four_engines_for_run(
         raise NativeRunError("event model must be typed and bound to the evidence kickoff")
     if not isinstance(stateful_config, MatchConfig):
         raise NativeRunError("stateful input must be a typed MatchConfig")
+    if not (
+        math.isclose(pathway_config.home_lambda, native_config.home_lambda, rel_tol=1e-10, abs_tol=1e-12)
+        and math.isclose(pathway_config.away_lambda, native_config.away_lambda, rel_tol=1e-10, abs_tol=1e-12)
+        and math.isclose(stateful_config.home_lambda90, native_config.home_lambda, rel_tol=1e-10, abs_tol=1e-12)
+        and math.isclose(stateful_config.away_lambda90, native_config.away_lambda, rel_tol=1e-10, abs_tol=1e-12)
+    ):
+        raise NativeRunError("pathway and stateful base rates must match the source-lineage-validated native lambdas")
     if not isinstance(pathway_signals, (list, tuple)) or not all(
         isinstance(item, PathwaySignal) for item in pathway_signals
     ):
