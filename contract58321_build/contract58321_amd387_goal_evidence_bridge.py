@@ -199,6 +199,7 @@ def attach_to_typed_inputs(base_inputs: Mapping[str, Any], bridge_report: Mappin
     out = dict(base_inputs)
     report = compile_goal_features(bridge_report.get("validated_goal_evidence", []), minimum_matches)
     out["amd387_goal_evidence_sample_size"] = float(report["sample_size"])
+    out["amd387_goal_source_ids"] = list(report.get("source_ids", []))
     for name, item in report.get("parameters", {}).items():
         value = item.get("value")
         out[f"amd387_{name}"] = (float(value) if item.get("status") == "VERIFIED_DERIVED"
