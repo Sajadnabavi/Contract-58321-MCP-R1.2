@@ -14,7 +14,7 @@ def envelope_pair(i=0, *, conflict=False):
         {"type": "goal", "minute": 12, "team_side": "home", "score_home": 1, "score_away": 0},
         {"type": "goal", "minute": 77, "team_side": "away", "score_home": 1, "score_away": 1},
     ]
-    s_events = [dict(x, minute=x["minute"] + (1 if conflict else 0)) for x in p_events]
+    s_events = [dict(x, minute=x["minute"] + (5 if conflict else 0)) for x in p_events]
     common = {"fixture": fixture}
     primary = {**common, "provider": "OpenLigaDB", "origin_id": "api.openligadb.de",
                "source_id": f"ol:match:{i}", "payload_sha256": f"{i+1:064x}",
