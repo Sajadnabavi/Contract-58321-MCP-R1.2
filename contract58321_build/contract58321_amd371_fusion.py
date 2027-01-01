@@ -55,7 +55,7 @@ def fuse_eight_vectors(vectors, calibration):
     """Linear probability pool with eight independently calibrated weights."""
     required = {"calibration_id", "method", "holdout_start", "holdout_end",
                 "holdout_matches", "chronological_no_leakage", "evidence_sha256",
-                "weights"}
+                "weights", "double_chance_validation"}
     if not isinstance(calibration, dict) or set(calibration) != required:
         raise FusionGateError("chronological calibration artifact is missing or malformed")
     if calibration["method"] != "CHRONOLOGICAL_ROLLING_ORIGIN" or calibration["chronological_no_leakage"] is not True:
