@@ -8,6 +8,7 @@ from dataclasses import asdict
 from typing import Sequence
 import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
+from contract58321_amd371_fusion import collect_eight_vectors, fuse_eight_vectors, FusionGateError
 
 from contract58321_native import RunConfig, execute_pair as execute_native_pair
 from contract58321_pathways import PathwaySignal, execute_pathway_pair
@@ -158,7 +159,8 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
-        stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
+        stateful_run1: MatchConfig, stateful_run2l: MatchConfig,
+        fusion_calibration: dict | None = None) -> dict:
     """Public fail-closed entry point: validate evidence before any engine is called."""
     evidence_qc = validate_match_evidence(evidence_manifest)
     # Validate every engine-specific payload before invoking any numerical engine.
@@ -206,6 +208,30 @@ def execute_integrated_engines(*, evidence_manifest: dict, native_run1: RunConfi
     out["engine_input_binding_qc"] = binding_qc
     out["evidence_manifest_sha256"] = fingerprint
     out["prediction_release_status"] = "EVIDENCE_GATE_PASSED_BUT_CALIBRATION_AND_INPUT_BINDING_STILL_REQUIRE_VALIDATION"
+    # AMD371: collect all eight run/engine vectors centrally. Never substitute
+    # equal weights or synthetic calibration when the chronological artifact is absent.
+    vectors = collect_eight_vectors(out)
+    out["amd371_fusion_inputs"] = {
+        "status": "ALL_EIGHT_ENGINE_RUN_VECTORS_COLLECTED_AND_VALIDATED",
+        "vector_count": len(vectors),
+        "vectors": vectors,
+    }
+    if fusion_calibration is None:
+        out["fusion_status"] = "BLOCKED_MISSING_CHRONOLOGICAL_CALIBRATION_ARTIFACT"
+        out["fusion"] = {
+            "status": "NOT_RELEASED",
+            "reason": "No independently validated chronological rolling-origin calibration artifact was supplied.",
+        }
+        out["prediction_release_status"] = "BLOCKED_MISSING_FUSION_CALIBRATION"
+    else:
+        try:
+            out["fusion"] = fuse_eight_vectors(vectors, fusion_calibration)
+            out["fusion_status"] = out["fusion"]["status"]
+            out["prediction_release_status"] = "FUSED_BUT_REQUIRES_MATCH_SPECIFIC_EVIDENCE_RELEASE_GATES"
+        except FusionGateError as exc:
+            out["fusion_status"] = "BLOCKED_INVALID_CHRONOLOGICAL_CALIBRATION_ARTIFACT"
+            out["fusion"] = {"status": "NOT_RELEASED", "reason": str(exc)}
+            out["prediction_release_status"] = "BLOCKED_INVALID_FUSION_CALIBRATION"
     return out
 
 def execute_verified_match(*, evidence_manifest: dict, **engine_inputs) -> dict:
