@@ -1,6 +1,7 @@
 """AMD371 calibrated eight-vector fusion; fail-closed without holdout proof."""
 from __future__ import annotations
 import hashlib, json, math
+from contract58321_amd373_double_chance_validation import evaluate_double_chance, DoubleChanceGateError
 
 CLASSES = ("p1", "px", "p2")
 ENGINES = ("native_score_core", "scoring_conceding_pathways",
@@ -98,9 +99,17 @@ def fuse_eight_vectors(vectors, calibration):
         {"calibration": calibration, "vectors": validated_vectors},
         sort_keys=True, separators=(",", ":"), allow_nan=False
     ).encode()).hexdigest()
+    try:
+        dc = evaluate_double_chance(
+            {"1": pooled["p1"], "X": pooled["px"], "2": pooled["p2"]},
+            calibration["double_chance_validation"],
+        )
+    except DoubleChanceGateError as exc:
+        raise FusionGateError(f"Double Chance validation failed closed: {exc}") from exc
     return {
         "status": "EIGHT_VECTOR_CHRONOLOGICALLY_CALIBRATED_LINEAR_POOL",
         "probabilities": pooled,
+        "double_chance": dc,
         "weights": clean,
         "calibration_id": calibration["calibration_id"],
         "holdout_matches": calibration["holdout_matches"],
