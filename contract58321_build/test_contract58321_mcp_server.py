@@ -448,8 +448,6 @@ class MCPBridgeTests(unittest.TestCase):
         self.assertEqual(result["independence_audit"]["separate_catalogue_fetches"], True)
         collector.assert_called_once()
 
-if __name__=='__main__': unittest.main()
-
     def test_independent_run_acquisition_dispatches_to_single_run_adapter(self):
         fixture = {"kickoff_utc": "2027-01-02T18:00:00Z", "home_team_id": 10, "away_team_id": 20}
         expected = {"run_label": "RUN1", "status": "ACQUIRED_TARGET_MET"}
@@ -482,3 +480,5 @@ if __name__=='__main__': unittest.main()
         self.assertEqual(runner.call_args.kwargs["pathway_config"], "pathway")
         self.assertEqual(runner.call_args.kwargs["event_model"], "event")
         self.assertEqual(runner.call_args.kwargs["stateful_config"], "stateful")
+
+if __name__=='__main__': unittest.main()
