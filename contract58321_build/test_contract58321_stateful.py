@@ -17,7 +17,7 @@ class StatefulTests(unittest.TestCase):
             MatchConfig(1.2, 1.0, state_effects=STATE_EFFECTS).validate()
 
     def test_deterministic_reproducibility(self):
-        c=test_config(state_effects=STATE_EFFECTS, state_effects_source_ids=STATE_SOURCES, 1.3,1.1,seed=77,simulations=2000)
+        c=test_config(1.3,1.1,seed=77,simulations=2000)
         self.assertEqual(run_stateful_mc(c),run_stateful_mc(c))
     def test_effect_must_have_provenance(self):
         with self.assertRaises(ValueError):
