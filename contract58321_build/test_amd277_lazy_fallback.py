@@ -61,7 +61,8 @@ def test_historical_reconstruction_is_requested_only_after_direct_windows_are_sh
                "accepted": 100, "rejected": 0, "seed": 58321,
                "rng": "python.random.MT19937"}
 
-    with patch.object(pipeline, "team_form",
+    with patch.object(pipeline, "fetch_league_matches", return_value=snapshot), \
+         patch.object(pipeline, "team_form",
                       side_effect=[direct_short, direct_away_short,
                                    direct_short, direct_away_short]), \
          patch.object(pipeline, "fetch_historical_league_seasons",
@@ -74,7 +75,7 @@ def test_historical_reconstruction_is_requested_only_after_direct_windows_are_sh
          patch.object(pipeline, "monte_carlo", return_value=fake_mc):
         result = pipeline.run_pipeline(
             1, 2, kickoff, mc_samples=100, provider="openligadb",
-            league_shortcut="test", season=2026, snapshot_override=snapshot,
+            league_shortcut="test", season=2026,
         )
 
     fetch_history.assert_called_once()
