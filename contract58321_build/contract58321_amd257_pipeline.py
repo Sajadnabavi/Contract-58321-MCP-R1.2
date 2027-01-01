@@ -29,6 +29,89 @@ from contract58321_open_matchday import collect_open_matchday_independent_runs
 from contract58321_strength_context import reconcile_strength_context
 
 
+def _amd386_named_prediction_goal_crosscheck(snapshot: dict[str, Any],
+                                             resolved: dict[str, Any],
+                                             kickoff_utc: str) -> dict[str, Any]:
+    """Run AMD384/385 on the five most recent OpenLigaDB goal sequences per team.
+
+    This is an evidence audit attached to the named prediction path. It never
+    authorizes a forecast by itself; downstream engine consumption is separate.
+    """
+    api_key = os.getenv("API_FOOTBALL_KEY", "").strip()
+    if not api_key:
+        return {
+            "status": "NOT_RUN_API_FOOTBALL_CREDENTIAL_UNAVAILABLE",
+            "attempted_match_count": 0, "crosschecked_match_count": 0,
+            "release_to_engine": False, "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+            "events_complete": False, "source_ledger": [],
+        }
+    try:
+        cutoff = datetime.fromisoformat(str(kickoff_utc).replace("Z", "+00:00"))
+        if cutoff.tzinfo is None or cutoff.utcoffset() is None:
+            raise ValueError("kickoff_utc must be timezone-aware")
+        cutoff = cutoff.astimezone(timezone.utc)
+        teams = {str(resolved["home_team"]["id"]), str(resolved["away_team"]["id"])}
+        per_team: dict[str, list[dict[str, Any]]] = {team: [] for team in teams}
+        for match in snapshot.get("matches", []):
+            if not isinstance(match, dict) or not match.get("finished"):
+                continue
+            try:
+                match_time = datetime.fromisoformat(str(match.get("kickoff")).replace("Z", "+00:00"))
+                if match_time.tzinfo is None or match_time.utcoffset() is None:
+                    continue
+                match_time = match_time.astimezone(timezone.utc)
+            except Exception:
+                continue
+            if match_time >= cutoff or not isinstance(match.get("full_time_score"), dict):
+                continue
+            home_id = str((match.get("home_team") or {}).get("id"))
+            away_id = str((match.get("away_team") or {}).get("id"))
+            for team_id in teams.intersection({home_id, away_id}):
+                per_team[team_id].append((match_time, match))
+        selected: dict[str, dict[str, Any]] = {}
+        for rows in per_team.values():
+            rows.sort(key=lambda item: item[0], reverse=True)
+            for _, match in rows[:5]:
+                selected[str(match.get("match_id"))] = match
+        if not selected:
+            return {
+                "status": "NO_ELIGIBLE_OPENLIGADB_HISTORY",
+                "attempted_match_count": 0, "crosschecked_match_count": 0,
+                "release_to_engine": False, "forecast_effect": "NONE_DIAGNOSTIC_ONLY",
+                "events_complete": False, "source_ledger": [],
+            }
+        from contract58321_evidence_acquisition import _crosscheck_openligadb_history_match
+        outcomes = []
+        ledger = []
+        for match in selected.values():
+            outcome = _crosscheck_openligadb_history_match(
+                raw_match=match, snapshot=snapshot, api_key=api_key,
+                api_base_url=os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io"),
+            )
+            outcomes.append({"match_id": str(match.get("match_id")),
+                             "status": outcome.get("status", "UNKNOWN"),
+                             "release_to_engine": bool(outcome.get("release_to_engine", False)),
+                             "fixture_resolution": outcome.get("fixture_resolution")})
+            ledger.extend(outcome.get("source_ledger", []))
+        passed = sum(1 for item in outcomes if item["status"] == "REAL_VALID_CROSSCHECKED")
+        return {
+            "status": "REAL_CROSSCHECKS_COMPLETED" if passed == len(outcomes) else "PARTIAL_OR_FAILED_CROSSCHECKS",
+            "attempted_match_count": len(outcomes), "crosschecked_match_count": passed,
+            "match_results": outcomes, "release_to_engine": False,
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY_UNTIL_ENGINE_CONSUMER_IS_VALIDATED",
+            "events_complete": False, "source_ledger": ledger,
+            "scope": "GOAL_SEQUENCE_ONLY; other event classes remain UNKNOWN",
+        }
+    except Exception as exc:
+        return {
+            "status": "AMD386_NAMED_PATH_FAILED_CLOSED",
+            "error_type": type(exc).__name__, "attempted_match_count": 0,
+            "crosschecked_match_count": 0, "release_to_engine": False,
+            "forecast_effect": "NONE_DIAGNOSTIC_ONLY", "events_complete": False,
+            "source_ledger": [],
+        }
+
+
 def _rate(goals: list[int]) -> dict[str, Any]:
     if len(goals) < 5:
         raise ValueError(
@@ -969,6 +1052,11 @@ def run_pipeline_by_names(home_name: str, away_name: str, league_shortcut: str,
         result["fixture"]["stadium_timezone_id"] = fixture.get("timezone_id")
     result["team_name_resolution"] = resolved
     result["name_resolution_acquisition"] = name_resolution_acquisition
+    # AMD386: make the independent goal-sequence cross-check part of every
+    # named prediction invocation. Its result remains diagnostic until engines
+    # explicitly consume the typed, provenance-bound feature.
+    result["amd386_goal_sequence_crosscheck"] = _amd386_named_prediction_goal_crosscheck(
+        snapshot, resolved, kickoff_utc)
     # AMD323: collect independent StatsBomb Run1/Run2-L evidence during the
     # normal named-fixture prediction path. This is diagnostic evidence only:
     # AMD305 has no validated four-engine numeric consumer and cannot alter picks.
