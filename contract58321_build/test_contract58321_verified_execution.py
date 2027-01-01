@@ -37,6 +37,19 @@ class VerifiedExecutionTests(unittest.TestCase):
                          'RUN1_ALL_FOUR_ENGINE_OUTPUTS_QC_PASSED_FROZEN')
         self.assertEqual(len(out['engines']),4)
 
+    def test_engine_qc_uses_real_distribution_validator_result(self):
+        failed = {"pass": False, "checks": {"forced_failure": False}}
+        with patch("contract58321_engine.validate_distribution", return_value=failed):
+            with self.assertRaisesRegex(ArithmeticError, "integrated engine QC failed"):
+                _execute_integrated_engines_unchecked(**self.inputs())
+
+    def test_probability_vector_qc_rejects_nonfinite_and_incomplete_vectors(self):
+        from contract58321_engine import _probability_vector_valid
+        self.assertFalse(_probability_vector_valid({"1": 0.4, "X": float("nan"), "2": 0.6}))
+        self.assertFalse(_probability_vector_valid({"1": 0.5, "X": 0.5}))
+        self.assertFalse(_probability_vector_valid({"1": 0.5, "X": 0.5, "2": 0.1}))
+        self.assertTrue(_probability_vector_valid({"1": 0.4, "X": 0.3, "2": 0.3}))
+
     def test_public_wrapper_rejects_synthetic_fixture(self):
         with self.assertRaises(ValueError): execute_verified_match(evidence_manifest=self.manifest(),**self.inputs())
 
