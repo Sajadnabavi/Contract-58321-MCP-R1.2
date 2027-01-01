@@ -48,11 +48,17 @@ def _manifest(count=4):
     }
 
 
-def test_one_to_four_match_windows_are_rejected_for_contract_execution():
+def test_each_required_window_rejects_one_to_four_matches_independently():
     import pytest
-    for count in range(1, 5):
-        with pytest.raises(EvidenceGateError, match="at least five independently verified matches"):
-            validate_match_evidence(_manifest(count=count))
+    for window in (
+        "home_team_all_venue", "away_team_all_venue",
+        "home_team_home", "away_team_away",
+    ):
+        for count in range(1, 5):
+            manifest = _manifest(count=5)
+            manifest["recent_matches"][window] = manifest["recent_matches"][window][:count]
+            with pytest.raises(EvidenceGateError, match=f"{window}: requires at least five"):
+                validate_match_evidence(manifest)
 
 
 def test_five_match_windows_pass_sample_gate_and_optional_fields_stay_unknown():
