@@ -177,6 +177,8 @@ def apply_draw_state_registry(package:Mapping[str,Any],run_id:str,registry:Seque
     profiles=package[run_key]; seen=set(); result={k:[0.0,0.0] for k in ("home_leading","home_trailing","level")}
     required={"home_leading.home","home_leading.away","home_trailing.home","home_trailing.away","level.home","level.away"}
     consumed=set(); kickoff=_utc(kickoff_utc)
+    state_sources={k:{"home":tuple(profiles["home"]["source_ids"]),"away":tuple(profiles["away"]["source_ids"])}
+                   for k in ("home_leading","home_trailing","level")}
     for r in registry:
         fields=("run_id","side","feature","parameter","coefficient","center","scale","dependency_group","model_id","validation_id",
                 "training_end_utc","holdout_start_utc","holdout_end_utc","holdout_n","baseline_brier","model_brier","baseline_logloss","model_logloss")
@@ -205,6 +207,7 @@ def apply_draw_state_registry(package:Mapping[str,Any],run_id:str,registry:Seque
                                    "missing_parameters":sorted(required-consumed),"numeric_effect_applied":False}
     return {"status":"EXECUTED_VALIDATED_DRAW_STATE_EFFECTS",
             "state_effects":{k:tuple(v) for k,v in result.items()},
+            "state_effects_source_ids":{k:tuple(dict.fromkeys((*state_sources[k]["home"],*state_sources[k]["away"]))) for k in state_sources},
             "numeric_effect_applied":True,"consumer":"contract58321_stateful.MatchConfig.state_effects",
             "validated_parameters":sorted(consumed)}
 
@@ -222,9 +225,11 @@ def build_stateful_match_config(*,package:Mapping[str,Any],run_id:str,registry:S
                 "numeric_effect_applied":False,"gate":gate}
     from contract58321_stateful import MatchConfig
     cfg=MatchConfig(home_lambda90=home_lambda90,away_lambda90=away_lambda90,
-                   seed=seed,simulations=simulations,state_effects=gate["state_effects"])
+                   seed=seed,simulations=simulations,state_effects=gate["state_effects"],
+                   state_effects_source_ids=gate["state_effects_source_ids"])
     cfg.validate()
     return {"status":"EXECUTED_VALIDATED_DRAW_STATE_EFFECTS",
             "config":cfg,"numeric_consumer":"contract58321_stateful.MatchConfig.state_effects",
             "numeric_effect_applied":True,"consumed_state_effects":gate["state_effects"],
+            "consumed_state_effect_source_ids":gate["state_effects_source_ids"],
             "run_id":run_id}
