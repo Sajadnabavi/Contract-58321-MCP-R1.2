@@ -150,7 +150,7 @@ def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
         raise FixtureResolutionError("OpenLigaDB source hash must be a SHA-256 digest")
     primary = {
         "provider": "OpenLigaDB", "origin_id": "api.openligadb.de",
-        "source_id": f"openligadb:match:{match_id}:goal-events",
+        "source_id": str(openligadb_match.get("goal_events_source_id") or f"openligadb:match:{match_id}:goal-events"),
         "retrieved_at_utc": openligadb_match.get("retrieved_at_utc") or datetime.now(timezone.utc).isoformat(),
         "payload_sha256": source_hash, "payload_hash_kind": hash_kind,
         "fixture": canonical, "events": primary_events,
