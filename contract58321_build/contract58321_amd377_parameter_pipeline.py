@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import urllib.request
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -177,6 +178,32 @@ def fetch_json(url: str, timeout: float = 20.0) -> tuple[Any, bytes]:
         return json.loads(raw.decode("utf-8")), raw
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise EvidencePipelineError("source did not return valid UTF-8 JSON") from exc
+
+
+def acquire_openligadb(league_shortcut: str, season: int, group_order_id: int | None = None,
+                        timeout: float = 20.0) -> tuple[dict[str, Any], RawSource]:
+    """Fetch OpenLigaDB raw match JSON and preserve the exact response hash."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", str(league_shortcut)):
+        raise EvidencePipelineError("invalid OpenLigaDB league shortcut")
+    if isinstance(season, bool) or not isinstance(season, int) or not 1900 <= season <= 2100:
+        raise EvidencePipelineError("season must be an integer in [1900,2100]")
+    url = f"https://api.openligadb.de/getmatchdata/{league_shortcut}/{season}"
+    if group_order_id is not None:
+        if isinstance(group_order_id, bool) or not isinstance(group_order_id, int) or group_order_id < 0:
+            raise EvidencePipelineError("group_order_id must be a non-negative integer")
+        url += f"/{group_order_id}"
+    raw_payload, raw_bytes = fetch_json(url, timeout)
+    digest = hashlib.sha256(raw_bytes).hexdigest()
+    source_id = f"openligadb:{league_shortcut}:{season}:{digest[:16]}"
+    matches = parse_openligadb(raw_payload)
+    if not matches:
+        raise EvidencePipelineError("OpenLigaDB returned no parseable match records")
+    canonical = {"matches": matches}
+    source = RawSource(
+        source_id, "OpenLigaDB", url, datetime.now(timezone.utc).isoformat(),
+        digest, "openligadb-getmatchdata-v1"
+    )
+    return canonical, source
 
 
 def wilson(successes: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
@@ -368,6 +395,9 @@ def self_test() -> None:
 def main() -> int:
     ap=argparse.ArgumentParser(description="Contract 58321 raw evidence parameter compiler")
     ap.add_argument("--input",help="Canonical JSON with a matches array")
+    ap.add_argument("--openligadb-league",help="Acquire raw match data from OpenLigaDB league shortcut")
+    ap.add_argument("--openligadb-season",type=int,help="OpenLigaDB season year")
+    ap.add_argument("--openligadb-group-order-id",type=int,help="Optional OpenLigaDB group/order ID")
     ap.add_argument("--home-team")
     ap.add_argument("--away-team")
     ap.add_argument("--source-id",default="user-supplied-json")
@@ -380,11 +410,18 @@ def main() -> int:
     if args.self_test:
         self_test()
         return 0
-    if not args.input or not args.home_team or not args.away_team:
-        ap.error("--input, --home-team and --away-team are required")
-    payload=json.loads(Path(args.input).read_text(encoding="utf-8"))
-    digest=hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
-    src=RawSource(args.source_id,args.provider,args.source_url,datetime.now(timezone.utc).isoformat(),digest,"canonical-json-v1")
+    if not args.home_team or not args.away_team:
+        ap.error("--home-team and --away-team are required")
+    if args.openligadb_league:
+        if args.openligadb_season is None or args.input:
+            ap.error("--openligadb-season is required and --input must not be combined with --openligadb-league")
+        payload, src = acquire_openligadb(args.openligadb_league, args.openligadb_season, args.openligadb_group_order_id)
+    else:
+        if not args.input:
+            ap.error("provide --input or --openligadb-league")
+        payload=json.loads(Path(args.input).read_text(encoding="utf-8"))
+        digest=hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
+        src=RawSource(args.source_id,args.provider,args.source_url,datetime.now(timezone.utc).isoformat(),digest,"canonical-json-v1")
     report=build_report(payload,args.home_team,args.away_team,src,args.minimum)
     rendered=json.dumps(report,ensure_ascii=False,indent=2)
     if args.output:
