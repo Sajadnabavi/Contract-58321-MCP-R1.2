@@ -84,3 +84,40 @@ def test_amd386_provider_failure_is_fail_closed(monkeypatch):
     assert got["release_to_engine"] is False
     assert got["source_ledger"] == []
     assert "private provider detail" not in repr(got)
+
+def test_amd386_attempts_openligadb_crosscheck_even_when_api_football_has_five_matches(monkeypatch):
+    monkeypatch.setenv("API_FOOTBALL_KEY", "configured-secret")
+    monkeypatch.setenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
+    monkeypatch.setattr(acquisition.httpx, "Client", FakeClient)
+    monkeypatch.setattr(
+        acquisition, "_acquire_window",
+        lambda *args, window_name, **kwargs: {
+            "window": window_name, "sample_count": 5, "matches": [],
+            "source_ledger": [], "acquisition_id": f"api:{window_name}",
+        },
+    )
+    calls = []
+    def openligadb_run(*, fixture, run_label):
+        calls.append((fixture, run_label))
+        return {
+            "status": "EXECUTED_PARTIAL_RESULTS_ONLY",
+            "windows": {
+                "run1_home_all_venue": {"sample_count": 1, "matches": [],
+                    "source_ledger": [{"source_id": "ol:home", "payload_sha256": "a" * 64}]},
+                "run1_away_all_venue": {"sample_count": 1, "matches": [],
+                    "source_ledger": [{"source_id": "ol:away", "payload_sha256": "b" * 64}]},
+            },
+        }
+    monkeypatch.setattr(acquisition, "_openligadb_run", openligadb_run)
+    fixture = {
+        "fixture_id": "fixture-1", "kickoff_utc": "2027-01-03T15:00:00+00:00",
+        "home_team_id": 1, "away_team_id": 2,
+        "home_team_name": "Home FC", "away_team_name": "Away FC",
+        "league_shortcut": "bl1", "season": 2026,
+    }
+    got = acquisition.acquire_professional_evidence_run(fixture=fixture, run_label="RUN1")
+    assert len(calls) == 1
+    assert calls[0][1] == "RUN1"
+    assert got["sample_target_met"] is True
+    assert got["windows"]["run1_home_all_venue"]["selected_provider"] == "API-Football"
+    assert got["windows"]["run1_home_all_venue"]["alternate_provider_evidence"]["provider"] == "OpenLigaDB"
