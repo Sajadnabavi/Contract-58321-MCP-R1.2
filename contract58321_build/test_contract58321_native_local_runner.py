@@ -17,9 +17,15 @@ def _artifact(label: str, digest: str, evidence: str) -> dict:
     vector = {"1": 0.50, "X": 0.30, "2": 0.20}
     return {
         "run_label": label,
+        "acquisition_id": "acq-" + label,
         "input_sha256": digest,
         "evidence_manifest_sha256": evidence,
         "probability_vectors": {name: dict(vector) for name in ENGINE_NAMES},
+        "run_random_seeds": {
+            "native_score_core": 10 if label == "RUN1" else 11,
+            "event_player_coach_bench_runtime": 20 if label == "RUN1" else 21,
+            "stateful_tactical_mc": 30 if label == "RUN1" else 31,
+        },
     }
 
 
