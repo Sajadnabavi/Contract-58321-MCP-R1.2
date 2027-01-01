@@ -94,3 +94,47 @@ def test_best_effort_isolates_engine_exception_and_preserves_other_engines():
     assert out["run1"]["engines"]["stateful_monte_carlo"]["status"]=="ENGINE_ERROR"
     assert out["run2l"]["engines"]["score_core"]["status"]=="CALIBRATED"
     assert out["fusion"]["probabilities"] is None
+
+
+def test_amd387_numeric_features_must_be_declared_consumed_and_lineage_bound():
+    calls=[]
+    def acquire(run):
+        calls.append(run)
+        return EvidenceBundle("acq1", "2027-01-01T10:00:00Z", "src1",
+                              {"amd387_goal_evidence":{"validated_goal_evidence":[]}})
+    def compiler(bundle,run):
+        return {"attack":1.2, "amd387_lead_lost_rate":0.4,
+                "amd387_draw_after_lead_rate":0.3,
+                "amd387_goal_source_ids":["ol:goal:1","api:goal:1"]}
+    def engine(inputs):
+        consumed=["attack","amd387_lead_lost_rate","amd387_draw_after_lead_rate"]
+        return {"status":"CALIBRATED","probabilities":{"1":0.4,"X":0.3,"2":0.3},
+                "consumed_input_keys":consumed,
+                "lineage":{"source_ids":["src1","ol:goal:1","api:goal:1"]}}
+    engines={n:{"run":engine,"required_inputs":["attack"],
+                "amd387_required_inputs":["amd387_lead_lost_rate","amd387_draw_after_lead_rate"]}
+             for n in ENGINE_NAMES}
+    c=NativeDualRunCoordinator(acquire,compiler,engines,execution_policy="strict")
+    bundle=acquire("Run1")
+    out=c._engines(bundle,"Run1")
+    assert all(x["status"]=="CALIBRATED" for x in out["engines"].values())
+    assert all("ol:goal:1" in x["lineage"]["source_ids"] for x in out["engines"].values())
+
+
+def test_amd387_engine_cannot_claim_calibration_without_provider_lineage():
+    def acquire(run):
+        return EvidenceBundle("acq1", "2027-01-01T10:00:00Z", "src1",
+                              {"amd387_goal_evidence":{"validated_goal_evidence":[]}})
+    def compiler(bundle,run):
+        return {"attack":1.2, "amd387_lead_lost_rate":0.4,
+                "amd387_goal_source_ids":["ol:goal:1","api:goal:1"]}
+    def engine(inputs):
+        return {"status":"CALIBRATED","probabilities":{"1":0.4,"X":0.3,"2":0.3},
+                "consumed_input_keys":["attack","amd387_lead_lost_rate"],
+                "lineage":{"source_ids":["src1"]}}
+    engines={n:{"run":engine,"required_inputs":["attack"],
+                "amd387_required_inputs":["amd387_lead_lost_rate"]}
+             for n in ENGINE_NAMES}
+    c=NativeDualRunCoordinator(acquire,compiler,engines,execution_policy="strict")
+    with pytest.raises(CoordinatorError,match="provider lineage"):
+        c._engines(acquire("Run1"),"Run1")
