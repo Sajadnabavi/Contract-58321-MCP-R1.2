@@ -61,3 +61,14 @@ def test_rejects_invalid_vector_and_weight_mass():
     bad["weights"]["native_score_core:run1"] = .9
     with pytest.raises(FusionGateError):
         fuse_eight_vectors(_vectors(), bad)
+
+
+def test_collects_real_four_engine_smoke_output_schema():
+    # Synthetic-only execution verifies schema compatibility, not real-match readiness.
+    from test_contract58321_verified_execution import VerifiedExecutionTests
+    from contract58321_engine import _execute_integrated_engines_unchecked
+    fixture = VerifiedExecutionTests()
+    output = _execute_integrated_engines_unchecked(**fixture.inputs())
+    vectors = collect_eight_vectors(output)
+    assert len(vectors) == 8
+    assert set(vectors) == {f"{engine}:{run}" for engine in ENGINES for run in RUNS}
