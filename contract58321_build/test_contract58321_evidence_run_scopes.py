@@ -35,7 +35,7 @@ def _manifest(scope: str) -> dict:
         return [
             {"match_id": f"{prefix}-{i}", "source_id": source["source_id"],
              "opponent": f"Opponent {i}", "result": "W" if i % 2 else "D",
-             "venue": venue, "date": f"2027-01-0{i+1}T12:00:00+00:00"}
+             "venue": venue, "date": f"2027-01-{i:02d}T12:00:00+00:00"}
             for i in range(5, 0, -1)
         ]
     recent = {}
