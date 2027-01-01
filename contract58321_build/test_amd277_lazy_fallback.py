@@ -81,7 +81,6 @@ def test_historical_reconstruction_is_requested_only_after_direct_windows_are_sh
     fetch_history.assert_called_once()
     reconstruct.assert_called_once()
     assert result["amd277_historical_reconstruction"]["status"] == "EXECUTED_HISTORICAL_RECONSTRUCTION"
-    assert result["sample_quality"]["actual_counts"] == {
-        "run1_home": 5, "run1_away": 5,
-        "run2l_home_home": 5, "run2l_away_away": 5,
-    }
+    assert result["status"] == "PARTIAL_EVIDENCE_UNRESOLVED"
+    assert result["amd370_independence_audit"]["status"] == "BLOCKED_SHARED_HISTORICAL_RECONSTRUCTION"
+    assert result["native_execution"]["status"] == "NOT_EXECUTED_MISSING_VERIFIED_INPUTS"
