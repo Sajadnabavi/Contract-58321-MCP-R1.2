@@ -301,6 +301,11 @@ def _row_features(row: Mapping[str, Any], cutoff: datetime,
         "score_state": _state_metrics(row),
         "lineups": row.get("lineups"),
         "player_stats": row.get("player_stats"),
+        "goal_events": row.get("goal_events"),
+        "goal_sequence_complete": row.get("goal_sequence_complete"),
+        "goal_events_source_id": row.get("goal_events_source_id"),
+        "goal_events_sha256": row.get("goal_events_sha256"),
+        "goal_sequence_recovery": row.get("goal_sequence_recovery"),
         "detail_status": row.get("detail_status"),
     }
 
