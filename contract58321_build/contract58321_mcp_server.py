@@ -333,8 +333,9 @@ def execute_analyst_packages(args: dict) -> dict:
 def execute_tool(args: dict) -> dict:
     required={"evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals",
       "pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"}
-    if not isinstance(args,dict) or set(args)!=required:
-        raise ValueError(f"arguments must contain exactly: {sorted(required)}")
+    optional={"fusion_calibration"}
+    if not isinstance(args,dict) or not required.issubset(args) or set(args)-required-optional:
+        raise ValueError(f"arguments must contain required fields {sorted(required)} and optional fields {sorted(optional)}")
     native1=_run_config(args["native_run1"]); native2=_run_config(args["native_run2l"])
     path1=_run_config(args["pathway_run1"]); path2=_run_config(args["pathway_run2l"])
     sig1=[_pathway_signal(x) for x in args["pathway_run1_signals"]]; sig2=[_pathway_signal(x) for x in args["pathway_run2l_signals"]]
@@ -354,7 +355,8 @@ def execute_tool(args: dict) -> dict:
       pathway_run1=path1,pathway_run1_signals=sig1,
       pathway_run2l=path2,pathway_run2l_signals=sig2,
       event_run1=event1,event_run2l=event2,
-      stateful_run1=state1,stateful_run2l=state2)
+      stateful_run1=state1,stateful_run2l=state2,
+      fusion_calibration=args.get("fusion_calibration"))
     return json.loads(json.dumps(result,default=lambda o:o.__dict__ if hasattr(o,"__dict__") else str(o),allow_nan=False))
 
 
@@ -589,7 +591,7 @@ TOOLS=[
      "run1_package":{"type":"object"},"run2l_package":{"type":"object"},"engine_execution":{"type":"object"}
    },"required":["fixture","run1_package","run2l_package","engine_execution"],"additionalProperties":False}},
  {"name":"contract58321_health","description":"Read-only readiness and version check for the Contract 58321 four-engine service. Does not imply live data availability.","inputSchema":{"type":"object","properties":{},"additionalProperties":False}},
- {"name":"contract58321_execute_match","description":"LOCKED by AMD328: direct caller-supplied engine payloads bypass the required native sequential acquisition, Run1 freeze, postmortem, and independent Run2-L lifecycle. No forecast executes through this tool.","inputSchema":{"type":"object","properties":{"evidence_manifest":{"type":"object"},"native_run1":{"type":"object"},"native_run2l":{"type":"object"},"pathway_run1":{"type":"object"},"pathway_run1_signals":{"type":"array","items":{"type":"object"}},"pathway_run2l":{"type":"object"},"pathway_run2l_signals":{"type":"array","items":{"type":"object"}},"event_run1":{"type":"object"},"event_run2l":{"type":"object"},"stateful_run1":{"type":"object"},"stateful_run2l":{"type":"object"}},"required":["evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals","pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"],"additionalProperties":False}},
+ {"name":"contract58321_execute_match","description":"LOCKED by AMD328: direct caller-supplied engine payloads bypass the required native sequential acquisition, Run1 freeze, postmortem, and independent Run2-L lifecycle. No forecast executes through this tool.","inputSchema":{"type":"object","properties":{"evidence_manifest":{"type":"object"},"native_run1":{"type":"object"},"native_run2l":{"type":"object"},"pathway_run1":{"type":"object"},"pathway_run1_signals":{"type":"array","items":{"type":"object"}},"pathway_run2l":{"type":"object"},"pathway_run2l_signals":{"type":"array","items":{"type":"object"}},"event_run1":{"type":"object"},"event_run2l":{"type":"object"},"stateful_run1":{"type":"object"},"stateful_run2l":{"type":"object"}},"required":["evidence_manifest","native_run1","native_run2l","pathway_run1","pathway_run1_signals","pathway_run2l","pathway_run2l_signals","event_run1","event_run2l","stateful_run1","stateful_run2l"],"properties":{"fusion_calibration":{"type":"object"}},"additionalProperties":False}},
  {"name":"contract58321_acquire_team_form","description":"Fetch up to five recent eligible home matches for the home team and five recent eligible away matches for the away team from football-data.org v4. Requires FOOTBALL_DATA_TOKEN and team IDs. Results-only evidence; never claims lineups, player data, tactical stats or an exact T-10 snapshot.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"}},"required":["home_team_id","away_team_id","kickoff_utc"],"additionalProperties":False}},
  {"name":"contract58321_execute_amd257_by_team_names","description":"LOCKED by AMD328: results-only AMD257 prediction is not an authorized full four-engine sequential forecast route. Use acquisition/diagnostic tools only; no forecast is released.","inputSchema":{"type":"object","properties":{"home_team_name":{"type":"string","minLength":1},"away_team_name":{"type":"string","minLength":1},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"kickoff_utc":{"type":"string"},"mc_samples":{"type":"integer","minimum":1000,"maximum":1000000}},"required":["home_team_name","away_team_name","league_shortcut","season"],"additionalProperties":False}},
  {"name":"contract58321_execute_amd257_prediction","description":"LOCKED by AMD328: results-only AMD257 prediction is not an authorized full four-engine sequential forecast route. Use acquisition/diagnostic tools only; no forecast is released.","inputSchema":{"type":"object","properties":{"home_team_id":{"type":"integer","minimum":1},"away_team_id":{"type":"integer","minimum":1},"kickoff_utc":{"type":"string"},"league_shortcut":{"type":"string","minLength":1},"season":{"type":"integer","minimum":2000},"mc_samples":{"type":"integer","minimum":1000,"maximum":1000000}},"required":["home_team_id","away_team_id","kickoff_utc","league_shortcut","season"],"additionalProperties":False}},
