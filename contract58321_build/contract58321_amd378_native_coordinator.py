@@ -217,11 +217,49 @@ class NativeDualRunCoordinator:
         vec=list(r1vec.values())+list(r2vec.values())
         complete=len(r1vec)==4 and len(r2vec)==4
         if complete:
-            fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
+            # AMD340 requires the chronological holdout calibration artifact.
+            # An equal-weight mean is diagnostic only and is never a substitute.
             m1={k:sum(v[k] for v in r1vec.values())/4 for k in OUTCOMES}
             m2={k:sum(v[k] for v in r2vec.values())/4 for k in OUTCOMES}
-            gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES); gate=gap<=.02+1e-12
-            fusion={"status":"EIGHT_CALIBRATED_VECTORS_AVAILABLE","method":"equal_weight_mean_of_eight_engine_vectors","vector_count":8,"probabilities":fused,"run1_mean":m1,"run2l_mean":m2,"max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate}
+            gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES)
+            gate=gap<=.02+1e-12
+            cal1=b1.payload.get("amd340_calibration")
+            cal2=b2.payload.get("amd340_calibration")
+            if not isinstance(cal1,Mapping) or not isinstance(cal2,Mapping) or _digest(cal1)!=_digest(cal2):
+                fusion={"status":"BLOCKED_CHRONOLOGICAL_CALIBRATION_MISSING_OR_MISMATCH",
+                        "method":"NO_UNCALIBRATED_OR_EQUAL_WEIGHT_FUSION","vector_count":8,
+                        "probabilities":None,"run1_mean":m1,"run2l_mean":m2,
+                        "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":False}
+                gate=False
+            else:
+                engine_map={"native_score_core":"score_core",
+                            "scoring_conceding_pathways":"pathway",
+                            "event_player_coach_bench_runtime":"event_player_coach_bench",
+                            "stateful_tactical_mc":"stateful_monte_carlo"}
+                vectors={}
+                for target,source in engine_map.items():
+                    vectors[f"{target}:run1"]=r1vec[source]
+                    vectors[f"{target}:run2l"]=r2vec[source]
+                try:
+                    from contract58321_amd371_fusion import fuse_eight_vectors
+                    calibrated=fuse_eight_vectors(vectors,dict(cal1))
+                    raw=calibrated["probabilities"]
+                    fused={"1":raw["p1"],"X":raw["px"],"2":raw["p2"]}
+                    fusion={"status":calibrated["status"] if gate else "BLOCKED_RUN1_RUN2L_DISAGREEMENT",
+                            "method":"AMD340_CHRONOLOGICAL_EIGHT_VECTOR_CALIBRATION",
+                            "vector_count":8,"probabilities":fused,"run1_mean":m1,"run2l_mean":m2,
+                            "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate,
+                            "calibration_id":calibrated["calibration_id"],
+                            "holdout_matches":calibrated["holdout_matches"],
+                            "fusion_input_sha256":calibrated["fusion_input_sha256"],
+                            "double_chance":calibrated["double_chance"]}
+                except Exception as exc:
+                    fusion={"status":"BLOCKED_CALIBRATION_OR_FUSION_VALIDATION",
+                            "method":"NO_PARTIAL_FUSION","vector_count":8,"probabilities":None,
+                            "run1_mean":m1,"run2l_mean":m2,
+                            "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":False,
+                            "error_type":type(exc).__name__,"error":str(exc)}
+                    gate=False
         else:
             gap=None; gate=False
             fusion={"status":"BLOCKED_INCOMPLETE_CALIBRATED_VECTOR_SET","method":"NO_PARTIAL_FUSION","vector_count":len(vec),"required_vector_count":8,"run1_calibrated_vectors":len(r1vec),"run2l_calibrated_vectors":len(r2vec),"probabilities":None,"missing_run1_engines":[n for n in ENGINE_NAMES if n not in r1vec],"missing_run2l_engines":[n for n in ENGINE_NAMES if n not in r2vec],"two_pp_gate_passed":False}
