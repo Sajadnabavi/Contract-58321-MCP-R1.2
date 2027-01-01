@@ -85,9 +85,10 @@ def compile_amd377_inputs(bundle,run_name,home_team_id,away_team_id,minimum_samp
 
 class NativeDualRunCoordinator:
     """Run1 -> immutable Freeze -> Postmortem -> fresh independent Run2-L."""
-    def __init__(self,acquire:Callable[[str],EvidenceBundle],compile_inputs:Callable[[EvidenceBundle,str],Mapping[str,Any]],engines:Mapping[str,Mapping[str,Any]],postmortem=None):
+    def __init__(self,acquire:Callable[[str],EvidenceBundle],compile_inputs:Callable[[EvidenceBundle,str],Mapping[str,Any]],engines:Mapping[str,Mapping[str,Any]],postmortem=None,clock:Callable[[],datetime]|None=None):
         self.acquire,self.compile_inputs,self.engines=acquire,compile_inputs,engines
         self.postmortem=postmortem or (lambda frozen:None)
+        self.clock=clock or (lambda:datetime.now(timezone.utc))
     def _engines(self,b,run):
         inputs=self.compile_inputs(b,run)
         if not isinstance(inputs,Mapping) or not inputs: raise CoordinatorError(f"{run}: typed input compiler returned no inputs")
@@ -108,7 +109,7 @@ class NativeDualRunCoordinator:
         boundary=freeze_run1(
             r1, acquisition_id=b1.acquisition_id, source_id=b1.source_id,
             acquired_at_utc=b1.acquired_at_utc,
-            frozen_at_utc=datetime.now(timezone.utc).isoformat(),
+            frozen_at_utc=self.clock().astimezone(timezone.utc).isoformat(),
             evidence_payload=b1.payload,
         )
         snap=RunSnapshot("Run1",b1.acquisition_id,b1.source_id,b1.acquired_at_utc,
