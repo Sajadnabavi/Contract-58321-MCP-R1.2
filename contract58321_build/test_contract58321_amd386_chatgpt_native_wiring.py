@@ -92,8 +92,9 @@ def test_amd386_attempts_openligadb_crosscheck_even_when_api_football_has_five_m
     monkeypatch.setattr(
         acquisition, "_acquire_window",
         lambda *args, window_name, **kwargs: {
-            "window": window_name, "sample_count": 5, "matches": [],
-            "source_ledger": [], "acquisition_id": f"api:{window_name}",
+            "window": window_name, "selected_provider": "API-Football",
+            "sample_count": 5, "matches": [], "source_ledger": [],
+            "acquisition_id": f"api:{window_name}",
         },
     )
     calls = []
