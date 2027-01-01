@@ -5,7 +5,7 @@ def setup_case(consumed=True, postmortem=None):
     calls=[]
     def acquire(run):
         calls.append(run); i=len(calls)
-        return EvidenceBundle(f"acq{i}",f"2027-01-0{i}T10:00:00Z",f"src{i}",{"run":run,"id":i})
+        return EvidenceBundle(f"acq{i}",f"2099-01-0{i}T10:00:00Z",f"src{i}",{"run":run,"id":i})
     def compile_inputs(bundle,run): return {"attack":1.2,"defence":0.9}
     def engine(inputs):
         return {"status":"CALIBRATED","probabilities":{"1":0.4,"X":0.3,"2":0.3},
@@ -36,7 +36,7 @@ def test_unknown_required_input_fails_closed():
     calls=[]
     def acquire(run):
         i=len(calls)+1; calls.append(run)
-        return EvidenceBundle(f"a{i}",f"2027-01-0{i}T10:00:00Z",f"s{i}",{"id":i})
+        return EvidenceBundle(f"a{i}",f"2099-01-0{i}T10:00:00Z",f"s{i}",{"id":i})
     def compiler(bundle,run): return {"attack":None}
     def engine(inputs): raise AssertionError("engine must not execute")
     engines={n:{"run":engine,"required_inputs":["attack"]} for n in ENGINE_NAMES}
@@ -46,6 +46,6 @@ def test_unknown_required_input_fails_closed():
 def test_run2_reused_identity_rejected():
     calls=[]
     def acquire(run):
-        calls.append(run); return EvidenceBundle("same","2027-01-01T10:00:00Z","same-source",{"id":len(calls)})
+        calls.append(run); return EvidenceBundle("same","2099-01-01T10:00:00Z","same-source",{"id":len(calls)})
     _,c=setup_case(); c.acquire=acquire
     with pytest.raises(CoordinatorError,match="reused"): c.execute()
