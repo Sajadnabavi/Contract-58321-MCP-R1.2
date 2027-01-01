@@ -77,7 +77,7 @@ def execute_four_engines_for_run(
         raise NativeRunError("run_label must be RUN1 or RUN2L")
 
     try:
-        evidence_qc = validate_match_evidence(evidence_manifest)
+        evidence_qc = validate_match_evidence(evidence_manifest, run_scope=run_label)
     except EvidenceGateError as exc:
         raise NativeRunError(f"evidence gate blocked {run_label}: {exc}") from exc
 
