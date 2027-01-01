@@ -25,6 +25,7 @@ from contract58321_openligadb import fetch_league_matches, OpenLigaDBError
 from contract58321_free_feature_builder import build_openligadb_features
 from contract58321_multi_provider import acquire_multi_provider_match_evidence
 from contract58321_evidence_acquisition import acquire_professional_evidence
+from contract58321_evidence_acquisition import acquire_professional_evidence_run
 from contract58321_fixture_discovery import discover_fixture_by_names
 from contract58321_independent_history import acquire_independent_recent_windows
 from contract58321_history_reconstruction import reconstruct_history_from_open_matchday
@@ -555,6 +556,23 @@ TOOLS=[
      "season_code":{"type":"string","pattern":"^[0-9]{4}$"}
    },"required":["home_team_name","away_team_name"],"additionalProperties":False}},
 
+ { "name":"contract58321_acquire_independent_run",
+   "description":"AMD337 native provider adapter: acquire exactly one run's two five-match windows. RUN1 fetches both teams' all-venue histories; RUN2L fetches fresh home-only history for the home team and away-only history for the away team. Call RUN1, complete freeze and postmortem, then invoke RUN2L. This tool never acquires both runs in one request and never claims engine execution or prediction release.",
+   "inputSchema":{"type":"object","properties":{
+     "run_label":{"type":"string","enum":["RUN1","RUN2L"]},
+     "fixture":{"type":"object","properties":{
+       "fixture_id":{"type":"string"},
+       "kickoff_utc":{"type":"string"},
+       "home_team_id":{"type":"integer","minimum":1},
+       "away_team_id":{"type":"integer","minimum":1},
+       "home_team_name":{"type":"string","minLength":1},
+       "away_team_name":{"type":"string","minLength":1},
+       "league_shortcut":{"type":"string","minLength":1},
+       "season":{"type":"integer","minimum":2000}
+     },"required":["kickoff_utc"],"additionalProperties":False},
+     "season":{"type":"integer","minimum":2000},
+     "timeout_seconds":{"type":"number","minimum":1,"maximum":60}
+   },"required":["run_label","fixture"],"additionalProperties":False}},
  { "name":"contract58321_execute_native_run",
    "description":"AMD375 native in-process numerical execution for one independently acquired run. Executes all four typed engines locally (no Render or remote simulation server), validates only the supplied RUN1 or RUN2L evidence scope, checks source lineage and returns four separate 1/X/2 vectors. Diagnostic/run artifact only: it does not fuse eight vectors, choose a final prediction or bypass the sequential Run1-freeze-postmortem-Run2L coordinator.",
    "inputSchema":{"type":"object","properties":{
