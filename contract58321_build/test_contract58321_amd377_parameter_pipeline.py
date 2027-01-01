@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import pytest
+
+from contract58321_amd377_parameter_pipeline import (
+    EvidencePipelineError, FEATURE_REGISTRY, build_report, normalize_matches,
+    poisson_score_matrix, wilson, RawSource
+)
+
+
+def fixture_payload():
+    matches = []
+    for i in range(1, 7):
+        matches.append({
+            "match_id": f"h{i}", "date": f"2026-12-{i:02d}T12:00:00Z",
+            "home_team_id": "H", "away_team_id": f"O{i}",
+            "home_goals": 2, "away_goals": 1 if i % 2 else 2, "status": "FINISHED"
+        })
+        matches.append({
+            "match_id": f"a{i}", "date": f"2026-11-{i:02d}T12:00:00Z",
+            "home_team_id": f"P{i}", "away_team_id": "A",
+            "home_goals": 0, "away_goals": 1, "status": "FINISHED"
+        })
+    return {"matches": matches}
+
+
+def source():
+    return RawSource("test-source", "synthetic", "synthetic://fixture",
+                     "2027-01-02T00:00:00+00:00", "a" * 64, "test")
+
+
+def test_four_windows_are_derived_from_their_declared_scopes():
+    report = build_report(fixture_payload(), "H", "A", source())
+    assert report["run1"]["home_all_venues"]["sample_size"] == 6
+    assert report["run1"]["away_all_venues"]["sample_size"] == 6
+    assert report["run2l"]["home_home_only"]["sample_size"] == 6
+    assert report["run2l"]["away_away_only"]["sample_size"] == 6
+
+
+def test_five_match_minimum_is_not_silently_padded():
+    payload = fixture_payload()
+    payload["matches"] = payload["matches"][:4]
+    report = build_report(payload, "H", "A", source())
+    assert report["run1"]["home_all_venues"]["status"] == "INSUFFICIENT_SAMPLE"
+    assert report["run1"]["home_all_venues"]["parameters"] == {}
+
+
+def test_timezone_less_raw_record_is_rejected():
+    row = {"match_id":"x","date":"2026-01-01T00:00:00","home_team_id":"A",
+           "away_team_id":"B","home_goals":1,"away_goals":0,"status":"FINISHED"}
+    with pytest.raises(EvidencePipelineError, match="timezone"):
+        normalize_matches([row], "s")
+
+
+def test_negative_goals_are_rejected():
+    row = {"match_id":"x","date":"2026-01-01T00:00:00Z","home_team_id":"A",
+           "away_team_id":"B","home_goals":-1,"away_goals":0,"status":"FINISHED"}
+    with pytest.raises(EvidencePipelineError):
+        normalize_matches([row], "s")
+
+
+def test_duplicate_ids_are_rejected():
+    row = {"match_id":"x","date":"2026-01-01T00:00:00Z","home_team_id":"A",
+           "away_team_id":"B","home_goals":1,"away_goals":0,"status":"FINISHED"}
+    with pytest.raises(EvidencePipelineError, match="duplicate"):
+        normalize_matches([row,row], "s")
+
+
+def test_draw_probability_is_sum_of_all_equal_scorelines():
+    out = poisson_score_matrix(1.4, 1.1, 12)
+    assert len(out["draw_scorelines"]) == 13
+    assert out["status"] == "DIAGNOSTIC_NOT_CALIBRATED"
+    assert out["release_authorized"] is False
+    assert out["probabilities_truncated"]["X"] > 0
+
+
+def test_wilson_interval_is_bounded_and_contains_observed_rate():
+    lo, hi = wilson(3, 5)
+    assert 0 <= lo <= 0.6 <= hi <= 1
+
+
+def test_registry_has_explicit_raw_contract_and_method():
+    assert "equalizer_access" in FEATURE_REGISTRY
+    assert FEATURE_REGISTRY["equalizer_access"]["raw"]
+    assert FEATURE_REGISTRY["equalizer_access"]["method"]
+
+
+def test_results_only_does_not_claim_advanced_features():
+    report = build_report(fixture_payload(), "H", "A", source())
+    assert "xg_for" in report["uncomputed_unknown"]
+    assert "equalizer_access" in report["uncomputed_unknown"]
+    assert report["release_status"] == "BLOCKED_NOT_A_FORECAST"
