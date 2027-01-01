@@ -7,7 +7,7 @@ from contract58321_evidence import validate_match_evidence, EvidenceGateError
 
 
 def _manifest(scope: str) -> dict:
-    kickoff = "2027-01-05T12:00:00+00:00"
+    kickoff = "2027-01-06T12:00:00+00:00"
     digest = hashlib.sha256(b"real provider payload fixture").hexdigest()
     source = {
         "source_id": "provider:history",
