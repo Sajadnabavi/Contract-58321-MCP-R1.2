@@ -31,6 +31,32 @@ def _result():
         "secondary_record_sha256": "d" * 64,
         "secondary_origin_id": "v3.football.api-sports.io",
         "secondary_provider_retrieved_at_utc": "2027-01-02T10:00:02+00:00",
+        "primary_envelope": {
+            "provider": "OpenLigaDB", "origin_id": "api.openligadb.de",
+            "source_id": "openligadb:match:77:goal-events", "payload_sha256": "a" * 64,
+            "retrieved_at_utc": "2027-01-02T10:00:00+00:00",
+            "fixture": {"kickoff_utc": "2026-12-20T15:00:00+00:00",
+                        "home_name": "Home FC", "away_name": "Away FC",
+                        "final_score": {"home": 2, "away": 1}},
+            "events": [
+                {"type": "goal", "minute": 10, "team_side": "home", "score_home": 1, "score_away": 0},
+                {"type": "goal", "minute": 40, "team_side": "away", "score_home": 1, "score_away": 1},
+                {"type": "goal", "minute": 70, "team_side": "home", "score_home": 2, "score_away": 1},
+            ],
+        },
+        "secondary_envelope": {
+            "provider": "API-Football", "origin_id": "v3.football.api-sports.io",
+            "source_id": "api-football:fixture:99:goal-events", "payload_sha256": "c" * 64,
+            "retrieved_at_utc": "2027-01-02T10:00:02+00:00",
+            "fixture": {"kickoff_utc": "2026-12-20T15:00:00+00:00",
+                        "home_name": "Home FC", "away_name": "Away FC",
+                        "final_score": {"home": 2, "away": 1}},
+            "events": [
+                {"type": "goal", "minute": 11, "team_side": "home", "score_home": 1, "score_away": 0},
+                {"type": "goal", "minute": 41, "team_side": "away", "score_home": 1, "score_away": 1},
+                {"type": "goal", "minute": 71, "team_side": "home", "score_home": 2, "score_away": 1},
+            ],
+        },
     }
 
 
