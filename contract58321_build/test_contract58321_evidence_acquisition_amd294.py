@@ -226,11 +226,12 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
     assert home_row["goal_sequence_recovery"]["status"] == "REAL_VALID_NOT_CROSSCHECKED"
     assert home_row["goal_sequence_recovery"]["release_to_engine"] is False
     assert home_row["goal_sequence_recovery"]["valid_source_ids"]
-    assert any(item["feature"] == "goal_events" for item in result["windows"]["run1_home_all_venue"]["source_ledger"])
-    snapshot_ledger = result["windows"]["run1_home_all_venue"]["source_ledger"][0]
-    assert home_row["goal_sequence_recovery"]["attempts"][0]["payload_sha256"] == snapshot_ledger["payload_sha256"]
-    assert snapshot_ledger["payload_hash_kind"] == "NORMALIZED_PROVIDER_OBJECT_SHA256"
-    assert len(snapshot_ledger["payload_sha256"]) == 64
+    ledger = result["windows"]["run1_home_all_venue"]["source_ledger"]
+    goal_ledger = next(item for item in ledger if item.get("feature") == "goal_events")
+    assert goal_ledger["source_id"] == home_row["goal_events_source_id"]
+    assert home_row["goal_sequence_recovery"]["attempts"][0]["payload_sha256"] == goal_ledger["payload_sha256"]
+    assert result["fallback"]["runs"]["RUN1"]["payload_hash_kind"] == "NORMALIZED_PROVIDER_OBJECT_SHA256"
+    assert len(result["fallback"]["runs"]["RUN1"]["payload_sha256"]) == 64
 
 
 def test_missed_penalty_does_not_increment_verified_score():
@@ -339,7 +340,6 @@ def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeyp
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
     ))
-
 
 
 def test_openligadb_run_uses_kickoff_minus_ten_cutoff(monkeypatch):
