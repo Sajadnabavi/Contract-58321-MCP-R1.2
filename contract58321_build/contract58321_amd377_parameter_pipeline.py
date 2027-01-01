@@ -304,40 +304,82 @@ def derive_team_features(matches: list[dict[str, Any]], team_id: str, venue: str
     }
 
 
-def poisson_score_matrix(home_lambda: float, away_lambda: float, max_goals: int = MAX_GOALS) -> dict[str, Any]:
-    """Diagnostic independent-Poisson score matrix; never a calibrated release by itself."""
+def poisson_score_matrix(home_lambda: float, away_lambda: float,
+                         max_goals: int | None = None,
+                         tail_tolerance: float = 1e-12) -> dict[str, Any]:
+    """Independent-Poisson diagnostic with adaptive tail bound by default.
+
+    With max_goals=None, expands both score axes until total omitted probability
+    outside the square is <= tail_tolerance. Thus the draw sum includes every
+    diagonal scoreline up to a mathematically bounded residual, rather than
+    silently discarding high-score draws. Supplying max_goals requests an
+    explicitly truncated diagnostic and never authorizes release.
+    """
     for name, value in (("home_lambda", home_lambda), ("away_lambda", away_lambda)):
         if isinstance(value, bool) or not isinstance(value, (int,float)) or not math.isfinite(value) or value < 0:
             raise EvidencePipelineError(f"{name} must be finite and non-negative")
-    if not isinstance(max_goals, int) or max_goals < 1 or max_goals > 30:
-        raise EvidencePipelineError("max_goals must be an integer in [1,30]")
-    def pmf(lam):
+    if max_goals is not None and (not isinstance(max_goals, int) or isinstance(max_goals, bool) or max_goals < 1 or max_goals > 1000):
+        raise EvidencePipelineError("max_goals must be None or an integer in [1,1000]")
+    if not isinstance(tail_tolerance, (int,float)) or isinstance(tail_tolerance, bool) or not math.isfinite(tail_tolerance) or not 0 < tail_tolerance < 1e-3:
+        raise EvidencePipelineError("tail_tolerance must be finite and in (0,1e-3)")
+    lh, la = float(home_lambda), float(away_lambda)
+
+    def pmf(lam: float, kmax: int) -> list[float]:
         vals = [math.exp(-lam)]
-        for k in range(1, max_goals+1):
-            vals.append(vals[-1]*lam/k)
+        for k in range(1, kmax + 1):
+            vals.append(vals[-1] * lam / k)
         return vals
-    hp, ap = pmf(float(home_lambda)), pmf(float(away_lambda))
+
+    if max_goals is None:
+        cutoff = max(12, int(max(lh, la) + 10 * math.sqrt(max(lh, la) + 1) + 10))
+        cutoff = min(cutoff, 1000)
+        while True:
+            hp, ap = pmf(lh, cutoff), pmf(la, cutoff)
+            retained_mass = sum(hp) * sum(ap)
+            omitted_tail = max(0.0, 1.0 - retained_mass)
+            if omitted_tail <= tail_tolerance:
+                break
+            if cutoff >= 1000:
+                raise EvidencePipelineError("could not meet Poisson tail tolerance within 1000 goals")
+            cutoff = min(1000, cutoff * 2)
+        adaptive = True
+    else:
+        cutoff = max_goals
+        hp, ap = pmf(lh, cutoff), pmf(la, cutoff)
+        retained_mass = sum(hp) * sum(ap)
+        omitted_tail = max(0.0, 1.0 - retained_mass)
+        adaptive = False
+
     p1 = px = p2 = 0.0
     scorelines = []
+    draw_scorelines = []
     for h, ph in enumerate(hp):
         for a, pa in enumerate(ap):
-            prob = ph*pa
-            scorelines.append({"home_goals":h,"away_goals":a,"probability":prob})
-            if h>a: p1 += prob
-            elif h==a: px += prob
-            else: p2 += prob
-    mass = p1+px+p2
-    tail = max(0.0, 1.0-mass)
+            prob = ph * pa
+            item = {"home_goals": h, "away_goals": a, "probability": prob}
+            scorelines.append(item)
+            if h > a:
+                p1 += prob
+            elif h == a:
+                px += prob
+                draw_scorelines.append(item)
+            else:
+                p2 += prob
     return {
         "status": "DIAGNOSTIC_NOT_CALIBRATED",
-        "method": "independent_poisson_truncated_score_matrix",
-        "probabilities_truncated": {"1":p1,"X":px,"2":p2},
-        "truncated_mass": mass, "omitted_tail_mass": tail,
-        "draw_scorelines": [x for x in scorelines if x["home_goals"] == x["away_goals"]],
-        "max_goals_per_team": max_goals,
+        "method": "independent_poisson_adaptive_score_matrix",
+        "probabilities_truncated": {"1": p1, "X": px, "2": p2},
+        "draw_probability_estimate": px,
+        "draw_probability_interval_due_to_tail": [px, min(1.0, px + omitted_tail)],
+        "truncated_mass": p1 + px + p2,
+        "omitted_tail_mass": omitted_tail,
+        "tail_tolerance": tail_tolerance,
+        "adaptive_cutoff": adaptive,
+        "max_goals_per_team": cutoff,
+        "draw_scorelines": draw_scorelines,
+        "scoreline_count": len(scorelines),
         "release_authorized": False
     }
-
 
 def build_report(payload: Mapping[str, Any], home_team_id: str, away_team_id: str,
                  source: RawSource, minimum: int = DEFAULT_MIN_SAMPLE) -> dict[str, Any]:
