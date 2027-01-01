@@ -90,3 +90,34 @@ def test_results_only_does_not_claim_advanced_features():
     assert "xg_for" in report["uncomputed_unknown"]
     assert "equalizer_access" in report["uncomputed_unknown"]
     assert report["release_status"] == "BLOCKED_NOT_A_FORECAST"
+
+
+def test_openligadb_adapter_maps_finished_final_score_only():
+    from contract58321_amd377_parameter_pipeline import parse_openligadb
+    raw = [{
+        "MatchID": 101, "MatchDateTimeUTC": "2026-12-01T18:00:00Z",
+        "MatchIsFinished": True,
+        "Team1": {"TeamId": 10}, "Team2": {"TeamId": 20},
+        "MatchResults": [
+            {"ResultTypeID": 1, "PointsTeam1": 0, "PointsTeam2": 0},
+            {"ResultTypeID": 2, "PointsTeam1": 2, "PointsTeam2": 1}
+        ]
+    }]
+    mapped = parse_openligadb(raw)
+    assert mapped[0]["match_id"] == 101
+    assert mapped[0]["home_goals"] == 2
+    assert mapped[0]["away_goals"] == 1
+    assert mapped[0]["status"] == "FINISHED"
+
+
+def test_openligadb_adapter_does_not_infer_unfinished_scores():
+    from contract58321_amd377_parameter_pipeline import parse_openligadb
+    raw = [{
+        "MatchID": 102, "MatchDateTimeUTC": "2027-01-03T18:00:00Z",
+        "MatchIsFinished": False,
+        "Team1": {"TeamId": 10}, "Team2": {"TeamId": 20},
+        "MatchResults": []
+    }]
+    mapped = parse_openligadb(raw)
+    assert mapped[0]["status"] == "SCHEDULED"
+    assert mapped[0]["home_goals"] is None
