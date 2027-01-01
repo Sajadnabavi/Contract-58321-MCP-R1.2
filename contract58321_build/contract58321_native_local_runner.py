@@ -225,6 +225,7 @@ def execute_four_engines_for_run(
     return {
         "status": "FOUR_NATIVE_ENGINES_EXECUTED",
         "run_label": run_label,
+        "acquisition_id": acquisition_id,
         "execution_mode": "IN_PROCESS_NO_RENDER_NO_REMOTE_SIMULATION_SERVER",
         "fixture": dict(fixture),
         "evidence_qc": evidence_qc,
