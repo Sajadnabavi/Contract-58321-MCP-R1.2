@@ -20,7 +20,7 @@ class DoubleChanceGateTests(unittest.TestCase):
     def test_conditional_probabilities_are_not_forced_to_fifty_fifty(self):
         v={"method":"CHRONOLOGICAL_ROLLING_ORIGIN_TOP_TWO","no_leakage":True,
            "holdout_matches":500,"covered_matches":470,"validation_id":"test"}
-        r=evaluate_double_chance({"1":.50,"X":.30,"2":.20},v)
+        r=evaluate_double_chance({"1":.20,"X":.48,"2":.32},v)
         conditional=r["conditional_probabilities_after_exclusion"]
         self.assertAlmostEqual(conditional["X"],.60)
         self.assertAlmostEqual(conditional["2"],.40)
