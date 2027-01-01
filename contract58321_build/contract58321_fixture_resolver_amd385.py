@@ -109,7 +109,8 @@ def resolve_api_football_fixture(client: Any, *, base_url: str, api_key: str,
 def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
                                  openligadb_match: Mapping[str, Any],
                                  kickoff_tolerance_minutes: int = 10,
-                                 goal_minute_tolerance: int = 2) -> dict[str, Any]:
+                                 goal_minute_tolerance: int = 2,
+                                 snapshot_payload_sha256: str | None = None) -> dict[str, Any]:
     """Resolve one finished OpenLigaDB record in API-Football and compare goal sequences."""
     if not isinstance(openligadb_match, Mapping):
         raise FixtureResolutionError("OpenLigaDB match record is required")
@@ -136,12 +137,21 @@ def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
         "team_side": "home" if str(e["team_id"]) == str(home_row.get("id")) else "away",
         "score_home": e["score_home"], "score_away": e["score_away"],
     } for e in normalized["events"]]
+    # A per-match raw HTTP body is not present in the normalized team_form row.
+    # Prefer the enclosing OpenLigaDB response hash when the caller supplies it;
+    # otherwise explicitly label the deterministic normalized-record digest.
+    raw_snapshot_hash = snapshot_payload_sha256 or openligadb_match.get("snapshot_payload_sha256")
+    hash_kind = "RAW_HTTP_RESPONSE_SHA256" if raw_snapshot_hash else "NORMALIZED_MATCH_RECORD_SHA256"
+    source_hash = raw_snapshot_hash or sha256(
+        json.dumps(openligadb_match, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                   default=str).encode("utf-8")).hexdigest()
+    if not isinstance(source_hash, str) or len(source_hash) != 64:
+        raise FixtureResolutionError("OpenLigaDB source hash must be a SHA-256 digest")
     primary = {
         "provider": "OpenLigaDB", "origin_id": "api.openligadb.de",
         "source_id": f"openligadb:match:{match_id}:goal-events",
         "retrieved_at_utc": openligadb_match.get("retrieved_at_utc") or datetime.now(timezone.utc).isoformat(),
-        "payload_sha256": openligadb_match.get("payload_sha256") or sha256(
-            json.dumps(openligadb_match, sort_keys=True, default=str).encode()).hexdigest(),
+        "payload_sha256": source_hash, "payload_hash_kind": hash_kind,
         "fixture": canonical, "events": primary_events,
     }
     resolution = resolve_api_football_fixture(
