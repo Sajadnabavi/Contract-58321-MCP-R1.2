@@ -85,24 +85,55 @@ def compile_amd377_inputs(bundle,run_name,home_team_id,away_team_id,minimum_samp
 
 class NativeDualRunCoordinator:
     """Run1 -> immutable Freeze -> Postmortem -> fresh independent Run2-L."""
-    def __init__(self,acquire:Callable[[str],EvidenceBundle],compile_inputs:Callable[[EvidenceBundle,str],Mapping[str,Any]],engines:Mapping[str,Mapping[str,Any]],postmortem=None,clock:Callable[[],datetime]|None=None):
+    def __init__(self,acquire:Callable[[str],EvidenceBundle],compile_inputs:Callable[[EvidenceBundle,str],Mapping[str,Any]],engines:Mapping[str,Mapping[str,Any]],postmortem=None,clock:Callable[[],datetime]|None=None,execution_policy:str="strict"):
+        if execution_policy not in {"strict","best_effort"}: raise CoordinatorError("execution_policy must be strict or best_effort")
         self.acquire,self.compile_inputs,self.engines=acquire,compile_inputs,engines
         self.postmortem=postmortem or (lambda frozen:None)
         self.clock=clock or (lambda:datetime.now(timezone.utc))
+        self.execution_policy=execution_policy
     def _engines(self,b,run):
         inputs=self.compile_inputs(b,run)
-        if not isinstance(inputs,Mapping) or not inputs: raise CoordinatorError(f"{run}: typed input compiler returned no inputs")
+        if not isinstance(inputs,Mapping):
+            raise CoordinatorError(f"{run}: typed input compiler must return a mapping")
         outs={}
         for name in ENGINE_NAMES:
             spec=self.engines.get(name)
-            if not isinstance(spec,Mapping) or not callable(spec.get("run")): raise CoordinatorError(f"{run}: missing engine {name}")
+            if not isinstance(spec,Mapping) or not callable(spec.get("run")):
+                if self.execution_policy=="strict": raise CoordinatorError(f"{run}: missing engine {name}")
+                outs[name]={"status":"BLOCKED_ENGINE_NOT_REGISTERED","required_inputs":list(spec.get("required_inputs",())) if isinstance(spec,Mapping) else [],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
+                continue
             req=set(spec.get("required_inputs",()))
-            if not req: raise CoordinatorError(f"{run}/{name}: required input schema empty")
-            for k in req:
-                if k not in inputs: raise CoordinatorError(f"{run}/{name}: required input {k} absent")
-                _num(inputs[k],f"{run}/{name}/{k}")
-            r=spec["run"](dict(inputs)); probs=_vector(r,name,run,req,inputs)
-            outs[name]={"probabilities":probs,"consumed_input_keys":sorted(r["consumed_input_keys"]),"lineage":dict(r["lineage"]),"status":r["status"]}
+            if not req:
+                if self.execution_policy=="strict": raise CoordinatorError(f"{run}/{name}: required input schema empty")
+                outs[name]={"status":"BLOCKED_EMPTY_INPUT_SCHEMA","required_inputs":[],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
+                continue
+            missing=sorted(k for k in req if k not in inputs or inputs[k] is None or isinstance(inputs[k],bool) or not isinstance(inputs[k],(int,float)) or not math.isfinite(float(inputs[k])))
+            if missing:
+                if self.execution_policy=="strict":
+                    label="UNKNOWN" if any(k in inputs and inputs[k] is None for k in missing) else "absent"
+                    raise CoordinatorError(f"{run}/{name}: required input {missing[0]} {label}")
+                outs[name]={"status":"BLOCKED_MISSING_INPUTS","required_inputs":sorted(req),"missing_inputs":missing,"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
+                continue
+            try:
+                r=spec["run"](dict(inputs))
+            except Exception as exc:
+                if self.execution_policy=="strict": raise
+                outs[name]={"status":"ENGINE_ERROR","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]},"error_type":type(exc).__name__,"error":str(exc)}
+                continue
+            if not isinstance(r,Mapping):
+                if self.execution_policy=="strict": raise CoordinatorError(f"{run}/{name}: engine result must be a mapping")
+                outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]},"error":"non-mapping result"}
+                continue
+            if r.get("status")!="CALIBRATED":
+                if self.execution_policy=="strict": _vector(r,name,run,req,inputs)
+                outs[name]={"status":str(r.get("status","UNSPECIFIED")),"required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"diagnostics":r.get("diagnostics")}
+                continue
+            try:
+                probs=_vector(r,name,run,req,inputs)
+                outs[name]={"probabilities":probs,"consumed_input_keys":sorted(r["consumed_input_keys"]),"lineage":dict(r["lineage"]),"status":"CALIBRATED","required_inputs":sorted(req),"missing_inputs":[]}
+            except Exception as exc:
+                if self.execution_policy=="strict": raise
+                outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"error_type":type(exc).__name__,"error":str(exc)}
         return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,"acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),"typed_inputs":dict(inputs),"engines":outs}
     def execute(self):
         b1=self.acquire("Run1"); _validate_bundle(b1,"Run1"); r1=self._engines(b1,"Run1")
@@ -127,18 +158,24 @@ class NativeDualRunCoordinator:
             # the specific FreezeBoundary failure as the chained cause.
             raise CoordinatorError(str(exc)) from exc
         r2=self._engines(b2,"Run2-L")
-        vec=[r1["engines"][n]["probabilities"] for n in ENGINE_NAMES]+[r2["engines"][n]["probabilities"] for n in ENGINE_NAMES]
-        fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
-        m1={k:sum(r1["engines"][n]["probabilities"][k] for n in ENGINE_NAMES)/4 for k in OUTCOMES}
-        m2={k:sum(r2["engines"][n]["probabilities"][k] for n in ENGINE_NAMES)/4 for k in OUTCOMES}
-        gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES); gate=gap<=.02+1e-12
-        return {"contract":"58321","coordinator":"AMD378-1.0.0","run1":r1,
+        r1vec={n:r1["engines"][n]["probabilities"] for n in ENGINE_NAMES if r1["engines"][n].get("status")=="CALIBRATED" and "probabilities" in r1["engines"][n]}
+        r2vec={n:r2["engines"][n]["probabilities"] for n in ENGINE_NAMES if r2["engines"][n].get("status")=="CALIBRATED" and "probabilities" in r2["engines"][n]}
+        vec=list(r1vec.values())+list(r2vec.values())
+        complete=len(r1vec)==4 and len(r2vec)==4
+        if complete:
+            fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
+            m1={k:sum(v[k] for v in r1vec.values())/4 for k in OUTCOMES}
+            m2={k:sum(v[k] for v in r2vec.values())/4 for k in OUTCOMES}
+            gap=max(abs(m1[k]-m2[k]) for k in OUTCOMES); gate=gap<=.02+1e-12
+            fusion={"status":"EIGHT_CALIBRATED_VECTORS_AVAILABLE","method":"equal_weight_mean_of_eight_engine_vectors","vector_count":8,"probabilities":fused,"run1_mean":m1,"run2l_mean":m2,"max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate}
+        else:
+            gap=None; gate=False
+            fusion={"status":"BLOCKED_INCOMPLETE_CALIBRATED_VECTOR_SET","method":"NO_PARTIAL_FUSION","vector_count":len(vec),"required_vector_count":8,"run1_calibrated_vectors":len(r1vec),"run2l_calibrated_vectors":len(r2vec),"probabilities":None,"missing_run1_engines":[n for n in ENGINE_NAMES if n not in r1vec],"missing_run2l_engines":[n for n in ENGINE_NAMES if n not in r2vec],"two_pp_gate_passed":False}
+        return {"contract":"58321","coordinator":"AMD378-AMD380-1.1.0","execution_policy":self.execution_policy,"run1":r1,
                 "freeze":{"sha256":snap.report_sha256,"payload_sha256":snap.payload_sha256,
                           "acquisition_id":snap.acquisition_id,"source_id":snap.source_id,"report_json":snap.report_json},
                 "postmortem":{"executed":True,"result":pm},"run2l":r2,
-                "fusion":{"method":"equal_weight_mean_of_eight_engine_vectors","vector_count":8,
-                          "probabilities":fused,"run1_mean":m1,"run2l_mean":m2,
-                          "max_run_gap_percentage_points":gap*100,"two_pp_gate_passed":gate},
-                "release_status":"ELIGIBLE_FOR_DOWNSTREAM_GATES" if gate else "BLOCKED_RUN_DISAGREEMENT",
+                "fusion":fusion,
+                "release_status":"ELIGIBLE_FOR_DOWNSTREAM_GATES" if gate else "BLOCKED_INCOMPLETE_OR_RUN_DISAGREEMENT",
                 "release_authorized":False,
-                "release_reason":"Coordinator does not replace chronological calibration, T-10, lineup/evidence gates or contract release authorization."}
+                "release_reason":"Eight calibrated vectors, chronological calibration, T-10, lineup/evidence gates and contract release authorization are independently required."}
