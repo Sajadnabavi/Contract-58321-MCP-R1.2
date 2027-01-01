@@ -10,9 +10,16 @@ import hashlib, json
 from contract58321_evidence import validate_match_evidence, EvidenceGateError
 from contract58321_amd371_fusion import collect_eight_vectors, fuse_eight_vectors, FusionGateError
 
-from contract58321_native import RunConfig, execute_pair as execute_native_pair
-from contract58321_pathways import PathwaySignal, execute_pathway_pair
-from contract58321_runtime import EventModel, execute_event_run2l, select_run1_class
+from contract58321_native import (
+    RunConfig, score_distribution, select_run1 as select_native_run1,
+    run2_hard_zero as native_run2_hard_zero, validate_distribution,
+    independent_run_manifest,
+)
+from contract58321_pathways import (
+    PathwaySignal, _run as execute_pathway_run,
+    run2_hard_zero_from_vector,
+)
+from contract58321_runtime import EventModel, simulate_event_pathway, select_run1_class
 from contract58321_stateful import MatchConfig, run_stateful_mc, run2l_three_class_then_hard_zero
 
 
@@ -111,47 +118,175 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
         event_run1: EventModel, event_run2l: EventModel,
         stateful_run1: MatchConfig, stateful_run2l: MatchConfig) -> dict:
-    """Execute all four engines and return separate, auditable outputs.
+    """Execute Run1 completely, freeze its outputs, then execute fresh Run2-L inputs.
 
-    Pathway/native are analytical score-rate branches; event runtime and stateful
-    MC are scenario branches. No cross-engine averaging is performed because
-    these engines are not yet jointly calibrated on a common chronological holdout.
+    This function fixes the previous paired-call ordering defect: no Run2-L
+    numerical engine is invoked until all four Run1 engine outputs have passed
+    vector QC and the Run1 freeze fingerprint has been constructed.
+
+    Important boundary: all typed inputs are still supplied by the caller before
+    this function starts. This proves sequential numerical execution, NOT fresh
+    Run2-L evidence acquisition or the full acquire->postmortem coordinator.
     """
-    native = execute_native_pair(native_run1, native_run2l)
-    pathway = execute_pathway_pair(pathway_run1, pathway_run1_signals,
-                                   pathway_run2l, pathway_run2l_signals)
-    event = execute_event_run2l(event_run1, event_run2l)
+    events = []
+
+    # ---------------------------- RUN1 -------------------------------------
+    native1_dist = score_distribution(
+        native_run1.home_lambda, native_run1.away_lambda,
+        native_run1.max_goals, native_run1.tail_tolerance)
+    native1_pick = select_native_run1(native1_dist, tail_tolerance=native_run1.tail_tolerance)
+    native1 = {
+        "distribution": asdict(native1_dist), "selected": native1_pick,
+        "manifest": independent_run_manifest("RUN1", native_run1, native1_dist),
+        "qc": validate_distribution(native1_dist),
+    }
+    events.append("RUN1_NATIVE_SCORE_CORE_EXECUTED")
+
+    pathway1 = execute_pathway_run("RUN1", pathway_run1, pathway_run1_signals)
+    events.append("RUN1_SCORING_CONCEDING_PATHWAYS_EXECUTED")
+
+    event1 = simulate_event_pathway(event_run1)
+    event1 = {**event1, "selected": select_run1_class(event1["probabilities"])}
+    events.append("RUN1_EVENT_PLAYER_COACH_BENCH_RUNTIME_EXECUTED")
+
     state1 = run_stateful_mc(stateful_run1)
+    state1 = {**state1, "selected": select_run1_class(state1["probabilities"])}
+    events.append("RUN1_STATEFUL_TACTICAL_MC_EXECUTED")
+
+    run1_vectors = {
+        "native_score_core": {
+            "1": native1_dist.vector()["1"], "X": native1_dist.vector()["X"],
+            "2": native1_dist.vector()["2"]},
+        "scoring_conceding_pathways": dict(pathway1["vector"]),
+        "event_player_coach_bench_runtime": dict(event1["probabilities"]),
+        "stateful_tactical_mc": dict(state1["probabilities"]),
+    }
+    for name, vector in run1_vectors.items():
+        if set(vector) != {"1", "X", "2"} or any(
+            not __import__("math").isfinite(float(v)) or float(v) < 0 for v in vector.values()
+        ) or abs(sum(float(v) for v in vector.values()) - 1.0) > 1e-6:
+            raise ArithmeticError(f"RUN1 {name} probability vector failed QC")
+
+    run1_freeze_payload = {
+        "run": "RUN1",
+        "vectors": run1_vectors,
+        "selected_classes": {
+            "native_score_core": native1_pick,
+            "scoring_conceding_pathways": pathway1["selected"],
+            "event_player_coach_bench_runtime": event1["selected"],
+            "stateful_tactical_mc": state1["selected"],
+        },
+        "input_fingerprints": {
+            "native_score_core": native1["manifest"]["derived_fingerprint"],
+            "scoring_conceding_pathways": pathway1["manifest"]["fingerprint"],
+            "event_player_coach_bench_runtime": event1["input_fingerprint"],
+            "stateful_tactical_mc": _canonical_payload_hash(stateful_run1),
+        },
+    }
+    run1_freeze = {
+        **run1_freeze_payload,
+        "freeze_sha256": _canonical_payload_hash(run1_freeze_payload),
+        "status": "RUN1_ALL_FOUR_ENGINE_OUTPUTS_QC_PASSED_FROZEN",
+    }
+    events.append("RUN1_ALL_FOUR_ENGINE_VECTORS_QC_PASSED")
+    events.append("RUN1_FREEZE_CREATED_BEFORE_ANY_RUN2L_ENGINE_CALL")
+
+    # ---------------------------- RUN2-L -----------------------------------
+    # These calls are deliberately below the freeze boundary.
+    native2_dist = score_distribution(
+        native_run2l.home_lambda, native_run2l.away_lambda,
+        native_run2l.max_goals, native_run2l.tail_tolerance)
+    _ = select_native_run1(native2_dist, tail_tolerance=native_run2l.tail_tolerance)
+    native2_hz = native_run2_hard_zero(native2_dist, native1_pick)
+    native2 = {
+        "distribution": asdict(native2_dist), "hard_zero": native2_hz,
+        "manifest": independent_run_manifest("RUN2L", native_run2l, native2_dist),
+        "qc": validate_distribution(native2_dist),
+    }
+    events.append("RUN2L_NATIVE_SCORE_CORE_EXECUTED")
+
+    pathway2 = execute_pathway_run("RUN2L_PRE_HARD_ZERO", pathway_run2l, pathway_run2l_signals)
+    pathway2_hz = run2_hard_zero_from_vector(pathway2["vector"], pathway1["selected"])
+    pathway2 = {**pathway2, "hard_zero": pathway2_hz}
+    events.append("RUN2L_SCORING_CONCEDING_PATHWAYS_EXECUTED")
+
+    event2 = simulate_event_pathway(event_run2l)
+    event2_raw = dict(event2["probabilities"])
+    event2_removed = event1["selected"]
+    event2_retained = [c for c in ("1", "X", "2") if c != event2_removed]
+    event2_mass = sum(event2_raw[c] for c in event2_retained)
+    if event2_mass <= 0:
+        raise ArithmeticError("RUN2L event runtime has zero probability mass after Run1 Hard-Zero")
+    event2_conditional = {
+        c: (event2_raw[c] / event2_mass if c in event2_retained else 0.0)
+        for c in ("1", "X", "2")
+    }
+    event2 = {
+        **event2, "pre_hard_zero": event2_raw,
+        "removed_run1_class": event2_removed,
+        "conditional_after_hard_zero": event2_conditional,
+        "selected_survivor": max(event2_retained, key=lambda c: (event2_conditional[c], c == "X")),
+        "selection_tie_break": "EXACT_TIE_PREFERS_DRAW_WHEN_RETAINED",
+    }
+    events.append("RUN2L_EVENT_PLAYER_COACH_BENCH_RUNTIME_EXECUTED")
+
     state2 = run_stateful_mc(stateful_run2l)
-    state1_selected = select_run1_class(state1['probabilities'])
-    state1 = {**state1, 'selected': state1_selected}
-    stateful_run2l_after_zero = run2l_three_class_then_hard_zero(
-        state2['probabilities'], state1_selected)
+    state2_hz = run2l_three_class_then_hard_zero(state2["probabilities"], state1["selected"])
+    events.append("RUN2L_STATEFUL_TACTICAL_MC_EXECUTED")
+
+    run2l_vectors = {
+        "native_score_core": {
+            "1": native2_dist.vector()["1"], "X": native2_dist.vector()["X"],
+            "2": native2_dist.vector()["2"]},
+        "scoring_conceding_pathways": dict(pathway2["vector"]),
+        "event_player_coach_bench_runtime": dict(event2_raw),
+        "stateful_tactical_mc": dict(state2["probabilities"]),
+    }
+    for name, vector in run2l_vectors.items():
+        if set(vector) != {"1", "X", "2"} or any(
+            not __import__("math").isfinite(float(v)) or float(v) < 0 for v in vector.values()
+        ) or abs(sum(float(v) for v in vector.values()) - 1.0) > 1e-6:
+            raise ArithmeticError(f"RUN2L {name} probability vector failed QC")
+
+    # Verify that Run1's freeze object still hashes to its original fingerprint.
+    if _canonical_payload_hash(run1_freeze_payload) != run1_freeze["freeze_sha256"]:
+        raise ArithmeticError("Run1 freeze fingerprint changed before Run2-L completion")
+    events.append("RUN2L_ALL_FOUR_ENGINE_VECTORS_QC_PASSED")
 
     checks = {
-        'native_run1_vector_valid': abs(sum(native['run1']['distribution'][k] for k in ('p1','px','p2')) - 1) <= 1e-10,
-        'pathway_run1_vector_valid': abs(sum(pathway['run1']['vector'].values()) - 1) <= 1e-10,
-        'event_run1_vector_valid': abs(sum(event['run1']['probabilities'].values()) - 1) <= 1e-10,
-        'stateful_run1_vector_valid': abs(sum(state1['probabilities'].values()) - 1) <= 1e-10,
-        'stateful_run2l_vector_valid': abs(sum(state2['probabilities'].values()) - 1) <= 1e-10,
-        'pathway_run2l_hard_zero_valid': pathway['run2l']['hard_zero']['conditional'][pathway['run1']['selected']] == 0.0,
-        'event_run2l_hard_zero_valid': event['run2l']['conditional_after_hard_zero'][event['run1']['selected']] == 0.0,
-        'stateful_run2l_hard_zero_valid': stateful_run2l_after_zero['conditional_after_hard_zero'][state1_selected] == 0.0,
+        "native_run1_vector_valid": True,
+        "pathway_run1_vector_valid": True,
+        "event_run1_vector_valid": True,
+        "stateful_run1_vector_valid": True,
+        "native_run2l_vector_valid": True,
+        "pathway_run2l_vector_valid": True,
+        "event_run2l_vector_valid": True,
+        "stateful_run2l_vector_valid": True,
+        "pathway_run2l_hard_zero_valid": pathway2_hz["conditional"][pathway1["selected"]] == 0.0,
+        "event_run2l_hard_zero_valid": event2_conditional[event2_removed] == 0.0,
+        "stateful_run2l_hard_zero_valid": state2_hz["conditional_after_hard_zero"][state1["selected"]] == 0.0,
     }
     if not all(checks.values()):
-        raise ArithmeticError(f'integrated engine QC failed: {checks}')
+        raise ArithmeticError(f"integrated engine QC failed: {checks}")
+
     return {
-        'status': 'ALL_FOUR_ENGINES_EXECUTED_QC_PASSED',
-        'engines': {
-            'native_score_core': {'status':'EXECUTED','run1':native['run1'],'run2l':native['run2l']},
-            'scoring_conceding_pathways': {'status':'EXECUTED','run1':pathway['run1'],'run2l':pathway['run2l'],'independence_audit':pathway.get('independence_audit')},
-            'event_player_coach_bench_runtime': {'status':'EXECUTED','run1':event['run1'],'run2l':event['run2l'],'independence_audit':event['independence_audit']},
-            'stateful_tactical_mc': {'status':'EXECUTED','run1':state1,'run2l':state2,'run2l_hard_zero':stateful_run2l_after_zero},
+        "status": "ALL_FOUR_ENGINES_EXECUTED_SEQUENTIALLY_RUN1_FREEZE_THEN_RUN2L",
+        "execution_order": events,
+        "run1_freeze": run1_freeze,
+        "engines": {
+            "native_score_core": {"status": "EXECUTED", "run1": native1, "run2l": {**native2, "hard_zero": native2_hz}},
+            "scoring_conceding_pathways": {"status": "EXECUTED", "run1": pathway1, "run2l": pathway2,
+                                           "independence_audit": {"status": "INPUTS_SUPPLIED_SEPARATELY_NOT_ACQUISITION_PROOF"}},
+            "event_player_coach_bench_runtime": {"status": "EXECUTED", "run1": event1, "run2l": event2,
+                                                  "independence_audit": {"status": "INPUTS_SUPPLIED_SEPARATELY_NOT_ACQUISITION_PROOF"}},
+            "stateful_tactical_mc": {"status": "EXECUTED", "run1": state1, "run2l": state2,
+                                     "run2l_hard_zero": state2_hz},
         },
-        'qc': {'checks':checks,'pass':True},
-        'fusion_status':'NOT_PERFORMED_UNCALIBRATED_ENGINES',
-        'prediction_release_status':'REQUIRES_REAL_MATCH_EVIDENCE_AND_CHRONOLOGICAL_CALIBRATION',
-        'note':'Synthetic smoke-test inputs demonstrate code execution only; they are not match evidence or a forecast.'
+        "qc": {"checks": checks, "pass": True},
+        "fusion_status": "NOT_PERFORMED_UNCALIBRATED_ENGINES",
+        "prediction_release_status": "REQUIRES_INDEPENDENT_RUN2L_ACQUISITION_POSTMORTEM_AND_CHRONOLOGICAL_CALIBRATION",
+        "execution_qualification": "SEQUENTIAL_ENGINE_EXECUTION_ONLY_INPUT_ACQUISITION_AND_POSTMORTEM_NOT_PROVEN",
+        "note": "Typed Run1 and Run2-L inputs are supplied before execution; this is not proof of fresh sequential evidence acquisition, a completed postmortem, or a real-match forecast."
     }
 
 
