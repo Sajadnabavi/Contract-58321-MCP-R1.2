@@ -172,6 +172,9 @@ def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
                 "fixture_resolution": resolution, "reason": str(exc), "events_complete": False}
     result = crosscheck_goal_sequences(primary, secondary, minute_tolerance=goal_minute_tolerance)
     return {**result, "fixture_resolution": resolution,
+            # Preserve the exact source envelopes for AMD387. A ledger row alone
+            # is not sufficient to reconstruct or validate a goal sequence.
+            "primary_envelope": primary, "secondary_envelope": secondary,
             "primary_source_id": primary["source_id"],
             "primary_payload_sha256": primary["payload_sha256"],
             "primary_provider_retrieved_at_utc": primary["retrieved_at_utc"],
