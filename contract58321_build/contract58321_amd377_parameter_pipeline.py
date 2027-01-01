@@ -119,7 +119,10 @@ def normalize_matches(rows: Any, source_id: str) -> list[dict[str, Any]]:
     for raw in rows:
         if not isinstance(raw, Mapping):
             raise EvidencePipelineError("each raw match must be an object")
-        match_id = str(raw.get("match_id", "")).strip()
+        raw_match_id = raw.get("match_id")
+        if raw_match_id is None:
+            raise EvidencePipelineError("missing match_id")
+        match_id = str(raw_match_id).strip()
         if not match_id or match_id in seen:
             raise EvidencePipelineError("missing or duplicate match_id")
         seen.add(match_id)
@@ -237,8 +240,30 @@ def _team_matches(matches: list[dict[str, Any]], team_id: str, venue: str) -> li
     return rows
 
 
+def _unknown_parameter_entries(derived: set[str], sample_size: int) -> dict[str, dict[str, Any]]:
+    unknown = {}
+    for name, spec in FEATURE_REGISTRY.items():
+        if name in derived:
+            continue
+        required = spec["minimum"]
+        unknown[name] = {
+            "parameter": name, "value": None, "unit": "UNKNOWN",
+            "status": "UNKNOWN", "method": spec["method"],
+            "required_raw_fields": spec["raw"], "minimum_sample": required,
+            "sample_size": sample_size,
+            "reason": (f"INSUFFICIENT_SAMPLE:{sample_size}<{required}"
+                       if sample_size < required and spec["raw"] == ["final_score"]
+                       else "REQUIRED_RAW_EVIDENCE_NOT_ACQUIRED_OR_NOT_VALIDATED")
+        }
+    return unknown
+
+
 def derive_team_features(matches: list[dict[str, Any]], team_id: str, venue: str,
                          source_id: str, minimum: int = DEFAULT_MIN_SAMPLE) -> dict[str, Any]:
+    if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+        raise EvidencePipelineError("minimum sample must be a positive integer")
+    if venue not in {"all", "home", "away"}:
+        raise EvidencePipelineError("venue must be all, home or away")
     rows = _team_matches(matches, team_id, venue)
     n = len(rows)
     if n < minimum:
@@ -246,6 +271,7 @@ def derive_team_features(matches: list[dict[str, Any]], team_id: str, venue: str
             "team_id": team_id, "venue_scope": venue, "status": "INSUFFICIENT_SAMPLE",
             "sample_size": n, "required_sample": minimum, "parameters": {},
             "unknown": list(FEATURE_REGISTRY),
+            "unknown_parameters": _unknown_parameter_entries(set(), n),
         }
     wins = sum(r["result"] == "W" for r in rows)
     draws = sum(r["result"] == "D" for r in rows)
@@ -293,9 +319,11 @@ def derive_team_features(matches: list[dict[str, Any]], team_id: str, venue: str
         source_id, rows, status="VERIFIED_DERIVED" if prior_draws else "UNKNOWN",
         reason=None if prior_draws else "No preceding draw state in observed sample"
     )
+    derived_names = set(params)
     return {
         "team_id": team_id, "venue_scope": venue, "status": "DERIVED",
         "sample_size": n, "parameters": params,
+        "unknown_parameters": _unknown_parameter_entries(derived_names, n),
         "limitations": [
             "Five-match estimates are noisy and descriptive; they are not calibrated forecast coefficients.",
             "draw_after_draw is a sequence descriptor, not causal in-match draw persistence.",
@@ -385,6 +413,10 @@ def build_report(payload: Mapping[str, Any], home_team_id: str, away_team_id: st
                  source: RawSource, minimum: int = DEFAULT_MIN_SAMPLE) -> dict[str, Any]:
     if str(home_team_id) == str(away_team_id):
         raise EvidencePipelineError("home and away team IDs must differ")
+    if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+        raise EvidencePipelineError("minimum sample must be a positive integer")
+    if not isinstance(payload, Mapping):
+        raise EvidencePipelineError("payload must be a mapping")
     matches = normalize_matches(payload.get("matches"), source.source_id)
     return {
         "contract": "58321", "pipeline": VERSION,
