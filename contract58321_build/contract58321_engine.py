@@ -101,6 +101,10 @@ def _validate_engine_source_links(manifest: dict, pathway_run1_signals,
             if not source or source.get("url") != intervention.source_url:
                 raise EvidenceGateError(f"event intervention source {intervention.source_id} is not in the evidence ledger")
     for config in (stateful_run1, stateful_run2l):
+        for state, source_ids in (config.state_effects_source_ids or {}).items():
+            for source_id in source_ids:
+                if source_id not in source_map:
+                    raise EvidenceGateError(f"stateful {state} effect source {source_id} is not in the evidence ledger")
         for item in (*config.effects, *config.interventions):
             if item.source_id not in source_map:
                 raise EvidenceGateError(f"stateful source {item.source_id} is not in the evidence ledger")

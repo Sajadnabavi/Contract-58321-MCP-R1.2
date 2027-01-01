@@ -5,7 +5,7 @@ football model. All team/player/coach/matchup effects are explicit caller inputs
 no default tactical coefficients are invented.
 """
 from __future__ import annotations
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from math import exp, isfinite, sqrt
 from typing import Dict, List, Mapping, Optional, Tuple
 import random
@@ -50,8 +50,9 @@ class MatchConfig:
     interventions: Tuple[Intervention, ...] = ()
     # State-specific log-rate effects, separately for both teams.
     # Keys: home_leading, home_trailing, level; values (home_delta, away_delta).
-    state_effects: Mapping[str, Tuple[float, float]] = field(default_factory=lambda: {
-        "home_leading": (0.0, 0.0), "home_trailing": (0.0, 0.0), "level": (0.0, 0.0)})
+    state_effects: Mapping[str, Tuple[float, float]] | None = None
+    # Provenance is mandatory for each score-state effect; numeric zero is not an implicit prior.
+    state_effects_source_ids: Mapping[str, Tuple[str, ...]] | None = None
 
     def validate(self):
         if not (isfinite(self.home_lambda90) and self.home_lambda90 > 0 and isfinite(self.away_lambda90) and self.away_lambda90 > 0):
@@ -66,9 +67,18 @@ class MatchConfig:
                 raise ValueError("intervention requires evidence status and source_id")
             if not all(isfinite(x) for x in (i.home_log_rate_delta, i.away_log_rate_delta)):
                 raise ValueError("invalid intervention effect")
-        for k in ("home_leading", "home_trailing", "level"):
-            if k not in self.state_effects or len(self.state_effects[k]) != 2 or not all(isfinite(x) for x in self.state_effects[k]):
-                raise ValueError("all state effects must be explicit finite pairs")
+        required_states = ("home_leading", "home_trailing", "level")
+        if not isinstance(self.state_effects, Mapping) or set(self.state_effects) != set(required_states):
+            raise ValueError("all three score-state effects must be explicitly supplied; silent zero defaults are forbidden")
+        if not isinstance(self.state_effects_source_ids, Mapping) or set(self.state_effects_source_ids) != set(required_states):
+            raise ValueError("each score-state effect requires its own source_id")
+        for k in required_states:
+            pair = self.state_effects[k]
+            if not isinstance(pair, (tuple, list)) or len(pair) != 2 or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and isfinite(x) for x in pair):
+                raise ValueError(f"{k}: state effects must be explicit finite HOME/AWAY pairs")
+            source_ids = self.state_effects_source_ids[k]
+            if not isinstance(source_ids, (tuple, list)) or not source_ids or any(not isinstance(x, str) or not x.strip() for x in source_ids):
+                raise ValueError(f"{k}: one or more state effect source_ids are mandatory")
 
 
 def _base_effects(cfg: MatchConfig):
@@ -159,6 +169,9 @@ def run_stateful_mc(cfg: MatchConfig) -> dict:
             "probabilities": probs, "mcse": mcse,
             "scoreline_probabilities": {k:v/cfg.simulations for k,v in sorted(score_counts.items())},
             "state_path_rates": {k:v/cfg.simulations for k,v in state_counts.items()},
+            "consumed_state_effects": {k: {"home_log_rate_effect": cfg.state_effects[k][0],
+                "away_log_rate_effect": cfg.state_effects[k][1],
+                "source_ids": list(cfg.state_effects_source_ids[k])} for k in ("home_leading", "home_trailing", "level")},
             "consumed_effects": [{"key":e.key,"source_id":e.source_id,"status":e.evidence_status,
                                   "consumer":e.consumer,"log_rate_effect":e.log_rate_effect,
                                   "uncertainty":e.uncertainty} for e in cfg.effects],

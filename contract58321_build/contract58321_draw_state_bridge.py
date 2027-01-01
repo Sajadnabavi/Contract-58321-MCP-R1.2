@@ -243,6 +243,9 @@ def build_dual_run_draw_configs(
                 "state_effects": {
                     key: list(value) for key, value in result["config"].state_effects.items()
                 },
+                "state_effects_source_ids": {
+                    key: list(value) for key, value in result["config"].state_effects_source_ids.items()
+                },
             },
             "status": result["status"],
             "numeric_consumer": result["numeric_consumer"],
