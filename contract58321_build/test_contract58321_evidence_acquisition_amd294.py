@@ -213,7 +213,11 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
     ))
-    assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith("UNKNOWN")
+    compiled_home = result["features"]["windows"]["run1_home_all_venue"]["matches"][0]
+    assert compiled_home["score_state"]["status"].startswith("UNKNOWN")
+    assert compiled_home["goal_sequence_complete"] is True
+    assert compiled_home["goal_events"][0]["score_home"] == 1
+    assert compiled_home["goal_sequence_recovery"]["status"] == "REAL_VALID_NOT_CROSSCHECKED"
     home_row = result["windows"]["run1_home_all_venue"]["matches"][0]
     assert home_row["goal_sequence_complete"] is True
     assert home_row["events_complete"] is False
