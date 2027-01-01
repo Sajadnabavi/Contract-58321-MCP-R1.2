@@ -270,7 +270,8 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
         raise ArithmeticError(f"integrated engine QC failed: {checks}")
 
     return {
-        "status": "ALL_FOUR_ENGINES_EXECUTED_SEQUENTIALLY_RUN1_FREEZE_THEN_RUN2L",
+        "status": "ALL_FOUR_ENGINES_EXECUTED_QC_PASSED",
+        "execution_mode": "SEQUENTIAL_RUN1_FREEZE_THEN_RUN2L",
         "execution_order": events,
         "run1_freeze": run1_freeze,
         "engines": {
