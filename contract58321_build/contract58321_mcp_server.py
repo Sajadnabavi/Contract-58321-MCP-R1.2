@@ -699,6 +699,16 @@ async def mcp(request: Request):
                 payload=archive_settle_forecast(args["forecast_id"],args["home_goals"],args["away_goals"])
             elif name=="contract58321_archive_durability_probe":
                 payload=archive_durability_probe()
+            elif name=="contract58321_execute_native_run":
+                payload=execute_four_engines_for_run(
+                    run_label=args["run_label"],
+                    evidence_manifest=args["evidence_manifest"],
+                    native_config=_run_config(args["native_config"]),
+                    pathway_config=_run_config(args["pathway_config"]),
+                    pathway_signals=[_pathway_signal(x) for x in args["pathway_signals"]],
+                    event_model=_event_model(args["event_model"]),
+                    stateful_config=_match_config(args["stateful_config"]),
+                )
             elif name=="contract58321_execute_match":
                 raise ValueError("Forecast execution is locked: direct caller-supplied engine payloads bypass the required native sequential acquisition, freeze, postmortem, and independent Run2-L lifecycle.")
             elif name=="contract58321_discover_and_acquire_match":
