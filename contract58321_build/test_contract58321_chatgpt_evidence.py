@@ -74,16 +74,24 @@ class AnalystPackageTests(unittest.TestCase):
             validate_analyst_package(p, "RUN1", FIXTURE)
 
 
-    def test_partial_one_to_four_real_matches_are_explicit_not_padded(self):
+    def test_each_analyst_window_rejects_one_to_four_matches(self):
+        for run, keys in (
+            ("RUN1", ("home_recent", "away_recent")),
+            ("RUN2L", ("home_team_home", "away_team_away")),
+        ):
+            for key in keys:
+                for count in range(1, 5):
+                    candidate = package(run, f"{run}-{key}-{count}", sample_count=5)
+                    candidate["samples"][key] = candidate["samples"][key][:count]
+                    with self.subTest(run=run, key=key, count=count):
+                        with self.assertRaisesRegex(AnalystPackageError, "at least five"):
+                            validate_analyst_package(candidate, run, FIXTURE)
+
+    def test_pair_rejects_partial_run_even_when_other_run_is_complete(self):
         r1 = package("RUN1", "r1-partial", sample_count=4)
-        r2 = package("RUN2L", "r2-partial", sample_count=2)
-        result = validate_independent_pair(r1, r2, FIXTURE)
-        self.assertEqual(result["status"], "BOTH_ANALYST_PACKAGES_VALIDATED_PARTIAL_SAMPLE")
-        self.assertEqual(result["sample_quality"]["run1"]["actual_counts"],
-                         {"home_recent": 4, "away_recent": 4})
-        self.assertEqual(result["sample_quality"]["run2l"]["actual_counts"],
-                         {"home_team_home": 2, "away_team_away": 2})
-        self.assertFalse(result["sample_quality"]["run1"]["status"] == "TARGET_MET")
+        r2 = package("RUN2L", "r2-complete", sample_count=5)
+        with self.assertRaisesRegex(AnalystPackageError, "at least five"):
+            validate_independent_pair(r1, r2, FIXTURE)
 
     def test_empty_analyst_sample_remains_unknown_and_is_rejected(self):
         p = package("RUN1", "r1-empty", sample_count=0)
