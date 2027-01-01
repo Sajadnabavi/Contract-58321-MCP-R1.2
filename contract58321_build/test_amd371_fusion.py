@@ -64,12 +64,14 @@ def test_double_chance_gate_releases_only_when_top_two_holdout_is_validated():
     assert result["double_chance"]["holdout_wilson_95_lower_bound"] > .85
 
 
-def test_double_chance_gate_rejects_weak_chronological_holdout():
+def test_double_chance_gate_blocks_weak_chronological_holdout_without_losing_diagnostics():
     calibration = _calibration()
     calibration["double_chance_validation"]["holdout_matches"] = 200
     calibration["double_chance_validation"]["covered_matches"] = 170
-    with pytest.raises(FusionGateError):
-        fuse_eight_vectors(_vectors(), calibration)
+    result = fuse_eight_vectors(_vectors(), calibration)
+    assert result["double_chance"]["status"] == "BLOCKED"
+    assert result["double_chance"]["holdout_wilson_95_lower_bound"] <= 0.85
+    assert result["double_chance"]["selected_outcomes"] == []
 
 
 def test_rejects_missing_or_incomplete_calibration():
