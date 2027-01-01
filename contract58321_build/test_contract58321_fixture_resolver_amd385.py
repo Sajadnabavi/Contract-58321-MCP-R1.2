@@ -90,6 +90,8 @@ def test_unresolved_fixture_never_fetches_second_goal_feed():
         api_key="x", openligadb_match={"match_id": 88, "kickoff": "2026-12-20T15:00:00Z",
         "finished": True, "home_team": {"id": 10, "name": "Home FC"},
         "away_team": {"id": 20, "name": "Away FC"}, "full_time_score": {"home": 1, "away": 1},
-        "goals": []})
+        "goals": [
+            {"scoreTeam1": 1, "scoreTeam2": 0, "matchMinute": 32, "scoringTeamId": 10},
+            {"scoreTeam1": 1, "scoreTeam2": 1, "matchMinute": 75, "scoringTeamId": 20}]})
     assert result["status"] == "NO_MATCH" and not result["release_to_engine"]
     assert len(client.calls) == 1
