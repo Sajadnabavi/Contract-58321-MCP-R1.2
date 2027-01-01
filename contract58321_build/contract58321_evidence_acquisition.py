@@ -702,12 +702,14 @@ def acquire_professional_evidence_run(*, fixture: Mapping[str, Any],
         api_rate_limited = False
         api_requests_made = 0
 
+    # AMD386 cross-provider goal verification is attempted on every run, not only
+    # when API-Football misses the five-match sample target. OpenLigaDB remains
+    # alternate evidence unless its verified sample is strictly larger.
     fallback = None
-    if not acquired or any(v.get("sample_count", 0) < 5 for v in acquired.values()):
-        try:
-            fallback_run = _openligadb_run(fixture=fixture, run_label=run_label)
-            fallback = fallback_run
-            for key, candidate in fallback_run["windows"].items():
+    try:
+        fallback_run = _openligadb_run(fixture=fixture, run_label=run_label)
+        fallback = fallback_run
+        for key, candidate in fallback_run["windows"].items():
                 current = acquired.get(key)
                 current_count = current.get("sample_count", 0) if current else 0
                 candidate_count = candidate.get("sample_count", 0)
@@ -733,8 +735,8 @@ def acquire_professional_evidence_run(*, fixture: Mapping[str, Any],
                         "source_ledger": candidate.get("source_ledger", []),
                     }
 
-        except Exception as exc:
-            fallback = {"status": "FALLBACK_FAILED", "error": f"{type(exc).__name__}: {exc}"}
+    except Exception as exc:
+        fallback = {"status": "FALLBACK_FAILED", "error": f"{type(exc).__name__}: {exc}"}
 
     expected_keys = [x[0] for x in window_specs]
     if set(acquired) - set(expected_keys):
