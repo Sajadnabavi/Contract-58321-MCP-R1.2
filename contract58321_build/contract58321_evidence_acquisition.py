@@ -476,6 +476,23 @@ def _crosscheck_openligadb_history_match(*, raw_match: Mapping[str, Any], snapsh
                        "record_sha256": result.get("secondary_record_sha256"),
                        "payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256", "status": result.get("status")})
     result["source_ledger"] = ledger
+    # AMD387 consumes original envelopes, not summaries or ledger hashes.
+    # Preserve both providers' exact normalized evidence only on a successful
+    # cross-check; failed/partial records remain diagnostics and cannot release.
+    if result.get("status") == "REAL_VALID_CROSSCHECKED" and result.get("release_to_engine") is True:
+        primary_envelope = result.get("primary_envelope")
+        secondary_envelope = result.get("secondary_envelope")
+        if isinstance(primary_envelope, Mapping) and isinstance(secondary_envelope, Mapping):
+            result["amd387_envelope_pair"] = {
+                "primary": dict(primary_envelope), "secondary": dict(secondary_envelope),
+                "status": "REAL_VALID_CROSSCHECKED",
+            }
+        else:
+            result["status"] = "BLOCKED_CROSSCHECK_ENVELOPES_NOT_PRESERVED"
+            result["release_to_engine"] = False
+            result["amd387_envelope_pair"] = None
+    else:
+        result["amd387_envelope_pair"] = None
     return result
 
 
