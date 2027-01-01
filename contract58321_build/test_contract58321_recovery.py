@@ -25,7 +25,6 @@ class RecoveryTests(unittest.TestCase):
         out=recover_until_valid(acquisition_routes=[('broken',lambda:1/0)],validator=bool,max_rounds=1)
         self.assertEqual(out.status,'UNRESOLVED'); self.assertEqual(out.attempts[0].status,'ROUTE_ERROR')
 
-if __name__=='__main__': unittest.main()
 
     def test_feature_recovery_crosschecks_independent_sources(self):
         sleeps=[]
@@ -102,3 +101,5 @@ if __name__=='__main__': unittest.main()
         self.assertEqual(out.status,"UNKNOWN_FINAL_AFTER_EXHAUSTIVE_RECOVERY")
         self.assertEqual(out.attempts[0].status,"INVALID_PROVENANCE")
         self.assertFalse(out.release_to_engine)
+
+if __name__=='__main__': unittest.main()
