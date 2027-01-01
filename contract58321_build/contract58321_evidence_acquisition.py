@@ -548,6 +548,8 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
         "retrieved_at_utc": snapshot["retrieved_at_utc"],
         "cache_status": snapshot.get("cache_status", "LIVE_SOURCE_SNAPSHOT"),
         "source_url": snapshot["source_url"], "windows": windows,
+        "payload_sha256": snapshot.get("payload_sha256") or _hash(snapshot.get("matches", [])),
+        "payload_hash_kind": snapshot.get("payload_hash_kind", "NORMALIZED_CACHE_CONTENT_SHA256"),
         "league_rows": league_rows,
         "team_resolution": resolved,
     }
