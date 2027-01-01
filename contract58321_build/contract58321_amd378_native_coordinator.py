@@ -4,6 +4,7 @@ import hashlib, json, math
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
+from contract58321_amd379_freeze_boundary import freeze_run1, validate_run2l_after_freeze
 
 ENGINE_NAMES=("score_core","pathway","event_player_coach_bench","stateful_monte_carlo")
 OUTCOMES=("1","X","2")
@@ -104,13 +105,21 @@ class NativeDualRunCoordinator:
         return {"run_name":run,"acquisition_id":b.acquisition_id,"source_id":b.source_id,"acquired_at_utc":b.acquired_at_utc,"payload_sha256":_digest(b.payload),"typed_inputs":dict(inputs),"engines":outs}
     def execute(self):
         b1=self.acquire("Run1"); _validate_bundle(b1,"Run1"); r1=self._engines(b1,"Run1")
-        frozen=_canonical(r1); fh=hashlib.sha256(frozen.encode()).hexdigest()
-        snap=RunSnapshot("Run1",b1.acquisition_id,b1.source_id,b1.acquired_at_utc,r1["payload_sha256"],frozen,fh)
+        boundary=freeze_run1(
+            r1, acquisition_id=b1.acquisition_id, source_id=b1.source_id,
+            acquired_at_utc=b1.acquired_at_utc,
+            frozen_at_utc=datetime.now(timezone.utc).isoformat(),
+            evidence_payload=b1.payload,
+        )
+        snap=RunSnapshot("Run1",b1.acquisition_id,b1.source_id,b1.acquired_at_utc,
+                         r1["payload_sha256"],boundary.report_json,boundary.report_sha256)
         pm=self.postmortem(json.loads(snap.report_json))
-        if hashlib.sha256(snap.report_json.encode()).hexdigest()!=snap.report_sha256: raise CoordinatorError("Run1 freeze integrity failure")
+        boundary.verify()
         b2=self.acquire("Run2-L"); _validate_bundle(b2,"Run2-L")
-        if b2.acquisition_id==b1.acquisition_id or b2.source_id==b1.source_id: raise CoordinatorError("Run2-L reused Run1 acquisition/source identity")
-        if _utc(b2.acquired_at_utc)<=_utc(b1.acquired_at_utc): raise CoordinatorError("Run2-L acquisition must be later than Run1")
+        validate_run2l_after_freeze(
+            boundary, acquisition_id=b2.acquisition_id, source_id=b2.source_id,
+            acquired_at_utc=b2.acquired_at_utc, evidence_payload=b2.payload,
+        )
         r2=self._engines(b2,"Run2-L")
         vec=[r1["engines"][n]["probabilities"] for n in ENGINE_NAMES]+[r2["engines"][n]["probabilities"] for n in ENGINE_NAMES]
         fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
