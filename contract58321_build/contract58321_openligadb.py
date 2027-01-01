@@ -5,6 +5,7 @@ are labelled REAL_PROVIDER_DATA, never treated as official or as T-10 captures.
 """
 from __future__ import annotations
 import json
+import hashlib
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
@@ -34,6 +35,7 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
             if response.status != 200:
                 raise OpenLigaDBError(f"OpenLigaDB HTTP {response.status}")
             raw = response.read()
+            raw_payload_sha256 = hashlib.sha256(raw).hexdigest()
             # Timestamp the completed response capture, not the pre-request moment.
             retrieved = datetime.now(timezone.utc).isoformat()
             payload = json.loads(raw.decode("utf-8"))
@@ -76,6 +78,8 @@ def fetch_league_matches(league: str, season: int, timeout: int = 20) -> dict[st
         "season":season,
         "league_shortcut":league,
         "match_count":len(matches),
+        "payload_sha256":raw_payload_sha256,
+        "payload_hash_kind":"RAW_HTTP_RESPONSE_SHA256",
         "matches":matches,
         "limitations":[
             "Community-maintained coverage; verify competition completeness and result quality",
@@ -107,6 +111,9 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
         if gf is None or ga is None: continue
         rows.append({"match_id":m["match_id"],"date":dt.astimezone(timezone.utc).isoformat(),
             "venue":venue,"opponent":opponent,"opponent_id":opponent_id,"goals_for":gf,"goals_against":ga,
+            "home_team_id":h["id"],"away_team_id":a["id"],"team_id":team_id,
+            "full_time_score":{"home":s["home"],"away":s["away"]},
+            "goal_events":list(m.get("goals") or []),
             "result":"W" if gf>ga else "D" if gf==ga else "L","status":"REAL_PROVIDER_DATA",
             "source_url":snapshot["source_url"]})
     rows.sort(key=lambda x:x["date"],reverse=True)
@@ -116,6 +123,51 @@ def team_form(snapshot: dict[str, Any], team_id: int, kickoff_utc: str) -> dict[
         "source":{"provider":"OpenLigaDB","url":snapshot["source_url"],
                   "retrieved_at_utc":snapshot["retrieved_at_utc"]},
         "status":"PARTIAL_RESULTS_ONLY"}
+
+def normalize_goal_events(match: dict[str, Any]) -> dict[str, Any]:
+    """Normalize OpenLigaDB goal feed without mislabelling it as a full event log."""
+    if not isinstance(match, dict):
+        raise OpenLigaDBError("goal-event match must be an object")
+    home_id, away_id = match.get("home_team_id"), match.get("away_team_id")
+    score = match.get("full_time_score") or {}
+    goals = match.get("goal_events")
+    if home_id is None or away_id is None or home_id == away_id or not isinstance(goals, list):
+        return {"status":"UNKNOWN_INVALID_GOAL_FEED","complete":False,"events":[],"reason":"team identity or goal list missing"}
+    final_home, final_away = score.get("home"), score.get("away")
+    if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (final_home, final_away)):
+        return {"status":"UNKNOWN_INVALID_FINAL_SCORE","complete":False,"events":[],"reason":"final score is not a non-negative integer pair"}
+    ordered = sorted(enumerate(goals), key=lambda pair: (
+        pair[1].get("matchMinute") if isinstance(pair[1], dict) and isinstance(pair[1].get("matchMinute"), int) else 10**9,
+        pair[0]))
+    previous_home = previous_away = 0
+    events = []
+    for _, item in ordered:
+        if not isinstance(item, dict):
+            return {"status":"GOAL_SEQUENCE_UNRECONCILED","complete":False,"events":events,"reason":"goal item is not an object"}
+        minute = item.get("matchMinute")
+        h, a, scorer = item.get("scoreTeam1"), item.get("scoreTeam2"), item.get("scoringTeamId")
+        if (isinstance(minute, bool) or not isinstance(minute, int) or not 0 <= minute <= 130
+                or any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a))
+                or str(scorer) not in {str(home_id), str(away_id)}):
+            return {"status":"GOAL_SEQUENCE_UNRECONCILED","complete":False,"events":events,"reason":"invalid minute, score progression or scoring team"}
+        dh, da = h-previous_home, a-previous_away
+        if dh < 0 or da < 0 or dh+da != 1:
+            return {"status":"GOAL_SEQUENCE_UNRECONCILED","complete":False,"events":events,"reason":"each goal must increment exactly one side"}
+        expected_scorer = str(home_id) if dh == 1 else str(away_id)
+        if str(scorer) != expected_scorer:
+            return {"status":"GOAL_SEQUENCE_UNRECONCILED","complete":False,"events":events,"reason":"scoring team disagrees with score progression"}
+        detail_parts=[]
+        if item.get("isPenalty") is True: detail_parts.append("penalty")
+        if item.get("isOwnGoal") is True: detail_parts.append("own goal")
+        if item.get("comment"): detail_parts.append(str(item["comment"]))
+        events.append({"minute":minute,"type":"goal","team_id":str(scorer),
+            "score_home":h,"score_away":a,"player_id":item.get("goalGetterID"),
+            "player_name":item.get("goalGetterName"),"detail":"; ".join(detail_parts)})
+        previous_home, previous_away = h, a
+    if (previous_home, previous_away) != (final_home, final_away):
+        return {"status":"GOAL_SEQUENCE_UNRECONCILED","complete":False,"events":events,"reason":"goal sequence does not reconcile to final score"}
+    return {"status":"GOAL_SEQUENCE_COMPLETE","complete":True,"events":events,
+            "limitation":"Goals-only feed; cards, substitutions, shots and other match events are not represented."}
 
 
 def resolve_team_names(snapshot: dict[str, Any], home_name: str, away_name: str) -> dict[str, Any]:
