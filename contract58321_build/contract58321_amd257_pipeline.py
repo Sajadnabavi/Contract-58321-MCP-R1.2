@@ -527,6 +527,25 @@ def run_pipeline(home_team_id: int, away_team_id: int, kickoff_utc: str,
                                          "run2l_home_home": len(h2), "run2l_away_away": len(a2)},
             }
 
+    # A single shared multi-season reconstruction bundle may help diagnostics,
+    # but it cannot prove a separately reacquired Run2-L evidence window. Keep
+    # those rows visible in the audit and fail closed before rate estimation.
+    if amd277_reconstruction.get("status") == "EXECUTED_HISTORICAL_RECONSTRUCTION":
+        blocked = _unresolved_acquisition_result(
+            home_team_id=home_team_id, away_team_id=away_team_id,
+            kickoff_utc=kickoff.isoformat(), provider=provider,
+            reason=("AMD370 blocked forecast computation: one shared historical reconstruction bundle "
+                    "was used to complete windows; a separate Run2-L acquisition of its own five-match "
+                    "venue-specific sample has not been proven."),
+            route_ledger=amd290_route_ledger)
+        blocked["amd277_historical_reconstruction"] = amd277_reconstruction
+        blocked["amd370_independence_audit"] = {
+            **independence_audit,
+            "status": "BLOCKED_SHARED_HISTORICAL_RECONSTRUCTION",
+            "historical_reconstruction_is_independent_run2l_acquisition": False,
+        }
+        return blocked
+
     if retrieved is None and provider == "openligadb" and historical_snapshots:
         eligible_retrievals = []
         for item in historical_snapshots:
