@@ -124,11 +124,9 @@ class NativeDualRunCoordinator:
                 named_audit=b.payload.get("amd386_goal_sequence_crosscheck", {})
                 goal_report=(named_audit.get("amd387_goal_evidence")
                              if isinstance(named_audit, Mapping) else None)
-            goal_rows=(goal_report.get("validated_goal_evidence", [])
-                       if isinstance(goal_report, Mapping) else [])
-            amd387_source_ids=sorted({str(line.get("source_id")) for row in goal_rows
-                if isinstance(row, Mapping) for line in row.get("provider_lineage", [])
-                if isinstance(line, Mapping) and line.get("source_id")})
+            amd387_source_ids=list(inputs.get("amd387_goal_source_ids", []))
+            if not isinstance(amd387_source_ids, list) or any(not isinstance(x, str) or not x for x in amd387_source_ids):
+                raise CoordinatorError(f"{run}: AMD387 validated source lineage is malformed")
             # When validated AMD387 features exist, every engine must explicitly
             # declare which of them it consumes. Otherwise the engine is not
             # allowed to claim a calibrated vector on an unconsumed evidence set.
