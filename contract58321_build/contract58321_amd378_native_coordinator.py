@@ -117,10 +117,15 @@ class NativeDualRunCoordinator:
         pm=self.postmortem(json.loads(snap.report_json))
         boundary.verify()
         b2=self.acquire("Run2-L"); _validate_bundle(b2,"Run2-L")
-        validate_run2l_after_freeze(
-            boundary, acquisition_id=b2.acquisition_id, source_id=b2.source_id,
-            acquired_at_utc=b2.acquired_at_utc, evidence_payload=b2.payload,
-        )
+        try:
+            validate_run2l_after_freeze(
+                boundary, acquisition_id=b2.acquisition_id, source_id=b2.source_id,
+                acquired_at_utc=b2.acquired_at_utc, evidence_payload=b2.payload,
+            )
+        except Exception as exc:
+            # Keep the coordinator's public error contract stable while preserving
+            # the specific FreezeBoundary failure as the chained cause.
+            raise CoordinatorError(str(exc)) from exc
         r2=self._engines(b2,"Run2-L")
         vec=[r1["engines"][n]["probabilities"] for n in ENGINE_NAMES]+[r2["engines"][n]["probabilities"] for n in ENGINE_NAMES]
         fused={k:sum(v[k] for v in vec)/8 for k in OUTCOMES}
