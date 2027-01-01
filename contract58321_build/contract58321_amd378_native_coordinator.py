@@ -87,9 +87,15 @@ def compile_amd377_inputs(bundle,run_name,home_team_id,away_team_id,minimum_samp
         from contract58321_amd387_goal_evidence_bridge import attach_to_typed_inputs
     except ImportError as exc:
         raise CoordinatorError("AMD387 goal-evidence bridge is not importable beside AMD378") from exc
-    goal_report=bundle.payload.get("amd387_goal_evidence", {})
+    goal_report=bundle.payload.get("amd387_goal_evidence")
+    if goal_report is None:
+        named_audit=bundle.payload.get("amd386_goal_sequence_crosscheck", {})
+        goal_report=(named_audit.get("amd387_goal_evidence")
+                     if isinstance(named_audit, Mapping) else None)
+    if goal_report is None:
+        goal_report={"status":"UNKNOWN_NO_AMD387_ENVELOPES","validated_goal_evidence":[]}
     if not isinstance(goal_report, Mapping):
-        raise CoordinatorError("AMD387 evidence payload must be a mapping; UNKNOWN is not a substitute")
+        raise CoordinatorError("AMD387 evidence payload must be a mapping; malformed evidence is not a default")
     inputs=attach_to_typed_inputs(inputs, goal_report, minimum_matches=20)
     return inputs
 
@@ -113,6 +119,16 @@ class NativeDualRunCoordinator:
                 outs[name]={"status":"BLOCKED_ENGINE_NOT_REGISTERED","required_inputs":list(spec.get("required_inputs",())) if isinstance(spec,Mapping) else [],"missing_inputs":[],"consumed_input_keys":[],"lineage":{"source_ids":[b.source_id]}}
                 continue
             req=set(spec.get("required_inputs",()))
+            goal_report=b.payload.get("amd387_goal_evidence")
+            if goal_report is None:
+                named_audit=b.payload.get("amd386_goal_sequence_crosscheck", {})
+                goal_report=(named_audit.get("amd387_goal_evidence")
+                             if isinstance(named_audit, Mapping) else None)
+            goal_rows=(goal_report.get("validated_goal_evidence", [])
+                       if isinstance(goal_report, Mapping) else [])
+            amd387_source_ids=sorted({str(line.get("source_id")) for row in goal_rows
+                if isinstance(row, Mapping) for line in row.get("provider_lineage", [])
+                if isinstance(line, Mapping) and line.get("source_id")})
             # When validated AMD387 features exist, every engine must explicitly
             # declare which of them it consumes. Otherwise the engine is not
             # allowed to claim a calibrated vector on an unconsumed evidence set.
@@ -157,7 +173,12 @@ class NativeDualRunCoordinator:
                 continue
             try:
                 probs=_vector(r,name,run,req,inputs)
-                outs[name]={"probabilities":probs,"consumed_input_keys":sorted(r["consumed_input_keys"]),"lineage":dict(r["lineage"]),"status":"CALIBRATED","required_inputs":sorted(req),"missing_inputs":[]}
+                engine_lineage=dict(r["lineage"])
+                consumed=set(r["consumed_input_keys"])
+                consumed_amd387={k for k in req if k.startswith("amd387_")}
+                if consumed_amd387 and not set(amd387_source_ids).issubset(set(engine_lineage.get("source_ids", []))):
+                    raise CoordinatorError(f"{run}/{name}: AMD387 provider lineage missing from engine output")
+                outs[name]={"probabilities":probs,"consumed_input_keys":sorted(consumed),"lineage":engine_lineage,"status":"CALIBRATED","required_inputs":sorted(req),"missing_inputs":[]}
             except Exception as exc:
                 if self.execution_policy=="strict": raise
                 outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"error_type":type(exc).__name__,"error":str(exc)}
