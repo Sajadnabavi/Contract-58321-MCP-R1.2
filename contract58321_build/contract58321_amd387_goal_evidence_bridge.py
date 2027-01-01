@@ -2,7 +2,7 @@
 from __future__ import annotations
 from hashlib import sha256
 import json
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping, Sequence\nfrom datetime import datetime
 from contract58321_goal_crosscheck import crosscheck_goal_sequences, GoalCrosscheckError
 
 class GoalEvidenceBridgeError(ValueError):
@@ -78,16 +78,76 @@ def bridge_fixture_pairs(pairs: Sequence[tuple[Mapping[str, Any], Mapping[str, A
             "limitations": ["Only independently cross-checked goal sequences are admitted.",
                             "This is not a complete match-event timeline."]}
 
+def _valid_bridge_row(row: Any) -> bool:
+    """Reject hand-built status flags: require AMD387's complete immutable evidence shape."""
+    if not isinstance(row, Mapping) or row.get("status") != "REAL_VALID_CROSSCHECKED" or row.get("scope") != "GOAL_SEQUENCE_ONLY":
+        return False
+    fixture, events = row.get("fixture"), row.get("goal_events")
+    lineage, checked = row.get("provider_lineage"), row.get("crosscheck")
+    if not isinstance(fixture, Mapping) or not isinstance(events, list) or not isinstance(lineage, list) or len(lineage) != 2 or not isinstance(checked, Mapping):
+        return False
+    if checked.get("status") != "REAL_VALID_CROSSCHECKED" or checked.get("release_to_engine") is not True:
+        return False
+    try:
+        # Validate fixture identity, timestamps, independent provider origins and hashes.
+        _utc = datetime.fromisoformat
+        kick = fixture["kickoff_utc"]
+        parsed = _utc(str(kick).replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return False
+        score = fixture["final_score"]
+        if any(isinstance(score.get(k), bool) or not isinstance(score.get(k), int) or score[k] < 0 for k in ("home", "away")):
+            return False
+        providers, origins, source_ids = set(), set(), set()
+        for item in lineage:
+            if not isinstance(item, Mapping):
+                return False
+            providers.add(str(item["provider"]).casefold())
+            origins.add(str(item["origin_id"]).casefold())
+            source_ids.add(str(item["source_id"]))
+            digest = str(item["payload_sha256"]).lower()
+            if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                return False
+            retrieved = _utc(str(item["retrieved_at_utc"]).replace("Z", "+00:00"))
+            if retrieved.tzinfo is None or retrieved.utcoffset() is None:
+                return False
+        if len(providers) != 2 or len(origins) != 2 or len(source_ids) != 2:
+            return False
+        if set(checked.get("source_ids", [])) != source_ids:
+            return False
+        seq, previous = [], (0, 0)
+        for event in events:
+            if not isinstance(event, Mapping):
+                return False
+            minute, side = event.get("minute"), event.get("team_side")
+            h, a = event.get("score_home"), event.get("score_away")
+            if isinstance(minute, bool) or not isinstance(minute, int) or not 0 <= minute <= 130:
+                return False
+            if side not in {"home", "away"} or any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (h, a)):
+                return False
+            dh, da = h - previous[0], a - previous[1]
+            if dh < 0 or da < 0 or dh + da != 1 or (side == "home" and (dh, da) != (1, 0)) or (side == "away" and (dh, da) != (0, 1)):
+                return False
+            seq.append((minute, side, h, a))
+            previous = (h, a)
+        if previous != (score["home"], score["away"]):
+            return False
+        if checked.get("goal_sequence_sha256") != _sha(seq):
+            return False
+        normalized = {"fixture": dict(fixture), "goal_events": [dict(x) for x in events],
+                      "goal_sequence_sha256": checked["goal_sequence_sha256"]}
+        return row.get("evidence_id") == "amd387:" + _sha(normalized)[:24]
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def compile_goal_features(evidence_rows: Sequence[Mapping[str, Any]], minimum_matches: int = 20) -> dict[str, Any]:
     """Derive conservative match-level lead-loss/draw-after-lead rates or explicit UNKNOWN."""
     if isinstance(minimum_matches, bool) or not isinstance(minimum_matches, int) or minimum_matches < 1:
         raise GoalEvidenceBridgeError("minimum_matches must be a positive integer")
     if not isinstance(evidence_rows, (list, tuple)):
         raise GoalEvidenceBridgeError("evidence_rows must be a sequence")
-    valid = [x for x in evidence_rows if isinstance(x, Mapping)
-             and x.get("status") == "REAL_VALID_CROSSCHECKED"
-             and x.get("scope") == "GOAL_SEQUENCE_ONLY"
-             and isinstance(x.get("goal_events"), list) and isinstance(x.get("fixture"), Mapping)]
+    valid = [x for x in evidence_rows if _valid_bridge_row(x)]
     source_ids = sorted({line.get("source_id") for row in valid
                          for line in row.get("provider_lineage", []) if line.get("source_id")})
     unknown = {"value": None, "status": "UNKNOWN", "unit": "proportion",
