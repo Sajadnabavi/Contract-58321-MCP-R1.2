@@ -27,7 +27,15 @@ class VerifiedExecutionTests(unittest.TestCase):
         self.assertTrue(out['qc']['pass'])
         self.assertEqual(len(out['engines']),4)
         self.assertTrue(all(x['status']=='EXECUTED' for x in out['engines'].values()))
-        self.assertIn('Synthetic smoke-test',out['note'])
+        self.assertIn('not proof of fresh sequential evidence acquisition',out['note'])
+        order=out['execution_order']
+        self.assertLess(order.index('RUN1_STATEFUL_TACTICAL_MC_EXECUTED'),
+                        order.index('RUN1_FREEZE_CREATED_BEFORE_ANY_RUN2L_ENGINE_CALL'))
+        self.assertLess(order.index('RUN1_FREEZE_CREATED_BEFORE_ANY_RUN2L_ENGINE_CALL'),
+                        order.index('RUN2L_NATIVE_SCORE_CORE_EXECUTED'))
+        self.assertEqual(out['run1_freeze']['status'],
+                         'RUN1_ALL_FOUR_ENGINE_OUTPUTS_QC_PASSED_FROZEN')
+        self.assertEqual(len(out['engines']),4)
 
     def test_public_wrapper_rejects_synthetic_fixture(self):
         with self.assertRaises(ValueError): execute_verified_match(evidence_manifest=self.manifest(),**self.inputs())
