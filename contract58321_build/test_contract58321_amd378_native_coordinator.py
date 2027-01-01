@@ -19,7 +19,8 @@ def test_order_and_eight_vector_fusion():
     calls,c=setup_case(); out=c.execute()
     assert calls==["Run1","Run2-L"]
     assert out["fusion"]["vector_count"]==8
-    assert out["fusion"]["probabilities"]=={"1":0.4,"X":0.3,"2":0.3}
+    assert out["fusion"]["status"]=="BLOCKED_CHRONOLOGICAL_CALIBRATION_MISSING_OR_MISMATCH"
+    assert out["fusion"]["probabilities"] is None
     assert out["release_authorized"] is False
 
 def test_missing_consumption_fails_closed():
