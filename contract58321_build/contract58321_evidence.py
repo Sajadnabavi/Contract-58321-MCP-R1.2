@@ -37,8 +37,14 @@ def _dt(value: str, field: str) -> datetime:
         raise EvidenceGateError(f"{field}: timezone offset required")
     return out.astimezone(timezone.utc)
 
-def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
-    """Fail closed unless required real-match evidence/provenance is represented."""
+def validate_match_evidence(manifest: dict[str, Any], run_scope: str = "BOTH") -> dict[str, Any]:
+    """Validate one immutable run scope or the complete four-window manifest.
+
+    RUN1 validates only its two all-venue windows; RUN2L validates only its
+    independently reacquired home-only/away-only windows. BOTH retains the
+    legacy complete-manifest contract. This prevents Run1 from needing or
+    seeing Run2-L evidence before its freeze/postmortem.
+    """
     if not isinstance(manifest, dict) or manifest.get("mode") != "REAL_MATCH":
         raise EvidenceGateError("manifest mode must be REAL_MATCH; synthetic fixtures cannot pass")
     fixture = manifest.get("fixture") or {}
@@ -117,6 +123,8 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
     if missing:
         raise EvidenceGateError(f"missing required evidence fields: {sorted(missing)}")
 
+    if run_scope not in {"RUN1", "RUN2L", "BOTH"}:
+        raise EvidenceGateError("run_scope must be RUN1, RUN2L or BOTH")
     samples = manifest.get("recent_matches") or {}
 
     def validate_recent_sample(name: str, entries: Any, expected_venue: str | None = None) -> None:
@@ -150,13 +158,14 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if dates != sorted(dates, reverse=True):
             raise EvidenceGateError(f"{name}: records must be ordered newest-first")
 
-    # Five verified records are mandatory in every independent window.
-    # Insufficient windows fail closed; no padding or cross-run reuse is allowed.
-    # Run2-L remains venue-specific and must be independently acquired.
-    validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
-    validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
-    validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
-    validate_recent_sample("away_team_away", samples.get("away_team_away"), "away")
+    # A run sees only its own two windows. BOTH is retained for existing
+    # callers that explicitly validate a complete four-window package.
+    if run_scope in {"RUN1", "BOTH"}:
+        validate_recent_sample("home_team_all_venue", samples.get("home_team_all_venue"))
+        validate_recent_sample("away_team_all_venue", samples.get("away_team_all_venue"))
+    if run_scope in {"RUN2L", "BOTH"}:
+        validate_recent_sample("home_team_home", samples.get("home_team_home"), "home")
+        validate_recent_sample("away_team_away", samples.get("away_team_away"), "away")
 
     # Exact T-10 is a qualification status, not a global kill-switch. The
     # contract permits a PARTIAL forecast when an exact immutable stadium-local
@@ -204,13 +213,18 @@ def validate_match_evidence(manifest: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(ids, list) or not ids or not set(ids).issubset(record_ids):
             raise EvidenceGateError(f"{consumer}: must reference valid evidence record_ids")
 
-    sample_counts = {
-        "run1_home_all_venue": len(samples.get("home_team_all_venue", [])),
-        "run1_away_all_venue": len(samples.get("away_team_all_venue", [])),
-        "run2l_home_home": len(samples.get("home_team_home", [])),
-        "run2l_away_away": len(samples.get("away_team_away", [])),
-    }
-    sample_target_met = all(count >= 5 for count in sample_counts.values())
+    sample_counts = {}
+    if run_scope in {"RUN1", "BOTH"}:
+        sample_counts.update({
+            "run1_home_all_venue": len(samples.get("home_team_all_venue", [])),
+            "run1_away_all_venue": len(samples.get("away_team_all_venue", [])),
+        })
+    if run_scope in {"RUN2L", "BOTH"}:
+        sample_counts.update({
+            "run2l_home_home": len(samples.get("home_team_home", [])),
+            "run2l_away_away": len(samples.get("away_team_away", [])),
+        })
+    sample_target_met = bool(sample_counts) and all(count >= 5 for count in sample_counts.values())
     missing_optional_fields = sorted(OPTIONAL_FIELDS - seen_fields)
     return {
         "status": "EVIDENCE_METADATA_GATE_PASSED" if sample_target_met else "EVIDENCE_METADATA_GATE_PARTIAL_LOW_SAMPLE",
