@@ -170,3 +170,21 @@ def test_amd386_named_prediction_path_crosschecks_recent_goal_matches(monkeypatc
     assert got["release_to_engine"] is False
     assert got["events_complete"] is False
     assert got["source_ledger"][0]["source_id"] == "api-football:event:1"
+
+def test_amd386_rejects_merged_multiseason_snapshot_provenance(monkeypatch):
+    monkeypatch.setattr(acquisition.httpx, "Client", FakeClient)
+    def forbidden(*args, **kwargs):
+        raise AssertionError("multi-season aggregate must not be cross-checked with one season hash")
+    monkeypatch.setattr(acquisition, "crosscheck_openligadb_match", forbidden)
+    got = acquisition._crosscheck_openligadb_history_match(
+        raw_match={"match_id": 77},
+        snapshot={
+            "source_url": "MULTI_SEASON_HISTORICAL_RESOLUTION",
+            "retrieved_at_utc": "2027-01-02T10:00:00+00:00",
+            "payload_sha256": "a" * 64,
+            "payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256",
+        },
+        api_key="configured-secret", api_base_url="https://v3.football.api-sports.io",
+    )
+    assert got["status"] == "NOT_RUN_MULTI_SEASON_PROVENANCE_NOT_MATCH_SPECIFIC"
+    assert got["release_to_engine"] is False
