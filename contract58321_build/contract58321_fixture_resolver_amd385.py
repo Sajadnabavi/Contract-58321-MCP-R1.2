@@ -103,6 +103,7 @@ def resolve_api_football_fixture(client: Any, *, base_url: str, api_key: str,
         "candidate": candidates[0] if len(candidates) == 1 else None,
         "rejected_counts": rejected, "lookup_payload_sha256": sha256(raw).hexdigest(),
         "provider": "API-Football", "origin_id": parsed.hostname.lower(),
+        "lookup_retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
     }
 
 
@@ -171,9 +172,16 @@ def crosscheck_openligadb_match(client: Any, *, api_base_url: str, api_key: str,
                 "fixture_resolution": resolution, "reason": str(exc), "events_complete": False}
     result = crosscheck_goal_sequences(primary, secondary, minute_tolerance=goal_minute_tolerance)
     return {**result, "fixture_resolution": resolution,
+            "primary_source_id": primary["source_id"],
+            "primary_payload_sha256": primary["payload_sha256"],
             "primary_provider_retrieved_at_utc": primary["retrieved_at_utc"],
             "primary_payload_hash_kind": primary["payload_hash_kind"],
+            "secondary_source_id": secondary["source_id"],
+            "secondary_payload_sha256": secondary["payload_sha256"],
+            "secondary_record_sha256": secondary["record_sha256"],
+            "secondary_origin_id": secondary["origin_id"],
             "secondary_provider_retrieved_at_utc": secondary["retrieved_at_utc"],
             "secondary_payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256",
+            "lookup_retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
             "events_complete": False,
             "scope": "GOAL_SEQUENCE_ONLY; other event classes remain UNKNOWN"}
