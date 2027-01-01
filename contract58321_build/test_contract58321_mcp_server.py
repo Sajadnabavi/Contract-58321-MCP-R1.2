@@ -462,11 +462,13 @@ class MCPBridgeTests(unittest.TestCase):
 
     def test_native_run_dispatches_to_local_four_engine_executor(self):
         expected = {"status":"FOUR_NATIVE_ENGINES_EXECUTED","run_label":"RUN1"}
-        with patch("contract58321_mcp_server._run_config", side_effect=["native", "pathway"]), \\
-             patch("contract58321_mcp_server._pathway_signal", return_value="signal"), \\
-             patch("contract58321_mcp_server._event_model", return_value="event"), \\
-             patch("contract58321_mcp_server._match_config", return_value="stateful"), \\
-             patch("contract58321_mcp_server.execute_four_engines_for_run", return_value=expected) as runner:
+        with (
+            patch("contract58321_mcp_server._run_config", side_effect=["native", "pathway"]),
+            patch("contract58321_mcp_server._pathway_signal", return_value="signal"),
+            patch("contract58321_mcp_server._event_model", return_value="event"),
+            patch("contract58321_mcp_server._match_config", return_value="stateful"),
+            patch("contract58321_mcp_server.execute_four_engines_for_run", return_value=expected) as runner,
+        ):
             r = self.post({"jsonrpc":"2.0","id":52,"method":"tools/call","params":{
                 "name":"contract58321_execute_native_run",
                 "arguments":{"run_label":"RUN1","evidence_manifest":{"mode":"REAL_MATCH"},
