@@ -122,3 +122,51 @@ def test_amd386_attempts_openligadb_crosscheck_even_when_api_football_has_five_m
     assert got["sample_target_met"] is True
     assert got["windows"]["run1_home_all_venue"]["selected_provider"] == "API-Football"
     assert got["windows"]["run1_home_all_venue"]["alternate_provider_evidence"]["provider"] == "OpenLigaDB"
+import contract58321_amd257_pipeline as named_pipeline
+
+
+def test_amd386_is_invoked_from_named_prediction_path_and_fails_closed_without_key(monkeypatch):
+    monkeypatch.delenv("API_FOOTBALL_KEY", raising=False)
+    got = named_pipeline._amd386_named_prediction_goal_crosscheck(
+        {"matches": []},
+        {"home_team": {"id": 1}, "away_team": {"id": 2}},
+        "2027-01-03T15:00:00+00:00",
+    )
+    assert got["status"] == "NOT_RUN_API_FOOTBALL_CREDENTIAL_UNAVAILABLE"
+    assert got["release_to_engine"] is False
+    assert got["forecast_effect"] == "NONE_DIAGNOSTIC_ONLY"
+
+
+def test_amd386_named_prediction_path_crosschecks_recent_goal_matches(monkeypatch):
+    monkeypatch.setenv("API_FOOTBALL_KEY", "configured-secret")
+    import contract58321_evidence_acquisition as acquisition
+    calls = []
+    def fake_crosscheck(**kwargs):
+        calls.append(kwargs)
+        return {
+            "status": "REAL_VALID_CROSSCHECKED", "release_to_engine": True,
+            "fixture_resolution": {"status": "RESOLVED_UNIQUE"},
+            "source_ledger": [{"source_id": "api-football:event:1", "payload_sha256": "a" * 64}],
+            "events_complete": False,
+        }
+    monkeypatch.setattr(acquisition, "_crosscheck_openligadb_history_match", fake_crosscheck)
+    snapshot = {
+        "retrieved_at_utc": "2027-01-02T10:00:00+00:00",
+        "payload_sha256": "b" * 64,
+        "matches": [{
+            "match_id": 77, "finished": True, "kickoff": "2026-12-20T15:00:00+00:00",
+            "home_team": {"id": 1, "name": "Home FC"},
+            "away_team": {"id": 2, "name": "Away FC"},
+            "full_time_score": {"home": 2, "away": 1}, "goals": [],
+        }],
+    }
+    got = named_pipeline._amd386_named_prediction_goal_crosscheck(
+        snapshot, {"home_team": {"id": 1}, "away_team": {"id": 2}},
+        "2027-01-03T15:00:00+00:00",
+    )
+    assert len(calls) == 1
+    assert got["status"] == "REAL_CROSSCHECKS_COMPLETED"
+    assert got["crosschecked_match_count"] == 1
+    assert got["release_to_engine"] is False
+    assert got["events_complete"] is False
+    assert got["source_ledger"][0]["source_id"] == "api-football:event:1"
