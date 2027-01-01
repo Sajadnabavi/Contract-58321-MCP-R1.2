@@ -91,3 +91,14 @@ if __name__=='__main__': unittest.main()
             validators={"goals_for":lambda x:isinstance(x,int),"xg_for":bool},max_rounds=1,sleeper=lambda _:None)
         self.assertEqual(result["goals_for"].status,"REAL_VALID_CROSSCHECKED")
         self.assertEqual(result["xg_for"].status,"UNKNOWN_FINAL_AFTER_EXHAUSTIVE_RECOVERY")
+
+
+    def test_feature_recovery_rejects_malformed_payload_hash(self):
+        from contract58321_recovery import recover_feature_until_valid
+        out=recover_feature_until_valid(feature="lineup",acquisition_routes=[
+            ("provider-a","origin-a",lambda:{"value":["XI"],"provider":"provider-a","origin_id":"origin-a",
+                "source_id":"src-a","retrieved_at_utc":"2027-01-02T10:00:00Z","payload_sha256":"not-a-sha256"})],
+            validator=bool,max_rounds=1,minimum_valid_sources=1,sleeper=lambda _:None)
+        self.assertEqual(out.status,"UNKNOWN_FINAL_AFTER_EXHAUSTIVE_RECOVERY")
+        self.assertEqual(out.attempts[0].status,"INVALID_PROVENANCE")
+        self.assertFalse(out.release_to_engine)
