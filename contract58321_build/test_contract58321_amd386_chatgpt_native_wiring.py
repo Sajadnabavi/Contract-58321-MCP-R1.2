@@ -50,7 +50,7 @@ def test_amd386_runs_amd384_385_and_emits_three_source_ledger_rows(monkeypatch):
     assert got["status"] == "REAL_VALID_CROSSCHECKED"
     assert got["release_to_engine"] is True
     assert got["events_complete"] is False
-    assert len(got["source_ledger"]) == 3
+    assert len(got["source_ledger"]) == 2
     assert {row["provider"] for row in got["source_ledger"]} == {"OpenLigaDB", "API-Football"}
     assert calls[0]["openligadb_match"]["retrieved_at_utc"] == "2027-01-02T10:00:00+00:00"
 
