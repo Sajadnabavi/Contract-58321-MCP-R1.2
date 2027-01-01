@@ -365,7 +365,11 @@ def _fetch_openligadb_snapshot(league: str, season: int) -> dict[str, Any]:
         snapshot = fetch_league_matches(league, season)
         snapshot = dict(snapshot)
         snapshot["cache_status"] = "LIVE_SOURCE_SNAPSHOT"
-        snapshot.setdefault("payload_hash_kind", "RAW_HTTP_RESPONSE_SHA256")
+        if not snapshot.get("payload_sha256"):
+            snapshot["payload_sha256"] = _hash(snapshot.get("matches", []))
+            snapshot["payload_hash_kind"] = "NORMALIZED_PROVIDER_OBJECT_SHA256"
+        else:
+            snapshot.setdefault("payload_hash_kind", "RAW_HTTP_RESPONSE_SHA256")
         return snapshot
     except Exception as live_error:
         slug = league.strip().lower()
