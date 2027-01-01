@@ -34,7 +34,7 @@ def _result():
     }
 
 
-def test_amd386_runs_amd384_385_and_emits_three_source_ledger_rows(monkeypatch):
+def test_amd386_runs_amd384_385_and_emits_secondary_source_ledger_rows(monkeypatch):
     monkeypatch.setattr(acquisition.httpx, "Client", FakeClient)
     calls = []
     def fake_crosscheck(client, **kwargs):
