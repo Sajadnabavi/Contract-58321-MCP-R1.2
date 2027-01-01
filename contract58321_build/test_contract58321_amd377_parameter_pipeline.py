@@ -129,3 +129,16 @@ def test_default_poisson_draw_sum_expands_until_tail_bound_is_met():
     assert out["omitted_tail_mass"] <= 1e-12
     assert out["draw_probability_interval_due_to_tail"][1] - out["draw_probability_interval_due_to_tail"][0] <= 1e-12
     assert len(out["draw_scorelines"]) == out["max_goals_per_team"] + 1
+
+
+def test_unknown_parameters_are_explicit_not_absent_or_zero():
+    report = build_report(fixture_payload(), "H", "A", source())
+    item = report["run1"]["home_all_venues"]["unknown_parameters"]["equalizer_access"]
+    assert item["value"] is None
+    assert item["status"] == "UNKNOWN"
+    assert item["required_raw_fields"] == ["goal_events", "score_state_before_goal", "event_minute"]
+
+
+def test_minimum_sample_must_be_positive():
+    with pytest.raises(EvidencePipelineError, match="positive integer"):
+        build_report(fixture_payload(), "H", "A", source(), minimum=0)
