@@ -180,8 +180,13 @@ class NativeDualRunCoordinator:
             except Exception as exc:
                 if self.execution_policy=="strict": raise
                 outs[name]={"status":"ENGINE_OUTPUT_REJECTED","required_inputs":sorted(req),"missing_inputs":[],"consumed_input_keys":list(r.get("consumed_input_keys",[])),"lineage":dict(r.get("lineage",{"source_ids":[b.source_id]})),"error_type":type(exc).__name__,"error":str(exc)}
-        goal_report=b.payload.get("amd387_goal_evidence", {})
-        validated_goal_rows=goal_report.get("validated_goal_evidence", []) if isinstance(goal_report,Mapping) else []
+        goal_report=b.payload.get("amd387_goal_evidence")
+        if goal_report is None:
+            named_audit=b.payload.get("amd386_goal_sequence_crosscheck", {})
+            goal_report=(named_audit.get("amd387_goal_evidence")
+                         if isinstance(named_audit, Mapping) else None)
+        validated_goal_rows=(goal_report.get("validated_goal_evidence", [])
+                             if isinstance(goal_report, Mapping) else [])
         goal_lineage=sorted({line.get("source_id") for row in validated_goal_rows
                              for line in row.get("provider_lineage", [])
                              if isinstance(line,Mapping) and line.get("source_id")})
