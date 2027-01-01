@@ -63,6 +63,14 @@ def evaluate_double_chance(probabilities: Mapping[str, float],
     excluded = min(CLASSES, key=lambda c: p[c])
     selected = [c for c in CLASSES if c != excluded]
     predicted_coverage = 1.0-p[excluded]
+    # Conditional probabilities after excluding the least-likely class.
+    # Do not assume a 50/50 split: preserve the relative mass of survivors.
+    survivor_mass = sum(p[c] for c in selected)
+    if survivor_mass <= 0 or not math.isfinite(survivor_mass):
+        raise DoubleChanceGateError("remaining outcome probability mass is invalid")
+    conditional_probabilities = {
+        c: p[c] / survivor_mass for c in selected
+    }
     empirical = hits/n
     lower = wilson_lower_bound(hits, n)
     reasons = []
@@ -76,6 +84,7 @@ def evaluate_double_chance(probabilities: Mapping[str, float],
         "excluded_outcome": excluded,
         "excluded_probability": p[excluded],
         "predicted_coverage": predicted_coverage,
+        "conditional_probabilities_after_exclusion": conditional_probabilities,
         "holdout_matches": n,
         "holdout_covered_matches": hits,
         "holdout_empirical_coverage": empirical,
