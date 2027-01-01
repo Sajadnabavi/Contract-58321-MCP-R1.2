@@ -18,6 +18,7 @@ import httpx
 from contract58321_evidence_brain import build_evidence_brain, WINDOWS
 from contract58321_recovery import recover_feature_until_valid
 from contract58321_openligadb import fetch_league_matches, normalize_goal_events, resolve_team_names, team_form
+from contract58321_fixture_resolver_amd385 import crosscheck_openligadb_match
 
 
 class AcquisitionError(ValueError):
