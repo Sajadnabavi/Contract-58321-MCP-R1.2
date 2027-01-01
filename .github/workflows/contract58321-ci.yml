@@ -551,7 +551,7 @@ jobs:
           ol=report.get("sources",{}).get("openligadb_bundesliga_2026",{})
           if ol.get("status") != "HTTP_200" or ol.get("match_rows",0) < 5:
               raise SystemExit("public OpenLigaDB source access was not verified")
-          probe=report.get("sources",{}).get("open_matchday_production_adapter",{})
+          probe=report.get("sources",{}).get("named_prediction_path_live_probe",{})
           if probe.get("status") != "EXECUTED":
               raise SystemExit("named-fixture production probe did not execute")
           if probe.get("amd257_status") != "EXECUTED_PARTIAL_RESULTS_ONLY":
