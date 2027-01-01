@@ -224,6 +224,7 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
     assert home_row["goal_sequence_recovery"]["valid_source_ids"]
     assert any(item["feature"] == "goal_events" for item in result["windows"]["run1_home_all_venue"]["source_ledger"])
     snapshot_ledger = result["windows"]["run1_home_all_venue"]["source_ledger"][0]
+    assert home_row["goal_sequence_recovery"]["attempts"][0]["payload_sha256"] == snapshot_ledger["payload_sha256"]
     assert snapshot_ledger["payload_hash_kind"] == "NORMALIZED_PROVIDER_OBJECT_SHA256"
     assert len(snapshot_ledger["payload_sha256"]) == 64
 
