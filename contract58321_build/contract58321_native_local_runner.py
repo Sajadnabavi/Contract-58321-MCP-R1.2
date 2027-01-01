@@ -148,10 +148,13 @@ def execute_four_engines_for_run(
         raise NativeRunError(f"evidence gate blocked {run_label}: {exc}") from exc
 
     fixture = evidence_manifest["fixture"]
-    native_lineage_qc = _validate_native_lambda_lineage(evidence_manifest, native_config, numeric_parameter_lineage)
     kickoff = fixture["kickoff_utc"]
     if not isinstance(native_config, RunConfig) or not isinstance(pathway_config, RunConfig):
         raise NativeRunError("native and pathway inputs must be typed RunConfig instances")
+    native_lineage_qc = _validate_native_lambda_lineage(evidence_manifest, native_config, numeric_parameter_lineage)
+    acquisition_id = str(evidence_manifest.get("acquisition_id", "")).strip()
+    if not acquisition_id or evidence_manifest.get("acquisition_run_label") != run_label:
+        raise NativeRunError("evidence manifest must carry a unique acquisition_id and matching acquisition_run_label")
     if native_config.kickoff_utc != kickoff or pathway_config.kickoff_utc != kickoff:
         raise NativeRunError("engine kickoff does not match the evidence manifest")
     if not isinstance(event_model, EventModel) or event_model.kickoff_utc != kickoff:
@@ -264,6 +267,11 @@ def assemble_eight_vector_input(run1: Mapping[str, Any], run2l: Mapping[str, Any
         raise NativeRunError("AMD371 assembly requires distinct RUN1 and RUN2L artifacts")
     if run1.get("input_sha256") == run2l.get("input_sha256"):
         raise NativeRunError("Run1 and Run2-L engine inputs are identical; independence not proven")
+    if not run1.get("acquisition_id") or not run2l.get("acquisition_id") or run1["acquisition_id"] == run2l["acquisition_id"]:
+        raise NativeRunError("Run1 and Run2-L require distinct acquisition IDs")
+    for engine in ("native_score_core", "event_player_coach_bench_runtime", "stateful_tactical_mc"):
+        if run1.get("run_random_seeds", {}).get(engine) == run2l.get("run_random_seeds", {}).get(engine):
+            raise NativeRunError(f"{engine}: Run1 and Run2-L must use independent random seeds")
     if run1.get("evidence_manifest_sha256") == run2l.get("evidence_manifest_sha256"):
         raise NativeRunError("Run1 and Run2-L evidence manifests are identical; fresh acquisition not proven")
     if set(run1.get("probability_vectors", {})) != set(ENGINE_NAMES):
