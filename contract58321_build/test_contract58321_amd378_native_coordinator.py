@@ -1,5 +1,5 @@
 import pytest
-from amd378 import CoordinatorError, EvidenceBundle, NativeDualRunCoordinator, ENGINE_NAMES
+from contract58321_amd378_native_coordinator import CoordinatorError, EvidenceBundle, NativeDualRunCoordinator, ENGINE_NAMES
 
 def setup_case(consumed=True, postmortem=None):
     calls=[]
