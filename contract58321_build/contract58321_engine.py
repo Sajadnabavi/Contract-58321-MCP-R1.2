@@ -113,6 +113,18 @@ def _validate_engine_source_links(manifest: dict, pathway_run1_signals,
                 raise EvidenceGateError(f"stateful source {item.source_id} is not in the evidence ledger")
 
 
+def _probability_vector_valid(vector, tolerance: float = 1e-6) -> bool:
+    """Validate a complete 1/X/2 probability vector from its actual numeric values."""
+    from math import isfinite
+    if not isinstance(vector, dict) or set(vector) != {"1", "X", "2"}:
+        return False
+    try:
+        values = [float(vector[key]) for key in ("1", "X", "2")]
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return all(isfinite(value) and 0.0 <= value <= 1.0 for value in values) and abs(sum(values) - 1.0) <= tolerance
+
+
 def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2l: RunConfig,
         pathway_run1: RunConfig, pathway_run1_signals: Sequence[PathwaySignal],
         pathway_run2l: RunConfig, pathway_run2l_signals: Sequence[PathwaySignal],
@@ -254,17 +266,19 @@ def _execute_integrated_engines_unchecked(*, native_run1: RunConfig, native_run2
     events.append("RUN2L_ALL_FOUR_ENGINE_VECTORS_QC_PASSED")
 
     checks = {
-        "native_run1_vector_valid": True,
-        "pathway_run1_vector_valid": True,
-        "event_run1_vector_valid": True,
-        "stateful_run1_vector_valid": True,
-        "native_run2l_vector_valid": True,
-        "pathway_run2l_vector_valid": True,
-        "event_run2l_vector_valid": True,
-        "stateful_run2l_vector_valid": True,
+        "native_run1_vector_valid": _probability_vector_valid(run1_vectors["native_score_core"]) and native1["qc"]["pass"],
+        "pathway_run1_vector_valid": _probability_vector_valid(run1_vectors["scoring_conceding_pathways"]) and pathway1["qc"]["pass"],
+        "event_run1_vector_valid": _probability_vector_valid(run1_vectors["event_player_coach_bench_runtime"]),
+        "stateful_run1_vector_valid": _probability_vector_valid(run1_vectors["stateful_tactical_mc"]),
+        "native_run2l_vector_valid": _probability_vector_valid(run2l_vectors["native_score_core"]) and native2["qc"]["pass"],
+        "pathway_run2l_vector_valid": _probability_vector_valid(run2l_vectors["scoring_conceding_pathways"]) and pathway2["qc"]["pass"],
+        "event_run2l_vector_valid": _probability_vector_valid(run2l_vectors["event_player_coach_bench_runtime"]),
+        "stateful_run2l_vector_valid": _probability_vector_valid(run2l_vectors["stateful_tactical_mc"]),
+        "native_run2l_hard_zero_valid": native2_hz["conditional"][native1_pick] == 0.0,
         "pathway_run2l_hard_zero_valid": pathway2_hz["conditional"][pathway1["selected"]] == 0.0,
         "event_run2l_hard_zero_valid": event2_conditional[event2_removed] == 0.0,
         "stateful_run2l_hard_zero_valid": state2_hz["conditional_after_hard_zero"][state1["selected"]] == 0.0,
+        "run1_freeze_integrity_valid": _canonical_payload_hash(run1_freeze_payload) == run1_freeze["freeze_sha256"],
     }
     if not all(checks.values()):
         raise ArithmeticError(f"integrated engine QC failed: {checks}")
