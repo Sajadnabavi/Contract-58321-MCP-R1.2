@@ -427,6 +427,55 @@ def _openligadb_league_rows(snapshot: Mapping[str, Any], cutoff: datetime) -> li
     return rows
 
 
+def _crosscheck_openligadb_history_match(*, raw_match: Mapping[str, Any], snapshot: Mapping[str, Any],
+                                         api_key: str, api_base_url: str) -> dict[str, Any]:
+    """Run AMD384/385 on one historical OpenLigaDB match; never infer missing verification."""
+    if not api_key:
+        return {"status": "NOT_RUN_API_FOOTBALL_CREDENTIAL_UNAVAILABLE",
+                "release_to_engine": False, "events_complete": False, "source_ledger": []}
+    match = dict(raw_match)
+    retrieved_at = snapshot.get("retrieved_at_utc")
+    if not isinstance(retrieved_at, str) or not retrieved_at.strip():
+        return {"status": "NOT_RUN_OPENLIGADB_RETRIEVAL_TIMESTAMP_MISSING",
+                "release_to_engine": False, "events_complete": False, "source_ledger": []}
+    match["retrieved_at_utc"] = retrieved_at
+    try:
+        with httpx.Client(timeout=20.0, follow_redirects=True) as client:
+            result = crosscheck_openligadb_match(
+                client, api_base_url=api_base_url, api_key=api_key,
+                openligadb_match=match,
+                snapshot_payload_sha256=snapshot.get("payload_sha256"),
+            )
+    except Exception as exc:
+        return {"status": "CROSSCHECK_FAILED_CLOSED", "release_to_engine": False,
+                "events_complete": False, "reason_code": type(exc).__name__, "source_ledger": []}
+
+    ledger = []
+    if result.get("primary_source_id") and result.get("primary_payload_sha256"):
+        ledger.append({"source_id": result["primary_source_id"], "provider": "OpenLigaDB",
+                       "origin_id": "api.openligadb.de", "feature": "goal_events",
+                       "retrieved_at_utc": result.get("primary_provider_retrieved_at_utc"),
+                       "payload_sha256": result["primary_payload_sha256"],
+                       "payload_hash_kind": result.get("primary_payload_hash_kind"),
+                       "status": "PRIMARY_GOAL_SEQUENCE"})
+    resolution = result.get("fixture_resolution") or {}
+    if resolution.get("lookup_payload_sha256"):
+        ledger.append({"source_id": f"api-football:fixture-lookup:openligadb-match:{match.get('match_id')}",
+                       "provider": "API-Football", "origin_id": resolution.get("origin_id"),
+                       "feature": "fixture_identity", "retrieved_at_utc": resolution.get("lookup_retrieved_at_utc"),
+                       "payload_sha256": resolution["lookup_payload_sha256"],
+                       "payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256", "status": resolution.get("status")})
+    if result.get("secondary_source_id") and result.get("secondary_payload_sha256"):
+        ledger.append({"source_id": result["secondary_source_id"], "provider": "API-Football",
+                       "origin_id": result.get("secondary_origin_id"), "feature": "goal_events",
+                       "retrieved_at_utc": result.get("secondary_provider_retrieved_at_utc"),
+                       "payload_sha256": result["secondary_payload_sha256"],
+                       "record_sha256": result.get("secondary_record_sha256"),
+                       "payload_hash_kind": "RAW_HTTP_RESPONSE_SHA256", "status": result.get("status")})
+    result["source_ledger"] = ledger
+    return result
+
+
 def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, Any]:
     league = fixture.get("league_shortcut")
     season = fixture.get("season")
@@ -456,6 +505,10 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
     selected_keys = ("run1_home_all_venue", "run1_away_all_venue") if run_label == "RUN1" else (
         "run2l_home_home", "run2l_away_away")
     windows: dict[str, Any] = {}
+    raw_match_by_id = {str(item.get("match_id")): item for item in snapshot.get("matches", [])
+                       if isinstance(item, Mapping) and item.get("match_id") is not None}
+    crosscheck_api_key = os.getenv("API_FOOTBALL_KEY", "").strip()
+    crosscheck_api_base = os.getenv("API_FOOTBALL_BASE_URL", "https://v3.football.api-sports.io")
     team_for_key = {
         "run1_home_all_venue": resolved["home_team"]["id"],
         "run1_away_all_venue": resolved["away_team"]["id"],
@@ -486,6 +539,16 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 validator=lambda value: goal_feed["complete"] is True and isinstance(value, list),
                 max_rounds=1, minimum_valid_sources=2, sleeper=lambda _: None,
             )
+            raw_match = raw_match_by_id.get(mid)
+            if raw_match is None:
+                goal_crosscheck = {"status": "NOT_RUN_RAW_OPENLIGADB_MATCH_NOT_FOUND",
+                                   "release_to_engine": False, "events_complete": False,
+                                   "source_ledger": []}
+            else:
+                goal_crosscheck = _crosscheck_openligadb_history_match(
+                    raw_match=raw_match, snapshot=snapshot, api_key=crosscheck_api_key,
+                    api_base_url=crosscheck_api_base)
+            crosschecked = goal_crosscheck.get("status") == "REAL_VALID_CROSSCHECKED"
             matches.append({
                 "match_id": mid, "match_utc": row["date"],
                 "team_id": str(team_for_key[key]), "opponent_id": str(row["opponent_id"]),
@@ -496,8 +559,10 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "minutes": None, "team_stats": {}, "opponent_stats": {},
                 "events": None, "events_complete": False,
                 "goal_events": goal_feed["events"], "goal_sequence_complete": goal_feed["complete"],
+                "goal_sequence_crosscheck": goal_crosscheck,
                 "goal_sequence_recovery": {
-                    "status": goal_recovery.status, "release_to_engine": goal_recovery.release_to_engine,
+                    "status": "REAL_VALID_CROSSCHECKED" if crosschecked else goal_recovery.status,
+                    "release_to_engine": bool(crosschecked),
                     "valid_source_ids": list(goal_recovery.valid_source_ids),
                     "attempts": [{"provider": x.provider, "origin_id": x.origin_id,
                                   "status": x.status, "detail": x.detail,
@@ -509,6 +574,7 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "detail_status": {"statistics": "UNKNOWN_NOT_IN_OPENLIGADB",
                                   "events": "UNKNOWN_NOT_IN_OPENLIGADB_GOAL_ONLY_NOT_FULL_TIMELINE",
                                   "goal_events": goal_feed["status"],
+                                  "goal_sequence_crosscheck": goal_crosscheck.get("status", "UNKNOWN"),
                                   "lineups": "UNKNOWN_NOT_IN_OPENLIGADB",
                                   "player_stats": "UNKNOWN_NOT_IN_OPENLIGADB"},
             })
@@ -542,7 +608,8 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "record_hash_kind": "NORMALIZED_GOAL_ARRAY_SHA256",
                 "feature": "goal_events", "status": match["detail_status"]["goal_events"],
                 "evidence_record_id": match["evidence_record_id"],
-            } for match in matches],
+            } for match in matches] + [entry for match in matches
+                                         for entry in (match.get("goal_sequence_crosscheck") or {}).get("source_ledger", [])],
         }
     return {
         "run_label": run_label, "acquisition_id": acquisition_id,
