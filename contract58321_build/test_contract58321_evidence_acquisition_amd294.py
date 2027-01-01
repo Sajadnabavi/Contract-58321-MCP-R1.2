@@ -171,6 +171,9 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
             "home_team": {"id": 10, "name": "Home FC"},
             "away_team": {"id": 30+i, "name": f"Opponent H{i}"},
             "full_time_score": {"home": 1, "away": 0},
+            "goals": [{"scoreTeam1": 1, "scoreTeam2": 0, "matchMinute": 45,
+                       "scoringTeamId": 10, "goalGetterID": 501, "goalGetterName": "Home Scorer",
+                       "isPenalty": False, "isOwnGoal": False}],
         })
     for i in range(5):
         matches.append({
@@ -179,6 +182,9 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
             "home_team": {"id": 40+i, "name": f"Opponent A{i}"},
             "away_team": {"id": 20, "name": "Away FC"},
             "full_time_score": {"home": 0, "away": 1},
+            "goals": [{"scoreTeam1": 0, "scoreTeam2": 1, "matchMinute": 65,
+                       "scoringTeamId": 20, "goalGetterID": 502, "goalGetterName": "Away Scorer",
+                       "isPenalty": False, "isOwnGoal": False}],
         })
 
     def fake_fetch(league, season):
@@ -207,7 +213,25 @@ def test_openligadb_fallback_performs_two_fresh_run_snapshots(monkeypatch):
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
     ))
-    assert result["features"]["windows"]["run1_home_all_venue"]["matches"][0]["score_state"]["status"].startswith("UNKNOWN")
+    compiled_home = result["features"]["windows"]["run1_home_all_venue"]["matches"][0]
+    assert compiled_home["score_state"]["status"].startswith("UNKNOWN")
+    assert compiled_home["goal_sequence_complete"] is True
+    assert compiled_home["goal_events"][0]["score_home"] == 1
+    assert compiled_home["goal_sequence_recovery"]["status"] == "REAL_VALID_NOT_CROSSCHECKED"
+    home_row = result["windows"]["run1_home_all_venue"]["matches"][0]
+    assert home_row["goal_sequence_complete"] is True
+    assert home_row["events_complete"] is False
+    assert home_row["detail_status"]["events"] == "UNKNOWN_NOT_IN_OPENLIGADB_GOAL_ONLY_NOT_FULL_TIMELINE"
+    assert home_row["detail_status"]["goal_events"] == "GOAL_SEQUENCE_COMPLETE"
+    assert home_row["goal_sequence_recovery"]["status"] == "REAL_VALID_NOT_CROSSCHECKED"
+    assert home_row["goal_sequence_recovery"]["release_to_engine"] is False
+    assert home_row["goal_sequence_recovery"]["valid_source_ids"]
+    ledger = result["windows"]["run1_home_all_venue"]["source_ledger"]
+    goal_ledger = next(item for item in ledger if item.get("feature") == "goal_events")
+    assert goal_ledger["source_id"] == home_row["goal_events_source_id"]
+    assert home_row["goal_sequence_recovery"]["attempts"][0]["payload_sha256"] == goal_ledger["payload_sha256"]
+    assert result["fallback"]["runs"]["RUN1"]["payload_hash_kind"] == "NORMALIZED_PROVIDER_OBJECT_SHA256"
+    assert len(result["fallback"]["runs"]["RUN1"]["payload_sha256"]) == 64
 
 
 def test_missed_penalty_does_not_increment_verified_score():
@@ -316,7 +340,6 @@ def test_cached_openligadb_replay_is_not_mislabeled_as_independent_run2l(monkeyp
         "run1_home_all_venue", "run1_away_all_venue",
         "run2l_home_home", "run2l_away_away",
     ))
-
 
 
 def test_openligadb_run_uses_kickoff_minus_ten_cutoff(monkeypatch):

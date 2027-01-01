@@ -16,7 +16,8 @@ from typing import Any, Mapping
 import httpx
 
 from contract58321_evidence_brain import build_evidence_brain, WINDOWS
-from contract58321_openligadb import fetch_league_matches, resolve_team_names, team_form
+from contract58321_recovery import recover_feature_until_valid
+from contract58321_openligadb import fetch_league_matches, normalize_goal_events, resolve_team_names, team_form
 
 
 class AcquisitionError(ValueError):
@@ -365,6 +366,11 @@ def _fetch_openligadb_snapshot(league: str, season: int) -> dict[str, Any]:
         snapshot = fetch_league_matches(league, season)
         snapshot = dict(snapshot)
         snapshot["cache_status"] = "LIVE_SOURCE_SNAPSHOT"
+        if not snapshot.get("payload_sha256"):
+            snapshot["payload_sha256"] = _hash(snapshot.get("matches", []))
+            snapshot["payload_hash_kind"] = "NORMALIZED_PROVIDER_OBJECT_SHA256"
+        else:
+            snapshot.setdefault("payload_hash_kind", "RAW_HTTP_RESPONSE_SHA256")
         return snapshot
     except Exception as live_error:
         slug = league.strip().lower()
@@ -385,6 +391,8 @@ def _fetch_openligadb_snapshot(league: str, season: int) -> dict[str, Any]:
                 or not str(snapshot.get("source_url", "")).startswith("https://api.openligadb.de/")):
             raise AcquisitionError("OPENLIGADB_CACHE_PROVENANCE_OR_SCHEMA_MISMATCH")
         snapshot["cache_status"] = "CACHED_HISTORICAL_SNAPSHOT_NOT_T10"
+        snapshot.setdefault("payload_sha256", _hash(snapshot.get("matches", [])))
+        snapshot.setdefault("payload_hash_kind", "NORMALIZED_CACHE_CONTENT_SHA256")
         snapshot["live_fetch_error"] = str(live_error)
         snapshot["cache_path"] = str(path.name)
         return snapshot
@@ -460,6 +468,24 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
             if row.get("goals_for") is None or row.get("goals_against") is None or not row.get("opponent_id"):
                 continue
             mid = str(row["match_id"])
+            goal_feed = normalize_goal_events({
+                "home_team_id": row.get("home_team_id"), "away_team_id": row.get("away_team_id"),
+                "full_time_score": row.get("full_time_score"), "goal_events": row.get("goal_events", []),
+            })
+            goal_source_id = f"openligadb:{league}:{season}:match:{mid}:goal-sequence"
+            goal_hash = _hash(row.get("goal_events", []))
+            goal_recovery = recover_feature_until_valid(
+                feature="goal_events",
+                acquisition_routes=[("OpenLigaDB", "api.openligadb.de", lambda: {
+                    "value": goal_feed["events"], "provider": "OpenLigaDB",
+                    "source_id": goal_source_id, "origin_id": "api.openligadb.de",
+                    "retrieved_at_utc": snapshot["retrieved_at_utc"],
+                    "payload_sha256": snapshot.get("payload_sha256") or _hash(snapshot.get("matches", [])),
+                    "record_sha256": goal_hash,
+                })],
+                validator=lambda value: goal_feed["complete"] is True and isinstance(value, list),
+                max_rounds=1, minimum_valid_sources=2, sleeper=lambda _: None,
+            )
             matches.append({
                 "match_id": mid, "match_utc": row["date"],
                 "team_id": str(team_for_key[key]), "opponent_id": str(row["opponent_id"]),
@@ -469,9 +495,20 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "goals_for": int(row["goals_for"]), "goals_against": int(row["goals_against"]),
                 "minutes": None, "team_stats": {}, "opponent_stats": {},
                 "events": None, "events_complete": False,
+                "goal_events": goal_feed["events"], "goal_sequence_complete": goal_feed["complete"],
+                "goal_sequence_recovery": {
+                    "status": goal_recovery.status, "release_to_engine": goal_recovery.release_to_engine,
+                    "valid_source_ids": list(goal_recovery.valid_source_ids),
+                    "attempts": [{"provider": x.provider, "origin_id": x.origin_id,
+                                  "status": x.status, "detail": x.detail,
+                                  "source_id": x.source_id, "payload_sha256": x.payload_sha256}
+                                 for x in goal_recovery.attempts],
+                },
+                "goal_events_source_id": goal_source_id, "goal_events_sha256": goal_hash,
                 "lineups": None, "player_stats": None,
                 "detail_status": {"statistics": "UNKNOWN_NOT_IN_OPENLIGADB",
-                                  "events": "UNKNOWN_NOT_IN_OPENLIGADB",
+                                  "events": "UNKNOWN_NOT_IN_OPENLIGADB_GOAL_ONLY_NOT_FULL_TIMELINE",
+                                  "goal_events": goal_feed["status"],
                                   "lineups": "UNKNOWN_NOT_IN_OPENLIGADB",
                                   "player_stats": "UNKNOWN_NOT_IN_OPENLIGADB"},
             })
@@ -496,13 +533,24 @@ def _openligadb_run(*, fixture: Mapping[str, Any], run_label: str) -> dict[str, 
                 "authentication": "NONE",
                 "capture_eligibility": "NOT_EXACT_T10",
                 "evidence_record_id": f"{acquisition_id}:snapshot",
-            }],
+            }] + [{
+                "source_id": match["goal_events_source_id"], "provider": "OpenLigaDB",
+                "origin_id": "api.openligadb.de", "url": snapshot["source_url"],
+                "retrieved_at_utc": snapshot["retrieved_at_utc"],
+                "payload_sha256": snapshot.get("payload_sha256") or _hash(snapshot.get("matches", [])),
+                "record_sha256": match["goal_events_sha256"],
+                "record_hash_kind": "NORMALIZED_GOAL_ARRAY_SHA256",
+                "feature": "goal_events", "status": match["detail_status"]["goal_events"],
+                "evidence_record_id": match["evidence_record_id"],
+            } for match in matches],
         }
     return {
         "run_label": run_label, "acquisition_id": acquisition_id,
         "retrieved_at_utc": snapshot["retrieved_at_utc"],
         "cache_status": snapshot.get("cache_status", "LIVE_SOURCE_SNAPSHOT"),
         "source_url": snapshot["source_url"], "windows": windows,
+        "payload_sha256": snapshot.get("payload_sha256") or _hash(snapshot.get("matches", [])),
+        "payload_hash_kind": snapshot.get("payload_hash_kind", "NORMALIZED_CACHE_CONTENT_SHA256"),
         "league_rows": league_rows,
         "team_resolution": resolved,
     }
@@ -773,7 +821,8 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             league_snapshot_meta = {
                 "provider": "OpenLigaDB", "source_url": run_snapshot["source_url"],
                 "retrieved_at_utc": run_snapshot["retrieved_at_utc"],
-                "payload_sha256": _hash(league_rows),
+                "payload_sha256": run_snapshot.get("payload_sha256") or _hash(run_snapshot.get("matches", [])),
+                "payload_hash_kind": run_snapshot.get("payload_hash_kind", "NORMALIZED_CACHE_CONTENT_SHA256"),
                 "license": "ODbL",
                 "cache_status": run_snapshot.get("cache_status"),
                 "cache_path": run_snapshot.get("cache_path"),
@@ -786,7 +835,8 @@ def acquire_professional_evidence(*, fixture: Mapping[str, Any],
             league_snapshot_meta = {
                 "provider": "OpenLigaDB", "source_url": league_snapshot["source_url"],
                 "retrieved_at_utc": league_snapshot["retrieved_at_utc"],
-                "payload_sha256": _hash(league_snapshot.get("matches", [])),
+                "payload_sha256": league_snapshot.get("payload_sha256") or _hash(league_snapshot.get("matches", [])),
+                "payload_hash_kind": league_snapshot.get("payload_hash_kind", "NORMALIZED_CACHE_CONTENT_SHA256"),
                 "license": league_snapshot.get("license", "ODbL"),
                 "cache_status": league_snapshot.get("cache_status"),
                 "cache_path": league_snapshot.get("cache_path"),
